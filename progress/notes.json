@@ -3398,15 +3398,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
  },
  {
-  "function": "sub_08018714",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383567.0942981,
-  "score_before": 850,
-  "score_after": 435,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:435de5a2ed9c822d94b0c0308ce33200ef329f1a8022b8e06d8b64a791a42fb8"
- },
- {
   "function": "sub_080073F4",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5178,6 +5169,32 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Best -O2 source tried under -O1 too: not exact. See the nullable_offset_resolve family.",
   "by": "manual-5cfb096c8bdd4a66",
   "created_at": 1796482335.041197,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_08018714",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383567.0942981,
+  "score_before": 850,
+  "score_after": 435,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:435de5a2ed9c822d94b0c0308ce33200ef329f1a8022b8e06d8b64a791a42fb8"
+ },
+ {
+  "function": "sub_08018714",
+  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796480856.702288,
+  "score_before": 435,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:435de5a2ed9c822d94b0c0308ce33200ef329f1a8022b8e06d8b64a791a42fb8"
+ },
+ {
+  "function": "sub_08018714",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best -O2 source tried under -O1 too: not exact. See the nullable_offset_resolve family.",
+  "by": "manual-5cfb096c8bdd4a66",
+  "created_at": 1796482334.276572,
   "score_before": 10,
   "score_after": 10
  }

@@ -22,19 +22,27 @@ extern M2C_UNK sub_08018764;
 
 extern s32 D_03000000;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
+extern u16 *D_03003E1C;
+
 void sub_08018714(void *arg0) {
     u16 *var_r1;
     M2C_UNK *__base_sub_08018764;
 
-    var_r1 = *(u16 **)0x03003E1C;
 
-    __base_sub_08018764 = &sub_08018764;
-    if (var_r1 != NULL) {
-        var_r1 = (D_03000000) + (*var_r1);
-    }
+    var_r1 = 0;
+    var_r1 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     sub_0801826C(arg0, var_r1);
     if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
         sub_08017D68(0x78, arg0, 0x25, 0x37, 0);
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = __base_sub_08018764;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08018764;
     }
 }
