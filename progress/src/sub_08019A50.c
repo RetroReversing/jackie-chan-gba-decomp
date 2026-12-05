@@ -23,8 +23,17 @@ extern M2C_UNK sub_080198B4;
 extern s32 D_03000000;
 
 extern u16 *D_03003E1C;
-static inline u16 *__resolve(u16 *p, u32 base) {
-    return p ? (u16 *)(*p + base) : p;
+static inline u16 *__resolve(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    base = *anchor;
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) base = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
 }
 void sub_08019A50(void *arg0) {
     u16 *var_r5;
@@ -32,7 +41,7 @@ void sub_08019A50(void *arg0) {
     void *temp_r1;
 
     
-    var_r5 = __resolve(D_03003E1C, D_03000000);
+    var_r5 = __resolve((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     sub_08019560(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x44) == 0) {
         M2C_FIELD(arg0, s32 *, 0x44) = 1;

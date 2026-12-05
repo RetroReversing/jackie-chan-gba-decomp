@@ -2008,14 +2008,6 @@
   "score_after": 875
  },
  {
-  "function": "sub_08019A50",
-  "text": "Profile probe: this saved C scores 855 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-17179870024",
-  "created_at": 1796346953.488265,
-  "score_before": 990,
-  "score_after": 855
- },
- {
   "function": "sub_08011CD0",
   "text": "Profile probe: this saved C scores 355 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179869688",
@@ -3353,15 +3345,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f2e5030c9a3ce217aef567487f6d8faa4277af5c34ed1aa4d17bd5f2cb190def"
  },
  {
-  "function": "sub_08019A50",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383570.085412,
-  "score_before": 1340,
-  "score_after": 435,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87e80a4052fc8cfef51b1054e78e18269465307bf7e719624dd109366c4d2938"
- },
- {
   "function": "sub_080197CC",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, constant_operand_local), score 435 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4591,14 +4574,6 @@
   "score_after": 455
  },
  {
-  "function": "sub_08019A50",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1205 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1340 under its own settings (the saved C: 435); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-17179870024",
-  "created_at": 1796384048.724931,
-  "score_before": 435,
-  "score_after": 1205
- },
- {
   "function": "sub_08011B4C",
   "text": "Profile probe: this saved C scores 445 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179869680",
@@ -4844,15 +4819,6 @@
   "score_before": 1450,
   "score_after": 970,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
- },
- {
-  "function": "sub_08019A50",
-  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
-  "by": "manual-4dfd40faa3b942b6",
-  "created_at": 1796479075.6032379,
-  "score_before": 435,
-  "score_after": 30,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87e80a4052fc8cfef51b1054e78e18269465307bf7e719624dd109366c4d2938"
  },
  {
   "function": "sub_08000918",
@@ -5291,5 +5257,47 @@
   "score_before": 1095,
   "score_after": 435,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:9c8e20c308d7ffb89b725c67673bdfc729aaa7b5987aae256b7344dce8a81ccf"
+ },
+ {
+  "function": "sub_08019A50",
+  "text": "Profile probe: this saved C scores 855 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-17179870024",
+  "created_at": 1796346953.488265,
+  "score_before": 990,
+  "score_after": 855
+ },
+ {
+  "function": "sub_08019A50",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383570.085412,
+  "score_before": 1340,
+  "score_after": 435,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87e80a4052fc8cfef51b1054e78e18269465307bf7e719624dd109366c4d2938"
+ },
+ {
+  "function": "sub_08019A50",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1205 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1340 under its own settings (the saved C: 435); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-17179870024",
+  "created_at": 1796384048.724931,
+  "score_before": 435,
+  "score_after": 1205
+ },
+ {
+  "function": "sub_08019A50",
+  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
+  "by": "manual-4dfd40faa3b942b6",
+  "created_at": 1796479075.6032379,
+  "score_before": 435,
+  "score_after": 30,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87e80a4052fc8cfef51b1054e78e18269465307bf7e719624dd109366c4d2938"
+ },
+ {
+  "function": "sub_08019A50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best -O2 source tried under -O1 too: not exact. See the nullable_offset_resolve family.",
+  "by": "manual-5cfb096c8bdd4a66",
+  "created_at": 1796482337.339815,
+  "score_before": 30,
+  "score_after": 30
  }
 ]
