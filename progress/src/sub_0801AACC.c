@@ -19,9 +19,17 @@ extern f32 m2c_fbits;
 extern s32 D_03000000;
 
 extern u16 *D_03003E1C;
-static inline u16 *__resolve(u16 *p, u32 base) {
-    if (p) p = (u16 *)(*p + base);
-    return p;
+static inline u16 *__resolve(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        u32 v = *entry;
+        if (v & 0x10000) entry = 0;
+        entry = (u16 *)(v + base);
+    }
+    return entry;
 }
 void sub_0801AACC(void *arg0) {
     u16 *var_r1;
@@ -29,7 +37,7 @@ void sub_0801AACC(void *arg0) {
 
     
     
-    var_r1 = __resolve(D_03003E1C, D_03000000);
+    var_r1 = __resolve((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     if (M2C_FIELD(var_r1, s32 *, 0xE0) == 0) {
         int temp2;
         temp2 = -5 & M2C_FIELD(arg0, u8 *, 0x29);
