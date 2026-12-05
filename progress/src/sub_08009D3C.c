@@ -24,12 +24,12 @@ s16 sub_0801D098(s32, u8, u32, u8);                 /* extern */
 
 extern u8 D_03003E80;
 
+struct FixedRec_03003E30 { s16 m0; s16 m2; };
 void sub_08009D3C(void *arg0, s32 arg1) {
     s32 held0_;
-char *__repair_addr;
 
     u16 temp_r1;
-    u16 var_r2;
+    s32 var_r2;
     u32 var_r6;
 
     sub_080093FC();
@@ -44,10 +44,9 @@ char *__repair_addr;
     if ((s32) (var_r6 << 0x10) < 0) {
         var_r6 = 0;
     }
-do { do { __repair_addr = (char *)((void *)0x03003E30); } while (0); } while (0);
 
-    M2C_FIELD(__repair_addr, s16 *, 0) = sub_0801D08E(0x1B, D_03003E80, var_r2, M2C_FIELD(arg0, u8 *, 0xD));
+    (((struct FixedRec_03003E30 *)0x03003E30)->m0) = sub_0801D08E(0x1B, D_03003E80, var_r2, M2C_FIELD(arg0, u8 *, 0xD));
     held0_ = 0;
-    M2C_FIELD((void *)0x03003E30, s16 *, 2) = sub_0801D098(0x1B, D_03003E80, var_r6, M2C_FIELD(arg0, u8 *, 0xD));
+    (((struct FixedRec_03003E30 *)0x03003E30)->m2) = sub_0801D098(0x1B, D_03003E80, (u16) var_r6, M2C_FIELD(arg0, u8 *, 0xD));
     M2C_FIELD(arg0, s32 *, 8) = held0_; } while (0);
 }
