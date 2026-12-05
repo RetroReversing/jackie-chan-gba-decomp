@@ -54,15 +54,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:70eeb973eefc9f798aa2c4b2262327bb04c7baa84df3f0cccc02dcda16023718"
  },
  {
-  "function": "sub_08007854",
-  "text": "Profile probe: this saved C scores 1230 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338681.879227,
-  "score_before": 1950,
-  "score_after": 1230,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:11e529a51d60094b4e872bc9d2036ac258437f878c9baaf899f06f3a25c95d87"
- },
- {
   "function": "sub_08004550",
   "text": "Profile probe: this saved C scores 1065 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5325,5 +5316,14 @@
   "created_at": 1796482338.095606,
   "score_before": 55,
   "score_after": 55
+ },
+ {
+  "function": "sub_08007854",
+  "text": "Profile probe: this saved C scores 1230 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338681.879227,
+  "score_before": 1950,
+  "score_after": 1230,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:11e529a51d60094b4e872bc9d2036ac258437f878c9baaf899f06f3a25c95d87"
  }
 ]

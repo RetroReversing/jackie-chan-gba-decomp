@@ -16,10 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+struct RV_03003E30 { u8 p0[0xc]; M2C_UNK * mC; u8 p10[0x4]; M2C_UNK * m14; };
+
 M2C_UNK sub_0800950C(s32, u16, s32, s32);           /* extern */
 
 void sub_08007854(void) {
-    if (M2C_FIELD(M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x14), u16 *, 0x16) == 0xB70) {
-        sub_0800950C(0x38, (u16) (M2C_FIELD(M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0xC), u16 *, 0x16) + 0x1D8), 0x90, 0);
+    if (M2C_FIELD((((struct RV_03003E30 *)0x03003e30)->m14), u16 *, 0x16) == 0xB70) {
+        sub_0800950C(0x38, (u16) (M2C_FIELD((((struct RV_03003E30 *)0x03003e30)->mC), u16 *, 0x16) + 0x1D8), 0x90, 0);
     }
 }
