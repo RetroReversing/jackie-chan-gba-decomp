@@ -1363,15 +1363,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3060ceb8ef27ea94e042620eae6fd7cfda97751f20347875cfee3627f9b6c00a"
  },
  {
-  "function": "sub_0801513C",
-  "text": "Best 315 (91.4%) at revision a2aa1bb1e5d648597130. Remaining diff: literal-pool load order. Target loads literals 0x03003E1C and 0x03000000 both before dereferencing; candidate interleaves them. Base-first gives 320; extern order no effect. Next step: find a source form that hoists both address loads before either dereference.\nNamed externs D_03003E1C and D_03000000 with pointer locals; base load before/after null check; p=arg0+0x28 temp; extern order swapped.\nBest 315; remaining diff is literal-pool load order.",
-  "by": "claude-haiku-5-5-1",
-  "created_at": 1796343867.205857,
-  "score_before": 435,
-  "score_after": 315,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:038dff6547a09ac38b91fb622cd5a631c581ef3516e106936941df2d3fef2067"
- },
- {
   "function": "sub_0801D9AE",
   "text": "Target is a 2-byte `pop {r4, r5, r6, pc}`: an epilogue tail with no prologue or body inside this extent. A standalone C function can't produce it, since any C body would need a prologue. Likely a tail of the preceding function, so the start boundary is probably wrong. Needs a boundary review; not a C problem.",
   "by": "claude-haiku-5-5-1",
@@ -5229,6 +5220,32 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Best -O2 source tried under -O1 too: not exact. See the nullable_offset_resolve family.",
   "by": "manual-5cfb096c8bdd4a66",
   "created_at": 1796482336.5665238,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0801513C",
+  "text": "Best 315 (91.4%) at revision a2aa1bb1e5d648597130. Remaining diff: literal-pool load order. Target loads literals 0x03003E1C and 0x03000000 both before dereferencing; candidate interleaves them. Base-first gives 320; extern order no effect. Next step: find a source form that hoists both address loads before either dereference.\nNamed externs D_03003E1C and D_03000000 with pointer locals; base load before/after null check; p=arg0+0x28 temp; extern order swapped.\nBest 315; remaining diff is literal-pool load order.",
+  "by": "claude-haiku-5-5-1",
+  "created_at": 1796343867.205857,
+  "score_before": 435,
+  "score_after": 315,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:038dff6547a09ac38b91fb622cd5a631c581ef3516e106936941df2d3fef2067"
+ },
+ {
+  "function": "sub_0801513C",
+  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796480839.120194,
+  "score_before": 100,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:038dff6547a09ac38b91fb622cd5a631c581ef3516e106936941df2d3fef2067"
+ },
+ {
+  "function": "sub_0801513C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best -O2 source tried under -O1 too: not exact. See the nullable_offset_resolve family.",
+  "by": "manual-5cfb096c8bdd4a66",
+  "created_at": 1796482332.759626,
   "score_before": 10,
   "score_after": 10
  }
