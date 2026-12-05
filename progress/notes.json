@@ -5248,5 +5248,22 @@
   "created_at": 1796482332.759626,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "sub_0801A93C",
+  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796480842.226457,
+  "score_before": 100,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:269c6447c0c2e0d6e674b31582bf94a574a135a7cd33484d79244f843371c1e6"
+ },
+ {
+  "function": "sub_0801A93C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best -O2 source tried under -O1 too: not exact. See the nullable_offset_resolve family.",
+  "by": "manual-5cfb096c8bdd4a66",
+  "created_at": 1796482333.515052,
+  "score_before": 10,
+  "score_after": 10
  }
 ]

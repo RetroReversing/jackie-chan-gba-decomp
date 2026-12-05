@@ -1,8 +1,21 @@
-/* Draft from identical target sub_0801513C, retargeted and judged independently. */
+/* identical to sub_0801513C (matched), with its names changed by decompdecomp */
 extern void sub_0801826C(void *, u16 *);
 extern void sub_0801AAA0(void);
 extern u16 *D_03003E1C;
 extern s32 D_03000000;
+
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) entry = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
 
 void sub_0801A93C(void *arg0_in) {
   void * arg0;
@@ -10,13 +23,9 @@ void sub_0801A93C(void *arg0_in) {
     s32 base;
     u8 *p;
 
-    var_r2 = D_03003E1C;
   arg0 = arg0_in;
   arg0_in = 0;
-    base = D_03000000;
-    if (var_r2 != NULL) {
-        var_r2 = (u16 *)(*var_r2 + base);
-    }
+    var_r2 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     if (8 & *(u8 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0xC)) {
         p = (u8 *)arg0 + 0x28;
         *p = (u8)(0x80 | *p);
