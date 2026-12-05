@@ -36,6 +36,17 @@ typedef struct {
 
 extern s32 D_03000000;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
+extern u16 *D_03003E1C;
+
 void sub_08014F68(void *arg0) {
     s32 lit0_;
     u16 *var_r1;
@@ -43,13 +54,8 @@ void sub_08014F68(void *arg0) {
     M2C_UNK *__base_sub_08014C88;
     u16 *temp;
 
-    temp = *(u16 **)0x03003E1C;
-    __base_sub_08014C88 = &sub_08014C88;
 
-    var_r1 = temp;
-    if (var_r1 != NULL) {
-        var_r1 = *var_r1 + D_03000000;
-    }
+    var_r1 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     sub_0801826C(arg0, var_r1);
     temp_r1 = (((Rec_sub_08014F68_arg0 *) arg0)->m18);
     lit0_ = 1;
@@ -57,5 +63,5 @@ void sub_08014F68(void *arg0) {
     (((Rec_sub_08014F68_temp_r1 *) temp_r1)->m9) = 0;
     (((Rec_sub_08014F68_temp_r1 *) temp_r1)->mB) = 0;
     (((Rec_sub_08014F68_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08014F68_temp_r1 *) temp_r1)->mC));
-    (((Rec_sub_08014F68_arg0 *) arg0)->m20) = __base_sub_08014C88;
+    (((Rec_sub_08014F68_arg0 *) arg0)->m20) = &sub_08014C88;
 }
