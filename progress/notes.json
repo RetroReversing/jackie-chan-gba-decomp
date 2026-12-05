@@ -5361,5 +5361,14 @@
   "score_before": 8965,
   "score_after": 5095,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2f1d638c13c09e8a7a19c9c9da3a28e52b9c16cc91b22b1009fc79b48fa86632"
+ },
+ {
+  "function": "sub_0800D614",
+  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
+  "by": "manual-9e7e8e3f96214ace",
+  "created_at": 1796501927.562935,
+  "score_before": 6160,
+  "score_after": 2750,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:22149e5b10512057b534bf578bd96cade13a8916f373a500d127d2442dce1621"
  }
 ]

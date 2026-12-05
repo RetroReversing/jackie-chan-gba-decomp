@@ -1,0 +1,33 @@
+typedef struct { u8 m0; u8 m1; u8 m2; u8 p3; s32 m4; u8 m8; u8 p9[3]; s32 mC; s32 m10; u8 p14[0xC]; u8 m20; u8 p21[3]; void *m24; void *m28; } Rec;
+extern s32 sub_0800BD7C;
+s32 sub_0800CF04(void *);
+s32 sub_08018F94(s32);
+s32 sub_080214BC(void *, s32, s32);
+void sub_0800D614(void *arg0) {
+    Rec *a;
+    Rec *b;
+    *(s32 *)((u8 *)arg0 + 0x68) = 0;
+    *(s32 *)((u8 *)arg0 + 0x6C) = 0;
+    *(s32 *)((u8 *)arg0 + 0x70) = 0;
+    a = (Rec *)0x03005240;
+    b = a + 1;
+    sub_080214BC(a, 0, 0x2C);
+    sub_080214BC(b, 0, 0x2C);
+    a->m0 = 0x27;
+    a->m20 = 3;
+    a->m1 = 0;
+    a->m2 = 1;
+    a->m4 = 7;
+    a->m24 = b;
+    a->m28 = &sub_0800BD7C;
+    b->m0 = 0x28;
+    b->m20 = 4;
+    b->m1 = 0;
+    b->m2 = 0;
+    b->m4 = 8;
+    b->m24 = 0;
+    b->m28 = &sub_0800BD7C;
+    *(Rec **)0x0300531C = a;
+    sub_08018F94(0x46);
+    sub_0800CF04(arg0);
+}
