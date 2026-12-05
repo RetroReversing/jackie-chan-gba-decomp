@@ -4388,15 +4388,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
  },
  {
-  "function": "sub_0800D004",
-  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call), score 7915 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383653.912328,
-  "score_before": 8820,
-  "score_after": 7915,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:410d47c38ba0c512770fc923a3da9cf8938998902c46711bb7d272e26dc6b719"
- },
- {
   "function": "sub_0800F630",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 8750 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5343,5 +5334,23 @@
   "created_at": 1796385918.588573,
   "score_before": 975,
   "score_after": 855
+ },
+ {
+  "function": "sub_0800D004",
+  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call), score 7915 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383653.912328,
+  "score_before": 8820,
+  "score_after": 7915,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:410d47c38ba0c512770fc923a3da9cf8938998902c46711bb7d272e26dc6b719"
+ },
+ {
+  "function": "sub_0800D004",
+  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
+  "by": "manual-9e7e8e3f96214ace",
+  "created_at": 1796501928.215828,
+  "score_before": 7915,
+  "score_after": 5015,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:410d47c38ba0c512770fc923a3da9cf8938998902c46711bb7d272e26dc6b719"
  }
 ]
