@@ -19,6 +19,8 @@ extern f32 m2c_fbits;
 M2C_UNK sub_080043F0(s32);                          /* extern */
 s32 sub_08020D3C(void *);                           /* extern */
 
+extern s32 D_080229B0[][7];
+
 void sub_0800446C(void) {
     s32 var_r2;
     u16 temp_r0;
@@ -34,11 +36,11 @@ void sub_0800446C(void) {
             temp_r4 = *var_r6;
             if ((M2C_FIELD(temp_r4, u8 *, 0) << 0x1F) == 0) {
                 var_r2 = 0;
-                if (*(s32 *)(0x080229B0 + (M2C_FIELD(temp_r4, u8 *, 1) * 0x1C)) != 0) {
-                    var_r2 = sub_08020D3C(temp_r4);
+                if (D_080229B0[M2C_FIELD(temp_r4, u8 *, 1)][0] != 0) {
+                    var_r2 = ((s32 (*)(void *)) D_080229B0[M2C_FIELD(temp_r4, u8 *, 1)][0])(temp_r4);
                 }
                 if ((var_r2 == 0) && (M2C_FIELD(temp_r4, s32 *, 0x20) != 0)) {
-                    sub_08020D3C(temp_r4);
+                    ((void (*)(void *)) M2C_FIELD(temp_r4, s32 *, 0x20))(temp_r4);
                 }
             }
             if ((s32) (M2C_FIELD(temp_r4, u8 *, 0) << 0x1D) < 0) {
