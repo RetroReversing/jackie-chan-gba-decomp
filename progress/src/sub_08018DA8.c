@@ -16,6 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+struct R18DA8 { u8 pad[0x10]; u16 m10; };
 s32 sub_0801F318();                             /* extern */
 s32 sub_08020D38();                             /* extern */
 
@@ -28,28 +29,28 @@ void sub_08018DA8(void) {
     if (*(s32 *)0x03002C50 != 0) {
         if (*(u8 *)0x03002C54 != 0) {
             if (*(s32 *)0x03002C58 != 0) {
-                temp_r0 = (*(u16 *)((s8 *)((void *)0x03002C18) + 0x10));
+                temp_r0 = (((struct R18DA8 *)0x03002C18)->m10);
                 if ((u32) *(u8 *)0x03002C54 > (u32) temp_r0) {
                     *(u8 *)0x03002C54 = (u8) temp_r0;
                 }
                 temp_r0_2 = temp_r0 - *(u8 *)0x03002C54;
-                (*(u16 *)((s8 *)((void *)0x03002C18) + 0x10)) = temp_r0_2;
+                (((struct R18DA8 *)0x03002C18)->m10) = temp_r0_2;
                 if (((temp_r0_2 << 0x10) == 0) && (*(s32 *)0x03002C5C != 0)) {
-                    sub_08020D38();
+                    ((void (*)()) (*(s32 *)0x03002C5C))();
                 }
             } else {
                 u16 temp;
-                temp = (*(u16 *)((s8 *)((void *)0x03002C18) + 0x10));
+                temp = (((struct R18DA8 *)0x03002C18)->m10);
                 temp_r0 = temp;
                 if ((s32) *(u8 *)0x03002C54 > (s32) (0xFF - temp_r0)) {
                     *(u8 *)0x03002C54 = (u8) ~temp_r0;
                     if (*(s32 *)0x03002C5C != 0) {
-                        sub_08020D38();
+                        ((void (*)()) (*(s32 *)0x03002C5C))();
                     }
                 }
-                (*(u16 *)((s8 *)((void *)0x03002C18) + 0x10)) = ((u16) (temp_r0_3 = (*(u8 *)0x03002C54) + ((*(u16 *)((s8 *)((void *)0x03002C18) + 0x10)))));
+                (((struct R18DA8 *)0x03002C18)->m10) = ((u16) (temp_r0_3 = (*(u8 *)0x03002C54) + ((((struct R18DA8 *)0x03002C18)->m10))));
                 if ((((u16) temp_r0_3) == 0xFF) && (*(s32 *)0x03002C5C != 0)) {
-                    sub_08020D38();
+                    ((void (*)()) (*(s32 *)0x03002C5C))();
                 }
             }
         }
