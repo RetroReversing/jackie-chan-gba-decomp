@@ -19,9 +19,14 @@ extern f32 m2c_fbits;
 M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
 extern M2C_UNK sub_08018904;
 
-void sub_08018A94(void *arg0, f32 unused_parameter, void *arg1) {
-    if ((M2C_FIELD(arg1, u8 *, 1) == 3) && ((M2C_FIELD(arg1, u8 *, 0xD8) << 0x1F) == 0)) {
-        sub_0800530C(arg1, arg0, *(s32 *)(0x083C52CC + *(u8 *)0x03003C88));
+extern u8 D_083C52CC[];
+
+void sub_08018A94(void *arg0, void *arg1) {
+    void *other = arg1;
+    void *obj = arg0;
+
+    if ((M2C_FIELD(other, u8 *, 1) == 3) && ((M2C_FIELD(other, u8 *, 0xD8) << 0x1F) == 0)) {
+        sub_0800530C(other, obj, D_083C52CC[*(u8 *)0x03003C88]);
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08018904;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_08018904;
 }

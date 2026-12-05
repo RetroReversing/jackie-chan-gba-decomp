@@ -5282,5 +5282,14 @@
   "created_at": 1796482331.949806,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "sub_08018A94",
+  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:10 from 500; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796494977.972477,
+  "score_before": 500,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:57422b5f07e6b0d54372faceed5efc3e23de45fc736d868c3823d38514b18c71"
  }
 ]
