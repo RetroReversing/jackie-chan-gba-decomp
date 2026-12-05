@@ -4,13 +4,18 @@ extern void sub_080031E8(s32 a);
 extern u8 D_03003C84;
 extern u16 *D_03003E1C;
 extern u32 D_03000000;
-static inline u16 *ResolveEntry(u16 *entry, u32 base) {
-    return entry ? (u16 *)(*entry + base) : entry;
+static inline u16 *ResolveEntry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
 }
 void sub_080074BC(s32 arg0) {
     u16 *x;
 
-    x = ResolveEntry(D_03003E1C, D_03000000);
+    x = ResolveEntry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     sub_080031E8(0x2A);
     sub_08005644(x, D_03003C84);
     sub_08007BC0(arg0);
