@@ -16,34 +16,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+struct RV_03005240 { s8 m0; s8 m1; s8 m2; u8 p3[0x1]; s32 m4; u8 p8[0x8]; s32 m10; u8 p14[0x10]; s32 m24; s32 * m28; };
+
 s32 sub_0800CF04(void *);                       /* extern */
 s32 sub_08018F94(s32);                          /* extern */
 s32 sub_080214BC(s32, s32, s32);                /* extern */
 extern s32 sub_0800BD7C;
 
 void sub_0800C77C(void *arg0) {
-    u8 dead_count_0 = 0;
-    u8 dead_count_1 = 0;
-    u8 dead_count_2 = 0;
-    u8 dead_count_3 = 0;
-char *__repair_addr;
-
     (*(s32 *)((s8 *)arg0 + 0x68)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x6C)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x70)) = 0;
-    do { sub_080214BC(0x03005240, 0, 0x2C);
-    (*(s8 *)((s8 *)((void *)0x03005240) + 0)) = 0xA;
-__repair_addr = (char *)((void *)0x03005240);
-
-    (*(s8 *)((s8 *)__repair_addr + 1)) = 0;        dead_count_0++;
-        dead_count_1++;
-        dead_count_2++;
-        dead_count_3++;
- } while (0);
-    __repair_addr = (void *) (*(s8 *)((s8 *)((void *)0x03005240) + 2)); (*(s32 *)((s8 *)((void *)0x03005240) + 4)) = 5;
-    (*(s32 *)((s8 *)((void *)0x03005240) + 0x10)) = -1;
-    (*(s32 *)((s8 *)((void *)0x03005240) + 0x24)) = (u32) __repair_addr = 0;
-    (*(s32 **)((s8 *)((void *)0x03005240) + 0x28)) = &sub_0800BD7C;
+    sub_080214BC(0x03005240, 0, 0x2C);
+    ((struct RV_03005240 *)0x03005240)->m0 = 0xA;
+    ((struct RV_03005240 *)0x03005240)->m1 = 0;
+    ((struct RV_03005240 *)0x03005240)->m2 = 0;
+    ((struct RV_03005240 *)0x03005240)->m4 = 5;
+    ((struct RV_03005240 *)0x03005240)->m24 = 0;
+    ((struct RV_03005240 *)0x03005240)->m10 = -1;
+    ((struct RV_03005240 *)0x03005240)->m28 = (s32 *)&sub_0800BD7C;
     *(s32 *)0x0300531C = 0x03005240;
     sub_08018F94(0x2A);
     sub_0800CF04(arg0);
