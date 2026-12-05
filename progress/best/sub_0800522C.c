@@ -1,0 +1,76 @@
+/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+typedef struct { unsigned char pad_0[8]; signed char field_8; signed char field_9; unsigned char pad_A[1]; signed char field_B; unsigned char field_C; } __repair_record_temp_r1;
+extern u8 D_03000000;
+
+void sub_0800522C(void *arg0_in, u16 arg1, u16 arg2) {
+    s16 temp_r2;
+    s32 temp_r0;
+    u16 *var_r1;
+    s32 var_r0 ;
+    void *temp_r1;
+    u16 *temp;
+    int temp2;
+    u16 *temp3;
+
+    temp3 = *(u16 **)((s8 *)arg0_in + 0x84);
+    temp = temp3;
+    
+    if ((temp) != NULL) {
+        var_r1 = *var_r1 + D_03000000;
+    }
+    (*(u8 *)((s8 *)var_r1 + 0x28)) = (u8) (2 | (*(u8 *)((s8 *)var_r1 + 0x28)));
+    temp2 = (*(u8 *)((s8 *)var_r1 + 0x29)) & ~1;
+    (*(u8 *)((s8 *)var_r1 + 0x29)) = (u8) (-0x11 & temp2);
+    (*(u8 *)((s8 *)var_r1 + 0x28)) = (u8) (1 | (*(u8 *)((s8 *)var_r1 + 0x28)));
+    temp_r2 = 4;
+    if ((*(u8 *)((s8 *)var_r1 + 1)) == temp_r2) {
+        temp_r1 = (*(s32 **)((s8 *)var_r1 + 0x18));
+        (((__repair_record_temp_r1*)temp_r1)->field_8) = 0xB;
+        (((__repair_record_temp_r1*)temp_r1)->field_9) = 0;
+        (((__repair_record_temp_r1*)temp_r1)->field_B) = 0;
+        (((__repair_record_temp_r1*)temp_r1)->field_C) = (u8) (0xF7 & (((__repair_record_temp_r1*)temp_r1)->field_C));
+    }
+    (*(s32 *)((s8 *)arg0_in + 0x4C)) = 1;
+    (*(s32 *)((s8 *)var_r1 + 0x68)) = (s32) (s16) arg1;
+    if (1 & (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0_in + 0x18)) + 0xC))) {
+      s32 var_r0_1 ;
+        var_r0_1 = 8 | (*(u8 *)((s8 *)var_r1 + 0x28));
+      (*(u8 *)((s8 *)var_r1 + 0x28)) = var_r0_1;
+    } else {
+      s32 var_r0_2 ;
+        var_r0_2 = -9 & (*(u8 *)((s8 *)var_r1 + 0x28));
+      (*(u8 *)((s8 *)var_r1 + 0x28)) = var_r0_2;
+    }
+    
+    temp_r2 = (s16) arg2;
+    if ((s32) temp_r2 > 0) {
+        (*(u8 *)((s8 *)var_r1 + 0x28)) = (u8) (0x10 | (*(u8 *)((s8 *)var_r1 + 0x28)));
+        (*(s32 *)((s8 *)var_r1 + 0x6C)) = (s32) temp_r2;
+    } else {
+        (*(u8 *)((s8 *)var_r1 + 0x28)) = (u8) (-0x11 & (*(u8 *)((s8 *)var_r1 + 0x28)));
+        (*(s32 *)((s8 *)var_r1 + 0x6C)) = (s32) (0 - temp_r2);
+    }
+    (*(s32 *)((s8 *)var_r1 + 0x70)) = 0;
+    temp_r0 = (*(s32 *)((s8 *)var_r1 + 0x88));
+    if (temp_r0 != 0) {
+        (*(s32 *)((s8 *)var_r1 + 0x20)) = temp_r0;
+    }
+    (*(u16 **)((s8 *)arg0_in + 0x84)) = NULL;
+}

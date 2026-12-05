@@ -1,0 +1,52 @@
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
+extern M2C_UNK sub_08018640;
+extern M2C_UNK sub_080187F0;
+extern M2C_UNK sub_08018A28;
+extern M2C_UNK sub_08018A30;
+extern M2C_UNK sub_08018A34;
+
+typedef struct {
+    u8 m0;
+    char pad1[0x1F];
+    void *m20;
+    char pad24[0x5];
+    u8 m29;
+    char pad2A[0xA];
+    void *m34;
+    s32 m38;
+    void *m3C;
+    void *m40;
+    char pad44[0x4C];
+    void *m90;
+} Rec_sub_08018A38_arg0;
+
+void sub_08018A38(void *arg0) {
+    s32 opk0_;
+    (((Rec_sub_08018A38_arg0 *) arg0)->m34) = &sub_08018A28;
+    (((Rec_sub_08018A38_arg0 *) arg0)->m38) = 0;
+    (((Rec_sub_08018A38_arg0 *) arg0)->m3C) = &sub_08018A30;
+    (((Rec_sub_08018A38_arg0 *) arg0)->m40) = &sub_08018A34;
+    (((Rec_sub_08018A38_arg0 *) arg0)->m90) = &sub_080187F0;
+    sub_08017F1C(arg0, 0x083C52BC);
+    (((Rec_sub_08018A38_arg0 *) arg0)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_08018A38_arg0 *) arg0)->m0));
+    (((Rec_sub_08018A38_arg0 *) arg0)->m29) = (u8) (4 | (((Rec_sub_08018A38_arg0 *) arg0)->m29));
+    (((Rec_sub_08018A38_arg0 *) arg0)->m20) = &sub_08018640;
+}

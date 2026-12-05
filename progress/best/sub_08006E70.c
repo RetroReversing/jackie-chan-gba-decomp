@@ -1,0 +1,52 @@
+/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 sub_08004258(s32);                          /* extern */
+extern s32 sub_0800727C;
+extern s32 sub_08007A1C;
+extern s32 sub_08007A98;
+
+void sub_08006E70(void *arg0) {
+    s32 temp;
+    void *temp_r0;
+    void *temp_r1;
+    void *temp_r2;
+    void *temp_r2_2;
+
+    temp_r2 = (*(s32 **)((s8 *)((void *)0x03003E30) + 0xC));
+    *(u16 *)0x03000B52 = 0x800;
+    *(u16 *)0x03000B54 = 0x100;
+    *(s8 *)0x03000B50 = 0;
+    (*(u8 *)((s8 *)temp_r2 + 0x14)) = (u8) ((*(u8 *)((s8 *)temp_r2 + 0x14)) | 4);
+    temp = (void *)0x03003E30;
+    temp = (*(s32 **)((s8 *)temp + 0x18));
+    temp_r1 = temp;
+    (*(u8 *)((s8 *)temp_r1 + 0x14)) = (u8) (4 | (*(u8 *)((s8 *)temp_r1 + 0x14)));
+    temp_r2_2 = (*(s32 **)((s8 *)((void *)0x03003E30) + 0xC));
+    (*(u8 *)((s8 *)temp_r2_2 + 0x14)) = (u8) (0xFD & (*(u8 *)((s8 *)temp_r2_2 + 0x14)));
+    temp_r0 = (*(s32 **)((s8 *)((void *)0x03003E30) + 0x18));
+    (*(u8 *)((s8 *)temp_r0 + 0x14)) = (u8) (0xFD & (*(u8 *)((s8 *)temp_r0 + 0x14)));
+    (*(u16 *)((s8 *)(*(s32 **)((s8 *)((void *)0x03003E30) + 0xC)) + 0x1C)) = (u16) *(u16 *)0x03000B52;
+    (*(u16 *)((s8 *)(*(s32 **)((s8 *)((void *)0x03003E30) + 0x18)) + 0x1C)) = (u16) *(u16 *)0x03000B54;
+    *(u16 *)0x04000050 |= 1;
+    sub_08004258(0x95);
+    *(s32 **)0x03000B48 = &sub_08007A98;
+    *(s32 *)0x03000B4C = 2;
+    (*(s32 **)((s8 *)arg0 + 0x24)) = &sub_08007A1C;
+    (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_0800727C;
+}

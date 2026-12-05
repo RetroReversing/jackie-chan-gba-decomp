@@ -1,0 +1,47 @@
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+/* Warning: missing "bx $lr" in last block of sub_0801D45A (_0801D486). */
+
+extern s32 _0801D514;
+
+/* Warning: Gap in callee-saved word stack region.
+ * Saved: [0x0, 0x4, 0x8, 0xc, 0x18, 0x1c, 0x20, 0x24, 0x28], gap at: 0x10. */
+void sub_0801D45A(u32 arg1, void *arg3) {
+    s32 temp_r1;
+    s32 var_r1;
+    u32 temp_r0;
+    u32 var_r0;
+    u32 var_r10;
+    u8 temp_r2;
+
+    temp_r2 = M2C_FIELD(arg3, u8 *, 0);
+    temp_r0 = arg1 >> 3;
+    var_r10 = temp_r0;
+    var_r0 = temp_r0 >> 2;
+    if (var_r0 >= (u32) temp_r2) {
+        var_r0 -= temp_r2;
+        var_r10 += 0 - (temp_r2 * 4);
+    }
+    var_r1 = M2C_FIELD(arg3, u16 *, 0x1A) - 8;
+    if ((s64) var_r1 < 0) {
+        var_r1 = 0;
+    }
+    temp_r1 = ((u16) *(s32 *)(M2C_FIELD(arg3, s32 *, 0x24) + (((((u32) ((u32) var_r1 >> 3) >> 2) * M2C_FIELD(arg3, u8 *, 0)) + var_r0) * 2)) >> 0xE) * 4;
+    ((s32 (*)()) *(s32 *)(_0801D514 + temp_r1))((var_r10 & 3) * 2, temp_r1, 7);
+}

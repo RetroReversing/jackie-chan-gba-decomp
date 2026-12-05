@@ -1,0 +1,17 @@
+extern void sub_08005644(u16 *p, u8 b);
+extern void sub_08007BC0(s32 a);
+extern void sub_080031E8(s32 a);
+extern u8 D_03003C84;
+extern u16 *D_03003E1C;
+extern u32 D_03000000;
+static inline u16 *ResolveEntry(u16 *entry, u32 base) {
+    return entry ? (u16 *)(*entry + base) : entry;
+}
+void sub_080074BC(s32 arg0) {
+    u16 *x;
+
+    x = ResolveEntry(D_03003E1C, D_03000000);
+    sub_080031E8(0x2A);
+    sub_08005644(x, D_03003C84);
+    sub_08007BC0(arg0);
+}

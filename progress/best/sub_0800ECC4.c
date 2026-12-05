@@ -1,0 +1,86 @@
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 sub_08001E4C();                             /* extern */
+
+extern u32 D_03003E14;
+extern u8 D_03003E80;
+
+void sub_0800ECC4(void) {
+    u8 dead_count_0 = 0;
+    u8 dead_count_1 = 0;
+    u8 dead_count_2 = 0;
+    u8 dead_count_3 = 0;
+    s32 temp_r0;
+    s32 temp_r0_copy;
+    
+    s32 var_r1;
+    s32 temp_r3;
+    u8 var_r3;
+    u8 var_r3_2;
+    u8 var_r6;
+  u8 key;
+    void *temp_r0_2;
+    void *temp_r2;
+    void *var_r2;
+
+    if (((u32) D_03003E80) <= 0xDU) {
+        
+        if ((u32) *(s32 *)(0x03003CA4 + (D_03003E80 * 0x18)) <= (u32) D_03003E14) {
+            var_r1 = -1;
+        } else { var_r1=0; }
+        temp_r0 = var_r1;
+    } else {
+        temp_r0 = 0;
+    }
+    if (temp_r0 != 0) {
+        var_r3 = 0;
+        do {
+            if ((u32) *(s32 *)(0x03003C94 + (s32) ((var_r3 * 8) + (D_03003E80 * 0x18))) <= (u32) D_03003E14) {
+                var_r6 = var_r3;
+                var_r3 = 3;
+            }
+            var_r3 += 1;
+        } while ((u32) var_r3 <= 2U);
+        var_r3_2 = 2;
+        temp_r0 = var_r6 * 8;
+        if ((u32) var_r6 < 2U) {
+            key = var_r6;
+            temp_r0_copy = temp_r0;
+            do {
+                temp_r2 = (var_r3_2 * 8) + (D_03003E80 * 0x18);
+                temp_r3 = var_r3_2 - 1;
+                temp_r0_2 = (temp_r3 * 8) + (D_03003E80 * 0x18);
+                *(s32 *)(0x03003C90 + (s32) temp_r2) = (s32) *(s32 *)(0x03003C90 + (s32) temp_r0_2);
+                (*(s32 *)((s8 *)(temp_r2 + 0x03003C90) + 4)) = (s32) (*(s32 *)((s8 *)(temp_r0_2 + 0x03003C90) + 4));
+                var_r3_2 = temp_r3;
+                dead_count_0++;
+                dead_count_1++;
+                dead_count_2++;
+                dead_count_3++;
+            } while ((u32) var_r3_2 > (u32) key);
+        }
+        *(s32 *)(0x03003C94 + (s32) ((D_03003E80 * 0x18) + temp_r0_copy)) = (u32) D_03003E14;
+        var_r2 = NULL;
+        do {
+            *(s32 *)(0x03003C90 + (s32) (var_r2 + (temp_r0 + (D_03003E80 * 0x18)))) = (u8) *(s32 *)(0x03003E18 + (s32) var_r2);
+            var_r2 = (void *) (u8) (var_r2 + 1);
+        } while ((u32) var_r2 <= 2U);
+        sub_08001E4C();
+    }
+}
