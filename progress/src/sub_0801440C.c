@@ -20,6 +20,8 @@ M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK sub_08009A10;
 extern M2C_UNK sub_08014474;
 
+extern u8 D_030053C0[][12];
+
 void sub_0801440C(void *arg0) {
     u8 temp_r0;
     s32 temp_r3;
@@ -29,7 +31,7 @@ void sub_0801440C(void *arg0) {
     do { M2C_FIELD(arg0, s32 *, 0x68) = 0; } while (0);
     do { M2C_FIELD(arg0, s32 *, 0x6C) = 0; } while (0);
     do { M2C_FIELD(arg0, s32 *, 0x70) = 0; } while (0);
-    temp_r3 = *(s32 *)(0x030053C0 + (M2C_FIELD(arg0, u8 *, 5) * 0xC));
+    temp_r3 = D_030053C0[M2C_FIELD(arg0, u8 *, 5)][0];
     sep_temp_r3 = 5 + temp_r3; temp_r3 = sep_temp_r3;
     do { temp_r1 = M2C_FIELD(arg0, M2C_UNK **, 0x18); } while (0);
     if (M2C_FIELD(temp_r1, u8 *, 8) != temp_r3) {
