@@ -5325,5 +5325,14 @@
   "score_before": 1950,
   "score_after": 1230,
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:11e529a51d60094b4e872bc9d2036ac258437f878c9baaf899f06f3a25c95d87"
+ },
+ {
+  "function": "sub_0800D150",
+  "text": "Library sweep (decomp-repair main): constant_store_local:1970 from 2365; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495306.380044,
+  "score_before": 2860,
+  "score_after": 1970,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e0f90379af2cab42589aa79b79ab00b5516fd442964063d442db5ddd9569f97b"
  }
 ]
