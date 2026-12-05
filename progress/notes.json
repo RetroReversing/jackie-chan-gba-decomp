@@ -1363,15 +1363,6 @@
   "score_after": 1470
  },
  {
-  "function": "sub_08007688",
-  "text": "Best score 1155 (55.5%). Control flow is right: push {r4,lr}; r4=arg0; load p=*(u16**)0x03003E1C and base=*(s32*)0x03000000; if p!=NULL val=*p+base; sub_08005644(val, *(u8*)0x03003C84); sub_08007BC0(arg0); pop/bx. Remaining diff is address materialisation: agbcc emits `movs r0,#0xc0; lsls r0,r0,#0x12` for 0x03000000 and computes addresses inline, while the target loads both addresses from literal pool (ldr [pc,#..]). Tried: order of loads, locals for base/byte pointer, volatile (vs32/vu8) reads. None changed the pool use. Linker also flags bl targets sub_08005644 / sub_08007BC0 as possibly wrong names, so check those callees (get_callers / sibling sub_08007B2C, sub_080077E8 at 1215 share this). Next step: find a way to make the addresses pool-loaded (e.g., declare the RAM addresses as named globals via rename_symbol once their names are known) rather than tuning expressions.",
-  "by": "claude-haiku-5-5-2",
-  "created_at": 1796343773.857569,
-  "score_before": 1215,
-  "score_after": 1155,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84e6cd89559fe3e86223d152b6337f7bf18f9a076424b1503188534e1b9308f8"
- },
- {
   "function": "sub_0801224C",
   "text": "Best under own profile agbcc: 1525 (saved best 1530 from m2c draft; old_agbcc best 1300). Target loop uses `cmp; bne exit; b top`, which matches for(;;){...; if (--f44 != -1) break;}. Remaining diff: target keeps arg0 in r2, copies it to r3, reads 0x44 via r3 in the loop, and pushes only {r4,lr}; my variants add a spurious r5/r6 temp for `2 & t` and the ldrb temp. Tried: separate r2/r3 pointer vars (1770), do-while with --f==-1 (1850), for(;;)+break (1525, two variants). Next step: read the 0x44 field through a second pointer copy (void *r3 = arg0) and test `*(s32*)(arg0+0x44) & 2` directly to drop the r5 temp.",
   "by": "claude-haiku-5-5-2",
@@ -3291,15 +3282,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7f25abd43058cc85706684a79d764c3fbfdb7e3116ae95e54f336d05c789113b"
  },
  {
-  "function": "sub_08007688",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 225 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383554.077748,
-  "score_before": 1000,
-  "score_after": 225,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84e6cd89559fe3e86223d152b6337f7bf18f9a076424b1503188534e1b9308f8"
- },
- {
   "function": "sub_080077E8",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 225 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5127,5 +5109,23 @@
   "score_before": 225,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:61837394264fad39a45f62bcbe4dc4bd0710e5fd8ac82cdc6f711574905f9eb6"
+ },
+ {
+  "function": "sub_08007688",
+  "text": "Best score 1155 (55.5%). Control flow is right: push {r4,lr}; r4=arg0; load p=*(u16**)0x03003E1C and base=*(s32*)0x03000000; if p!=NULL val=*p+base; sub_08005644(val, *(u8*)0x03003C84); sub_08007BC0(arg0); pop/bx. Remaining diff is address materialisation: agbcc emits `movs r0,#0xc0; lsls r0,r0,#0x12` for 0x03000000 and computes addresses inline, while the target loads both addresses from literal pool (ldr [pc,#..]). Tried: order of loads, locals for base/byte pointer, volatile (vs32/vu8) reads. None changed the pool use. Linker also flags bl targets sub_08005644 / sub_08007BC0 as possibly wrong names, so check those callees (get_callers / sibling sub_08007B2C, sub_080077E8 at 1215 share this). Next step: find a way to make the addresses pool-loaded (e.g., declare the RAM addresses as named globals via rename_symbol once their names are known) rather than tuning expressions.",
+  "by": "claude-haiku-5-5-2",
+  "created_at": 1796343773.857569,
+  "score_before": 1215,
+  "score_after": 1155,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84e6cd89559fe3e86223d152b6337f7bf18f9a076424b1503188534e1b9308f8"
+ },
+ {
+  "function": "sub_08007688",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 225 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383554.077748,
+  "score_before": 1000,
+  "score_after": 225,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84e6cd89559fe3e86223d152b6337f7bf18f9a076424b1503188534e1b9308f8"
  }
 ]
