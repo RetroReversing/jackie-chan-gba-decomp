@@ -16,31 +16,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+struct RV_03005240 { s8 m0; s8 m1; s8 m2; u8 p3[0x1]; s32 m4; s8 m8; u8 p9[0x7]; s32 m10; s32 m14; u8 p18[0xc]; s32 m24; M2C_UNK * m28; };
+
 M2C_UNK sub_0800CF04(void *);                       /* extern */
 M2C_UNK sub_08018F94(s32);                          /* extern */
 M2C_UNK sub_080214BC(s32, s32, s32);                /* extern */
 extern M2C_UNK sub_0800BD7C;
 
 void sub_0800C728(void *arg0) {
-char *__repair_addr;
 
     M2C_UNK *__base_sub_0800BD7C;
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    do { do { sub_080214BC(0x03005240, 0, 0x2C);
-    M2C_FIELD((void *)0x03005240, s8 *, 0) = 0x44;
-__repair_addr = (char *)((void *)0x03005240); } while (0);
+    sub_080214BC(0x03005240, 0, 0x2C);
+    ((struct RV_03005240 *)0x03005240)->m0 = 0x44;
 
-    M2C_FIELD(__repair_addr, s8 *, 1) = 0; } while (0);
-    M2C_FIELD((void *)0x03005240, s32 *, 4) = 4;
-    M2C_FIELD((void *)0x03005240, s8 *, 2) = 0;
-    M2C_FIELD((void *)0x03005240, s8 *, 8) = 0;
-    M2C_FIELD((void *)0x03005240, s32 *, 0x24) = 0;
-    M2C_FIELD((void *)0x03005240, s32 *, 0x10) = -1;
-    M2C_FIELD((void *)0x03005240, s32 *, 0x14) = -1;
+    ((struct RV_03005240 *)0x03005240)->m1 = 0;
+    (((struct RV_03005240 *)0x03005240)->m2) = 0;
+    (((struct RV_03005240 *)0x03005240)->m8) = 0;
+    (((struct RV_03005240 *)0x03005240)->m4) = 4;
+    (((struct RV_03005240 *)0x03005240)->m24) = 0;
+    (((struct RV_03005240 *)0x03005240)->m10) = -1;
+    (((struct RV_03005240 *)0x03005240)->m14) = -1;
     __base_sub_0800BD7C = &sub_0800BD7C;
-    M2C_FIELD((void *)0x03005240, M2C_UNK **, 0x28) = __base_sub_0800BD7C;
+    (((struct RV_03005240 *)0x03005240)->m28) = __base_sub_0800BD7C;
     *(M2C_UNK32 *)0x0300531C = 0x03005240;
     sub_08018F94(0x2A);
     sub_0800CF04(arg0);
