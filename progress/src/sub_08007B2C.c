@@ -5,15 +5,23 @@ extern void sub_08007BC0(s32 a);
 extern s32 D_03000000;
 extern u8 D_03003C84;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
+extern u16 *D_03003E1C;
+
 void sub_08007B2C(s32 arg0) {
     u16 *p;
     s32 val;
 
-    p = *(u16 **)0x03003E1C;
-    val = D_03000000;
-    if ((*(u16 **)0x03003E1C) != NULL) {
-        val = *(*(u16 **)0x03003E1C) + val;
-    }
+    val = 0;
+    val = (s32)resolve_entry((u16 **)&(D_03003E1C), (u32 *)&D_03000000);
     sub_08005644((u16 *)val, D_03003C84);
     sub_08007BC0(arg0);
 }

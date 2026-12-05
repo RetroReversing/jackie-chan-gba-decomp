@@ -3309,15 +3309,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e4231285b3e58886a055f1fdcd448efca0450862b064a7e7e3285b1fd8f107c0"
  },
  {
-  "function": "sub_08007B2C",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 225 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383555.2729092,
-  "score_before": 1150,
-  "score_after": 225,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:61837394264fad39a45f62bcbe4dc4bd0710e5fd8ac82cdc6f711574905f9eb6"
- },
- {
   "function": "sub_0800EF14",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 280 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5118,5 +5109,23 @@
   "score_before": 1905,
   "score_after": 1800,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:28ee0bedde716d731ce52db33e5cc1d4ec1df760237ee162d35b816e7deb6661"
+ },
+ {
+  "function": "sub_08007B2C",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 225 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383555.2729092,
+  "score_before": 1150,
+  "score_after": 225,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:61837394264fad39a45f62bcbe4dc4bd0710e5fd8ac82cdc6f711574905f9eb6"
+ },
+ {
+  "function": "sub_08007B2C",
+  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796482186.095419,
+  "score_before": 225,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:61837394264fad39a45f62bcbe4dc4bd0710e5fd8ac82cdc6f711574905f9eb6"
  }
 ]
