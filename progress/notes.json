@@ -270,15 +270,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4394240be3634fc5c692c17ef334f13f06197a81eb32fe71bf6f86e348d47002"
  },
  {
-  "function": "sub_08018D54",
-  "text": "Profile probe: this saved C scores 1330 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338697.160466,
-  "score_before": 1545,
-  "score_after": 1330,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
- },
- {
   "function": "sub_08017AD0",
   "text": "Profile probe: this saved C scores 1085 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -3389,15 +3380,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f2e5030c9a3ce217aef567487f6d8faa4277af5c34ed1aa4d17bd5f2cb190def"
  },
  {
-  "function": "sub_08018D54",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383566.39856,
-  "score_before": 900,
-  "score_after": 435,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
- },
- {
   "function": "sub_080073F4",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4900,15 +4882,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
  },
  {
-  "function": "sub_08018D54",
-  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
-  "by": "manual-4dfd40faa3b942b6",
-  "created_at": 1796479010.729676,
-  "score_before": 435,
-  "score_after": 20,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
- },
- {
   "function": "sub_080073F4",
   "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
   "by": "manual-4dfd40faa3b942b6",
@@ -5195,6 +5168,50 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Best -O2 source tried under -O1 too: not exact. See the nullable_offset_resolve family.",
   "by": "manual-5cfb096c8bdd4a66",
   "created_at": 1796482334.276572,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_08018D54",
+  "text": "Profile probe: this saved C scores 1330 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338697.160466,
+  "score_before": 1545,
+  "score_after": 1330,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
+ },
+ {
+  "function": "sub_08018D54",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383566.39856,
+  "score_before": 900,
+  "score_after": 435,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
+ },
+ {
+  "function": "sub_08018D54",
+  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
+  "by": "manual-4dfd40faa3b942b6",
+  "created_at": 1796479010.729676,
+  "score_before": 435,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
+ },
+ {
+  "function": "sub_08018D54",
+  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
+  "by": "manual-74f6212f876b4c46",
+  "created_at": 1796482216.7191339,
+  "score_before": 20,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
+ },
+ {
+  "function": "sub_08018D54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best -O2 source tried under -O1 too: not exact. See the nullable_offset_resolve family.",
+  "by": "manual-5cfb096c8bdd4a66",
+  "created_at": 1796482335.805959,
   "score_before": 10,
   "score_after": 10
  }

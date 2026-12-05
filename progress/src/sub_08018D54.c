@@ -38,8 +38,17 @@ typedef struct {
 extern s32 D_03000000;
 
 extern u16 *D_03003E1C;
-static inline u16 *__resolve(u16 *p, u32 base) {
-    return p ? (u16 *)(*p + base) : p;
+static inline u16 *__resolve(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        u32 v = *entry;
+        if (v & 0x10000) entry = 0;
+        entry = (u16 *)(v + base);
+    }
+    return entry;
 }
 void sub_08018D54(void *arg0) {
     s32 temp_r2;
@@ -55,7 +64,7 @@ void sub_08018D54(void *arg0) {
         temp_r2 = (((Rec_sub_08018D54_arg0 *) arg0)->m1C);
         if (temp_r2 != 0) {
             
-            var_r1 = __resolve(D_03003E1C, D_03000000);
+            var_r1 = __resolve((u16 **)&D_03003E1C, (u32 *)&D_03000000);
             (((Rec_sub_08018D54_var_r1 *) var_r1)->mE8) = (s32) ((((Rec_sub_08018D54_var_r1 *) var_r1)->mE8) + temp_r2);
             sub_08003110();
         }
