@@ -3434,15 +3434,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87e80a4052fc8cfef51b1054e78e18269465307bf7e719624dd109366c4d2938"
  },
  {
-  "function": "sub_080072EC",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383570.803542,
-  "score_before": 1165,
-  "score_after": 435,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6221d41537d7d97023007c27b693c952f595431fee4aa3f931dea082df210bcf"
- },
- {
   "function": "sub_080197CC",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, constant_operand_local), score 435 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5154,5 +5145,23 @@
   "score_before": 435,
   "score_after": 20,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5f692d0314f1afbb6d3cf39acea053044471db4e72a98d4ed7a8bf2ae8fe9a5f"
+ },
+ {
+  "function": "sub_080072EC",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 435 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383570.803542,
+  "score_before": 1165,
+  "score_after": 435,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6221d41537d7d97023007c27b693c952f595431fee4aa3f931dea082df210bcf"
+ },
+ {
+  "function": "sub_080072EC",
+  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796480853.2075992,
+  "score_before": 435,
+  "score_after": 315,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6221d41537d7d97023007c27b693c952f595431fee4aa3f931dea082df210bcf"
  }
 ]

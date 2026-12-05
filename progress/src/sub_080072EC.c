@@ -24,20 +24,26 @@ extern s32 D_03000000;
 extern s32 D_0300503C;
 extern s32 D_03005044;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
+extern u16 *D_03003E1C;
+
 void sub_080072EC(s32 arg0) {
     u16 *var_r1;
     s32 *__base_D_0300503C;
     u16 *temp;
 
-    temp = *(u16 **)0x03003E1C;
-    __base_D_0300503C = &D_0300503C;
 
-    var_r1 = temp;
-    if (var_r1 != NULL) {
-        var_r1 = *var_r1 + D_03000000;
-    }
+    var_r1 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     sub_0800BD7C(var_r1);
-    { const s32 *D_0300503C_ptr = __base_D_0300503C; sub_080043F0(*D_0300503C_ptr); }
+    { const s32 *D_0300503C_ptr = &D_0300503C; sub_080043F0(*D_0300503C_ptr); }
     sub_080043F0(D_03005044);
     sub_08007BC0(arg0);
 }
