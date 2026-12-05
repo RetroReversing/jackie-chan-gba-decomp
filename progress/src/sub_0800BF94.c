@@ -22,14 +22,19 @@ extern M2C_UNK sub_0800C390;
 extern s32 D_03000000;
 
 extern u16 *D_03003E1C;
-static inline u16 *__resolve(u16 *p, u32 base) {
-    return p ? (u16 *)(*p + base) : p;
+static inline u16 *__resolve(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
 }
 void sub_0800BF94(void) {
     u16 *var_r4;
 
     
-    var_r4 = __resolve(D_03003E1C, D_03000000);
+    var_r4 = __resolve((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     sub_0800C58C(var_r4);
     M2C_FIELD(var_r4, M2C_UNK **, 0x20) = &sub_0800C390;
 }

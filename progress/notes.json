@@ -3371,15 +3371,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2edb1efb935001a9cb7b2dd98ca1976740b1f89d9a58eca1ba34e36bd5665319"
  },
  {
-  "function": "sub_0800BF94",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 425 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383563.728371,
-  "score_before": 985,
-  "score_after": 425,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1f8724a36839c44a615b0bc9a790a068e18614e6c70a3829ca24285dee480d60"
- },
- {
   "function": "sub_0800A5C8",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 430 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4954,15 +4945,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
  },
  {
-  "function": "sub_0800BF94",
-  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
-  "by": "manual-4dfd40faa3b942b6",
-  "created_at": 1796479020.943458,
-  "score_before": 425,
-  "score_after": 20,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1f8724a36839c44a615b0bc9a790a068e18614e6c70a3829ca24285dee480d60"
- },
- {
   "function": "sub_080073F4",
   "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
   "by": "manual-4dfd40faa3b942b6",
@@ -5136,5 +5118,32 @@
   "score_before": 20,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5b85fe608d823e280da79b870567ec040329aa2b3ebe1fd0c00f96117ae89ea6"
+ },
+ {
+  "function": "sub_0800BF94",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 425 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383563.728371,
+  "score_before": 985,
+  "score_after": 425,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1f8724a36839c44a615b0bc9a790a068e18614e6c70a3829ca24285dee480d60"
+ },
+ {
+  "function": "sub_0800BF94",
+  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
+  "by": "manual-4dfd40faa3b942b6",
+  "created_at": 1796479020.943458,
+  "score_before": 425,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1f8724a36839c44a615b0bc9a790a068e18614e6c70a3829ca24285dee480d60"
+ },
+ {
+  "function": "sub_0800BF94",
+  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796482186.9248471,
+  "score_before": 20,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1f8724a36839c44a615b0bc9a790a068e18614e6c70a3829ca24285dee480d60"
  }
 ]
