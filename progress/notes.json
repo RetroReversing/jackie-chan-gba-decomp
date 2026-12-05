@@ -3417,15 +3417,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:cec3ed8c73c33d797077ad396874e54b63c3e66139ab896e4ad6bf4125de2e39"
  },
  {
-  "function": "sub_08017FC0",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 610 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383576.424187,
-  "score_before": 770,
-  "score_after": 610,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3b719eb1451f7addd75c25162b3b3f68d18bc62f99ef3ee9e89760be273a7fa8"
- },
- {
   "function": "sub_08000A8C",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 625 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5308,5 +5299,31 @@
   "score_before": 425,
   "score_after": 50,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e504e7cb77f11b79556517c3c3a9ebc0e36d6c9603ea2509c52e4ccb16cc9e89"
+ },
+ {
+  "function": "sub_08017FC0",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 610 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383576.424187,
+  "score_before": 770,
+  "score_after": 610,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3b719eb1451f7addd75c25162b3b3f68d18bc62f99ef3ee9e89760be273a7fa8"
+ },
+ {
+  "function": "sub_08017FC0",
+  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796482180.416615,
+  "score_before": 610,
+  "score_after": 255,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3b719eb1451f7addd75c25162b3b3f68d18bc62f99ef3ee9e89760be273a7fa8"
+ },
+ {
+  "function": "sub_08017FC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best -O2 source tried under -O1 too: not exact. See the nullable_offset_resolve family.",
+  "by": "manual-5cfb096c8bdd4a66",
+  "created_at": 1796482338.095606,
+  "score_before": 55,
+  "score_after": 55
  }
 ]
