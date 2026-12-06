@@ -3096,15 +3096,6 @@
   "score_after": 110
  },
  {
-  "function": "sub_080086F4",
-  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
-  "by": "manual-93872359e4f44b80",
-  "created_at": 1796379059.603105,
-  "score_before": 515,
-  "score_after": 210,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4f4ecb1b7efd1ba5f4de2b5a76deb7ec0c1bd0bcbe3b28c234989b5e6b9f3dfb"
- },
- {
   "function": "sub_080105F0",
   "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
@@ -6171,5 +6162,14 @@
   "score_before": 635,
   "score_after": 275,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6784237fe93f35b1a96536f4999f58560106b9ab95b3726902be4692eea3c018"
+ },
+ {
+  "function": "sub_080086F4",
+  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
+  "by": "manual-93872359e4f44b80",
+  "created_at": 1796379059.603105,
+  "score_before": 515,
+  "score_after": 210,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4f4ecb1b7efd1ba5f4de2b5a76deb7ec0c1bd0bcbe3b28c234989b5e6b9f3dfb"
  }
 ]
