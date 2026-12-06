@@ -1,3 +1,5 @@
+extern s32 D_03000C18;
+extern s32 D_03000C1C;
 /* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -51,8 +53,10 @@ void sub_0800BEC4(void *arg0) {
     (((Rec_sub_0800BEC4_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_0800BEC4_temp_r2 *) temp_r2)->mC));
     (((Rec_sub_0800BEC4_arg0 *) arg0)->m70) = (s32) *(u16 *)0x08022688;
     (((Rec_sub_0800BEC4_arg0 *) arg0)->m28) = (u8) (0x20 | (((Rec_sub_0800BEC4_arg0 *) arg0)->m28));
-    *(s32 *)0x03000C18 = *(s32 *)0x03000C1C = 0;
+    D_03000C18 = 0;
+    D_03000C1C = 0;
     (((Rec_sub_0800BEC4_arg0 *) arg0)->m24) = &sub_0800BD7C;
     (((Rec_sub_0800BEC4_arg0 *) arg0)->m20) = &sub_08009A10;
     ((void (*)()) ((((Rec_sub_0800BEC4_arg0 *) arg0)->m20)))(arg0);
 }
+

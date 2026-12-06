@@ -2969,15 +2969,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:703e77dbd1871efcce3734ebf1297908cea45fde285e79aa408b6dd64e76234d"
  },
  {
-  "function": "sub_0800BEC4",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363675.969585,
-  "score_before": 720,
-  "score_after": 210,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c543360e547c43e9239856c59c90e44cc48629093d549ec80070d15050cc5d36"
- },
- {
   "function": "sub_0800C31C",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -6171,5 +6162,14 @@
   "score_before": 515,
   "score_after": 210,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4f4ecb1b7efd1ba5f4de2b5a76deb7ec0c1bd0bcbe3b28c234989b5e6b9f3dfb"
+ },
+ {
+  "function": "sub_0800BEC4",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363675.969585,
+  "score_before": 720,
+  "score_after": 210,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c543360e547c43e9239856c59c90e44cc48629093d549ec80070d15050cc5d36"
  }
 ]
