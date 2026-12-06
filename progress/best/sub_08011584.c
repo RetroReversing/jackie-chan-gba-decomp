@@ -25,7 +25,7 @@ typedef struct {
     char pad1C[0x4];
     void *m20;
     s32 m24;
-    u8 m28;
+    u8 m28_lo:3; u8 m28_bit3:1; u8 m28_hi:4;
     char pad29[0x5B];
     void *m84;
 } Rec_sub_08011584_arg0;
@@ -76,7 +76,7 @@ s32 sub_08011584(void *arg0, s32 arg1) {
     {
         var_r7 = (void *)(*var_r7); var_r7 = (void *)((char *)var_r7 + (s32)(D_03000000));
     }
-    (((Rec_sub_08011584_arg0 *) arg0)->m28) = (u8) (8 | (((Rec_sub_08011584_arg0 *) arg0)->m28));
+    (((Rec_sub_08011584_arg0 *) arg0)->m28_bit3) = 1;
     temp_r1 = (((Rec_sub_08011584_arg0 *) arg0)->m18);
     temp_r0 = (((Rec_sub_08011584_temp_r1 *) temp_r1)->mC);
     temp_r3 = 1 & temp_r0;

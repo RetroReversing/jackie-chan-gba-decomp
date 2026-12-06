@@ -42,8 +42,8 @@ typedef struct {
     u8 mC;
 } Rec_sub_08010FFC_temp_r1_2;
 
+struct FixedRec_030053A8 { u16 m0; u16 m2; u16 m4; u16 m6; };
 void sub_08010FFC(void *arg0) {
-char *__repair_addr;
 
     u16 carry;
     u16 temp_r5;
@@ -62,11 +62,10 @@ char *__repair_addr;
     (((Rec_sub_08010FFC_temp_r1_2 *) temp_r1_2)->m9) = 0;
     (((Rec_sub_08010FFC_temp_r1_2 *) temp_r1_2)->mB) = 0;
     (((Rec_sub_08010FFC_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0xF7 & (((Rec_sub_08010FFC_temp_r1_2 *) temp_r1_2)->mC));
-    carry = (*(u16 *)((s8 *)((void *)0x030053A8) + 0));
+    carry = ((((struct FixedRec_030053A8 *)0x030053A8)->m0));
     temp_r5 = carry;
-__repair_addr = (char *)((void *)0x030053A8);
 
-    temp_r6 = (*(u16 *)((s8 *)__repair_addr + 2));
+    temp_r6 = ((((struct FixedRec_030053A8 *)0x030053A8)->m2));
     if ((u32) temp_r5 < (u32) temp_r6) {
         var_r7 = sub_0800397C(sub_08003964(), temp_r6 - temp_r5) + temp_r5;
     } else if ((u32) temp_r6 < (u32) temp_r5) {
@@ -76,8 +75,8 @@ __repair_addr = (char *)((void *)0x030053A8);
     } else {
         var_r7 = temp_r5;
     }
-    temp_r5_2 = (*(u16 *)((s8 *)((void *)0x030053A8) + 4));
-    temp_r6_2 = (*(u16 *)((s8 *)((void *)0x030053A8) + 6));
+    temp_r5_2 = ((((struct FixedRec_030053A8 *)0x030053A8)->m4));
+    temp_r6_2 = ((((struct FixedRec_030053A8 *)0x030053A8)->m6));
     if ((u32) temp_r5_2 < (u32) temp_r6_2) {
         temp_r5 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_2) + temp_r5_2;
     } else if ((u32) temp_r6_2 < (u32) temp_r5_2) {

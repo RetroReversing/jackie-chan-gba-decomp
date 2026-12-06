@@ -19,6 +19,8 @@ extern f32 m2c_fbits;
 u32 sub_08005DEC(s32, s32, u8);                     /* extern */
 M2C_UNK sub_08007CF4(void *);                       /* extern */
 
+extern s32 D_083C46C0[][3];
+
 void sub_080093FC(void *arg0) {
     void *__repair_hdr_arg0 = arg0;
     s32 or_once_0;
@@ -28,7 +30,7 @@ void sub_080093FC(void *arg0) {
     u32 temp;
 
     if (M2C_FIELD(__repair_hdr_arg0, u8 *, 0x15) != 0) {
-        if (temp_r0 = *(s32 *)(0x083C46C0 + (M2C_FIELD(__repair_hdr_arg0, u8 *, 0xC) * 0xC)), (temp_r0 == 1)) {
+        if (temp_r0 = D_083C46C0[M2C_FIELD(__repair_hdr_arg0, u8 *, 0xC)][0], (temp_r0 == 1)) {
             goto or_body_0;
         }
         or_test_0:

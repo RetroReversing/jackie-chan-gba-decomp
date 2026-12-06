@@ -16,6 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+extern s32 D_03005050[];
+
 void sub_08007CF4(void *arg0) {
     s32 *temp_r3;
     s32 temp_r1;
@@ -23,7 +25,7 @@ void sub_08007CF4(void *arg0) {
     s32 temp;
     s8 *temp2;
 
-    temp = *(s32 *)(0x03005050 + ((M2C_FIELD(arg0, u8 *, 0x15) - 1) * 4));
+    temp = D_03005050[M2C_FIELD(arg0, u8 *, 0x15) - 1];
     temp_r3 = temp;
     temp_r1 = *temp_r3;
     temp_r1_old = temp_r1;

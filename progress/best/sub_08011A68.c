@@ -16,6 +16,7 @@ typedef struct {
 } Rec_sub_08011A68_var_r2;
 
 void sub_08011A68(void *arg0_in) {
+    s32 lit0_;
   void * arg0;
     u16 *temp_r1;
     u16 *var_r2;
@@ -32,7 +33,8 @@ void sub_08011A68(void *arg0_in) {
         (((Rec_sub_08011A68_arg0 *) arg0)->m84) = NULL;
         (((Rec_sub_08011A68_arg0 *) arg0)->m29) = (u8) (8 | (((Rec_sub_08011A68_arg0 *) arg0)->m29));
     }
-    *(s8 *)0x03005124 = 0;
-    (((Rec_sub_08011A68_arg0 *) arg0)->m20) = 0;
+    lit0_ = 0;
+    *(s8 *)0x03005124 = lit0_;
     (((Rec_sub_08011A68_arg0 *) arg0)->m0) = (u8) (4 | (((Rec_sub_08011A68_arg0 *) arg0)->m0) | 8);
+    (((Rec_sub_08011A68_arg0 *) arg0)->m20) = 0;
 }

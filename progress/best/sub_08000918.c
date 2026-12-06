@@ -20,6 +20,9 @@ void *sub_08000A8C();                               /* extern */
 M2C_UNK sub_08000AA8(s32, s32, s32);                /* extern */
 M2C_UNK sub_08000C28(s32 *, s32 *);                 /* extern */
 
+extern s32 D_03000000;
+extern u16 *D_030050D4;
+
 void sub_08000918(void) {
     s32 sp0;
     s32 sp4;
@@ -33,10 +36,10 @@ void sub_08000918(void) {
     void *temp_r2;
     u16 *temp;
 
-    temp = *(u16 **)0x030050D4;
+    temp = D_030050D4;
     var_r2 = temp;
     if (var_r2 != NULL) {
-        var_r2 = (void *)(*var_r2); var_r2 = (void *)((char *)var_r2 + (s32)(*(s32 *)0x03000000));
+        var_r2 = (void *)(*var_r2); var_r2 = (void *)((char *)var_r2 + (s32)(D_03000000));
     }
     temp_r0 = M2C_FIELD(var_r2, M2C_UNK **, 0x18);
     temp_r1 = ((M2C_FIELD(temp_r0, u16 *, 0xE) << 8) | M2C_FIELD(temp_r0, u8 *, 0xD)) + 0xFFFF8800;

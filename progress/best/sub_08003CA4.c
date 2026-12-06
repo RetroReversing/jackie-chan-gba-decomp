@@ -32,6 +32,7 @@ typedef struct {
     u8 m10;
 } Rec_sub_08003CA4_temp_r2_2;
 
+struct FixedRec_03003E30 { u8 pad0[0x5]; s8 m5; s16 m6; u8 pad8[0x1]; s8 m9; s16 mA; };
 void sub_08003CA4(u8 *arg0, s32 arg1) {
     s32 sp0;
     s32 var_r6;
@@ -83,9 +84,9 @@ void sub_08003CA4(u8 *arg0, s32 arg1) {
         } while (var_r6 < (s32) *(u16 *)0x03004BB0);
     }
     if (8 & arg1) {
-        M2C_FIELD((void *)0x03003E30, s16 *, 6) = 0;
-        M2C_FIELD((void *)0x03003E30, s8 *, 5) = 0;
-        M2C_FIELD((void *)0x03003E30, s16 *, 0xA) = 0;
-        M2C_FIELD((void *)0x03003E30, s8 *, 9) = 0;
+        (((struct FixedRec_03003E30 *)0x03003E30)->m6) = 0;
+        (((struct FixedRec_03003E30 *)0x03003E30)->m5) = 0;
+        (((struct FixedRec_03003E30 *)0x03003E30)->mA) = 0;
+        (((struct FixedRec_03003E30 *)0x03003E30)->m9) = 0;
     }
 }

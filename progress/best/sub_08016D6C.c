@@ -100,17 +100,17 @@ block_9:
             var_r0 = 8 | (((Rec_sub_08016D6C_arg0 *) arg0)->m29);
         }
     } else {
-        var_r2 = 0x24;
         var_r1 = arg0 + 0x29;
+        var_r2 = 0x24;
         var_r0 = -9 & (((Rec_sub_08016D6C_arg0 *) arg0)->m29);
     }
     *var_r1 = var_r0;
     temp_r0_2 = sub_0801BDEC(var_r2, 0x03004B20);
-    (((Rec_sub_08016D6C_arg0 *) arg0)->m18) = temp_r0_2;
     (((Rec_sub_08016D6C_temp_r0_2 *) temp_r0_2)->m8) = (u8) (((Rec_sub_08016D6C_arg0 *) arg0)->m4);
     (((Rec_sub_08016D6C_temp_r0_2 *) temp_r0_2)->m9) = 0;
     (((Rec_sub_08016D6C_temp_r0_2 *) temp_r0_2)->mB) = 0;
     (((Rec_sub_08016D6C_temp_r0_2 *) temp_r0_2)->mC) = (u8) (0xF7 & (((Rec_sub_08016D6C_temp_r0_2 *) temp_r0_2)->mC));
+    (((Rec_sub_08016D6C_arg0 *) arg0)->m18) = temp_r0_2;
     M2C_FIELD((((Rec_sub_08016D6C_arg0 *) arg0)->m18), u8 *, 9) = (u8) (((Rec_sub_08016D6C_arg0 *) arg0)->m5);
     (((Rec_sub_08016D6C_temp_r1_3 *) (((Rec_sub_08016D6C_arg0 *) arg0)->m18))->m10) = (u8) (2 | (((Rec_sub_08016D6C_temp_r1_3 *) (((Rec_sub_08016D6C_arg0 *) arg0)->m18))->m10));
     (((Rec_sub_08016D6C_arg0 *) arg0)->m48) = 0;

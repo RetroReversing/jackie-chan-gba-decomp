@@ -80,5 +80,5 @@ void sub_08010CAC(void *arg0_in) {
     (((Rec_sub_08010CAC_var_r4 *) var_r4)->m4) = (u8) (4 | (((Rec_sub_08010CAC_var_r4 *) var_r4)->m4));
     (((Rec_sub_08010CAC_arg0 *) arg0)->m24) = sub_08011B30;
     (((Rec_sub_08010CAC_arg0 *) arg0)->m20) = &sub_08009A10;
-    do { do { sub_08020D3C(arg0); } while (0); } while (0);
+    do { do { ((void (*)()) ((((Rec_sub_08010CAC_arg0 *) arg0)->m20)))(arg0); } while (0); } while (0);
 }

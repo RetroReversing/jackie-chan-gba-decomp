@@ -52,6 +52,7 @@ typedef struct {
     s8 m1;
 } Rec_sub_0801F9A4_temp_r0;
 
+struct FixedRec_03003868 { s32 m0; s32 m4; };
 void sub_0801F9A4(void *arg0) {
     s32 lit0_;
     s32 **temp_r0_2;
@@ -84,8 +85,8 @@ void sub_0801F9A4(void *arg0) {
     M2C_FIELD((temp_r0 + 1), s8 *, 0x2D) = 1;
     temp_ret = _08020F4C(0, 1, M2C_FIELD((((Rec_sub_0801F9A4_arg0 *) arg0)->m4), u16 *, 2), 0);
     temp_r1 = SECOND_REG(temp_ret);
-    M2C_FIELD((void *)0x03003868, s32 *, 0) = temp_ret;
-    M2C_FIELD((void *)0x03003868, s32 *, 4) = temp_r1;
+    (((struct FixedRec_03003868 *)0x03003868)->m0) = temp_ret;
+    (((struct FixedRec_03003868 *)0x03003868)->m4) = temp_r1;
     var_r4 = 0;
     while (var_r4 < (u32) M2C_FIELD((((Rec_sub_0801F9A4_arg0 *) arg0)->m0), u32 *, 0xC)) {
         temp_r0_2 = *(s32 *)((var_r4 * 4) + (((Rec_sub_0801F9A4_arg0 *) arg0)->m8));

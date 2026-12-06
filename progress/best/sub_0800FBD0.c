@@ -86,11 +86,11 @@ void sub_0800FBD0(void *arg0, s32 arg1, s32 arg2) {
     var_r6 = 0;
     if (!((((Rec_sub_0800FBD0_arg0 *) arg0)->m58) & 0x808) && (sub_0800397C(sub_08003964(), 0xFF) <= 0x7EU))
     {
-        (((Rec_sub_0800FBD0_arg0 *) arg0)->m28) = (u8) (0x20 | (((Rec_sub_0800FBD0_arg0 *) arg0)->m28));
+        ((struct { u8 lo_:5; u8 f_:1; u8 hi_:2; } *) &(((Rec_sub_0800FBD0_arg0 *) arg0)->m28))->f_ = 1;
     }
     else if (!((((Rec_sub_0800FBD0_arg0 *) arg0)->m58) & 0x1010))
     {
-        (((Rec_sub_0800FBD0_arg0 *) arg0)->m28) = (u8) (-0x21 & (((Rec_sub_0800FBD0_arg0 *) arg0)->m28));
+        ((struct { u8 lo_:5; u8 f_:1; u8 hi_:2; } *) &(((Rec_sub_0800FBD0_arg0 *) arg0)->m28))->f_ = 0;
     }
     else
     {
@@ -98,13 +98,13 @@ void sub_0800FBD0(void *arg0, s32 arg1, s32 arg2) {
     }
     if (!((((Rec_sub_0800FBD0_arg0 *) arg0)->m58) & 0x404) && (sub_0800397C(sub_08003964(), 0xFF) <= 0x7EU))
     {
-        (((Rec_sub_0800FBD0_arg0 *) arg0)->m28) = (u8) (8 | (((Rec_sub_0800FBD0_arg0 *) arg0)->m28));
+        ((struct { u8 lo_:3; u8 f_:1; u8 hi_:4; } *) &(((Rec_sub_0800FBD0_arg0 *) arg0)->m28))->f_ = 1;
         temp_r1 = (((Rec_sub_0800FBD0_arg0 *) arg0)->m18);
         (((Rec_sub_0800FBD0_temp_r1 *) temp_r1)->mC) = (u8) (1 | (((Rec_sub_0800FBD0_temp_r1 *) temp_r1)->mC));
     }
     else if (!((((Rec_sub_0800FBD0_arg0 *) arg0)->m58) & 0x202))
     {
-        (((Rec_sub_0800FBD0_arg0 *) arg0)->m28) = (u8) (-9 & (((Rec_sub_0800FBD0_arg0 *) arg0)->m28));
+        ((struct { u8 lo_:3; u8 f_:1; u8 hi_:4; } *) &(((Rec_sub_0800FBD0_arg0 *) arg0)->m28))->f_ = 0;
         temp_r1_2 = (((Rec_sub_0800FBD0_arg0 *) arg0)->m18);
         (((Rec_sub_0800FBD0_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0xFE & (((Rec_sub_0800FBD0_temp_r1_2 *) temp_r1_2)->mC));
     }
@@ -150,6 +150,6 @@ void sub_0800FBD0(void *arg0, s32 arg1, s32 arg2) {
     (((Rec_sub_0800FBD0_arg0 *) arg0)->m70) = arg2;
     (((Rec_sub_0800FBD0_arg0 *) arg0)->m68) = arg1;
     (((Rec_sub_0800FBD0_arg0 *) arg0)->m4) = 0x78;
-    (((Rec_sub_0800FBD0_arg0 *) arg0)->m20) = sub_0800FD2C;
+    (((Rec_sub_0800FBD0_arg0 *) arg0)->m20) = &sub_0800FD2C;
     sub_08020D3C(arg0);
 }

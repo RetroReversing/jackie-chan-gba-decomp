@@ -17,6 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_0801EBF8(void) {
+    s32 lit0_;
     s32 var_r0;
 
     *(s16 *)0x040000C6 = 0x8640;
@@ -26,8 +27,9 @@ void sub_0801EBF8(void) {
     *(s16 *)0x04000082 = 0xB04;
     var_r0 = 7;
     do {
+        lit0_ = 0;
+        *(s16 *)0x040000A0 = lit0_;
         var_r0 -= 1;
-        *(s16 *)0x040000A0 = 0;
     } while (var_r0 >= 0);
     (*(s8 *)((s8 *)((void *)0x04000089) + 0)) = 0x42;
     (*(s32 *)((s8 *)((void *)0x04000089) + 0x37)) = 0x040000A0;

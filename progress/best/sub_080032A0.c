@@ -28,6 +28,8 @@ typedef struct {
 } Rec_sub_080032A0_var_r5;
 
 void sub_080032A0(void) {
+    s32 lit0_;
+    s32 lit1_;
     u16 *var_r5;
     s32 temp_r4 ;
 
@@ -42,8 +44,10 @@ void sub_080032A0(void) {
     while (0);
     if ((u32) (sub_0801C34E(0x03004B20) << 0x18) > (u32) (((s32) (temp_r4 + 1)) << 0x18)) {
         M2C_FIELD((((Rec_sub_080032A0_var_r5 *) var_r5)->m18), u8 *, 9) = ((s32) (temp_r4 + 1));
-        (((Rec_sub_080032A0_var_r5 *) var_r5)->m3) = 0xC2;
-        (((Rec_sub_080032A0_var_r5 *) var_r5)->m4) = 1;
+        lit0_ = 1;
+        lit1_ = 0xC2;
+        (((Rec_sub_080032A0_var_r5 *) var_r5)->m3) = lit1_;
+        (((Rec_sub_080032A0_var_r5 *) var_r5)->m4) = lit0_;
         M2C_FIELD(var_r5, void (**)(), 0x24) = sub_080032A0;
         return;
     }

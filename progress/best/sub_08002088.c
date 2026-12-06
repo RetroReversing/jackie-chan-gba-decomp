@@ -20,6 +20,8 @@ extern s32 D_03000000;
 extern u8 D_03000A94;
 extern u8 D_03000A95;
 
+extern u8 D_08022320[];
+
 void sub_08002088(void) {
     u8 __repair_narrow_0;
     s16 temp_r0;
@@ -50,7 +52,7 @@ void sub_08002088(void) {
         if (var_r2 != NULL) {
             var_r2 = *var_r2 + D_03000000;
         }
-        __repair_narrow_0 = (u8) *(s32 *)(0x08022320 + D_03000A94);
+        __repair_narrow_0 = (u8) D_08022320[D_03000A94];
         M2C_FIELD(M2C_FIELD(var_r2, M2C_UNK **, 0x18), u8 *, 9) = __repair_narrow_0;
     }
 }

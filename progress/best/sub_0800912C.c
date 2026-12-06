@@ -100,7 +100,7 @@ void sub_0800912C(void *arg0) {
     temp_r2 = *(s32 *)0x03004BB4;
     (((Rec_sub_0800912C_temp_r3 *) temp_r3)->m12) = (s16) ((u32) ((temp_r2 - (((Rec_sub_0800912C_arg0 *) arg0)->m64)) - (((Rec_sub_0800912C_arg0 *) arg0)->m60)) >> 8);
     (((Rec_sub_0800912C_temp_r3 *) temp_r3)->m11) = (s8) ((temp_r2 - (((Rec_sub_0800912C_arg0 *) arg0)->m64)) - (((Rec_sub_0800912C_arg0 *) arg0)->m60));
-    (((Rec_sub_0800912C_arg0 *) arg0)->m28) = (u8) (-5 & (((Rec_sub_0800912C_arg0 *) arg0)->m28));
+    ((struct { u8 lo_:2; u8 f_:1; u8 hi_:5; } *) &(((Rec_sub_0800912C_arg0 *) arg0)->m28))->f_ = 0;
     temp_r1 = (((Rec_sub_0800912C_arg0 *) arg0)->m84);
     if (temp_r1 != NULL) {
         var_r2 = temp_r1;

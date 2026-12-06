@@ -101,7 +101,7 @@ s32 sub_08014298(void *arg0, s32 arg1) {
         }
         (((Rec_sub_08014298_arg0 *) arg0)->m24) = arg1;
         (((Rec_sub_08014298_arg0 *) arg0)->m20) = &sub_08009A10;
-        do { do { sub_08020D3C(arg0); } while (0); } while (0);
+        do { do { ((void (*)()) ((((Rec_sub_08014298_arg0 *) arg0)->m20)))(arg0); } while (0); } while (0);
         return 1;
     } } while (0);
     return 0;

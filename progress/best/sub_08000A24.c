@@ -20,6 +20,8 @@ extern u8 D_03000000;
 extern s32 D_03000A30;
 extern u8 D_03000A34;
 
+extern s32 D_03003E3C[];
+
 void sub_08000A24(u16 *arg0) {
     u16 *var_r0;
     u8 temp_r2;
@@ -29,6 +31,6 @@ void sub_08000A24(u16 *arg0) {
         var_r0 = *var_r0 + D_03000000;
     }
     temp_r2 = M2C_FIELD(M2C_FIELD(var_r0, M2C_UNK **, 0x18), u8 *, 0x23);
-    D_03000A30 = *(s32 *)(0x03003E3C + (temp_r2 * 4));
+    D_03000A30 = D_03003E3C[temp_r2];
     D_03000A34 = temp_r2;
 }

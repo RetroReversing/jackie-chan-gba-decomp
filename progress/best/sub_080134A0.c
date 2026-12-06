@@ -76,6 +76,8 @@ typedef struct {
 extern s32 D_03000000;
 extern u8 D_03005124;
 
+extern s32 D_030053C0[][3];
+
 void sub_080134A0(void *arg0) {
 char *__repair_addr;
 
@@ -143,7 +145,7 @@ __repair_addr = (char *)((((((Rec_sub_080134A0_arg0 *) arg0)->m5) * 0xC) + 0x030
         return;
     }
     temp_r1_6 = (((Rec_sub_080134A0_arg0 *) arg0)->m18); } while (0);
-    (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->m8) = (s8) (*(s32 *)(0x030053C0 + ((((Rec_sub_080134A0_arg0 *) arg0)->m5) * 0xC)) + 3);
+    (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->m8) = (s8) (D_030053C0[((Rec_sub_080134A0_arg0 *) arg0)->m5][0] + 3);
     do { (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->m9) = 0;
     (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->mB) = 0;
     (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->mC) = (u8) (0xF7 & (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->mC));

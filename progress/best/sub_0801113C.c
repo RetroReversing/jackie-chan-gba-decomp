@@ -38,8 +38,8 @@ typedef struct {
     u8 mC;
 } Rec_sub_0801113C_temp_r1;
 
+struct FixedRec_030053A8 { u8 pad0[0x2]; u16 m2; u16 m4; u16 m6; };
 void sub_0801113C(void *arg0) {
-char *__repair_addr;
 
     u16 carry;
     u16 temp_r5;
@@ -58,9 +58,8 @@ char *__repair_addr;
     carry = (void *)0x030053A8;
     carry = M2C_FIELD(carry, u16 *, 0);
     temp_r5 = carry;
-__repair_addr = (char *)((void *)0x030053A8);
 
-    temp_r6 = M2C_FIELD(__repair_addr, u16 *, 2);
+    temp_r6 = (((struct FixedRec_030053A8 *)0x030053A8)->m2);
     if ((u32) temp_r5 < (u32) temp_r6) {
         var_r7 = sub_0800397C(sub_08003964(), temp_r6 - temp_r5) + temp_r5;
     } else if ((u32) temp_r6 < (u32) temp_r5) {
@@ -70,8 +69,8 @@ __repair_addr = (char *)((void *)0x030053A8);
     } else {
         var_r7 = temp_r5;
     }
-    temp_r5_2 = M2C_FIELD((void *)0x030053A8, u16 *, 4);
-    temp_r6_2 = M2C_FIELD((void *)0x030053A8, u16 *, 6);
+    temp_r5_2 = (((struct FixedRec_030053A8 *)0x030053A8)->m4);
+    temp_r6_2 = (((struct FixedRec_030053A8 *)0x030053A8)->m6);
     if ((u32) temp_r5_2 < (u32) temp_r6_2) {
         var_r0 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_2) + temp_r5_2;
     } else if ((u32) temp_r6_2 < (u32) temp_r5_2) {

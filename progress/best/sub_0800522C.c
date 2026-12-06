@@ -20,6 +20,8 @@ typedef struct { unsigned char pad_0[8]; signed char field_8; signed char field_
 extern u8 D_03000000;
 
 void sub_0800522C(void *arg0_in, u16 arg1, u16 arg2) {
+    s32 lit0_;
+    s32 opk0_;
     s16 temp_r2;
     s32 temp_r0;
     u16 *var_r1;
@@ -42,7 +44,8 @@ void sub_0800522C(void *arg0_in, u16 arg1, u16 arg2) {
     temp_r2 = 4;
     if ((*(u8 *)((s8 *)var_r1 + 1)) == temp_r2) {
         temp_r1 = (*(s32 **)((s8 *)var_r1 + 0x18));
-        (((__repair_record_temp_r1*)temp_r1)->field_8) = 0xB;
+        lit0_ = 0xB;
+        (((__repair_record_temp_r1*)temp_r1)->field_8) = lit0_;
         (((__repair_record_temp_r1*)temp_r1)->field_9) = 0;
         (((__repair_record_temp_r1*)temp_r1)->field_B) = 0;
         (((__repair_record_temp_r1*)temp_r1)->field_C) = (u8) (0xF7 & (((__repair_record_temp_r1*)temp_r1)->field_C));
@@ -64,7 +67,7 @@ void sub_0800522C(void *arg0_in, u16 arg1, u16 arg2) {
         (*(u8 *)((s8 *)var_r1 + 0x28)) = (u8) (0x10 | (*(u8 *)((s8 *)var_r1 + 0x28)));
         (*(s32 *)((s8 *)var_r1 + 0x6C)) = (s32) temp_r2;
     } else {
-        (*(u8 *)((s8 *)var_r1 + 0x28)) = (u8) (-0x11 & (*(u8 *)((s8 *)var_r1 + 0x28)));
+        (*(u8 *)((s8 *)var_r1 + 0x28)) = (u8) (opk0_ = -0x11, opk0_ &= (*(u8 *)((s8 *)var_r1 + 0x28)));
         (*(s32 *)((s8 *)var_r1 + 0x6C)) = (s32) (0 - temp_r2);
     }
     (*(s32 *)((s8 *)var_r1 + 0x70)) = 0;

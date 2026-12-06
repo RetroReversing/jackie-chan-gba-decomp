@@ -20,6 +20,7 @@ s32 sub_08003964();                                 /* extern */
 s32 sub_0800397C(s32, s32);                         /* extern */
 extern M2C_UNK sub_080116FC;
 
+struct FixedRec_030053A8 { u16 m0; u16 m2; u16 m4; u16 m6; };
 void sub_08010F68(void *arg0) {
     s32 temp_r5;
     s32 temp_r5_2;
@@ -31,8 +32,8 @@ void sub_08010F68(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    temp_r5 = M2C_FIELD((void *)0x030053A8, u16 *, 0);
-    temp_r6 = M2C_FIELD((void *)0x030053A8, u16 *, 2);
+    temp_r5 = (((struct FixedRec_030053A8 *)0x030053A8)->m0);
+    temp_r6 = (((struct FixedRec_030053A8 *)0x030053A8)->m2);
     if ((u32) temp_r5 < (u32) temp_r6) {
         int temp;
         temp = temp_r6 - temp_r5;
@@ -42,8 +43,8 @@ void sub_08010F68(void *arg0) {
     } else {
         var_r7 = temp_r5;
     }
-    temp_r5_2 = M2C_FIELD((void *)0x030053A8, u16 *, 4);
-    temp_r6_2 = M2C_FIELD((void *)0x030053A8, u16 *, 6);
+    temp_r5_2 = (((struct FixedRec_030053A8 *)0x030053A8)->m4);
+    temp_r6_2 = (((struct FixedRec_030053A8 *)0x030053A8)->m6);
     if ((u32) temp_r5_2 < (u32) temp_r6_2) {
         var_r0 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_2) + temp_r5_2;
     } else if ((u32) temp_r6_2 < (u32) temp_r5_2) {

@@ -46,6 +46,7 @@ typedef struct {
     void *m24;
 } Rec_sub_08006DAC_arg0;
 
+struct FixedRec_03003E30 { u8 pad0[0x18]; M2C_UNK *m18; };
 void sub_08006DAC(void *arg0) {
     u8 __repair_narrow_0;
     s32 temp;
@@ -59,15 +60,15 @@ void sub_08006DAC(void *arg0) {
     temp = (((Rec_sub_08006DAC_temp *) temp)->m18);
     temp_r3 = temp;
     (((Rec_sub_08006DAC_temp_r3 *) temp_r3)->m14) = (u8) ((((Rec_sub_08006DAC_temp_r3 *) temp_r3)->m14) | 4);
-    temp_r2 = M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x18);
+    temp_r2 = (((struct FixedRec_03003E30 *)0x03003E30)->m18);
     __repair_narrow_0 = (u8) (4 | (((Rec_sub_08006DAC_temp_r2 *) temp_r2)->m18));
     (((Rec_sub_08006DAC_temp_r2 *) temp_r2)->m18) = __repair_narrow_0;
-    temp_r2_2 = M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x18);
+    temp_r2_2 = (((struct FixedRec_03003E30 *)0x03003E30)->m18);
     (((Rec_sub_08006DAC_temp_r2_2 *) temp_r2_2)->m14) = (u8) ((((Rec_sub_08006DAC_temp_r2_2 *) temp_r2_2)->m14) | 2);
-    temp_r2_3 = M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x18);
+    temp_r2_3 = (((struct FixedRec_03003E30 *)0x03003E30)->m18);
     (((Rec_sub_08006DAC_temp_r2_3 *) temp_r2_3)->m18) = (u8) ((((Rec_sub_08006DAC_temp_r2_3 *) temp_r2_3)->m18) | 2);
-    M2C_FIELD(M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x18), s16 *, 0x1C) = 0x50;
-    M2C_FIELD(M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x18), s16 *, 0x1E) = 0x40;
+    M2C_FIELD((((struct FixedRec_03003E30 *)0x03003E30)->m18), s16 *, 0x1C) = 0x50;
+    M2C_FIELD((((struct FixedRec_03003E30 *)0x03003E30)->m18), s16 *, 0x1E) = 0x40;
     *(M2C_UNK **)0x03000B48 = &sub_080079E0;
     *(s32 *)0x03000B4C = 2;
     (((Rec_sub_08006DAC_arg0 *) arg0)->m24) = &sub_080079C8;

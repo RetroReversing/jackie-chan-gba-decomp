@@ -16,21 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+struct FixedRec_030031A0 { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; s32 m14; s32 m18; u8 pad1C[0x18]; s32 m34; u8 pad38[0x8]; s32 m40; };
 void sub_0801BA28(void) {
-char *__repair_addr;
 
-__repair_addr = (char *)((void *)0x030031A0);
 
-    M2C_FIELD(__repair_addr, s32 *, 0x40) = 1;
-    M2C_FIELD((void *)0x030031A0, s32 *, 0x34) = 0;
-    M2C_FIELD((void *)0x030031A0, s32 *, 0xC) = 0;
-    M2C_FIELD((void *)0x030031A0, s32 *, 0x10) = 0;
-    M2C_FIELD((void *)0x030031A0, s32 *, 0x14) = 0;
-    M2C_FIELD((void *)0x030031A0, s32 *, 0x18) = 0;
+    (((struct FixedRec_030031A0 *)0x030031A0)->m40) = 1;
+    (((struct FixedRec_030031A0 *)0x030031A0)->m34) = 0;
+    (((struct FixedRec_030031A0 *)0x030031A0)->mC) = 0;
+    (((struct FixedRec_030031A0 *)0x030031A0)->m10) = 0;
+    (((struct FixedRec_030031A0 *)0x030031A0)->m14) = 0;
+    (((struct FixedRec_030031A0 *)0x030031A0)->m18) = 0;
     *(s32 *)0x030031F4 = 0;
     *(s32 *)0x030031F0 = 0;
-    M2C_FIELD((void *)0x030031A0, s32 *, 0) = 0x28;
-    M2C_FIELD((void *)0x030031A0, s32 *, 8) = 0;
-    M2C_FIELD((void *)0x030031A0, s32 *, 4) = 0x32;
+    (((struct FixedRec_030031A0 *)0x030031A0)->m0) = 0x28;
+    (((struct FixedRec_030031A0 *)0x030031A0)->m4) = 0x32;
+    (((struct FixedRec_030031A0 *)0x030031A0)->m8) = 0;
     *(s32 *)0x030031EC = 0;
 }

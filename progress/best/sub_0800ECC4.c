@@ -21,6 +21,10 @@ s32 sub_08001E4C();                             /* extern */
 extern u32 D_03003E14;
 extern u8 D_03003E80;
 
+extern u8 D_03003CA4[];
+
+extern u8 D_03003C90[];
+
 void sub_0800ECC4(void) {
     u8 dead_count_0 = 0;
     u8 dead_count_1 = 0;
@@ -41,7 +45,7 @@ void sub_0800ECC4(void) {
 
     if (((u32) D_03003E80) <= 0xDU) {
         
-        if ((u32) *(s32 *)(0x03003CA4 + (D_03003E80 * 0x18)) <= (u32) D_03003E14) {
+        if ((u32) *(s32 *)(D_03003CA4 + (D_03003E80 * 0x18)) <= (u32) D_03003E14) {
             var_r1 = -1;
         } else { var_r1=0; }
         temp_r0 = var_r1;
@@ -66,7 +70,7 @@ void sub_0800ECC4(void) {
                 temp_r2 = (var_r3_2 * 8) + (D_03003E80 * 0x18);
                 temp_r3 = var_r3_2 - 1;
                 temp_r0_2 = (temp_r3 * 8) + (D_03003E80 * 0x18);
-                *(s32 *)(0x03003C90 + (s32) temp_r2) = (s32) *(s32 *)(0x03003C90 + (s32) temp_r0_2);
+                *(s32 *)(D_03003C90 + (s32) temp_r2) = (s32) *(s32 *)(D_03003C90 + (s32) temp_r0_2);
                 (*(s32 *)((s8 *)(temp_r2 + 0x03003C90) + 4)) = (s32) (*(s32 *)((s8 *)(temp_r0_2 + 0x03003C90) + 4));
                 var_r3_2 = temp_r3;
                 dead_count_0++;
@@ -78,7 +82,7 @@ void sub_0800ECC4(void) {
         *(s32 *)(0x03003C94 + (s32) ((D_03003E80 * 0x18) + temp_r0_copy)) = (u32) D_03003E14;
         var_r2 = NULL;
         do {
-            *(s32 *)(0x03003C90 + (s32) (var_r2 + (temp_r0 + (D_03003E80 * 0x18)))) = (u8) *(s32 *)(0x03003E18 + (s32) var_r2);
+            *(s32 *)(D_03003C90 + (s32) (var_r2 + (temp_r0 + (D_03003E80 * 0x18)))) = (u8) *(s32 *)(0x03003E18 + (s32) var_r2);
             var_r2 = (void *) (u8) (var_r2 + 1);
         } while ((u32) var_r2 <= 2U);
         sub_08001E4C();

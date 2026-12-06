@@ -38,6 +38,7 @@ typedef struct {
 } Rec_sub_0801A55C_temp_r1;
 
 void sub_0801A55C(const void *arg0) {
+    s32 opk0_;
 char *__repair_addr;
 
     void *temp_r1;
@@ -45,11 +46,11 @@ char *__repair_addr;
     (((Rec_sub_0801A55C_arg0 *) arg0)->m2B) = 0xF;
 __repair_addr = (char *)((((Rec_sub_0801A55C_arg0 *) arg0)->m18));
 
-    (((Rec_sub_0801A55C_arg0 *) arg0)->m28) = (u8) ((-9 & (((Rec_sub_0801A55C_arg0 *) arg0)->m28)) | ((1 & M2C_FIELD(__repair_addr, u8 *, 0xC)) * 8));
+    (((Rec_sub_0801A55C_arg0 *) arg0)->m28) = (u8) ((opk0_ = -9, opk0_ &= (((Rec_sub_0801A55C_arg0 *) arg0)->m28)) | ((1 & M2C_FIELD(__repair_addr, u8 *, 0xC)) * 8));
     do { temp_r1 = (((Rec_sub_0801A55C_arg0 *) arg0)->m18);
     (((Rec_sub_0801A55C_temp_r1 *) temp_r1)->m8) = 0xF;
     (((Rec_sub_0801A55C_temp_r1 *) temp_r1)->m9) = 0; } while (0);
     (((Rec_sub_0801A55C_temp_r1 *) temp_r1)->mB) = 0;
     (((Rec_sub_0801A55C_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_0801A55C_temp_r1 *) temp_r1)->mC));
-    (((Rec_sub_0801A55C_arg0 *) arg0)->m20) = sub_0801A988;
+    (((Rec_sub_0801A55C_arg0 *) arg0)->m20) = &sub_0801A988;
 }

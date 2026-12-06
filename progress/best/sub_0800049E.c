@@ -51,8 +51,8 @@ loop_3:
             goto loop_3;
         }
         (s8 *)var_r6 += (((u16) M2C_FIELD(arg0, u16 *, 0x1C) >> 3) - temp_r5) * 2;
-        var_r1 = (var_r1 + M2C_FIELD(arg0, u16 *, 0x1A)) - M2C_FIELD(arg0, u16 *, 8);
         var_r4 += 1;
+        var_r1 = (var_r1 + M2C_FIELD(arg0, u16 *, 0x1A)) - M2C_FIELD(arg0, u16 *, 8);
         goto loop_1;
     }
 }

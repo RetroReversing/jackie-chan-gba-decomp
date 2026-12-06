@@ -23,6 +23,9 @@ extern u8 D_03003DE2;
 extern u8 D_03003E10;
 extern u8 D_03003E80;
 
+extern u8 D_03003DE3[];
+extern u8 D_03003E18[];
+
 s32 sub_080088EC(void *arg0) {
     s32 var_r6;
     u8 temp_r1;
@@ -39,8 +42,8 @@ s32 sub_080088EC(void *arg0) {
         var_r2 = NULL;
         do {
             s32 temp2;
-            do { temp2 = *(s32 *)(0x03003DE3 + (s32) var_r2); } while (0);
-            *(s32 *)(0x03003E18 + (s32) var_r2) = (u8) temp2;
+            do { temp2 = *(s32 *)(D_03003DE3 + (s32) var_r2); } while (0);
+            *(s32 *)(D_03003E18 + (s32) var_r2) = (u8) temp2;
             var_r2 = (void *) (u8) (var_r2 + 1);
         } while ((u32) var_r2 <= 2U);
         M2C_FIELD(arg0, s16 *, 0x1C) = 2;

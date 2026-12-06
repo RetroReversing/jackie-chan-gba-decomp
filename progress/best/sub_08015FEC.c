@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
 s32 sub_08009A64(void *);                       /* extern */
-s32 sub_08016444(void *, s32 *);            /* extern */
+s32 sub_08016444(void *, s32 *, s32);            /* extern */
 s32 sub_080164BC(void *);                       /* extern */
 extern s32 sub_080160E8;
 extern s32 sub_08016188;
 
-void sub_08015FEC(void *arg0) {
+void sub_08015FEC(void *arg0, s32 arg1, s32 arg2) {
     void *__repair_hdr_arg0 = arg0;
     s32 temp_r0_3;
     s32 temp_r1;
@@ -55,10 +55,10 @@ block_11:
     temp_r0_2 = (*(u8 *)((s8 *)__repair_hdr_arg0 + 4)) - 1;
     (*(u8 *)((s8 *)__repair_hdr_arg0 + 4)) = temp_r0_2;
     if (((temp_r0_2 << 0x18) == 0)) {
-        sub_08016444(arg0, &sub_080160E8);
+        sub_08016444(arg0, &sub_080160E8, arg2);
         return;
     } else if ((((*(u32 *)((s8 *)__repair_hdr_arg0 + 0x68)) == 0) && ((*(s32 *)((s8 *)__repair_hdr_arg0 + 0x6C)) == 0) && ((*(u32 *)((s8 *)__repair_hdr_arg0 + 0x70)) == 0))) {
-        sub_08016444(arg0, &sub_080160E8);
+        sub_08016444(arg0, &sub_080160E8, arg2);
         return;
     }
     if (!((*(s32 *)((s8 *)__repair_hdr_arg0 + 0x58)) & 1)) {
@@ -75,6 +75,6 @@ block_11:
         }
     } else {
         sub_08009A64(arg0);
-        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = sub_08016188;
+        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = &sub_08016188;
     }
 }

@@ -40,8 +40,8 @@ s32 sub_0800A1C8(void *arg0, s32 arg1) {
     temp_r0 = ((u16) M2C_FIELD(*(s32 *)(arg1 + 0xC + (M2C_FIELD(arg0, s32 *, 8) * 4)), u16 *, 0x16) >> 5) - 1;
     if (temp_r0 > 0) {
         var_r5 = temp_r0;
-        temp_r3 = M2C_FIELD(arg0, s32 *, 8);
         temp_r2 = arg1 + 0xC;
+        temp_r3 = M2C_FIELD(arg0, s32 *, 8);
         temp_r1 = (((struct __rows_temp_r2_4 *)temp_r2)->e[temp_r3].m0);
     } else {
         /*__repair_loop_weight*/do { var_r5 = 0; } while (0);

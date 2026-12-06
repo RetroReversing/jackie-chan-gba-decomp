@@ -16,16 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080044F4(void *);                       /* extern */
+M2C_UNK sub_080044F4(void *, s32);                       /* extern */
 
-void sub_08007010(void *arg0) {
+extern s32 D_03000B40;
+extern s32 D_03000B44;
+extern s32 D_03000B48;
+extern s32 D_03005040;
+
+void sub_08007010(void *arg0, s32 arg1) {
     s32 *var_r2;
     u32 var_r1;
 
-    *(s32 *)0x03000B40 = 0;
-    *(s32 *)0x03000B44 = 0;
-    *(s32 *)0x03000B48 = 0;
-    sub_080044F4(arg0);
+    D_03000B40 = 0;
+    D_03000B44 = 0;
+    D_03000B48 = 0;
+    sub_080044F4(arg0, arg1);
     var_r1 = 0;
     var_r2 = arg0 + 0x28;
     do {
@@ -33,6 +38,6 @@ void sub_08007010(void *arg0) {
         var_r2 += 4;
         var_r1 += 1;
     } while (var_r1 <= 0xFFU);
-    *(s32 *)0x03005040 = M2C_FIELD(arg0, s32 *, 0x10);
+    D_03005040 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, u8 *, 0x43C) = (u8) (-2 & M2C_FIELD(arg0, u8 *, 0x43C));
 }

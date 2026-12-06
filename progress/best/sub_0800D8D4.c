@@ -85,7 +85,10 @@ typedef struct {
     u8 mC;
 } Rec_sub_0800D8D4_temp_r1_7;
 
+extern s32 D_03000000;
+
 void sub_0800D8D4(void *arg0) {
+    s32 opk0_;
     s8 *var_r1_2;
     s8 var_r0;
     u16 *var_r12;
@@ -105,7 +108,7 @@ void sub_0800D8D4(void *arg0) {
     var_r1 = (((Rec_sub_0800D8D4_arg0 *) arg0)->m84);
     if (var_r1 != NULL) {
         if (var_r1 != NULL) {
-            temp2 = (void *) *(s32 *)0x03000000;
+            temp2 = (void *) D_03000000;
             temp_r1_1 = temp2; temp = *var_r1 + (u32) temp_r1_1;
             var_r1 = temp;
         }
@@ -147,7 +150,7 @@ void sub_0800D8D4(void *arg0) {
             temp_r1_5 = (((Rec_sub_0800D8D4_var_r12 *) var_r12)->m18);
             (((Rec_sub_0800D8D4_temp_r1_5 *) temp_r1_5)->mC) = (u8) (0xFE & (((Rec_sub_0800D8D4_temp_r1_5 *) temp_r1_5)->mC));
             var_r1_2 = var_r12 + 0x14;
-            *var_r1_2 = (-9 & (((Rec_sub_0800D8D4_var_r12 *) var_r12)->m28));
+            *var_r1_2 = (opk0_ = -9, opk0_ &= (((Rec_sub_0800D8D4_var_r12 *) var_r12)->m28));
         } else {
             goto block_16;
         }

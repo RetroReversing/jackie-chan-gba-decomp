@@ -51,7 +51,7 @@ typedef struct {
     void *m18;
     char pad1C[0xC];
     u8 m28;
-    u8 m29;
+    u8 m29_bit0:1; u8 m29_hi:7;
 } Rec_sub_0800BD7C_var_r4;
 typedef struct {
     char pad0[0x8];
@@ -171,7 +171,7 @@ block_15:
             var_r0_2 = -9 & (((Rec_sub_0800BD7C_var_r4 *) var_r4)->m28);
         }
         *var_r1_2 = var_r0_2;
-        (((Rec_sub_0800BD7C_var_r4 *) var_r4)->m29) = (u8) (-2 & (((Rec_sub_0800BD7C_var_r4 *) var_r4)->m29));
+        (((Rec_sub_0800BD7C_var_r4 *) var_r4)->m29_bit0) = 0;
     }
     (((Rec_sub_0800BD7C_arg0 *) arg0)->m20) = &sub_0800B9D0;
 }

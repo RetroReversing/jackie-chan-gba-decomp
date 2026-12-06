@@ -17,6 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_0801C442(void) {
+    s32 lit0_;
     struct {
     } __repair_frame;
     s32 temp;
@@ -28,6 +29,7 @@ char *__repair_addr;
     do {
 __repair_addr = (char *)((void *)0x040000B0);
 
+    lit0_ = 0x81000044;
     (*(s32 *)((s8 *)__repair_addr + 0x28)) = (s32) (saved_reg_r4 + 0x24);
-    (*(s32 *)((s8 *)((void *)0x040000B0) + 0x2C)) = 0x81000044; } while (0);
+    (*(s32 *)((s8 *)((void *)0x040000B0) + 0x2C)) = lit0_; } while (0);
 }

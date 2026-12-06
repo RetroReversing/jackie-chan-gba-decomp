@@ -20,12 +20,14 @@ s32 sub_08003964();                                 /* extern */
 u32 sub_0800397C(s32, s32);                         /* extern */
 M2C_UNK sub_0800950C(s32, u32, u32, u32);           /* extern */
 
+extern u8 D_08022B8C[];
+
 void sub_08011A04(void *arg0) {
     s32 opk0_;
     u8 temp_r0;
     int temp;
 
-    if (sub_0800397C(sub_08003964(), 0xFF) < (u32) *(s32 *)(0x08022B8C + *(u8 *)0x03003C88)) {
+    if (sub_0800397C(sub_08003964(), 0xFF) < (u32) D_08022B8C[*(u8 *)0x03003C88]) {
         sub_0800950C(0x2A, (u32) (M2C_FIELD(arg0, s32 *, 0x5C) << 8) >> 0x10, (u32) (M2C_FIELD(arg0, s32 *, 0x60) << 8) >> 0x10, (u32) (M2C_FIELD(arg0, s32 *, 0x64) << 8) >> 0x10);
     }
     temp_r0 = *(u8 *)0x03005124;

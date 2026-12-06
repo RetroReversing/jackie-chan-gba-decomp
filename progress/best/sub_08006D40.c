@@ -20,22 +20,23 @@ extern M2C_UNK sub_0800727C;
 extern M2C_UNK sub_080078F8;
 extern M2C_UNK sub_08007910;
 
+struct FixedRec_03003E30 { u8 pad0[0x14]; M2C_UNK *m14; M2C_UNK *m18; };
 void sub_08006D40(void *arg0) {
     void *temp_r1;
     void *temp_r2;
     void *temp_r2_2;
     void *temp_r3;
 
-    do { temp_r2 = M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x14);
+    do { temp_r2 = (((struct FixedRec_03003E30 *)0x03003E30)->m14);
     M2C_FIELD(temp_r2, u8 *, 0x14) = (u8) (M2C_FIELD(temp_r2, u8 *, 0x14) | 4);
-    temp_r2_2 = M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x18);
+    temp_r2_2 = (((struct FixedRec_03003E30 *)0x03003E30)->m18);
     M2C_FIELD(temp_r2_2, u8 *, 0x14) = (u8) (M2C_FIELD(temp_r2_2, u8 *, 0x14) | 4);
-    temp_r3 = M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x14);
+    temp_r3 = (((struct FixedRec_03003E30 *)0x03003E30)->m14);
     M2C_FIELD(temp_r3, u8 *, 0x14) = (u8) (0xFD & M2C_FIELD(temp_r3, u8 *, 0x14));
-    temp_r1 = M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x18);
+    temp_r1 = (((struct FixedRec_03003E30 *)0x03003E30)->m18);
     M2C_FIELD(temp_r1, u8 *, 0x14) = (u8) (0xFD & M2C_FIELD(temp_r1, u8 *, 0x14));
-    M2C_FIELD(M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x14), s16 *, 0x1C) = 0x800; } while (0);
-    M2C_FIELD(M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x18), s16 *, 0x1C) = 4;
+    M2C_FIELD((((struct FixedRec_03003E30 *)0x03003E30)->m14), s16 *, 0x1C) = 0x800; } while (0);
+    M2C_FIELD((((struct FixedRec_03003E30 *)0x03003E30)->m18), s16 *, 0x1C) = 4;
     *(M2C_UNK **)0x03000B48 = &sub_08007910;
     *(s32 *)0x03000B4C = 2;
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_080078F8;

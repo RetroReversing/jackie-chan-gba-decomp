@@ -30,9 +30,11 @@ typedef struct {
     s32 m20;
 } Rec_sub_08017C80_arg0;
 
-void sub_08017C80(void *arg0, f32 unused_parameter, void *arg1) {
+extern u8 D_083C52B8[];
+
+void sub_08017C80(void *arg0, void *arg1) {
     if (((((Rec_sub_08017C80_arg1 *) arg1)->m1) == 3) && (((((Rec_sub_08017C80_arg1 *) arg1)->mD8) << 0x1F) == 0)) {
-        sub_0800530C(arg1, arg0, *(s32 *)(0x083C52B8 + *(u8 *)0x03003C88));
+        sub_0800530C(arg1, arg0, *(s32 *)(D_083C52B8 + *(u8 *)0x03003C88));
     }
     (((Rec_sub_08017C80_arg0 *) arg0)->m20) = 0;
     (((Rec_sub_08017C80_arg0 *) arg0)->m0) = (u8) (4 | (((Rec_sub_08017C80_arg0 *) arg0)->m0) | 8);

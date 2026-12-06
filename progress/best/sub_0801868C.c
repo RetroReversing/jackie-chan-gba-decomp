@@ -37,6 +37,8 @@ typedef struct {
     u8 mC;
 } Rec_sub_0801868C_temp_r1;
 
+extern u8 D_083C52CF[];
+
 void sub_0801868C(void *arg0) {
     void *temp_r1;
 
@@ -47,5 +49,5 @@ void sub_0801868C(void *arg0) {
     (((Rec_sub_0801868C_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_0801868C_temp_r1 *) temp_r1)->mC));
     (((Rec_sub_0801868C_arg0 *) arg0)->m29) = (u8) (4 | (((Rec_sub_0801868C_arg0 *) arg0)->m29));
     (((Rec_sub_0801868C_arg0 *) arg0)->m20) = &sub_080186D0;
-    (((Rec_sub_0801868C_arg0 *) arg0)->m122) = (s16) *(s32 *)(0x083C52CF + *(u8 *)0x03003C88);
+    (((Rec_sub_0801868C_arg0 *) arg0)->m122) = (s16) *(s32 *)(D_083C52CF + *(u8 *)0x03003C88);
 }

@@ -30,8 +30,8 @@ void sub_0800A680(void *arg0) {
         lit_FF += 1;
     } while ((u32) lit_FF <= 0xFFU); } while (0);
     M2C_FIELD(arg0, s8 *, 0x60C) = 0;
-    lit_FF = 0xFF;
     var_r2_2 = 0;
+    lit_FF = 0xFF;
     do {
         temp_r1 = arg0 + 0x50C + var_r2_2;
         *temp_r1 |= lit_FF;

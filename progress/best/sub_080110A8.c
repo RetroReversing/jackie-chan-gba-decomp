@@ -22,6 +22,8 @@ s32 sub_08020D3C(void *);                       /* extern */
 extern s32 sub_08009A10;
 extern s32 sub_0801113C;
 
+extern s32 D_03005370[][3];
+
 void sub_080110A8(void *arg0_in) {
   void * arg0;
     void *__repair_hdr_arg0 = arg0_in;
@@ -29,12 +31,12 @@ void sub_080110A8(void *arg0_in) {
     void *temp_r1;
     void *temp_r1_2;
 
-    (*(s32 *)((s8 *)__repair_hdr_arg0 + 0x68)) = 0;
+    arg0 = arg0_in;
+  (*(s32 *)((s8 *)__repair_hdr_arg0 + 0x68)) = 0;
   (*(s32 *)((s8 *)__repair_hdr_arg0 + 0x6C)) = 0;
-  arg0 = arg0_in;
     arg0_in = 0;
     (*(s32 *)((s8 *)__repair_hdr_arg0 + 0x70)) = 0;
-    sub_0801BE48(0x03004B20, (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x18)), *(s32 *)(0x03005370 + ((0x7F & (*(u8 *)((s8 *)__repair_hdr_arg0 + 5))) * 0xC)));
+    sub_0801BE48(0x03004B20, (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x18)), D_03005370[0x7F & (*(u8 *)((s8 *)__repair_hdr_arg0 + 5))][0]);
     temp_r1 = (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x18));
     (*(s8 *)((s8 *)temp_r1 + 8)) = 0x10;
     (*(s8 *)((s8 *)temp_r1 + 9)) = 0;

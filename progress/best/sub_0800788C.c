@@ -20,6 +20,7 @@ void *sub_0801BDEC(s32, s32);                       /* extern */
 extern M2C_UNK sub_0800783C;
 extern M2C_UNK sub_08007884;
 
+struct FixedRec_03003E30 { u8 pad0[0x14]; M2C_UNK *m14; };
 void sub_0800788C(void *arg0) {
     s32 temp;
     int temp2;
@@ -28,7 +29,7 @@ void sub_0800788C(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x3C) = &sub_08007884;
     M2C_FIELD(arg0, M2C_UNK **, 0x40) = &sub_08007884;
     M2C_FIELD(arg0, M2C_UNK **, 0x18) = sub_0801BDEC(0x73, 0x03004B20);
-    temp = (s32) M2C_FIELD(M2C_FIELD((void *)0x03003E30, M2C_UNK **, 0x14), u16 *, 0x1C);
+    temp = (s32) M2C_FIELD((((struct FixedRec_03003E30 *)0x03003E30)->m14), u16 *, 0x1C);
     M2C_FIELD(arg0, s32 *, 0x68) = temp;
     temp2 = (8 | M2C_FIELD(arg0, u8 *, 0x28)) & ~2;
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) temp2;

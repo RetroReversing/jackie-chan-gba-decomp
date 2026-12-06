@@ -24,7 +24,10 @@ M2C_UNK sub_0801ADC0(u8, u8, u8);                   /* extern */
 M2C_UNK sub_0801AE8C(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
+extern s32 D_03004BC0[];
+
 void sub_0801B410(void) {
+    s32 opk0_;
     s32 temp_r4;
     s32 var_r8;
     u16 temp_r1;
@@ -88,12 +91,12 @@ block_10:
         goto loop_1;
     }
     if (1 & temp_r1) {
-        temp_r4 = *(s32 *)(0x03004BC0 + (var_r5 * 4));
+        temp_r4 = D_03004BC0[var_r5];
         sub_0801AD20();
         sub_0801AE8C(temp_r4);
         goto block_15;
     }
-    if (!(2 & temp_r1)) {
+    if (!(opk0_ = 2, opk0_ &= temp_r1)) {
         goto block_15;
     }
     sub_0801AD20();

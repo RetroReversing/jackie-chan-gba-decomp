@@ -27,6 +27,8 @@ typedef struct {
 } Rec_sub_08018054_temp_r1_2;
 
 void sub_08018054(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 opk1_;
+    s32 opk0_;
     s32 temp_r0_2;
     s32 temp_r2;
     s32 var_r2;
@@ -44,8 +46,8 @@ void sub_08018054(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *temp_r1_2;
 
     var_r3 = arg3;
-    var_r5 = arg1;
     var_r6 = arg2;
+    var_r5 = arg1;
     temp_r0 = (u16) arg4;
     temp_r2 = (((Rec_sub_08018054_arg0 *) arg0)->m5C);
     temp_r0_2 = (((Rec_sub_08018054_arg0 *) arg0)->m64);
@@ -82,7 +84,7 @@ void sub_08018054(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 } else {
         var_r6_2 = var_r6 - ((((Rec_sub_08018054_arg0 *) arg0)->m60));
-        var_r0_2 = 0x10 | *var_r1;
+        var_r0_2 = (opk0_ = 0x10, opk0_ |= *var_r1);
     }
     *var_r1 = var_r0_2;
     if (var_r3 < temp_r0_2) {
@@ -92,7 +94,7 @@ void sub_08018054(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 } else {
         var_r5_2 = var_r3 - temp_r0_2;
-        var_r0_3 = 0x20 | *var_r1;
+        var_r0_3 = (opk1_ = 0x20, opk1_ |= *var_r1);
     }
     *var_r1 = var_r0_3;
     (((Rec_sub_08018054_arg0 *) arg0)->m68) = sub_08021324(var_r2, temp_r0);

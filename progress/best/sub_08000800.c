@@ -20,6 +20,9 @@ M2C_UNK sub_08000AA8(s32, s32, s32);                /* extern */
 M2C_UNK sub_08000C28(s32 *, s32 *);                 /* extern */
 
 void sub_08000800(void) {
+    s32 opk1_;
+    s32 opk0_;
+    s32 lit0_;
     s32 var_r3;
     u16 temp_r2;
     u16 temp;
@@ -31,11 +34,11 @@ void sub_08000800(void) {
     if (1 & temp_r2) {
         var_r3 = 0x400;
     }
-    if (0x20 & temp_r2) {
+    if (opk1_ = 0x20, opk1_ &= temp_r2) {
         upd1 = *(s32 *)0x03000A24;
         upd1 -= var_r3;
         *(s32 *)0x03000A24 = upd1;
-    } else if (0x10 & temp_r2) {
+    } else if (opk0_ = 0x10, opk0_ &= temp_r2) {
         *(s32 *)0x03000A24 = (s32) (*(s32 *)0x03000A24 + var_r3);
     }
     if (0x40 & (*(u16 *)0x03004FD4)) {
@@ -45,6 +48,7 @@ void sub_08000800(void) {
     }
     sub_08000C28((s32 *)0x03000A24, (s32 *)0x03000A28);
     sub_08000AA8(*(s32 *)0x03000A24, *(s32 *)0x03000A28, 4);
-    *(u16 *)0x03004FD4 = 0U;
+    lit0_ = 0U;
+    *(u16 *)0x03004FD4 = lit0_;
     *(s16 *)0x03004FD0 = 0;
 }

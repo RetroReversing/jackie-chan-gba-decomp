@@ -19,6 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_080095F0(void *);                       /* extern */
 M2C_UNK sub_0800A4AC(void *, s32);                  /* extern */
 
+struct FixedRec_03005130 { u8 pad0[0x4]; s32 m4; };
 void sub_08009570(void *arg0) {
     s32 temp_r0;
     s32 temp_r3;
@@ -32,7 +33,7 @@ void sub_08009570(void *arg0) {
     var_r2 = 0;
     temp_r1 = *(u8 *)0x03005128;
     if ((u32) temp_r1 > 0U) {
-        if (M2C_FIELD((void *)0x03005130, s32 *, 4) != temp_r3) {
+        if ((((struct FixedRec_03005130 *)0x03005130)->m4) != temp_r3) {
             while (1) {
                 var_r2 += 1;
                 if ((u32) var_r2 < (u32) temp_r1) {

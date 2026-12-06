@@ -24,6 +24,7 @@ extern M2C_UNK sub_0801440C;
 extern M2C_UNK sub_08014954;
 extern M2C_UNK sub_0801498C;
 
+struct FixedRec_03004FF8 { u8 pad0[0x1]; u8 m1; };
 void sub_08013920(void *arg0) {
     u16 *var_r6;
     void *temp_r1;
@@ -47,7 +48,7 @@ void sub_08013920(void *arg0) {
     sub_08018F94(0x22);
     if ((s32) (M2C_FIELD(arg0, u8 *, 0x29) << 0x1B) < 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0x90) = &sub_08014954;
-        sub_08004F10(var_r6, var_r6, arg0, M2C_FIELD((void *)0x03004FF8, u8 *, 1), 6);
+        sub_08004F10(var_r6, var_r6, arg0, (((struct FixedRec_03004FF8 *)0x03004FF8)->m1), 6);
         M2C_FIELD(arg0, u8 *, 0x29) = (u8) (-0x11 & M2C_FIELD(arg0, u8 *, 0x29));
     }
     if (M2C_FIELD(arg0, u8 *, 0x2C) == 0) {

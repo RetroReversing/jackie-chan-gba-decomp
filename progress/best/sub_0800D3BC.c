@@ -63,8 +63,8 @@ s32 sub_0800D3BC(void *arg0) {
             temp_r6 = M2C_FIELD(var_r4, u32 *, 0x5C);
         
         ret = 0 - M2C_FIELD(temp_r2, u8 *, 1);}
-        temp_r7 = M2C_FIELD(var_r4, u32 *, 0x60);
         temp_r3 = M2C_FIELD(var_r4, u32 *, 0x64);
+        temp_r7 = M2C_FIELD(var_r4, u32 *, 0x60);
         M2C_FIELD(var_r4, u32 *, 0x5C) = (u32) (M2C_FIELD(arg0, s32 *, 0x5C) + (s16) (ret << 8));
         M2C_FIELD(var_r4, u32 *, 0x60) = (u32) (M2C_FIELD(arg0, s32 *, 0x60) + (s16) ((0 - M2C_FIELD(temp_r2, u8 *, 2)) << 8));
         temp_r0_2 = M2C_FIELD(arg0, u32 *, 0x64);

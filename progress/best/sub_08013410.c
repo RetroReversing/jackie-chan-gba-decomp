@@ -27,7 +27,7 @@ typedef struct {
     char pad1C[0x4];
     void *m20;
     char pad24[0x5];
-    u8 m29;
+    u8 m29_lo:2; u8 m29_bit2:1; u8 m29_hi:5;
     char pad2A[0x5A];
     void *m84;
 } Rec_sub_08013410_arg0;
@@ -54,6 +54,8 @@ typedef struct {
 
 extern s32 D_03000000;
 
+extern s32 D_030053C0[][3];
+
 void sub_08013410(void *arg0) {
     u16 *var_r5;
     s32 temp_r0;
@@ -65,7 +67,7 @@ void sub_08013410(void *arg0) {
     if (var_r5 != NULL) {
         var_r5 = *var_r5 + D_03000000;
     }
-    temp_r2 = *(s32 *)(0x030053C0 + ((((Rec_sub_08013410_arg0 *) arg0)->m5) * 0xC));
+    temp_r2 = D_030053C0[((Rec_sub_08013410_arg0 *) arg0)->m5][0];
     temp_r2 += 9;
     temp_r1 = (((Rec_sub_08013410_arg0 *) arg0)->m18);
     if ((((Rec_sub_08013410_temp_r1 *) temp_r1)->m8) != temp_r2) {
@@ -86,7 +88,7 @@ void sub_08013410(void *arg0) {
     temp_r0 = (((Rec_sub_08013410_arg0 *) arg0)->m4) - 1;
     (((Rec_sub_08013410_arg0 *) arg0)->m4) = temp_r0;
     if ((temp_r0 << 0x18) == 0) {
-        (((Rec_sub_08013410_arg0 *) arg0)->m29) = (u8) (-5 & (((Rec_sub_08013410_arg0 *) arg0)->m29));
+        (((Rec_sub_08013410_arg0 *) arg0)->m29_bit2) = 0;
         (((Rec_sub_08013410_arg0 *) arg0)->m20) = &sub_08014AE0;
     }
 }

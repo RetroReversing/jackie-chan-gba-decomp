@@ -22,6 +22,7 @@ extern M2C_UNK sub_080118E0;
 extern M2C_UNK sub_080118FC;
 
 void sub_0800FD2C(void *arg0) {
+    s32 opk0_;
     void *__repair_hdr_arg0 = arg0;
     s32 temp_r1;
     u32 var_r0;
@@ -58,7 +59,7 @@ block_18:
                 M2C_FIELD(__repair_hdr_arg0, u32 *, 0x70) = var_r0_2;
             }
         }
-        if (!(1 & temp_r1)) {
+        if (!(opk0_ = 1, opk0_ &= temp_r1)) {
             sub_080117D0(arg0);
         }
         return;

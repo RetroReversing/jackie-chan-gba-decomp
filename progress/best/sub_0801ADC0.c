@@ -19,6 +19,7 @@ extern f32 m2c_fbits;
 s32 sub_0801AC04(s32, s32, u8, s32);                /* extern */
 
 void sub_0801ADC0(u8 arg0, u8 arg1, u8 arg2) {
+    s32 lit0_;
 char *__repair_addr;
 
     s8 var_r0;
@@ -30,7 +31,8 @@ char *__repair_addr;
     {
     var_r8 = 0x28;
     temp_r7 = arg1;
-    *(s8 *)0x03003198 = 3;
+    lit0_ = 3;
+    *(s8 *)0x03003198 = lit0_;
     }
     if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
         *(s32 *)(0x03002C68 + (*(u8 *)0x03003158 * 4)) = sub_0801AC04(*(s32 *)0x03003154, 0x50, 0x14U, 0x08022CD0);

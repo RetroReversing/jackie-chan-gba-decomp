@@ -74,6 +74,7 @@ extern s32 D_03000000;
 extern u8 D_03003C88;
 
 void sub_0800F630(void *arg0) {
+    s32 opk0_;
     M2C_UNK **temp_r1;
     u16 *var_r0;
     s32 temp_r5;
@@ -99,7 +100,7 @@ void sub_0800F630(void *arg0) {
     temp_r1_2 -= 4;
     (((Rec_sub_0800F630_temp_r1_2 *) temp_r1_2)->m0) = &sub_08011CA0;
     (((Rec_sub_0800F630_temp_r1_2 *) temp_r1_2)->mC) = &sub_08011A68;
-    (((Rec_sub_0800F630_arg0 *) arg0)->m29) = (u8) ((8 | (((Rec_sub_0800F630_arg0 *) arg0)->m29)) & ~0x10);
+    (((Rec_sub_0800F630_arg0 *) arg0)->m29) = (u8) ((opk0_ = 8, opk0_ |= (((Rec_sub_0800F630_arg0 *) arg0)->m29)) & ~0x10);
     (((Rec_sub_0800F630_arg0 *) arg0)->m18) = sub_0801BDEC(0x60, 0x03004B20);
     temp_r0 = (((Rec_sub_0800F630_arg0 *) arg0)->m14);
     temp_r5 = 0x6B;
@@ -119,7 +120,7 @@ void sub_0800F630(void *arg0) {
                         var_r0 = *var_r0 + D_03000000;
                     }
                     (((Rec_sub_0800F630_var_r0 *) var_r0)->m80) = (s32) (((Rec_sub_0800F630_arg0 *) arg0)->m10);
-                    (((Rec_sub_0800F630_arg0 *) arg0)->m29) = (u8) (-9 & (((Rec_sub_0800F630_arg0 *) arg0)->m29));
+                    ((struct { u8 lo_:3; u8 f_:1; u8 hi_:4; } *) &(((Rec_sub_0800F630_arg0 *) arg0)->m29))->f_ = 0;
                 }
             } else {
                 var_r0_2_arm = 2;
@@ -137,8 +138,8 @@ void sub_0800F630(void *arg0) {
     }
     (((Rec_sub_0800F630_arg0 *) arg0)->m2C) = (u8) *(s32 *)(0x03005371 + (s32) (D_03003C88 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
     (((Rec_sub_0800F630_arg0 *) arg0)->m2B) = (u8) *(s32 *)(0x03005374 + (s32) (D_03003C88 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
-    (((Rec_sub_0800F630_arg0 *) arg0)->m0) = (u8) (-0x11 & (((Rec_sub_0800F630_arg0 *) arg0)->m0));
-    (((Rec_sub_0800F630_arg0 *) arg0)->m29) = (u8) (2 | (((Rec_sub_0800F630_arg0 *) arg0)->m29));
+    ((struct { u8 lo_:4; u8 f_:1; u8 hi_:3; } *) &(((Rec_sub_0800F630_arg0 *) arg0)->m0))->f_ = 0;
+    ((struct { u8 lo_:1; u8 f_:1; u8 hi_:6; } *) &(((Rec_sub_0800F630_arg0 *) arg0)->m29))->f_ = 1;
     if ((((Rec_sub_0800F630_arg0 *) arg0)->m84) == NULL) {
         sub_08010FFC(arg0);
         return;

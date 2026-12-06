@@ -21,6 +21,7 @@ M2C_UNK sub_0801E400();                             /* extern */
 M2C_UNK sub_0801E444(s16 *, s32, u32);              /* extern */
 
 s32 sub_0801E57C(s32 arg0, u16 *arg1) {
+    s32 opk0_;
     s32 sp0[16];
     s16 *temp_r3;
     s32 var_r4;
@@ -71,7 +72,7 @@ loop_4:
 loop_10:
     if (!(*(u16 *)0x0D000000 & 1)) {
         if (*(u8 *)0x0300385C != 0) {
-            if (!(*(u16 *)0x0D000000 & 1)) {
+            if (!(opk0_ = 1, opk0_ &= *(u16 *)0x0D000000)) {
                 var_r4 = 0xC001;
             }
         } else {

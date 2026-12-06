@@ -24,6 +24,7 @@ extern M2C_UNK sub_0800DC6C;
 extern s32 D_03000000;
 
 void sub_0800D504(void *arg0, s32 arg1) {
+    s32 opk0_;
     u8 __repair_narrow_0;
     s32 lit0_;
 char *__repair_addr;
@@ -92,5 +93,5 @@ M2C_FIELD(arg0, s32 *, 0xF8) = (s32) (M2C_FIELD(arg0, s32 *, 0xF8) + 1);
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800D284;
     M2C_FIELD(var_r1, u8 *, 0x28) = (u8) (0x80 | M2C_FIELD(var_r1, u8 *, 0x28));
     M2C_FIELD(var_r1, u8 *, 0x51) = (u8) (1 | M2C_FIELD(var_r1, u8 *, 0x51));
-    M2C_FIELD(arg0, u8 *, 0xD8) = (u8) (-3 & M2C_FIELD(arg0, u8 *, 0xD8));
+    M2C_FIELD(arg0, u8 *, 0xD8) = (u8) (opk0_ = -3, opk0_ &= M2C_FIELD(arg0, u8 *, 0xD8));
 }

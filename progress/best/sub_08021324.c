@@ -79,6 +79,6 @@ loop_10:
         }
         return var_r2;
     }
-    sub_08020E08();
+    sub_08020E08(arg0);
     return 0;
 }

@@ -19,6 +19,8 @@ extern f32 m2c_fbits;
 M2C_UNK sub_0801E2E0(s32);                          /* extern */
 
 void sub_080049E0(void) {
+    s32 lit0_;
+    s32 lit1_;
     s16 sp0;
     s32 temp_r1;
 
@@ -28,8 +30,10 @@ void sub_080049E0(void) {
         *(s32 *)0x03000B3C = temp_r1;
         sp0 = 0x7FFF;
         M2C_FIELD((void *)0x040000D4, s16 **, 0) = &sp0;
-        M2C_FIELD((void *)0x040000D4, s32 *, 4) = 0x05000000;
-        M2C_FIELD((void *)0x040000D4, s32 *, 8) = 0x81000200;
+        lit1_ = 0x05000000;
+        M2C_FIELD((void *)0x040000D4, s32 *, 4) = lit1_;
+        lit0_ = 0x81000200;
+        M2C_FIELD((void *)0x040000D4, s32 *, 8) = lit0_;
         if (!(0xF & *(u16 *)0x04000130)) {
             loop_0: {
 

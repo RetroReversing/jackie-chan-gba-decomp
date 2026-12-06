@@ -23,22 +23,24 @@ void sub_08008B78(void) {
     u8 var_r4_2;
     u8 var_r5;
 
-    /*__repair_loop_weight*/{ var_r5 = 0; }
+    var_r5 = 0;
     do {
         var_r4 = 0;
-        do
-        {
-          sub_080043F0(*(s32 *)(0x03000B60 + (s32) ((var_r4 * 4) + (((var_r5 << 1) + var_r5) << 2))));
-          var_r4 += 1;
-        } while ((u32) var_r4 <= 2U);
-        { var_r4_2 = 0; }
-        do
-        {
-          sub_080043F0(*(s32 *)(0x03000B98 + (s32) ((var_r4_2 * 4) + (var_r5 * 0x18))));
-          { var_r4_2 += 1; }
-        } while ((u32) var_r4_2 <= 5U);
+loop_2:
+        sub_080043F0(*(s32 *)(0x03000B60 + (s32) ((var_r4 * 4) + (var_r5 * 0xC))));
+        var_r4 += 1;
+        if ((u32) var_r4 <= 2U) {
+            goto loop_2;
+        }
+        var_r4_2 = 0;
+loop_4:
+        sub_080043F0(*(s32 *)(0x03000B98 + (s32) ((var_r4_2 * 4) + (var_r5 * 0x18))));
+        var_r4_2 += 1;
+        if ((u32) var_r4_2 <= 5U) {
+            goto loop_4;
+        }
         sub_080043F0(*(s32 *)(0x03000B88 + (var_r5 * 4)));
-        { var_r5 += 1; }
+        var_r5 += 1;
     } while ((u32) var_r5 <= 2U);
     sub_080043F0(*(s32 *)0x03000BE0);
 }

@@ -43,6 +43,7 @@ typedef struct {
 } Rec_sub_0801F8C8_temp_r2_2;
 
 s32 sub_0801F8C8(void *arg0, f32 unused_parameter, s32 arg2) {
+    s32 opk0_;
     s32 temp_r2;
     u16 var_r0;
     u8 temp_r1;
@@ -91,7 +92,7 @@ do {
             (((Rec_sub_0801F8C8_arg0 *) arg0)->m1C) = (u8) (temp_r1 - 1);
             (((Rec_sub_0801F8C8_arg0 *) arg0)->m1D) = 0;
         }
-        if (!(0xFF & (u16) (((Rec_sub_0801F8C8_arg0 *) arg0)->m18))) {
+        if (!(opk0_ = 0xFF, opk0_ &= (u16) (((Rec_sub_0801F8C8_arg0 *) arg0)->m18))) {
             (((Rec_sub_0801F8C8_arg0 *) arg0)->m21) = 1;
         }
         (((Rec_sub_0801F8C8_arg0 *) arg0)->mC) = arg2;

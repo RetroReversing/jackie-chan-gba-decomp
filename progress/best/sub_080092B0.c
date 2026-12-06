@@ -20,6 +20,8 @@ M2C_UNK sub_080007A8();                             /* extern */
 M2C_UNK sub_0802145C(M2C_UNK *, s32, s32);          /* extern */
 M2C_UNK sub_080214BC(u16 **, s32, s32);             /* extern */
 
+extern u8 D_03005134[];
+
 void sub_080092B0(void) {
     u16 *sp0;
     u16 *sp8;
@@ -49,7 +51,7 @@ void sub_080092B0(void) {
     if (temp > 0) {
         __repair_rows_: {
             temp_r2 = var_r1;
-            var_r3 = *(s32 *)(0x03005134 + (temp_r2 * 8));
+            var_r3 = *(s32 *)(D_03005134 + (temp_r2 * 8));
             if (var_r3 != NULL) {
                 var_r3 = *var_r3 + *(s32 *)0x03000000;
             }

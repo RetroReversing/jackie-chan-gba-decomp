@@ -16,6 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+struct FixedRec_03003E30 { u8 pad0[0xC]; s32 *mC; s32 *m10; u8 pad14[0x4]; s32 *m18; };
 void sub_08006E14(void) {
     u16 temp_r1;
     u16 temp_r1_2;
@@ -32,17 +33,17 @@ void sub_08006E14(void) {
         temp_r2 = *(u16 *)0x03000B52 - ((u16) *(u16 *)0x03000B52 >> 7);
         *(u16 *)0x03000B52 = temp_r2;
         *(u16 *)0x03000B54 = (temp_r1 - temp2);
-        (*(u16 *)((s8 *)(*(s32 **)((s8 *)((void *)0x03003E30) + 0xC)) + 0x1C)) = temp_r2;
-        (*(u16 *)((s8 *)(*(s32 **)((s8 *)((void *)0x03003E30) + 0x18)) + 0x1C)) = (temp_r1 - (temp_r1 >> 7));
+        (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->mC)) + 0x1C)) = temp_r2;
+        (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = (temp_r1 - (temp_r1 >> 7));
     }
-    temp_r2_2 = (*(s32 **)((s8 *)((void *)0x03003E30) + 0x10));
+    temp_r2_2 = ((((struct FixedRec_03003E30 *)0x03003E30)->m10));
     if (2 & (*(u8 *)((s8 *)temp_r2_2 + 0x14))) {
       u16 var_r0_1;
         var_r0_1 = *(u16 *)0x03000B54;
-      (*(u16 *)((s8 *)(*(s32 **)((s8 *)((void *)0x03003E30) + 0x18)) + 0x1C)) = var_r0_1;
+      (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = var_r0_1;
     } else {
       u16 var_r0_2;
         var_r0_2 = ((*(u16 *)0x03000B54)) + (((*(u16 *)((s8 *)temp_r2_2 + 0x1C))));
-      (*(u16 *)((s8 *)(*(s32 **)((s8 *)((void *)0x03003E30) + 0x18)) + 0x1C)) = var_r0_2;
+      (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = var_r0_2;
     }
 }

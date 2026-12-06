@@ -17,6 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_0801BDC8(void) {
+    s32 lit0_;
     s32 key;
 char *__repair_addr;
 
@@ -30,5 +31,6 @@ char *__repair_addr;
 __repair_addr = (char *)((void *)0x040000B0);
 
     /*__repair_chain_scope*/(*(s32 *)((s8 *)__repair_addr + 0x28)) = temp;
-    (*(s32 *)((s8 *)((void *)0x040000B0) + 0x2C)) = 0x85000020;
+    lit0_ = 0x85000020;
+    (*(s32 *)((s8 *)((void *)0x040000B0) + 0x2C)) = lit0_;
 }

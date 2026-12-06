@@ -46,6 +46,8 @@ typedef struct {
 
 extern s32 D_03000000;
 
+extern s32 D_03005050[];
+
 void sub_08007BD4(void *arg0) {
     u16 *var_r6;
     void *temp_r0;
@@ -55,7 +57,7 @@ void sub_08007BD4(void *arg0) {
     if (var_r6 != NULL) {
         temp_r1 = (void *) *(s8 *)var_r6; var_r6 = (u32) temp_r1 + D_03000000;
     }
-    (((Rec_sub_08007BD4_arg0 *) arg0)->m3C) = (s32) *(s32 *)(0x03005050 + ((((Rec_sub_08007BD4_arg0 *) arg0)->m34) * 4));
+    (((Rec_sub_08007BD4_arg0 *) arg0)->m3C) = (s32) D_03005050[((Rec_sub_08007BD4_arg0 *) arg0)->m34];
     temp_r0 = sub_0801BDEC(0x13, 0x03004B20);
     (((Rec_sub_08007BD4_arg0 *) arg0)->m18) = temp_r0;
     (((Rec_sub_08007BD4_temp_r0 *) temp_r0)->mE) = (u16) (((Rec_sub_08007BD4_arg0 *) arg0)->m28);

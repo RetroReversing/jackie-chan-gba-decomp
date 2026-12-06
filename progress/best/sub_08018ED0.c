@@ -19,17 +19,16 @@ extern f32 m2c_fbits;
 M2C_UNK sub_0801E720(M2C_UNK);                      /* extern */
 M2C_UNK sub_0801EC54(M2C_UNK);                      /* extern */
 
+struct FixedRec_03002C18 { u8 pad0[0x4]; u32 m4; u8 pad8[0x28]; s32 m30; };
 s32 sub_08018ED0(s32 arg0) {
-char *__repair_addr;
 
-__repair_addr = (char *)((void *)0x03002C18);
 
-    M2C_FIELD(__repair_addr, s32 *, 0x30) = arg0;
+    (((struct FixedRec_03002C18 *)0x03002C18)->m30) = arg0;
     sub_0801E720(0x03002C18);
-    if ((u32) M2C_FIELD((void *)0x03002C18, u32 *, 4) > 0x1FB4U) {
+    if ((u32) (((struct FixedRec_03002C18 *)0x03002C18)->m4) > 0x1FB4U) {
         return 0;
     }
-    M2C_FIELD((void *)0x03002C18, u32 *, 4) = 0x1FB4U;
+    (((struct FixedRec_03002C18 *)0x03002C18)->m4) = 0x1FB4U;
     sub_0801EC54(0x03002C18);
     *(s32 *)0x03002C50 = -1;
     *(s8 *)0x03002C54 = 0;

@@ -21,6 +21,8 @@ s32 sub_0800397C(s32, s32);                         /* extern */
 s32 sub_08014B34(void *, M2C_UNK *);                /* extern */
 extern M2C_UNK sub_080129CC;
 
+extern u8 D_030053B0[];
+
 void sub_08013A0C(void *arg0) {
 int __repair_constant = 8;
 
@@ -51,13 +53,13 @@ char *__repair_addr;
     {
         var_r0 = (void *)8;
     }
-    temp_r6 = *(s32 *)(0x030053B0 + (s32) var_r0);
+    temp_r6 = *(s32 *)(D_030053B0 + (s32) var_r0);
     var_r0_2 = NULL;
     if ((u32) temp_r1 > 5U)
     {
         var_r0_2 = (void *)8;
     }
-    temp_r5 = *(s32 *)(0x030053B0 + (s32) var_r0_2);
+    temp_r5 = *(s32 *)(D_030053B0 + (s32) var_r0_2);
     do { if ((u32) temp_r6 >= (u32) temp_r5)
     {
         var_r8 = temp_r6;

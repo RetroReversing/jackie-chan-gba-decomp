@@ -22,6 +22,7 @@ extern s32 sub_08009A10;
 extern u8 D_03000000;
 
 s32 sub_0801163C(void *arg0, s32 arg1) {
+    s32 opk0_;
     u16 *var_r6;
     u8 temp_r0;
     u8 temp_r1;
@@ -40,7 +41,7 @@ s32 sub_0801163C(void *arg0, s32 arg1) {
     {
         var_r6 = (D_03000000) + (*var_r6);
     }
-    (*(u8 *)((s8 *)arg0 + 0x28)) = (u8) (-9 & (*(u8 *)((s8 *)arg0 + 0x28)));
+    (*(u8 *)((s8 *)arg0 + 0x28)) = (u8) (opk0_ = -9, opk0_ &= (*(u8 *)((s8 *)arg0 + 0x28)));
     temp_r3 = (*(s32 **)((s8 *)arg0 + 0x18));
     temp_r1 = (*(u8 *)((s8 *)temp_r3 + 0xC));
     if (1 & temp_r1)
@@ -59,9 +60,9 @@ s32 sub_0801163C(void *arg0, s32 arg1) {
         if ((*(u8 *)((s8 *)temp_r1_2 + 8)) != temp_r0)
         {
             (*(u8 *)((s8 *)temp_r1_2 + 8)) = temp_r0;
-            (*(s8 *)((s8 *)temp_r1_2 + 9)) = 0;
             (*(s8 *)((s8 *)temp_r1_2 + 0xB)) = 0;
             (*(u8 *)((s8 *)temp_r1_2 + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)temp_r1_2 + 0xC)));
+            (*(s8 *)((s8 *)temp_r1_2 + 9)) = 0;
         }
         if ((*(u16 **)((s8 *)arg0 + 0x84)) != NULL)
         {
