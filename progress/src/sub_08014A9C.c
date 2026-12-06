@@ -1,0 +1,22 @@
+extern s32 sub_08009ADC();
+extern s32 sub_08009834(void *, s32, s32);
+extern void sub_080096F0(void *);
+extern void sub_08009924(void *);
+extern void sub_08014010(void *);
+typedef struct {
+    char pad0[0x4];
+    s8 m4;
+    char pad5[0x1B];
+    void (*m20)(void *);
+} R;
+void sub_08014A9C(R *arg0) {
+    R *b = arg0;
+    if ((sub_08009ADC() != 0) && (sub_08009834(arg0, 0x2D, 3) == 0)) {
+        sub_080096F0(arg0);
+    } else {
+        sub_08009924(b);
+    }
+    arg0->m4 = 0xFF;
+    arg0->m20 = sub_08014010;
+    arg0->m20(arg0);
+}
