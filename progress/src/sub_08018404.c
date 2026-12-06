@@ -19,5 +19,6 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08018054(void *, s32, s32, s32, s32);   /* extern */
 
 void sub_08018404(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    do { sub_08018054(arg0, M2C_FIELD(arg0, s32 *, 0x5C) + (arg1 << 8), M2C_FIELD(arg0, s32 *, 0x60) + (arg2 << 8), M2C_FIELD(arg0, s32 *, 0x64) + (arg3 << 8), (s32) (u16) arg4); } while (0);
+    u16 w = arg4;
+    sub_08018054(arg0, M2C_FIELD(arg0, s32 *, 0x5C) + (arg1 << 8), M2C_FIELD(arg0, s32 *, 0x60) + (arg2 << 8), M2C_FIELD(arg0, s32 *, 0x64) + (arg3 << 8), w);
 }
