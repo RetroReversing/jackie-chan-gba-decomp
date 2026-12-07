@@ -1437,6 +1437,16 @@
    "timeout": 20,
    "function": "sub_0800C31C",
    "vram": 134267676
+  },
+  "36384:134254112": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "sub_08008E20",
+   "vram": 134254112
   }
  },
  "instructions": "",
@@ -2909,8 +2919,8 @@
   },
   "sub_08008E20": {
    "vram": 134254112,
-   "best_score": 270,
-   "best_by": "permuter-17179869461"
+   "matched_by": "manual-3a3945e57a104bb2",
+   "readable": false
   },
   "sub_08008E64": {
    "vram": 134254180,
