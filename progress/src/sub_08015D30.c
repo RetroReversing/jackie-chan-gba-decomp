@@ -33,7 +33,8 @@ void sub_08015D30(void *arg0) {
     u8 *temp_r1_2;
     void *temp_r1_1;
     void *temp_r1_2_;
-    void *temp_r1_3;
+    s32 zz;
+    s8 *pp;
     
 
     (*(s32 **)((s8 *)arg0 + 0x34)) = &sub_08016580;
@@ -47,14 +48,15 @@ void sub_08015D30(void *arg0) {
     { s32 andMask = -9; andMask &= *temp_r1_2; *temp_r1_2 = andMask; }
     (*(u8 *)((s8 *)arg0 + 0)) = (u8) (opk0_ = -0x11, opk0_ &= (*(u8 *)((s8 *)arg0 + 0)));
     (*(s32 **)((s8 *)arg0 + 0x18)) = sub_0801BDEC(0x5D, 0x03004B20);
-    (*(s8 *)((s8 *)arg0 + 0x2C)) = 0x50;
+    pp = (s8 *)arg0 + 0x2C;
+    zz = 0;
+    *pp = 0x50;
     temp_r1_2_ = (*(s32 **)((s8 *)arg0 + 0x18));
-    (*(s8 *)((s8 *)temp_r1_2_ + 8)) = 0;
-    (*(s8 *)((s8 *)temp_r1_2_ + 9)) = 0;
-    (*(s8 *)((s8 *)temp_r1_2_ + 0xB)) = 0;
+    (*(s8 *)((s8 *)temp_r1_2_ + 8)) = zz;
+    (*(s8 *)((s8 *)temp_r1_2_ + 9)) = zz;
+    (*(s8 *)((s8 *)temp_r1_2_ + 0xB)) = zz;
     (*(u8 *)((s8 *)temp_r1_2_ + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)temp_r1_2_ + 0xC)));
-temp_r1_3 = 0;
-    (*(s8 *)((s8 *)arg0 + 5)) = 0;
+    (*(s8 *)((s8 *)arg0 + 5)) = zz;
     temp_r4 = sub_0800397C(sub_08003964(), 0xE0) + 0xD0;
     sub_080163F8(arg0, temp_r4, sub_0800397C(sub_08003964(), 0xAF) + 0x50);
 }
