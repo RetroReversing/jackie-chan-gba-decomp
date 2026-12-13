@@ -42,6 +42,21 @@ typedef struct {
 extern s32 D_03000000;
 extern s32 D_03004FC0;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) entry = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
+
+extern u16 *D_03000A80;
+
 void sub_080027EC(void) {
     u16 *temp_r0;
     u16 *var_r3;
@@ -50,11 +65,8 @@ void sub_080027EC(void) {
     void *temp_r1_3;
 
     temp_r0 = sub_08004550(0x13, 0x2B, 0xC);
-    *(u16 **)0x03000A80 = temp_r0;
-    var_r3 = temp_r0;
-    if (var_r3 != NULL) {
-        var_r3 = *var_r3 + D_03000000;
-    }
+    D_03000A80 = temp_r0;
+    var_r3 = resolve_entry((u16 **)&temp_r0, (u32 *)&D_03000000);
     temp_r1 = (((Rec_sub_080027EC_var_r3 *) var_r3)->m18);
     (((Rec_sub_080027EC_temp_r1 *) temp_r1)->mC) = (u8) (0x20 | (((Rec_sub_080027EC_temp_r1 *) temp_r1)->mC));
     M2C_FIELD((((Rec_sub_080027EC_var_r3 *) var_r3)->m18), s8 *, 2) = 0;
