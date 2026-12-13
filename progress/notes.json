@@ -3052,15 +3052,6 @@
   "score_after": 545
  },
  {
-  "function": "sub_08005760",
-  "text": "Screening sweep: existing families took it 95 -> 60 (saved); no single prove_chain step goes further.",
-  "by": "manual-8cc279127ac842cd",
-  "created_at": 1796376663.175854,
-  "score_before": 445,
-  "score_after": 60,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:92095bb7fee2b5b17077107fd98329a55f1882bd8aa4b27a2ac46331cf913b1d"
- },
- {
   "function": "sub_08009A3C",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
@@ -6171,5 +6162,14 @@
   "score_before": 455,
   "score_after": 70,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:de46f7ae2654c643cc6c2c1d4a47e47457895ea5320031b908e673a6262cafce"
+ },
+ {
+  "function": "sub_08005760",
+  "text": "Screening sweep: existing families took it 95 -> 60 (saved); no single prove_chain step goes further.",
+  "by": "manual-8cc279127ac842cd",
+  "created_at": 1796376663.175854,
+  "score_before": 445,
+  "score_after": 60,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:92095bb7fee2b5b17077107fd98329a55f1882bd8aa4b27a2ac46331cf913b1d"
  }
 ]
