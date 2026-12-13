@@ -34,7 +34,10 @@ void sub_08011A04(void *arg0) {
     if (temp_r0 != 0) {
         *(u8 *)0x03005124 = temp_r0 - 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    temp = (opk0_ = 4, opk0_ |= M2C_FIELD(arg0, u8 *, 0));
-    do { do { M2C_FIELD(arg0, u8 *, 0) = (u8) (temp | 8); } while (0); } while (0);
+    opk0_ = 0;
+    temp = 4;
+    temp |= M2C_FIELD(arg0, u8 *, 0);
+    M2C_FIELD(arg0, s32 *, 0x20) = opk0_;
+    temp |= 8;
+    M2C_FIELD(arg0, u8 *, 0) = temp;
 }

@@ -3158,15 +3158,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b454276fea077476ca6a47c36cb04cae8375b1eb138fe28d28292f678f07b460"
  },
  {
-  "function": "sub_08011A04",
-  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
-  "by": "manual-93872359e4f44b80",
-  "created_at": 1796379093.293886,
-  "score_before": 1260,
-  "score_after": 455,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:de46f7ae2654c643cc6c2c1d4a47e47457895ea5320031b908e673a6262cafce"
- },
- {
   "function": "sub_080188C0",
   "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
@@ -5282,15 +5273,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e504e7cb77f11b79556517c3c3a9ebc0e36d6c9603ea2509c52e4ccb16cc9e89"
  },
  {
-  "function": "sub_08011A04",
-  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:70 from 455; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495125.610239,
-  "score_before": 455,
-  "score_after": 70,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:de46f7ae2654c643cc6c2c1d4a47e47457895ea5320031b908e673a6262cafce"
- },
- {
   "function": "sub_08007CF4",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:200 from 955; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -6171,5 +6153,23 @@
   "score_before": 2995,
   "score_after": 955,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a97cab7a6235142c51b75605ea60b6d0beea3272eb263cce398c8e1fbac70d70"
+ },
+ {
+  "function": "sub_08011A04",
+  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
+  "by": "manual-93872359e4f44b80",
+  "created_at": 1796379093.293886,
+  "score_before": 1260,
+  "score_after": 455,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:de46f7ae2654c643cc6c2c1d4a47e47457895ea5320031b908e673a6262cafce"
+ },
+ {
+  "function": "sub_08011A04",
+  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:70 from 455; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495125.610239,
+  "score_before": 455,
+  "score_after": 70,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:de46f7ae2654c643cc6c2c1d4a47e47457895ea5320031b908e673a6262cafce"
  }
 ]
