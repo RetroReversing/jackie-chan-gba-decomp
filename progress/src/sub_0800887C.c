@@ -37,14 +37,14 @@ void sub_0800887C(void *arg0) {
         (*(s8 *)((s8 *)temp_r2 + 5)) = 0;
         (*(s8 *)((s8 *)temp_r2 + 4)) = 0;
     } else {
-        if (var_r1 > 6) {
+        if (var_r1 <= 6) {
+            (*(s8 *)((s8 *)temp_r2 + 5)) = 1;
+        } else {
             if (var_r1 <= 0xD) {
             (*(s8 *)((s8 *)temp_r2 + 5)) = 2;
         } else {
             (*(s8 *)((s8 *)temp_r2 + 5)) = 3;
         }
-        } else {
-            (*(s8 *)((s8 *)temp_r2 + 5)) = 1;
         }
     }
     if (*(u8 *)0x03000BE5 != 0) {
