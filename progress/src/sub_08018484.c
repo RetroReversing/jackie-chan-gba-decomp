@@ -27,8 +27,9 @@ u8 *sub_08018484(u8 arg0, u8 arg1) {
         (((Rec_sub_08018484_temp_r0_2 *) temp_r0_2)->m12) = (s16) arg1;
         (((Rec_sub_08018484_temp_r0_2 *) temp_r0_2)->mC) = (u8) (0x20 | (((Rec_sub_08018484_temp_r0_2 *) temp_r0_2)->mC));
         var_r7 = (s16) (u8) (var_r7 - 0xA);
-        temp = 4 + (var_r4 * 4);
-        *(temp_r0 + temp) = temp_r0_2;
+        temp = var_r4 << 2;
+        { u8 *b = temp_r0 + 4; *(void **)(b + temp) = temp_r0_2; }
     }
     return temp_r0;
 }
+
