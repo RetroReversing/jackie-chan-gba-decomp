@@ -24,10 +24,14 @@ extern u8 D_03003E80;
 
 void sub_0800EF14(s32 arg0) {
     u16 *var_r4;
+    u16 *tmp;
+    s32 base;
 
-    var_r4 = sub_08004258(7);
+    tmp = sub_08004258(7);
+    var_r4 = tmp;
+    base = D_03000000;
     if (var_r4 != NULL) {
-        var_r4 = (D_03000000) + (*var_r4);
+        var_r4 = (u16 *)(*tmp + base);
     }
     M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0x18), s8 *, 9) = sub_08008C08(D_03003E80, arg0);
     M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0x18), s16 *, 0xE) = 0x90;
