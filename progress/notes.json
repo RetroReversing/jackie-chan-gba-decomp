@@ -6198,5 +6198,14 @@
   "score_before": 390,
   "score_after": 360,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:951abd3ffc2c48ad14b84345a1023c773d72d5ca701717aa52bb1760ca4e4a18"
+ },
+ {
+  "function": "sub_08018524",
+  "text": "Repair-family sweep saved an improvement (score 360); no hand work done.",
+  "by": "manual-3788e3ae76eb4390",
+  "created_at": 1797194343.419313,
+  "score_before": 370,
+  "score_after": 360,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3fc42b6bd31df7950958b48ce303c9582ac1cd9e664e28c6b07103408778e381"
  }
 ]
