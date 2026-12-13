@@ -1146,14 +1146,6 @@
   "score_after": 565
  },
  {
-  "function": "sub_08003260",
-  "text": "Profile probe: this saved C scores 1030 under old_agbcc -mthumb-interwork -O2 (112 functions of this project were built with it), 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-17179869277",
-  "created_at": 1796343325.9419541,
-  "score_before": 1225,
-  "score_after": 1030
- },
- {
   "function": "sub_0801E700",
   "text": "Profile probe: this saved C scores 590 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179870276",
@@ -6207,5 +6199,13 @@
   "created_at": 1796384296.13535,
   "score_before": 415,
   "score_after": 200
+ },
+ {
+  "function": "sub_08003260",
+  "text": "Profile probe: this saved C scores 1030 under old_agbcc -mthumb-interwork -O2 (112 functions of this project were built with it), 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796343325.9419541,
+  "score_before": 1225,
+  "score_after": 1030
  }
 ]
