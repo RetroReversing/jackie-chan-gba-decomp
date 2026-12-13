@@ -18,8 +18,12 @@ extern f32 m2c_fbits;
 
 void sub_08000B5C(s32 *arg0, s32 *arg1) {
     void *temp_r3;
+    s32 a;
+    s32 b;
 
     temp_r3 = *(void **)0x03000A30;
-    *arg0 = (M2C_FIELD(temp_r3, u16 *, 0x16) << 8) | M2C_FIELD(temp_r3, u8 *, 0x15);
-    *arg1 = (M2C_FIELD(temp_r3, u16 *, 0x1A) << 8) | M2C_FIELD(temp_r3, u8 *, 0x19);
+    a = (M2C_FIELD(temp_r3, u16 *, 0x16) << 8) | M2C_FIELD(temp_r3, u8 *, 0x15);
+    b = (M2C_FIELD(temp_r3, u16 *, 0x1A) << 8) | M2C_FIELD(temp_r3, u8 *, 0x19);
+    *arg0 = a;
+    *arg1 = b;
 }

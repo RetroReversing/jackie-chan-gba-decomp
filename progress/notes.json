@@ -6180,5 +6180,14 @@
   "created_at": 1796343165.731149,
   "score_before": 955,
   "score_after": 400
+ },
+ {
+  "function": "sub_08000B5C",
+  "text": "Repair-family sweep saved an improvement (score 50); no hand work done.",
+  "by": "manual-3788e3ae76eb4390",
+  "created_at": 1797194041.410755,
+  "score_before": 260,
+  "score_after": 50,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:813b4c386055b75879cc4182376e26d8c77835717ae711178227d1b47e67a553"
  }
 ]
