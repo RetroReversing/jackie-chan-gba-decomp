@@ -162,15 +162,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:21e2b4ec1f91fbc3b378d56d5d93e41bb8276d1a78e9acedecf92624297b225d"
  },
  {
-  "function": "sub_0801918C",
-  "text": "Profile probe: this saved C scores 700 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338691.111934,
-  "score_before": 905,
-  "score_after": 700,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d253eb5d1f0e0437891618d32c2d2be4ccbf4fa0ac3c4ac2354f829e590d58a0"
- },
- {
   "function": "sub_08000BE4",
   "text": "Profile probe: this saved C scores 2645 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -3094,15 +3085,6 @@
   "score_before": 970,
   "score_after": 350,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c17b3e06b31e48a845151cf8f62ba847bda0ddd0ae8231a89bc3ea08a3f3d425"
- },
- {
-  "function": "sub_0801918C",
-  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
-  "by": "manual-93872359e4f44b80",
-  "created_at": 1796379089.334883,
-  "score_before": 705,
-  "score_after": 365,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d253eb5d1f0e0437891618d32c2d2be4ccbf4fa0ac3c4ac2354f829e590d58a0"
  },
  {
   "function": "sub_08011F98",
@@ -6207,5 +6189,23 @@
   "score_before": 370,
   "score_after": 360,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3fc42b6bd31df7950958b48ce303c9582ac1cd9e664e28c6b07103408778e381"
+ },
+ {
+  "function": "sub_0801918C",
+  "text": "Profile probe: this saved C scores 700 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338691.111934,
+  "score_before": 905,
+  "score_after": 700,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d253eb5d1f0e0437891618d32c2d2be4ccbf4fa0ac3c4ac2354f829e590d58a0"
+ },
+ {
+  "function": "sub_0801918C",
+  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
+  "by": "manual-93872359e4f44b80",
+  "created_at": 1796379089.334883,
+  "score_before": 705,
+  "score_after": 365,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d253eb5d1f0e0437891618d32c2d2be4ccbf4fa0ac3c4ac2354f829e590d58a0"
  }
 ]
