@@ -171,15 +171,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:39353cf3a0e8ee00db1dc79b0a74ac49491549ff0cfc68502e25819ce7c7e623"
  },
  {
-  "function": "sub_0801E400",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 685 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1625 under its own settings (the saved C: 745); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338692.808958,
-  "score_before": 745,
-  "score_after": 685,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b809c22a611114055abe4c0412492154a08d819d756853945bea96ea1f06498a"
- },
- {
   "function": "sub_0801D678",
   "text": "Profile probe: this saved C scores 2870 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -2079,14 +2070,6 @@
   "score_after": 2655
  },
  {
-  "function": "sub_0801E400",
-  "text": "Profile probe: this saved C scores 1060 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-17179870270",
-  "created_at": 1796347205.921591,
-  "score_before": 1260,
-  "score_after": 1060
- },
- {
   "function": "sub_080007A8",
   "text": "Profile probe: this saved C scores 1495 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179869208",
@@ -3780,15 +3763,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c8b8780dffa0a5665da5e4cb5058b125f579a191174c0d96e16bc5d8a6a92c36"
  },
  {
-  "function": "sub_0801E400",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder), score 1075 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383610.48077,
-  "score_before": 1260,
-  "score_after": 1075,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b809c22a611114055abe4c0412492154a08d819d756853945bea96ea1f06498a"
- },
- {
   "function": "sub_08011584",
   "text": "Screening sweep: submitted a repair-family candidate (arm_call_veneer_indirect), score 1125 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4554,14 +4528,6 @@
   "created_at": 1796384561.366345,
   "score_before": 935,
   "score_after": 795
- },
- {
-  "function": "sub_0801E400",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1060 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1345 under its own settings (the saved C: 1075); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-17179870270",
-  "created_at": 1796384814.637074,
-  "score_before": 1075,
-  "score_after": 1060
  },
  {
   "function": "sub_08000A24",
@@ -6207,5 +6173,39 @@
   "created_at": 1796383833.7231848,
   "score_before": 595,
   "score_after": 350
+ },
+ {
+  "function": "sub_0801E400",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 685 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1625 under its own settings (the saved C: 745); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338692.808958,
+  "score_before": 745,
+  "score_after": 685,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b809c22a611114055abe4c0412492154a08d819d756853945bea96ea1f06498a"
+ },
+ {
+  "function": "sub_0801E400",
+  "text": "Profile probe: this saved C scores 1060 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796347205.921591,
+  "score_before": 1260,
+  "score_after": 1060
+ },
+ {
+  "function": "sub_0801E400",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder), score 1075 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383610.48077,
+  "score_before": 1260,
+  "score_after": 1075,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b809c22a611114055abe4c0412492154a08d819d756853945bea96ea1f06498a"
+ },
+ {
+  "function": "sub_0801E400",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1060 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1345 under its own settings (the saved C: 1075); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796384814.637074,
+  "score_before": 1075,
+  "score_after": 1060
  }
 ]
