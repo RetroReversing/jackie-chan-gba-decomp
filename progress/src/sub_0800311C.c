@@ -18,24 +18,35 @@ extern f32 m2c_fbits;
 
 extern s32 D_03000000;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
+extern u16 *D_03000A80;
+
 void sub_0800311C(u8 arg0) {
+    s8 key;
     s8 __repair_narrow_0;
     u16 *var_r1;
     u8 var_r2;
 
     var_r2 = arg0;
     if ((u32) var_r2 > 5U) {
-        do { var_r2 = 5; } while (0);
+        var_r2 = 5;
     }
     if (var_r2 != 0) {
         u16 *temp;
-        temp = *(u16 **)0x03000A80;
-        { u16 *__fence_temp; do { __fence_temp = temp; } while (0); var_r1 = __fence_temp; }
+        temp = D_03000A80;
+        { u16 *__fence_temp; __fence_temp = temp; var_r1 = __fence_temp; }
+        var_r1 = resolve_entry((u16 **)&var_r1, (u32 *)&D_03000000);
         if (var_r1 != NULL) {
-            do { var_r1 = (D_03000000) + (*var_r1); } while (0);
-        }
-        if (var_r1 != NULL) {
-            do { do { do { __repair_narrow_0 = (s8) (var_r2 - 1); } while (0); } while (0); } while (0);
+            key = (s8) (var_r2 - 1);
+            __repair_narrow_0 = key;
             M2C_FIELD(M2C_FIELD(var_r1, M2C_UNK **, 0x18), s8 *, 9) = __repair_narrow_0;
         }
     }
