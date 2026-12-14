@@ -20,17 +20,27 @@ extern u8 D_03000000;
 extern s32 D_03000A30;
 extern u8 D_03000A34;
 
-extern s32 D_03003E3C[];
+struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
+extern struct __at_D_03003E30_C D_03003E30;
+
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
+extern u16 *D_03000A2C;
 
 void sub_08000A24(u16 *arg0) {
     u16 *var_r0;
     u8 temp_r2;
 
-    *(u16 **)0x03000A2C = (var_r0 = arg0);
-    if (var_r0 != NULL) {
-        var_r0 = *var_r0 + D_03000000;
-    }
+    D_03000A2C = (var_r0 = arg0);
+    var_r0 = resolve_entry((u16 **)&var_r0, (u32 *)&D_03000000);
     temp_r2 = M2C_FIELD(M2C_FIELD(var_r0, M2C_UNK **, 0x18), u8 *, 0x23);
-    D_03000A30 = D_03003E3C[temp_r2];
+    D_03000A30 = D_03003E30.table[temp_r2];
     D_03000A34 = temp_r2;
 }

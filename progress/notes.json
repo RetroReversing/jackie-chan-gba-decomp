@@ -3813,15 +3813,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d302815a7c2c419b61e88f5da5f2c755bb1548432c09a107e2752011ffc25581"
  },
  {
-  "function": "sub_08000A24",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1440 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383621.4047801,
-  "score_before": 1845,
-  "score_after": 1440,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d085ecbd6c33a8c63da282bdcf351e78868f35e3eb0ff8af50b34ed6c293ceb"
- },
- {
   "function": "sub_08014354",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1450 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4428,14 +4419,6 @@
   "score_after": 445
  },
  {
-  "function": "sub_08000A24",
-  "text": "Profile probe: this saved C scores 1290 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-17179869217",
-  "created_at": 1796384838.178398,
-  "score_before": 1440,
-  "score_after": 1290
- },
- {
   "function": "sub_08003150",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1205 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1345 under its own settings (the saved C: 690); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179869272",
@@ -5033,15 +5016,6 @@
   "score_before": 1050,
   "score_after": 700,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a0253bc24bebaf44341469f12de0ea4fd45ee820dc5a6c226ff5ceb2b68f2f64"
- },
- {
-  "function": "sub_08000A24",
-  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:810 from 1290; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495201.497556,
-  "score_before": 1440,
-  "score_after": 810,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d085ecbd6c33a8c63da282bdcf351e78868f35e3eb0ff8af50b34ed6c293ceb"
  },
  {
   "function": "sub_08015FEC",
@@ -6243,5 +6217,31 @@
   "score_before": 935,
   "score_after": 775,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0a19c8515736475b1071667a822084b042317dbe4aee014c1aadb220a6c31d77"
+ },
+ {
+  "function": "sub_08000A24",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1440 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383621.4047801,
+  "score_before": 1845,
+  "score_after": 1440,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d085ecbd6c33a8c63da282bdcf351e78868f35e3eb0ff8af50b34ed6c293ceb"
+ },
+ {
+  "function": "sub_08000A24",
+  "text": "Profile probe: this saved C scores 1290 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796384838.178398,
+  "score_before": 1440,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_08000A24",
+  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:810 from 1290; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495201.497556,
+  "score_before": 1440,
+  "score_after": 810,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d085ecbd6c33a8c63da282bdcf351e78868f35e3eb0ff8af50b34ed6c293ceb"
  }
 ]
