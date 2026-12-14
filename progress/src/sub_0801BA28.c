@@ -17,6 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 struct FixedRec_030031A0 { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; s32 m14; s32 m18; u8 pad1C[0x18]; s32 m34; u8 pad38[0x8]; s32 m40; };
+extern s32 D_030031EC;
+extern s32 D_030031F0;
+extern s32 D_030031F4;
+
 void sub_0801BA28(void) {
 
 
@@ -26,10 +30,9 @@ void sub_0801BA28(void) {
     (((struct FixedRec_030031A0 *)0x030031A0)->m10) = 0;
     (((struct FixedRec_030031A0 *)0x030031A0)->m14) = 0;
     (((struct FixedRec_030031A0 *)0x030031A0)->m18) = 0;
-    *(s32 *)0x030031F4 = 0;
-    *(s32 *)0x030031F0 = 0;
+    D_030031F0 = D_030031F4 = 0;
     (((struct FixedRec_030031A0 *)0x030031A0)->m0) = 0x28;
     (((struct FixedRec_030031A0 *)0x030031A0)->m4) = 0x32;
     (((struct FixedRec_030031A0 *)0x030031A0)->m8) = 0;
-    *(s32 *)0x030031EC = 0;
+    D_030031EC = 0;
 }
