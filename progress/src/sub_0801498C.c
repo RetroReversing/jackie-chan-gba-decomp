@@ -29,12 +29,16 @@ typedef struct {
     u8 mC;
 } Rec_sub_0801498C_temp_r2;
 
+extern s32 D_030053C0[][3];
+
 void sub_0801498C(void *arg0) {
+  s32 wide_sum;
     void *temp_r2;
 
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) (0x80 | M2C_FIELD(arg0, u8 *, 0x28));
+    wide_sum = D_030053C0[M2C_FIELD(arg0, u8 *, 5)][0] + 8;
     temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-    (((Rec_sub_0801498C_temp_r2 *) temp_r2)->m8) = (s8) (*(s32 *)(0x030053C0 + (M2C_FIELD(arg0, u8 *, 5) * 0xC)) + 8);
+    (((Rec_sub_0801498C_temp_r2 *) temp_r2)->m8) = (s8) wide_sum;
     do { (((Rec_sub_0801498C_temp_r2 *) temp_r2)->m9) = 0;
     (((Rec_sub_0801498C_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_0801498C_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_0801498C_temp_r2 *) temp_r2)->mC));
