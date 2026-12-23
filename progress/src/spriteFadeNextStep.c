@@ -19,7 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK objInstallStepCallback(s32);                          /* extern */
 
-void sub_08007A1C(s32 arg0) {
-    setCmdByte(0x23);
-    objInstallStepCallback(arg0);
+/**
+ * Starts the next step of a sprite fade. It sends command 0x13 through setCmdByte and installs step as
+ * the object's step callback. startSpriteFade hands this function to the fade as its second-stage
+ * callback.
+ */
+void spriteFadeNextStep(s32 step) {
+    setCmdByte(0x13);
+    objInstallStepCallback(step);
 }

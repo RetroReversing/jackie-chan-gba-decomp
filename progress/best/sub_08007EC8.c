@@ -23,7 +23,7 @@ s32 loadBgLayer(u16, u8, s32 *);           /* extern */
 s32 sub_080085F0(s32);                      /* extern */
 s32 videoResetRegs(s32 *);                    /* extern */
 s32 initTableRecord(s32, s32);                     /* extern */
-s32 sub_08008D1C(s32);                      /* extern */
+s32 setTableRecordIndex(s32);                      /* extern */
 s32 objDestroyChildSlots(s32);                      /* extern */
 s32 sub_0801BBBA(s32);                          /* extern */
 s32 sub_0801BE90(s32, s32);                     /* extern */
@@ -94,7 +94,7 @@ s32 __repair_phase_arg0;
                     objUpdateAll();
                     sub_0801BE90(0x03004B20, 0);
                     if (((*(s32 *)((s8 *)(*(s32 **)((s8 *)((void *)lit_30050E0) + 4)) + 0x38)) != 0) && (sub_08020D3C(lit_30050E0) != (*(s8 *)((s8 *)((void *)lit_30050E0) + 0)))) {
-                        sub_08008D1C(lit_30050E0);
+                        setTableRecordIndex(lit_30050E0);
                         var_r5 = 0;
                     }
                 } while (0); }

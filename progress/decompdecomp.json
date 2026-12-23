@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798039355.017407,
- "revision": 4636,
+ "saved_at": 1798039405.106028,
+ "revision": 4646,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -494,8 +494,7 @@
    "flags": [
     "-mthumb-interwork",
     "-O2"
-   ],
-   "timeout": 20
+   ]
   },
   "108936:134326664": {
    "function": "actorCheckHoldFlag",
@@ -1624,6 +1623,15 @@
     "-mthumb-interwork",
     "-O2"
    ]
+  },
+  "37552:134255280": {
+   "vram": 134255280,
+   "function": "sub_080092B0",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
   }
  },
  "instructions": "",
@@ -1675,6 +1683,7 @@
   "local_source_17179869436": "common_local_source_17179869436.h",
   "local_source_17179869462": "common_local_source_17179869462.h",
   "local_source_17179869463": "common_local_source_17179869463.h",
+  "local_source_17179869469": "common_local_source_17179869469.h",
   "local_source_17179869472": "common_local_source_17179869472.h",
   "local_source_17179869484": "common_local_source_17179869484.h",
   "local_source_17179869486": "common_local_source_17179869486.h",
@@ -1780,8 +1789,7 @@
   "local_source_17179870303": "common_local_source_17179870303.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -2857,7 +2865,7 @@
   "objTickTimerSetFlag4": {
    "vram": 134248508,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "maybeSpawnMarkerSprite": {
    "vram": 134248532,
@@ -2874,40 +2882,40 @@
    "matched_by": "manual-91b138a06e6043b9",
    "readable": true
   },
-  "sub_080078F8": {
+  "spriteFadeNextStep": {
    "vram": 134248696,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spriteFadeDone": {
    "vram": 134248720,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08007930": {
+  "objSetCmd14AndInstallStep": {
    "vram": 134248752,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objBeginFadeTimer": {
    "vram": 134248776,
    "matched_by": "manual-93872359e4f44b80",
    "readable": true
   },
-  "sub_08007964": {
+  "objEnterStep15": {
    "vram": 134248804,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objStartFadeTaskAlt2": {
    "vram": 134248828,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_080079C8": {
+  "objSetCmd16AndInstallStep": {
    "vram": 134248904,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objStartFadeTaskAlt3": {
    "vram": 134248928,
@@ -2919,10 +2927,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08007A1C": {
+  "objEnterStep23": {
    "vram": 134248988,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "decayCheckSettled": {
    "vram": 134249012,
@@ -2939,10 +2947,10 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_08007AE0": {
+  "objEnterStep26": {
    "vram": 134249184,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "fadeStartCountdown": {
    "vram": 134249208,
@@ -2984,10 +2992,10 @@
    "matched_by": "manual-fcca650048084026",
    "readable": false
   },
-  "sub_08007C70": {
+  "objEnqueueAndClear8": {
    "vram": 134249584,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spriteLoadRecord": {
    "vram": 134249608,
@@ -3104,10 +3112,10 @@
    "matched_by": "manual-8835e4f9e6024028",
    "readable": true
   },
-  "sub_08008D1C": {
+  "setTableRecordIndex": {
    "vram": 134253852,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "romTableLookup": {
    "vram": 134253876,
@@ -3171,8 +3179,8 @@
   },
   "sub_080092B0": {
    "vram": 134255280,
-   "best_score": 15,
-   "best_by": "manual-8837c6480cb741bc"
+   "matched_by": "manual-77a657f79a8b4c2a",
+   "readable": false
   },
   "actorSnapshotMotion": {
    "vram": 134255544,
@@ -7238,6 +7246,7 @@
   "actorCountStep": "local_source_17179869436",
   "objAllocAnimRecord": "local_source_17179869462",
   "actorAllocFacingRecord": "local_source_17179869463",
+  "sub_080092B0": "local_source_17179869469",
   "actorUpdatePosition": "local_source_17179869472",
   "motionPositionOutOfRange": "local_source_17179869484",
   "objRunAltCallback": "local_source_17179869486",
@@ -8697,7 +8706,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080078F8",
+   "name": "spriteFadeNextStep",
    "vram": 134248696,
    "size": 22,
    "status": "open"
@@ -8709,7 +8718,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007930",
+   "name": "objSetCmd14AndInstallStep",
    "vram": 134248752,
    "size": 22,
    "status": "open"
@@ -8721,7 +8730,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007964",
+   "name": "objEnterStep15",
    "vram": 134248804,
    "size": 22,
    "status": "open"
@@ -8733,7 +8742,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080079C8",
+   "name": "objSetCmd16AndInstallStep",
    "vram": 134248904,
    "size": 22,
    "status": "open"
@@ -8751,7 +8760,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007A1C",
+   "name": "objEnterStep23",
    "vram": 134248988,
    "size": 22,
    "status": "open"
@@ -8775,7 +8784,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007AE0",
+   "name": "objEnterStep26",
    "vram": 134249184,
    "size": 22,
    "status": "open"
@@ -8829,7 +8838,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007C70",
+   "name": "objEnqueueAndClear8",
    "vram": 134249584,
    "size": 22,
    "status": "open"
@@ -8973,7 +8982,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08008D1C",
+   "name": "setTableRecordIndex",
    "vram": 134253852,
    "size": 22,
    "status": "open"
@@ -15401,9 +15410,21 @@
    "kind": "func"
   },
   {
+   "name": "spriteFadeNextStep",
+   "address": 134248696,
+   "size": 22,
+   "kind": "func"
+  },
+  {
    "name": "spriteFadeDone",
    "address": 134248720,
    "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objSetCmd14AndInstallStep",
+   "address": 134248752,
+   "size": 22,
    "kind": "func"
   },
   {
@@ -15413,15 +15434,33 @@
    "kind": "func"
   },
   {
+   "name": "objEnterStep15",
+   "address": 134248804,
+   "size": 22,
+   "kind": "func"
+  },
+  {
    "name": "objStartFadeTaskAlt2",
    "address": 134248828,
    "size": 32,
    "kind": "func"
   },
   {
+   "name": "objSetCmd16AndInstallStep",
+   "address": 134248904,
+   "size": 22,
+   "kind": "func"
+  },
+  {
    "name": "objStartFadeTaskAlt3",
    "address": 134248928,
    "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterStep23",
+   "address": 134248988,
+   "size": 22,
    "kind": "func"
   },
   {
@@ -15440,6 +15479,12 @@
    "name": "onFadeDone",
    "address": 134249112,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterStep26",
+   "address": 134249184,
+   "size": 22,
    "kind": "func"
   },
   {
@@ -15470,6 +15515,12 @@
    "name": "actorSetupSprite",
    "address": 134249428,
    "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "objEnqueueAndClear8",
+   "address": 134249584,
+   "size": 22,
    "kind": "func"
   },
   {
@@ -15554,6 +15605,12 @@
    "name": "initTableRecord",
    "address": 134253808,
    "size": 42,
+   "kind": "func"
+  },
+  {
+   "name": "setTableRecordIndex",
+   "address": 134253852,
+   "size": 22,
    "kind": "func"
   },
   {

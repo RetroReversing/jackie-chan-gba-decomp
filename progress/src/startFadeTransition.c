@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 objSpawnEntity(s32);                          /* extern */
 extern s32 tickFadeTimer;
-extern s32 sub_08007A1C;
+extern s32 objEnterStep23;
 extern s32 onFadeDone;
 
 struct FixedRec_03003E30 { u8 pad0[0xC]; s32 *mC; u8 pad10[0x8]; s32 *m18; };
@@ -60,7 +60,7 @@ void startFadeTransition(void *obj) {
     *(volatile u16 *)0x04000050 |= 1;
     objSpawnEntity(0x95);
     gObjDoneHook = &onFadeDone;
-    set(obj, 2, &sub_08007A1C);
+    set(obj, 2, &objEnterStep23);
     (*(s32 **)((s8 *)obj + 0x20)) = &tickFadeTimer;
 }
 

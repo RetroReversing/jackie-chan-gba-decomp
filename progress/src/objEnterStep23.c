@@ -16,9 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 romTableLookup(int);                               /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
+M2C_UNK objInstallStepCallback(s32);                          /* extern */
 
-void sub_08008D1C(void *arg0, s32 arg1) {
-    do { M2C_FIELD(arg0, s32 *, 4) = romTableLookup(arg1);
-    M2C_FIELD(arg0, s8 *, 0) = arg1; } while (0);
+/**
+ * Enters the step-23 state of an object. It sends command 0x23 through setCmdByte and installs step as
+ * the object's step callback. startFadeTransition uses it as the next step after its countdown.
+ */
+void objEnterStep23(s32 step) {
+    setCmdByte(0x23);
+    objInstallStepCallback(step);
 }

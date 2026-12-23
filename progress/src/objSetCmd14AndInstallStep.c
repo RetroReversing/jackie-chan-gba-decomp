@@ -19,7 +19,11 @@ extern f32 m2c_fbits;
 M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK objInstallStepCallback(s32);                          /* extern */
 
-void sub_08007930(s32 arg0) {
+/**
+ * Writes command byte 0x14 through setCmdByte, then installs the step callback on the object with
+ * objInstallStepCallback. It is called from objBeginFadeTimer when a fade starts.
+ */
+void objSetCmd14AndInstallStep(s32 obj) {
     setCmdByte(0x14);
-    objInstallStepCallback(arg0);
+    objInstallStepCallback(obj);
 }

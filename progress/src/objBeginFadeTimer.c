@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #endif
 
 extern s32 tickFadeTimer;
-extern s32 sub_08007930;
+extern s32 objSetCmd14AndInstallStep;
 
 /**
  * Starts a two-frame fade countdown on obj. It sets the shared timer gFadeTimer to 2, stores
- * sub_08007930 as the pending callback at obj+0x24, and makes tickFadeTimer the object's step function
+ * objSetCmd14AndInstallStep as the pending callback at obj+0x24, and makes tickFadeTimer the object's step function
  * at obj+0x20. Identical to sub_080077CC.
  */
 void objBeginFadeTimer(void *obj) {
@@ -32,7 +32,7 @@ void objBeginFadeTimer(void *obj) {
 
     pendingStep = (s8 *)obj + 0x24;
     frames = 2;
-    afterFade = &sub_08007930;
+    afterFade = &objSetCmd14AndInstallStep;
     *(s32 *)0x03000B4C = frames;
     (*(s32 **)pendingStep) = afterFade;
     (*(s32 **)((s8 *)obj + 0x20)) = &tickFadeTimer;

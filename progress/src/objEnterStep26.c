@@ -19,7 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK objInstallStepCallback(s32);                          /* extern */
 
-void sub_080079C8(s32 arg0) {
-    setCmdByte(0x16);
-    objInstallStepCallback(arg0);
+/**
+ * Enters the step-26 state of an object. It sends command 0x26 through setCmdByte and installs step as
+ * the object's step callback. fadeStartCountdown uses it as the callback that runs when the fade
+ * countdown ends.
+ */
+void objEnterStep26(s32 step) {
+    setCmdByte(0x26);
+    objInstallStepCallback(step);
 }

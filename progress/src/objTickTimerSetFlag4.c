@@ -16,12 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void objTickTimerSetFlag4(void *arg0) {
-    s32 temp_r0;
+/**
+ * Decrements the object's s32 timer at +0x44 once per frame. When the timer reaches zero, it sets bit
+ * 0x04 in the object's flags byte at +0, which marks the wait as finished. It is called from
+ * objInitChildWait.
+ */
+void objTickTimerSetFlag4(void *obj) {
+    s32 timer;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x44) - 1;
-    M2C_FIELD(arg0, s32 *, 0x44) = temp_r0;
-    if (temp_r0 == 0) {
-        M2C_FIELD(arg0, u8 *, 0) = (u8) (4 | M2C_FIELD(arg0, u8 *, 0));
+    timer = M2C_FIELD(obj, s32 *, 0x44) - 1;
+    M2C_FIELD(obj, s32 *, 0x44) = timer;
+    if (timer == 0) {
+        M2C_FIELD(obj, u8 *, 0) = (u8) (4 | M2C_FIELD(obj, u8 *, 0));
     }
 }

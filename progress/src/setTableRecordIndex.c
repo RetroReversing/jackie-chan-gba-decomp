@@ -16,9 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK queuePush(s32, void *);                  /* extern */
+s32 romTableLookup(int);                               /* extern */
 
-void sub_08007C70(void *arg0, s32 arg1) {
-    queuePush(arg1, arg0);
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+/**
+ * Points a table record at an entry of the ROM table. It stores index in the record's first byte and
+ * the value romTableLookup(index) finds in its word at offset 4. The caller in the table loop uses it
+ * to switch the record to a new entry.
+ */
+void setTableRecordIndex(void *rec, s32 index) {
+    do { M2C_FIELD(rec, s32 *, 4) = romTableLookup(index);
+    M2C_FIELD(rec, s8 *, 0) = index; } while (0);
 }

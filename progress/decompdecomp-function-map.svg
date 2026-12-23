@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
-<title id="title">746 / 1,139 functions matched (65.5%)</title>
+<title id="title">747 / 1,139 functions matched (65.6%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="330" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">746 / 1,139 functions matched (65.5%)</text>
+<text x="20" y="59" font-size="16">747 / 1,139 functions matched (65.6%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="523.968" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="524.671" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 746</text>
+<text x="36" y="118" font-size="13">Matched: 747</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 334</text>
+<text x="236" y="118" font-size="13">Attempt: 333</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 59</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -692,25 +692,25 @@
 <g><title>objInitChildWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080078F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>spriteFadeNextStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spriteFadeDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007930: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetCmd14AndInstallStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objBeginFadeTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007964: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterStep15: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objStartFadeTaskAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080079C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetCmd16AndInstallStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objStartFadeTaskAlt3: {&#x27;matched&#x27;: 1}</title>
@@ -719,7 +719,7 @@
 <g><title>sub_08007A00: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007A1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterStep23: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>decayCheckSettled: {&#x27;matched&#x27;: 1}</title>
@@ -731,7 +731,7 @@
 <g><title>onFadeDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007AE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterStep26: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>fadeStartCountdown: {&#x27;matched&#x27;: 1}</title>
@@ -758,7 +758,7 @@
 <g><title>sub_08007C5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007C70: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnqueueAndClear8: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spriteLoadRecord: {&#x27;matched&#x27;: 1}</title>
@@ -830,7 +830,7 @@
 <g><title>initTableRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08008D1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTableRecordIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>romTableLookup: {&#x27;matched&#x27;: 1}</title>
@@ -869,8 +869,8 @@
 <g><title>objSyncSprite: {&#x27;attempt&#x27;: 1}</title>
 <rect x="450.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080092B0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="460.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_080092B0: {&#x27;matched&#x27;: 1}</title>
+<rect x="460.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorSnapshotMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="190" width="8.000" height="8" fill="#238636"/>

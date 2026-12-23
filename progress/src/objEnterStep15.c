@@ -19,7 +19,11 @@ extern f32 m2c_fbits;
 M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK objInstallStepCallback(s32);                          /* extern */
 
-void sub_080078F8(s32 arg0) {
-    setCmdByte(0x13);
-    objInstallStepCallback(arg0);
+/**
+ * Enters the step-15 state of an object. It sends command 0x15 through setCmdByte and installs step as
+ * the object's step callback. It is reached through a function pointer, not by direct calls.
+ */
+void objEnterStep15(s32 step) {
+    setCmdByte(0x15);
+    objInstallStepCallback(step);
 }

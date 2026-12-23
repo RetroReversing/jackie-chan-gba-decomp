@@ -19,7 +19,11 @@ extern f32 m2c_fbits;
 M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK objInstallStepCallback(s32);                          /* extern */
 
-void sub_08007964(s32 arg0) {
-    setCmdByte(0x15);
-    objInstallStepCallback(arg0);
+/**
+ * Writes command byte 0x16 through setCmdByte, then installs the step callback on the object with
+ * objInstallStepCallback. It is queued as the next callback by startSingleSpriteFade.
+ */
+void objSetCmd16AndInstallStep(s32 obj) {
+    setCmdByte(0x16);
+    objInstallStepCallback(obj);
 }

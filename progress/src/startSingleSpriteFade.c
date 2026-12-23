@@ -1,5 +1,5 @@
 extern void tickFadeTimer();
-extern void sub_080079C8();
+extern void objSetCmd16AndInstallStep();
 extern void objStartFadeTaskAlt3();
 
 struct Obj {
@@ -20,7 +20,7 @@ extern s32 gFadeTimer;
 /**
  * Starts a fade on the sprite in gSpriteTable.m18: it sets flag bits 0x04 and 0x02 on the sprite, sets
  * two 16-bit fields to 0x50 and 0x40, and installs objStartFadeTaskAlt3 as the done hook. It also starts a
- * two-frame countdown in gFadeTimer, queues sub_080079C8 as the next callback, and sets tickFadeTimer
+ * two-frame countdown in gFadeTimer, queues objSetCmd16AndInstallStep as the next callback, and sets tickFadeTimer
  * as the current one.
  */
 void startSingleSpriteFade(struct Arg *fade) {
@@ -33,7 +33,7 @@ void startSingleSpriteFade(struct Arg *fade) {
     gObjDoneHook = objStartFadeTaskAlt3;
     {
     s32 fadeFrames = 2;
-    void *nextCb = sub_080079C8;
+    void *nextCb = objSetCmd16AndInstallStep;
     gFadeTimer = fadeFrames;
     fade->m24 = nextCb;
     }

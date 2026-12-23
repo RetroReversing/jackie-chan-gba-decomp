@@ -16,10 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setCmdByte(s32);                          /* extern */
-M2C_UNK objInstallStepCallback(s32);                          /* extern */
+M2C_UNK queuePush(s32, void *);                  /* extern */
 
-void sub_08007AE0(s32 arg0) {
-    setCmdByte(0x26);
-    objInstallStepCallback(arg0);
+/**
+ * Pushes obj onto the value queue, then clears the 32-bit word at offset +8 of obj so it is not picked
+ * up again. It is reached through a pointer or table, not by a direct call.
+ */
+void objEnqueueAndClear8(void *obj, s32 queue) {
+    queuePush(queue, obj);
+    M2C_FIELD(obj, s32 *, 8) = 0;
 }

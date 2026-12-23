@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK sub_08006F14;
 extern M2C_UNK tickFadeTimer;
-extern M2C_UNK sub_08007AE0;
+extern M2C_UNK objEnterStep26;
 
 extern M2C_UNK *gPhaseHook;
 extern s32 gFadeTimer;
@@ -26,12 +26,12 @@ extern s32 D_03000B58;
 
 /**
  * Starts a fade countdown on an object. It arms gFadeTimer to 2, installs tickFadeTimer as the
- * object's per-frame callback, and stores sub_08007AE0 as the callback that runs when the countdown
+ * object's per-frame callback, and stores objEnterStep26 as the callback that runs when the countdown
  * ends. It also clears D_03000B58 and points D_03000B40 at sub_08006F14.
  */
 void fadeStartCountdown(void *obj) {
     gPhaseHook = &sub_08006F14;
-    { s32 timer = 2; M2C_UNK *nextCb = &sub_08007AE0; gFadeTimer = timer;
+    { s32 timer = 2; M2C_UNK *nextCb = &objEnterStep26; gFadeTimer = timer;
     M2C_FIELD(obj, M2C_UNK **, 0x24) = nextCb; }
     M2C_FIELD(obj, M2C_UNK **, 0x20) = &tickFadeTimer;
     D_03000B58 = 0;
