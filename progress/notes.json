@@ -2787,15 +2787,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:25772cb283eab9485386d5321db951d5a566937f5f1596a5a2168c571ab5b28d"
  },
  {
-  "function": "sub_08014354",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363664.18628,
-  "score_before": 2340,
-  "score_after": 1945,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1b90920fece455d07108b3585c2ec6eeb6401c3799c2d4afcd9dcc1aa03b5858"
- },
- {
   "function": "actorSpawnAttachedSprite",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -4025,15 +4016,6 @@
   "score_before": 1845,
   "score_after": 1440,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d085ecbd6c33a8c63da282bdcf351e78868f35e3eb0ff8af50b34ed6c293ceb"
- },
- {
-  "function": "sub_08014354",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1450 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383622.028505,
-  "score_before": 1945,
-  "score_after": 1450,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1b90920fece455d07108b3585c2ec6eeb6401c3799c2d4afcd9dcc1aa03b5858"
  },
  {
   "function": "actorSpawnAttachedSprite",
@@ -5283,15 +5265,6 @@
   "score_before": 1190,
   "score_after": 975,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c37905160210ee15408067dc5b356ad91e37797275d72a79277508b88847d2a2"
- },
- {
-  "function": "sub_08014354",
-  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:1215,code_label_address:1000 from 1445; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495227.929984,
-  "score_before": 1450,
-  "score_after": 1000,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1b90920fece455d07108b3585c2ec6eeb6401c3799c2d4afcd9dcc1aa03b5858"
  },
  {
   "function": "sub_0801D838",
@@ -8850,5 +8823,32 @@
   "created_at": 1798001295.970946,
   "score_before": 955,
   "score_after": 2435
+ },
+ {
+  "function": "sub_08014354",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363664.18628,
+  "score_before": 2340,
+  "score_after": 1945,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1b90920fece455d07108b3585c2ec6eeb6401c3799c2d4afcd9dcc1aa03b5858"
+ },
+ {
+  "function": "sub_08014354",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1450 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383622.028505,
+  "score_before": 1945,
+  "score_after": 1450,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1b90920fece455d07108b3585c2ec6eeb6401c3799c2d4afcd9dcc1aa03b5858"
+ },
+ {
+  "function": "sub_08014354",
+  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:1215,code_label_address:1000 from 1445; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495227.929984,
+  "score_before": 1450,
+  "score_after": 1000,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1b90920fece455d07108b3585c2ec6eeb6401c3799c2d4afcd9dcc1aa03b5858"
  }
 ]
