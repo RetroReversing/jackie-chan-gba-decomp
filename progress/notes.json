@@ -2972,15 +2972,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:350273e511ac663bbc4e28877209b2a2c4f35ffbd9af23ac3da71fdccc8d8901"
  },
  {
-  "function": "sub_080111DC",
-  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
-  "by": "manual-93872359e4f44b80",
-  "created_at": 1796379099.141336,
-  "score_before": 550,
-  "score_after": 540,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f479a9b5344fb9441b3ddde8c8dacc93287f4aed6bb6f649bde3f2b0adf5d824"
- },
- {
   "function": "sub_08004AC8",
   "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
@@ -3059,15 +3050,6 @@
   "score_before": 700,
   "score_after": 280,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a774f43312999a1d6322d41ea32512927d157a9a42ec5fbe88f5d7b1ac624bf6"
- },
- {
-  "function": "sub_080111DC",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 340 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383559.2421372,
-  "score_before": 540,
-  "score_after": 340,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f479a9b5344fb9441b3ddde8c8dacc93287f4aed6bb6f649bde3f2b0adf5d824"
  },
  {
   "function": "sub_0800BF1C",
@@ -6332,5 +6314,23 @@
   "score_before": 1040,
   "score_after": 380,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:061b44dffe11afd28c8ea82a3691aab9f88967993b9034e1ed7aacf853bc1c6c"
+ },
+ {
+  "function": "sub_080111DC",
+  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
+  "by": "manual-93872359e4f44b80",
+  "created_at": 1796379099.141336,
+  "score_before": 550,
+  "score_after": 540,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f479a9b5344fb9441b3ddde8c8dacc93287f4aed6bb6f649bde3f2b0adf5d824"
+ },
+ {
+  "function": "sub_080111DC",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 340 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383559.2421372,
+  "score_before": 540,
+  "score_after": 340,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f479a9b5344fb9441b3ddde8c8dacc93287f4aed6bb6f649bde3f2b0adf5d824"
  }
 ]
