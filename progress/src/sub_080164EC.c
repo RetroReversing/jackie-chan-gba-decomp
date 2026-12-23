@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08020D3C();                             /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_08016398;
+extern M2C_UNK objResetWander;
 
 typedef struct {
     char pad0[0x18];
@@ -37,7 +37,7 @@ void sub_080164EC(const void *arg0) {
 
     do { temp_r2 = (((Rec_sub_080164EC_arg0 *) arg0)->m18); } while (0);
     (((Rec_sub_080164EC_temp_r2 *) temp_r2)->m10) = (u8) (8 | (((Rec_sub_080164EC_temp_r2 *) temp_r2)->m10));
-    (((Rec_sub_080164EC_arg0 *) arg0)->m24) = &sub_08016398;
+    (((Rec_sub_080164EC_arg0 *) arg0)->m24) = &objResetWander;
     (((Rec_sub_080164EC_arg0 *) arg0)->m20) = &objRunAltCallback;
     sub_08020D3C();
 }

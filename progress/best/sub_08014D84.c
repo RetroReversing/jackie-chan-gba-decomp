@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 u8 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
-extern M2C_UNK sub_08014E9C;
+extern M2C_UNK objStartRandomAnim;
 extern M2C_UNK sub_08015010;
 extern M2C_UNK sub_08015200;
 
@@ -63,7 +63,7 @@ void sub_08014D84(void *arg0) {
     }
     temp_r2 = actorCompareTarget(arg0, var_r5, 0x1E, 4, 0, 0);
     if (temp_r2 == 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08014E9C;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objStartRandomAnim;
         return;
     }
     if (1 & temp_r2) {

@@ -297,7 +297,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0865b26422ccda955f1bc43b3123cf14dd6eafec855653629310ae8cb7f72f4f"
  },
  {
-  "function": "sub_08007080",
+  "function": "objRegisterSlot",
   "text": "Profile probe: this saved C scores 1405 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338700.237868,
@@ -333,7 +333,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ce2e7b4b595d5b345cdaa9bfb2138847b2ad720904be02dc36bd4a8d2dc5343"
  },
  {
-  "function": "sub_0801E39C",
+  "function": "linkQueueWrite",
   "text": "Profile probe: this saved C scores 1645 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338702.582443,
@@ -2123,7 +2123,7 @@
   "score_after": 1710
  },
  {
-  "function": "sub_0801E39C",
+  "function": "linkQueueWrite",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1660 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 2150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1796347184.127223,
@@ -2699,7 +2699,7 @@
   "score_after": 525
  },
  {
-  "function": "sub_0801E39C",
+  "function": "linkQueueWrite",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1660 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2760 under its own settings (the saved C: 1670); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1796354303.57934,
@@ -3141,7 +3141,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c52430c581c2345ea34159cf8a07716c71ad84db307d8adabfb58cea3e5cd191"
  },
  {
-  "function": "sub_0800F4E0",
+  "function": "objInitPoolRecord",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 510 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 665 under its own settings (the saved C: 120); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1796379075.305042,
@@ -3149,7 +3149,7 @@
   "score_after": 510
  },
  {
-  "function": "sub_0800F4E0",
+  "function": "objInitPoolRecord",
   "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
   "created_at": 1796379077.155971,
@@ -3632,7 +3632,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
  },
  {
-  "function": "sub_08007010",
+  "function": "objInitSlots",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 705 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383580.38407,
@@ -3659,7 +3659,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c57e69ddbb8c5746c065ddde9e778dd2473d2e828e46252455c23178469f69f0"
  },
  {
-  "function": "sub_08007080",
+  "function": "objRegisterSlot",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 740 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383582.287863,
@@ -4073,7 +4073,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:408c77400ea9ee638525cc4db27f15b3ee80f569fc64f09338c74302cede635f"
  },
  {
-  "function": "sub_08017494",
+  "function": "objPickLinkedCallback",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1255 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383616.681921,
@@ -4945,7 +4945,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:97c450ea7084d225de99b6b0cfdd63f1e8f72e37f0667b4cc4c85c06e8a1fc05"
  },
  {
-  "function": "sub_08007010",
+  "function": "objInitSlots",
   "text": "Library sweep (decomprepair 0.6.716): ram_address_symbol_inline 715 -> 705; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796478390.0192158,
@@ -5345,7 +5345,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:de46f7ae2654c643cc6c2c1d4a47e47457895ea5320031b908e673a6262cafce"
  },
  {
-  "function": "sub_08007CF4",
+  "function": "objListAppend",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:200 from 955; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495128.6139462,
@@ -5552,7 +5552,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:180b150a0b1467c24efaaa42fc6d4f3023464fa00d237eeba03999ca94dcb227"
  },
  {
-  "function": "sub_08007010",
+  "function": "objInitSlots",
   "text": "Library sweep (decomp-repair main): ram_address_symbol_inline:1250,arm_untouched_param_argument:1230 from 2200; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495272.916959,
@@ -6083,7 +6083,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a03ea671c289dc131d71ee6bda481aae29f571be31cc25165ff8b47ee51f7ade"
  },
  {
-  "function": "sub_08006E14",
+  "function": "spriteDecayUpdate",
   "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
   "by": "manual-9e7e8e3f96214ace",
   "created_at": 1796501919.345679,
@@ -6231,6 +6231,15 @@
   "score_before": 6500,
   "score_after": 4150,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0bb99aa8103e8d528d84c621f38a8795e468fd3e03e874b72712c4428b132075"
+ },
+ {
+  "function": "objInitByType",
+  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
+  "by": "manual-76f690a4f2104472",
+  "created_at": 1797191024.915343,
+  "score_before": 2305,
+  "score_after": 1605,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bbaf82af10e7533a09c5b1f618e41729cda46f4b7ffeb97b5478662ae0d9d909"
  },
  {
   "function": "sub_08016690",
@@ -6416,7 +6425,7 @@
   "score_after": 125
  },
  {
-  "function": "sub_08016398",
+  "function": "objResetWander",
   "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
   "by": "manual-bd38819d962a4fd1",
   "created_at": 1797195562.253978,
@@ -6703,7 +6712,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4394240be3634fc5c692c17ef334f13f06197a81eb32fe71bf6f86e348d47002"
  },
  {
-  "function": "sub_08006E14",
+  "function": "spriteDecayUpdate",
   "text": "Profile probe: this saved C scores 1630 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284703.797434,
@@ -6712,7 +6721,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:908f37ac314390be7dd3b04719922e668519789ef105a2f10e543a3e07482b26"
  },
  {
-  "function": "sub_08007010",
+  "function": "objInitSlots",
   "text": "Profile probe: this saved C scores 705 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 1230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284703.978944,
@@ -7186,7 +7195,7 @@
   "score_after": 1620
  },
  {
-  "function": "sub_08014E9C",
+  "function": "objStartRandomAnim",
   "text": "Profile probe: this saved C scores 745 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
   "created_at": 1797285374.425853,
@@ -8706,14 +8715,5 @@
   "score_before": 830,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
- },
- {
-  "function": "sub_08015A74",
-  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
-  "by": "manual-76f690a4f2104472",
-  "created_at": 1797191024.915343,
-  "score_before": 2305,
-  "score_after": 1605,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bbaf82af10e7533a09c5b1f618e41729cda46f4b7ffeb97b5478662ae0d9d909"
  }
 ]

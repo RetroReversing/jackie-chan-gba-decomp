@@ -3,14 +3,14 @@ typedef struct Obj { u8 p0[0x18]; M18 *m18; u8 p1[4]; void (*m20)(void); u8 p2[0
 extern u16 *curActorPtr;
 extern u32 gRelocBase;
 extern void sub_080175FC(void);
-extern void sub_08017494(void);
+extern void objPickLinkedCallback(void);
 s32 sub_08017D68(s32, void *, s32, s32, s32);
 void objTryAllocSlot(u16);
 
 /**
  * Compares this object's vertical position with its linked object. If it is on the wrong side for its
  * flag, it switches to the next step. Otherwise it spawns a child object (id 0x74), resets the state
- * record, and moves on to sub_08017494.
+ * record, and moves on to objPickLinkedCallback.
  */
 void objCheckAgainstLinked(Obj *obj) {
     s32 newType;
@@ -43,6 +43,6 @@ void objCheckAgainstLinked(Obj *obj) {
         rec->fB = 0;
         rec->flags &= 0xF7;
         objTryAllocSlot(0x4B);
-        obj->m20 = sub_08017494;
+        obj->m20 = objPickLinkedCallback;
     }
 }

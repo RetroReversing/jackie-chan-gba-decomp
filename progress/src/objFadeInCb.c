@@ -18,11 +18,16 @@ extern struct Big *D_03000C58;
 extern u16 D_04000050[];
 void sub_080187C0(void);
 void sub_0801899C(void);
-void sub_0801893C(Obj *arg0) {
-    Obj *p = arg0;
-    Obj *q = p;
+/**
+ * Per-frame callback for the fade-in. While the object's timer (m5C) is within its limit, it starts
+ * the fade by setting the blend registers, clears the time counter, and arms a 0xFA-frame countdown
+ * before switching to sub_0801899C. After that it counts the countdown down to zero.
+ */
+void objFadeInCb(Obj *obj) {
+    Obj *self = obj;
+    Obj *cur = self;
     vu16 *reg;
-    if (p->m5C <= 0x116FFF) {
+    if (self->m5C <= 0x116FFF) {
         if (D_03000C58 != NULL) {
             D_03000C58->m20 = sub_080187C0;
             D_03000C58->m122 = 0xFA;
@@ -30,11 +35,11 @@ void sub_0801893C(Obj *arg0) {
         reg = (vu16 *) D_04000050;
         *reg = 0x1FDF;
         reg += 2;
-        p->m50 = 0;
+        self->m50 = 0;
         *reg = 0;
-        p->m44 = 0xFA;
-        p->m20 = sub_0801899C;
-    } else if (q->m44 != 0) {
-        q->m44--;
+        self->m44 = 0xFA;
+        self->m20 = sub_0801899C;
+    } else if (cur->m44 != 0) {
+        cur->m44--;
     }
 }

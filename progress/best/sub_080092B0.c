@@ -3,7 +3,7 @@ typedef struct Obj Obj;
 struct Obj { u8 pad0[0x14]; s32 m14; Spr *m18; u8 pad1C[0x68]; u16 *m84; };
 typedef struct { u16 *m0; u8 pad4[4]; } Slot;
 void sub_080007A8(void);
-void *sub_0802145C(void *, const void *, u32);
+void *memCopy(void *, const void *, u32);
 void *memFill(void *, s32, u32);
 extern u32 gRelocBase;
 extern u8 D_03005128;
@@ -41,7 +41,7 @@ void sub_080092B0(void) {
     u8 v;
 
     memFill(objs, 0, 0xC);
-    sub_0802145C(buf, (void *)0x080229A0, 3);
+    memCopy(buf, (void *)0x080229A0, 3);
     sub_080007A8();
     for (i = 0; i < D_03005128; i++) {
         {  e = (Obj *)D_03005134[i].m0; b = gRelocBase; if (e) e = (Obj *)(*(u16 *)e + b); }

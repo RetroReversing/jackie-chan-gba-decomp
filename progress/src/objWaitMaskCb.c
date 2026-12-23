@@ -36,22 +36,28 @@ typedef struct {
     u8 mC;
 } Rec_sub_0801AB08_temp_r1_2;
 
-void sub_0801AB08(void *arg0) {
+/**
+ * Per-frame callback for an object that waits on its mask at 0x122. While the mask has bit 2 set, it
+ * sets the sprite flag 0x10 and returns. When the mask is zero, it marks the global D_03003C80, runs a
+ * sequence-stage-dependent setup, and moves the object to its done state. Otherwise it clears the
+ * sprite flag 0x10.
+ */
+void objWaitMaskCb(void *obj) {
     s32 opk0_;
     s32 lit0_;
-    u16 temp_r1;
-    void *temp_r0;
-    void *temp_r1_2;
+    u16 mask;
+    void *sprite;
+    void *doneSprite;
 
-    temp_r1 = (((Rec_sub_0801AB08_arg0 *) arg0)->m122);
-    if (temp_r1 != 0) {
-        if (opk0_ = 2, opk0_ &= temp_r1) {
-            temp_r0 = (((Rec_sub_0801AB08_arg0 *) arg0)->m18);
-            (((Rec_sub_0801AB08_temp_r0 *) temp_r0)->mC) = (u8) (0x10 | (((Rec_sub_0801AB08_temp_r0 *) temp_r0)->mC));
+    mask = (((Rec_sub_0801AB08_arg0 *) obj)->m122);
+    if (mask != 0) {
+        if (opk0_ = 2, opk0_ &= mask) {
+            sprite = (((Rec_sub_0801AB08_arg0 *) obj)->m18);
+            (((Rec_sub_0801AB08_temp_r0 *) sprite)->mC) = (u8) (0x10 | (((Rec_sub_0801AB08_temp_r0 *) sprite)->mC));
             return;
         }
-        temp_r1_2 = (((Rec_sub_0801AB08_arg0 *) arg0)->m18);
-        (((Rec_sub_0801AB08_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0xEF & (((Rec_sub_0801AB08_temp_r1_2 *) temp_r1_2)->mC));
+        doneSprite = (((Rec_sub_0801AB08_arg0 *) obj)->m18);
+        (((Rec_sub_0801AB08_temp_r1_2 *) doneSprite)->mC) = (u8) (0xEF & (((Rec_sub_0801AB08_temp_r1_2 *) doneSprite)->mC));
         return;
     }
     lit0_ = 1;
@@ -61,5 +67,5 @@ void sub_0801AB08(void *arg0) {
     } else {
         sub_080031E8(0x1C);
     }
-    (((Rec_sub_0801AB08_arg0 *) arg0)->m20) = &sub_0801AB6C;
+    (((Rec_sub_0801AB08_arg0 *) obj)->m20) = &sub_0801AB6C;
 }

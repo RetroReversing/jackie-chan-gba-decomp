@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK sub_0801AA44;
-extern M2C_UNK sub_0801AB08;
+extern M2C_UNK objWaitMaskCb;
 
 void sub_0801A6C8(void *arg0) {
     M2C_UNK *var_r0;
@@ -33,7 +33,7 @@ void sub_0801A6C8(void *arg0) {
     M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1, u8 *, 0xC));
     if (M2C_FIELD(arg0, u8 *, 0x2C) == 0) {
         M2C_FIELD(arg0, s16 *, 0x122) = 0x32;
-        var_r0 = &sub_0801AB08;
+        var_r0 = &objWaitMaskCb;
     } else {
         M2C_FIELD(arg0, s16 *, 0x122) = 0x50;
         var_r0 = &sub_0801AA44;

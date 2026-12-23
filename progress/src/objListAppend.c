@@ -1,6 +1,6 @@
 extern s32 *D_03005050[];
 
-void sub_08007CF4(u8 *arg0) {
+void objListAppend(u8 *arg0) {
     s32 *list = D_03005050[arg0[0x15] - 1];
     s32 count = (*list)++;
     list++;

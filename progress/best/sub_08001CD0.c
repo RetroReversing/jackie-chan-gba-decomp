@@ -23,7 +23,7 @@ M2C_UNK sub_08018F84(s32);                          /* extern */
 u16 sub_0801E4C4(u16, M2C_UNK *);                   /* extern */
 u16 sub_0801E57C(u16, M2C_UNK *);                   /* extern */
 s32 sub_0801E660(u16, M2C_UNK *);                   /* extern */
-M2C_UNK sub_0802145C(M2C_UNK *, M2C_UNK *, u32);    /* extern */
+M2C_UNK memCopy(M2C_UNK *, M2C_UNK *, u32);    /* extern */
 M2C_UNK memFill(M2C_UNK *, s32, s32);          /* extern */
 
 s32 sub_08001CD0(s32 arg0) {
@@ -101,7 +101,7 @@ loop_19:
                     if (arg0 != 0)
                     {
                         do { memFill(sp0, 0, 8);
-                        sub_0802145C(sp0, var_r7, var_r4_2 > 8U ? 8 : var_r4_2);
+                        memCopy(sp0, var_r7, var_r4_2 > 8U ? 8 : var_r4_2);
                         temp_r5 = sub_0801E57C(var_r6, sp0);
                         var_r5 = temp_r5; } while (0);
                         var_r5 += sub_0801E660(var_r6, sp0);
@@ -116,7 +116,7 @@ loop_19:
                         {
                             var_r2_2 = 8;
                         }
-                        sub_0802145C(var_r7, sp0, var_r2_2);
+                        memCopy(var_r7, sp0, var_r2_2);
                     }
                     var_r6 += 1;
                     (s8 *)var_r7 += 8;

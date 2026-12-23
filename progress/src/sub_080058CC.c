@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *sub_0801BDEC(s32, s32);                       /* extern */
+void *poolAllocRecord(s32, s32);                       /* extern */
 extern M2C_UNK sub_080053C4;
 
 typedef struct {
@@ -33,7 +33,7 @@ typedef struct {
 void sub_080058CC(void *arg0) {
     void *temp_r0;
 
-    temp_r0 = sub_0801BDEC(0x3C, 0x03004B20);
+    temp_r0 = poolAllocRecord(0x3C, 0x03004B20);
     (((Rec_sub_080058CC_arg0 *) arg0)->m18) = temp_r0;
     (((Rec_sub_080058CC_temp_r0 *) temp_r0)->mC) = (u8) (0x40 | (((Rec_sub_080058CC_temp_r0 *) temp_r0)->mC));
     (((Rec_sub_080058CC_arg0 *) arg0)->m20) = &sub_080053C4;

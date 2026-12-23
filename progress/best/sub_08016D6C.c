@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *sub_0801BDEC(s32, s32);                       /* extern */
+void *poolAllocRecord(s32, s32);                       /* extern */
 extern M2C_UNK sub_08011A68;
 extern M2C_UNK sub_08016E38;
 extern M2C_UNK sub_08016EE4;
@@ -105,7 +105,7 @@ block_9:
         var_r0 = -9 & (((Rec_sub_08016D6C_arg0 *) arg0)->m29);
     }
     *var_r1 = var_r0;
-    temp_r0_2 = sub_0801BDEC(var_r2, 0x03004B20);
+    temp_r0_2 = poolAllocRecord(var_r2, 0x03004B20);
     (((Rec_sub_08016D6C_temp_r0_2 *) temp_r0_2)->m8) = (u8) (((Rec_sub_08016D6C_arg0 *) arg0)->m4);
     (((Rec_sub_08016D6C_temp_r0_2 *) temp_r0_2)->m9) = 0;
     (((Rec_sub_08016D6C_temp_r0_2 *) temp_r0_2)->mB) = 0;

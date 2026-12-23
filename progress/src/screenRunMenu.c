@@ -26,10 +26,15 @@ M2C_UNK sub_0801BBBA(s32);                          /* extern */
 M2C_UNK sub_0801BF1A(s32, M2C_UNK *);               /* extern */
 extern M2C_UNK sub_0801B6F0;
 
-void sub_0801B7D0(void) {
-    u8 sp0[0x100];
+/**
+ * Runs the menu screen from start to finish. It fills a flag buffer with updateEntryFlags, sets up the
+ * screen tables with sub_0801BB0C, runs the menu loop in sub_0801B410, and clears the unkept flags
+ * before returning.
+ */
+void screenRunMenu(void) {
+    u8 flagBuf[0x100];
 
-    updateEntryFlags((M2C_UNK *)sp0, 1);
+    updateEntryFlags((M2C_UNK *)flagBuf, 1);
     sub_0801BB0C(0x1C, 0x03003160, 0x03004AE0, 0);
     sub_080035BC(0x03003160);
     sub_0801B410();
@@ -37,5 +42,5 @@ void sub_0801B7D0(void) {
     sub_0801BB7C(0x03003160);
     sub_0801BF1A(0x03004B20, &sub_0801B6F0);
     sub_0801BBBA(0x03004B20);
-    objClearUnkeptFlags((M2C_UNK *)sp0);
+    objClearUnkeptFlags((M2C_UNK *)flagBuf);
 }

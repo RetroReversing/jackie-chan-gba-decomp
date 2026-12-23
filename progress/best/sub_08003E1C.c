@@ -25,7 +25,7 @@ M2C_UNK sub_08004980();                             /* extern */
 M2C_UNK sub_08018F64(s32, M2C_UNK *);               /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 u8 sub_08020D3C(s32, s32);                          /* extern */
-M2C_UNK sub_0802145C(s32, s32, s32);                /* extern */
+M2C_UNK memCopy(s32, s32, s32);                /* extern */
 extern M2C_UNK sub_0800418C;
 
 typedef struct {
@@ -114,7 +114,7 @@ s32 sub_08003E1C(void) {
     *(u8 *)0x03000B38 = 0;
     sub_08018F64(7, &sub_0800418C);
     updateEntryFlags(sp0, 9);
-    sub_0802145C(0x03004B70, 0x08022400, 0x3C);
+    memCopy(0x03004B70, 0x08022400, 0x3C);
     temp_r0 = spriteCreateAt(0x19, 0x78U, 0x14U);
     var_r2 = temp_r0;
     if (var_r2 != NULL) {

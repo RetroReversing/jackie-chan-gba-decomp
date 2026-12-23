@@ -17,7 +17,7 @@ typedef struct {
     s32 unk50;
 } Obj;
 
-u8 *sub_0801BDEC(s32, s32);
+u8 *poolAllocRecord(s32, s32);
 void sub_08018918(void);
 
 void sub_08018B64(Obj *arg0) {
@@ -25,7 +25,7 @@ void sub_08018B64(Obj *arg0) {
     arg0->unk38 = 0;
     arg0->unk3C = 0;
     arg0->unk40 = 0;
-    arg0->unk18 = sub_0801BDEC(0x1D, 0x03004B20);
+    arg0->unk18 = poolAllocRecord(0x1D, 0x03004B20);
     arg0->b4 = 0;
     arg0->c1 = 0;
     arg0->unk50 = 0x3C;

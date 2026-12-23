@@ -7,7 +7,7 @@ struct obj {
 };
 
 extern u8 D_03004B20[];
-s32 sub_0801BDEC(s32, void *);
+s32 poolAllocRecord(s32, void *);
 void sub_08017D20(void);
 
 void sub_08017D38(struct obj *obj) {
@@ -22,6 +22,6 @@ void sub_08017D38(struct obj *obj) {
         v = 0x68;
         break;
     }
-    obj->value = sub_0801BDEC(v, D_03004B20);
+    obj->value = poolAllocRecord(v, D_03004B20);
     obj->func = sub_08017D20;
 }

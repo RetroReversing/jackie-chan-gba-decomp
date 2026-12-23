@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 *sub_08004258(s32);                             /* extern */
-void *sub_0801BDEC(s32, s32);                       /* extern */
+void *poolAllocRecord(s32, s32);                       /* extern */
 M2C_UNK sub_0801BE48(s32, void *, u8);              /* extern */
 u8 sub_0801C35C(s32, void *);                       /* extern */
 u8 sub_08021510(u8 *);                              /* extern */
@@ -74,7 +74,7 @@ u16 *sub_0801AC04(s32 arg0, u16 arg1, u16 arg2, u8 *arg3) {
         var_r5 = *arg3;
         if (temp_r1 != 0xFA) {
 loop_5:
-            temp_r0 = sub_0801BDEC(1, 0x03003160);
+            temp_r0 = poolAllocRecord(1, 0x03003160);
             (((Rec_sub_0801AC04_temp_r0 *) temp_r0)->mE) = var_r8;
             (((Rec_sub_0801AC04_temp_r0 *) temp_r0)->m12) = (u16) sp0;
             (((Rec_sub_0801AC04_temp_r0 *) temp_r0)->m8) = 0;

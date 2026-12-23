@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08000A00(s32);                          /* extern */
 M2C_UNK sub_080028D0(u8, u8);                       /* extern */
 M2C_UNK sub_080183EC(void *);                       /* extern */
-s32 sub_0801BDEC(void *, void *, u8, s32);                          /* extern */
+s32 poolAllocRecord(void *, void *, u8, s32);                          /* extern */
 s8 uDivide(u8, s32);                           /* extern */
 
 void sub_08017F1C(void *arg0, void *arg1) {
@@ -36,7 +36,7 @@ void sub_08017F1C(void *arg0, void *arg1) {
         var_r7 = *(u16 **)0x03005040;
         var_r7 = (*(s32 *)0x03000000) + (*var_r7);
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(arg0, arg1, M2C_FIELD(arg1, u8 *, 4), 0x03004B20);
+    M2C_FIELD(arg0, s32 *, 0x18) = poolAllocRecord(arg0, arg1, M2C_FIELD(arg1, u8 *, 4), 0x03004B20);
     temp_r3 = M2C_FIELD(arg1, u8 *, 0);
     {
         u32 __repair_shifted_0 = temp_r3 << 0x1D;

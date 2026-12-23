@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0801BDEC(s32, s32);                         /* extern */
+s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK sub_08018D20;
 
 void sub_08018CFC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(0x4C, 0x03004B20);
+    M2C_FIELD(arg0, s32 *, 0x18) = poolAllocRecord(0x4C, 0x03004B20);
     M2C_FIELD(arg0, s8 *, 3) = 0xA;
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08018D20;
 }

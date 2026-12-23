@@ -35,25 +35,30 @@ static inline u16 *__resolve(u16 **slot, u32 *anchor) {
     }
     return entry;
 }
-void actorJumpCooldownCb(void *arg0) {
-    u16 *var_r5;
-    s32 temp_r0;
-    void *temp_r1;
+/**
+ * Per-frame callback for a jumping actor. It runs the jump step, then counts down the cooldown timer
+ * at 0x32. When the timer reaches zero it returns the actor to its idle callback, clears the target's
+ * sprite flag, and re-arms actorTryEnterChase as the hit check.
+ */
+void actorJumpCooldownCb(void *actor) {
+    u16 *target;
+    s32 timer;
+    void *sprite;
 
     
-    var_r5 = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
-    actorJumpStep(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x44) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x44) = 1;
+    target = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    actorJumpStep(actor);
+    if (M2C_FIELD(actor, s32 *, 0x44) == 0) {
+        M2C_FIELD(actor, s32 *, 0x44) = 1;
     }
-    if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        temp_r0 = M2C_FIELD(arg0, u16 *, 0x32) - 1;
-        M2C_FIELD(arg0, u16 *, 0x32) = temp_r0;
-        if ((temp_r0 << 0x10) == 0) {
-            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08019668;
-            temp_r1 = M2C_FIELD(var_r5, M2C_UNK **, 0x18);
-            M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xEF & M2C_FIELD(temp_r1, u8 *, 0xC));
-            M2C_FIELD(arg0, M2C_UNK **, 0x3C) = &actorTryEnterChase;
+    if (8 & M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 0xC)) {
+        timer = M2C_FIELD(actor, u16 *, 0x32) - 1;
+        M2C_FIELD(actor, u16 *, 0x32) = timer;
+        if ((timer << 0x10) == 0) {
+            M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_08019668;
+            sprite = M2C_FIELD(target, M2C_UNK **, 0x18);
+            M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xEF & M2C_FIELD(sprite, u8 *, 0xC));
+            M2C_FIELD(actor, M2C_UNK **, 0x3C) = &actorTryEnterChase;
         }
     }
 }

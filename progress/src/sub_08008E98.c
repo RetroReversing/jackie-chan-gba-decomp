@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *sub_0801BDEC(s32, s32);                       /* extern */
+void *poolAllocRecord(s32, s32);                       /* extern */
 extern M2C_UNK actorUpdateSpriteFacing;
 
 typedef struct {
@@ -33,7 +33,7 @@ typedef struct {
 void sub_08008E98(void *arg0) {
     void *temp_r0;
 
-    temp_r0 = sub_0801BDEC(0x53, 0x03004B20);
+    temp_r0 = poolAllocRecord(0x53, 0x03004B20);
     (((Rec_sub_08008E98_arg0 *) arg0)->m18) = temp_r0;
     (((Rec_sub_08008E98_temp_r0 *) temp_r0)->mC) = (u8) (0x40 | (((Rec_sub_08008E98_temp_r0 *) temp_r0)->mC));
     (((Rec_sub_08008E98_arg0 *) arg0)->m20) = &actorUpdateSpriteFacing;

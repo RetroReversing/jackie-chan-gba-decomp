@@ -37,7 +37,7 @@ s32 sub_08015524(s32);                              /* extern */
 M2C_UNK sub_08018CB8();                             /* extern */
 M2C_UNK sub_08018F64();               /* extern */
 M2C_UNK sub_0801A124();                             /* extern */
-M2C_UNK sub_0801B7D0();                             /* extern */
+M2C_UNK screenRunMenu();                             /* extern */
 M2C_UNK sub_0801B8B4(u16);                          /* extern */
 M2C_UNK sub_0801BA28();                             /* extern */
 M2C_UNK sub_0801BAA0();                             /* extern */
@@ -181,7 +181,7 @@ char *__repair_addr;
                 D_03000A40 = gFlagHoldMask;
             }
         } else if (8 & (gFlagSetMask)) {
-            sub_0801B7D0();
+            screenRunMenu();
         }
         {
             u16 k = D_03000A40;

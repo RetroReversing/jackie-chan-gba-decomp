@@ -34,7 +34,7 @@ extern void sub_08016A88();
 extern void sub_08016A8C();
 extern void sub_080169F0();
 extern void sub_08011A68();
-Snd *sub_0801BDEC(u8, void *);
+Snd *poolAllocRecord(u8, void *);
 extern u8 D_03004B20[];
 
 /**
@@ -69,7 +69,7 @@ void actorInitSound(Obj *obj)
         obj->b3 = 0;
         break;
     }
-    sound = sub_0801BDEC(soundId, D_03004B20);
+    sound = poolAllocRecord(soundId, D_03004B20);
     obj->m18 = sound;
     sound->m8 = obj->m4;
     sound->m9 = 0;

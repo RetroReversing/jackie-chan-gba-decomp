@@ -23,7 +23,7 @@ struct Obj {
 
 extern u8 D_03004B20[];
 extern s32 D_03000C50;
-s32 sub_0801BDEC(s32, s32);
+s32 poolAllocRecord(s32, s32);
 void sub_080123E0(Obj *);
 void sub_080123E4(Obj *);
 void objHandleHit(Obj *);
@@ -38,7 +38,7 @@ void sub_08012350(Obj *);
 void sub_08012380(Obj *);
 
 static inline void SetHandle(Obj *o, s32 id) {
-    o->handle = sub_0801BDEC(id, 0x03004B20);
+    o->handle = poolAllocRecord(id, 0x03004B20);
 }
 
 /**

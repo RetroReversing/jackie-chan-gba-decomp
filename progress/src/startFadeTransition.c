@@ -24,9 +24,9 @@ extern s32 sub_08007A98;
 struct FixedRec_03003E30 { u8 pad0[0xC]; s32 *mC; u8 pad10[0x8]; s32 *m18; };
 extern s32 *gObjDoneHook;
 extern s32 gFadeTimer;
-extern s8 D_03000B50;
-extern u16 D_03000B52;
-extern u16 D_03000B54;
+extern s8 sDecayMode;
+extern u16 sDecayX;
+extern u16 sDecayY;
 
 static inline void set(void *o, s32 s, s32 *f) { gFadeTimer = s; (*(s32 **)((s8 *)o + 0x24)) = f; }
 /**
@@ -42,9 +42,9 @@ void startFadeTransition(void *obj) {
     void *recA;
     void *recA2;
 
-    D_03000B52 = 0x800;
-    D_03000B54 = 0x100;
-    D_03000B50 = 0;
+    sDecayX = 0x800;
+    sDecayY = 0x100;
+    sDecayMode = 0;
     recA = ((((struct FixedRec_03003E30 *)0x03003E30)->mC));
     (*(u8 *)((s8 *)recA + 0x14)) = (u8) ((*(u8 *)((s8 *)recA + 0x14)) | 4);
     tmp = (void *)0x03003E30;
@@ -55,8 +55,8 @@ void startFadeTransition(void *obj) {
     (*(u8 *)((s8 *)recA2 + 0x14)) = (u8) (0xFD & (*(u8 *)((s8 *)recA2 + 0x14)));
     recC = ((((struct FixedRec_03003E30 *)0x03003E30)->m18));
     (*(u8 *)((s8 *)recC + 0x14)) = (u8) (0xFD & (*(u8 *)((s8 *)recC + 0x14)));
-    (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->mC)) + 0x1C)) = (u16) D_03000B52;
-    (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = (u16) D_03000B54;
+    (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->mC)) + 0x1C)) = (u16) sDecayX;
+    (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = (u16) sDecayY;
     *(volatile u16 *)0x04000050 |= 1;
     sub_08004258(0x95);
     gObjDoneHook = &sub_08007A98;

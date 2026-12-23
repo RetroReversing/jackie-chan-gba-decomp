@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0802145C(M2C_UNK *, s32 *, s32);        /* extern */
+M2C_UNK memCopy(M2C_UNK *, s32 *, s32);        /* extern */
 extern void **D_080206A0;
 
 void sub_08020654(void *arg0, s32 arg1) {
@@ -42,7 +42,7 @@ void sub_08020654(void *arg0, s32 arg1) {
     __repair_frame.f18 = arg1; __repair_frame.f14 = temp;
     __repair_frame.f20 = M2C_FIELD(temp_r2, s32 *, 0x28);
     __repair_frame.f24 = M2C_FIELD(temp_r2, s32 *, 0x24);
-    sub_0802145C(sp0, &__repair_frame, 0x14);
+    memCopy(sp0, &__repair_frame, 0x14);
     sp28 = sp0;
     ((M2C_UNK (*)())(*temp_r4 + 0x9C))(sp0); } while (0);
 }

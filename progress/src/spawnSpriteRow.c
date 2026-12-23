@@ -1,4 +1,4 @@
-void *sub_0801BDEC(s32, s32);                       /* extern */
+void *poolAllocRecord(s32, s32);                       /* extern */
 u8 *sub_0801CE9C(u32);                              /* extern */
 
 typedef struct {
@@ -23,7 +23,7 @@ u8 *spawnSpriteRow(u8 count, u8 y) {
     row = sub_0801CE9C((u32)((count << 0x1A) + 0x04000000) >> 0x18);
     *row = count;
     for (i = 0; i < count; i++) {
-        obj = (SpriteObj *)sub_0801BDEC(0x23, 0x03004B20);
+        obj = (SpriteObj *)poolAllocRecord(0x23, 0x03004B20);
         obj->x = x;
         obj->y = (s16)y;
         obj->flags |= 0x20;

@@ -38,15 +38,21 @@ typedef struct {
     void *m90;
 } Rec_sub_08018A38_arg0;
 
-void sub_08018A38(void *arg0) {
+/**
+ * Initialises an actor that spawns sprites. It installs the four state callbacks, sets up its sprite
+ * from the D_083C52BC record, clears one flag and sets the update and draw hooks. Its sibling
+ * actorInitSprite does the same with a different record. It is reached through a pointer, not a direct
+ * call.
+ */
+void actorInitSpawner(void *actor) {
     s32 opk0_;
-    (((Rec_sub_08018A38_arg0 *) arg0)->m34) = &sub_08018A28;
-    (((Rec_sub_08018A38_arg0 *) arg0)->m38) = 0;
-    (((Rec_sub_08018A38_arg0 *) arg0)->m3C) = &sub_08018A30;
-    (((Rec_sub_08018A38_arg0 *) arg0)->m40) = &sub_08018A34;
-    (((Rec_sub_08018A38_arg0 *) arg0)->m90) = &sub_080187F0;
-    sub_08017F1C(arg0, 0x083C52BC);
-    (((Rec_sub_08018A38_arg0 *) arg0)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_08018A38_arg0 *) arg0)->m0));
-    (((Rec_sub_08018A38_arg0 *) arg0)->m29) = (u8) (4 | (((Rec_sub_08018A38_arg0 *) arg0)->m29));
-    (((Rec_sub_08018A38_arg0 *) arg0)->m20) = &sub_08018640;
+    (((Rec_sub_08018A38_arg0 *) actor)->m34) = &sub_08018A28;
+    (((Rec_sub_08018A38_arg0 *) actor)->m38) = 0;
+    (((Rec_sub_08018A38_arg0 *) actor)->m3C) = &sub_08018A30;
+    (((Rec_sub_08018A38_arg0 *) actor)->m40) = &sub_08018A34;
+    (((Rec_sub_08018A38_arg0 *) actor)->m90) = &sub_080187F0;
+    sub_08017F1C(actor, 0x083C52BC);
+    (((Rec_sub_08018A38_arg0 *) actor)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_08018A38_arg0 *) actor)->m0));
+    (((Rec_sub_08018A38_arg0 *) actor)->m29) = (u8) (4 | (((Rec_sub_08018A38_arg0 *) actor)->m29));
+    (((Rec_sub_08018A38_arg0 *) actor)->m20) = &sub_08018640;
 }

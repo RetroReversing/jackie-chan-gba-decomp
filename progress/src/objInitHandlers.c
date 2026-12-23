@@ -25,16 +25,21 @@ extern M2C_UNK sub_08015304;
 extern M2C_UNK sub_08015308;
 extern M2C_UNK sub_0801530C;
 
-void sub_08015338(void *arg0) {
-    int temp;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0x080152E1;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &sub_080152E4;
-    M2C_FIELD(arg0, M2C_UNK **, 0x3C) = &sub_08015304;
-    M2C_FIELD(arg0, M2C_UNK **, 0x40) = &sub_08015308;
-    M2C_FIELD(arg0, M2C_UNK **, 0x90) = &sub_080150F4;
-    sub_08017F1C(arg0, 0x083C526C);
+/**
+ * Sets up an object's callbacks: it installs the handler pointers at +0x20 to +0x40 and +0x90, loads
+ * sprite data 0x083C526C through sub_08017F1C, and clears bit 4 of the flag byte at +0. The routine
+ * runs once when the object is created.
+ */
+void objInitHandlers(void *obj) {
+    int flags;
+    M2C_FIELD(obj, s32 *, 0x34) = 0x080152E1;
+    M2C_FIELD(obj, M2C_UNK **, 0x38) = &sub_080152E4;
+    M2C_FIELD(obj, M2C_UNK **, 0x3C) = &sub_08015304;
+    M2C_FIELD(obj, M2C_UNK **, 0x40) = &sub_08015308;
+    M2C_FIELD(obj, M2C_UNK **, 0x90) = &sub_080150F4;
+    sub_08017F1C(obj, 0x083C526C);
     sub_08018F64(7, &sub_0801530C);
-    temp = -0x11 & M2C_FIELD(arg0, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0) = (u8) temp;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08014F68;
+    flags = -0x11 & M2C_FIELD(obj, u8 *, 0);
+    M2C_FIELD(obj, u8 *, 0) = (u8) flags;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_08014F68;
 }

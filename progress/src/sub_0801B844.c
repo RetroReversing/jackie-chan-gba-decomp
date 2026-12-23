@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08003280(void *, s32, M2C_UNK *);       /* extern */
-s32 sub_0801BDEC(s32, s32);                         /* extern */
+s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK sub_0801B838;
 
 void sub_0801B844(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(0x25, 0x03004B20);
+    M2C_FIELD(arg0, s32 *, 0x18) = poolAllocRecord(0x25, 0x03004B20);
     sub_08003280(arg0, 0x168, &sub_0801B838);
     M2C_FIELD(arg0, s32 *, 0x20) = 0x08002029;
 }

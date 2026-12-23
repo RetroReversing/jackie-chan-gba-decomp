@@ -22,7 +22,7 @@ u16 *spawnSpriteAt(s32, u32, u32, u32);              /* extern */
 M2C_UNK sub_0800F53C();                             /* extern */
 M2C_UNK objSpawnInRange(void *);                       /* extern */
 M2C_UNK sub_080116EC(void *, u16, u16);             /* extern */
-s32 sub_0801BDEC(s32, s32);                         /* extern */
+s32 poolAllocRecord(s32, s32);                         /* extern */
 M2C_UNK sub_0801BE48(s32, s32, u8);                 /* extern */
 extern M2C_UNK sub_080106C4;
 extern M2C_UNK sub_08011A68;
@@ -115,7 +115,7 @@ void sub_0800F630(void *arg0_in_in) {
     (((Rec_sub_0800F630_temp_r1_2 *) temp_r1_2)->m0) = &sub_08011CA0;
     (((Rec_sub_0800F630_temp_r1_2 *) temp_r1_2)->mC) = &sub_08011A68;
     (((Rec_sub_0800F630_arg0 *) arg0)->m29) = (u8) ((opk0_ = 8, opk0_ |= (((Rec_sub_0800F630_arg0 *) arg0)->m29)) & ~0x10);
-    (((Rec_sub_0800F630_arg0 *) arg0)->m18) = sub_0801BDEC(0x60, 0x03004B20);
+    (((Rec_sub_0800F630_arg0 *) arg0)->m18) = poolAllocRecord(0x60, 0x03004B20);
     temp_r0 = (((Rec_sub_0800F630_arg0 *) arg0)->m14);
     temp_r5 = 0x6B;
     if (temp_r0 != temp_r5) {

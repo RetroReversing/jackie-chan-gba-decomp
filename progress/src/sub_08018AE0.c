@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0801BDEC(s32, s32);                         /* extern */
+s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK actorStartHomingMove;
 extern M2C_UNK sub_08018A94;
 extern M2C_UNK sub_08018AD4;
@@ -28,6 +28,6 @@ void sub_08018AE0(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &sub_08018AD4;
     M2C_FIELD(arg0, M2C_UNK **, 0x3C) = &sub_08018AD8;
     M2C_FIELD(arg0, M2C_UNK **, 0x40) = &sub_08018ADC;
-    M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(0x49, 0x03004B20);
+    M2C_FIELD(arg0, s32 *, 0x18) = poolAllocRecord(0x49, 0x03004B20);
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorStartHomingMove;
 }

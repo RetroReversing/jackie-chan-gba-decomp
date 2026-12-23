@@ -14,18 +14,24 @@ struct Obj {
 };
 extern struct Ent gEntityKinds[];
 u32 sub_08005DEC(s32, s32, u8);
-void sub_08007CF4(struct Obj *);
+void objListAppend(struct Obj *);
 
-void objUpdateActiveState(struct Obj *p) {
-    u16 v;
+/**
+ * Updates an object's active state. If the object is active and its entity kind is type 1 or 7, it is
+ * added to its list with objListAppend and its state is set to 0; otherwise the state is -1. It then
+ * probes a lookup at the object's position and stores the low byte of the result in low, and the top
+ * two bits in flags bits 6-7.
+ */
+void objUpdateActiveState(struct Obj *obj) {
+    u16 probe;
 
-    if (p->active && (gEntityKinds[p->kind].type == 1 || gEntityKinds[p->kind].type == 7)) {
-        sub_08007CF4(p);
-        p->state = 0;
+    if (obj->active && (gEntityKinds[obj->kind].type == 1 || gEntityKinds[obj->kind].type == 7)) {
+        objListAppend(obj);
+        obj->state = 0;
     } else {
-        p->state = -1;
+        obj->state = -1;
     }
-    v = sub_08005DEC(p->x << 8, p->y << 8, p->d) >> 8;
-    p->low = v;
-    p->flags = (p->flags & 0x3F) | ((v >> 2) & 0xC0);
+    probe = sub_08005DEC(obj->x << 8, obj->y << 8, obj->d) >> 8;
+    obj->low = probe;
+    obj->flags = (obj->flags & 0x3F) | ((probe >> 2) & 0xC0);
 }

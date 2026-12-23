@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-void *sub_0801BDEC(s32, s32);                       /* extern */
+void *poolAllocRecord(s32, s32);                       /* extern */
 extern M2C_UNK sub_08019978;
 extern M2C_UNK sub_080199E8;
 
@@ -26,7 +26,7 @@ void sub_08019508(void *arg0_in) {
     u8 *temp_r1;
     void *temp_r0;
   arg0 = arg0_in;
-  temp_r0 = sub_0801BDEC(0x6C, 0x03004B20);
+  temp_r0 = poolAllocRecord(0x6C, 0x03004B20);
 
     M2C_FIELD(arg0, M2C_UNK **, 0x18) = temp_r0;
     arg0_in = 0;

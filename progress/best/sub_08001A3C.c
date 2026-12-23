@@ -26,7 +26,7 @@ M2C_UNK sub_08018EB4();                             /* extern */
 M2C_UNK sub_08018F38(s32);                          /* extern */
 u8 *sub_0801C9C6(u16);                              /* extern */
 M2C_UNK sub_0801CFE0(s32, s32, s32, u8);            /* extern */
-M2C_UNK sub_0802145C(M2C_UNK *, s32, s32);          /* extern */
+M2C_UNK memCopy(M2C_UNK *, s32, s32);          /* extern */
 
 typedef struct {
     u16 m0;
@@ -62,7 +62,7 @@ void sub_08001A3C(u8 arg0) {
     int temp;
 
     do { do { temp_r4 = arg0; } while (0); } while (0);
-    sub_0802145C(sp0, 0x080220D4, 0xF0);
+    memCopy(sp0, 0x080220D4, 0xF0);
     temp_r7 = (temp_r4 * 0x10);
     do { do { temp_r1 = sp0 + temp_r7; } while (0); } while (0);
     D_03003E64 = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m0);
@@ -80,7 +80,7 @@ void sub_08001A3C(u8 arg0) {
     }
     sub_0800A590(D_03003E08, 0x03003E30);
     sub_0800A1C8(D_03003E08, 0x03003E30);
-    sub_0802145C((M2C_UNK *)0x03004FE0, 0x0802268C, 0x5C);
+    memCopy((M2C_UNK *)0x03004FE0, 0x0802268C, 0x5C);
     sub_08018F38(4);
     sceneSelectTable();
     sub_08018CF0();

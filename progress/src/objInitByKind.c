@@ -58,7 +58,7 @@ void sub_080123EC(void);
 s32 randNext(void);
 u32 randModulo(u32, u32);
 u16 *spawnSpriteAt(s32, int, u16, u16);
-u16 *sub_0801BDEC(s32, s32);
+u16 *poolAllocRecord(s32, s32);
 void objSetPosition(Obj *, s32, s32);
 void objUpdateNotifyActor(Obj *);
 void sub_08014C10(Obj *);
@@ -159,7 +159,7 @@ void objInitByKind(Obj *arg0) {
         anim = 0;
         break;
     }
-    arg0->handle = sub_0801BDEC(anim, 0x03004B20);
+    arg0->handle = poolAllocRecord(anim, 0x03004B20);
     v = arg0->b5;
     if (gObjAnimTable[v].fA & 4) {
         obj->f8C = sub_0801272C;

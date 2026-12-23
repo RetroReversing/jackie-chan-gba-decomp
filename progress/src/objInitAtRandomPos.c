@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 s32 sub_080163F8(void *, s32, s32);             /* extern */
-void *sub_0801BDEC(s32, s32);                       /* extern */
+void *poolAllocRecord(s32, s32);                       /* extern */
 extern s32 objBeginWander;
 extern s32 sub_0801656C;
 extern s32 sub_08016580;
@@ -51,7 +51,7 @@ void objInitAtRandomPos(void *obj) {
     flagByte = (subObj + 4) - 0x6B;
     { s32 andMask = -9; andMask &= *flagByte; *flagByte = andMask; }
     (*(u8 *)((s8 *)obj + 0)) = (u8) (clearMask = -0x11, clearMask &= (*(u8 *)((s8 *)obj + 0)));
-    (*(s32 **)((s8 *)obj + 0x18)) = sub_0801BDEC(0x5D, 0x03004B20);
+    (*(s32 **)((s8 *)obj + 0x18)) = poolAllocRecord(0x5D, 0x03004B20);
     fieldPtr = (s8 *)obj + 0x2C;
     zero = 0;
     *fieldPtr = 0x50;

@@ -36,7 +36,7 @@ struct Res {
     s32 f48;
 };
 
-Handle *sub_0801BDEC(s32, s32);
+Handle *poolAllocRecord(s32, s32);
 struct Res *findObjById(s32);
 void sub_080031E8(s32);
 void sub_08016D34(Obj *);
@@ -52,7 +52,7 @@ static inline void SetB9(Handle *h, u8 v) {
 }
 
 static inline void SetHandle(Obj *o, s32 id) {
-    o->handle = sub_0801BDEC(id, 0x03004B20);
+    o->handle = poolAllocRecord(id, 0x03004B20);
 }
 
 /**

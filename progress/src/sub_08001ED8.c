@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0802145C(M2C_UNK *, M2C_UNK *, s32);    /* extern */
+M2C_UNK memCopy(M2C_UNK *, M2C_UNK *, s32);    /* extern */
 
 void sub_08001ED8(void) {
     u8 sp0[0x15C];
 
-    sub_0802145C(&sp0, (M2C_UNK *)0x080221C4, 0x15C);
-    sub_0802145C((M2C_UNK *)0x03003C90, &sp0, 0x15C);
+    memCopy(&sp0, (M2C_UNK *)0x080221C4, 0x15C);
+    memCopy((M2C_UNK *)0x03003C90, &sp0, 0x15C);
 }

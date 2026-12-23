@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0801893C;
+extern M2C_UNK objFadeInCb;
 
 void sub_08018918(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) (8 | M2C_FIELD(arg0, u8 *, 0x28));
     M2C_FIELD(arg0, s32 *, 0x68) = 0x80;
     M2C_FIELD(arg0, s32 *, 0x44) = 0x578;
     M2C_FIELD(arg0, s32 *, 0x48) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801893C;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objFadeInCb;
 }

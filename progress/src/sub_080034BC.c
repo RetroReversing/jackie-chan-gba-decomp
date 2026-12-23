@@ -1,5 +1,5 @@
 /* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-void *sub_0801BDEC(s32, s32);                       /* extern */
+void *poolAllocRecord(s32, s32);                       /* extern */
 
 typedef struct {
     char pad0[0x18];
@@ -20,7 +20,7 @@ void sub_080034BC(void *arg0) {
     s32 lit0_;
     void *temp_r0;
 
-    temp_r0 = sub_0801BDEC(0x2F, 0x03004B20);
+    temp_r0 = poolAllocRecord(0x2F, 0x03004B20);
     (((Rec_sub_080034BC_arg0 *) arg0)->m18) = temp_r0;
     lit0_ = 1;
     (((Rec_sub_080034BC_temp_r0 *) temp_r0)->m8) = lit0_;

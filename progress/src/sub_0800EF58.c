@@ -1,4 +1,4 @@
-void *sub_0801BDEC(s32, s32);
+void *poolAllocRecord(s32, s32);
 void sub_0800EF54(void);
 
 typedef struct {
@@ -25,7 +25,7 @@ typedef struct {
 void sub_0800EF58(Rec_sub_0800EF58 *arg0) {
     Obj_sub_0800EF58 *obj;
 
-    obj = sub_0801BDEC(0x37, 0x03004B20);
+    obj = poolAllocRecord(0x37, 0x03004B20);
     arg0->obj = obj;
     {
         u8 two = 2;

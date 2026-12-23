@@ -31,7 +31,7 @@ struct Obj {
     s32 unk68;
 };
 
-struct Child *sub_0801BDEC(s32, s32);
+struct Child *poolAllocRecord(s32, s32);
 void sub_0800783C(void);
 void sub_08007884(void);
 
@@ -45,7 +45,7 @@ void objInitChildWait(struct Obj *obj) {
     obj->unk34[1] = sub_08007884;
     obj->unk34[2] = sub_08007884;
     obj->unk34[3] = sub_08007884;
-    obj->unk18 = sub_0801BDEC(0x73, 0x03004B20);
+    obj->unk18 = poolAllocRecord(0x73, 0x03004B20);
     obj->unk68 = ((struct Global03003E30 *)0x03003E30)->unk14[0x1C / 2];
     obj->b28_3 = 1;
     obj->b28_1 = 0;
