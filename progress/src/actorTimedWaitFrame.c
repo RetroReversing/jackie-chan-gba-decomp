@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08019450;
+extern M2C_UNK objHopStep;
 
 typedef struct {
     char pad0[0x18];
@@ -38,7 +38,7 @@ typedef struct {
 /**
  * Per-frame callback installed by actorInitTimed. It counts down the actor's timer at +0x44 while it
  * is nonzero. If the shared record's flag bit 0x08 is set, it resets the record's state and clears
- * that bit. Then it switches the actor's per-frame callback at +0x20 to sub_08019450.
+ * that bit. Then it switches the actor's per-frame callback at +0x20 to objHopStep.
  */
 void actorTimedWaitFrame(void *actor) {
     s32 timer;
@@ -58,6 +58,6 @@ void actorTimedWaitFrame(void *actor) {
             (((Rec_sub_080199E8_temp_r2 *) rec)->mB) = 0;
             (((Rec_sub_080199E8_temp_r2 *) rec)->mC) = (u8) (0xF7 & recFlags);
         }
-        (((Rec_sub_080199E8_arg0 *) actor)->m20) = &sub_08019450;
+        (((Rec_sub_080199E8_arg0 *) actor)->m20) = &objHopStep;
     }
 }

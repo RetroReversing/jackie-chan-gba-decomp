@@ -16,9 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK objBeginFallTimer;
+M2C_UNK objSpawnEntity(s32);                          /* extern */
 
-void sub_08016D5C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objBeginFallTimer;
+/**
+ * Spawns an entity of kind 0x98 by calling objSpawnEntity with that kind. objHandleMsg calls it for
+ * its message, and the spawned object's handle is discarded.
+ */
+void spawnEntityKind98(void) {
+    objSpawnEntity(0x98);
 }

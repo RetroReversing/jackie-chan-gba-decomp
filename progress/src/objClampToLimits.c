@@ -1,4 +1,4 @@
-extern s32 sub_080009F4(void);
+extern s32 getCurSprite(void);
 extern s32 gMotionLimit;
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
  * room under gMotionLimit.
  */
 void objClampToLimits(Obj *obj, u32 *flags) {
-    u8 *p = (u8 *)sub_080009F4();
+    u8 *p = (u8 *)getCurSprite();
     s32 remaining;
 
     if (obj->m5C <= 0x1500) {

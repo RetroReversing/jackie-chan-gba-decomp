@@ -18,8 +18,13 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK objUpdateWander;
 
-void objStartWanderAt(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x48) = arg2;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objUpdateWander;
+/**
+ * Sets the object's home point (x at +0x44, y at +0x48) and installs objUpdateWander as its step
+ * callback at +0x20, so the object starts wandering from that point. Called when an object is first
+ * placed at a random spot in the play area.
+ */
+void objStartWanderAt(void *obj, s32 homeX, s32 homeY) {
+    M2C_FIELD(obj, s32 *, 0x44) = homeX;
+    M2C_FIELD(obj, s32 *, 0x48) = homeY;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objUpdateWander;
 }

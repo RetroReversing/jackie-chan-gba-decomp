@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003958();                                 /* extern */
+s32 getRandSeed();                                 /* extern */
 s32 *sub_0801CE9C(s32);                             /* extern */
 
 /**
@@ -28,5 +28,5 @@ void objInitWorkBuffer(void *obj) {
     M2C_FIELD(obj, s32 **, 8) = sub_0801CE9C(0x1774);
     M2C_FIELD(obj, s32 *, 0xC) = 0;
     M2C_FIELD(obj, s32 *, 4) = 0;
-    *M2C_FIELD(obj, s32 **, 8) = sub_08003958();
+    *M2C_FIELD(obj, s32 **, 8) = getRandSeed();
 }

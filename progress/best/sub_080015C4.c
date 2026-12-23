@@ -40,7 +40,7 @@ M2C_UNK sub_0801A124();                             /* extern */
 M2C_UNK screenRunMenu();                             /* extern */
 M2C_UNK sub_0801B8B4(u16);                          /* extern */
 M2C_UNK resetSceneState();                             /* extern */
-M2C_UNK sub_0801BAA0();                             /* extern */
+M2C_UNK sceneSetStatus2();                             /* extern */
 M2C_UNK sub_0801BE90(M2C_UNK, M2C_UNK);             /* extern */
 M2C_UNK sub_0801CCD6();                             /* extern */
 M2C_UNK sub_0801D60C(s32);                          /* extern */
@@ -241,7 +241,7 @@ __repair_addr = (char *)((void *)0x03003E30);
         D_03003DF8 = (s8) M2C_FIELD(var_r2, s32 *, 0xFC);
     }
     counterStart(7, NULL);
-    sub_0801BAA0();
+    sceneSetStatus2();
     { struct R4AE0 *f = &D_03004AE0; u8 lv = 0x1F; u16 z = 0;
     do { f->m10 = z;
     f->m2 = lv;

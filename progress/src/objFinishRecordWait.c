@@ -16,10 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sub_08018F38(u8 arg0) {
-char *__repair_addr;
-
-__repair_addr = (char *)((void *)0x03002C18);
-
-    M2C_FIELD(__repair_addr, s16 *, 0xE) = (s16) arg0;
+/**
+ * Per-frame callback that ends a record wait: it sets bit 0x04 in the object's first byte and clears
+ * the callback at +0x20 so the wait stops running. objWaitRecordFlagCopy installs it once the record's
+ * flag is seen.
+ */
+void objFinishRecordWait(void *obj) {
+    u8 temp;
+    temp = (u8) (4 | M2C_FIELD(obj, u8 *, 0));
+    M2C_FIELD(obj, u8 *, 0) = temp;
+    M2C_FIELD(obj, s32 *, 0x20) = 0;
 }

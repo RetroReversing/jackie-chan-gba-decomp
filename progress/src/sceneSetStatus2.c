@@ -16,7 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sub_0801BAA0(void) {
+/**
+ * Writes the value 2 into the status field at offset 0x40 of the scene state block at 0x030031A0. The
+ * stage loop calls it once a scene run ends, so the scene's state is recorded where the rest of the
+ * game can read it.
+ */
+void sceneSetStatus2(void) {
 char *__repair_addr;
 
 __repair_addr = (char *)((void *)0x030031A0);

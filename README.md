@@ -6,8 +6,8 @@
 - **Compiler:** old_agbcc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 751 matching function(s), 334 best attempt(s)
-- **Completion:** 751 / 1,139 functions (65.9%). 20 set aside, excluded from completion.
+- **Progress:** 752 matching function(s), 333 best attempt(s)
+- **Completion:** 752 / 1,139 functions (66.0%). 20 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -23,7 +23,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 747 of 1,159 functions in C |
+| The game's code in C | ⬜ in progress | 751 of 1,159 functions in C |
 | Compiles for a PC | ⬜ in progress | not checked yet |
 | Links for a PC | ⬜ in progress | not checked yet |
 | Assets extracted | ⬜ in progress | not checked yet |

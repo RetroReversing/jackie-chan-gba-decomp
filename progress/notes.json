@@ -3751,6 +3751,15 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e6a9a2c53162049f116059e05711a33fd8788570235573ae5236788bfb3f61a7"
  },
  {
+  "function": "objHopStep",
+  "text": "Screening sweep: submitted a repair-family candidate (constant_operand_local), score 905 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383596.2367098,
+  "score_before": 1280,
+  "score_after": 905,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:597f3de99aa3fbd754e5da7fb1c82a25f268416c3cf37e9e4e48995a151df6f3"
+ },
+ {
   "function": "actorStartTimedAnim",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, constant_store_local), score 915 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4901,6 +4910,15 @@
   "score_before": 1015,
   "score_after": 670,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:18f9e734b68d4aa9a43ba3db4ccbae5edf41265f4aa05e0d8f674ae390f52d22"
+ },
+ {
+  "function": "objHopStep",
+  "text": "Library sweep (decomprepair 0.6.716): byte_mask_bitfield 905 -> 785; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796478393.315849,
+  "score_before": 905,
+  "score_after": 785,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:597f3de99aa3fbd754e5da7fb1c82a25f268416c3cf37e9e4e48995a151df6f3"
  },
  {
   "function": "actorStartWander",
@@ -8810,21 +8828,19 @@
   "score_after": 0
  },
  {
-  "function": "sub_08019450",
-  "text": "Screening sweep: submitted a repair-family candidate (constant_operand_local), score 905 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383596.2367098,
-  "score_before": 1280,
-  "score_after": 905,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:597f3de99aa3fbd754e5da7fb1c82a25f268416c3cf37e9e4e48995a151df6f3"
+  "function": "sub_080154E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Wrapper only tail-calls sub_0801CF30, an unnamed list-unlink routine (a 0x0C record header, table id at 0x0801CFC0). Its meaning is not clear enough to name, so both are left unnamed.",
+  "by": "claude-haiku-14",
+  "created_at": 1798040247.171674,
+  "score_before": 0,
+  "score_after": 0
  },
  {
-  "function": "sub_08019450",
-  "text": "Library sweep (decomprepair 0.6.716): byte_mask_bitfield 905 -> 785; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796478393.315849,
-  "score_before": 905,
-  "score_after": 785,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:597f3de99aa3fbd754e5da7fb1c82a25f268416c3cf37e9e4e48995a151df6f3"
+  "function": "sub_0800A4A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sub_0800A4A0 is a 5-insn wrapper: calls sub_0801CF30() with no args. Its only real content is sub_0801CF30, a 176-byte list-node unlink/release (sentinel at 0x0801CFC0, flag bits 0x80/0x01) that I could not name confidently, so naming the wrapper now would be a guess. Revisit after sub_0801CF30 is understood. stageTeardown passes an argument to sub_0800A4A0 although the matched C says void(void).\n\n[Released without compiling it once; notes not checked by a compile.] Same wrapper was re-offered right after release. Still unnamed: it depends on sub_0801CF30 (list-node release), which is not understood yet.\n\n[Released without compiling it once; notes not checked by a compile.] Offered again on the third claim, so it keeps cycling. Stopping here. Needs sub_0801CF30 understood first.",
+  "by": "claude-haiku-13",
+  "created_at": 1798040247.2240388,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

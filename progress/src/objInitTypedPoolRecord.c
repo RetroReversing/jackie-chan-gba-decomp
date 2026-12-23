@@ -25,8 +25,8 @@ typedef struct Obj {
     void (*f94)(void);
 } Obj;
 extern void sub_080168C0(void);
-extern void sub_0801693C(void);
-extern void sub_08016948(void);
+extern void objSetFlag4B(void);
+extern void objSetFlag4C(void);
 extern void sub_08016954(void);
 extern void objInstallFallCallbacks(void);
 extern void actorStartRepeatSpawn(void);
@@ -49,8 +49,8 @@ void objInitTypedPoolRecord(Obj *obj) {
 
     self = obj;
     obj->f34 = sub_080168C0;
-    obj->f38 = sub_0801693C;
-    obj->f3C = sub_08016948;
+    obj->f38 = objSetFlag4B;
+    obj->f3C = objSetFlag4C;
     obj->f40 = sub_08016954;
     obj->f88 = objInstallFallCallbacks;
     obj->f8C = 0;

@@ -16,9 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK waitRelocFlagThenChain;
+/**
+ * Stores a 16-bit mode value at offset 0x0E of the scene record at 0x03002C18. Scene setup in
+ * sub_08001A3C calls it with mode 4 while it loads a new scene.
+ */
+void setSceneMode(u8 mode) {
+char *__repair_addr;
 
-void sub_080072E0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x24) = arg1;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &waitRelocFlagThenChain;
+__repair_addr = (char *)((void *)0x03002C18);
+
+    M2C_FIELD(__repair_addr, s16 *, 0xE) = (s16) mode;
 }

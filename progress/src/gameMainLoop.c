@@ -29,10 +29,10 @@ s32 vcountIrqSetup(void);
 void screenRunUntilBPressed(void *);
 void sub_0801C9E8(S *);
 void sub_0801BB0C(s32, void *, S *, s32);
-void sub_080035BC(void *);
+void setSharedWord(void *);
 void initMainSlotBuf(void);
 void resetObjListAndInit(void);
-void sub_08004584(void);
+void runFrameHousekeeping(void);
 u16 runSequenceFromStart(void);
 s32 sub_080045F8(void);
 s32 sub_080035D4(void);
@@ -69,7 +69,7 @@ void gameMainLoop(void) {
     D_03004AE0.f18 = (void *)0x05000200;
     sub_0801C9E8(&D_03004AE0);
     sub_0801BB0C(0x1C, D_03004B20, &D_03004AE0, 0);
-    sub_080035BC(D_03004B20);
+    setSharedWord(D_03004B20);
     initMainSlotBuf();
     D_03000B30 = 0;
     D_03000B32 = 3;
@@ -124,6 +124,6 @@ void gameMainLoop(void) {
             D_03000B32 = sub_0801A320();
             break;
         }
-        sub_08004584();
+        runFrameHousekeeping();
     }
 }

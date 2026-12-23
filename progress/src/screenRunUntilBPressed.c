@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080035BC(s32);                          /* extern */
+M2C_UNK setSharedWord(s32);                          /* extern */
 M2C_UNK updateEntryFlags(M2C_UNK *, s32);               /* extern */
 M2C_UNK objClearUnkeptFlags(M2C_UNK *);                    /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
@@ -47,7 +47,7 @@ void screenRunUntilBPressed(s32 entryId) {
 
     updateEntryFlags(flagBuf, 1);
     sub_0801BB0C(0x1C, 0x03003160, 0x03004AE0, 0);
-    sub_080035BC(0x03003160);
+    setSharedWord(0x03003160);
     { s32 v = 0x15; D_03003154 = v; }
     D_03003158 = 0;
     D_03002C68[D_03003158] = sub_0801AC04(0x15, 0x10, 0x14, entryId);
@@ -59,7 +59,7 @@ void screenRunUntilBPressed(s32 entryId) {
         sub_0801BE90(0x03003160, 0x03003E30);
     } while (!(2 & gKeysPressed));
     sub_0801AD20();
-    sub_080035BC(0x03004B20);
+    setSharedWord(0x03004B20);
     sub_0801BB7C(0x03003160);
     sub_0801BF1A(0x03004B20, &sub_0801B6F0);
     sub_0801BBBA(0x03004B20);

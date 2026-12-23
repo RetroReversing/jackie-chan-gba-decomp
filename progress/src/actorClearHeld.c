@@ -17,14 +17,14 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
 extern u16 *D_03000A58;
 extern u32 gRelocBase;
 extern void *gHeldObj;
-extern u8 D_03000AA0;
+extern u8 gCmdByte;
 void objClearUnkeptFlags(void *);
 void sub_0801CF30(void *);
 
 /**
  * Releases the object in gHeldObj if one is held: it clears the object's flags, calls sub_0801CF30 on
  * it, and sets gHeldObj to NULL. It then marks the current actor's record with flag 0x10 and sets
- * D_03000AA0 to 0xFF. It is called by actorRepeatCountdownCb.
+ * gCmdByte to 0xFF. It is called by actorRepeatCountdownCb.
  */
 void actorClearHeld(void) {
     Obj *actor;
@@ -36,5 +36,5 @@ void actorClearHeld(void) {
         gHeldObj = 0;
     }
     actor->m18->mC |= 0x10; } while (0);
-    { u8 keyFF = 0xFF; D_03000AA0 = keyFF; }
+    { u8 keyFF = 0xFF; gCmdByte = keyFF; }
 }

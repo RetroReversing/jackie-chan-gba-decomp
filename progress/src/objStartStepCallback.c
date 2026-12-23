@@ -18,6 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK objInstallStepCallback();                             /* extern */
 
-void sub_08007B80(void) {
+/**
+ * Passes its object argument straight to objInstallStepCallback, so it can be stored in a callback
+ * table and used as a step entry. It is reached only through a pointer, so the caller is not known.
+ */
+void objStartStepCallback(void) {
     objInstallStepCallback();
 }

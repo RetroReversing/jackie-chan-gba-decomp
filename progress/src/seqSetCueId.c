@@ -16,10 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void seqSetCueId(u8 arg0) {
+/**
+ * Stores a cue id as a halfword at +0x10 of the sequence state block at 0x03002C18. The scene code
+ * calls it with 0xFF to clear the active cue before a table starts.
+ */
+void seqSetCueId(u8 cueId) {
 char *__repair_addr;
 
 __repair_addr = (char *)((void *)0x03002C18);
 
-    M2C_FIELD(__repair_addr, s16 *, 0x10) = (s16) arg0;
+    M2C_FIELD(__repair_addr, s16 *, 0x10) = (s16) cueId;
 }

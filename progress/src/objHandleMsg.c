@@ -17,7 +17,7 @@ extern void (*gObjPreHook)(Obj *);
 extern void (*gObjDoneHook)(Obj *);
 extern u32 gSlotDefaults[];
 void objStartTrackedPos(Obj *);
-void sub_08007270(void);
+void spawnEntityKind98(void);
 
 /**
  * Handles one finished message. It runs the pre-hook if one is set, resets the message's
@@ -38,7 +38,7 @@ void objHandleMsg(Obj *obj, Msg *msg) {
             obj->finished = 1;
         }
     } else {
-        sub_08007270();
+        spawnEntityKind98();
     }
     msg->busy = 0;
 }

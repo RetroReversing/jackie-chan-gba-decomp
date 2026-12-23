@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08003110();                             /* extern */
+M2C_UNK setPendingValue();                             /* extern */
 
 typedef struct {
     u8 m0;
@@ -53,7 +53,7 @@ static inline u16 *__resolve(u16 **slot, u32 *anchor) {
 /**
  * Per-frame callback for a delayed add. It sets a flag on the pool record and counts the actor's
  * countdown down by one. When the countdown reaches zero it adds the stored amount to the current
- * actor's +0xE8 field, calls sub_08003110, and marks the actor done.
+ * actor's +0xE8 field, calls setPendingValue, and marks the actor done.
  */
 void actorUpdateDelayedAdd(void *actor) {
     s32 amount;
@@ -71,7 +71,7 @@ void actorUpdateDelayedAdd(void *actor) {
             
             curActor = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
             (((Rec_sub_08018D54_var_r1 *) curActor)->mE8) = (s32) ((((Rec_sub_08018D54_var_r1 *) curActor)->mE8) + amount);
-            sub_08003110();
+            setPendingValue();
         }
         (((Rec_sub_08018D54_arg0 *) actor)->m0) = (u8) (4 | (((Rec_sub_08018D54_arg0 *) actor)->m0));
     }

@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK actorResetAnimRecord;
 extern M2C_UNK sub_0801794C;
-extern M2C_UNK sub_08017950;
-extern M2C_UNK sub_0801795C;
+extern M2C_UNK actorSetFlag4D;
+extern M2C_UNK actorSetFlag4E;
 extern M2C_UNK sub_08017968;
 
 /**
@@ -30,8 +30,8 @@ extern M2C_UNK sub_08017968;
  */
 void actorInitAnimRecord(void *actor) {
     M2C_FIELD(actor, M2C_UNK **, 0x34) = &sub_0801794C;
-    M2C_FIELD(actor, M2C_UNK **, 0x38) = &sub_08017950;
-    M2C_FIELD(actor, M2C_UNK **, 0x3C) = &sub_0801795C;
+    M2C_FIELD(actor, M2C_UNK **, 0x38) = &actorSetFlag4D;
+    M2C_FIELD(actor, M2C_UNK **, 0x3C) = &actorSetFlag4E;
     M2C_FIELD(actor, M2C_UNK **, 0x40) = &sub_08017968;
     M2C_FIELD(actor, s32 *, 0x18) = poolAllocRecord(0x89, 0x03004B20);
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorResetAnimRecord;

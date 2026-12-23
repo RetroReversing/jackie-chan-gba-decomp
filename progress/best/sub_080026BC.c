@@ -57,7 +57,7 @@ typedef struct {
 
 extern s32 gRelocBase;
 extern u32 gHeldObj;
-extern u8 D_03000AA0;
+extern u8 gCmdByte;
 extern s32 D_03003E78;
 extern s32 D_03003E8C;
 
@@ -77,7 +77,7 @@ void sub_080026BC(void) {
     if (D_03003E8C == 0) {
         temp_r3 = D_03003E78;
         if (temp_r3 == 0) {
-            temp_r0 = D_03000AA0;
+            temp_r0 = gCmdByte;
             var_r0 = 0;
             if (temp_r0 != 0xFF) {
                 var_r0 = -1;

@@ -16,10 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08000664();                             /* extern */
-M2C_UNK sub_0800071E();                             /* extern */
+extern M2C_UNK waitRelocFlagThenChain;
 
-void sub_08004584(void) {
-    sub_08000664();
-    sub_0800071E();
+/**
+ * Queues the next step of a sprite fade in its +0x24 slot and installs waitRelocFlagThenChain as the
+ * per-frame callback. The fade then waits for the reloc flag before it advances to the queued step.
+ */
+void fadeWaitThenChain(void *fade, s32 nextCallback) {
+    M2C_FIELD(fade, s32 *, 0x24) = nextCallback;
+    M2C_FIELD(fade, M2C_UNK **, 0x20) = &waitRelocFlagThenChain;
 }

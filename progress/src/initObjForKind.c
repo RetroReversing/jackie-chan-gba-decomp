@@ -43,7 +43,7 @@ void sub_08016D34(Obj *);
 void objSetLatchFlagOnce(Obj *);
 void sub_08016D54(Obj *);
 void sub_08016D58(Obj *);
-void sub_08016D5C(Obj *);
+void objQueueFallTimer(Obj *);
 void objStartKindEvent(Obj *);
 void sub_08011A68(Obj *);
 
@@ -68,7 +68,7 @@ void initObjForKind(Obj *arg0) {
     arg0->f38 = objSetLatchFlagOnce;
     arg0->f3C = sub_08016D54;
     arg0->f40 = sub_08016D58;
-    arg0->f88 = sub_08016D5C;
+    arg0->f88 = objQueueFallTimer;
     arg0->f8C = 0;
     arg0->f90 = objStartKindEvent;
     arg0->f94 = sub_08011A68;

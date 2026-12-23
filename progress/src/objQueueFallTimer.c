@@ -16,9 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sub_08017D10(void *arg0) {
-    u8 temp;
-    temp = (u8) (4 | M2C_FIELD(arg0, u8 *, 0));
-    M2C_FIELD(arg0, u8 *, 0) = temp;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+extern M2C_UNK objBeginFallTimer;
+
+/**
+ * Installs objBeginFallTimer as the object's per-frame callback at +0x20 and clears the word at +0x24.
+ * initObjForKind wires it to the object's +0x88 slot, so the fall timer starts on the next update.
+ */
+void objQueueFallTimer(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x24) = 0;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objBeginFallTimer;
 }

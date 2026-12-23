@@ -22,7 +22,7 @@ M2C_UNK spriteSelectSlot(s32);                          /* extern */
 M2C_UNK sub_08001A3C(u8);                           /* extern */
 M2C_UNK sub_08002B78();                             /* extern */
 M2C_UNK setEaseTarget(u8);                           /* extern */
-M2C_UNK sub_08003110(s32);                          /* extern */
+M2C_UNK setPendingValue(s32);                          /* extern */
 M2C_UNK setEntryStepLevel(u8);                           /* extern */
 M2C_UNK objSpawnEntity(s32);                          /* extern */
 M2C_UNK initBlockPool();                             /* extern */
@@ -69,7 +69,7 @@ sub_0801CCD6(0x03004AE0);
     }
     setEaseTarget(M2C_FIELD(var_r1, u8 *, 0x2C));
     setEntryStepLevel(M2C_FIELD(var_r1, u8 *, 0xD9));
-    sub_08003110(M2C_FIELD(var_r1, s32 *, 0xE8));
+    setPendingValue(M2C_FIELD(var_r1, s32 *, 0xE8));
     temp = M2C_FIELD(((void *)0x03004AE0), s32 *, 0x2C);
     temp_r0 = temp;
     carry = (void *)0x03004AE0;

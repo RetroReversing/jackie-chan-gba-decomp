@@ -29,7 +29,7 @@ typedef struct {
 } Obj;
 extern void sub_08016A64();
 extern void sub_08016A70();
-extern void sub_08016A7C();
+extern void actorSetFlag4B();
 extern void sub_08016A88();
 extern void objArmFallTimerAlt();
 extern void actorStartAltSpawn();
@@ -49,7 +49,7 @@ void actorInitSound(Obj *obj)
 
     obj->m34 = sub_08016A64;
     obj->m38 = (void *)0x08016A71;
-    obj->m3C = sub_08016A7C;
+    obj->m3C = actorSetFlag4B;
     obj->m40 = sub_08016A88;
     obj->m88 = objArmFallTimerAlt;
     obj->m8C = 0;

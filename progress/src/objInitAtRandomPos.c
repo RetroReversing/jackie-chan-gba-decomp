@@ -23,8 +23,8 @@ void *poolAllocRecord(s32, s32);                       /* extern */
 extern s32 objBeginWander;
 extern s32 objMarkDoneCallback;
 extern s32 sub_08016580;
-extern s32 sub_08016584;
-extern s32 sub_08016590;
+extern s32 objSetFlag4;
+extern s32 objSetFlag4Alt;
 extern s32 sub_0801659C;
 
 /**
@@ -42,8 +42,8 @@ void objInitAtRandomPos(void *obj) {
     
 
     (*(s32 **)((s8 *)obj + 0x34)) = &sub_08016580;
-    (*(s32 **)((s8 *)obj + 0x38)) = &sub_08016584;
-    (*(s32 **)((s8 *)obj + 0x3C)) = &sub_08016590;
+    (*(s32 **)((s8 *)obj + 0x38)) = &objSetFlag4;
+    (*(s32 **)((s8 *)obj + 0x3C)) = &objSetFlag4Alt;
     (*(s32 **)((s8 *)obj + 0x40)) = &sub_0801659C;
     subObj = obj + 0x90;
     (*(s32 **)((s8 *)obj + 0x90)) = &objBeginWander;

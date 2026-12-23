@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08017D10;
+extern M2C_UNK objFinishRecordWait;
 
 /**
  * Checks the record at the object's +0x18 pointer. If its flag bit 0x08 (byte +0xC) is set, it points
- * the object's +0x20 callback at sub_08017D10. It is the same per-frame wait check as
+ * the object's +0x20 callback at objFinishRecordWait. It is the same per-frame wait check as
  * objWaitRecordFlag, used by objInitRecordByKind for a second wait kind.
  */
 void objWaitRecordFlagCopy(void *obj) {
     if (8 & M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_08017D10;
+        M2C_FIELD(obj, M2C_UNK **, 0x20) = &objFinishRecordWait;
     }
 }

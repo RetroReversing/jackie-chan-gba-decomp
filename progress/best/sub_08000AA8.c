@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setSpriteOffset(s32, s32);                     /* extern */
-s32 sub_0801BAAC();                                 /* extern */
-s32 sub_0801BAB8();                                 /* extern */
+s32 getSpriteBiasX();                                 /* extern */
+s32 getSpriteBiasY();                                 /* extern */
 
 void sub_08000AA8(s32 arg0, s32 arg1, u8 arg2) {
     s32 opk0_;
@@ -44,8 +44,8 @@ void sub_08000AA8(s32 arg0, s32 arg1, u8 arg2) {
         temp_r0 = *(u8 *)0x03000A3C + 1;
         *(u8 *)0x03000A3C = temp_r0;
         if (!(opk0_ = 4, opk0_ &= temp_r0)) {
-            var_r4 += sub_0801BAAC() << 7;
-            var_r5 += sub_0801BAB8() << 7;
+            var_r4 += getSpriteBiasX() << 7;
+            var_r5 += getSpriteBiasY() << 7;
         }
         arg0 = 0x700;
         if ((var_r4 > 0x700) || (arg0 = -0x700, (var_r4 < 0xFFFFF900))) {

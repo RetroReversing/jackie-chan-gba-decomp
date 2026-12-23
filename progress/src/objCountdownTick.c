@@ -16,11 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void objCountdownTick(void *arg0) {
-    s32 temp_r0;
+/**
+ * Counts down the object's timer at +0x48 by one per frame, stopping at zero. Objects call it from
+ * their per-frame update to time pauses and waits.
+ */
+void objCountdownTick(void *obj) {
+    s32 timer;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x48);
-    if (temp_r0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x48) = (s32) (temp_r0 - 1);
+    timer = M2C_FIELD(obj, s32 *, 0x48);
+    if (timer != 0) {
+        M2C_FIELD(obj, s32 *, 0x48) = (s32) (timer - 1);
     }
 }
