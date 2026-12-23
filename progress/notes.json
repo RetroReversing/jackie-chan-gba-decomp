@@ -6288,14 +6288,6 @@
   "score_after": 1620
  },
  {
-  "function": "sub_08014E9C",
-  "text": "Profile probe: this saved C scores 745 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797285374.425853,
-  "score_before": 2180,
-  "score_after": 745
- },
- {
   "function": "sub_080051B8",
   "text": "Profile probe: this saved C scores 1485 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -8044,5 +8036,13 @@
   "score_before": 1400,
   "score_after": 1280,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d302815a7c2c419b61e88f5da5f2c755bb1548432c09a107e2752011ffc25581"
+ },
+ {
+  "function": "sub_08014E9C",
+  "text": "Profile probe: this saved C scores 745 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797285374.425853,
+  "score_before": 2180,
+  "score_after": 745
  }
 ]
