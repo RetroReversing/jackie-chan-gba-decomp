@@ -225,15 +225,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:cc1d40d703f9742805cacd64d73308ee7344e8630d85278f6732ecef708b74d5"
  },
  {
-  "function": "sub_0801A55C",
-  "text": "Profile probe: this saved C scores 1630 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338696.262066,
-  "score_before": 1935,
-  "score_after": 1630,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:da6aaa64df404a4f55ac0a4ec7946bcec4167e867a1ff20857709096403c1dd8"
- },
- {
   "function": "sub_080007A8",
   "text": "Profile probe: this saved C scores 1495 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5048,15 +5039,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:cf44a3e3cd65628b3b6d69196bdb1621d77dbff23b2f701822a6c37406318fce"
  },
  {
-  "function": "sub_0801A55C",
-  "text": "Library sweep (decomp-repair main): constant_operand_local:740,code_label_address:540 from 1375; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495188.666139,
-  "score_before": 1785,
-  "score_after": 540,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:da6aaa64df404a4f55ac0a4ec7946bcec4167e867a1ff20857709096403c1dd8"
- },
- {
   "function": "sub_08019560",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:700 from 720; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -5992,15 +5974,6 @@
   "score_before": 960,
   "score_after": 425,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8a60884a866436614fb0b49dc789bc602d2f773419787c69fac36c050395703f"
- },
- {
-  "function": "sub_0801A55C",
-  "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
-  "by": "manual-bd38819d962a4fd1",
-  "created_at": 1797196230.755342,
-  "score_before": 540,
-  "score_after": 480,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:da6aaa64df404a4f55ac0a4ec7946bcec4167e867a1ff20857709096403c1dd8"
  },
  {
   "function": "sub_08002104",
@@ -8028,5 +8001,32 @@
   "created_at": 1797987852.4116821,
   "score_before": 1060,
   "score_after": 520
+ },
+ {
+  "function": "sub_0801A55C",
+  "text": "Profile probe: this saved C scores 1630 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338696.262066,
+  "score_before": 1935,
+  "score_after": 1630,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:da6aaa64df404a4f55ac0a4ec7946bcec4167e867a1ff20857709096403c1dd8"
+ },
+ {
+  "function": "sub_0801A55C",
+  "text": "Library sweep (decomp-repair main): constant_operand_local:740,code_label_address:540 from 1375; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495188.666139,
+  "score_before": 1785,
+  "score_after": 540,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:da6aaa64df404a4f55ac0a4ec7946bcec4167e867a1ff20857709096403c1dd8"
+ },
+ {
+  "function": "sub_0801A55C",
+  "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
+  "by": "manual-bd38819d962a4fd1",
+  "created_at": 1797196230.755342,
+  "score_before": 540,
+  "score_after": 480,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:da6aaa64df404a4f55ac0a4ec7946bcec4167e867a1ff20857709096403c1dd8"
  }
 ]
