@@ -34,13 +34,17 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
+struct P { u8 pad[0x28]; u16 *slots[256]; };
 u16 *sub_08007180(void *arg0, s32 arg1, M2C_UNK arg2) {
     s32 sp0;
     u32 sp4;                                        /* compiler-managed */
     u16 **temp_r6;
     u16 *temp_r1;
     u16 *temp_r8;
+    /*permute{*/
     u16 *var_r4;
+    u16 *obj;
+    /*}permute*/
     u32 var_r7;
     u32 temp;
     u32 temp2;
@@ -55,20 +59,20 @@ u16 *sub_08007180(void *arg0, s32 arg1, M2C_UNK arg2) {
     if (sp4 < temp) {
         temp_r8 = *(u16 **)0x08022640;
         loop_1: { do {
-            temp_r6 = arg0 + 0x28 + (var_r7 * 4);
+            { u32 off = var_r7 * 4; u32 b = (u32)arg0; b += 0x28; temp_r6 = (u16 **)(b + off); }
             temp_r1 = *temp_r6;
             if (temp_r1 != temp_r8) {
-                do
-                {
-                  var_r4 = resolve_entry((u16 **)&temp_r1, (u32 *)&D_03000000);
-                }
-                while (0);
+                { u32 *p = (u32 *)&D_03000000; var_r4 = temp_r1; { u32 base; do { base = *p; } while (0);
+ if (var_r4) { var_r4 = (u16 *)(u32)*var_r4; if ((u32)var_r4 & 0x10000) var_r4 = 0; var_r4 = (u16 *)((u32)var_r4 + base); } } }
+                do { obj = var_r4; } while (0);
                 if (sub_08007D98(var_r4, arg1, arg2) != 0) {
                     sp4 = var_r4;
-                } else if (sub_08007E1C(var_r4, arg1, arg2) != 0) {
-                    *var_r4 = (u8) (4 | *var_r4);
+                } else if (sub_08007E1C(obj, arg1, arg2) != 0) {
+                    *(u8 *)obj |= 4;
                     *temp_r6 = temp_r8;
+                    
                 }
+                var_r4 = 0;
             }
             var_r7 += 1;
         } while (0); } if (var_r7 < (u32) M2C_FIELD(arg0, u32 *, 0x430)) goto loop_1;
