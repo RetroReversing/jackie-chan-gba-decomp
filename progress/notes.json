@@ -2703,15 +2703,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:28ee0bedde716d731ce52db33e5cc1d4ec1df760237ee162d35b816e7deb6661"
  },
  {
-  "function": "sub_0800D504",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363666.7146828,
-  "score_before": 6090,
-  "score_after": 2025,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
- },
- {
   "function": "sub_0800C218",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -3933,15 +3924,6 @@
   "score_before": 3765,
   "score_after": 1625,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:62b41d657958d837b133f4c136736eca528c61ae2b59267cb8f287eb42c90179"
- },
- {
-  "function": "sub_0800D504",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1730 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383625.817056,
-  "score_before": 2025,
-  "score_after": 1730,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
  },
  {
   "function": "sub_08007334",
@@ -5184,15 +5166,6 @@
   "score_before": 2315,
   "score_after": 1350,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3231244322a7b25e1fc79cbfc3f01a2460b104d01e5f0d9a884b89a1438e316d"
- },
- {
-  "function": "sub_0800D504",
-  "text": "Library sweep (decomp-repair main): constant_operand_local:1380 from 1590; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495288.901309,
-  "score_before": 1730,
-  "score_after": 1380,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
  },
  {
   "function": "objSyncSprite",
@@ -8859,5 +8832,41 @@
   "score_before": 2837,
   "score_after": 1380,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:306fa9a0a8c98ca850afc6f341c7d951326a6e71d9fa66cd079345754d7ad68d"
+ },
+ {
+  "function": "sub_0800D504",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363666.7146828,
+  "score_before": 6090,
+  "score_after": 2025,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
+ },
+ {
+  "function": "sub_0800D504",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1730 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383625.817056,
+  "score_before": 2025,
+  "score_after": 1730,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
+ },
+ {
+  "function": "sub_0800D504",
+  "text": "Library sweep (decomp-repair main): constant_operand_local:1380 from 1590; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495288.901309,
+  "score_before": 1730,
+  "score_after": 1380,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
+ },
+ {
+  "function": "sub_0800D504",
+  "text": "jc-fa: submitted 1105 (faithful; the old m2c best 1380 read an uninitialised var_r1 and wrote +0x51 for +0x29). Partner = handle resolve of a->+0x84; g=0x03005030 address loaded first; a->+0x2B=g[1], partner->+0x2B=g[1]; partner type==4 splits arg1==0/else. Remaining: target keeps partner in r12 and zero in r4, mode in r5; typed rewrites push r4-r7.",
+  "by": "manual-4a86ac923d314079",
+  "created_at": 1798054945.820797,
+  "score_before": 1105,
+  "score_after": 1105,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
  }
 ]
