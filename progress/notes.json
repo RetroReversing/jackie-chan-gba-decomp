@@ -1361,15 +1361,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2d879d9e7c1c6f6e75cace5c3c7d0e41b6848de6b30e0e15d025a753e3335793"
  },
  {
-  "function": "sub_080167E4",
-  "text": "Best 950 (84.4%) under old_agbcc, from extern-based globals (`extern s32 D_03000000; extern s32 D_03003E1C;`) which load through a literal pool like the target; literal `*(s32*)0x03000000` gets materialised inline (1915). Order matters: `var_r2 = (s32)(arg0+0x80); temp = D_03000000; var_r2 = *(s32*)var_r2;` gave 950 vs 1345 with temp first. Callee must be sub_08004F10 (linker confirmed; sub_08004F68 was tried and is wrong). Remaining diff: target pushes only {r4,r5,lr} and tests `arg0->m29 & 1` as `lsls r0,#0x1F`; ours uses `movs r0,#1; ands` and a spurious r6 temp. Tried: `(x << 0x1F) != 0` form (1160, regalloc changed, r3 used for temp). Next step: rewrite the flag test as a separate `s32 flag = (*(u8*)(arg0+0x29)) << 0x1F;` and drop var_r0 in favour of re-reading D_03003E1C into r1, to remove the r6 temp.",
-  "by": "claude-haiku-5-5-2",
-  "created_at": 1796343957.8170419,
-  "score_before": 1915,
-  "score_after": 950,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5a9bb9566c17fb9d887e5f81cd8feac6ec6efb0f8fe6e3d8d26af53e602b8717"
- },
- {
   "function": "sub_0801E184",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matchable as a standalone function. Target is `ldr r1,[r4,r3]; str r1,[r4,r6]; b _0801E17C` with no prologue. It reads base r4 and offsets r3/r6 set by the caller, and r6 is not an argument register, so no plain C signature produces this. The extent probably starts mid-function (a tail of a preceding loop that falls into the shared tail _0801E17C). Suggest a boundary review (start too late) rather than C work. Best saved 620 (permuter) and closer 520 under agbcc -O2 are both meaningless placeholders with undeclared saved_reg_* locals; do not build on them.",
   "by": "claude-haiku-5-5-2",
@@ -8028,5 +8019,14 @@
   "score_before": 2492,
   "score_after": 1037,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5e350a2db7a00bc9243b443d1c314bf27543d6c45d3dbd0d99a51252032c5ede"
+ },
+ {
+  "function": "sub_080167E4",
+  "text": "Best 950 (84.4%) under old_agbcc, from extern-based globals (`extern s32 D_03000000; extern s32 D_03003E1C;`) which load through a literal pool like the target; literal `*(s32*)0x03000000` gets materialised inline (1915). Order matters: `var_r2 = (s32)(arg0+0x80); temp = D_03000000; var_r2 = *(s32*)var_r2;` gave 950 vs 1345 with temp first. Callee must be sub_08004F10 (linker confirmed; sub_08004F68 was tried and is wrong). Remaining diff: target pushes only {r4,r5,lr} and tests `arg0->m29 & 1` as `lsls r0,#0x1F`; ours uses `movs r0,#1; ands` and a spurious r6 temp. Tried: `(x << 0x1F) != 0` form (1160, regalloc changed, r3 used for temp). Next step: rewrite the flag test as a separate `s32 flag = (*(u8*)(arg0+0x29)) << 0x1F;` and drop var_r0 in favour of re-reading D_03003E1C into r1, to remove the r6 temp.",
+  "by": "claude-haiku-5-5-2",
+  "created_at": 1796343957.8170419,
+  "score_before": 1915,
+  "score_after": 950,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5a9bb9566c17fb9d887e5f81cd8feac6ec6efb0f8fe6e3d8d26af53e602b8717"
  }
 ]
