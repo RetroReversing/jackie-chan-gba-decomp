@@ -369,15 +369,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:47c3bd2fd18c05b8707f21bb03a83c58e3ff1156fd4006c329d9e2dbe9d7a77a"
  },
  {
-  "function": "sub_0800DA88",
-  "text": "Profile probe: this saved C scores 1985 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338704.8750248,
-  "score_before": 2685,
-  "score_after": 1985,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f941a6d5fdb877e024e70048bc8c71f8009926cb1b7d0527a86f1972076e441e"
- },
- {
   "function": "sub_08016328",
   "text": "Profile probe: this saved C scores 530 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8012,5 +8003,14 @@
   "score_before": 1710,
   "score_after": 915,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5968cc4f511f5242cef7d74b48a3b6bce6b976f58260a8dc6e1f4343cf2a0ddf"
+ },
+ {
+  "function": "sub_0800DA88",
+  "text": "Profile probe: this saved C scores 1985 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338704.8750248,
+  "score_before": 2685,
+  "score_after": 1985,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f941a6d5fdb877e024e70048bc8c71f8009926cb1b7d0527a86f1972076e441e"
  }
 ]
