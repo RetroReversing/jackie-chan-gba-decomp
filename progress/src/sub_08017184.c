@@ -26,17 +26,39 @@ extern M2C_UNK sub_080173A4;
 
 extern s32 D_03000000;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    base = *anchor;
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) base = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
+
+extern u16 *D_03003E1C;
+
 void sub_08017184(void *arg0) {
-    M2C_UNK *var_r0;
+    u32 base;
+    s32 opk0_;
     s32 var_r1;
     u16 *var_r4;
     s32 temp_r2;
     u16 *temp;
 
-    temp = *(u16 **)0x03003E1C;
-    var_r4 = temp;
-    if (var_r4 != NULL) {
-        var_r4 = *var_r4 + D_03000000;
+    {
+        u16 **slot = &D_03003E1C;
+        u32 *anchor = (u32 *)&D_03000000;
+        var_r4 = *slot;/*__repair_loop_weight*/do {
+        base = *anchor;} while (0);
+        if (var_r4) {
+            var_r4 = (u16 *)(u32)*var_r4;
+            if ((u32)var_r4 & 0x10000) base = 0;
+            var_r4 = (u16 *)((u32)var_r4 + base);
+        }
     }
     sub_08018318(var_r4 + 0x34, 0x20, 0);
     if (((s32) M2C_FIELD(var_r4, s32 *, 0x60) < 0) && ((s32) (M2C_FIELD(var_r4, u8 *, 0xD8) << 0x1C) < 0)) {
@@ -48,24 +70,18 @@ void sub_08017184(void *arg0) {
         return;
     }
     if (M2C_FIELD(var_r4, u8 *, 0x2C) == 0) {
-        var_r0 = &sub_0800C488;
+        M2C_FIELD(var_r4, M2C_UNK **, 0x20) = &sub_0800C488;
     } else {
+        s32 var_r1_c;
         s32 temp2;
         sub_08018F94(0x21);
-        var_r1 = 0;
-        do
-        {
-          temp_r2 = M2C_FIELD(var_r4, u8 *, 0x28);
-        }
-        while (0);
-        if ((s32) (temp_r2 << 0x1C) >= 0) {
-            var_r1 = 1;
-        }
-        temp2 = var_r1 * 8;
-        M2C_FIELD(var_r4, u8 *, 0x28) = (u8) ((-9 & temp_r2) | temp2);
-        var_r0 = &sub_0800C108;
+        var_r1_c = 0;
+        temp_r2 = M2C_FIELD(var_r4, u8 *, 0x28);
+        if (!(temp_r2 << 0x1C >> 0x1F)) { var_r1_c = 1; }
+        temp2 = var_r1_c * 8;
+        M2C_FIELD(var_r4, u8 *, 0x28) = (u8) ((opk0_ = -9, opk0_ &= temp_r2) | temp2);
+        M2C_FIELD(var_r4, M2C_UNK **, 0x20) = &sub_0800C108;
     }
-    M2C_FIELD(var_r4, M2C_UNK **, 0x20) = var_r0;
 block_13:
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080173A4;
 }
