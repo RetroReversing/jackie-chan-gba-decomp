@@ -2211,14 +2211,6 @@
   "score_after": 45
  },
  {
-  "function": "sub_08011F98",
-  "text": "Profile probe: this saved C scores 945 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1080 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-17179869691",
-  "created_at": 1796347393.768822,
-  "score_before": 1080,
-  "score_after": 945
- },
- {
   "function": "sub_08015FEC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 780 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 1320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179869804",
@@ -2978,15 +2970,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c17b3e06b31e48a845151cf8f62ba847bda0ddd0ae8231a89bc3ea08a3f3d425"
  },
  {
-  "function": "sub_08011F98",
-  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
-  "by": "manual-93872359e4f44b80",
-  "created_at": 1796379091.270609,
-  "score_before": 1240,
-  "score_after": 385,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b454276fea077476ca6a47c36cb04cae8375b1eb138fe28d28292f678f07b460"
- },
- {
   "function": "sub_080188C0",
   "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
@@ -3021,14 +3004,6 @@
   "score_before": 605,
   "score_after": 355,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:90cf1aed604a1811368c387a08a58d873ab105c0dac50f37823b0c32f2fb7344"
- },
- {
-  "function": "sub_08011F98",
-  "text": "Profile probe: this saved C scores 270 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-17179869691",
-  "created_at": 1796379384.861386,
-  "score_before": 385,
-  "score_after": 270
  },
  {
   "function": "sub_08003964",
@@ -4553,15 +4528,6 @@
   "created_at": 1796477305.015147,
   "score_before": 115,
   "score_after": 115
- },
- {
-  "function": "sub_08011F98",
-  "text": "Library sweep (decomprepair 0.6.716): constant_operand_local improved the saved best 340 -> 335; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796477728.800618,
-  "score_before": 385,
-  "score_after": 335,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b454276fea077476ca6a47c36cb04cae8375b1eb138fe28d28292f678f07b460"
  },
  {
   "function": "sub_08007010",
@@ -6252,5 +6218,74 @@
   "score_before": 795,
   "score_after": 450,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4a822073425a997901f48869b9b15ab37d5a14b35daf064fb73de1ba7b16402e"
+ },
+ {
+  "function": "sub_08011F98",
+  "text": "Profile probe: this saved C scores 945 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1080 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796347393.768822,
+  "score_before": 1080,
+  "score_after": 945
+ },
+ {
+  "function": "sub_08011F98",
+  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
+  "by": "manual-93872359e4f44b80",
+  "created_at": 1796379091.270609,
+  "score_before": 1240,
+  "score_after": 385,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b454276fea077476ca6a47c36cb04cae8375b1eb138fe28d28292f678f07b460"
+ },
+ {
+  "function": "sub_08011F98",
+  "text": "Profile probe: this saved C scores 270 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796379384.861386,
+  "score_before": 385,
+  "score_after": 270
+ },
+ {
+  "function": "sub_08011F98",
+  "text": "Library sweep (decomprepair 0.6.716): constant_operand_local improved the saved best 340 -> 335; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796477728.800618,
+  "score_before": 385,
+  "score_after": 335,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b454276fea077476ca6a47c36cb04cae8375b1eb138fe28d28292f678f07b460"
+ },
+ {
+  "function": "sub_08011F98",
+  "text": "Repair-family sweep saved an improvement (score 55); no hand work done.",
+  "by": "manual-3788e3ae76eb4390",
+  "created_at": 1797194338.838614,
+  "score_before": 335,
+  "score_after": 55,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b454276fea077476ca6a47c36cb04cae8375b1eb138fe28d28292f678f07b460"
+ },
+ {
+  "function": "sub_08011F98",
+  "text": "Automated repair-family sweep improved 55 to 30; no further child within the cap.",
+  "by": "manual-bd38819d962a4fd1",
+  "created_at": 1797194871.941592,
+  "score_before": 55,
+  "score_after": 30,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b454276fea077476ca6a47c36cb04cae8375b1eb138fe28d28292f678f07b460"
+ },
+ {
+  "function": "sub_08011F98",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1105 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1240 under its own settings (the saved C: 30); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284719.0082939,
+  "score_before": 30,
+  "score_after": 1105,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b454276fea077476ca6a47c36cb04cae8375b1eb138fe28d28292f678f07b460"
+ },
+ {
+  "function": "sub_08011F98",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1105 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1240 under its own settings (the saved C: 25); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797286554.518733,
+  "score_before": 25,
+  "score_after": 1105
  }
 ]
