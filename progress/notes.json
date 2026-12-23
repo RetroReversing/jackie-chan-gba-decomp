@@ -3230,15 +3230,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4856ce75b1fc96735329092f38a3a1b4ab5892b6fe8e4c13d69f263abefec6e9"
  },
  {
-  "function": "sub_08014634",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1170 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383614.179879,
-  "score_before": 2120,
-  "score_after": 1170,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5654dfd8384c7fe0f211a5aca530975906008de6d4bc05a772e6796558a0ed42"
- },
- {
   "function": "sub_08008F0C",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder), score 1195 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -3911,14 +3902,6 @@
   "created_at": 1796385918.588573,
   "score_before": 975,
   "score_after": 855
- },
- {
-  "function": "sub_08014634",
-  "text": "Profile probe: this saved C scores 1045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 1170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796386325.274241,
-  "score_before": 1170,
-  "score_after": 1045
  },
  {
   "function": "sub_0800522C",
@@ -8102,5 +8085,22 @@
   "score_before": 1425,
   "score_after": 1070,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c8b8780dffa0a5665da5e4cb5058b125f579a191174c0d96e16bc5d8a6a92c36"
+ },
+ {
+  "function": "sub_08014634",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1170 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383614.179879,
+  "score_before": 2120,
+  "score_after": 1170,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5654dfd8384c7fe0f211a5aca530975906008de6d4bc05a772e6796558a0ed42"
+ },
+ {
+  "function": "sub_08014634",
+  "text": "Profile probe: this saved C scores 1045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 1170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796386325.274241,
+  "score_before": 1170,
+  "score_after": 1045
  }
 ]
