@@ -1027,14 +1027,6 @@
   "score_after": 1000
  },
  {
-  "function": "sub_080031C0",
-  "text": "Profile probe: this saved C scores 1395 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796343445.64489,
-  "score_before": 1595,
-  "score_after": 1395
- },
- {
   "function": "sub_0801C442",
   "text": "Profile probe: this saved C scores 1525 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -3158,15 +3150,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5687774ff782fc1177eb32af1e9a162b375e53535648d71eb711e1ed0b4885c7"
  },
  {
-  "function": "sub_080031C0",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 985 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383604.957333,
-  "score_before": 1395,
-  "score_after": 985,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f253ed9bfc126c3fd7d2f98021bb9a02e5fe9a97a3419fabfdd2fb033c2bf225"
- },
- {
   "function": "sub_0800B96C",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1025 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5275,15 +5258,6 @@
   "score_before": 810,
   "score_after": 610,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:233374d9d4e8d41eb499c2718a0d645a8bb19ed4183c0c5f48775c4ba515d22f"
- },
- {
-  "function": "sub_080031C0",
-  "text": "Profile probe: this saved C scores 415 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284690.817342,
-  "score_before": 985,
-  "score_after": 415,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f253ed9bfc126c3fd7d2f98021bb9a02e5fe9a97a3419fabfdd2fb033c2bf225"
  },
  {
   "function": "sub_0801BE66",
@@ -8102,5 +8076,47 @@
   "created_at": 1796386325.274241,
   "score_before": 1170,
   "score_after": 1045
+ },
+ {
+  "function": "sub_080031C0",
+  "text": "Profile probe: this saved C scores 1395 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796343445.64489,
+  "score_before": 1595,
+  "score_after": 1395
+ },
+ {
+  "function": "sub_080031C0",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 985 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383604.957333,
+  "score_before": 1395,
+  "score_after": 985,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f253ed9bfc126c3fd7d2f98021bb9a02e5fe9a97a3419fabfdd2fb033c2bf225"
+ },
+ {
+  "function": "sub_080031C0",
+  "text": "Profile probe: this saved C scores 415 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284690.817342,
+  "score_before": 985,
+  "score_after": 415,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f253ed9bfc126c3fd7d2f98021bb9a02e5fe9a97a3419fabfdd2fb033c2bf225"
+ },
+ {
+  "function": "sub_080031C0",
+  "text": "jc-bp: with `struct Spr{u8 pad[0xC]; u8 lo:4; u8 b4:1; u8 hi:3;}` and `return !o->m18->b4;` everything matches except the `adds r0, r1, #0` copy after the resolve (705 vs saved 415). No C form of the resolve kept that copy (helpers, unions, dead inits, register vars are refused: the judge rejects any asm). Same shape of problem as sub_08003074 (arg kept in r0): a single-block resolve would give both, C branches don't.",
+  "by": "manual-521756637b2b437f",
+  "created_at": 1798012959.215827,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "sub_080031C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] see note",
+  "by": "manual-521756637b2b437f",
+  "created_at": 1798012959.592006,
+  "score_before": 415,
+  "score_after": 415
  }
 ]
