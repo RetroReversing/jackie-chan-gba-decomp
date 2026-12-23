@@ -18,15 +18,19 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK timerCountdownTick;
 
-s32 timerSetChannel(u8 arg0, M2C_UNK **arg1) {
-    u8 temp_r1;
+/**
+ * Selects one of the four GBA hardware timers (channel 0 to 3), records its control register address
+ * and stores timerCountdownTick into tickSlot. Returns 1 for an out-of-range channel and 0 otherwise.
+ */
+s32 timerSetChannel(u8 channel, M2C_UNK **tickSlot) {
+    u8 chan;
 
-    temp_r1 = arg0;
-    if ((u32) temp_r1 > 3U) {
+    chan = channel;
+    if ((u32) chan > 3U) {
         return 1;
     }
-    *(u8 *)0x03003858 = temp_r1;
+    *(u8 *)0x03003858 = chan;
     *(s32 *)0x03003860 = (*(u8 *)0x03003858 * 4) + 0x04000100;
-    *arg1 = &timerCountdownTick;
+    *tickSlot = &timerCountdownTick;
     return 0;
 }
