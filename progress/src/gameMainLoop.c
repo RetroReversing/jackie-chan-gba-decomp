@@ -33,7 +33,7 @@ void sub_080035BC(void *);
 void initMainSlotBuf(void);
 void resetObjListAndInit(void);
 void sub_08004584(void);
-u16 sub_08008CE0(void);
+u16 runSequenceFromStart(void);
 s32 sub_080045F8(void);
 s32 sub_080035D4(void);
 s32 sub_0800DD68(void);
@@ -79,7 +79,7 @@ void gameMainLoop(void) {
         switch (D_03000B32) {
         case 4:
             gSequenceStage = 0;
-            D_03000B32 = sub_08008CE0();
+            D_03000B32 = runSequenceFromStart();
             break;
         case 1:
             gSequenceJumpPending = 0;

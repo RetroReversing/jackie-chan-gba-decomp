@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798039762.371799,
- "revision": 4686,
+ "saved_at": 1798039779.697649,
+ "revision": 4689,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1632,16 +1632,6 @@
     "-mthumb-interwork",
     "-O2"
    ]
-  },
-  "73968:134291696": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "sub_080120F0",
-   "vram": 134291696
   }
  },
  "instructions": "",
@@ -1799,8 +1789,7 @@
   "local_source_17179870303": "common_local_source_17179870303.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -3090,8 +3079,8 @@
   },
   "sub_080088EC": {
    "vram": 134252780,
-   "best_score": 2250,
-   "best_by": ""
+   "matched_by": "manual-e67353445f054746",
+   "readable": false
   },
   "sub_08008964": {
    "vram": 134252900,
@@ -3113,10 +3102,10 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_08008CE0": {
+  "runSequenceFromStart": {
    "vram": 134253792,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initTableRecord": {
    "vram": 134253808,
@@ -8981,7 +8970,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08008CE0",
+   "name": "runSequenceFromStart",
    "vram": 134253792,
    "size": 16,
    "status": "open"
@@ -15700,6 +15689,12 @@
    "name": "videoResetRegs",
    "address": 134253664,
    "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "runSequenceFromStart",
+   "address": 134253792,
+   "size": 16,
    "kind": "func"
   },
   {

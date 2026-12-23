@@ -11070,6 +11070,78 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_080088EC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "ea9e9281352a19efd18940e07562517a33e35dc9169416221665023e47c1d3d8",
+   "recorded_at": 1798039774.781282,
+   "attempt_id": 17179880794,
+   "source_sha256": "c6d1ea95e78041a44b341a5122dfd95c4035dfb608cb7cc37f55e5a5c58dbb20",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "0329d6bfa8a06cf9eaeace5cd9eebc437761f4c883505d486015b5917d52e9e3",
+   "relocations_sha256": "a79359f464922018d1700f1c0a72542c63407dae097bd4c1341815aae864ff10",
+   "vram": 134252780,
+   "unit": "rom",
+   "mode": "rom"
+  },
   "releaseAllBanks": {
    "format": 1,
    "verdict": "exact",
@@ -11250,7 +11322,7 @@
    "unit": "rom",
    "mode": "rom"
   },
-  "sub_08008CE0": {
+  "runSequenceFromStart": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -11260,14 +11332,14 @@
     "platform": "gba",
     "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
    },
-   "symbols_sha256": "7806a3bc26734add13ddafd37d9dc9a4c521e4155cc0135f0c7d12a6c07fc12e",
-   "recorded_at": 1796338430.5858471,
-   "attempt_id": 17179869433,
-   "source_sha256": "3e006642f8541eb019767c6443acfe3450f7e390f52c050fbbad5704449eda32",
-   "header_sha256": "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a",
-   "context_version": 1,
+   "symbols_sha256": "ca256cd84be14012a2d93e6090704d31a32f54b108747c516d38ac57089927ba",
+   "recorded_at": 1798039779.406163,
+   "attempt_id": 17179880795,
+   "source_sha256": "cd9db1e9ac259126a50041d70a79287d761ad13d811064cfe3a0bbdd94c8c048",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
    "compiler": {
-    "toolchain": "agbcc",
+    "toolchain": "old_agbcc",
     "flags": [
      "-mthumb-interwork",
      "-O2"
@@ -11275,23 +11347,23 @@
     "timeout": 20
    },
    "compiler_identity": {
-    "toolchain": "agbcc",
-    "registry_sha256": "8deb3e3bbd1bad1c27004a23a41335ddeb2ca84b6d15bf3be22430c72e4d2a62",
-    "install_sha256": "f6ef99c92c3abc5f238263977f0c8bbbc446b57d4c0e5d13fab29057f7595162",
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
     "executables": {}
    },
    "settings": {
     "mode": "rom",
     "platform": "gba",
     "compiler": {
-     "toolchain": "agbcc",
+     "toolchain": "old_agbcc",
      "flags": [
       "-mthumb-interwork",
       "-O2"
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": false,
     "rom": {
@@ -11300,21 +11372,9 @@
      "region": "North America",
      "byte_order": "gba"
     },
-    "effective_command": [
-     "/bin/sh",
-     "-c",
-     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
-     "agbcc",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-mthumb-interwork",
-     "-O2"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
-    "context_sha256": "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a"
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
    },
    "target_sha256": "450818e809cdfaf805a836f0a9f61c59633adf48fc744d76ec50bb7a515ccf63",
    "relocations_sha256": "a7f00391e38e894e55dd2564c9c39fb7074472498f7a7d8bf18e6de445f7b4f3",
@@ -46437,10 +46497,11 @@
   "a9221b481e55813e474dda1bfd6d1536a53a5cbd0c6e64e39b25d2fa5527640b": "struct C { u16 p:2; u16 cb:2; u16 r:2; u16 m:1; u16 c:1; u16 sb:5; u16 w:1; u16 size:2; };\nstruct S { u32 v[4]; }; extern struct S S_08022954;\nextern u32 D_08022954[];\nextern void sub_08001088(u16, u8, s32, s32, s32, s32);\n\n/*\n * Loads background layer `layer`. Layer 0x12 is special: display BG0 is\n * switched off while it loads, and every tile entry of the layer's screen\n * block (BG1CNT selects the base and size) gets palette bank 8 added. Then\n * BG0 is switched back on. Other layers are loaded with sub_08001088 only.\n */\nvoid loadBgLayer(u16 layer, u8 arg1, s32 arg2) {\n    if (layer == 0x12) {\n        u16 *map;\n        u32 size;\n        u32 i;\n\n        *(volatile u16 *)0x04000000 &= 0xFDFF;\n        sub_08001088(0x12, arg1, 8, 0, 0, arg2 + 0x100);\n        {u32 screenBase; screenBase = (*(volatile u16 *)0x0400000A & 0x1F00) << 3; size = 0x06000000; map = (u16 *)(screenBase + (u32)size);}\n        {u32 sizeIndex = *(volatile u16 *)0x0400000A >> 14; size = D_08022954[sizeIndex];}\n        {s32 paletteBank = 8;\n        for (i = 0; i < size; i++) {\n            map[i] += paletteBank << 12;\n        }}\n        *(volatile u16 *)0x04000000 |= 0x200;\n    } else {\n        sub_08001088(layer, arg1, 7, 1, 0, arg2);\n    }\n}",
   "060f52bb926f8d0104cbe0cb55744caf1e68dd3c4a4b166e0d452eb68920e6ef": "/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */\nu32 sub_08021324(u8, s32);                           /* extern */\nu8 sub_0802139C(u8, s32);                           /* extern */\n\ntypedef struct {\n    char pad0[0x18];\n    void *m18;\n} ActorRef;\ntypedef struct {\n    char pad0[0x4];\n    u8 m4;\n    u8 m5;\n    char pad6[0x2];\n    u8 m8;\n    u8 m9;\n    char padA[0x1];\n    u8 mB;\n    u8 mC;\n    char padD[0x1];\n    u16 mE;\n} SpriteState;\ntypedef struct {\n    char pad0[0xC];\n    u8 mC;\n} SpriteFlags;\n\n/**\n * Picks the walk or animation frame for an actor's sprite each frame. Bits 0\n * and 1 of the global flag byte at 0x03000BE7 choose which of the two phases\n * is running. Otherwise the frame index m8 advances in steps of 3, with the\n * phase (m8 % 3) taken from the global counter at 0x03000BE8. The 0x08 bit of\n * mC is cleared when the frame changes.\n */\nvoid actorUpdateAnimPhase(void *actor) {\n    s32 opk0_;\n    u16 posX;\n    u8 flags;\n    s32 bit0;\n    u8 frame;\n    u8 flag1;\n    u32 quotient;\n    u8 newMC;\n    void *sprite;\n    void *spriteFlags;\n    void *spriteFlags2;\n\n    sprite = (((ActorRef *) actor)->m18);\n    posX = (((SpriteState *) sprite)->mE);\n    flags = *(u8 *)0x03000BE7;\n    bit0 = 1 & flags;\n    if (bit0 != 0) {\n        (((SpriteState *) sprite)->m5) = 3U;\n        spriteFlags = (((ActorRef *) actor)->m18);\n        (((SpriteFlags *) spriteFlags)->mC) = (u8) (2 | (((SpriteFlags *) spriteFlags)->mC));\n        if ((s32) (posX << 0x10) <= 0) {\n            (((SpriteState *) sprite)->m5) = 0U;\n            (((SpriteState *) sprite)->m4) = 0U;\n            *(u8 *)0x03000BE7 &= 0xFE;\n        }\n    } else {\n        flag1 = (opk0_ = 2, opk0_ &= flags);\n        if (flag1 != 0) {\n            (((SpriteState *) sprite)->m5) = 3U;\n            spriteFlags2 = (((ActorRef *) actor)->m18);\n            (((SpriteFlags *) spriteFlags2)->mC) = (u8) (0xFD & (((SpriteFlags *) spriteFlags2)->mC));\n            if ((s32) (s16) posX > 0x45) {\n                (((SpriteState *) sprite)->m5) = bit0;\n                (((SpriteState *) sprite)->m4) = bit0;\n                *(u8 *)0x03000BE7 &= 0xFD;\n            }\n        } else {\n            (((SpriteState *) sprite)->m5) = flag1;\n            (((SpriteState *) sprite)->m4) = flag1;\n            frame = (((SpriteState *) sprite)->m8);\n            quotient = sub_08021324(frame, 3);\n            if ((u8)quotient == *(u8 *)0x03000BE8) {\n                if (sub_0802139C(frame, 3) != 1) {\n                    (((SpriteState *) sprite)->m8) = (u8) (((u8)quotient * 3) + 1);\n                    (((SpriteState *) sprite)->m9) = flag1;\n                    (((SpriteState *) sprite)->mB) = flag1;\n                    newMC = 0xF7 & (((SpriteState *) sprite)->mC);\n                    goto block_11;\n                }\n            } else if (sub_0802139C(frame, 3) == 1) {\n                (((SpriteState *) sprite)->m8) = (u8) (((u8)quotient * 3) + 2);\n                (((SpriteState *) sprite)->m9) = flag1;\n                (((SpriteState *) sprite)->mB) = flag1;\n                newMC = 0xF7 & (((SpriteState *) sprite)->mC);\nblock_11:\n                (((SpriteState *) sprite)->mC) = newMC;\n            }\n        }\n    }\n}",
   "8c6c6bc4e41a4e18448fa71ddab9600b3dde1c245289097a05ae18a8f3981f35": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/**\n * Updates an object's sprite facing and speed tier from its horizontal distance to a reference point.\n * It sets the facing bit when the reference is to the left, and sets the speed tier by distance, which\n * controls how fast the sprite turns.\n */\nvoid actorUpdateSpriteFacing(void *obj) {\n    u8 __repair_narrow_0;\n    s32 dist;\n    u8 newFlags;\n    void *sprite;\n\n    sprite = (*(s32 **)((s8 *)obj + 0x18));\n    dist = ((*(u8 *)0x03000BE6 * 0x12) - ((*(u16 *)((s8 *)sprite + 0xE)) - 0x5F));\n    if (dist < 0) {\n        newFlags = 2 | (*(u8 *)((s8 *)sprite + 0xC));\n    } else {\n        newFlags = 0xFD & (*(u8 *)((s8 *)sprite + 0xC));\n    }\n    (*(u8 *)((s8 *)sprite + 0xC)) = newFlags;\n    if (dist < 0) {\n        dist = 0 - dist;\n    }\n    if (dist <= 2) {\n        (*(s8 *)((s8 *)sprite + 5)) = 0;\n        (*(s8 *)((s8 *)sprite + 4)) = 0;\n    } else {\n        if (dist <= 6) {\n            (*(s8 *)((s8 *)sprite + 5)) = 1;\n        } else {\n            if (dist <= 0xD) {\n            (*(s8 *)((s8 *)sprite + 5)) = 2;\n        } else {\n            (*(s8 *)((s8 *)sprite + 5)) = 3;\n        }\n        }\n    }\n    if (*(u8 *)0x03000BE5 != 0) {\n        __repair_narrow_0 = (u8) (4 | (*(u8 *)((s8 *)obj + 0)));\n        (*(u8 *)((s8 *)obj + 0)) = __repair_narrow_0;\n    }\n}",
+  "c6d1ea95e78041a44b341a5122dfd95c4035dfb608cb7cc37f55e5a5c58dbb20": "typedef struct { u8 pad0[0x150]; u8 f150; u8 f151; u8 f152; u8 f153[3]; } Save;\ntypedef struct { u8 pad0[0x1C]; u16 f1C; } Obj;\nextern Save D_03003C90;\nextern u8 D_03003E80;\nextern u8 D_03003E10;\nextern u8 D_03003C88;\nextern u8 D_03003E18[];\n\ns32 sub_080088EC(Obj *o) {\n    s32 ret = -1;\n    u8 i;\n\n    if (D_03003C90.f150 != 0) {\n        D_03003E80 = D_03003C90.f150;\n        D_03003E10 = D_03003C90.f151;\n        D_03003C88 = D_03003C90.f152;\n        for (i = 0; i < 3; i++)\n            D_03003E18[i] = D_03003C90.f153[i];\n        o->f1C = 2;\n    } else {\n        ret = 0;\n    }\n    return ret;\n}\n",
   "e5360068aecf98110af6aed4e6873b83daed5f177f09e8213903f27f8b253260": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK sub_080043F0(s32);                          /* extern */\n\nextern u8 D_03000B60[];\nextern u8 D_03000B88[];\nextern u8 D_03000B98[];\n\n/**\n * Releases every handle held in the three sound/sprite banks, looping over the bank tables and calling\n * sub_080043F0 on each entry, then releases the one extra handle at 0x03000BE0. It runs when the banks\n * are torn down.\n */\nvoid releaseAllBanks(void) {\n    u8 *__base_D_03000B98;\n    u8 i;\n    u8 j;\n    u8 bank;\n\n    /*__repair_loop_weight*/{ bank = 0; }\n    do {\n        i = 0;\n        do\n        {\n          sub_080043F0(*(s32 *)(D_03000B60 + (s32) ((i * 4) + (((bank << 1) + bank) << 2))));\n          i += 1;\n        } while ((u32) i <= 2U);\n        { j = 0; }\n        do\n        {\n          __base_D_03000B98 = D_03000B98;\n          sub_080043F0(*(s32 *)(__base_D_03000B98 + (s32) ((j * 4) + (((bank * 3) << 3)))));\n          { j += 1; }\n        } while ((u32) j <= 5U);\n        sub_080043F0(*(s32 *)(D_03000B88 + (bank * 4)));\n        { bank += 1; }\n    } while ((u32) bank <= 2U);\n    sub_080043F0(*(s32 *)0x03000BE0);\n}",
   "3029d89d3acd06e6b60d05d7c425ce45fcf9cbe4ec0ef9f5c400958071435ff5": "extern u32 sTierThresholds[][5];\n/**\n * Returns how high a value ranks in one row of sTierThresholds: 4 if it reaches the first threshold,\n * down to 1 for the fourth, and 0 if it is below all four.\n */\nu32 tierForValue(u8 row, u32 value) {\n    u32 tier = 0;\n    if (value >= sTierThresholds[row][0]) tier = 4;\n    else if (value >= sTierThresholds[row][1]) tier = 3;\n    else if (value >= sTierThresholds[row][2]) tier = 2;\n    else if (value >= sTierThresholds[row][3]) tier = 1;\n    return tier;\n}\n",
   "11635a2817a76875f358192275d4d3c7bc3e537cbc31c5cdfd29a6fcf633fff0": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK sub_08001088(s32, s32, s32, s32, s32, s16 *); /* extern */\nM2C_UNK sub_08003524();                             /* extern */\n\n/* Resets the LCD control registers to the game's standard layout: DISPCNT,\n * BG0/BG1 control, blend control and alpha, and the BG scroll registers.\n * Then clears the 16-bit value at arg0. */\nvoid videoResetRegs(s16 *arg0) {\n\n    sub_08003524();\n    *(vu16 *)0x04000000 = 0x1340;   /* DISPCNT */\n    *(vu16 *)0x04000008 = 0x1A01;   /* BG0CNT */\n    *(vu16 *)0x0400000A = 0x1D06;   /* BG1CNT */\n    *(vu16 *)0x04000050 = 0xF00;    /* BLDCNT */\n    *(vu16 *)0x04000052 = 0x707;    /* BLDALPHA */\n    *(vu16 *)0x04000010 = 0;\n    *(vu16 *)0x04000012 = 0;\n    *(vu16 *)0x04000014 = 0;\n    *(vu16 *)0x04000016 = 0;\n    *(vu16 *)0x04000018 = 0;\n    *(vu16 *)0x0400001A = 0;\n    sub_08001088(0x11, 0, 1, 0, 0, arg0);\n    *arg0 = 0;\n}",
-  "3e006642f8541eb019767c6443acfe3450f7e390f52c050fbbad5704449eda32": "/* machine-generated by m2c: a starting point, not a match */\nu16 sub_08007EC8(s32);                              /* extern */\n\nu16 sub_08008CE0(void) {\n    return sub_08007EC8(0);\n}",
+  "cd9db1e9ac259126a50041d70a79287d761ad13d811064cfe3a0bbdd94c8c048": "/* machine-generated by m2c: a starting point, not a match */\nu16 sub_08007EC8(s32);                              /* extern */\n\n/**\n * Runs the sequence runner sub_08007EC8 with argument 0 and returns the next game state it produces.\n * gameMainLoop calls it for game state 4, after it has reset gSequenceStage to 0.\n */\nu16 runSequenceFromStart(void) {\n    return sub_08007EC8(0);\n}",
   "fdc96d122c84ec6e9a4d7e1c3204e3e2050af8ad937f9c1dd159ce718c47baaa": "s32 romTableLookup(s32 index);\n\ntypedef struct {\n    u8 index;\n    char pad1[3];\n    s32 tableValue;\n    u8 unk8;\n    u8 unk9;\n    char padA[2];\n    s32 unkC;\n    s32 unk10;\n    s32 unk14;\n    s32 unk18;\n    u16 unk1C;\n} TableRecord;\n\n/**\n * Fills in a table record for the given ROM table index. It stores the index, copies the table word\n * for that index into tableValue, and sets the remaining fields to their starting values.\n */\nvoid initTableRecord(TableRecord *rec, s32 index) {\n    rec->index = index;\n    rec->tableValue = romTableLookup(index);\n    rec->unk1C = 2;\n    rec->unk8 = 1;\n    rec->unk9 = 2;\n    rec->unkC = 0;\n    rec->unk10 = 0;\n    rec->unk14 = 0;\n    rec->unk18 = 0;\n}\n",
   "ce5c9f5624792ed9c884a69d162b278273198ab8be27cd0d7f11ebe84d462b62": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 romTableLookup(int);                               /* extern */\n\n/**\n * Points a table record at an entry of the ROM table. It stores index in the record's first byte and\n * the value romTableLookup(index) finds in its word at offset 4. The caller in the table loop uses it\n * to switch the record to a new entry.\n */\nvoid setTableRecordIndex(void *rec, s32 index) {\n    do { M2C_FIELD(rec, s32 *, 4) = romTableLookup(index);\n    M2C_FIELD(rec, s8 *, 0) = index; } while (0);\n}",
   "4a5f774b0db07b5d052524b21b17c458a00af42d062b9b5023b48a76f42e3396": "extern s32 D_083C5248[];\ns32 sub_08008D34(s32 arg0) {\n    return D_083C5248[arg0];\n}\n",
