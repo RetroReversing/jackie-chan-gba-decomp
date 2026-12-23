@@ -5267,15 +5267,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:cf44a3e3cd65628b3b6d69196bdb1621d77dbff23b2f701822a6c37406318fce"
  },
  {
-  "function": "sub_080093FC",
-  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:385 from 420; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495179.010391,
-  "score_before": 665,
-  "score_after": 385,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d945d7e9ccada07f72d253894d147847f171b7780e166e4bf77b411151c1d62a"
- },
- {
   "function": "sub_0801868C",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:465 from 775; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -6153,15 +6144,6 @@
   "score_before": 370,
   "score_after": 360,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3fc42b6bd31df7950958b48ce303c9582ac1cd9e664e28c6b07103408778e381"
- },
- {
-  "function": "sub_080093FC",
-  "text": "Repair-family sweep saved an improvement (score 360); no hand work done.",
-  "by": "manual-3788e3ae76eb4390",
-  "created_at": 1797194343.951009,
-  "score_before": 385,
-  "score_after": 360,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d945d7e9ccada07f72d253894d147847f171b7780e166e4bf77b411151c1d62a"
  },
  {
   "function": "sub_080045C0",
@@ -8028,5 +8010,23 @@
   "created_at": 1797999163.65581,
   "score_before": 30,
   "score_after": 10
+ },
+ {
+  "function": "sub_080093FC",
+  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:385 from 420; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495179.010391,
+  "score_before": 665,
+  "score_after": 385,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d945d7e9ccada07f72d253894d147847f171b7780e166e4bf77b411151c1d62a"
+ },
+ {
+  "function": "sub_080093FC",
+  "text": "Repair-family sweep saved an improvement (score 360); no hand work done.",
+  "by": "manual-3788e3ae76eb4390",
+  "created_at": 1797194343.951009,
+  "score_before": 385,
+  "score_after": 360,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d945d7e9ccada07f72d253894d147847f171b7780e166e4bf77b411151c1d62a"
  }
 ]
