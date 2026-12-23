@@ -6171,15 +6171,6 @@
   "score_after": 125
  },
  {
-  "function": "sub_08016398",
-  "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
-  "by": "manual-bd38819d962a4fd1",
-  "created_at": 1797195562.253978,
-  "score_before": 390,
-  "score_after": 350,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d3c01c970d8332d7fbbc98062e37654dd27852f1c4d57461054bf5a3291a7566"
- },
- {
   "function": "sub_080206F4",
   "text": "Boundary: this is only an epilogue (add sp,#0x3C; pop) of the preceding function, with its literal; not a function of its own.",
   "by": "manual-d0223434c6da4bd7",
@@ -8028,5 +8019,14 @@
   "created_at": 1796340109.8739898,
   "score_before": 2155,
   "score_after": 1900
+ },
+ {
+  "function": "sub_08016398",
+  "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
+  "by": "manual-bd38819d962a4fd1",
+  "created_at": 1797195562.253978,
+  "score_before": 390,
+  "score_after": 350,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d3c01c970d8332d7fbbc98062e37654dd27852f1c4d57461054bf5a3291a7566"
  }
 ]
