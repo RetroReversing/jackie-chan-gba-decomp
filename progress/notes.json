@@ -4939,15 +4939,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e1b425e01b61dbc6a6a8898af783c96307427895c5df913181d81a57586839b0"
  },
  {
-  "function": "sub_08017C80",
-  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:1005 from 1210; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495244.562711,
-  "score_before": 1270,
-  "score_after": 1005,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:07c1d53c53122afa80128f642401c6abd6ff0d1701f2e89d15b9f73a9bbe6101"
- },
- {
   "function": "sub_08007BD4",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:1040 from 1115; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -5405,15 +5396,6 @@
   "score_before": 31810,
   "score_after": 27740,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:43123dc564804532e9fd04198c46f7111620881500caa6b235a90492f3ed79b5"
- },
- {
-  "function": "sub_08017C80",
-  "text": "Dropping the f32 unused_parameter and copying the two read parameters into locals (unused_parameter_drop) gave 1005 to 1000.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796496618.711152,
-  "score_before": 1005,
-  "score_after": 1000,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:07c1d53c53122afa80128f642401c6abd6ff0d1701f2e89d15b9f73a9bbe6101"
  },
  {
   "function": "sub_0800788C",
@@ -8044,5 +8026,23 @@
   "score_before": 2430,
   "score_after": 1145,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:38c7ca20660ec662b477ac16e18423da31c3f063e9c8852b7360311900ed827d"
+ },
+ {
+  "function": "sub_08017C80",
+  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:1005 from 1210; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495244.562711,
+  "score_before": 1270,
+  "score_after": 1005,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:07c1d53c53122afa80128f642401c6abd6ff0d1701f2e89d15b9f73a9bbe6101"
+ },
+ {
+  "function": "sub_08017C80",
+  "text": "Dropping the f32 unused_parameter and copying the two read parameters into locals (unused_parameter_drop) gave 1005 to 1000.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796496618.711152,
+  "score_before": 1005,
+  "score_after": 1000,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:07c1d53c53122afa80128f642401c6abd6ff0d1701f2e89d15b9f73a9bbe6101"
  }
 ]
