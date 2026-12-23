@@ -6858,14 +6858,6 @@
   "score_after": 5120
  },
  {
-  "function": "sub_080035D4",
-  "text": "Profile probe: this saved C scores 2270 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 5820 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797990085.7187011,
-  "score_before": 5820,
-  "score_after": 2270
- },
- {
   "function": "sub_08003FAC",
   "text": "Profile probe: this saved C scores 7545 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 8500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8885,5 +8877,31 @@
   "score_before": 105,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:93ad1f32d370a4972aaa8d69c08ad25062ceebcd27219c8a6cd1a080c6896876"
+ },
+ {
+  "function": "sub_080035D4",
+  "text": "Profile probe: this saved C scores 2270 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 5820 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797990085.7187011,
+  "score_before": 5820,
+  "score_after": 2270
+ },
+ {
+  "function": "sub_080035D4",
+  "text": "jc-go: clean C is at 465: DMA-fill inline, fadeOut(f,target){s32 color=0x1F;..} / fadeIn inlines, mask ORs plain |= 0xFFFF, first m8 OR written *(vu16*)&f->m8 |= 0xFFFF. Only that OR differs (target ldrh r0; orrs r0,r7; ours stores r7): combine folds it. Same wall as sub_08001B50.",
+  "by": "manual-b1d49623b01f42b4",
+  "created_at": 1798069720.866224,
+  "score_before": 465,
+  "score_after": 465,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6feeb0fede0d3517f7a332407b0e8b46f228cd82a4e61efbf7770b7b54605043"
+ },
+ {
+  "function": "sub_080035D4",
+  "text": "465; one folded OR left.",
+  "by": "manual-b1d49623b01f42b4",
+  "created_at": 1798069721.205417,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6feeb0fede0d3517f7a332407b0e8b46f228cd82a4e61efbf7770b7b54605043"
  }
 ]
