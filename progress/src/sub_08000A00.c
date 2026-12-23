@@ -18,27 +18,20 @@ extern f32 m2c_fbits;
 
 extern s32 D_03000000;
 
-static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+extern u16 *D_03000A38;
+typedef struct { u8 pad[0x20]; s32 unk20; } Rec;
+static inline void *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
     entry = *slot;
     do { base = *anchor; } while (0);
     if (entry) {
-        entry = (u16 *)(u32)*entry;
-        if ((u32)entry & 0x10000) entry = 0;
-        entry = (u16 *)((u32)entry + base);
+        entry = (u16 *)(*entry + base);
     }
     return entry;
 }
-
-extern u16 *D_03000A38;
-
-void sub_08000A00(s32 arg0) {
-    u16 *var_r1;
-    u16 *temp;
-
-    do { do { var_r1 = resolve_entry((u16 **)&(D_03000A38), (u32 *)&D_03000000); } while (0); } while (0);
-    if (var_r1 != NULL) {
-        M2C_FIELD(var_r1, s32 *, 0x20) = arg0;
-    }
+Rec *sub_08000A00(s32 arg0) {
+    Rec *p = resolve_entry(&D_03000A38, (u32 *)&D_03000000);
+    if (p) p->unk20 = arg0;
+    return p;
 }

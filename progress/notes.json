@@ -1214,14 +1214,6 @@
   "score_after": 1105
  },
  {
-  "function": "sub_08000A00",
-  "text": "Profile probe: this saved C scores 990 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796343374.326512,
-  "score_before": 1195,
-  "score_after": 990
- },
- {
   "function": "sub_08012380",
   "text": "Profile probe: this saved C scores 1000 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -3666,15 +3658,6 @@
   "score_before": 1220,
   "score_after": 770,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:70051364bd3d3dc03e137d38f43d0edaa50aee98da9c2cb03efabbfa7f9651e5"
- },
- {
-  "function": "sub_08000A00",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 775 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383583.521631,
-  "score_before": 990,
-  "score_after": 775,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d625738f2bc36e0df3614128e53bf71d5bfad9a2bc2728d319e53c26f05126f"
  },
  {
   "function": "sub_08009A64",
@@ -8012,5 +7995,22 @@
   "created_at": 1797988482.7196422,
   "score_before": 1075,
   "score_after": 220
+ },
+ {
+  "function": "sub_08000A00",
+  "text": "Profile probe: this saved C scores 990 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796343374.326512,
+  "score_before": 1195,
+  "score_after": 990
+ },
+ {
+  "function": "sub_08000A00",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 775 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383583.521631,
+  "score_before": 990,
+  "score_after": 775,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d625738f2bc36e0df3614128e53bf71d5bfad9a2bc2728d319e53c26f05126f"
  }
 ]
