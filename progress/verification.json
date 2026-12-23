@@ -49685,6 +49685,78 @@
    "vram": 134277564,
    "unit": "rom",
    "mode": "rom"
+  },
+  "sub_0801F434": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "534ab35b9c4d04eab137e14ae8328a26033af5b653f4775e0a1d6f33eb20a11e",
+   "recorded_at": 1798020728.753056,
+   "attempt_id": 17179879884,
+   "source_sha256": "3b3fd93ddba27bb2d63c7dffafce4e05e9f6b71eb749ccb5851a977ddf4cb4c0",
+   "header_sha256": "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a"
+   },
+   "target_sha256": "2aaf2b772dacc449618c52073b71a0f2ae3cba61c4a4c4098de9f9abe7bc5235",
+   "relocations_sha256": "ff3a1b567d9e5986b4267191864b11052f7921eb7f7370d754c51591495840f5",
+   "vram": 134345780,
+   "unit": "rom",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -50377,7 +50449,8 @@
   "905474a6d35de3851637c60fc510d16aa65be81d546da024232b954606d80407": "typedef struct { u8 pad0[0xC]; u8 mC; } Anim;\ntypedef struct Obj {\n    u8 m0_lo:2; u8 m0_b2:1; u8 m0_b3:1; u8 m0_hi:4;\n    u8 pad1[0x17]; Anim *m18; u8 pad1C[4]; s32 m20; u8 pad24[0xFE]; u16 m122;\n} Obj;\nvoid sub_080031E8(s8);\nvoid sub_08018F64(s8, s32);\nvoid sub_080018EC(void);\n\nvoid sub_08014EFC(Obj *obj)\n{\n    Obj *self = obj;\n\n    if (obj->m122 > 1) {\n        if (obj->m122 & 2)\n            obj->m18->mC |= 0x10;\n        else\n            obj->m18->mC &= 0xEF;\n    } else if (obj->m122 == 1) {\n        if (*(u8 *)0x03003E80 != 1)\n            sub_080031E8(0x19);\n    } else {\n        self->m0_b2 = 1;\n        self->m20 = 0;\n        self->m0_b3 = 1;\n        sub_08018F64(7, (s32)sub_080018EC);\n    }\n}\n",
   "d84e67d6ed21ad2d95e2a4079c4c9a13c76416e79f766c29411f7324c8383920": "typedef struct {\n    u8 pad0[0x28];\n    u8 m28;\n    u8 m29;\n    u8 pad2A[4];\n    u8 m2E;\n    u8 pad2F[0x29];\n    s32 m58;\n    s32 m5C, m60, m64;\n    u32 m68, m6C, m70;\n    u8 pad74[8];\n    s32 m7C;\n} Obj;\nvoid sub_080001D0(Obj *);\nvoid sub_08005EA0(Obj *, s32 *);\n\nvoid sub_0800903C(Obj *o) {\n    if (o->m2E)\n        o->m2E--;\n    if ((o->m28 << 31) != 0) {\n        if ((s32)(o->m28 << 27) < 0) {\n            if (o->m6C < 0x20) {\n                { s32 m = -0x11; m &= o->m28; o->m28 = m; }\n                o->m6C = 0x20 - o->m6C;\n            } else {\n                o->m6C -= 0x20;\n            }\n        } else {\n            o->m6C += 0x20;\n            if (o->m6C > 0x400)\n                o->m6C = 0x400;\n        }\n    }\n    if ((s32)(o->m28 << 28) < 0)\n        o->m5C -= o->m68;\n    else\n        o->m5C += o->m68;\n    if ((s32)(o->m28 << 27) < 0)\n        o->m60 += o->m6C;\n    else\n        o->m60 -= o->m6C;\n    if ((s32)(o->m28 << 26) < 0)\n        o->m64 += o->m70;\n    else\n        o->m64 -= o->m70;\n    if (o->m70 > 0xFF) {\n        o->m58 &= ~0x10;\n        o->m58 &= ~8;\n    }\n    if (o->m68 > 0xFF) {\n        o->m58 &= ~4;\n        o->m58 &= ~2;\n    }\n    if ((s32)(o->m28 << 30) < 0)\n        sub_08005EA0(o, &o->m58);\n    o->m7C = 0;\n    if ((o->m29 << 31) != 0)\n        sub_080001D0(o);\n}\n",
   "8e03472b2b5ef1f20fac6668caa29a4edd213f04defcca20a01a79791ac3aa8f": "extern s32 sub_08003964(void);\nextern u32 sub_0800397C(s32, s32);\n\nstruct Anim { u8 pad[0x23]; u8 kind; };\nstruct Info { u8 pad[0x16]; u16 height; };\nstruct Level { u32 unk0, unk4, unk8; struct Info *info[1]; };\nextern struct Level D_03003E30;\n\nstruct Obj { u8 pad[0x18]; struct Anim *anim; u8 pad1C[0x30]; s32 targetX; s32 targetY; u8 pad54[8]; s32 posX; };\nstruct Other { u8 pad[0x64]; s32 posY; };\nextern u16 *D_03003E1C;\nextern u32 D_03000000;\n\nstatic inline void *Resolve(u16 **slot, u32 *anchor)\n{\n    u16 *h = *slot;\n    u32 base;\n    do { base = *anchor; } while (0);\n    if (h != 0) {\n        h = (u16 *)(u32)*h;\n        if ((u32)h & 0x10000) h = 0;\n        h = (u16 *)((u32)h + base);\n    }\n    return h;\n}\n\nvoid sub_080096F0(struct Obj *self) {\n    struct Other *other = Resolve(&D_03003E1C, &D_03000000);\n    s32 x = D_03003E30.info[self->anim->kind]->height << 8;\n    s32 cur = self->posX & 0xFFFFFF00;\n    s32 ry;\n    s32 y = other->posY & 0xFFFFFF00;\n    if (cur < x) {\n        x += (0xD0 - sub_0800397C(sub_08003964(), 0x50)) << 8;\n    } else {\n        x += (sub_0800397C(sub_08003964(), 0x50) + 0x20) << 8;\n    }\n    if (sub_0800397C(sub_08003964(), 0xFF) <= 0x7E) {\n        ry = sub_0800397C(sub_08003964(), 0x50) + 0x14;\n        ry = y - (ry << 8);\n    } else {\n        ry = sub_0800397C(sub_08003964(), 0x50) + 0x14;\n        ry = y + (ry << 8);\n    }\n    self->targetX = x;\n    self->targetY = ry;\n}\n",
-  "b07607d8e48aeef99d9afc706850afa025e0350acf7a47b5a1624a2e3c31fa25": "struct Save { u8 pad[0x150]; u8 a, b, c; u8 d[3]; };\nextern struct Save D_03003C90;\nextern u8 D_03003E80;\nextern u8 D_03003E10;\nextern u8 D_03003C88;\nextern u8 D_03003E18[];\nvoid sub_08001E4C(void);\n\nvoid sub_0800E9BC(void) {\n    u8 i;\n\n    D_03003C90.a = D_03003E80 + 1;\n    D_03003C90.b = D_03003E10;\n    D_03003C90.c = D_03003C88;\n    for (i = 0; i < 3; i++) {\n        D_03003C90.d[i] = D_03003E18[i];\n    }\n    sub_08001E4C();\n}\n"
+  "b07607d8e48aeef99d9afc706850afa025e0350acf7a47b5a1624a2e3c31fa25": "struct Save { u8 pad[0x150]; u8 a, b, c; u8 d[3]; };\nextern struct Save D_03003C90;\nextern u8 D_03003E80;\nextern u8 D_03003E10;\nextern u8 D_03003C88;\nextern u8 D_03003E18[];\nvoid sub_08001E4C(void);\n\nvoid sub_0800E9BC(void) {\n    u8 i;\n\n    D_03003C90.a = D_03003E80 + 1;\n    D_03003C90.b = D_03003E10;\n    D_03003C90.c = D_03003C88;\n    for (i = 0; i < 3; i++) {\n        D_03003C90.d[i] = D_03003E18[i];\n    }\n    sub_08001E4C();\n}\n",
+  "3b3fd93ddba27bb2d63c7dffafce4e05e9f6b71eb749ccb5851a977ddf4cb4c0": "typedef struct { char pad0[0x24]; u8 m24; u8 m25; u8 pad26[0x26]; s32 m4C; } Obj;\ntypedef struct { char pad0[0xC]; s32 base; } Hdr;\ntypedef struct { Hdr *hdr; s32 pad4; Obj **objs; s32 padC; s32 pad10; u32 count; } Bank;\ntypedef struct { char pad0[8]; Bank **banks[2]; s32 cur; } G;\nextern G *D_03005474;\n\nstatic inline Bank *CurBank(void) { return *D_03005474->banks[D_03005474->cur]; }\nstatic inline Obj *GetObj(s32 i) { Bank *b = CurBank(); return b->objs[b->hdr->base + i]; }\n\ns32 sub_0801F434(s32 arg0) {\n    s32 best = 0x7FFFFFFF;\n    u32 i;\n    s32 found;\n\n    for (i = 0; i < CurBank()->count; i++) {\n        if (GetObj(i)->m4C <= best) {\n            found = i;\n            best = GetObj(i)->m4C;\n        }\n    }\n    GetObj(found)->m24 = 8;\n    GetObj(found)->m25 = arg0;\n    GetObj(found)->m4C = 0;\n    return found;\n}\n"
  },
  "headers": {
   "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
