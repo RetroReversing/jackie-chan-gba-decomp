@@ -48,20 +48,14 @@ void sub_08011BA0(void *arg0, void *arg1) {
     u16 *var_r2;
     u16 *var_r6;
     u16 *temp;
+    u16 *p;
+    s32 *q;
+    s32 v;
 
-    do { do { temp = *(u16 **)0x03003E1C; } while (0); } while (0);
+    var_r2 = (u16 *)0x03003E1C;
     temp_r1 = D_03000000;
-    var_r2 = temp;
-    if (var_r2 != NULL) {
-        var_r2 = *var_r2 + temp_r1;
-    }
-    do { var_r6 = (((Rec_sub_08011BA0_arg0 *) arg0)->m80);
-    if (var_r6 != NULL) {
-        var_r6 = *var_r6 + temp_r1;
-    } } while (0);
-    if ((((((Rec_sub_08011BA0_arg0 *) arg0)->m68) != 0) || ((((Rec_sub_08011BA0_arg0 *) arg0)->m6C) != 0) || ((((Rec_sub_08011BA0_arg0 *) arg0)->m70) != 0)) && (((((Rec_sub_08011BA0_arg0 *) arg0)->m29) << 0x1F) != 0) && (arg1 != var_r2) && ((((Rec_sub_08011BA0_var_r2 *) var_r2)->mF8) != (((Rec_sub_08011BA0_arg1 *) arg1)->m54))) {
-        sub_08004F10(var_r6, arg0, arg1, (((Rec_sub_08011BA0_arg0 *) arg0)->m2B), 0x14);
-        (((Rec_sub_08011BA0_arg1 *) arg1)->m2E) = (u8) *(u8 *)0x08022985;
-        (((Rec_sub_08011BA0_arg1 *) arg1)->m54) = (s32) (((Rec_sub_08011BA0_var_r2 *) var_r2)->mF8);
-    }
+    var_r2 = *(u16 **)var_r2;
+    do { if (var_r2 != NULL) { var_r2 = (u16 *)(u32)*var_r2; if ((u32)var_r2 & 0x10000) var_r2 = 0; var_r2 = (u16 *)((u32)var_r2 + temp_r1); } } while (0);
+    var_r6 = (((Rec_sub_08011BA0_arg0 *) arg0)->m80); if (var_r6 != NULL) { var_r6 = (u16 *)(u32)*var_r6; if ((u32)var_r6 & 0x10000) var_r6 = 0; var_r6 = (u16 *)((u32)var_r6 + temp_r1); }
+    do { if ((((((Rec_sub_08011BA0_arg0 *) arg0)->m68) != 0) || ((((Rec_sub_08011BA0_arg0 *) arg0)->m6C) != 0) || ((((Rec_sub_08011BA0_arg0 *) arg0)->m70) != 0)) && (((((Rec_sub_08011BA0_arg0 *) arg0)->m29) << 0x1F) != 0) && (arg1 != var_r2) && ((temp_r1 = (((Rec_sub_08011BA0_var_r2 *) var_r2)->mF8)) != (((Rec_sub_08011BA0_arg1 *) arg1)->m54))) { sub_08004F10(var_r6, arg0, arg1, (((Rec_sub_08011BA0_arg0 *) arg0)->m2B), 0x14); do { do { do { (((Rec_sub_08011BA0_arg1 *) arg1)->m2E) = (u8) *(u8 *)0x08022985; } while (0); } while (0); } while (0); do { (((Rec_sub_08011BA0_arg1 *) arg1)->m54) = (s32) (((Rec_sub_08011BA0_var_r2 *) var_r2)->mF8); } while (0); } } while (0);
 }
