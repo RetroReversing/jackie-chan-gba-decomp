@@ -4763,15 +4763,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a03ea671c289dc131d71ee6bda481aae29f571be31cc25165ff8b47ee51f7ade"
  },
  {
-  "function": "sub_08006E14",
-  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
-  "by": "manual-9e7e8e3f96214ace",
-  "created_at": 1796501919.345679,
-  "score_before": 4130,
-  "score_after": 2055,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:908f37ac314390be7dd3b04719922e668519789ef105a2f10e543a3e07482b26"
- },
- {
   "function": "sub_08013920",
   "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
   "by": "manual-9e7e8e3f96214ace",
@@ -5194,15 +5185,6 @@
   "score_before": 2405,
   "score_after": 1495,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4394240be3634fc5c692c17ef334f13f06197a81eb32fe71bf6f86e348d47002"
- },
- {
-  "function": "sub_08006E14",
-  "text": "Profile probe: this saved C scores 1630 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284703.797434,
-  "score_before": 2055,
-  "score_after": 1630,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:908f37ac314390be7dd3b04719922e668519789ef105a2f10e543a3e07482b26"
  },
  {
   "function": "sub_0801DE26",
@@ -8118,5 +8100,23 @@
   "score_before": 1010,
   "score_after": 775,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ea7fd0aa7a3a03209f5c79089b07b5e525d076f219a782199a9892969f5c9a2f"
+ },
+ {
+  "function": "sub_08006E14",
+  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
+  "by": "manual-9e7e8e3f96214ace",
+  "created_at": 1796501919.345679,
+  "score_before": 4130,
+  "score_after": 2055,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:908f37ac314390be7dd3b04719922e668519789ef105a2f10e543a3e07482b26"
+ },
+ {
+  "function": "sub_08006E14",
+  "text": "Profile probe: this saved C scores 1630 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284703.797434,
+  "score_before": 2055,
+  "score_after": 1630,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:908f37ac314390be7dd3b04719922e668519789ef105a2f10e543a3e07482b26"
  }
 ]
