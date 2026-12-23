@@ -4975,14 +4975,6 @@
   "score_after": 1625
  },
  {
-  "function": "sub_080193A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
-  "by": "manual-4dfd40faa3b942b6",
-  "created_at": 1796479090.792855,
-  "score_before": 1925,
-  "score_after": 1925
- },
- {
   "function": "sub_0800F2B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
   "by": "manual-4dfd40faa3b942b6",
@@ -5015,15 +5007,6 @@
   "score_before": 1625,
   "score_after": 1400,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:62b41d657958d837b133f4c136736eca528c61ae2b59267cb8f287eb42c90179"
- },
- {
-  "function": "sub_080193A4",
-  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
-  "by": "manual-f89883bd6bb0486f",
-  "created_at": 1796479130.2199192,
-  "score_before": 1925,
-  "score_after": 1775,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4a1ad385612cfaca07c32fe2841b7d2325efb8192876a8d951670fe3e7e46833"
  },
  {
   "function": "sub_0800F2B0",
@@ -8850,5 +8833,22 @@
   "created_at": 1797989434.6360981,
   "score_before": 1635,
   "score_after": 1375
+ },
+ {
+  "function": "sub_080193A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
+  "by": "manual-4dfd40faa3b942b6",
+  "created_at": 1796479090.792855,
+  "score_before": 1925,
+  "score_after": 1925
+ },
+ {
+  "function": "sub_080193A4",
+  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796479130.2199192,
+  "score_before": 1925,
+  "score_after": 1775,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4a1ad385612cfaca07c32fe2841b7d2325efb8192876a8d951670fe3e7e46833"
  }
 ]
