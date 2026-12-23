@@ -5287,15 +5287,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d4ddc419abab0fa7bb05e8935a63fb03ce8c0d80df11d4d3cb4f18339fb18f6c"
  },
  {
-  "function": "sub_08009C10",
-  "text": "Improved with a second copy of a pointer parameter (parameter_second_copy).",
-  "by": "manual-76f690a4f2104472",
-  "created_at": 1797191074.808843,
-  "score_before": 2345,
-  "score_after": 1860,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:80f136bf9fcb84e68bd83360eb0522088f2c358c9af40c12e0b36a0ed9f41039"
- },
- {
   "function": "sub_08000B5C",
   "text": "Repair-family sweep saved an improvement (score 50); no hand work done.",
   "by": "manual-3788e3ae76eb4390",
@@ -8052,5 +8043,14 @@
   "created_at": 1797285903.146807,
   "score_before": 1685,
   "score_after": 1485
+ },
+ {
+  "function": "sub_08009C10",
+  "text": "Improved with a second copy of a pointer parameter (parameter_second_copy).",
+  "by": "manual-76f690a4f2104472",
+  "created_at": 1797191074.808843,
+  "score_before": 2345,
+  "score_after": 1860,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:80f136bf9fcb84e68bd83360eb0522088f2c358c9af40c12e0b36a0ed9f41039"
  }
 ]
