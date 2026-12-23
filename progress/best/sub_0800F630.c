@@ -27,9 +27,9 @@ M2C_UNK sub_0801BE48(s32, s32, u8);                 /* extern */
 extern M2C_UNK sub_080106C4;
 extern M2C_UNK sub_08011A68;
 extern M2C_UNK actorMaybeSpawnEffect;
-extern M2C_UNK sub_08011C2C;
-extern M2C_UNK sub_08011C30;
-extern M2C_UNK sub_08011C34;
+extern M2C_UNK objStateNoopCallback;
+extern M2C_UNK noopSlotCallbackB;
+extern M2C_UNK noopSlotCallbackC;
 extern M2C_UNK actorIdleSwapCallback;
 extern M2C_UNK objBeginRunState;
 
@@ -104,9 +104,9 @@ void sub_0800F630(void *arg0_in_in) {
 
     sub_0800F53C(arg0_in_in);
     (((Rec_sub_0800F630_arg0 *) arg0)->m34) = &actorMaybeSpawnEffect;
-    (((Rec_sub_0800F630_arg0 *) arg0)->m38) = &sub_08011C2C;
-    (((Rec_sub_0800F630_arg0 *) arg0)->m3C) = &sub_08011C30;
-    (((Rec_sub_0800F630_arg0 *) arg0)->m40) = &sub_08011C34;
+    (((Rec_sub_0800F630_arg0 *) arg0)->m38) = &objStateNoopCallback;
+    (((Rec_sub_0800F630_arg0 *) arg0)->m3C) = &noopSlotCallbackB;
+    (((Rec_sub_0800F630_arg0 *) arg0)->m40) = &noopSlotCallbackC;
     (((Rec_sub_0800F630_arg0 *) arg0)->m90) = &sub_080106C4;
     temp_r1 = (arg0 + 0x90) - 4;
     *temp_r1 = &actorIdleSwapCallback;

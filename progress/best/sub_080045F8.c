@@ -24,7 +24,7 @@ M2C_UNK resetComboArm();                             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 s32 sub_08019090(s32, u16, u16);                    /* extern */
 s32 allocZeroedBlock108();                                 /* extern */
-M2C_UNK sub_08019180(void);                          /* extern */
+M2C_UNK releaseListNodeAlias2(void);                          /* extern */
 M2C_UNK listAppendSeq(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
 
@@ -126,7 +126,7 @@ block_17: ;
         }
         break;
     }
-    sub_08019180();
+    releaseListNodeAlias2();
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
     temp2 = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);

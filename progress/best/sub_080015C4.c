@@ -31,7 +31,7 @@ s32 recordInputFrame(s32);                              /* extern */
 s32 allocZeroedBlock16();                                 /* extern */
 M2C_UNK demoPlaybackInit(s32, s32);                     /* extern */
 s32 demoPlaybackStep(s32);                              /* extern */
-void sub_080154E8(s32);
+void releaseListNodeAlt(s32);
 M2C_UNK objInitWorkBuffer();                             /* extern */
 s32 recordAppendEntry(s32);                              /* extern */
 M2C_UNK flushPendingNumber();                             /* extern */
@@ -226,7 +226,7 @@ __repair_addr = (char *)((void *)0x03003E30);
         break;
     }
     if (var_r7 != 0) {
-        sub_080154E8(var_r10);
+        releaseListNodeAlt(var_r10);
     }
     if (arg1 != 0) {
         D_03003E0C = recordAppendEntry(sp0);

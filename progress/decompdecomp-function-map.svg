@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
-<title id="title">752 / 1,139 functions matched (66.0%)</title>
+<title id="title">753 / 1,139 functions matched (66.1%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="330" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">752 / 1,139 functions matched (66.0%)</text>
+<text x="20" y="59" font-size="16">753 / 1,139 functions matched (66.1%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="528.183" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="528.885" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 752</text>
+<text x="36" y="118" font-size="13">Matched: 753</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 328</text>
+<text x="236" y="118" font-size="13">Attempt: 327</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 59</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -161,7 +161,7 @@
 <g><title>sub_08001088: {&#x27;attempt&#x27;: 1}</title>
 <rect x="490.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080012F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopHandler: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>romEntryWidth: {&#x27;matched&#x27;: 1}</title>
@@ -512,7 +512,7 @@
 <g><title>sub_0800578C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="60.000" y="180" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080057F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorSetWord7C: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorSideCheck: {&#x27;matched&#x27;: 1}</title>
@@ -524,7 +524,7 @@
 <g><title>rectsOverlap: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080058C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorNoopCallbackB: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objAllocRecordWithHook: {&#x27;matched&#x27;: 1}</title>
@@ -554,7 +554,7 @@
 <g><title>rangeTableLookup: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08006A64: {&#x27;matched&#x27;: 1}</title>
+<g><title>hitTestRecordTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tryObjMoveStep: {&#x27;matched&#x27;: 1}</title>
@@ -686,7 +686,7 @@
 <g><title>maybeSpawnMarkerSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007884: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetByte2BDefault: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objInitChildWait: {&#x27;matched&#x27;: 1}</title>
@@ -782,7 +782,7 @@
 <g><title>objInCameraWindow: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007E1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSlotMatchNone: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08007E20: {&#x27;attempt&#x27;: 1}</title>
@@ -989,7 +989,7 @@
 <g><title>sub_0800A3F0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="50.000" y="200" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0800A4A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseListNode: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>entityPlaceInGrid: {&#x27;matched&#x27;: 1}</title>
@@ -1001,7 +1001,7 @@
 <g><title>queuePush: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800A58C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetWord08: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>forEachItemHandle: {&#x27;matched&#x27;: 1}</title>
@@ -1313,10 +1313,10 @@
 <g><title>objCheckPickupContact: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800F1BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTableHandler: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800F1C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopSlotCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorStopOnFlag58: {&#x27;matched&#x27;: 1}</title>
@@ -1508,13 +1508,13 @@
 <g><title>actorMaybeSpawnEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011C2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStateNoopCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011C30: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopSlotCallbackB: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011C34: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopSlotCallbackC: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorIdleSwapCallback: {&#x27;matched&#x27;: 1}</title>
@@ -1580,13 +1580,13 @@
 <g><title>objStartFall: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080123E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopAnimHandler: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080123E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopAnimHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080123E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopAnimHandler2: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080123EC: {&#x27;attempt&#x27;: 1}</title>
@@ -1655,8 +1655,8 @@
 <g><title>objEnterTimedWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>objRunTimedWait: {&#x27;attempt&#x27;: 1}</title>
-<rect x="680.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>objRunTimedWait: {&#x27;matched&#x27;: 1}</title>
+<rect x="680.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objCleanupSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="220" width="8.000" height="8" fill="#238636"/>
@@ -1703,13 +1703,13 @@
 <g><title>objUpdateNotifyActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014C10: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopInitHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014C14: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopInitHandler: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014C18: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopInitHookB: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objSetKindAnim: {&#x27;matched&#x27;: 1}</title>
@@ -1775,10 +1775,10 @@
 <g><title>objTryStartPhase3: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015304: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHandler: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015308: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackD: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sceneStartIfEnabled: {&#x27;matched&#x27;: 1}</title>
@@ -1799,10 +1799,10 @@
 <g><title>demoPlaybackStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080154E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseListNodeAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080154F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseListNodeAlias: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objInitWorkBuffer: {&#x27;matched&#x27;: 1}</title>
@@ -1817,7 +1817,7 @@
 <g><title>emitObjSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015A3C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNotifyActorLinkedThunk: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorSetFlag4: {&#x27;matched&#x27;: 1}</title>
@@ -1826,7 +1826,7 @@
 <g><title>objSetFlag04: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015A60: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookD: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objArmFallTimer: {&#x27;matched&#x27;: 1}</title>
@@ -1853,16 +1853,16 @@
 <g><title>objSpawnEffectIfPassed: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015D20: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackE: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015D24: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackF: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015D28: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookE: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015D2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackG: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objInitAtRandomPos: {&#x27;matched&#x27;: 1}</title>
@@ -1922,7 +1922,7 @@
 <g><title>objMarkDoneCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08016580: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackH: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objSetFlag4: {&#x27;matched&#x27;: 1}</title>
@@ -1931,7 +1931,7 @@
 <g><title>objSetFlag4Alt: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801659C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackI: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickObjStateTimer: {&#x27;matched&#x27;: 1}</title>
@@ -1970,7 +1970,7 @@
 <g><title>objSetFlag4C: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08016954: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackJ: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorInitSound: {&#x27;matched&#x27;: 1}</title>
@@ -1988,7 +1988,7 @@
 <g><title>actorSetFlag4B: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08016A88: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookF: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objArmFallTimerAlt: {&#x27;matched&#x27;: 1}</title>
@@ -2003,16 +2003,16 @@
 <g><title>objHandleKindEvent: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08016D34: {&#x27;matched&#x27;: 1}</title>
+<g><title>objUpdateNotifyActorLinkedThunk: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objSetLatchFlagOnce: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08016D54: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackK: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08016D58: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackL: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objQueueFallTimer: {&#x27;matched&#x27;: 1}</title>
@@ -2027,7 +2027,7 @@
 <g><title>objSnapSlotFromInfo: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08016EE4: {&#x27;matched&#x27;: 1}</title>
+<g><title>objUpdateNotifyActorLinkedAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objSetFlag4Hook: {&#x27;matched&#x27;: 1}</title>
@@ -2036,7 +2036,7 @@
 <g><title>actorSetFlag4C: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08016F08: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookG: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objSetFallState: {&#x27;matched&#x27;: 1}</title>
@@ -2141,19 +2141,19 @@
 <g><title>actorSnapToBound: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080178A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookH: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorSetSpriteDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080178E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorNoopState: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorInitSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801794C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookI: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorSetFlag4D: {&#x27;matched&#x27;: 1}</title>
@@ -2162,7 +2162,7 @@
 <g><title>actorSetFlag4E: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017968: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookJ: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorInitAnimRecord: {&#x27;matched&#x27;: 1}</title>
@@ -2195,31 +2195,31 @@
 <g><title>objPartnerWatchCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>noopCallbackAlt: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorNoopStateAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017C20: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookK: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017C24: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorNoopStateAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017C28: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorNoopStateAlt3: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorInitSpriteAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017C78: {&#x27;matched&#x27;: 1}</title>
+<g><title>objPartnerWatchNoopState0: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017C7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objPartnerWatchNoop: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objPartnerWatchTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017CC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objPartnerWatchNoop2: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objInitPartnerWatch: {&#x27;matched&#x27;: 1}</title>
@@ -2354,16 +2354,16 @@
 <g><title>fadeOutTickCb: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018A28: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorSpawnerNoopState0: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018A2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackExtra: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018A30: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorSpawnerNoopSlot3C: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018A34: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorSpawnerNoopSlot40: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorInitSpawner: {&#x27;matched&#x27;: 1}</title>
@@ -2372,13 +2372,13 @@
 <g><title>objNotifyOwnerDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018AD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorNoopStateHoming: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018AD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorHomingNoopSlot3C: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018ADC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorHomingNoopSlot40: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorInitHomingRecord: {&#x27;matched&#x27;: 1}</title>
@@ -2459,7 +2459,7 @@
 <g><title>allocZeroedBlock108: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08019180: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseListNodeAlias2: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>listAppendSeq: {&#x27;matched&#x27;: 1}</title>
@@ -2693,16 +2693,16 @@
 <g><title>objEnterDoneCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801AB80: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStageNoopState: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801AB84: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStageNoopSlot38: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801AB88: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStageNoopState2: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801AB8C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStageNoopSlot40: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objInitStageState: {&#x27;matched&#x27;: 1}</title>
@@ -2726,7 +2726,7 @@
 <g><title>screenRunUntilBPressed: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801B6F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetFlagBit4: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801B6FC: {&#x27;attempt&#x27;: 1}</title>
@@ -2762,7 +2762,7 @@
 <g><title>objAllocCenteredSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801BB08: {&#x27;matched&#x27;: 1}</title>
+<g><title>objCenteredSpriteIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801BB0C: {&#x27;attempt&#x27;: 1}</title>
@@ -3344,7 +3344,7 @@
 <g><title>objInitMotionState: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801F8C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookL: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801F8C8: {&#x27;attempt&#x27;: 1}</title>
@@ -3353,7 +3353,7 @@
 <g><title>sub_0801F9A4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="730.000" y="290" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0801FA2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackTableEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801FA30: {&#x27;attempt&#x27;: 1}</title>
@@ -3389,13 +3389,13 @@
 <g><title>tickTrackPlayer: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08020604: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopHookM: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>hookGroupRunAll: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08020650: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackTableEntry2: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08020654: {&#x27;attempt&#x27;: 1}</title>
@@ -3461,7 +3461,7 @@
 <g><title>sub_08020D6C: {&#x27;open&#x27;: 1}</title>
 <rect x="290.000" y="300" width="8.000" height="8" fill="#64748b"/>
 </g>
-<g><title>sub_08020D70: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallbackTableEntry3: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08020D74: {&#x27;attempt&#x27;: 1}</title>

@@ -21,9 +21,9 @@ M2C_UNK actorSetStageMask(void *, u8);                   /* extern */
 M2C_UNK actorBeginEase(void *);                       /* extern */
 s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK sub_08004B2C;
-extern M2C_UNK sub_080057F4;
+extern M2C_UNK actorSetWord7C;
 extern M2C_UNK actorTryHitTarget;
-extern M2C_UNK sub_080058C8;
+extern M2C_UNK actorNoopCallbackB;
 
 /**
  * Sets up an actor for the current stage. It sets flag bit 0 at offset 0x29, installs four per-state
@@ -32,10 +32,10 @@ extern M2C_UNK sub_080058C8;
  */
 void actorInitStage(void *actor) {
     M2C_FIELD(actor, u8 *, 0x29) = (u8) (1 | M2C_FIELD(actor, u8 *, 0x29));
-    M2C_FIELD(actor, M2C_UNK **, 0x34) = &sub_080057F4;
+    M2C_FIELD(actor, M2C_UNK **, 0x34) = &actorSetWord7C;
     M2C_FIELD(actor, M2C_UNK **, 0x38) = &sub_08004B2C;
     M2C_FIELD(actor, M2C_UNK **, 0x3C) = &actorTryHitTarget;
-    M2C_FIELD(actor, M2C_UNK **, 0x40) = &sub_080058C8;
+    M2C_FIELD(actor, M2C_UNK **, 0x40) = &actorNoopCallbackB;
     M2C_FIELD(actor, s32 *, 0x18) = poolAllocRecord(0x38, 0x03004B20);
     actorBeginEase(actor);
     curActorCopyStageVars();

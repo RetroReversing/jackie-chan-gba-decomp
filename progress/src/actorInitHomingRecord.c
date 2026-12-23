@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK actorStartHomingMove;
 extern M2C_UNK objNotifyOwnerDone;
-extern M2C_UNK sub_08018AD4;
-extern M2C_UNK sub_08018AD8;
-extern M2C_UNK sub_08018ADC;
+extern M2C_UNK actorNoopStateHoming;
+extern M2C_UNK actorHomingNoopSlot3C;
+extern M2C_UNK actorHomingNoopSlot40;
 
 /**
  * Sets up a homing actor's record and callbacks. It allocates a 0x49-byte record from the 0x03004B20
@@ -30,9 +30,9 @@ extern M2C_UNK sub_08018ADC;
  */
 void actorInitHomingRecord(void *actor) {
     M2C_FIELD(actor, M2C_UNK **, 0x34) = &objNotifyOwnerDone;
-    M2C_FIELD(actor, M2C_UNK **, 0x38) = &sub_08018AD4;
-    M2C_FIELD(actor, M2C_UNK **, 0x3C) = &sub_08018AD8;
-    M2C_FIELD(actor, M2C_UNK **, 0x40) = &sub_08018ADC;
+    M2C_FIELD(actor, M2C_UNK **, 0x38) = &actorNoopStateHoming;
+    M2C_FIELD(actor, M2C_UNK **, 0x3C) = &actorHomingNoopSlot3C;
+    M2C_FIELD(actor, M2C_UNK **, 0x40) = &actorHomingNoopSlot40;
     M2C_FIELD(actor, s32 *, 0x18) = poolAllocRecord(0x49, 0x03004B20);
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorStartHomingMove;
 }

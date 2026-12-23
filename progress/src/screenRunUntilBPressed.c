@@ -29,7 +29,7 @@ M2C_UNK sub_0801BB7C(s32);                          /* extern */
 M2C_UNK sub_0801BBBA(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 M2C_UNK sub_0801BF1A(s32, M2C_UNK *);               /* extern */
-extern M2C_UNK sub_0801B6F0;
+extern M2C_UNK objSetFlagBit4;
 
 extern s32 D_03003154;
 extern u8 D_03003158;
@@ -61,7 +61,7 @@ void screenRunUntilBPressed(s32 entryId) {
     sub_0801AD20();
     setSharedWord(0x03004B20);
     sub_0801BB7C(0x03003160);
-    sub_0801BF1A(0x03004B20, &sub_0801B6F0);
+    sub_0801BF1A(0x03004B20, &objSetFlagBit4);
     sub_0801BBBA(0x03004B20);
     objClearUnkeptFlags(flagBuf);
 }

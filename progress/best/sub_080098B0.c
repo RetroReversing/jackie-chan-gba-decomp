@@ -3,7 +3,7 @@ extern u32 D_03000000;
 extern u32 D_03003E1C;
 
 s32 sub_080098B0(Obj *arg0_in, s32 arg1, s32 arg2) {
-  Obj * arg0;
+  Obj *arg0;
     u32 *slot;
     u32 *anchor;
     u32 base;
@@ -17,10 +17,9 @@ s32 sub_080098B0(Obj *arg0_in, s32 arg1, s32 arg2) {
     u32 ymax;
     
 
-    slot = &D_03003E1C;
-  arg0 = arg0_in;
+    h = (u32)&D_03003E1C;
     anchor = &D_03000000;
-    h = *slot;
+    h = *(u32 *)h;
     do { base = *anchor; } while (0);
     if (h != 0) {
         h = *(u16 *)h;
@@ -28,6 +27,7 @@ s32 sub_080098B0(Obj *arg0_in, s32 arg1, s32 arg2) {
         h += base;
     }
     o = (Obj *)h;
+    arg0 = arg0_in;
     xmax = (o->m5C & 0xFFFFFF00) + (arg1 << 8);
     h = (o->m5C & 0xFFFFFF00) - (arg1 << 8);
     if ((s32)h <= 4) {
@@ -47,3 +47,4 @@ s32 sub_080098B0(Obj *arg0_in, s32 arg1, s32 arg2) {
     }
     return arg2;
 }
+

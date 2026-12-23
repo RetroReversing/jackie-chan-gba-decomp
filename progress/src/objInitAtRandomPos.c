@@ -22,10 +22,10 @@ s32 objStartWanderAt(void *, s32, s32);             /* extern */
 void *poolAllocRecord(s32, s32);                       /* extern */
 extern s32 objBeginWander;
 extern s32 objMarkDoneCallback;
-extern s32 sub_08016580;
+extern s32 objNoopCallbackH;
 extern s32 objSetFlag4;
 extern s32 objSetFlag4Alt;
-extern s32 sub_0801659C;
+extern s32 objNoopCallbackI;
 
 /**
  * Initializes a new object's callbacks and flags, creates its sprite, and places it at a random point
@@ -41,10 +41,10 @@ void objInitAtRandomPos(void *obj) {
     s8 *fieldPtr;
     
 
-    (*(s32 **)((s8 *)obj + 0x34)) = &sub_08016580;
+    (*(s32 **)((s8 *)obj + 0x34)) = &objNoopCallbackH;
     (*(s32 **)((s8 *)obj + 0x38)) = &objSetFlag4;
     (*(s32 **)((s8 *)obj + 0x3C)) = &objSetFlag4Alt;
-    (*(s32 **)((s8 *)obj + 0x40)) = &sub_0801659C;
+    (*(s32 **)((s8 *)obj + 0x40)) = &objNoopCallbackI;
     subObj = obj + 0x90;
     (*(s32 **)((s8 *)obj + 0x90)) = &objBeginWander;
     (*(s32 **)((s8 *)(obj + 0x90) + 4)) = &objMarkDoneCallback;

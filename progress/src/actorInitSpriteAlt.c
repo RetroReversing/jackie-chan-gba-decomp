@@ -20,9 +20,9 @@ M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
 extern M2C_UNK actorBeginTargetCheck;
 extern M2C_UNK objChooseSendState;
-extern M2C_UNK noopCallbackAlt;
-extern M2C_UNK sub_08017C24;
-extern M2C_UNK sub_08017C28;
+extern M2C_UNK actorNoopStateAlt;
+extern M2C_UNK actorNoopStateAlt2;
+extern M2C_UNK actorNoopStateAlt3;
 
 /**
  * Initialises an actor the alternate way, installing the callback slots and setting up its sprite from
@@ -30,10 +30,10 @@ extern M2C_UNK sub_08017C28;
  * of actorInitSprite with different callbacks.
  */
 void actorInitSpriteAlt(void *actor) {
-    M2C_FIELD(actor, M2C_UNK **, 0x34) = &noopCallbackAlt;
+    M2C_FIELD(actor, M2C_UNK **, 0x34) = &actorNoopStateAlt;
     M2C_FIELD(actor, s32 *, 0x38) = 0;
-    M2C_FIELD(actor, M2C_UNK **, 0x3C) = &sub_08017C24;
-    M2C_FIELD(actor, M2C_UNK **, 0x40) = &sub_08017C28;
+    M2C_FIELD(actor, M2C_UNK **, 0x3C) = &actorNoopStateAlt2;
+    M2C_FIELD(actor, M2C_UNK **, 0x40) = &actorNoopStateAlt3;
     M2C_FIELD(actor, M2C_UNK **, 0x90) = &objChooseSendState;
     sub_08017F1C(actor, 0x083C52A8);
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorBeginTargetCheck;

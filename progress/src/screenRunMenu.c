@@ -24,7 +24,7 @@ M2C_UNK sub_0801BB0C(s32, s32, s32, s32);           /* extern */
 M2C_UNK sub_0801BB7C(s32);                          /* extern */
 M2C_UNK sub_0801BBBA(s32);                          /* extern */
 M2C_UNK sub_0801BF1A(s32, M2C_UNK *);               /* extern */
-extern M2C_UNK sub_0801B6F0;
+extern M2C_UNK objSetFlagBit4;
 
 /**
  * Runs the menu screen from start to finish. It fills a flag buffer with updateEntryFlags, sets up the
@@ -40,7 +40,7 @@ void screenRunMenu(void) {
     sub_0801B410();
     setSharedWord(0x03004B20);
     sub_0801BB7C(0x03003160);
-    sub_0801BF1A(0x03004B20, &sub_0801B6F0);
+    sub_0801BF1A(0x03004B20, &objSetFlagBit4);
     sub_0801BBBA(0x03004B20);
     objClearUnkeptFlags((M2C_UNK *)flagBuf);
 }

@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
 extern M2C_UNK actorSpawnSidePair;
 extern M2C_UNK sub_080187F0;
-extern M2C_UNK sub_08018A28;
-extern M2C_UNK sub_08018A30;
-extern M2C_UNK sub_08018A34;
+extern M2C_UNK actorSpawnerNoopState0;
+extern M2C_UNK actorSpawnerNoopSlot3C;
+extern M2C_UNK actorSpawnerNoopSlot40;
 
 typedef struct {
     u8 m0;
@@ -46,10 +46,10 @@ typedef struct {
  */
 void actorInitSpawner(void *actor) {
     s32 opk0_;
-    (((Rec_sub_08018A38_arg0 *) actor)->m34) = &sub_08018A28;
+    (((Rec_sub_08018A38_arg0 *) actor)->m34) = &actorSpawnerNoopState0;
     (((Rec_sub_08018A38_arg0 *) actor)->m38) = 0;
-    (((Rec_sub_08018A38_arg0 *) actor)->m3C) = &sub_08018A30;
-    (((Rec_sub_08018A38_arg0 *) actor)->m40) = &sub_08018A34;
+    (((Rec_sub_08018A38_arg0 *) actor)->m3C) = &actorSpawnerNoopSlot3C;
+    (((Rec_sub_08018A38_arg0 *) actor)->m40) = &actorSpawnerNoopSlot40;
     (((Rec_sub_08018A38_arg0 *) actor)->m90) = &sub_080187F0;
     sub_08017F1C(actor, 0x083C52BC);
     (((Rec_sub_08018A38_arg0 *) actor)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_08018A38_arg0 *) actor)->m0));

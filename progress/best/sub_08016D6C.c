@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 void *poolAllocRecord(s32, s32);                       /* extern */
 extern M2C_UNK sub_08011A68;
 extern M2C_UNK sub_08016E38;
-extern M2C_UNK sub_08016EE4;
+extern M2C_UNK objUpdateNotifyActorLinkedAlt;
 extern M2C_UNK objSetFlag4Hook;
 extern M2C_UNK actorSetFlag4C;
-extern M2C_UNK sub_08016F08;
+extern M2C_UNK objNoopHookG;
 extern M2C_UNK objSetFallState;
 
 typedef struct {
@@ -73,10 +73,10 @@ void sub_08016D6C(void *arg0) {
     s32 var_r0;
     void *temp_r0_2;
 
-    (((Rec_sub_08016D6C_arg0 *) arg0)->m34) = &sub_08016EE4;
+    (((Rec_sub_08016D6C_arg0 *) arg0)->m34) = &objUpdateNotifyActorLinkedAlt;
     (((Rec_sub_08016D6C_arg0 *) arg0)->m38) = &objSetFlag4Hook;
     (((Rec_sub_08016D6C_arg0 *) arg0)->m3C) = &actorSetFlag4C;
-    (((Rec_sub_08016D6C_arg0 *) arg0)->m40) = &sub_08016F08;
+    (((Rec_sub_08016D6C_arg0 *) arg0)->m40) = &objNoopHookG;
     (((Rec_sub_08016D6C_arg0 *) arg0)->m88) = &objSetFallState;
     (*((s32 *) (((char *) (arg0 + 0x88)) + 0x4))) = 0;
     (*((void * *) (((char *) ((arg0 + 0x88) + 4)) + 0x4))) = &sub_08016E38;

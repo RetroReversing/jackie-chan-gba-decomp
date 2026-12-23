@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 objInCameraWindow(u16 *, s32, M2C_UNK);              /* extern */
-s32 sub_08007E1C(u16 *, s32, M2C_UNK);              /* extern */
+s32 objSlotMatchNone(u16 *, s32, M2C_UNK);              /* extern */
 
 extern s32 gRelocBase;
 
@@ -72,7 +72,7 @@ u16 *objFindMatchingSlot(void *owner, s32 arg1, M2C_UNK arg2) {
                 do { obj = var_r4; } while (0);
                 if (objInCameraWindow(var_r4, arg1, arg2) != 0) {
                     sp4 = var_r4;
-                } else if (sub_08007E1C(obj, arg1, arg2) != 0) {
+                } else if (objSlotMatchNone(obj, arg1, arg2) != 0) {
                     *(u8 *)obj |= 4;
                     *temp_r6 = temp_r8;
                     

@@ -24,10 +24,10 @@ struct Obj {
 extern u8 D_03004B20[];
 extern s32 D_03000C50;
 s32 poolAllocRecord(s32, s32);
-void sub_080123E0(Obj *);
-void sub_080123E4(Obj *);
+void objNoopAnimHandler(Obj *);
+void objNoopAnimHook(Obj *);
 void objHandleHit(Obj *);
-void sub_080123E8(Obj *);
+void objNoopAnimHandler2(Obj *);
 void objStartFall(Obj *);
 void sub_08011A68(Obj *);
 void objInitRecordState(Obj *);
@@ -51,10 +51,10 @@ void objSetAnimByKind(Obj *arg0) {
     s32 animId;
     Func init;
 
-    arg0->f34 = sub_080123E0;
-    arg0->f38 = sub_080123E4;
+    arg0->f34 = objNoopAnimHandler;
+    arg0->f38 = objNoopAnimHook;
     arg0->f3C = objHandleHit;
-    arg0->f40 = sub_080123E8;
+    arg0->f40 = objNoopAnimHandler2;
     arg0->f88 = objStartFall;
     arg0->f8C = 0;
     arg0->f94 = sub_08011A68;

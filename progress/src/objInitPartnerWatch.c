@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK objPartnerWatchCountdown;
-extern M2C_UNK sub_08017C78;
-extern M2C_UNK sub_08017C7C;
+extern M2C_UNK objPartnerWatchNoopState0;
+extern M2C_UNK objPartnerWatchNoop;
 extern M2C_UNK objPartnerWatchTick;
-extern M2C_UNK sub_08017CC8;
+extern M2C_UNK objPartnerWatchNoop2;
 
 /**
  * Initialises an object that watches its partner object. It sets four callback slots, allocates a
@@ -29,10 +29,10 @@ extern M2C_UNK sub_08017CC8;
  * The callback names are still generated.
  */
 void objInitPartnerWatch(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x34) = &sub_08017C78;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &sub_08017C7C;
+    M2C_FIELD(arg0, M2C_UNK **, 0x34) = &objPartnerWatchNoopState0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &objPartnerWatchNoop;
     M2C_FIELD(arg0, M2C_UNK **, 0x3C) = &objPartnerWatchTick;
-    M2C_FIELD(arg0, M2C_UNK **, 0x40) = &sub_08017CC8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x40) = &objPartnerWatchNoop2;
     M2C_FIELD(arg0, s32 *, 0x18) = poolAllocRecord(0x86, 0x03004B20);
     M2C_FIELD(arg0, s32 *, 0x44) = 0x50;
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objPartnerWatchCountdown;

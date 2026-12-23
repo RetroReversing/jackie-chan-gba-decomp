@@ -8803,6 +8803,15 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
  },
  {
+  "function": "hitTestRecordTable",
+  "text": "jc-dy (claim passed to another agent): saved best 100, registers only. Saved best before 1030 was also unfaithful on the first arm (the x-minimum left unset). Gains in order: lo and right loaded per arm; one variable for the flags copy and the x minimum (lo = temp = p[1]; arm 2 tests lo & 2), which gives score 160 pure registers; s32 pos/temp; do{}while(0) fences round the pos reads (r3). Left: target left in r1 (same variable as flags), x minimum r2, top r6, right r5, constant 2 in r0.",
+  "by": "manual-1cbcd1edd30948d6",
+  "created_at": 1798039509.099618,
+  "score_before": 605,
+  "score_after": 100,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4f5f59e01f68a77188e03c37c7b8b822400f8a3729d9c57f961b5074f3498df6"
+ },
+ {
   "function": "sub_0800578C",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: retried forms/compilers; still r0 stall.",
   "by": "manual-e67353445f054746",
@@ -8819,7 +8828,7 @@
   "score_after": 0
  },
  {
-  "function": "sub_080154E8",
+  "function": "releaseListNodeAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Wrapper only tail-calls sub_0801CF30, an unnamed list-unlink routine (a 0x0C record header, table id at 0x0801CFC0). Its meaning is not clear enough to name, so both are left unnamed.",
   "by": "claude-haiku-14",
   "created_at": 1798040247.171674,
@@ -8827,7 +8836,7 @@
   "score_after": 0
  },
  {
-  "function": "sub_0800A4A0",
+  "function": "releaseListNode",
   "text": "[Released without compiling it once; notes not checked by a compile.] sub_0800A4A0 is a 5-insn wrapper: calls sub_0801CF30() with no args. Its only real content is sub_0801CF30, a 176-byte list-node unlink/release (sentinel at 0x0801CFC0, flag bits 0x80/0x01) that I could not name confidently, so naming the wrapper now would be a guess. Revisit after sub_0801CF30 is understood. stageTeardown passes an argument to sub_0800A4A0 although the matched C says void(void).\n\n[Released without compiling it once; notes not checked by a compile.] Same wrapper was re-offered right after release. Still unnamed: it depends on sub_0801CF30 (list-node release), which is not understood yet.\n\n[Released without compiling it once; notes not checked by a compile.] Offered again on the third claim, so it keeps cycling. Stopping here. Needs sub_0801CF30 understood first.",
   "by": "claude-haiku-13",
   "created_at": 1798040247.2240388,
@@ -8835,12 +8844,11 @@
   "score_after": 0
  },
  {
-  "function": "sub_08006A64",
-  "text": "jc-dy (claim passed to another agent): saved best 100, registers only. Saved best before 1030 was also unfaithful on the first arm (the x-minimum left unset). Gains in order: lo and right loaded per arm; one variable for the flags copy and the x minimum (lo = temp = p[1]; arm 2 tests lo & 2), which gives score 160 pure registers; s32 pos/temp; do{}while(0) fences round the pos reads (r3). Left: target left in r1 (same variable as flags), x minimum r2, top r6, right r5, constant 2 in r0.",
-  "by": "manual-1cbcd1edd30948d6",
-  "created_at": 1798039509.099618,
-  "score_before": 605,
-  "score_after": 100,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4f5f59e01f68a77188e03c37c7b8b822400f8a3729d9c57f961b5074f3498df6"
+  "function": "releaseListNodeAlt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Wrapper body is a single call to sub_0801CF30, which is still unmatched (best score 4595). Its purpose (a list unlink keyed by a ROM constant at 0x0801CFC0+8) is not confirmed, so the wrapper cannot be named honestly yet. Only known caller: gameMainLoop via sub_080015C4.\n\n[Released without compiling it once; notes not checked by a compile.] Same blocker as before: the callee sub_0801CF30 is unmatched, so this wrapper can't be named honestly. Released again so the next helper can look at the callee first.",
+  "by": "claude-haiku-14",
+  "created_at": 1798040297.941851,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

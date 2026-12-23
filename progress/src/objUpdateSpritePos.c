@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK objUpdateActiveState();                             /* extern */
 M2C_UNK queuePush(s32, void *);                  /* extern */
-M2C_UNK sub_0800A58C(s32, u8);                      /* extern */
+M2C_UNK objSetWord08(s32, u8);                      /* extern */
 s16 sub_0801D08E(s32, u8, u16, u8);                 /* extern */
 s16 sub_0801D098(s32, u8, u32, u8);                 /* extern */
 
@@ -39,7 +39,7 @@ void objUpdateSpritePos(void *obj, s32 queueValue) {
 
     objUpdateActiveState();
     do { queuePush(queueValue, obj);
-    sub_0800A58C(queueValue, M2C_FIELD(obj, u8 *, 0xD));
+    objSetWord08(queueValue, M2C_FIELD(obj, u8 *, 0xD));
     do { offX = M2C_FIELD(obj, u16 *, 0x10) - 0x78; } while (0);
     clampY = (u32) ((M2C_FIELD(obj, u16 *, 0x12) << 0x10) + 0xFF880000) >> 0x10;
     clampX = offX;

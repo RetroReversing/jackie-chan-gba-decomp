@@ -61,9 +61,9 @@ u16 *spawnSpriteAt(s32, int, u16, u16);
 u16 *poolAllocRecord(s32, s32);
 void objSetPosition(Obj *, s32, s32);
 void objUpdateNotifyActor(Obj *);
-void sub_08014C10(Obj *);
-void sub_08014C14(Obj *);
-void sub_08014C18(Obj *);
+void objNoopInitHook(Obj *);
+void objNoopInitHandler(Obj *);
+void objNoopInitHookB(Obj *);
 void objSetKindAnim(Obj *);
 void objCleanupSprite(Obj *);
 void sub_080134A0(Obj *);
@@ -115,9 +115,9 @@ void objInitByKind(Obj *arg0) {
 
     sub_080123EC();
     arg0->f34 = objUpdateNotifyActor;
-    arg0->f38 = sub_08014C10;
-    arg0->f3C = sub_08014C14;
-    arg0->f40 = sub_08014C18;
+    arg0->f38 = objNoopInitHook;
+    arg0->f3C = objNoopInitHandler;
+    arg0->f40 = objNoopInitHookB;
     arg0->f94 = objCleanupSprite;
     arg0->f90 = sub_080134A0;
     arg0->b29_3 = 0;

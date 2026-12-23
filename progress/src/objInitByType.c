@@ -16,10 +16,10 @@ typedef struct Obj {
     s32 unk44;
     s32 timer;
 } Obj;
-extern void sub_08015D20(void);
-extern void sub_08015D24(void);
-extern void sub_08015D28(void);
-extern void sub_08015D2C(void);
+extern void objNoopCallbackE(void);
+extern void objNoopCallbackF(void);
+extern void objNoopHookE(void);
+extern void objNoopCallbackG(void);
 extern void actorTickAndArm(void);
 extern void objSpawnEffectIfPassed(void);
 extern ObjSub *poolAllocRecord(s32, void *);
@@ -40,10 +40,10 @@ void objInitByType(Obj *obj) {
 
     kind = 0;
     self = obj;
-    obj->f34 = sub_08015D20;
-    obj->f38 = sub_08015D24;
-    obj->f3C = sub_08015D28;
-    obj->f40 = sub_08015D2C;
+    obj->f34 = objNoopCallbackE;
+    obj->f38 = objNoopCallbackF;
+    obj->f3C = objNoopHookE;
+    obj->f40 = objNoopCallbackG;
     switch (obj->type) {
     case 0x4C:
         kind = 0x41;

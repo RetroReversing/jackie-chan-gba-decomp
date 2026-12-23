@@ -21,8 +21,8 @@ M2C_UNK counterStart(s32, M2C_UNK *);               /* extern */
 extern M2C_UNK actorBeginTrackState;
 extern M2C_UNK actorDispatchInit;
 extern M2C_UNK objTryStartPhase3;
-extern M2C_UNK sub_08015304;
-extern M2C_UNK sub_08015308;
+extern M2C_UNK objNoopHandler;
+extern M2C_UNK objNoopCallbackD;
 extern M2C_UNK sceneStartIfEnabled;
 
 /**
@@ -34,8 +34,8 @@ void objInitHandlers(void *obj) {
     int flags;
     M2C_FIELD(obj, s32 *, 0x34) = 0x080152E1;
     M2C_FIELD(obj, M2C_UNK **, 0x38) = &objTryStartPhase3;
-    M2C_FIELD(obj, M2C_UNK **, 0x3C) = &sub_08015304;
-    M2C_FIELD(obj, M2C_UNK **, 0x40) = &sub_08015308;
+    M2C_FIELD(obj, M2C_UNK **, 0x3C) = &objNoopHandler;
+    M2C_FIELD(obj, M2C_UNK **, 0x40) = &objNoopCallbackD;
     M2C_FIELD(obj, M2C_UNK **, 0x90) = &actorDispatchInit;
     sub_08017F1C(obj, 0x083C526C);
     counterStart(7, &sceneStartIfEnabled);

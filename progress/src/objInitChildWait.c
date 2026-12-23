@@ -33,18 +33,18 @@ struct Obj {
 
 struct Child *poolAllocRecord(s32, s32);
 void objTickTimerSetFlag4(void);
-void sub_08007884(void);
+void objSetByte2BDefault(void);
 
 /**
  * Initialises an object into its child-wait state: it attaches a child sprite (id 0x73), fills the
- * four callback slots with sub_08007884, and sets the 0x3C wait timer. It also installs objTickTimerSetFlag4
+ * four callback slots with objSetByte2BDefault, and sets the 0x3C wait timer. It also installs objTickTimerSetFlag4
  * as the per-frame callback.
  */
 void objInitChildWait(struct Obj *obj) {
-    obj->unk34[0] = sub_08007884;
-    obj->unk34[1] = sub_08007884;
-    obj->unk34[2] = sub_08007884;
-    obj->unk34[3] = sub_08007884;
+    obj->unk34[0] = objSetByte2BDefault;
+    obj->unk34[1] = objSetByte2BDefault;
+    obj->unk34[2] = objSetByte2BDefault;
+    obj->unk34[3] = objSetByte2BDefault;
     obj->unk18 = poolAllocRecord(0x73, 0x03004B20);
     obj->unk68 = ((struct Global03003E30 *)0x03003E30)->unk14[0x1C / 2];
     obj->b28_3 = 1;

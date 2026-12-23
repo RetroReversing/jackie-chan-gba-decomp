@@ -39,10 +39,10 @@ struct Res {
 Handle *poolAllocRecord(s32, s32);
 struct Res *findObjById(s32);
 void setCmdByte(s32);
-void sub_08016D34(Obj *);
+void objUpdateNotifyActorLinkedThunk(Obj *);
 void objSetLatchFlagOnce(Obj *);
-void sub_08016D54(Obj *);
-void sub_08016D58(Obj *);
+void objNoopCallbackK(Obj *);
+void objNoopCallbackL(Obj *);
 void objQueueFallTimer(Obj *);
 void objStartKindEvent(Obj *);
 void sub_08011A68(Obj *);
@@ -64,10 +64,10 @@ void initObjForKind(Obj *arg0) {
     Handle *h;
     struct Res *res;
 
-    arg0->f34 = sub_08016D34;
+    arg0->f34 = objUpdateNotifyActorLinkedThunk;
     arg0->f38 = objSetLatchFlagOnce;
-    arg0->f3C = sub_08016D54;
-    arg0->f40 = sub_08016D58;
+    arg0->f3C = objNoopCallbackK;
+    arg0->f40 = objNoopCallbackL;
     arg0->f88 = objQueueFallTimer;
     arg0->f8C = 0;
     arg0->f90 = objStartKindEvent;

@@ -1,7 +1,7 @@
-extern void sub_0801AB80(void);
-extern void sub_0801AB84(void);
-extern void sub_0801AB88(void);
-extern void sub_0801AB8C(void);
+extern void objStageNoopState(void);
+extern void objStageNoopSlot38(void);
+extern void objStageNoopState2(void);
+extern void objStageNoopSlot40(void);
 extern void objEnterRandomAnimState(void);
 void sub_08017F1C(void *, const void *);
 void setCmdByte(s32);
@@ -27,10 +27,10 @@ typedef struct {
  */
 void objInitStageState(Obj *obj) {
     u8 *bytes = (u8 *)obj;
-    obj->f34 = sub_0801AB80;
-    obj->f38 = sub_0801AB84;
-    obj->f3C = sub_0801AB88;
-    obj->f40 = sub_0801AB8C;
+    obj->f34 = objStageNoopState;
+    obj->f38 = objStageNoopSlot38;
+    obj->f3C = objStageNoopState2;
+    obj->f40 = objStageNoopSlot40;
     sub_08017F1C(obj, (const void *)0x083C56EC);
     if (*(u8 *)0x03003E80 == 7)
         setCmdByte(0x22);

@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 void *poolAllocRecord(s32, s32);                       /* extern */
-extern M2C_UNK sub_0801BB08;
+extern M2C_UNK objCenteredSpriteIdle;
 
 /**
  * Allocates a sprite record for an object from the pool, stores it at offset 0x18, and sets bit 0x20
  * in its flags. It places the sprite at (120, 80), the centre of the 240x160 GBA screen, and installs
- * sub_0801BB08 as the update callback.
+ * objCenteredSpriteIdle as the update callback.
  */
 void objAllocCenteredSprite(void *obj) {
     void *sprite;
@@ -32,5 +32,5 @@ void objAllocCenteredSprite(void *obj) {
     M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0x20 | M2C_FIELD(sprite, u8 *, 0xC));
     M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x18), s16 *, 0xE) = 0x78;
     M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x18), s16 *, 0x12) = 0x50;
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_0801BB08;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objCenteredSpriteIdle;
 }
