@@ -3266,15 +3266,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
  },
  {
-  "function": "sub_08007010",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 705 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383580.38407,
-  "score_before": 2195,
-  "score_after": 705,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2059ec61f46c50eaa4933d7b217268ed3f223aacdc288fd144af927dc9261e9c"
- },
- {
   "function": "sub_080195E4",
   "text": "Screening sweep: submitted a repair-family candidate (constant_operand_local), score 720 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4421,15 +4412,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:97c450ea7084d225de99b6b0cfdd63f1e8f72e37f0667b4cc4c85c06e8a1fc05"
  },
  {
-  "function": "sub_08007010",
-  "text": "Library sweep (decomprepair 0.6.716): ram_address_symbol_inline 715 -> 705; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796478390.0192158,
-  "score_before": 705,
-  "score_after": 705,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2059ec61f46c50eaa4933d7b217268ed3f223aacdc288fd144af927dc9261e9c"
- },
- {
   "function": "sub_0801DA5A",
   "text": "Library sweep (decomprepair 0.6.716): code_label_address 870 -> 670; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -4955,15 +4937,6 @@
   "score_before": 1325,
   "score_after": 1195,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:180b150a0b1467c24efaaa42fc6d4f3023464fa00d237eeba03999ca94dcb227"
- },
- {
-  "function": "sub_08007010",
-  "text": "Library sweep (decomp-repair main): ram_address_symbol_inline:1250,arm_untouched_param_argument:1230 from 2200; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495272.916959,
-  "score_before": 705,
-  "score_after": 705,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2059ec61f46c50eaa4933d7b217268ed3f223aacdc288fd144af927dc9261e9c"
  },
  {
   "function": "sub_080043F0",
@@ -5910,15 +5883,6 @@
   "score_before": 2055,
   "score_after": 1630,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:908f37ac314390be7dd3b04719922e668519789ef105a2f10e543a3e07482b26"
- },
- {
-  "function": "sub_08007010",
-  "text": "Profile probe: this saved C scores 705 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 1230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284703.978944,
-  "score_before": 1230,
-  "score_after": 705,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2059ec61f46c50eaa4933d7b217268ed3f223aacdc288fd144af927dc9261e9c"
  },
  {
   "function": "sub_0801DE26",
@@ -8044,5 +8008,41 @@
   "score_before": 1440,
   "score_after": 990,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:9f9cb242cdc06b1ff26d665d391f3042a32f87d12678d5bdae3ff7cb962cbd90"
+ },
+ {
+  "function": "sub_08007010",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 705 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383580.38407,
+  "score_before": 2195,
+  "score_after": 705,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2059ec61f46c50eaa4933d7b217268ed3f223aacdc288fd144af927dc9261e9c"
+ },
+ {
+  "function": "sub_08007010",
+  "text": "Library sweep (decomprepair 0.6.716): ram_address_symbol_inline 715 -> 705; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796478390.0192158,
+  "score_before": 705,
+  "score_after": 705,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2059ec61f46c50eaa4933d7b217268ed3f223aacdc288fd144af927dc9261e9c"
+ },
+ {
+  "function": "sub_08007010",
+  "text": "Library sweep (decomp-repair main): ram_address_symbol_inline:1250,arm_untouched_param_argument:1230 from 2200; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495272.916959,
+  "score_before": 705,
+  "score_after": 705,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2059ec61f46c50eaa4933d7b217268ed3f223aacdc288fd144af927dc9261e9c"
+ },
+ {
+  "function": "sub_08007010",
+  "text": "Profile probe: this saved C scores 705 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 1230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284703.978944,
+  "score_before": 1230,
+  "score_after": 705,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2059ec61f46c50eaa4933d7b217268ed3f223aacdc288fd144af927dc9261e9c"
  }
 ]
