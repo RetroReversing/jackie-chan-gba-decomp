@@ -43127,6 +43127,78 @@
    "vram": 134257372,
    "unit": "rom",
    "mode": "rom"
+  },
+  "sub_0801832C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "534ab35b9c4d04eab137e14ae8328a26033af5b653f4775e0a1d6f33eb20a11e",
+   "recorded_at": 1797999708.876281,
+   "attempt_id": 17179879610,
+   "source_sha256": "85d43aea5d1beb3f0534a2f68890dd7a53517927f11b8c67b8c37428e6850029",
+   "header_sha256": "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a"
+   },
+   "target_sha256": "fe892e9ad66e54b957d7ecab0bcfcba49dee980444d2913aebb533f9f36bdc1b",
+   "relocations_sha256": "cda8a082c8b35afaf27dcfafae619a6ab4dd68f92bb76787047415f4aa12e877",
+   "vram": 134316844,
+   "unit": "rom",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -43728,7 +43800,8 @@
   "bdce49dcc0cc2e0eb4ccfcd95fc8aa6980f50ee612d8c701c15efa798e460711": "typedef struct {\n    u8 pad0[8];\n    u8 m8;\n    u8 m9;\n    u8 padA;\n    u8 mB;\n    u8 mC;\n} Sub;\n\ntypedef struct {\n    u8 b0 : 1;\n    u8 b1 : 2;\n    u8 b3 : 1;\n    u8 b4 : 1;\n} Flags;\n\ntypedef struct {\n    u8 pad0[0x18];\n    Sub *m18;\n    u8 pad1C[4];\n    void (*m20)(void);\n    u8 pad24[4];\n    Flags f;\n    u8 pad2C[0x3C];\n    s32 m68;\n    s32 m6C;\n    u8 pad70[0x70];\n    s32 mE0;\n} Obj;\n\nvoid sub_0800DD2C(void);\n\nvoid sub_0800DA88(Obj *arg0) {\n    Obj *obj = arg0;\n    Sub *s;\n\n    arg0->mE0 = 0;\n    arg0->f.b0 = 1;\n    s = arg0->m18;\n    s->m8 = 0x3C;\n    s->m9 = 0;\n    s->mB = 0;\n    s->mC &= 0xF7;\n    arg0->m68 = *(u16 *)0x08022680;\n    {\n        u8 *p = (u8 *)&arg0->f;\n        u32 v = *p;\n        int t;\n        if ((s32)(v << 0x1C) < 0) {\n            t = -9;\n            t &= v;\n        } else {\n            t = 8;\n            t |= v;\n        }\n        *p = t;\n    }\n    obj->f.b4 = 1;\n    obj->m6C = *(u16 *)0x08022682;\n    arg0->m20 = sub_0800DD2C;\n}\n",
   "ad2d6894174caaa6ebaeb6267b5a5612c3aef83932d2ab70cfa11e99fa2d1f6e": "void *sub_0801BDEC(s32, s32);\nvoid sub_0800EF54(void);\n\ntypedef struct {\n    u8 pad0[2];\n    u8 m2;\n    u8 pad3[5];\n    u8 m8;\n    u8 m9;\n    u8 padA;\n    u8 mB;\n    u8 mC;\n} Obj_sub_0800EF58;\n\ntypedef struct {\n    u8 f0 : 4;\n    u8 f4 : 1;\n    u8 f5 : 3;\n    u8 pad1[0x17];\n    Obj_sub_0800EF58 *obj;\n    u8 pad1C[4];\n    void (*cb)(void);\n} Rec_sub_0800EF58;\n\nvoid sub_0800EF58(Rec_sub_0800EF58 *arg0) {\n    Obj_sub_0800EF58 *obj;\n\n    obj = sub_0801BDEC(0x37, 0x03004B20);\n    arg0->obj = obj;\n    {\n        u8 two = 2;\n        obj->m8 = two;\n    }\n    obj->m9 = 0;\n    obj->mB = 0;\n    obj->mC &= 0xF7;\n    arg0->cb = sub_0800EF54;\n    arg0->obj->mC |= 0x20;\n    arg0->obj->m2 = 0;\n    arg0->f4 = 0;\n}\n",
   "60d265beab3ce67b7b0bd0cdc766dee607514c6e51d54e8491b9863cab6a4660": "struct Voice {\n    u8 pad0[4];\n    u8 negX : 1;\n    u8 negY : 1;\n    u8 b5;\n    s16 x;\n    u8 pad8;\n    u8 b9;\n    s16 y;\n};\nextern struct Voice D_03003E30;\n\nvoid sub_08000B80(s32 arg0, s32 arg1) {\n\n    if (arg0 < 0) {\n        D_03003E30.negX = 1;\n        arg0 = -arg0;\n    } else {\n        D_03003E30.negX = 0;\n    }\n    D_03003E30.b5 = 0;\n    D_03003E30.x = (arg0 + 0x7F) >> 8;\n    if (arg1 < 0) {\n        D_03003E30.negY = 1;\n        arg1 = -arg1;\n    } else {\n        D_03003E30.negY = 0;\n    }\n    D_03003E30.b9 = 0;\n    D_03003E30.y = (arg1 + 0x7F) >> 8;\n}\n",
-  "a5b6fc77089a0ed0b946183c05a7f10d5f0dc75845951cfe4e2458e5def5efeb": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nstruct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };\nextern struct __at_D_03003E30_C D_03003E30;\n\ns32 sub_08009ADC(void *arg0) {\n    s32 var_r3;\n    s32 temp_r0;\n    u16 temp_r1;\n    void *temp_r2;\n\n    do {\n    var_r3 = 0;\n    temp_r0 = M2C_FIELD(D_03003E30.table[M2C_FIELD((temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x18)), u8 *, 0x23)], u16 *, 0x16);\n    temp_r1 = M2C_FIELD(temp_r2, u16 *, 0xE);\n    } while (0);\n    if (((s32) temp_r1 < (s32) temp_r0) || ((s32) temp_r1 > (s32) (temp_r0 + 0xF0))) {\n        var_r3 = -1;\n    }\n    return var_r3;\n}"
+  "a5b6fc77089a0ed0b946183c05a7f10d5f0dc75845951cfe4e2458e5def5efeb": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nstruct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };\nextern struct __at_D_03003E30_C D_03003E30;\n\ns32 sub_08009ADC(void *arg0) {\n    s32 var_r3;\n    s32 temp_r0;\n    u16 temp_r1;\n    void *temp_r2;\n\n    do {\n    var_r3 = 0;\n    temp_r0 = M2C_FIELD(D_03003E30.table[M2C_FIELD((temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x18)), u8 *, 0x23)], u16 *, 0x16);\n    temp_r1 = M2C_FIELD(temp_r2, u16 *, 0xE);\n    } while (0);\n    if (((s32) temp_r1 < (s32) temp_r0) || ((s32) temp_r1 > (s32) (temp_r0 + 0xF0))) {\n        var_r3 = -1;\n    }\n    return var_r3;\n}",
+  "85d43aea5d1beb3f0534a2f68890dd7a53517927f11b8c67b8c37428e6850029": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid sub_08003180(void);\n\nextern s32 D_03000000;\nextern s32 D_03005468;\n\nstatic inline u16 *resolve_entry(u16 **slot, u32 *anchor) {\n    u16 *entry;\n    u32 base;\n    entry = *slot;\n    do { base = *anchor; } while (0);\n    if (entry) {\n        entry = (u16 *)(u32)*entry;\n        if ((u32)entry & 0x10000) entry = 0;\n        entry = (u16 *)((u32)entry + base);\n    }\n    return entry;\n}\n\nextern u16 *D_03005040;\n\nstruct Flags { u8 a : 1; };\nvoid sub_0801832C(void) {\n    u16 *var_r4;\n\n    var_r4 = resolve_entry((u16 **)&(D_03005040), (u32 *)&D_03000000);\n    sub_08003180();\n    D_03005468 = 0;\n    ((struct Flags *)var_r4)->a = 0;\n}\n"
  },
  "headers": {
   "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
