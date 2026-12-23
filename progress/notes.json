@@ -3231,15 +3231,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f479a9b5344fb9441b3ddde8c8dacc93287f4aed6bb6f649bde3f2b0adf5d824"
  },
  {
-  "function": "sub_08004AC8",
-  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
-  "by": "manual-93872359e4f44b80",
-  "created_at": 1796379101.505965,
-  "score_before": 605,
-  "score_after": 355,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:90cf1aed604a1811368c387a08a58d873ab105c0dac50f37823b0c32f2fb7344"
- },
- {
   "function": "sub_08011F98",
   "text": "Profile probe: this saved C scores 270 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -8012,5 +8003,14 @@
   "created_at": 1797284805.511246,
   "score_before": 240,
   "score_after": 50
+ },
+ {
+  "function": "sub_08004AC8",
+  "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
+  "by": "manual-93872359e4f44b80",
+  "created_at": 1796379101.505965,
+  "score_before": 605,
+  "score_after": 355,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:90cf1aed604a1811368c387a08a58d873ab105c0dac50f37823b0c32f2fb7344"
  }
 ]
