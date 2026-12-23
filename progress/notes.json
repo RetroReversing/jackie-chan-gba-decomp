@@ -3257,15 +3257,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d0b83da4bebb5ad022dbc328c67cce5ab3125f86fb90e7f16ee9209f7f40fb47"
  },
  {
-  "function": "sub_08011D48",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder, local_weight_ladder), score 695 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383579.761204,
-  "score_before": 1295,
-  "score_after": 695,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
- },
- {
   "function": "sub_080195E4",
   "text": "Screening sweep: submitted a repair-family candidate (constant_operand_local), score 720 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4254,14 +4245,6 @@
   "created_at": 1796384990.255417,
   "score_before": 690,
   "score_after": 1205
- },
- {
-  "function": "sub_08011D48",
-  "text": "Profile probe: this saved C scores 500 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 695 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796385305.9389172,
-  "score_before": 695,
-  "score_after": 500
  },
  {
   "function": "sub_08019560",
@@ -6047,15 +6030,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:321ba832ca2a4405cf4704c824eeb47cb6419d930ebd8d968554e1b60b9ca89b"
  },
  {
-  "function": "sub_08011D48",
-  "text": "Profile probe: this saved C scores 500 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284723.921473,
-  "score_before": 685,
-  "score_after": 500,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
- },
- {
   "function": "sub_0801E4C4",
   "text": "Profile probe: this saved C scores 1503 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3052 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6630,15 +6604,6 @@
   "score_before": 2595,
   "score_after": 4180,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:01849f7943d5ba7090fbaac9f0b216a22ddbd4c43e1bb065c3008a52dce7ccbb"
- },
- {
-  "function": "sub_08011D48",
-  "text": "Profile probe: this saved C scores 500 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797987846.129167,
-  "score_before": 585,
-  "score_after": 500,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
  },
  {
   "function": "sub_0801C34E",
@@ -8044,5 +8009,40 @@
   "created_at": 1797285374.425853,
   "score_before": 2180,
   "score_after": 745
+ },
+ {
+  "function": "sub_08011D48",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder, local_weight_ladder), score 695 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383579.761204,
+  "score_before": 1295,
+  "score_after": 695,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
+ },
+ {
+  "function": "sub_08011D48",
+  "text": "Profile probe: this saved C scores 500 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 695 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796385305.9389172,
+  "score_before": 695,
+  "score_after": 500
+ },
+ {
+  "function": "sub_08011D48",
+  "text": "Profile probe: this saved C scores 500 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284723.921473,
+  "score_before": 685,
+  "score_after": 500,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
+ },
+ {
+  "function": "sub_08011D48",
+  "text": "Profile probe: this saved C scores 500 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797987846.129167,
+  "score_before": 585,
+  "score_after": 500,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
  }
 ]
