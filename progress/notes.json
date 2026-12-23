@@ -5095,15 +5095,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4a822073425a997901f48869b9b15ab37d5a14b35daf064fb73de1ba7b16402e"
  },
  {
-  "function": "sub_080055AC",
-  "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
-  "by": "manual-bd38819d962a4fd1",
-  "created_at": 1797196020.637483,
-  "score_before": 960,
-  "score_after": 425,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8a60884a866436614fb0b49dc789bc602d2f773419787c69fac36c050395703f"
- },
- {
   "function": "sub_08002104",
   "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
   "by": "manual-bd38819d962a4fd1",
@@ -8118,5 +8109,14 @@
   "score_before": 5530,
   "score_after": 7240,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:482a5e3003e985c5f6463d929c4e3c330ea94a30c90687d96087dcd57368a167"
+ },
+ {
+  "function": "sub_080055AC",
+  "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
+  "by": "manual-bd38819d962a4fd1",
+  "created_at": 1797196020.637483,
+  "score_before": 960,
+  "score_after": 425,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8a60884a866436614fb0b49dc789bc602d2f773419787c69fac36c050395703f"
  }
 ]
