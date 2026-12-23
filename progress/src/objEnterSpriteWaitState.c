@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
 extern M2C_UNK sub_08019CB4;
 extern M2C_UNK sub_08019F0C;
 extern M2C_UNK sub_08019F20;
-extern M2C_UNK sub_08019F7C;
+extern M2C_UNK actorStartWaitTimer;
 
 /**
  * Puts an object into its sprite wait state: it loads the sprite from its ROM table and sets the state
@@ -40,10 +40,10 @@ void objEnterSpriteWaitState(void *obj) {
     M2C_FIELD(obj, M2C_UNK **, 0x38) = &sub_08019F20;
     M2C_FIELD(obj, s32 *, 0x3C) = 0;
     M2C_FIELD(obj, s32 *, 0x40) = 0;
-    M2C_FIELD((obj + 0x28), M2C_UNK **, 0x68) = &sub_08019F7C;
+    M2C_FIELD((obj + 0x28), M2C_UNK **, 0x68) = &actorStartWaitTimer;
     newFlags = -0x11 & M2C_FIELD(obj, u8 *, 0);
     M2C_FIELD(obj, u8 *, 0) = (u8) newFlags;
-    sub_080031E8(0x1D);
+    setCmdByte(0x1D);
     spr = M2C_FIELD(obj, M2C_UNK **, 0x18);
     M2C_FIELD(spr, s8 *, 8) = 0;
     M2C_FIELD(spr, s8 *, 9) = 0;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(u8);                           /* extern */
+M2C_UNK setCmdByte(u8);                           /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
@@ -77,7 +77,7 @@ void sub_0800F2B0(void *arg0) {
     (((Rec_sub_0800F2B0_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_0800F2B0_temp_r1 *) temp_r1)->mC));
     (((Rec_sub_0800F2B0_arg0 *) arg0)->m44) = 1;
     temp_r4 = (((Rec_sub_0800F2B0_arg0 *) arg0)->m5) - 1;
-    sub_080031E8((*(u8 *)(((((Rec_sub_0800F2B0_arg0 *) arg0)->m5) - 1) + (u8 *)D_083C5258)));
+    setCmdByte((*(u8 *)(((((Rec_sub_0800F2B0_arg0 *) arg0)->m5) - 1) + (u8 *)D_083C5258)));
     (((Rec_sub_0800F2B0_var_r1 *) var_r1)->mE4) = (u16) ((1 << (temp_r4 + 1)) | (((Rec_sub_0800F2B0_var_r1 *) var_r1)->mE4));
     do { (((Rec_sub_0800F2B0_arg0 *) arg0)->m24) = 0x0800F345;
     (((Rec_sub_0800F2B0_arg0 *) arg0)->m20) = __base_sub_08009A10;

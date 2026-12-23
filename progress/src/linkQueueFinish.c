@@ -1,4 +1,4 @@
-extern volatile u8 D_03003858;
+extern volatile u8 gTimerChannel;
 extern u16 D_03003864;
 /**
  * Ends a link-queue write started by linkQueueWrite. It zeroes the two halfwords at the queue cursor
@@ -14,6 +14,6 @@ void linkQueueFinish(void) {
     cursor--;
     *(u16 * volatile *)0x03003860 = cursor;
     *(volatile u16 *)0x04000208 = 0;
-    *(volatile u16 *)0x04000200 &= ~(8 << D_03003858);
+    *(volatile u16 *)0x04000200 &= ~(8 << gTimerChannel);
     *(volatile u16 *)0x04000208 = D_03003864;
 }

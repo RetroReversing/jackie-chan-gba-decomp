@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
 extern M2C_UNK sub_080072AC;
 extern M2C_UNK sub_080072C4;
 
 void sub_080079E0(void *arg0) {
-    sub_080031E8(0x25);
+    setCmdByte(0x25);
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_080072AC;
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080072C4;
 }

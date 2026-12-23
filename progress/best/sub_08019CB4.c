@@ -23,7 +23,7 @@ M2C_UNK sub_08019BC4(void *, s32);                  /* extern */
 extern M2C_UNK sub_08019DA8;
 extern M2C_UNK objCooldownTick;
 extern M2C_UNK objBeginCooldown;
-extern M2C_UNK sub_08019E68;
+extern M2C_UNK actorFaceAndResume;
 
 typedef struct {
     char pad0[0x18];
@@ -93,7 +93,7 @@ void sub_08019CB4(void *arg0) {
         (((Rec_sub_08019CB4_temp_r1_2 *) temp_r1_2)->m9) = temp_r0;
         (((Rec_sub_08019CB4_temp_r1_2 *) temp_r1_2)->mB) = temp_r0;
         (((Rec_sub_08019CB4_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0xF7 & (((Rec_sub_08019CB4_temp_r1_2 *) temp_r1_2)->mC));
-        (((Rec_sub_08019CB4_arg0 *) arg0)->m20) = &sub_08019E68;
+        (((Rec_sub_08019CB4_arg0 *) arg0)->m20) = &actorFaceAndResume;
         return;
     }
     temp_r2_2 = (((Rec_sub_08019CB4_arg0 *) arg0)->m44);

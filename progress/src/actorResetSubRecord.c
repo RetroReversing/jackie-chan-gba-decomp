@@ -23,7 +23,7 @@ extern u8 D_03003C88;
 /**
  * Resets an actor's sub-record: clears its counters and the 0x08 flag bit, sets the actor's 0x04 flag,
  * loads its 0x122 field from a table entry chosen by D_03003C88, and installs sub_080186D0 as the
- * per-frame callback. Called from actorSpawnSidePair, sub_08018784 and fadeInTickCb.
+ * per-frame callback. Called from actorSpawnSidePair, actorStepFacingTarget and fadeInTickCb.
  */
 void actorResetSubRecord(Rec *actor) {
     Sub *sub = actor->m18;

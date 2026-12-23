@@ -2,7 +2,7 @@ typedef struct { u8 pad[8]; u8 anim; u8 animFrame; u8 unkA; u8 animTimer; u8 fla
 typedef struct Obj Obj;
 struct Obj { u8 pad0[0x14]; s32 kind; Spr *sprite; u8 pad1C[4]; void (*update)(Obj *); void (*altUpdate)(Obj *);
     u8 pad28[0x1C]; s32 value; u8 pad48[0x1C]; s32 linkPos; u8 pad68[0x71]; u8 pickupCount; };
-void sub_0800311C(u8);
+void setEntryStepLevel(u8);
 void actorAddCounter(s32);
 void objTryAllocSlot(s32);
 void objRunAltCallback(Obj *);
@@ -44,7 +44,7 @@ void objOnPickup(Obj *arg) {
         objTryAllocSlot(0x37);
         if (((Obj *)p)->pickupCount <= 4) {
             ((Obj *)p)->pickupCount++;
-            sub_0800311C(((Obj *)p)->pickupCount);
+            setEntryStepLevel(((Obj *)p)->pickupCount);
         }
     } else {
         if (arg->kind == 0x2B)

@@ -23,7 +23,7 @@ M2C_UNK actorSetFacingFromTarget(void *);                       /* extern */
 M2C_UNK actorStartGoal(void *, s32, s32);             /* extern */
 M2C_UNK sub_080164BC(void *);                       /* extern */
 extern M2C_UNK objUpdateWander;
-extern M2C_UNK sub_08016484;
+extern M2C_UNK objEnterWanderState;
 
 /**
  * Picks what an idle actor does next: it zeroes the motion timers and, using a random roll, either
@@ -52,7 +52,7 @@ void actorChooseNextAction(void *actor) {
         return;
     }
     if (roll <= 0x63) {
-        nextCallback = &sub_08016484;
+        nextCallback = &objEnterWanderState;
         goto block_8;
     }
     if (objActorOutOfRange(actor, 0x2D, 3) != 0) {

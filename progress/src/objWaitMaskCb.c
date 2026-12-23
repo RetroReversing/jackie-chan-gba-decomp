@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
 extern M2C_UNK sub_0801AB6C;
 
 typedef struct {
@@ -63,9 +63,9 @@ void objWaitMaskCb(void *obj) {
     lit0_ = 1;
     *(s8 *)0x03003C80 = lit0_;
     if (*(u8 *)0x03003E80 == 7) {
-        sub_080031E8(0x18);
+        setCmdByte(0x18);
     } else {
-        sub_080031E8(0x1C);
+        setCmdByte(0x1C);
     }
     (((Rec_sub_0801AB08_arg0 *) obj)->m20) = &sub_0801AB6C;
 }

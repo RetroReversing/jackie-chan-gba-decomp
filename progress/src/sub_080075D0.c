@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objDestroy(s32);                          /* extern */
-M2C_UNK sub_08007BC0(s32);                          /* extern */
+M2C_UNK objInstallStepCallback(s32);                          /* extern */
 
 void sub_080075D0(s32 arg0) {
     objDestroy(*(s32 *)0x03005048);
-    sub_08007BC0(arg0);
+    objInstallStepCallback(arg0);
 }

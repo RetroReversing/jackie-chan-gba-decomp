@@ -12,8 +12,12 @@ static inline void set(u16 **slot, u16 x, u16 y) {
     e = (u16 *)((struct Obj *)e)->unk18;
     ((struct Sub *)e)->unk12 = y;
 }
-u16 *spriteCreateAt(s32 id, int a, int b) {
-    int x = (u16)a, y = (u16)b;
+/**
+ * Spawns a new entity of the given kind with objSpawnEntity and places it at (posX, posY) in its
+ * sprite record. Returns the new entity's handle so callers can adjust it further.
+ */
+u16 *spriteCreateAt(s32 id, int posX, int posY) {
+    int x = (u16)posX, y = (u16)posY;
     u16 *h = objSpawnEntity(id);
     set(&h, x, y);
     return h;

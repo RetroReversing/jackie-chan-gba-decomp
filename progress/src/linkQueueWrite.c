@@ -1,7 +1,7 @@
-extern volatile u8 D_03003858;
+extern volatile u8 gTimerChannel;
 /**
  * Queues a small packet for the link transfer. It saves IME, enables the interrupt selected by
- * D_03003858, and writes the packet's first halfword to 0x0300385A. It then appends the packet's
+ * gTimerChannel, and writes the packet's first halfword to 0x0300385A. It then appends the packet's
  * remaining words to the queue at 0x03003860. Comments are provisional because the register meanings
  * are not fully confirmed.
  */
@@ -10,7 +10,7 @@ void linkQueueWrite(u16 *packet) {
 
     *(u16 *)0x03003864 = *(volatile u16 *)0x04000208;
     *(volatile u16 *)0x04000208 = 0;
-    *(volatile u16 *)0x04000200 |= 8 << D_03003858;
+    *(volatile u16 *)0x04000200 |= 8 << gTimerChannel;
     *(volatile u16 *)0x04000208 = 1;
     *(u8 *)0x0300385C = 0;
     *(u16 *)0x0300385A = *packet++;

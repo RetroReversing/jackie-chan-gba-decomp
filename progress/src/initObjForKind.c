@@ -38,7 +38,7 @@ struct Res {
 
 Handle *poolAllocRecord(s32, s32);
 struct Res *findObjById(s32);
-void sub_080031E8(s32);
+void setCmdByte(s32);
 void sub_08016D34(Obj *);
 void sub_08016D40(Obj *);
 void sub_08016D54(Obj *);
@@ -111,14 +111,14 @@ void initObjForKind(Obj *arg0) {
         anim = 0;
         obj->b29_3 = 0;
         if (arg0->b4 == 0) {
-            sub_080031E8(0x2F);
+            setCmdByte(0x2F);
         }
         break;
     case 0x53:
         anim = 0x48;
         obj->b29_3 = 0;
         if (arg0->b4 == 0) {
-            sub_080031E8(0x2F);
+            setCmdByte(0x2F);
         }
         break;
     default:

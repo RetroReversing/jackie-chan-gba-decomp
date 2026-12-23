@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK objSetAnimTier(s32);                          /* extern */
 M2C_UNK setEaseTarget(u8);                           /* extern */
-M2C_UNK sub_0800311C(u8);                           /* extern */
+M2C_UNK setEntryStepLevel(u8);                           /* extern */
 M2C_UNK updateObjZone(void *);                       /* extern */
 M2C_UNK sub_08009E9C(void *);                       /* extern */
 M2C_UNK sub_0800BFC4(void *);                       /* extern */
@@ -66,7 +66,7 @@ do {
         if (var_r6 != 0) {
             sub_08009E9C(arg0);
             setEaseTarget(M2C_FIELD(arg0, u8 *, 0x2C));
-            sub_0800311C(M2C_FIELD(arg0, u8 *, 0xD9));
+            setEntryStepLevel(M2C_FIELD(arg0, u8 *, 0xD9));
             M2C_FIELD(arg0, s32 *, 0x5C) = (s32) M2C_FIELD(arg0, s32 *, 0x100);
             M2C_FIELD(arg0, s32 *, 0x60) = (s32) M2C_FIELD(arg0, s32 *, 0x104);
             M2C_FIELD(arg0, s32 *, 0x64) = (s32) M2C_FIELD(arg0, s32 *, 0x108);

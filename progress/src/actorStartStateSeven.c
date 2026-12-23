@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0801AACC;
+extern M2C_UNK actorWaitForTargetIdle;
 
 typedef struct {
     char pad0[0x18];
@@ -46,5 +46,5 @@ void actorStartStateSeven(void *arg0) {
     (((Rec_sub_0801AAA0_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_0801AAA0_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_0801AAA0_temp_r2 *) temp_r2)->mC));
     (((Rec_sub_0801AAA0_arg0 *) arg0)->m29) = (u8) (4 | (((Rec_sub_0801AAA0_arg0 *) arg0)->m29));
-    (((Rec_sub_0801AAA0_arg0 *) arg0)->m20) = &sub_0801AACC;
+    (((Rec_sub_0801AAA0_arg0 *) arg0)->m20) = &actorWaitForTargetIdle;
 }

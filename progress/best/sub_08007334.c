@@ -5,7 +5,7 @@ extern u16 *gSideSpriteLeft;
 extern u16 *gSideSpriteRight;
 u16 *spawnSpriteAt(s32, u16, u16, u16);
 void sub_0800BF74(void *);
-void sub_080031E8(s8);
+void setCmdByte(s8);
 void sub_080072C4(void *);
 void actorDestroySideSprites(void *);
 
@@ -30,7 +30,7 @@ void sub_08007334(Obj *self) {
     x += 0x28;
     gSideSpriteRight = spawnSpriteAt(0x44, x, y, z);
     sub_0800BF74(o);
-    sub_080031E8(0);
+    setCmdByte(0);
     self->m24 = (void (*)(Obj *))actorDestroySideSprites;
     self->m20 = (void (*)(Obj *))sub_080072C4;
 }

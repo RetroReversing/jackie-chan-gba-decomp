@@ -1,4 +1,4 @@
-extern void sub_08018784(void);
+extern void actorStepFacingTarget(void);
 
 typedef struct {
     char pad0[0x18];
@@ -25,5 +25,5 @@ void sub_08018764(void *arg0) {
     (((Rec_sub_08018764_temp_r2 *) temp_r2)->m9) = 0;
     (((Rec_sub_08018764_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_08018764_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_08018764_temp_r2 *) temp_r2)->mC));
-    (((Rec_sub_08018764_arg0 *) arg0)->m20) = &sub_08018784;
+    (((Rec_sub_08018764_arg0 *) arg0)->m20) = &actorStepFacingTarget;
 }

@@ -2,7 +2,8 @@ typedef struct { u8 pad0[0x5C]; u32 m5C; u8 pad60[4]; u32 m64; } Obj;
 extern u32 D_03000000;
 extern u32 D_03003E1C;
 
-s32 sub_080098B0(Obj *arg0, s32 arg1, s32 arg2) {
+s32 sub_080098B0(Obj *arg0_in, s32 arg1, s32 arg2) {
+  Obj * arg0;
     u32 *slot;
     u32 *anchor;
     u32 base;
@@ -14,14 +15,17 @@ s32 sub_080098B0(Obj *arg0, s32 arg1, s32 arg2) {
     Obj *o;
     u32 xmax;
     u32 ymax;
-    u32 ret;
+    
 
     slot = &D_03003E1C;
+  arg0 = arg0_in;
     anchor = &D_03000000;
     h = *slot;
     do { base = *anchor; } while (0);
     if (h != 0) {
-        h = *(u16 *)h + base;
+        h = *(u16 *)h;
+        if (h & 0x10000) h = 0;
+        h += base;
     }
     o = (Obj *)h;
     xmax = (o->m5C & 0xFFFFFF00) + (arg1 << 8);
@@ -30,16 +34,16 @@ s32 sub_080098B0(Obj *arg0, s32 arg1, s32 arg2) {
         h = 5;
     }
     ymax = (o->m64 & 0xFFFFFF00) + (arg2 << 8);
-    ymin = (o->m64 & 0xFFFFFF00) - (arg2 << 8);
-    if ((s32)ymin <= 4) {
-        ymin = 5;
+    v = (o->m64 & 0xFFFFFF00) - (arg2 << 8);
+    if ((s32)v <= 4) {
+        v = 5;
     }
-    ret = 0;
-    if ((arg0->m64 & 0xFFFFFF00) < ymax && (arg0->m64 & 0xFFFFFF00) > ymin) {
-        ret = 1;
+    arg2 = 0;
+    if ((arg0->m64 & 0xFFFFFF00) < ymax && (arg0->m64 & 0xFFFFFF00) > v) {
+        arg2 = 1;
     }
     if ((arg0->m5C & 0xFFFFFF00) > h && (arg0->m5C & 0xFFFFFF00) < xmax) {
-        ret += 4;
+        arg2 += 4;
     }
-    return ret;
+    return arg2;
 }

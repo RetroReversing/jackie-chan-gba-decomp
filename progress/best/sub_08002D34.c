@@ -118,7 +118,7 @@ extern u8 D_03000A4B;
 extern u8 D_03000A4C;
 extern u16 *D_03000A54;
 extern u16 *D_03000A64;
-extern u16 *D_03000A80;
+extern u16 *gStepEntry;
 extern u32 D_03000A8C;
 extern s32 D_03000A9C;
 
@@ -175,7 +175,7 @@ void sub_08002D34(void) {
         temp_r1 = (((Rec_sub_08002D34_var_r1 *) var_r1)->m18);
         ((struct { u8 lo_:4; u8 f_:1; u8 hi_:3; } *) &(((Rec_sub_08002D34_temp_r1 *) temp_r1)->mC))->f_ = 0;
     }
-    var_r0 = D_03000A80;
+    var_r0 = gStepEntry;
     if (var_r0 != NULL) {
         var_r0 = *(s8 *)var_r0 + (*__base_D_03000000);
     }

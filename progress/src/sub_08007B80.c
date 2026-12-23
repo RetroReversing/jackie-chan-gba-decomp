@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08007BC0();                             /* extern */
+M2C_UNK objInstallStepCallback();                             /* extern */
 
 void sub_08007B80(void) {
-    sub_08007BC0();
+    objInstallStepCallback();
 }

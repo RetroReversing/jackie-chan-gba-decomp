@@ -64,7 +64,7 @@ void objUpdateNotifyActor(Obj *);
 void sub_08014C10(Obj *);
 void sub_08014C14(Obj *);
 void sub_08014C18(Obj *);
-void sub_08014C1C(Obj *);
+void objSetKindAnim(Obj *);
 void objCleanupSprite(Obj *);
 void sub_080134A0(Obj *);
 void actorSuspend(Obj *);
@@ -163,7 +163,7 @@ void objInitByKind(Obj *arg0) {
     v = arg0->b5;
     if (gObjAnimTable[v].fA & 4) {
         obj->f8C = actorSuspend;
-        obj->f88 = sub_08014C1C;
+        obj->f88 = objSetKindAnim;
     }
     obj->b2C = gObjAnimTable[arg0->b5].f1[D_03003C88];
     obj->b2B = gObjAnimTable[arg0->b5].f4[D_03003C88];

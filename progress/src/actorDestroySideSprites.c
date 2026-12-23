@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objDestroy(s32);                          /* extern */
-M2C_UNK sub_08007BC0(s32);                          /* extern */
+M2C_UNK objInstallStepCallback(s32);                          /* extern */
 M2C_UNK sub_0800BD7C(u16 *);                        /* extern */
 
 extern s32 gRelocBase;
@@ -38,7 +38,7 @@ extern u16 *curActorPtr;
 /**
  * Cleans up the actor's two side sprites, which were spawned by sub_08007334. It resolves the current
  * actor, runs sub_0800BD7C on it, destroys gSideSpriteLeft and gSideSpriteRight, and then finishes the
- * actor through sub_08007BC0.
+ * actor through objInstallStepCallback.
  */
 void actorDestroySideSprites(s32 actor) {
     u16 *target;
@@ -50,5 +50,5 @@ void actorDestroySideSprites(s32 actor) {
     sub_0800BD7C(target);
     { const s32 *D_0300503C_ptr = &gSideSpriteLeft; objDestroy(*D_0300503C_ptr); }
     objDestroy(gSideSpriteRight);
-    sub_08007BC0(actor);
+    objInstallStepCallback(actor);
 }

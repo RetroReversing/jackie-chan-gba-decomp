@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK spawnSpriteAt(s32, u16, s32, s32);           /* extern */
 extern M2C_UNK actorResetSubRecord;
 
@@ -30,5 +30,5 @@ void actorSpawnSidePair(void *actor) {
     *(void **)0x03000C58 = actor;
     spawnSpriteAt(0x79, (u16) (((u32) M2C_FIELD(actor, u32 *, 0x5C) >> 8) - 0x3C), 0xB4, 0x5A);
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorResetSubRecord;
-    sub_080031E8(0x2D);
+    setCmdByte(0x2D);
 }

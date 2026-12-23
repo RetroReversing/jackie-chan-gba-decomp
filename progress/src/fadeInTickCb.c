@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK actorResetSubRecord;
-extern M2C_UNK sub_080189F0;
+extern M2C_UNK fadeOutTickCb;
 
 typedef struct {
     char pad0[0x20];
@@ -64,5 +64,5 @@ void fadeInTickCb(void *arg0_in) {
         (((Rec_sub_0801899C_temp_r1 *) temp_r1)->m29) = (u8) (4 | (((Rec_sub_0801899C_temp_r1 *) temp_r1)->m29));
     }
     (((Rec_sub_0801899C_arg0 *) arg0)->m44) = 0x3E8;
-    (((Rec_sub_0801899C_arg0 *) arg0)->m20) = &sub_080189F0;
+    (((Rec_sub_0801899C_arg0 *) arg0)->m20) = &fadeOutTickCb;
 }

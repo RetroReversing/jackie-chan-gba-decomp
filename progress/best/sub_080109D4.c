@@ -21,7 +21,7 @@ M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_08011718;
-extern M2C_UNK sub_08011750;
+extern M2C_UNK objStartAltAnim;
 extern M2C_UNK actorInitLinkedSprite;
 
 void sub_080109D4(void *arg0) {
@@ -64,7 +64,7 @@ __repair_addr = (char *)((void *)0x03004FF8);
         ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
         return;
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0x24) = sub_08011750;
+    M2C_FIELD(arg0, M2C_UNK **, 0x24) = objStartAltAnim;
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
     ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
 }

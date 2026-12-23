@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08002B78();                             /* extern */
-M2C_UNK sub_080031E8(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK spawnSpriteAt(s32, u16, u32, u32);           /* extern */
 M2C_UNK sub_0800BF74(u16 *);                        /* extern */
 extern M2C_UNK sub_080072C4;
@@ -59,7 +59,7 @@ void spawnTripleSprite(void *obj) {
     spawnSpriteAt(0x4F, (u16) (posX + 0x50), posY, posZ);
     sub_08002B78();
     sub_0800BF74(actor);
-    sub_080031E8(9);
+    setCmdByte(9);
     M2C_FIELD(obj, M2C_UNK **, 0x24) = &sub_080073C8;
     M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_080072C4;
 }

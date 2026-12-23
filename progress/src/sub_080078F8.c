@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(s32);                          /* extern */
-M2C_UNK sub_08007BC0(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
+M2C_UNK objInstallStepCallback(s32);                          /* extern */
 
 void sub_080078F8(s32 arg0) {
-    sub_080031E8(0x13);
-    sub_08007BC0(arg0);
+    setCmdByte(0x13);
+    objInstallStepCallback(arg0);
 }

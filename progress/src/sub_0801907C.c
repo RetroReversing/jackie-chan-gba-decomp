@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08009570();                             /* extern */
-M2C_UNK sub_0801832C(s32);                          /* extern */
+M2C_UNK resetRelocatedEntry(s32);                          /* extern */
 
 void sub_0801907C(s32 arg0) {
     sub_08009570();
-    sub_0801832C(arg0);
+    resetRelocatedEntry(arg0);
 }

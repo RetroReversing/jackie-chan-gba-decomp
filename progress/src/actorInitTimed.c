@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 void *poolAllocRecord(s32, s32);                       /* extern */
-extern M2C_UNK sub_08019978;
+extern M2C_UNK actorTryLinkSource;
 extern M2C_UNK actorTimedWaitFrame;
 
 /**
  * Starts an actor's timed wait: attaches the shared record from poolAllocRecord, clears its flag bits,
- * and installs sub_08019978 as the update callback and actorTimedWaitFrame as the per-frame callback. It then
+ * and installs actorTryLinkSource as the update callback and actorTimedWaitFrame as the per-frame callback. It then
  * calls objTryAllocSlot(0x23). It is a sibling of actorInitJump.
  */
 void actorInitTimed(void *objIn) {
@@ -41,7 +41,7 @@ void actorInitTimed(void *objIn) {
         M2C_FIELD(rec, s8 *, 0xB) = 0;
         M2C_FIELD(rec, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(rec, u8 *, 0xC));
     }
-    M2C_FIELD(obj, M2C_UNK **, 0x3C) = &sub_08019978;
+    M2C_FIELD(obj, M2C_UNK **, 0x3C) = &actorTryLinkSource;
     ((struct { u8 v_; } *) &M2C_FIELD(obj, s8 *, 0x2B))->v_ = 0xF;
     flagsPtr = (obj + 0x2B) - 3;
     ((struct { u8 lo_:1; u8 f_:1; u8 hi_:6; } *) &*flagsPtr)->f_ = 0;

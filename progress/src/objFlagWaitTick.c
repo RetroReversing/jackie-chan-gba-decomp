@@ -18,19 +18,24 @@ extern f32 m2c_fbits;
 
 s32 sub_0800BD7C(void *);                       /* extern */
 
-void sub_0800DBBC(void *arg0) {
+/**
+ * Per-frame callback installed by objBeginFlagWait. Once the sprite's done
+ * bit (0x08 in its flags) is set, it copies the sprite's bit 0 into bit 3 of
+ * the object's state byte, then calls sub_0800BD7C to finish the step.
+ */
+void objFlagWaitTick(void *obj) {
     s8 *var_r1;
     s32 var_r0;
 
-    if (8 & ((*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x18)) + 0xC)))) {
-        if (1 & ((*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x18)) + 0xC)))) {
-            var_r1 = arg0 + 0x28;
-            var_r0 = 8 | (*(u8 *)((s8 *)arg0 + 0x28));
+    if (8 & ((*(u8 *)((s8 *)(*(s32 **)((s8 *)obj + 0x18)) + 0xC)))) {
+        if (1 & ((*(u8 *)((s8 *)(*(s32 **)((s8 *)obj + 0x18)) + 0xC)))) {
+            var_r1 = obj + 0x28;
+            var_r0 = 8 | (*(u8 *)((s8 *)obj + 0x28));
         } else {
-            var_r1 = arg0 + 0x28;
-            var_r0 = -9 & (*(u8 *)((s8 *)arg0 + 0x28));
+            var_r1 = obj + 0x28;
+            var_r0 = -9 & (*(u8 *)((s8 *)obj + 0x28));
         }
         *var_r1 = var_r0;
-        sub_0800BD7C(arg0);
+        sub_0800BD7C(obj);
     }
 }

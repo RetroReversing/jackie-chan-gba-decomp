@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
 extern M2C_UNK notifyEntryUnlessDisabled;
 
 /**
  * Counts one step of an actor's sequence. It increments the counter at +0x38 and sets flag bit 0x02 at
  * +0x40. When the counter reaches the value that +0x3C points to, it installs notifyEntryUnlessDisabled as the next
- * callback and, if D_03003E74 is set, calls sub_080031E8(0x28).
+ * callback and, if D_03003E74 is set, calls setCmdByte(0x28).
  */
 void actorCountStep(void *actor) {
     M2C_FIELD(actor, s32 *, 0x38) = (s32) (M2C_FIELD(actor, s32 *, 0x38) + 1);
@@ -30,7 +30,7 @@ void actorCountStep(void *actor) {
     if (M2C_FIELD(actor, s32 *, 0x38) == *M2C_FIELD(actor, s32 **, 0x3C)) {
         M2C_FIELD(actor, M2C_UNK **, 0x20) = &notifyEntryUnlessDisabled;
         if (*(u8 *)0x03003E74 != 0) {
-            sub_080031E8(0x28);
+            setCmdByte(0x28);
         }
     }
 }

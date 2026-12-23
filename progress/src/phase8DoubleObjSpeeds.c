@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
 void *findObjById(s32);                            /* extern */
 
 /**
- * Hook for the owner's phase 8: it sends cue 0x2B through sub_080031E8, then doubles the byte at +0x2C
+ * Hook for the owner's phase 8: it sends cue 0x2B through setCmdByte, then doubles the byte at +0x2C
  * on each of objects 0x72, 0x71 and 0x70 that exist. Installed by sub_08007744.
  */
 void phase8DoubleObjSpeeds(void *owner) {
@@ -29,7 +29,7 @@ void phase8DoubleObjSpeeds(void *owner) {
     void *objC;
 
     if (M2C_FIELD(owner, s32 *, 0x428) == 8) {
-        sub_080031E8(0x2B);
+        setCmdByte(0x2B);
         objA = findObjById(0x72);
         if (objA != NULL) {
             M2C_FIELD(objA, u8 *, 0x2C) = (u8) (M2C_FIELD(objA, u8 *, 0x2C) * 2);

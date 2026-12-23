@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK sub_08017B5C;
-extern M2C_UNK sub_08017B74;
+extern M2C_UNK objEnterSendState;
 
 typedef struct {
     char pad0[0x18];
@@ -42,7 +42,7 @@ void sub_08017B28(void *arg0) {
     void *temp_r1;
 
     if ((((Rec_sub_08017B28_arg0 *) arg0)->m2C) == 0) {
-        var_r0 = &sub_08017B74;
+        var_r0 = &objEnterSendState;
     } else {
         temp_r1 = (((Rec_sub_08017B28_arg0 *) arg0)->m18);
         lit0_ = 3;

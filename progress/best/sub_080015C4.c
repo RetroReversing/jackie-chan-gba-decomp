@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08001B50(s32);                          /* extern */
-M2C_UNK sub_08001E88();                             /* extern */
+M2C_UNK stageTeardown();                             /* extern */
 M2C_UNK blendQueueUpdate();                             /* extern */
 s32 sub_08003E1C();                                 /* extern */
 M2C_UNK objSpawnEntity(s32);                          /* extern */
@@ -34,12 +34,12 @@ s32 demoPlaybackStep(s32);                              /* extern */
 void sub_080154E8(s32);
 M2C_UNK sub_08015500();                             /* extern */
 s32 sub_08015524(s32);                              /* extern */
-M2C_UNK sub_08018CB8();                             /* extern */
+M2C_UNK flushPendingNumber();                             /* extern */
 M2C_UNK counterStart();               /* extern */
 M2C_UNK sub_0801A124();                             /* extern */
 M2C_UNK screenRunMenu();                             /* extern */
 M2C_UNK sub_0801B8B4(u16);                          /* extern */
-M2C_UNK sub_0801BA28();                             /* extern */
+M2C_UNK resetSceneState();                             /* extern */
 M2C_UNK sub_0801BAA0();                             /* extern */
 M2C_UNK sub_0801BE90(M2C_UNK, M2C_UNK);             /* extern */
 M2C_UNK sub_0801CCD6();                             /* extern */
@@ -135,7 +135,7 @@ char *__repair_addr;
     D_03003E88 = 0;
     D_03003C80 = 1;
     sub_08001B50(0);
-    do { sub_0801BA28(); } while (0);
+    do { resetSceneState(); } while (0);
     if (var_r7 != 0) {
         temp_r0 = sub_08015440();
         var_r10 = temp_r0;
@@ -199,7 +199,7 @@ char *__repair_addr;
         sub_0800A098(D_03003E08, 0x03003E30);
         objUpdateAll();
         sub_080092B0();
-        sub_08018CB8();
+        flushPendingNumber();
         sub_0801D60C(0x03003E30);
         sub_0801B8B4(D_03003E88);
         blendQueueUpdate();
@@ -250,7 +250,7 @@ __repair_addr = (char *)((void *)0x03003E30);
     f->mE |= 0xFFFF;
     f->m6 = 9; }
     sub_0801CCD6();
-    sub_08001E88();
+    stageTeardown();
     if (*flagp != 0) {
         var_r9 = 2;
         D_03003E10 = 3U;

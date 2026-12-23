@@ -10,7 +10,7 @@ extern u16 *curActorPtr;
 extern u32 gRelocBase;
 extern struct { u8 pad0[0xC]; Ent *t[1]; } gSpriteTable;
 extern u8 gSequenceStage;
-void sub_080031E8(u32);
+void setCmdByte(u32);
 static inline s32 InRange(u16 v, u16 lo, u16 hi) {
     s32 r = 0;
     if (v > lo && v < hi)
@@ -50,10 +50,10 @@ void actorUpdateTrackTarget(Obj *actor) {
     do {
     if (InRange(sprite->mE, winLo, winHi)) {
         if (gSequenceStage == 1) {
-            sub_080031E8(0x1E);
+            setCmdByte(0x1E);
             actor->m20 = actorStartAnimWait;
         } else {
-            sub_080031E8(0x1F);
+            setCmdByte(0x1F);
             actor->m20 = actorInitTrackAnim;
         }
     }

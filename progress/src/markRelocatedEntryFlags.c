@@ -7,7 +7,7 @@ extern u16 *D_03000A88;
  * Turns on the flag bit of the object reached through each of two relocatable entry slots (at
  * 0x03000A84 and 0x03000A88). Each slot stores a 16-bit offset that is added to the relocation base in
  * gRelocBase to find the entry record, and the record's object pointer is where the flag goes. Called
- * by sub_0801832C during setup.
+ * by resetRelocatedEntry during setup.
  */
 void markRelocatedEntryFlags(void) {
     u32 *a; u32 base; u16 **slot; Obj *objPtr; u16 *entryPtr; slot = &D_03000A84; a = &gRelocBase; entryPtr = *slot; base = *(u32 *)a; if (entryPtr) { entryPtr = (u16 *)(u32)*(volatile u16 *)entryPtr; entryPtr = (u16 *)((u32)entryPtr + base); } objPtr = ((Rec *)entryPtr)->obj; objPtr->flag = 1; entryPtr = D_03000A88; a = (u32 *)*a; if (entryPtr) { entryPtr = (u16 *)(u32)*(volatile u16 *)entryPtr; entryPtr = (u16 *)((u32)entryPtr + (u32)a); } objPtr = ((Rec *)entryPtr)->obj; do { objPtr->flag = 1; } while (0);

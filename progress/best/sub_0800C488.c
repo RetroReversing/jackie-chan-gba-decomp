@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800311C(u8);                           /* extern */
+M2C_UNK setEntryStepLevel(u8);                           /* extern */
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
@@ -48,7 +48,7 @@ void sub_0800C488(void *arg0) {
     }
     do { M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD8) = (u8) (1 | M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD8)); } while (0);
     M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD9) = (u8) (M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD9) - 1);
-    sub_0800311C(M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD9));
+    setEntryStepLevel(M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD9));
     temp_r1_3 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
     M2C_FIELD(temp_r1_3, s8 *, 8) = 0x16;
     M2C_FIELD(temp_r1_3, s8 *, 9) = 0;

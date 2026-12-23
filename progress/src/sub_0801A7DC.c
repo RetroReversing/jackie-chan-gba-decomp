@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0801A834;
+extern M2C_UNK objPickRandomCallback;
 
 typedef struct { unsigned char pad_0[8]; signed char field_8; signed char field_9; unsigned char pad_A[1]; signed char field_B; unsigned char field_C; } __repair_record_temp_r1;
 void sub_0801A7DC(void *arg0) {
@@ -33,5 +33,5 @@ void sub_0801A7DC(void *arg0) {
     ((__repair_record_temp_r1*)temp_r1)->field_B = 0;
     ((__repair_record_temp_r1*)temp_r1)->field_C = (u8) (0xF7 & ((__repair_record_temp_r1*)temp_r1)->field_C);
     M2C_FIELD(arg0, s8 *, 0x2B) = 0xA;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801A834;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objPickRandomCallback;
 }

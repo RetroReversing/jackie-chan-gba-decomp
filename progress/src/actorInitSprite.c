@@ -2,9 +2,9 @@ void sub_080173CC(void);
 void actorAnimCountdownTick(void);
 void sub_08017878(void);
 void sub_080178A8(void);
-void sub_080178AC(void);
+void actorSetSpriteDelay(void);
 void sub_080178E4(void);
-void sub_080031E8(s32);
+void setCmdByte(s32);
 void sub_08017F1C(void *, const void *);
 extern u8 D_083C5298[];
 
@@ -33,12 +33,12 @@ typedef struct {
 void actorInitSprite(Obj *actor) {
     actor->m34 = sub_08017878;
     actor->m38 = sub_080178A8;
-    actor->m3C = sub_080178AC;
+    actor->m3C = actorSetSpriteDelay;
     actor->m40 = sub_080178E4;
     sub_08017F1C(actor, D_083C5298);
     actor->m0_4 = 0;
     actor->m29 |= 4;
     actor->m90 = actorAnimCountdownTick;
     actor->m20 = sub_080173CC;
-    sub_080031E8(0x2C);
+    setCmdByte(0x2C);
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0801A8B8;
+extern M2C_UNK actorPickRandomFollowUp;
 
 typedef struct {
     char pad0[0x18];
@@ -44,5 +44,5 @@ void sub_0801A890(void *arg0) {
     (((Rec_sub_0801A890_temp_r2 *) temp_r2)->m9) = 0;
     (((Rec_sub_0801A890_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_0801A890_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_0801A890_temp_r2 *) temp_r2)->mC));
-    (((Rec_sub_0801A890_arg0 *) arg0)->m20) = &sub_0801A8B8;
+    (((Rec_sub_0801A890_arg0 *) arg0)->m20) = &actorPickRandomFollowUp;
 }

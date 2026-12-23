@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setActiveTableForKind(s32);                          /* extern */
-M2C_UNK sub_0801E364(s32, s32);                     /* extern */
+M2C_UNK timerSetChannel(s32, s32);                     /* extern */
 
 void sub_08003928(void) {
     setActiveTableForKind(4);
-    sub_0801E364(2, 0x08003569);
+    timerSetChannel(2, 0x08003569);
 }

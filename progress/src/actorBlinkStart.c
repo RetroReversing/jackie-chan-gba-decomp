@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
 extern M2C_UNK actorUpdateBlinkTimer;
 
 void actorBlinkStart(void *arg0) {
     if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
         M2C_FIELD(arg0, s16 *, 0x122) = 0x32;
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorUpdateBlinkTimer;
-        sub_080031E8(0x27);
+        setCmdByte(0x27);
     }
 }

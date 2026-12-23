@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08005644(void *, s32);                  /* extern */
+M2C_UNK actorSetEaseValue(void *, s32);                  /* extern */
 extern M2C_UNK sub_0800BD7C;
 
 void sub_08009E9C(void *arg0) {
     void *temp_r1;
     int temp;
 
-    sub_08005644(arg0, 0x64);
+    actorSetEaseValue(arg0, 0x64);
     temp = -9 & M2C_FIELD(arg0, u8 *, 0x28);
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) temp;
     do

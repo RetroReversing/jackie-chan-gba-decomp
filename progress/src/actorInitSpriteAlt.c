@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080031E8(s32);                          /* extern */
+M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
 extern M2C_UNK sub_08017A8C;
 extern M2C_UNK sub_08017B28;
@@ -37,5 +37,5 @@ void actorInitSpriteAlt(void *actor) {
     M2C_FIELD(actor, M2C_UNK **, 0x90) = &sub_08017B28;
     sub_08017F1C(actor, 0x083C52A8);
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_08017A8C;
-    sub_080031E8(0x2E);
+    setCmdByte(0x2E);
 }

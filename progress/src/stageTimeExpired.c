@@ -2,6 +2,11 @@
 struct __at_D_03003C90_14 { u8 pad[0x14]; s32 table[1]; };
 extern struct __at_D_03003C90_14 gSaveSnapshot;
 
+/**
+ * Returns -1 when the current intro stage's time limit has run out and 0 otherwise. The limit is read
+ * from the stage table in gSaveSnapshot at the current stage's index, and stages past 0xD return 0. It
+ * is called by advanceSequenceStage and runChoicePrompt.
+ */
 s32 stageTimeExpired(void) {
   if ((u32) (*(u8 *)0x03003E80) <= 0xDU)
   {

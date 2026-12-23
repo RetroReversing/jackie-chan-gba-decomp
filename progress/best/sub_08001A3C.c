@@ -20,7 +20,7 @@ M2C_UNK sceneSelectTable();                             /* extern */
 M2C_UNK objSpawnEntity(s32);                          /* extern */
 s32 sub_08009F78(u8, s32);                          /* extern */
 M2C_UNK sub_0800A1C8(s32, s32);                     /* extern */
-M2C_UNK sub_0800A590(s32, s32);                     /* extern */
+M2C_UNK forEachItemHandle(s32, s32);                     /* extern */
 M2C_UNK sub_08018CF0();                             /* extern */
 M2C_UNK sub_08018EB4();                             /* extern */
 M2C_UNK sub_08018F38(s32);                          /* extern */
@@ -78,7 +78,7 @@ void sub_08001A3C(u8 arg0) {
     if (D_03003E84 == 0) {
         objSpawnEntity(*(&spC + temp_r7));
     }
-    sub_0800A590(D_03003E08, 0x03003E30);
+    forEachItemHandle(D_03003E08, 0x03003E30);
     sub_0800A1C8(D_03003E08, 0x03003E30);
     memCopy((M2C_UNK *)0x03004FE0, 0x0802268C, 0x5C);
     sub_08018F38(4);

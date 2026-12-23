@@ -55,10 +55,10 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03000A80;
+extern u16 *gStepEntry;
 
 /**
- * Spawns the fixed sprite used by the stage, places it at a set position, and stores it in D_03000A80
+ * Spawns the fixed sprite used by the stage, places it at a set position, and stores it in gStepEntry
  * for later use. It sets the sprite's animation to 2, clears its timers, and adds flag 0x20, plus flag
  * 0x10 when D_03004FC0 is set.
  */
@@ -70,7 +70,7 @@ void spawnStaticSprite(void) {
     void *spriteRoot3;
 
     sprite = spriteCreateAt(0x13, 0x2B, 0xC);
-    D_03000A80 = sprite;
+    gStepEntry = sprite;
     spriteRec = resolve_entry((u16 **)&sprite, (u32 *)&gRelocBase);
     spriteRoot = (((Rec_sub_080027EC_var_r3 *) spriteRec)->m18);
     (((Rec_sub_080027EC_temp_r1 *) spriteRoot)->mC) = (u8) (0x20 | (((Rec_sub_080027EC_temp_r1 *) spriteRoot)->mC));
