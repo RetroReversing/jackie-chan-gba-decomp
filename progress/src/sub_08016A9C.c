@@ -1,0 +1,133 @@
+typedef struct Obj Obj;
+typedef void (*Func)(Obj *);
+typedef struct Handle Handle;
+struct Handle {
+    u8 pad0[8];
+    u8 f8;
+    u8 f9;
+    u8 fA;
+    u8 fB;
+    u8 fC;
+};
+struct Obj {
+    u8 pad0[4];
+    u8 b4;
+    u8 b5;
+    u8 pad6[0xE];
+    s32 kind;
+    Handle *handle;
+    u8 pad1C[0xD];
+    u8 b29_0:3;
+    u8 b29_3:1;
+    u8 b29_4:4;
+    u8 pad2A[0xA];
+    Func f34;
+    Func f38;
+    Func f3C;
+    Func f40;
+    u8 pad44[0x44];
+    Func f88;
+    Func f8C;
+    Func f90;
+    Func f94;
+};
+struct Res {
+    u8 pad0[0x48];
+    s32 f48;
+};
+
+Handle *sub_0801BDEC(s32, s32);
+struct Res *sub_080045C0(s32);
+void sub_080031E8(s32);
+void sub_08016D34(Obj *);
+void sub_08016D40(Obj *);
+void sub_08016D54(Obj *);
+void sub_08016D58(Obj *);
+void sub_08016D5C(Obj *);
+void sub_08016C80(Obj *);
+void sub_08011A68(Obj *);
+
+static inline void SetB9(Handle *h, u8 v) {
+    h->f9 = v;
+}
+
+static inline void SetHandle(Obj *o, s32 id) {
+    o->handle = sub_0801BDEC(id, 0x03004B20);
+}
+
+void sub_08016A9C(Obj *arg0) {
+    Obj *obj = arg0;
+    s16 anim;
+    Handle *h;
+    struct Res *res;
+
+    arg0->f34 = sub_08016D34;
+    arg0->f38 = sub_08016D40;
+    arg0->f3C = sub_08016D54;
+    arg0->f40 = sub_08016D58;
+    arg0->f88 = sub_08016D5C;
+    arg0->f8C = 0;
+    arg0->f90 = sub_08016C80;
+    arg0->f94 = sub_08011A68;
+    switch (arg0->kind) {
+    case 0x2E:
+        anim = 0x14;
+        obj->b29_3 = 0;
+        break;
+    case 0x51:
+        anim = 0x57;
+        obj->b29_3 = 0;
+        break;
+    case 0x47:
+        anim = 0x59;
+        obj->b29_3 = 1;
+        break;
+    case 0x38:
+        anim = 0x73;
+        obj->b29_3 = 0;
+        break;
+    case 0x52:
+        anim = 6;
+        obj->b29_3 = 0;
+        break;
+    case 0x49:
+        anim = 0x8A;
+        obj->b29_3 = 0;
+        break;
+    case 0x55:
+        anim = 0x27;
+        obj->b29_3 = 0;
+        obj->f90 = 0;
+        res = sub_080045C0(0x54);
+        if (res != 0 && res->f48 == 1) {
+            arg0->b4 = 1;
+            arg0->b5 = 0;
+        }
+        break;
+    case 0x54:
+        anim = 0;
+        obj->b29_3 = 0;
+        if (arg0->b4 == 0) {
+            sub_080031E8(0x2F);
+        }
+        break;
+    case 0x53:
+        anim = 0x48;
+        obj->b29_3 = 0;
+        if (arg0->b4 == 0) {
+            sub_080031E8(0x2F);
+        }
+        break;
+    default:
+        anim = 0;
+        obj->b29_3 = 0;
+        break;
+    }
+    SetHandle(arg0, anim);
+    h = arg0->handle;
+    h->f8 = arg0->b4;
+    h->f9 = 0;
+    h->fB = 0;
+    h->fC &= ~8;
+    SetB9(arg0->handle, arg0->b5);
+}
