@@ -666,15 +666,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c65dd2d172823e179c4e7bce1b50b45922459b271b41d5bf18902c4296865acd"
  },
  {
-  "function": "actorWanderTick",
-  "text": "Profile probe: this saved C scores 780 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338734.8214452,
-  "score_before": 1370,
-  "score_after": 780,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:67b820e33fa96500954a5060e6e12bd2ddb31b0d20b9e710dedc56b7ed0355de"
- },
- {
   "function": "swapActorBank",
   "text": "Profile probe: this saved C scores 5155 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 7415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -2321,14 +2312,6 @@
   "score_after": 945
  },
  {
-  "function": "actorWanderTick",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 780 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 1320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796347425.439233,
-  "score_before": 1320,
-  "score_after": 780
- },
- {
   "function": "actorJumpStep",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1215 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1505 under its own settings (the saved C: 930); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3020,14 +3003,6 @@
   "created_at": 1796372670.458836,
   "score_before": 50400,
   "score_after": 45645
- },
- {
-  "function": "actorWanderTick",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 780 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 1290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796373912.636437,
-  "score_before": 1290,
-  "score_after": 780
  },
  {
   "function": "actorAdvanceEase",
@@ -5309,15 +5284,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d085ecbd6c33a8c63da282bdcf351e78868f35e3eb0ff8af50b34ed6c293ceb"
  },
  {
-  "function": "actorWanderTick",
-  "text": "Library sweep (decomp-repair main): code_label_address:910,arm_untouched_param_argument:900 from 1110; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495212.2799811,
-  "score_before": 1370,
-  "score_after": 900,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:67b820e33fa96500954a5060e6e12bd2ddb31b0d20b9e710dedc56b7ed0355de"
- },
- {
   "function": "cameraUpdateClamped",
   "text": "Library sweep (decomp-repair main): ram_address_symbol_inline:950 from 1270; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -6827,15 +6793,6 @@
   "score_before": 2362,
   "score_after": 4112,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a73f1a7d67cbc677f32d0bb7d8fae5b6063de8ba8d8ed7447e6402772f4f5df6"
- },
- {
-  "function": "actorWanderTick",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 780 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284730.719629,
-  "score_before": 900,
-  "score_after": 780,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:67b820e33fa96500954a5060e6e12bd2ddb31b0d20b9e710dedc56b7ed0355de"
  },
  {
   "function": "sub_08014D84",
@@ -8850,5 +8807,48 @@
   "score_before": 2115,
   "score_after": 1510,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b7b699c8e94ac661a5869fb4111acc9c441dc253da49432709ccb1af07ad351c"
+ },
+ {
+  "function": "actorWanderTick",
+  "text": "Profile probe: this saved C scores 780 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338734.8214452,
+  "score_before": 1370,
+  "score_after": 780,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:67b820e33fa96500954a5060e6e12bd2ddb31b0d20b9e710dedc56b7ed0355de"
+ },
+ {
+  "function": "actorWanderTick",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 780 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 1320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796347425.439233,
+  "score_before": 1320,
+  "score_after": 780
+ },
+ {
+  "function": "actorWanderTick",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 780 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 1290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796373912.636437,
+  "score_before": 1290,
+  "score_after": 780
+ },
+ {
+  "function": "actorWanderTick",
+  "text": "Library sweep (decomp-repair main): code_label_address:910,arm_untouched_param_argument:900 from 1110; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495212.2799811,
+  "score_before": 1370,
+  "score_after": 900,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:67b820e33fa96500954a5060e6e12bd2ddb31b0d20b9e710dedc56b7ed0355de"
+ },
+ {
+  "function": "actorWanderTick",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 780 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284730.719629,
+  "score_before": 900,
+  "score_after": 780,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:67b820e33fa96500954a5060e6e12bd2ddb31b0d20b9e710dedc56b7ed0355de"
  }
 ]
