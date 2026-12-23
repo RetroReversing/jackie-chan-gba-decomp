@@ -2714,15 +2714,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6784237fe93f35b1a96536f4999f58560106b9ab95b3726902be4692eea3c018"
  },
  {
-  "function": "sub_08010EE0",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363679.718552,
-  "score_before": 1130,
-  "score_after": 1015,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efe6edd5574d99898fb61bc176340cb4fd7c145c255873b1c35aebdf9641991b"
- },
- {
   "function": "sub_0800D804",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -3348,15 +3339,6 @@
   "score_before": 2995,
   "score_after": 955,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a97cab7a6235142c51b75605ea60b6d0beea3272eb263cce398c8e1fbac70d70"
- },
- {
-  "function": "sub_08010EE0",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 960 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383603.756172,
-  "score_before": 1015,
-  "score_after": 960,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efe6edd5574d99898fb61bc176340cb4fd7c145c255873b1c35aebdf9641991b"
  },
  {
   "function": "sub_08009D3C",
@@ -4325,15 +4307,6 @@
   "score_before": 905,
   "score_after": 785,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:597f3de99aa3fbd754e5da7fb1c82a25f268416c3cf37e9e4e48995a151df6f3"
- },
- {
-  "function": "sub_08010EE0",
-  "text": "Library sweep (decomprepair 0.6.716): constant_store_local 955 -> 865; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796478394.236493,
-  "score_before": 960,
-  "score_after": 865,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efe6edd5574d99898fb61bc176340cb4fd7c145c255873b1c35aebdf9641991b"
  },
  {
   "function": "sub_08010630",
@@ -8044,5 +8017,32 @@
   "score_before": 890,
   "score_after": 2440,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e37579b115f303f31c011ecb57e76d63584a637e9a59a7040905544c6a9bfcee"
+ },
+ {
+  "function": "sub_08010EE0",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363679.718552,
+  "score_before": 1130,
+  "score_after": 1015,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efe6edd5574d99898fb61bc176340cb4fd7c145c255873b1c35aebdf9641991b"
+ },
+ {
+  "function": "sub_08010EE0",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 960 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383603.756172,
+  "score_before": 1015,
+  "score_after": 960,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efe6edd5574d99898fb61bc176340cb4fd7c145c255873b1c35aebdf9641991b"
+ },
+ {
+  "function": "sub_08010EE0",
+  "text": "Library sweep (decomprepair 0.6.716): constant_store_local 955 -> 865; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796478394.236493,
+  "score_before": 960,
+  "score_after": 865,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efe6edd5574d99898fb61bc176340cb4fd7c145c255873b1c35aebdf9641991b"
  }
 ]
