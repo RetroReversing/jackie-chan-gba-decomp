@@ -4439,15 +4439,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6226967cf7485eaeea899940f9f20a64e0fbce5b9ac0cdf33005b24e4ebfad10"
  },
  {
-  "function": "sub_08008C08",
-  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:1765,fixed_address_indexed_array:1760,fixed_address_indexed_array:1755 from 1870; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495303.2356951,
-  "score_before": 3040,
-  "score_after": 1755,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b60c774201a0e6ccc6dbd9459a9d2abd0a29efd17fe4fef6640879f4847d7a1b"
- },
- {
   "function": "sub_0801B6FC",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:2110,constant_store_local:1900 from 2320; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -8118,5 +8109,14 @@
   "score_before": 630,
   "score_after": 520,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fdddb2272ae6a5ada8a94f4e811c1d491acaccc71b1a15033cee928227a17fd3"
+ },
+ {
+  "function": "sub_08008C08",
+  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:1765,fixed_address_indexed_array:1760,fixed_address_indexed_array:1755 from 1870; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495303.2356951,
+  "score_before": 3040,
+  "score_after": 1755,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b60c774201a0e6ccc6dbd9459a9d2abd0a29efd17fe4fef6640879f4847d7a1b"
  }
 ]
