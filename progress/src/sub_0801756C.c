@@ -1,0 +1,45 @@
+typedef struct {
+    u8 pad0[8];
+    u8 m8;
+    u8 m9;
+    u8 padA;
+    u8 mB;
+    u8 mC;
+} Spr;
+
+typedef struct {
+    u8 pad0[0x18];
+    Spr *spr;
+    u8 pad1C[4];
+    void (*callback)(void);
+} Task;
+
+extern u8 D_083C5290[];
+extern u32 D_03000000;
+extern u8 D_03003C88;
+extern u16 *D_03003E1C;
+u8 sub_08004AC8(u16 *, u8);
+void sub_08017554(void);
+
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) { entry = (u16 *)(u32)*entry; if ((u32)entry & 0x10000) entry = 0; entry = (u16 *)((u32)entry + base); }
+    return entry;
+}
+
+static inline void SetAnim(Spr *spr, s32 n) {
+ spr->m8 = n;
+ spr->m9 = 0;
+ spr->mB = 0;
+ spr->mC &= 0xF7;
+}
+void sub_0801756C(Task *task) {
+    u16 *p = (u16 *)task;
+    p = resolve_entry(&D_03003E1C, &D_03000000);
+    SetAnim(task->spr, 5);
+    sub_08004AC8(p, D_083C5290[D_03003C88]);
+    task->callback = sub_08017554;
+}
