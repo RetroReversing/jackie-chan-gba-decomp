@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798056237.679053,
- "revision": 4917,
+ "saved_at": 1798056781.541946,
+ "revision": 4920,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1993,6 +1993,16 @@
    "timeout": 20,
    "function": "sub_0800D504",
    "vram": 134272260
+  },
+  "129444:134347172": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "sub_0801F9A4",
+   "vram": 134347172
   }
  },
  "instructions": "",
@@ -7422,8 +7432,8 @@
   },
   "sub_0801F9A4": {
    "vram": 134347172,
-   "best_score": 2005,
-   "best_by": ""
+   "matched_by": "manual-13ed080392b74a5d",
+   "readable": false
   },
   "objNoopCallbackTableEntry": {
    "vram": 134347308,
@@ -19749,6 +19759,12 @@
    "address": 134352240,
    "size": 2,
    "kind": "func"
+  },
+  {
+   "name": "__udivdi3",
+   "address": 134352716,
+   "size": 0,
+   "kind": "data"
   },
   {
    "name": "uDivide",

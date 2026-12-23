@@ -2730,15 +2730,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f5d653286df26923562b995a92a00aecbf71dd1f19bf915c095335e11142850"
  },
  {
-  "function": "sub_0801F9A4",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363674.52335,
-  "score_before": 4515,
-  "score_after": 2475,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
- },
- {
   "function": "createObjRecord",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -5303,15 +5294,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:217475a5de5ae48eb5960e7ea751a760045d2503ac2c514b9657bff04675ff78"
  },
  {
-  "function": "sub_0801F9A4",
-  "text": "Library sweep (decomp-repair main): statement_slide:2350 from 2390; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495316.018816,
-  "score_before": 2475,
-  "score_after": 2350,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
- },
- {
   "function": "sub_0801E57C",
   "text": "Library sweep (decomp-repair main): constant_operand_local:2362 from 2872; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -5526,15 +5508,6 @@
   "score_before": 3490,
   "score_after": 1650,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:df00b768559448d1cc9ed440be2adb9b600d12db2581a1c729eabf4dc198a305"
- },
- {
-  "function": "sub_0801F9A4",
-  "text": "Submitted a fixed_address_record_view child (work-RAM accesses as record members at the base the target loads); not hand-worked further.",
-  "by": "manual-9e7e8e3f96214ace",
-  "created_at": 1796501910.8776388,
-  "score_before": 2350,
-  "score_after": 2045,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
  },
  {
   "function": "startSpriteFade",
@@ -8868,5 +8841,32 @@
   "score_before": 1105,
   "score_after": 1105,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
+ },
+ {
+  "function": "sub_0801F9A4",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363674.52335,
+  "score_before": 4515,
+  "score_after": 2475,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
+ },
+ {
+  "function": "sub_0801F9A4",
+  "text": "Library sweep (decomp-repair main): statement_slide:2350 from 2390; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495316.018816,
+  "score_before": 2475,
+  "score_after": 2350,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
+ },
+ {
+  "function": "sub_0801F9A4",
+  "text": "Submitted a fixed_address_record_view child (work-RAM accesses as record members at the base the target loads); not hand-worked further.",
+  "by": "manual-9e7e8e3f96214ace",
+  "created_at": 1796501910.8776388,
+  "score_before": 2350,
+  "score_after": 2045,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
  }
 ]
