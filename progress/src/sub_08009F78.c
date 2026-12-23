@@ -1,0 +1,87 @@
+typedef struct MapInfo {
+    u8 pad0[0x16];
+    u16 width;
+    u8 pad18[2];
+    u16 height;
+} MapInfo;
+typedef struct Level {
+    u8 pad0[0xC];
+    MapInfo *maps[1];
+} Level;
+typedef struct Grid {
+    u16 width;
+    u16 height;
+    u8 pad4[4];
+    s32 level;
+} Grid;
+typedef struct LevelEntry {
+    u8 pad0[0x10];
+    u32 objOfs;
+    u32 nameOfs;
+} LevelEntry;
+typedef struct LevelTable {
+    u8 pad0[0xC];
+    u32 ofs[1];
+} LevelTable;
+extern void *sub_0801CE9C(s32);
+extern void sub_0801CF30(void *);
+extern void poolReset(void *);
+extern void sub_0800A3F0(void *);
+extern u8 *romEntryLookup(s32);
+extern u8 sub_0801DB90(void *);
+extern void sub_0801DBAC(void *, void *);
+extern void levelSpawnObjects(void *, void *, void *);
+extern void spatialGridBuild(void *);
+
+static inline void loadBlock(u32 *src, void *dst) {
+    if (sub_0801DB90(src)) {
+        sub_0801DBAC(src, dst);
+    } else {
+        vu32 *dma = (vu32 *)0x040000D4;
+        dma[0] = (u32)(src + 1);
+        dma[1] = (u32)dst;
+        dma[2] = (*src >> 2) | 0x84000000;
+        dma[2];
+    }
+}
+
+static inline LevelEntry *getEntry(u8 *base, u8 id) {
+    return (LevelEntry *)(base + ((LevelTable *)base)->ofs[id]);
+}
+
+static inline u32 *getObjData(u8 *base, u8 id) {
+    return (u32 *)(base + getEntry(base, id)->objOfs);
+}
+
+static inline u32 *getData(u8 *base, u32 ofs) {
+    if (ofs == 0)
+        return 0;
+    return (u32 *)(base + ofs);
+}
+
+void *sub_08009F78(u8 id, Level *level) {
+    Grid *grid = sub_0801CE9C(0x2214);
+    u8 *objs;
+    void *names;
+    u32 *data;
+    u8 *base;
+
+    poolReset(grid);
+    objs = sub_0801CE9C(0xA00);
+    names = sub_0801CE9C(0x100);
+    sub_0800A3F0(names);
+    base = romEntryLookup(0x1B);
+    data = getData(base, getEntry(base, id)->nameOfs);
+    if (data) {
+        loadBlock(data, objs + 0x200);
+        data = getObjData(romEntryLookup(0x1B), id);
+        loadBlock(data, objs);
+        levelSpawnObjects(objs, grid, names);
+    }
+    spatialGridBuild(grid);
+    grid->width = level->maps[grid->level]->width >> 5;
+    grid->height = level->maps[grid->level]->height >> 5;
+    sub_0801CF30(names);
+    sub_0801CF30(objs);
+    return grid;
+}
