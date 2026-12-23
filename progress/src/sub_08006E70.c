@@ -28,6 +28,7 @@ extern s8 D_03000B50;
 extern u16 D_03000B52;
 extern u16 D_03000B54;
 
+static inline void set(void *o, s32 s, s32 *f) { D_03000B4C = s; (*(s32 **)((s8 *)o + 0x24)) = f; }
 void sub_08006E70(void *arg0) {
     s32 temp;
     void *temp_r0;
@@ -53,7 +54,7 @@ void sub_08006E70(void *arg0) {
     *(volatile u16 *)0x04000050 |= 1;
     sub_08004258(0x95);
     D_03000B48 = &sub_08007A98;
-    D_03000B4C = 2;
-    (*(s32 **)((s8 *)arg0 + 0x24)) = &sub_08007A1C;
+    set(arg0, 2, &sub_08007A1C);
     (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_0800727C;
 }
+
