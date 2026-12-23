@@ -3476,15 +3476,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
  },
  {
-  "function": "sub_08015440",
-  "text": "Screening sweep: submitted a repair-family candidate (constant_store_local), score 835 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383592.424834,
-  "score_before": 1220,
-  "score_after": 835,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5e0382e7f3f84eafcb4deba032dece3b4015eea14e9974355baca481f55eca49"
- },
- {
   "function": "sub_08015B94",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 845 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -6745,14 +6736,6 @@
   "score_after": 745
  },
  {
-  "function": "sub_08015440",
-  "text": "Profile probe: this saved C scores 640 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1797285537.85657,
-  "score_before": 790,
-  "score_after": 640
- },
- {
   "function": "sub_080051B8",
   "text": "Profile probe: this saved C scores 1485 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -8028,5 +8011,22 @@
   "score_before": 845,
   "score_after": 705,
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:70eeb973eefc9f798aa2c4b2262327bb04c7baa84df3f0cccc02dcda16023718"
+ },
+ {
+  "function": "sub_08015440",
+  "text": "Screening sweep: submitted a repair-family candidate (constant_store_local), score 835 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383592.424834,
+  "score_before": 1220,
+  "score_after": 835,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5e0382e7f3f84eafcb4deba032dece3b4015eea14e9974355baca481f55eca49"
+ },
+ {
+  "function": "sub_08015440",
+  "text": "Profile probe: this saved C scores 640 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797285537.85657,
+  "score_before": 790,
+  "score_after": 640
  }
 ]
