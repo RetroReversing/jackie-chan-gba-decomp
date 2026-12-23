@@ -22,6 +22,21 @@ extern u8 D_03000A95;
 
 extern u8 D_08022320[];
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) entry = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
+
+extern u16 *D_03000A54;
+
 void sub_08002088(void) {
     u8 __repair_narrow_0;
     s16 temp_r0;
@@ -30,10 +45,9 @@ void sub_08002088(void) {
     u8 temp_r3;
     u8 temp;
 
-    do { temp = D_03000A94; } while (0);
-    temp_r3 = temp;
-    temp_r0 = D_03000A95 - temp_r3;
-    temp_r2 = temp_r0;
+    temp_r0 = D_03000A95 - D_03000A94;
+    temp_r3 = D_03000A94;
+    do { temp_r2 = temp_r0;
     if (temp_r2 != 0) {
         if ((u32) (u16) (temp_r2 + 0xF) > 0x1EU) {
             if ((s32) temp_r2 > 0) {
@@ -48,11 +62,8 @@ void sub_08002088(void) {
         } else {
             D_03000A94 = (temp_r3 + 1);
         }
-        var_r2 = *(u16 **)0x03000A54;
-        if (var_r2 != NULL) {
-            var_r2 = *var_r2 + D_03000000;
-        }
+        var_r2 = resolve_entry((u16 **)&(D_03000A54), (u32 *)&D_03000000);
         __repair_narrow_0 = (u8) D_08022320[D_03000A94];
         M2C_FIELD(M2C_FIELD(var_r2, M2C_UNK **, 0x18), u8 *, 9) = __repair_narrow_0;
-    }
+    } } while (0);
 }
