@@ -42,6 +42,7 @@ typedef struct {
 } Rec_sub_08010AAC_temp_r1;
 
 void sub_08010AAC(void *arg0_in_in) {
+    s32 lit0_;
   void * arg0_in;
     s32 opk2_;
     s32 opk1_;
@@ -52,16 +53,16 @@ void sub_08010AAC(void *arg0_in_in) {
   arg0_in = arg0_in_in;
   do { arg0_in_in = 0; } while (0);
   arg0 = arg0_in;
-  arg0_in = 0;
 
     { void *m = arg0;
-    (((Rec_sub_08010AAC_arg0 *) m)->m28) = (u8) (1 | (((Rec_sub_08010AAC_arg0 *) m)->m28));
+    ((struct { u8 f_:1; u8 hi_:7; } *) &(((Rec_sub_08010AAC_arg0 *) m)->m28))->f_ = 1;
     temp_r1 = (((Rec_sub_08010AAC_arg0 *) m)->m18);
-    (((Rec_sub_08010AAC_temp_r1 *) temp_r1)->m8) = 0xC;
+    lit0_ = 0xC;
+    (((Rec_sub_08010AAC_temp_r1 *) temp_r1)->m8) = lit0_;
     (((Rec_sub_08010AAC_temp_r1 *) temp_r1)->m9) = 0;
     (((Rec_sub_08010AAC_temp_r1 *) temp_r1)->mB) = 0;
     (((Rec_sub_08010AAC_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08010AAC_temp_r1 *) temp_r1)->mC));
-    if (opk2_ = 1, opk2_ &= M2C_FIELD((((Rec_sub_08010AAC_arg0 *) m)->m18), u8 *, 0xC)) {
+    if (((Rec_sub_08010AAC_temp_r1 *) (((Rec_sub_08010AAC_arg0 *) m)->m18))->mC & 1) {
         (((Rec_sub_08010AAC_arg0 *) m)->m28) = (opk1_ = 8, opk1_ |= (((Rec_sub_08010AAC_arg0 *) m)->m28));
     } else {
       u8 var_r0_2;
