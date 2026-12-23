@@ -603,15 +603,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8ae57172f21cd32ccb6cb6021aa7086dae50b50836abe507e95b527a04958b9a"
  },
  {
-  "function": "sub_08010388",
-  "text": "Profile probe: this saved C scores 3035 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 8075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338734.825335,
-  "score_before": 8075,
-  "score_after": 3035,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f06a2103ae9a10d16aada4f8b893235eb1d5e8eabbf067e2620a2a3edc1c94e2"
- },
- {
   "function": "objAssignSpritePriorities",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6297 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 7033 under its own settings (the saved C: 6818); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8868,5 +8859,22 @@
   "score_before": 5140,
   "score_after": 2430,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:21a7dc094745c3614454c8fca5d65215e20d71a11df3037e6aca52bdb52abddb"
+ },
+ {
+  "function": "sub_08010388",
+  "text": "Profile probe: this saved C scores 3035 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 8075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338734.825335,
+  "score_before": 8075,
+  "score_after": 3035,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f06a2103ae9a10d16aada4f8b893235eb1d5e8eabbf067e2620a2a3edc1c94e2"
+ },
+ {
+  "function": "sub_08010388",
+  "text": "Matches (score 0 with fast_judge): the resolve written in the function: Obj *other; u32 base; u16 **anchor=&obj->handle; u32 *bank=&gRelocBase; other=(Obj*)*anchor; do{base=*bank;}while(0); if(other){other=(Obj*)(u32)*(u16*)other; if((u32)other&0x10000) other=0; other=(Obj*)((u8*)other+base);} ; flags at 0x28 are u32 bit-fields (b3, b5); self=obj copy used for most accesses; SetAnim(anim,id) static inline.",
+  "by": "manual-b5b1eec679db4a32",
+  "created_at": 1798061518.379111,
+  "score_before": 1700,
+  "score_after": 1700
  }
 ]
