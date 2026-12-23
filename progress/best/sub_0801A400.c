@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 u8 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
-extern M2C_UNK sub_0801A55C;
+extern M2C_UNK actorBeginHoldState;
 extern M2C_UNK sub_0801A79C;
 extern M2C_UNK sub_0801A7DC;
-extern M2C_UNK sub_0801AAA0;
+extern M2C_UNK actorStartStateSeven;
 
 void sub_0801A400(void *arg0) {
     s32 temp_r0;
@@ -58,12 +58,12 @@ void sub_0801A400(void *arg0) {
         s32 temp_r0_a1;
         temp_r0_a1 = randModulo(randNext(arg0), 4);
         if ((temp_r0_a1 == 0) && ((actorCompareTarget(arg0, var_r5, 0x46, 5, temp_r0_a1, temp_r0_a1) << 0x18) == 0)) {
-            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801AAA0;
+            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorStartStateSeven;
             return;
         }
     }
     if ((M2C_FIELD(arg0, s32 *, 0x44) != 0) && ((actorCompareTarget(arg0, var_r5, 2, 4, 0x3C, 0) << 0x18) == 0)) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801A55C;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorBeginHoldState;
         return;
     }
     temp_r2 = actorCompareTarget(arg0, var_r5, 0x1E, 4, 0, 0);

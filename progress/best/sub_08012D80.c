@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
 s32 sub_080149D8(void *);                       /* extern */
-s32 sub_08014B34(void *, s32 *);            /* extern */
+s32 actorStartAnimByOrder(void *, s32 *);            /* extern */
 extern s32 objPickIdleAction;
 extern s32 objFinishTimedAnim;
 
@@ -202,7 +202,7 @@ block_29:
     (((Rec_sub_08012D80_arg0 *) arg0)->m68) = 0U;
     (((Rec_sub_08012D80_arg0 *) arg0)->m6C) = 0;
     (((Rec_sub_08012D80_arg0 *) arg0)->m70) = 0U;
-    sub_08014B34(arg0, &objPickIdleAction);
+    actorStartAnimByOrder(arg0, &objPickIdleAction);
     return;
 repair_exit:
     if (!(opk1_ = 1, opk1_ &= (((Rec_sub_08012D80_arg0 *) arg0)->m58))) {

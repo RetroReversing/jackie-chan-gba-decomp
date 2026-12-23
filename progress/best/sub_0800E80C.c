@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_08004258(s32);                             /* extern */
+u16 *objSpawnEntity(s32);                             /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
-M2C_UNK sub_08004980();                             /* extern */
+M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
 typedef struct {
@@ -56,7 +56,7 @@ typedef struct {
 } Rec_sub_0800E80C_temp_r1_7;
 
 extern u8 gRelocBase;
-extern u16 gFlagSetMask;
+extern u16 gKeysPressed;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -92,7 +92,7 @@ void sub_0800E80C(void) {
     void *temp_r1_5;
     void *temp_r1_7;
 
-    var_r5 = sub_08004258(0xE);
+    var_r5 = objSpawnEntity(0xE);
     if (var_r5 != NULL) {
         var_r5 = *var_r5 + gRelocBase;
     }
@@ -105,7 +105,7 @@ void sub_0800E80C(void) {
     (((Rec_sub_0800E80C_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_0800E80C_temp_r1 *) temp_r1)->mC));
     var_r4 = 0;
     do {
-        var_r0 = sub_08004258(0xE);
+        var_r0 = objSpawnEntity(0xE);
         var_r0 = resolve_entry((u16 **)&var_r0, (u32 *)&gRelocBase);
         temp_r1_6 = &(&sp0[0])[var_r4];
         *temp_r1_6 = var_r0;
@@ -118,18 +118,18 @@ void sub_0800E80C(void) {
     for (;;) {
         M2C_FIELD((((Rec_sub_0800E80C_var_r5 *) var_r5)->m18), s16 *, 0xE) = (s16) ((0xD * var_r4_2) + 0x6E);
         sub_080048A4(1);
-        sub_08004980();
+        keyPollInput();
         objUpdateAll();
         sub_0801BE90(0x03004B20, 0);
 
-        if (((1 & (gFlagSetMask)) || (8 & (gFlagSetMask))) && (var_r4_2 == 2)) {
+        if (((1 & (gKeysPressed)) || (8 & (gKeysPressed))) && (var_r4_2 == 2)) {
             temp_r0 = (((Rec_sub_0800E80C_var_r5 *) var_r5)->m18);
             (((Rec_sub_0800E80C_temp_r0 *) temp_r0)->mC) = (u8) (0x10 | (((Rec_sub_0800E80C_temp_r0 *) temp_r0)->mC));
             sub_080048A4(1);
             objUpdateAll();
             sub_0801BE90(0x03004B20, 0);
         } else {
-            temp_r1_3 = gFlagSetMask;
+            temp_r1_3 = gKeysPressed;
             if ((1 & temp_r1_3) || (8 & temp_r1_3)) {
                 if (var_r4_2 <= 1U) {
                     var_r0_2 = var_r4_2 + 1;

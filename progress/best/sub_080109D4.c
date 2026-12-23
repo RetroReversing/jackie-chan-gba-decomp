@@ -22,7 +22,7 @@ M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_08011718;
 extern M2C_UNK sub_08011750;
-extern M2C_UNK sub_080119C4;
+extern M2C_UNK actorInitLinkedSprite;
 
 void sub_080109D4(void *arg0) {
     s32 opk0_;
@@ -59,7 +59,7 @@ __repair_addr = (char *)((void *)0x03004FF8);
     }
     if (M2C_FIELD(arg0, u8 *, 0x2C) == 0) {
         M2C_FIELD(arg0, u8 *, 0x29) = (u8) (opk0_ = -9, opk0_ &= M2C_FIELD(arg0, u8 *, 0x29));
-        M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_080119C4;
+        M2C_FIELD(arg0, M2C_UNK **, 0x24) = &actorInitLinkedSprite;
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
         return;

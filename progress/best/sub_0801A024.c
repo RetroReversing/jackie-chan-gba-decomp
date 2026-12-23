@@ -21,12 +21,12 @@ M2C_UNK sub_08000A00(M2C_UNK *);                    /* extern */
 M2C_UNK sub_08000A64(s32);                          /* extern */
 s32 sub_08000CB8();                                 /* extern */
 M2C_UNK sceneSelectTable();                             /* extern */
-M2C_UNK sub_08004258(s32);                          /* extern */
+M2C_UNK objSpawnEntity(s32);                          /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_08004594();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
-M2C_UNK sub_08004980();                             /* extern */
-M2C_UNK sub_08018F64(s32, s32);                     /* extern */
+M2C_UNK keyPollInput();                             /* extern */
+M2C_UNK counterStart(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCD6();                      /* extern */
 M2C_UNK sub_0801CFE0(M2C_UNK, s32, s32, s32);       /* extern */
 M2C_UNK sub_0801D044(s32);                          /* extern */
@@ -58,7 +58,7 @@ char *__repair_addr;
     (((struct FixedRec_03003E30 *)0x03003E30)->m2) = 0;
     sub_0801CFE0(0x03003E30, 0x03004AE0, 0x1B, 0xF);
     sceneSelectTable();
-    sub_08004258(0x96);
+    objSpawnEntity(0x96);
     sub_0800099C();
     sub_08000A00(&sub_080009B0);
     held0_ = 0xFFFFU;
@@ -84,7 +84,7 @@ __repair_addr = (char *)((void *)0x03004AE0);
     sub_0801CCD6(0x03004AE0);
     loop_0: {
         sub_080048A4(1);
-        sub_08004980();
+        keyPollInput();
         
         if ((0xC & (*(u16 *)0x03004FD0)) || (1 & (*(u16 *)0x03004FD0)) || (2 & (*(u16 *)0x03004FD0))) {
             var_r4 = 0;
@@ -95,7 +95,7 @@ __repair_addr = (char *)((void *)0x03004AE0);
             var_r4 = 0;
         }
     } if (var_r4 == 0) {
-    sub_08018F64(7, 0);
+    counterStart(7, 0);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = held1_;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held1_;

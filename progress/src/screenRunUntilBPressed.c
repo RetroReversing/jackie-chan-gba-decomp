@@ -21,7 +21,7 @@ M2C_UNK updateEntryFlags(M2C_UNK *, s32);               /* extern */
 M2C_UNK objClearUnkeptFlags(M2C_UNK *);                    /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
-M2C_UNK sub_08004980();                             /* extern */
+M2C_UNK keyPollInput();                             /* extern */
 s32 sub_0801AC04(s32, s32, s32, s32);               /* extern */
 M2C_UNK sub_0801AD20();                             /* extern */
 M2C_UNK sub_0801BB0C(s32, s32, s32, s32);           /* extern */
@@ -33,14 +33,14 @@ extern M2C_UNK sub_0801B6F0;
 
 extern s32 D_03003154;
 extern u8 D_03003158;
-extern u16 gFlagSetMask;
+extern u16 gKeysPressed;
 
 extern s32 D_03002C68[];
 
 /**
  * Runs a screen until the B button is pressed. It sets up the screen state for
  * entryId, keeps running the per-frame steps while bit 1 of the input word
- * gFlagSetMask is clear, then tears the screen down and frees its flag buffer.
+ * gKeysPressed is clear, then tears the screen down and frees its flag buffer.
  */
 void screenRunUntilBPressed(s32 entryId) {
     u8 flagBuf[0x100];
@@ -54,10 +54,10 @@ void screenRunUntilBPressed(s32 entryId) {
     D_03003158 += 1;
     do {
         sub_080048A4(1);
-        sub_08004980();
+        keyPollInput();
         objUpdateAll();
         sub_0801BE90(0x03003160, 0x03003E30);
-    } while (!(2 & gFlagSetMask));
+    } while (!(2 & gKeysPressed));
     sub_0801AD20();
     sub_080035BC(0x03004B20);
     sub_0801BB7C(0x03003160);

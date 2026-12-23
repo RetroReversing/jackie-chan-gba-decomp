@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801E2FC(s32);                          /* extern */
+M2C_UNK setActiveTableForKind(s32);                          /* extern */
 M2C_UNK sub_0801E364(s32, s32);                     /* extern */
 
 void sub_08003928(void) {
-    sub_0801E2FC(4);
+    setActiveTableForKind(4);
     sub_0801E364(2, 0x08003569);
 }

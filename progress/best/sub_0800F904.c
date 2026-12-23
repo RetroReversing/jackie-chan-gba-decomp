@@ -22,7 +22,7 @@ s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
 M2C_UNK sub_080117D0(void *);                       /* extern */
 extern M2C_UNK sub_08010234;
 extern M2C_UNK sub_080110A8;
-extern M2C_UNK sub_080118E0;
+extern M2C_UNK wanderFinishCallback;
 
 typedef struct {
     char pad0[0x18];
@@ -181,7 +181,7 @@ block_59:
         return;
             }
         }
-        var_r0_2 = &sub_080118E0;
+        var_r0_2 = &wanderFinishCallback;
         goto block_61;
     }
     if ((1 & var_r2) && !((((Rec_sub_0800F904_arg0 *) arg0)->m58) & 0x808))

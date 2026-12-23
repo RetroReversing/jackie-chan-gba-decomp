@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK actorUpdateFacing(void *);                       /* extern */
 extern M2C_UNK sub_08018854;
-extern M2C_UNK sub_0801887C;
+extern M2C_UNK actorBeginResetPhase;
 
 void sub_080187F0(void *arg0) {
     s32 lit0_;
@@ -30,7 +30,7 @@ void sub_080187F0(void *arg0) {
 
     }
     if (M2C_FIELD(arg0, u8 *, 0x2C) == 0) {
-        var_r0 = (&sub_0801887C);
+        var_r0 = (&actorBeginResetPhase);
     } else {
         lit0_ = 5;
         actorUpdateFacing(arg0);

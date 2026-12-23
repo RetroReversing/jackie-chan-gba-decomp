@@ -23,7 +23,7 @@ s32 sub_08009ADC(void *);                           /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_08012B5C;
-extern M2C_UNK sub_08014A9C;
+extern M2C_UNK actorBeginTargetState;
 extern M2C_UNK sub_08014B08;
 
 typedef struct {
@@ -127,7 +127,7 @@ void sub_080129CC(void *arg0) {
         if ((((Rec_sub_080129CC_var_r7 *) var_r7)->mE0) != 0) {
             var_r0_2 = &sub_08014B08;
         } else {
-            var_r0_2 = &sub_08014A9C;
+            var_r0_2 = &actorBeginTargetState;
         }
         goto block_28;
     }

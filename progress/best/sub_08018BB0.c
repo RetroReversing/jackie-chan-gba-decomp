@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_08004258(s32);                             /* extern */
+u16 *objSpawnEntity(s32);                             /* extern */
 M2C_UNK memFill(M2C_UNK *, s32, s32);          /* extern */
 
 void sub_08018BB0(void *arg0, u32 arg1) {
@@ -60,7 +60,7 @@ void sub_08018BB0(void *arg0, u32 arg1) {
     if (var_r5 <= 3U) {
         do {
             held0_ = 0U;
-            var_r2 = sub_08004258(0x1B);
+            var_r2 = objSpawnEntity(0x1B);
             if (var_r2 != NULL) {
                 var_r2 = *var_r2 + *(s32 *)0x03000000;
             }

@@ -1,13 +1,13 @@
 typedef struct Obj { u8 pad0[0x18]; void *m18; u8 pad1C[4]; void (*m20)(struct Obj *); void (*m24)(struct Obj *); u8 pad28[0x34]; u32 x; u32 y; u32 z; } Obj;
 extern u16 *curActorPtr;
 extern u32 gRelocBase;
-extern u16 *D_0300503C;
-extern u16 *D_03005044;
+extern u16 *gSideSpriteLeft;
+extern u16 *gSideSpriteRight;
 u16 *spawnSpriteAt(s32, u16, u16, u16);
 void sub_0800BF74(void *);
 void sub_080031E8(s8);
 void sub_080072C4(void *);
-void sub_080072EC(void *);
+void actorDestroySideSprites(void *);
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -26,11 +26,11 @@ void sub_08007334(Obj *self) {
     x = (o->x << 8) >> 16;
     y = (o->y << 8) >> 16;
     z = (o->z << 8) >> 16;
-    D_0300503C = spawnSpriteAt(0x48, x - 0x28, y, z);
+    gSideSpriteLeft = spawnSpriteAt(0x48, x - 0x28, y, z);
     x += 0x28;
-    D_03005044 = spawnSpriteAt(0x44, x, y, z);
+    gSideSpriteRight = spawnSpriteAt(0x44, x, y, z);
     sub_0800BF74(o);
     sub_080031E8(0);
-    self->m24 = (void (*)(Obj *))sub_080072EC;
+    self->m24 = (void (*)(Obj *))actorDestroySideSprites;
     self->m20 = (void (*)(Obj *))sub_080072C4;
 }

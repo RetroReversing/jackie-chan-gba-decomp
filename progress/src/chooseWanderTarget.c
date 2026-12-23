@@ -5,7 +5,7 @@ typedef struct { u16 m0; u16 m2; u16 m4; u16 m6; } Range;
 u32 randNext(void);
 u32 randModulo(u32, u32);
 void sub_0800FBD0(Obj *, u32, u32);
-void sub_080116FC(Obj *);
+void actorLinkedAnimGate(Obj *);
 extern Range D_030053A0;
 extern Range wanderRange;
 
@@ -27,7 +27,7 @@ static inline void set_anim(Spr *s, u8 v) {
 }
 
 /**
- * Chooses where a wandering object goes next. Most of the time (when a 0-255 roll is at most 0x31 and the object's counter is 9 or less) it picks a random point in the first wander area and moves there. Otherwise it switches to animation 0xE, picks a point in the second area and stores it as the target, with sub_080116FC as the follow-up callback.
+ * Chooses where a wandering object goes next. Most of the time (when a 0-255 roll is at most 0x31 and the object's counter is 9 or less) it picks a random point in the first wander area and moves there. Otherwise it switches to animation 0xE, picks a point in the second area and stores it as the target, with actorLinkedAnimGate as the follow-up callback.
  */
 void chooseWanderTarget(Obj *o) {
     u32 targetX, targetY;
@@ -43,7 +43,7 @@ void chooseWanderTarget(Obj *o) {
         u32 y2 = RandRange(wanderRange.m4, wanderRange.m6);
         o->m44 = x2;
         o->m48 = y2;
-        o->m20 = sub_080116FC;
+        o->m20 = actorLinkedAnimGate;
         }
     }
 }

@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0801A6C8;
+extern M2C_UNK actorWaitInit;
 
 void actorWaitForTimer(void *arg0) {
     if (M2C_FIELD(arg0, u16 *, 0x122) == 0) {
         M2C_FIELD(arg0, u8 *, 0x28) = (u8) (0x80 | M2C_FIELD(arg0, u8 *, 0x28));
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801A6C8;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorWaitInit;
     }
 }

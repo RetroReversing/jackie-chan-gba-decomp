@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
-M2C_UNK sub_08018F64(s32, M2C_UNK *);               /* extern */
-extern M2C_UNK sub_08014F68;
-extern M2C_UNK sub_080150F4;
+M2C_UNK counterStart(s32, M2C_UNK *);               /* extern */
+extern M2C_UNK actorBeginTrackState;
+extern M2C_UNK actorDispatchInit;
 extern M2C_UNK sub_080152E4;
 extern M2C_UNK sub_08015304;
 extern M2C_UNK sub_08015308;
@@ -36,10 +36,10 @@ void objInitHandlers(void *obj) {
     M2C_FIELD(obj, M2C_UNK **, 0x38) = &sub_080152E4;
     M2C_FIELD(obj, M2C_UNK **, 0x3C) = &sub_08015304;
     M2C_FIELD(obj, M2C_UNK **, 0x40) = &sub_08015308;
-    M2C_FIELD(obj, M2C_UNK **, 0x90) = &sub_080150F4;
+    M2C_FIELD(obj, M2C_UNK **, 0x90) = &actorDispatchInit;
     sub_08017F1C(obj, 0x083C526C);
-    sub_08018F64(7, &sub_0801530C);
+    counterStart(7, &sub_0801530C);
     flags = -0x11 & M2C_FIELD(obj, u8 *, 0);
     M2C_FIELD(obj, u8 *, 0) = (u8) flags;
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_08014F68;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorBeginTrackState;
 }

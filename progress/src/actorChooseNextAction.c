@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
-M2C_UNK sub_08009A64(void *);                       /* extern */
+M2C_UNK actorSetFacingFromTarget(void *);                       /* extern */
 M2C_UNK actorStartGoal(void *, s32, s32);             /* extern */
 M2C_UNK sub_080164BC(void *);                       /* extern */
 extern M2C_UNK objUpdateWander;
@@ -44,7 +44,7 @@ void actorChooseNextAction(void *actor) {
     M2C_FIELD(actor, s32 *, 0x68) = 0;
     M2C_FIELD(actor, s32 *, 0x6C) = 0;
     M2C_FIELD(actor, s32 *, 0x70) = 0;
-    sub_08009A64(actor);
+    actorSetFacingFromTarget(actor);
     roll = randModulo(randNext(), 0xFF);
     if (roll <= 0) {
         randX = randModulo(randNext(), 0xE0) + 0xD0;

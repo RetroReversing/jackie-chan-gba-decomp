@@ -1,10 +1,10 @@
 typedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; u8 padD; u16 mE; u8 pad10[2]; u16 m12; } Spr;
 typedef struct Obj Obj;
 struct Obj { u8 pad0[0x18]; Spr *m18; };
-u16 *sub_08004258(s32);
+u16 *objSpawnEntity(s32);
 void objUpdateAll(void);
 void sub_080048A4(s32);
-void sub_08004980(void);
+void keyPollInput(void);
 void sub_0800E80C(void);
 void captureSaveSnapshot(void);
 void sub_0800ECC4(void);
@@ -12,7 +12,7 @@ s32 stageTimeExpired(void);
 void sub_0801BE90(void *, s32);
 extern u32 gRelocBase;
 extern u8 D_03004B20;
-extern u16 gFlagSetMask;
+extern u16 gKeysPressed;
 extern u8 gSequenceStage;
 extern s32 gSequenceJumpPending;
 
@@ -25,7 +25,7 @@ static inline void set_anim(Spr *s, u8 v) {
 
 static inline void tick(void) {
     sub_080048A4(1);
-    sub_08004980();
+    keyPollInput();
     objUpdateAll();
     sub_0801BE90(&D_03004B20, 0);
 }
@@ -42,7 +42,7 @@ void runChoicePrompt(void) {
     s32 confirmed;
     s32 stillHeld;
 
-    promptObj = (Obj *)sub_08004258(0xD);
+    promptObj = (Obj *)objSpawnEntity(0xD);
     { u32 *baseSlot; u16 *ref; u32 slotBase; if ((u16)(u32)promptObj & 0x10000) promptObj = 0; baseSlot = &gRelocBase; ref = (u16 *)promptObj; do { slotBase = *baseSlot; } while (0); if (ref) { ref = (u16 *)(u32)*ref; if ((u16)(u32)ref & 0x10000) ref = 0; ref = (u16 *)((u32)ref + slotBase); } promptObj = (Obj *)ref; }
     promptObj->m18->mE = 0x28;
     promptObj->m18->m12 = 0x69;
@@ -53,7 +53,7 @@ void runChoicePrompt(void) {
         stillHeld = -1;
         do {
             tick();
-            if ((gFlagSetMask & 1) || (gFlagSetMask & 8))
+            if ((gKeysPressed & 1) || (gKeysPressed & 8))
                 stillHeld = 0;
         } while (stillHeld);
         set_anim(promptObj->m18, 0);
@@ -66,8 +66,8 @@ void runChoicePrompt(void) {
         return;
     choice = 0;
     confirmed = 0;
-    optionA = (Obj *)sub_08004258(0xD);
-    optionB = (Obj *)sub_08004258(0xD);
+    optionA = (Obj *)objSpawnEntity(0xD);
+    optionB = (Obj *)objSpawnEntity(0xD);
     objBase = gRelocBase;
     if (optionA) { optionA = (Obj *)(u32)*(u16 *)optionA; if ((u16)(u32)optionA & 0x10000) optionA = 0; optionA = (Obj *)((u32)optionA + objBase); }
     if (optionB) { optionB = (Obj *)(u32)*(u16 *)optionB; if ((u16)(u32)optionB & 0x10000) optionB = 0; optionB = (Obj *)((u32)optionB + objBase); }
@@ -85,17 +85,17 @@ void runChoicePrompt(void) {
     promptObj->m18->mC &= 0xEF;
     do {
         tick();
-        if (gFlagSetMask & 0x20) {
+        if (gKeysPressed & 0x20) {
             choice = -1;
             set_anim(optionA->m18, 8);
             set_anim(optionB->m18, 0xB);
         }
-        if (gFlagSetMask & 0x10) {
+        if (gKeysPressed & 0x10) {
             choice = 0;
             set_anim(optionA->m18, 9);
             set_anim(optionB->m18, 0xA);
         }
-        if ((gFlagSetMask & 1) || (gFlagSetMask & 8))
+        if ((gKeysPressed & 1) || (gKeysPressed & 8))
             confirmed = -1;
     } while (confirmed == 0);
     optionA->m18->mC |= 0x10;
@@ -106,7 +106,7 @@ void runChoicePrompt(void) {
         stillHeld = -1;
         do {
             tick();
-            if ((gFlagSetMask & 1) || (gFlagSetMask & 8))
+            if ((gKeysPressed & 1) || (gKeysPressed & 8))
                 stillHeld = 0;
         } while (stillHeld);
     }

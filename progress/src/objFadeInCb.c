@@ -17,11 +17,11 @@ typedef struct Big {
 extern struct Big *D_03000C58;
 extern u16 D_04000050[];
 void sub_080187C0(void);
-void sub_0801899C(void);
+void fadeInTickCb(void);
 /**
  * Per-frame callback for the fade-in. While the object's timer (m5C) is within its limit, it starts
  * the fade by setting the blend registers, clears the time counter, and arms a 0xFA-frame countdown
- * before switching to sub_0801899C. After that it counts the countdown down to zero.
+ * before switching to fadeInTickCb. After that it counts the countdown down to zero.
  */
 void objFadeInCb(Obj *obj) {
     Obj *self = obj;
@@ -38,7 +38,7 @@ void objFadeInCb(Obj *obj) {
         self->m50 = 0;
         *reg = 0;
         self->m44 = 0xFA;
-        self->m20 = sub_0801899C;
+        self->m20 = fadeInTickCb;
     } else if (cur->m44 != 0) {
         cur->m44--;
     }

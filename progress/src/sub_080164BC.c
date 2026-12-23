@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK sub_08009A3C;
-extern M2C_UNK sub_080162E4;
+extern M2C_UNK actorPickWanderPoint;
 
 void sub_080164BC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) ((0x7F & M2C_FIELD(arg0, u8 *, 0x28)) | 1);
-    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_080162E4;
+    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &actorPickWanderPoint;
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A3C;
     M2C_FIELD(arg0, s32 *, 0x50) = 0xA0;
 }

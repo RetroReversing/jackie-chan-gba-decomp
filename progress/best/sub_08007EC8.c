@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 objUpdateAll();                             /* extern */
 s32 sub_080048A4(s32);                          /* extern */
-s32 sub_08004980();                             /* extern */
+s32 keyPollInput();                             /* extern */
 s32 loadBgLayer(u16, u8, s32 *);           /* extern */
 s32 sub_080085F0(s32);                      /* extern */
 s32 videoResetRegs(s32 *);                    /* extern */
@@ -29,7 +29,7 @@ s32 sub_0801BBBA(s32);                          /* extern */
 s32 sub_0801BE90(s32, s32);                     /* extern */
 s32 sub_0801CCBC(s32);                          /* extern */
 s32 sub_0801CCD6();                      /* extern */
-s32 sub_0801E2D4(s32 *);        /* extern */
+s32 biosCpuFastSet(s32 *);        /* extern */
 s32 sub_08020D3C(s32);                           /* extern */
 
 struct FixedRec_03004AE0 { u8 pad0[0x2]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u8 pad8[0x4]; u16 mC; u16 mE; s16 m10; u8 pad12[0x6]; s32 m18; };
@@ -90,7 +90,7 @@ s32 __repair_phase_arg0;
             do {
                 { do {
                     sub_080048A4(1);
-                    sub_08004980();
+                    keyPollInput();
                     objUpdateAll();
                     sub_0801BE90(0x03004B20, 0);
                     if (((*(s32 *)((s8 *)(*(s32 **)((s8 *)((void *)lit_30050E0) + 4)) + 0x38)) != 0) && (sub_08020D3C(lit_30050E0) != (*(s8 *)((s8 *)((void *)lit_30050E0) + 0)))) {
@@ -109,7 +109,7 @@ s32 __repair_phase_arg0;
             sub_08008D44(lit_30050E0);
             if ((*(s8 *)((s8 *)((void *)lit_30050E0) + 0)) != -1) {
                 arg7C = arg0_a1;
-                sub_0801E2D4(&arg7C);
+                biosCpuFastSet(&arg7C);
                 ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) = 0xFFFFU;
                 (*(s32 **)((s8 *)((void *)0x03004AE0) + 0x14)) = &unksp0;
                 ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2)) = size;

@@ -1,6 +1,6 @@
 struct C { u16 p:2; u16 cb:2; u16 r:2; u16 m:1; u16 c:1; u16 sb:5; u16 w:1; u16 size:2; };
 struct S { u32 v[4]; }; extern struct S S_08022954;
-extern u32 D_08022954[];
+extern u32 bgScreenEntryCounts[];
 extern void sub_08001088(u16, u8, s32, s32, s32, s32);
 
 /*
@@ -18,7 +18,7 @@ void loadBgLayer(u16 layer, u8 arg1, s32 arg2) {
         *(volatile u16 *)0x04000000 &= 0xFDFF;
         sub_08001088(0x12, arg1, 8, 0, 0, arg2 + 0x100);
         {u32 screenBase; screenBase = (*(volatile u16 *)0x0400000A & 0x1F00) << 3; size = 0x06000000; map = (u16 *)(screenBase + (u32)size);}
-        {u32 sizeIndex = *(volatile u16 *)0x0400000A >> 14; size = D_08022954[sizeIndex];}
+        {u32 sizeIndex = *(volatile u16 *)0x0400000A >> 14; size = bgScreenEntryCounts[sizeIndex];}
         {s32 paletteBank = 8;
         for (i = 0; i < size; i++) {
             map[i] += paletteBank << 12;

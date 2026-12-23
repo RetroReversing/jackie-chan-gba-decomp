@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08011B4C(void *, M2C_UNK *);                /* extern */
+s32 objPickLinkedAnim(void *, M2C_UNK *);                /* extern */
 extern M2C_UNK sub_080104A8;
 
 void sub_08011974(void *arg0) {
-    if (sub_08011B4C(arg0, &sub_080104A8) == 0) {
+    if (objPickLinkedAnim(arg0, &sub_080104A8) == 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080104A8;
     }
 }

@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0801756C;
+extern M2C_UNK actorBeginHit;
 
 void sub_080175C4(void *arg0) {
     if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801756C;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorBeginHit;
     }
 }

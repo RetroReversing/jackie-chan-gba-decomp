@@ -20,7 +20,7 @@ s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 extern M2C_UNK sub_08010234;
 extern M2C_UNK actorStartWander;
-extern M2C_UNK sub_080116FC;
+extern M2C_UNK actorLinkedAnimGate;
 extern M2C_UNK sub_08011974;
 
 typedef struct { unsigned char pad[132]; void * value; } __repair_field_84;
@@ -75,7 +75,7 @@ __repair_addr = (char *)((void *)0x030053A8);
         }
         M2C_FIELD(arg0, s32 *, 0x44) = (s32) var_r8;
         M2C_FIELD(arg0, s32 *, 0x48) = (s32) ((u16) var_r0);
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080116FC;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorLinkedAnimGate;
         return;
     }
     if (temp_r0 <= 0x18) {

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801E6B8(void *, u32);                  /* extern */
+M2C_UNK memZeroFast(void *, u32);                  /* extern */
 s32 sub_0801E700(void *, u16);                              /* extern */
 s32 sub_0801E984(void *, s32, u16, M2C_UNK **, u32 *); /* extern */
 M2C_UNK sub_0801EBF8();                             /* extern */
@@ -184,7 +184,7 @@ s32 sub_0801EC54(void *arg0) {
     temp_r0_2 = temp_r3_3 - (M2C_FIELD(M2C_FIELD(*(void **)lit_3005474, M2C_UNK **, 0x14), u16 *, 4) * 2);
     sp8 = temp_r0_2;
     temp_r1_9 = *(void **)lit_3005474;
-    sub_0801E6B8(M2C_FIELD(temp_r1_9, M2C_UNK **, 0x18), M2C_FIELD(M2C_FIELD(temp_r1_9, M2C_UNK **, 0x14), u16 *, 4) * 2);
+    memZeroFast(M2C_FIELD(temp_r1_9, M2C_UNK **, 0x18), M2C_FIELD(M2C_FIELD(temp_r1_9, M2C_UNK **, 0x14), u16 *, 4) * 2);
     temp_r0_3 = (s32) (sp4 + 4) & ~3;
     temp_r1_10 = (s32)temp_r0_3 - (s32)sp4;
     sp4 = temp_r0_3;
@@ -245,7 +245,7 @@ s32 sub_0801EC54(void *arg0) {
         temp_r1_12 = (temp_r0_9 + 4) & ~3;
         sp4 = temp_r1_12;
         sp8 = (temp_r4_4 - temp_r3_5) - (temp_r1_12 - temp_r0_9);
-        sub_0801E6B8(temp_r3_4, temp_r3_5);
+        memZeroFast(temp_r3_4, temp_r3_5);
         goto block_41;
     }
 block_41:

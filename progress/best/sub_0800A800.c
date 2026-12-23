@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0800C58C(u16 *);                        /* extern */
-M2C_UNK sub_0800D23C(void *);                       /* extern */
+M2C_UNK actorStartTimedAnim(void *);                       /* extern */
 s32 sub_0800D3BC(void *);                           /* extern */
 M2C_UNK sub_0800D504(void *, s32);                  /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
@@ -173,7 +173,7 @@ void sub_0800A800(void *arg0_in) {
             if (var_r9 != NULL) {
                 sub_0800D504(arg0, -1);
             } else {
-                sub_0800D23C(arg0);
+                actorStartTimedAnim(arg0);
             }
         }
     } else if ((temp_r1 == 0x14) && ((sub_0800D3BC(arg0) != 0) || (8 & M2C_FIELD((((Rec_sub_0800A800_arg0 *) arg0)->m18), u8 *, 0xC)))) {

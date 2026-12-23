@@ -30,7 +30,7 @@ extern M2C_UNK actorMaybeSpawnEffect;
 extern M2C_UNK sub_08011C2C;
 extern M2C_UNK sub_08011C30;
 extern M2C_UNK sub_08011C34;
-extern M2C_UNK sub_08011C38;
+extern M2C_UNK actorIdleSwapCallback;
 extern M2C_UNK sub_08011CA0;
 
 typedef struct {
@@ -109,7 +109,7 @@ void sub_0800F630(void *arg0_in_in) {
     (((Rec_sub_0800F630_arg0 *) arg0)->m40) = &sub_08011C34;
     (((Rec_sub_0800F630_arg0 *) arg0)->m90) = &sub_080106C4;
     temp_r1 = (arg0 + 0x90) - 4;
-    *temp_r1 = &sub_08011C38;
+    *temp_r1 = &actorIdleSwapCallback;
     temp_r1_2 = temp_r1;
     temp_r1_2 -= 4;
     (((Rec_sub_0800F630_temp_r1_2 *) temp_r1_2)->m0) = &sub_08011CA0;

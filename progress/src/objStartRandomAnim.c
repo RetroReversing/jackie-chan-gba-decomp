@@ -4,14 +4,14 @@ typedef struct Obj {
 } Obj;
 s32 randNext(void);
 u32 randModulo(u32, u32);
-void sub_080150D0(Obj *);
+void actorWaitAnimFlag(Obj *);
 
 static inline void SetAnim_(Anim *a, u8 n) { a->state = n; a->m9 = 0; a->mB = 0; a->mC &= 0xF7; }
 #define SetAnim(obj, n) SetAnim_((obj)->anim, n)
 
 /**
  * Starts a random idle animation. It sets flag bit 2, picks animation 6, 5 or 4 at random, sets the
- * timer to 10 and installs sub_080150D0 as the per-frame callback.
+ * timer to 10 and installs actorWaitAnimFlag as the per-frame callback.
  */
 void objStartRandomAnim(Obj *obj)
 {
@@ -22,5 +22,5 @@ void objStartRandomAnim(Obj *obj)
     case 2: SetAnim(obj, 4); break;
     }
     obj->timer = 10;
-    obj->callback = sub_080150D0;
+    obj->callback = actorWaitAnimFlag;
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 /**
  * Advances a demo input playback by one frame. It counts frames on the current segment and, when the
- * segment ends, loads the next button mask into gFlagSetMask and gFlagHoldMask. It returns -1 when the
+ * segment ends, loads the next button mask into gKeysPressed and gKeysHeld. It returns -1 when the
  * terminator entry is reached and 0 otherwise.
  */
 s32 demoPlaybackStep(void *playback) {

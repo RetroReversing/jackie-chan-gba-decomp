@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801E2D8();                             /* extern */
+M2C_UNK vblankIntrWait();                             /* extern */
 
 void sub_080048A4(u16 arg0) {
     u16 temp_r5;
@@ -24,6 +24,6 @@ void sub_080048A4(u16 arg0) {
 
     temp_r5 = arg0;
     for (var_r4 = 0; (u32) var_r4 < (u32) temp_r5; var_r4 += 1) {
-        sub_0801E2D8();
+        vblankIntrWait();
     }
 }

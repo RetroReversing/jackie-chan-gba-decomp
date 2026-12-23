@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
-s32 sub_08009A64(void *);                       /* extern */
+s32 actorSetFacingFromTarget(void *);                       /* extern */
 s32 objEnterPausedState(void *, s32 *, s32);            /* extern */
 s32 sub_080164BC(void *);                       /* extern */
 extern s32 actorChooseNextAction;
@@ -74,7 +74,7 @@ block_11:
             (*(u32 *)((s8 *)__repair_hdr_arg0 + 0x68)) = (u32) (*(u32 *)((s8 *)__repair_hdr_arg0 + 0x44));
         }
     } else {
-        sub_08009A64(arg0);
+        actorSetFacingFromTarget(arg0);
         (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = &objStartWander;
     }
 }

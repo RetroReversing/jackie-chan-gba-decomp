@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0800A514(void *, s32);                      /* extern */
+s32 objOutsideCamera(void *, s32);                      /* extern */
 
 typedef struct {
     u8 m0;
@@ -157,7 +157,7 @@ void objSyncSprite(void *arg0) {
             (*(u8 *)((s8 *)(((Rec_sub_0800912C_var_r2 *) var_r2)->m18) + 0x15)) = (u8) (*(u8 *)((s8 *)(((Rec_sub_0800912C_arg0 *) arg0)->m18) + 0x15));
         }
     }
-    if (((((Rec_sub_0800912C_arg0 *) arg0)->m2) != *(u8 *)0x08022A97) && ((s32) ((((Rec_sub_0800912C_arg0 *) arg0)->m0) << 0x1B) < 0) && (sub_0800A514(arg0, 0x03003E30) != 0) && ((((((Rec_sub_0800912C_arg0 *) arg0)->m28) << 0x1F) == 0) || ((((Rec_sub_0800912C_arg0 *) arg0)->m58) & 1))) {
+    if (((((Rec_sub_0800912C_arg0 *) arg0)->m2) != *(u8 *)0x08022A97) && ((s32) ((((Rec_sub_0800912C_arg0 *) arg0)->m0) << 0x1B) < 0) && (objOutsideCamera(arg0, 0x03003E30) != 0) && ((((((Rec_sub_0800912C_arg0 *) arg0)->m28) << 0x1F) == 0) || ((((Rec_sub_0800912C_arg0 *) arg0)->m58) & 1))) {
         (((Rec_sub_0800912C_arg0 *) arg0)->m0) = (u8) (4 | (((Rec_sub_0800912C_arg0 *) arg0)->m0));
     }
 }

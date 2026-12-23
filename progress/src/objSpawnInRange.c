@@ -1,6 +1,6 @@
 s32 randNext(void);
 s32 randModulo(s32, s32);
-extern void sub_080116FC(void);
+extern void actorLinkedAnimGate(void);
 
 typedef struct {
     u8 pad0[8];
@@ -27,7 +27,7 @@ typedef struct { u16 m0; u16 m2; u16 m4; u16 m6; } Range;
  * Spawns an object at a random point inside the spawn rectangle at
  * 0x030053A8 (x range in m0..m2, y range in m4..m6). It sets the object's
  * state to 0xF, stores the position in arg->m44 and arg->m48, and sets the
- * step callback to sub_080116FC.
+ * step callback to actorLinkedAnimGate.
  */
 void objSpawnInRange(Arg *spawn)
 {
@@ -53,5 +53,5 @@ void objSpawnInRange(Arg *spawn)
     else { posY = lo; }
     spawn->m44 = posX;
     spawn->m48 = posY;
-    spawn->m20 = sub_080116FC;
+    spawn->m20 = actorLinkedAnimGate;
 }

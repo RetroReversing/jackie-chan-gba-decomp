@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK sub_08009A3C;
-extern M2C_UNK sub_0801178C;
+extern M2C_UNK actorInitLinkedAnim;
 
 typedef struct {
     char pad0[0x18];
@@ -79,7 +79,7 @@ void actorInitDefaults(void *arg0_in_in) {
     (((Rec_sub_08010AAC_arg0 *) actor)->m68) = 0x250;
     (((Rec_sub_08010AAC_arg0 *) actor)->m6C) = 0x100;
     }
-    (((Rec_sub_08010AAC_arg0 *) arg0)->m24) = &sub_0801178C;
+    (((Rec_sub_08010AAC_arg0 *) arg0)->m24) = &actorInitLinkedAnim;
     (((Rec_sub_08010AAC_arg0 *) arg0)->m20) = &sub_08009A3C;
     (((Rec_sub_08010AAC_arg0 *) arg0)->m50) = 0xA0;
 }

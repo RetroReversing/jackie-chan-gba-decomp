@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_08004258(s32);                             /* extern */
+u16 *objSpawnEntity(s32);                             /* extern */
 void *poolAllocRecord(s32, s32);                       /* extern */
 M2C_UNK sub_0801BE48(s32, void *, u8);              /* extern */
 u8 sub_0801C35C(s32, void *);                       /* extern */
-u8 sub_08021510(u8 *);                              /* extern */
+u8 stringLength(u8 *);                              /* extern */
 
 typedef struct {
     char pad0[0x1C];
@@ -60,9 +60,9 @@ u16 *sub_0801AC04(s32 arg0, u16 arg1, u16 arg2, u8 *arg3) {
     sp0 = 0;
     do { var_r8 = arg1; } while (0);
     sp0 = (s32) arg2;
-    sp8 = (u32) sub_08021510(arg3);
+    sp8 = (u32) stringLength(arg3);
     *(u8 *)0x03003199 = 0;
-    var_r0 = sub_08004258(arg0);
+    var_r0 = objSpawnEntity(arg0);
     sp4 = var_r0;
     do { if (var_r0 != NULL) {
         var_r0 = *(s8 *)var_r0 + *(s32 *)0x03000000;

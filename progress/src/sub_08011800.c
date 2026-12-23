@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08020D3C();                             /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_08011830;
+extern M2C_UNK objStartAltState;
 
 typedef struct {
     char pad0[0x18];
@@ -46,7 +46,7 @@ void sub_08011800(void *arg0) {
     (((Rec_sub_08011800_temp_r2 *) temp_r2)->m9) = 0;
     (((Rec_sub_08011800_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_08011800_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_08011800_temp_r2 *) temp_r2)->mC));
-    (((Rec_sub_08011800_arg0 *) arg0)->m24) = &sub_08011830;
+    (((Rec_sub_08011800_arg0 *) arg0)->m24) = &objStartAltState;
     (((Rec_sub_08011800_arg0 *) arg0)->m20) = &objRunAltCallback;
     ((void (*)()) ((((Rec_sub_08011800_arg0 *) arg0)->m20)))(arg0);
 }

@@ -4,13 +4,13 @@ typedef struct Obj {
     u8 pad1[0x17]; Anim *m18; u8 pad1C[4]; s32 m20; u8 pad24[0xFE]; u16 m122;
 } Obj;
 void sub_080031E8(s8);
-void sub_08018F64(s8, s32);
+void counterStart(s8, s32);
 void sceneSelectTable(void);
 
 /**
  * Runs one frame of an object's phase counter (m122). While the counter is above 1, the sprite's 0x10
  * flag follows bit 1 of the counter. At 1 it plays sound 0x19 unless gSequenceStage is 1, and at 0 it
- * resets the object and calls sub_08018F64 with sceneSelectTable.
+ * resets the object and calls counterStart with sceneSelectTable.
  */
 void objRunPhaseStep(Obj *obj)
 {
@@ -28,6 +28,6 @@ void objRunPhaseStep(Obj *obj)
         self->m0_b2 = 1;
         self->m20 = 0;
         self->m0_b3 = 1;
-        sub_08018F64(7, (s32)sceneSelectTable);
+        counterStart(7, (s32)sceneSelectTable);
     }
 }

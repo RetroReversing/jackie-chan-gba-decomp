@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08019B48;
+extern M2C_UNK actorJumpLandedCallback;
 
 typedef struct {
     char pad0[0x18];
@@ -48,5 +48,5 @@ do {
         (((Rec_sub_080199B4_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_080199B4_temp_r2 *) temp_r2)->mC));
 } while (0);
 }
-    (((Rec_sub_080199B4_arg0 *) arg0)->m20) = &sub_08019B48;
+    (((Rec_sub_080199B4_arg0 *) arg0)->m20) = &actorJumpLandedCallback;
 }

@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08002004();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
-M2C_UNK sub_08004980();                             /* extern */
+M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK sub_08004A58();                             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 s32 sub_08019090(s32, u16, u16);                    /* extern */
 s32 sub_08019154();                                 /* extern */
 M2C_UNK sub_08019180(void);                          /* extern */
-M2C_UNK sub_0801918C(s32, s32);                     /* extern */
+M2C_UNK listAppendSeq(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
 
 struct FixedRec_03004AE0 { u8 m0; u8 pad1[0x1]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u16 m8; u8 padA[0x2]; u16 mC; s16 mE; s16 m10; u8 pad12[0x2]; s32 m14; u8 pad18[0x4]; s32 m1C; u8 pad20[0xC]; s32 m2C; };
@@ -36,8 +36,8 @@ extern s32 D_03004FC0;
 extern s32 D_03004FC4;
 extern s32 D_03004FC8;
 extern s32 D_03004FCC;
-extern u16 gFlagSetMask;
-extern u16 gFlagHoldMask;
+extern u16 gKeysPressed;
+extern u16 gKeysHeld;
 
 s32 sub_080045F8(void) {
 char *__repair_addr;
@@ -78,22 +78,22 @@ char *__repair_addr;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
     sub_0801CCD6(0x03004AE0);
     temp_r0_2 = sub_08019154();
-    sub_0801918C(temp_r0_2, 0x083C51FC);
-    sub_0801918C(temp_r0_2, 0x083C521E);
-    sub_0801918C(temp_r0_2, 0x083C5240);
-    sub_0801918C(temp_r0_2, 0x083C520C);
-    sub_0801918C(temp_r0_2, 0x083C522C);
+    listAppendSeq(temp_r0_2, 0x083C51FC);
+    listAppendSeq(temp_r0_2, 0x083C521E);
+    listAppendSeq(temp_r0_2, 0x083C5240);
+    listAppendSeq(temp_r0_2, 0x083C520C);
+    listAppendSeq(temp_r0_2, 0x083C522C);
     for (;;) {
         sub_080048A4(1);
-        sub_08004980();
-        if (gFlagHoldMask != 0) {
+        keyPollInput();
+        if (gKeysHeld != 0) {
             var_r8 = 0x258;
         }
         var_r8 -= 1;
         if (var_r8 == 0) {
             var_r7 = 9;
         }
-        temp_r0_3 = sub_08019090(temp_r0_2, gFlagSetMask, gFlagHoldMask);
+        temp_r0_3 = sub_08019090(temp_r0_2, gKeysPressed, gKeysHeld);
         if (temp_r0_3 == 0x083C51FC) {
             var_r7 = 5;
             objTryAllocSlot(0x36);

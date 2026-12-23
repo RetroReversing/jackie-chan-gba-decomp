@@ -18,8 +18,8 @@ static inline s32 InRange(u16 v, u16 lo, u16 hi) {
     return r;
 }
 u8 actorCompareTarget(Obj *, u16 *, u32, u32, u32, u32);
-void sub_08015050(Obj *);
-void sub_08015090(Obj *);
+void actorStartAnimWait(Obj *);
+void actorInitTrackAnim(Obj *);
 
 /**
  * Per-frame update for an actor that tracks a target sprite. When the sprite
@@ -51,10 +51,10 @@ void actorUpdateTrackTarget(Obj *actor) {
     if (InRange(sprite->mE, winLo, winHi)) {
         if (gSequenceStage == 1) {
             sub_080031E8(0x1E);
-            actor->m20 = sub_08015050;
+            actor->m20 = actorStartAnimWait;
         } else {
             sub_080031E8(0x1F);
-            actor->m20 = sub_08015090;
+            actor->m20 = actorInitTrackAnim;
         }
     }
     actor->m68 = 0;

@@ -22,7 +22,7 @@ M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
 extern M2C_UNK objEnterTimedWait;
 extern M2C_UNK sub_08014954;
-extern M2C_UNK sub_0801498C;
+extern M2C_UNK objStartAnimFromTable;
 
 struct FixedRec_03004FF8 { u8 pad0[0x1]; u8 m1; };
 void sub_08013920(void *arg0) {
@@ -60,7 +60,7 @@ void sub_08013920(void *arg0) {
         ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
         return;
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_0801498C;
+    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &objStartAnimFromTable;
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
     ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
 }

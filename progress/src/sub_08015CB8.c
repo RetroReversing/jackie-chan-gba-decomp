@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08015C34;
+extern M2C_UNK actorTickAndArm;
 
 void sub_08015CB8(void *arg0) {
     void *temp_r2;
@@ -27,5 +27,5 @@ void sub_08015CB8(void *arg0) {
     M2C_FIELD(temp_r2, s8 *, 9) = 0;
     M2C_FIELD(temp_r2, s8 *, 0xB) = 0;
     M2C_FIELD(temp_r2, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r2, u8 *, 0xC));
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08015C34;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorTickAndArm;
 }

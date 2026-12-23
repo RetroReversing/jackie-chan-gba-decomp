@@ -20,7 +20,7 @@ M2C_UNK sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_08004594();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
-M2C_UNK sub_08004980();                             /* extern */
+M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK sub_08008964(u8, s32);                      /* extern */
 M2C_UNK releaseAllBanks();                             /* extern */
 M2C_UNK sub_0801BBBA(s32);                          /* extern */
@@ -64,7 +64,7 @@ do { sub_0801CCBC(0x03004AE0); } while (0);
     var_r4 = -1;
     do {
         sub_080048A4(1);
-        sub_08004980();
+        keyPollInput();
         objUpdateAll();
         sub_0801BE90(0x03004B20, 0);
         

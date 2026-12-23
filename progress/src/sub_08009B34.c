@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08001008(s32, s32, s32, s32);           /* extern */
+M2C_UNK slotBufInit(s32, s32, s32, s32);           /* extern */
 
 void sub_08009B34(void) {
-    sub_08001008(0x03000BF0, 0xA, 5, 4);
+    slotBufInit(0x03000BF0, 0xA, 5, 4);
 }

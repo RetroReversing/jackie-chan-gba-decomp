@@ -6,11 +6,11 @@ typedef struct Obj {
 extern void actorBeginWait(void *);
 extern s32 randNext(void);
 extern u32 randModulo(s32, s32);
-extern void sub_0801A93C(void);
+extern void actorUpdateFacingIfFlaggedAlt(void);
 static inline void set_anim(Sprite *s, u8 a) { s->anim = a; s->f9 = 0; s->fB = 0; s->flags &= 0xF7; }
 /**
  * Starts a random idle animation for an actor whose mode is not waiting. It clears the motion timers,
- * picks animation 0xB or 0xC at random, and installs sub_0801A93C as the per-frame callback. If the
+ * picks animation 0xB or 0xC at random, and installs actorUpdateFacingIfFlaggedAlt as the per-frame callback. If the
  * actor's mode matches one of its two tracked slots or is zero, it instead enters the wait state via
  * actorBeginWait.
  */
@@ -27,5 +27,5 @@ void objEnterRandomAnimState(Obj *actor) {
         set_anim(actor->spr, 0xB);
     else
         set_anim(actor->spr, 0xC);
-    actor->cb = sub_0801A93C;
+    actor->cb = actorUpdateFacingIfFlaggedAlt;
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_08004258();                                /* extern */
+u16 *objSpawnEntity();                                /* extern */
 M2C_UNK sub_080094B0(u16 *);                        /* extern */
 
 u16 *spawnSpriteAt(s32 arg1, s32 arg2, u16 arg3) {
@@ -25,7 +25,7 @@ u16 *spawnSpriteAt(s32 arg1, s32 arg2, u16 arg3) {
     u16 *var_r4;
 
     sp0 = (s32) arg3;
-    temp_r0 = sub_08004258();
+    temp_r0 = objSpawnEntity();
     
     if ((temp_r0) != NULL) {
         var_r4 = *var_r4 + *(s32 *)0x03000000;

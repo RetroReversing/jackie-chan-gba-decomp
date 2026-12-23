@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK spatialGridBuild(void *);                       /* extern */
 M2C_UNK sub_0800A3F0();                             /* extern */
-M2C_UNK sub_0800A680();                             /* extern */
+M2C_UNK poolReset();                             /* extern */
 M2C_UNK levelSpawnObjects(void *, void *, void *);       /* extern */
 s32 sub_0801C9C6(s32);                              /* extern */
 void *sub_0801CE9C(s32);                            /* extern */
@@ -49,7 +49,7 @@ void *sub_08009F78(u8 arg0, s32 arg1) {
       temp_r5 = sub_0801CE9C(0x2214);
     }
     while (0);
-    sub_0800A680();
+    poolReset();
     temp_r7 = sub_0801CE9C(0xA00);
     temp_r8 = sub_0801CE9C(0x100);
     sub_0800A3F0();

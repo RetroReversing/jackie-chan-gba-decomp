@@ -1,3 +1,8 @@
+/**
+ * Fills n bytes starting at dst with the low byte of c, like memset, and returns dst. It writes whole
+ * 32-bit words when dst is word-aligned and n is at least 4, and falls back to a byte loop for the
+ * rest. Used for clearing RAM blocks such as the script cursor block.
+ */
 void *memFill(void *dst, int c, u32 n) {
     u8 *s = (u8 *)dst;
     int i;

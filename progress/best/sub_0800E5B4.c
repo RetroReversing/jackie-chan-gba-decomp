@@ -22,7 +22,7 @@ M2C_UNK objDestroy(u16 *);                        /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
 u16 *spriteCreateAt(s32, s32, s32);                   /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
-M2C_UNK sub_08004980();                             /* extern */
+M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
@@ -113,7 +113,7 @@ int __repair_constant = 2;
     var_r7 = 0x3C;
     for (;;) {
         sub_080048A4(1);
-        sub_08004980();
+        keyPollInput();
         objUpdateAll();
         sub_0801BE90(0x03004B20, 0);
         if (0x30 & (*(u16 *)0x03004FD0)) {

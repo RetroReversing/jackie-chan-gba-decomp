@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08004258(s32);                          /* extern */
+s32 objSpawnEntity(s32);                          /* extern */
 extern s32 tickFadeTimer;
 extern s32 sub_08007A1C;
-extern s32 sub_08007A98;
+extern s32 onFadeDone;
 
 struct FixedRec_03003E30 { u8 pad0[0xC]; s32 *mC; u8 pad10[0x8]; s32 *m18; };
 extern s32 *gObjDoneHook;
@@ -32,7 +32,7 @@ static inline void set(void *o, s32 s, s32 *f) { gFadeTimer = s; (*(s32 **)((s8 
 /**
  * Starts a timed fade transition on the given object: it sets the two blend-related values, marks both
  * sprite records as in use, enables the blend effect in BLDCNT, and loads sprite graphics for index
- * 0x95 with sub_08004258. The countdown runs in tickFadeTimer, and when it ends the next step is
+ * 0x95 with objSpawnEntity. The countdown runs in tickFadeTimer, and when it ends the next step is
  * called.
  */
 void startFadeTransition(void *obj) {
@@ -58,8 +58,8 @@ void startFadeTransition(void *obj) {
     (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->mC)) + 0x1C)) = (u16) sDecayX;
     (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = (u16) sDecayY;
     *(volatile u16 *)0x04000050 |= 1;
-    sub_08004258(0x95);
-    gObjDoneHook = &sub_08007A98;
+    objSpawnEntity(0x95);
+    gObjDoneHook = &onFadeDone;
     set(obj, 2, &sub_08007A1C);
     (*(s32 **)((s8 *)obj + 0x20)) = &tickFadeTimer;
 }

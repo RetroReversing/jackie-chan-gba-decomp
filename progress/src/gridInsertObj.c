@@ -10,12 +10,17 @@ typedef struct {
     Obj objs[1];
 } Grid;
 
-void gridInsertObj(Grid *g, s32 id) {
-    Obj *obj = &g->objs[id];
-    u8 key = (u32) (obj->x ^ obj->y) >> 5;
-    u8 n = g->freeList[g->count++];
-    Node *node = &g->nodes[n];
-    node->id = id;
-    node->next = g->heads[key];
-    g->heads[key] = n;
+/**
+ * Adds an object to the spatial grid. It takes the next free node from the pool, hashes the object's x
+ * and y position into a bucket, and pushes the node onto the front of that bucket's list.
+ * entityPlaceInGrid calls it when an object enters the grid.
+ */
+void gridInsertObj(Grid *grid, s32 id) {
+    Obj *obj = &grid->objs[id];
+    u8 bucket = (u32) (obj->x ^ obj->y) >> 5;
+    u8 slot = grid->freeList[grid->count++];
+    Node *entry = &grid->nodes[slot];
+    entry->id = id;
+    entry->next = grid->heads[bucket];
+    grid->heads[bucket] = slot;
 }

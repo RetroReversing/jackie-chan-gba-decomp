@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 _0802013E();                                    /* extern */
-M2C_UNK sub_0801E6B8(s32, s32);                     /* extern */
+M2C_UNK memZeroFast(s32, s32);                     /* extern */
 
 typedef struct {
     char pad0[0x4];
@@ -83,7 +83,7 @@ block_14:
     return 1;
         }
         if ((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->mD) != 0) {
-            sub_0801E6B8(arg18 + (arg9 * 2), ((temp_r2 - arg9) + 1) * 2);
+            memZeroFast(arg18 + (arg9 * 2), ((temp_r2 - arg9) + 1) * 2);
         }
         (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m2A) = 0x8AD0;
         (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m2C) = (s16) temp_r4;

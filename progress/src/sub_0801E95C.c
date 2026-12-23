@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801E6B8(void *, s32);                  /* extern */
+M2C_UNK memZeroFast(void *, s32);                  /* extern */
 
 typedef struct {
     char pad0[0x8];
@@ -29,7 +29,7 @@ typedef struct {
 
 void sub_0801E95C(void *arg0) {
     if (arg0 != NULL) {
-        sub_0801E6B8(arg0, 0x38);
+        memZeroFast(arg0, 0x38);
         (((Rec_sub_0801E95C_arg0 *) arg0)->m8) = 0xFFFF;
         (((Rec_sub_0801E95C_arg0 *) arg0)->mA) = 0;
         (((Rec_sub_0801E95C_arg0 *) arg0)->mE) = -1;

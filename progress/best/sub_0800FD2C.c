@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
 M2C_UNK sub_080117D0(void *);                       /* extern */
-extern M2C_UNK sub_080118E0;
+extern M2C_UNK wanderFinishCallback;
 extern M2C_UNK sub_080118FC;
 
 void sub_0800FD2C(void *arg0) {
@@ -33,7 +33,7 @@ void sub_0800FD2C(void *arg0) {
         temp_r0 = M2C_FIELD(__repair_hdr_arg0, u8 *, 4) - 1;
         M2C_FIELD(__repair_hdr_arg0, u8 *, 4) = temp_r0;
         if ((temp_r0 << 0x18) == 0) {
-            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080118E0;
+            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &wanderFinishCallback;
             return;
         }
         temp_r1 = M2C_FIELD(arg0, s32 *, 0x58);

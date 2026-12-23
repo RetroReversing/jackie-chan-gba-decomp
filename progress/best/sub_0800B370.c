@@ -19,21 +19,21 @@ extern f32 m2c_fbits;
 M2C_UNK sub_080055D4(u16 *);                        /* extern */
 M2C_UNK sub_0800D504(void *, s32);                  /* extern */
 extern M2C_UNK initTaskChain;
-extern M2C_UNK sub_0800C728;
-extern M2C_UNK sub_0800C77C;
-extern M2C_UNK sub_0800C7CC;
+extern M2C_UNK scriptCursorReset;
+extern M2C_UNK actorInitScriptCursorAlt;
+extern M2C_UNK scriptCursorResetAlt;
 extern M2C_UNK initTaskChainAlt;
-extern M2C_UNK sub_0800D0AC;
-extern M2C_UNK sub_0800D100;
-extern M2C_UNK sub_0800D150;
-extern M2C_UNK sub_0800D19C;
-extern M2C_UNK sub_0800D1F0;
+extern M2C_UNK actorStartScript;
+extern M2C_UNK actorStartScriptAlt;
+extern M2C_UNK actorStartScriptB;
+extern M2C_UNK actorInitScriptCursor;
+extern M2C_UNK actorInitScriptCursorB;
 extern M2C_UNK scriptCursorInit;
 extern M2C_UNK objEnterTimedState;
 
 extern s32 gRelocBase;
-extern u16 gFlagSetMask;
-extern u16 gFlagHoldMask;
+extern u16 gKeysPressed;
+extern u16 gKeysHeld;
 
 s32 sub_0800B370(void *arg0, s32 arg2) {
     void *__repair_hdr_arg0 = arg0;
@@ -65,17 +65,17 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
     }
     if (shared_result == NULL) {
         u16 temp_r3_2_arm;
-        if ((1 & (gFlagSetMask)) && (2 & (gFlagSetMask)) && (0x20 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
+        if ((1 & (gKeysPressed)) && (2 & (gKeysPressed)) && (0x20 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
             var_r7 = -1;
-            var_r5 = &sub_0800D1F0;
+            var_r5 = &actorInitScriptCursorB;
             goto block_11;
         }
         if (arg2 != 0) {
             goto block_58;
         }
-        if (((0x42 & gFlagHoldMask) == 0x42) && (2 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
+        if (((0x42 & gKeysHeld) == 0x42) && (2 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
             var_r7 = -1;
-            var_r5 = &sub_0800D19C;
+            var_r5 = &actorInitScriptCursor;
             shared_result = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
             if (shared_result != NULL) {
                 
@@ -98,16 +98,16 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
         if (arg2 != 0) {
             goto block_58;
         }
-        if ((0x40 & (gFlagHoldMask)) && (1 & (gFlagHoldMask)) && (4 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
+        if ((0x40 & (gKeysHeld)) && (1 & (gKeysHeld)) && (4 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
             var_r7 = -1;
-            var_r5 = &sub_0800C7CC;
+            var_r5 = &scriptCursorResetAlt;
             goto block_11;
         }
         if (arg2 == 0) {
-            temp_r3_2_arm = gFlagHoldMask;
+            temp_r3_2_arm = gKeysHeld;
             if ((opk0_ = 0x182, opk0_ &= temp_r3_2_arm) == 0x182) {
                 var_r7 = -1;
-                var_r5 = &sub_0800D150;
+                var_r5 = &actorStartScriptB;
                 goto block_11;
             }
             temp_r1_3 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
@@ -116,20 +116,20 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
             } else {
                 var_r0 = 0x10;
             }
-            if (((u16) (var_r0 & temp_r3_2_arm) != 0) && (1 & gFlagSetMask)) {
+            if (((u16) (var_r0 & temp_r3_2_arm) != 0) && (1 & gKeysPressed)) {
                 var_r7 = -1;
-                M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C77C;
+                M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorInitScriptCursorAlt;
             } else if (arg2 == 0) {
                 if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
-                    var_r0_2 = 0x20 & gFlagHoldMask;
+                    var_r0_2 = 0x20 & gKeysHeld;
                 } else {
-                    var_r0_2 = 0x10 & gFlagHoldMask;
+                    var_r0_2 = 0x10 & gKeysHeld;
                 }
-                if ((var_r0_2 != 0) && (2 & gFlagSetMask)) {
+                if ((var_r0_2 != 0) && (2 & gKeysPressed)) {
                     var_r7 = -1;
-                    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800D100;
+                    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorStartScriptAlt;
                 } else {
-                    if ((arg2 == 0) && ((0x142 & gFlagHoldMask) == 0x142)) {
+                    if ((arg2 == 0) && ((0x142 & gKeysHeld) == 0x142)) {
                         if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
                             arg2 = 4;
                         } else {
@@ -151,22 +151,22 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
 block_58:
             temp_r1_3 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
             if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
-                var_r0_4 = 0x10 & gFlagHoldMask;
+                var_r0_4 = 0x10 & gKeysHeld;
             } else {
-                var_r0_4 = 0x20 & gFlagHoldMask;
+                var_r0_4 = 0x20 & gKeysHeld;
             }
-            if ((var_r0_4 != 0) && (2 & gFlagHoldMask)) {
-                M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800D0AC;
+            if ((var_r0_4 != 0) && (2 & gKeysHeld)) {
+                M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorStartScript;
             } else {
                 if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
-                    var_r0_5 = 0x10 & gFlagHoldMask;
+                    var_r0_5 = 0x10 & gKeysHeld;
                 } else {
-                    var_r0_5 = 0x20 & gFlagHoldMask;
+                    var_r0_5 = 0x20 & gKeysHeld;
                 }
-                if ((var_r0_5 != 0) && (1 & gFlagHoldMask)) {
-                    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C728;
+                if ((var_r0_5 != 0) && (1 & gKeysHeld)) {
+                    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &scriptCursorReset;
                 } else {
-                    temp_r1_5 = gFlagSetMask;
+                    temp_r1_5 = gKeysPressed;
                     if (2 & ((u16) temp_r1_5)) {
                         var_r7 = -1;
                         var_r5 = &initTaskChainAlt;
@@ -207,7 +207,7 @@ block_81:
             }
         }
     } else {
-        if (1 & (gFlagSetMask)) {
+        if (1 & (gKeysPressed)) {
             temp_r3_2 = 4;
             if (M2C_FIELD(shared_result, u8 *, 1) == temp_r3_2) {
                 M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &scriptCursorInit;
@@ -218,7 +218,7 @@ block_81:
                 M2C_FIELD(__repair_hdr_arg0, s32 *, 0x70) = held0_;
             }
             var_r7 = -1;
-        } else if (2 & (gFlagSetMask)) {
+        } else if (2 & (gKeysPressed)) {
             var_r7 = -1;
             sub_0800D504(arg0, 0);
         }

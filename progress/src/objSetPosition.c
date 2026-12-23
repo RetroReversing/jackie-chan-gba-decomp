@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08014B34(void *, M2C_UNK *);                /* extern */
+s32 actorStartAnimByOrder(void *, M2C_UNK *);                /* extern */
 extern M2C_UNK sub_080129CC;
 
 void objSetPosition(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x44) = arg1;
     M2C_FIELD(arg0, s32 *, 0x48) = arg2;
-    if (sub_08014B34(arg0, &sub_080129CC) == 0) {
+    if (actorStartAnimByOrder(arg0, &sub_080129CC) == 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080129CC;
     }
 }

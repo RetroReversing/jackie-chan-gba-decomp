@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 u16 *spriteCreateAt(s32, u16, u16);                   /* extern */
 s32 sub_08004D28(s32 *, s32 *, u16 *, u16 *); /* extern */
 s32 sub_0800530C(void *, void *, u8);           /* extern */
-s32 sub_08005720(void *, u8 *, s32 *);      /* extern */
+s32 actorHitRect(void *, u8 *, s32 *);      /* extern */
 s32 objTryAllocSlot(s32);                          /* extern */
 s32 sub_0801BE48(s32, s32, s32);                /* extern */
 void *sub_0801C2F8(s32, void *);                    /* extern */
@@ -143,13 +143,13 @@ loop_28:
                 }
             }
         }
-        sub_08005720((*(s32 **)((s8 *)arg1 + 0x18)), var_r1_3, sp4);
+        actorHitRect((*(s32 **)((s8 *)arg1 + 0x18)), var_r1_3, sp4);
         temp_r0_4 = sub_0801C2F8(lit_3004B20, (*(s32 **)((s8 *)arg0 + 0x18)));
         temp_r3 = (*(u8 *)((s8 *)temp_r0_4 + 2));
         if (temp_r3 == 0) {
             var_r1_4 = NULL;
           do {
-        do { sub_08005720((*(s32 **)((s8 *)arg0 + 0x18)), var_r1_4, spC); } while (0);
+        do { actorHitRect((*(s32 **)((s8 *)arg0 + 0x18)), var_r1_4, spC); } while (0);
     } while (0);
         } else {
             var_r1_4 = temp_r0_4 + 0xC;
@@ -164,7 +164,7 @@ loop_34:
                     goto loop_34;
                 }
             }
-          do { sub_08005720((*(s32 **)((s8 *)arg0 + 0x18)), var_r1_4, spC); } while (0);
+          do { actorHitRect((*(s32 **)((s8 *)arg0 + 0x18)), var_r1_4, spC); } while (0);
         }
         sub_08004D28(sp4, spC, &sp0, &sp2);
         var_r4 = spriteCreateAt(0x17, sp0, sp2);

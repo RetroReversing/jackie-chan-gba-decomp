@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u8 objSetAnimTier();                                  /* extern */
-M2C_UNK sub_08003074(u8);                           /* extern */
+M2C_UNK actorSetAnimState(u8);                           /* extern */
 u16 *spriteCreateAt(s32);                             /* extern */
 M2C_UNK sub_08004D28(M2C_UNK *, M2C_UNK *, u16 *, u16 *); /* extern */
 M2C_UNK sub_08008F0C(void *, u32);                  /* extern */
@@ -314,7 +314,7 @@ loop_34:
             (((Rec_sub_08004F10_sp1C *) sp1C)->mFC) = (s32) ((((Rec_sub_08004F10_sp1C *) sp1C)->mFC) + 1);
             sub_08018CA0(arg2, (u16) (objSetAnimTier() * temp_r4));
         }
-        sub_08003074(*(s32 *)(0x03004FE0 + (arg4 * 4)));
+        actorSetAnimState(*(s32 *)(0x03004FE0 + (arg4 * 4)));
     }
     sub_08008F0C(arg2, sp18);
     if ((((Rec_sub_08004F10_arg2 *) arg2)->m90) != 0)

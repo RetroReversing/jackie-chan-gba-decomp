@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sub_08003180(void);
+void markRelocatedEntryFlags(void);
 
 extern s32 gRelocBase;
 extern s32 D_03005468;
@@ -41,7 +41,7 @@ void sub_0801832C(void) {
     u16 *var_r4;
 
     var_r4 = resolve_entry((u16 **)&(D_03005040), (u32 *)&gRelocBase);
-    sub_08003180();
+    markRelocatedEntryFlags();
     D_03005468 = 0;
     ((struct Flags *)var_r4)->a = 0;
 }

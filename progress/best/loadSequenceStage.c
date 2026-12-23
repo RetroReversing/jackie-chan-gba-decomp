@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
-u16 *sub_08004258(s32);                             /* extern */
+u16 *objSpawnEntity(s32);                             /* extern */
 s32 sub_08004594();                             /* extern */
-u8 sub_08008C08(u8, s32);                           /* extern */
+u8 tierForValue(u8, s32);                           /* extern */
 s32 sub_0800E25C(s32, s32, s32);                /* extern */
 s32 runChoicePrompt();                             /* extern */
 s32 sub_0801BBBA(s32);                          /* extern */
@@ -58,15 +58,15 @@ void loadSequenceStage(void) {
     sub_0801BBBA(0x03004B20);
     sub_0800E25C(D_03003E14, 0x98, 0x35);
     do { do { temp_r6 = D_03003E14; } while (0); } while (0);
-    var_r4 = sub_08004258(7);
+    var_r4 = objSpawnEntity(7);
     D_03000000_value = gRelocBase;
     if (var_r4 != NULL) {
         var_r4 = *var_r4 + D_03000000_value;
     }
-    (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r4 + 0x18)) + 9)) = sub_08008C08(gSequenceStage, temp_r6);
+    (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r4 + 0x18)) + 9)) = tierForValue(gSequenceStage, temp_r6);
     (*(s16 *)((s8 *)(*(s32 **)((s8 *)var_r4 + 0x6)) + 0xE)) = 0x90;
     (*(s16 *)((s8 *)(*(s32 **)((s8 *)var_r4 + 0x18)) + 0x12)) = 0x55;
-    if (sub_08008C08(gSequenceStage, D_03003E14) == 4) {
+    if (tierForValue(gSequenceStage, D_03003E14) == 4) {
         D_03003E10 += 1;
     }
     sub_0801BE90(0x03004B20, 0);

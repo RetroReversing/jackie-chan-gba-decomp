@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08004258(s32);                          /* extern */
+M2C_UNK objSpawnEntity(s32);                          /* extern */
 
 void sub_08007270(void) {
-    sub_08004258(0x98);
+    objSpawnEntity(0x98);
 }

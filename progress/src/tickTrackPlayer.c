@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 u8 sub_0801FFA4(void *, void *, s32, s32, s32, s32); /* extern */
-s32 sub_0801FCA4(void *, u8);                   /* extern */
-s32 sub_0801FCE8(void *, void *, u8, s32);      /* extern */
+s32 trackSetVoiceState(void *, u8);                   /* extern */
+s32 trackLoadPattern(void *, void *, u8, s32);      /* extern */
 s32 trackProcessRow(void *, void *);               /* extern */
 s32 trackUpdateMotion(void *, void *);               /* extern */
 
@@ -41,8 +41,8 @@ u8 tickTrackPlayer(void *player, s32 arg1, s32 arg2) {
     startValue = (*(u8 *)((s8 *)track + 0x1B));
     if (startValue == 0)
     {
-      sub_0801FCA4(player, (*(u8 *)((s8 *)player + 0x24)));
-      sub_0801FCE8(player, track, (*(u8 *)((s8 *)player + 0x25)), (*(s32 *)((s8 *)(*(s32 **)((s8 *)player + 0)) + 0x18)));
+      trackSetVoiceState(player, (*(u8 *)((s8 *)player + 0x24)));
+      trackLoadPattern(player, track, (*(u8 *)((s8 *)player + 0x25)), (*(s32 *)((s8 *)(*(s32 **)((s8 *)player + 0)) + 0x18)));
       (*(s16 *)((s8 *)player + 0x1A)) = (s16) startValue;
       (*(s16 *)((s8 *)player + 0x28)) = (s16) startValue;
       (*(u8 *)((s8 *)player + 0x25)) = 0U;

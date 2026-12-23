@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 s32 sub_08001088(u16, s32, s32, s32, s32, s32); /* extern */
 u16 sub_08001308(u16);                              /* extern */
-s32 sub_0800492C(s32);                          /* extern */
-s32 sub_08008DD4(s32, s32);                     /* extern */
+s32 waitSecondsOrKeyPress(s32);                          /* extern */
+s32 bgAddPaletteBank(s32, s32);                     /* extern */
 s32 sub_08018ED0(s32);                          /* extern */
-s32 sub_08018F64(s32, s32);                     /* extern */
+s32 counterStart(s32, s32);                     /* extern */
 s32 sub_08018F84(s32);                          /* extern */
 s32 sub_0801CCD6(s32);                      /* extern */
 
@@ -87,7 +87,7 @@ loop_3:
             __repair_narrow_0 = (*(u16 *)((s8 *)span + 2));
         }
         sub_08001088(__repair_narrow_0, 1, 8, 0, 0, ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2C)) + 0x100);
-        sub_08008DD4(1, 8);
+        bgAddPaletteBank(1, 8);
         temp_r0_2 = ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2C));
         if (temp_r0_2 != 0) {
             ((((struct FixedRec_03004AE0 *)0x03004AE0)->m14)) = temp_r0_2;
@@ -100,7 +100,7 @@ loop_3:
         temp_r5 = sub_08001308(__repair_narrow_0);
         var_r4 = 0;
 loop_7:
-        sub_0800492C(5);
+        waitSecondsOrKeyPress(5);
         if (opk0_ = 8, opk0_ &= *(u16 *)0x03004FD0) {
             var_r8 = 0;
             var_r4 = -1;
@@ -113,7 +113,7 @@ loop_7:
             }
         }
         if ((var_r8 != 0) && (*(u16 *)0x03004FD0 == 0)) {
-            sub_0800492C(3);
+            waitSecondsOrKeyPress(3);
             if (8 & *(u16 *)0x03004FD0) {
                 var_r8 = 0;
             }
@@ -130,7 +130,7 @@ loop_7:
     if ((var_r8 != 0) && (var_r2 <= 4)) {
         goto loop_3;
     }
-    sub_08018F64(7, 0);
+    counterStart(7, 0);
     sp8_web = 0;
     (*(s32 **)((s8 *)((void *)0x040000D4) + 0)) = &sp8_web;
     temp3 = (s32) ((((struct FixedRec_03004AE0 *)0x03004AE0)->m1C));

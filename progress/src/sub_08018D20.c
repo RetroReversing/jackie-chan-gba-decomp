@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08018D54;
+extern M2C_UNK actorUpdateDelayedAdd;
 
 void sub_08018D20(void *arg0) {
     s32 temp_r0;
@@ -30,6 +30,6 @@ void sub_08018D20(void *arg0) {
     M2C_FIELD(arg0, u8 *, 3) = temp_r0;
     if ((temp_r0 << 0x18) == 0) {
         M2C_FIELD(arg0, u8 *, 3) = 0xAU;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08018D54;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorUpdateDelayedAdd;
     }
 }

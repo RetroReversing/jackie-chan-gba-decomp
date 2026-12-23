@@ -1,6 +1,6 @@
 extern u32 randNext(void);
 extern u32 randModulo(u32, u32);
-extern s32 sub_08011B4C(struct Obj *, s32);
+extern s32 objPickLinkedAnim(struct Obj *, s32);
 extern void sub_08011268(void);
 
 struct Range { u16 minX; u16 maxX; };
@@ -40,6 +40,6 @@ void objInitWander(struct Obj *obj)
     self->x = RandRange(wanderRange.minX, wanderRange.maxX);
     self->y = 0;
     obj->timer = 0x78;
-    if (sub_08011B4C(obj, (s32)sub_08011268) == 0)
+    if (objPickLinkedAnim(obj, (s32)sub_08011268) == 0)
         obj->func = sub_08011268;
 }

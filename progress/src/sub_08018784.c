@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK actorUpdateFacing(void *, u16 *);                /* extern */
-extern M2C_UNK sub_0801868C;
+extern M2C_UNK actorResetSubRecord;
 
 extern s32 gRelocBase;
 
@@ -42,6 +42,6 @@ void sub_08018784(void *arg0) {
     var_r1 = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
     actorUpdateFacing(arg0, var_r1);
     if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801868C;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorResetSubRecord;
     }
 }

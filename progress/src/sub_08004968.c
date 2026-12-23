@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08004980();                             /* extern */
+M2C_UNK keyPollInput();                             /* extern */
 
 void sub_08004968(void) {
     do {
-        sub_08004980();
+        keyPollInput();
     } while (*(u16 *)0x03004FD0 == 0);
 }

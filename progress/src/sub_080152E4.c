@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08015268;
+extern M2C_UNK actorInitPhase3;
 
 void sub_080152E4(void *arg0) {
     if (((s32) (M2C_FIELD(arg0, u8 *, 0x29) << 0x1D) >= 0) && (M2C_FIELD(arg0, u8 *, 0x2C) == 0)) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08015268;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorInitPhase3;
     }
 }

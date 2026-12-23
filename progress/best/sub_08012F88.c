@@ -26,7 +26,7 @@ s32 sub_08012D80(void *);                       /* extern */
 s32 sub_08014298(void *, s32 (*)(void *));      /* extern */
 s32 sub_08014354(void *, s32 (*)(void *));      /* extern */
 s32 sub_08014580(void *);                       /* extern */
-s32 sub_08014B34(void *, s32 *);                /* extern */
+s32 actorStartAnimByOrder(void *, s32 *);                /* extern */
 extern s32 sub_080129CC;
 extern s32 objEnterTimedAnim;
 extern s32 sub_08013B6C;
@@ -159,7 +159,7 @@ block_47:
             }
             (*(s32 *)((s8 *)arg0 + 0x44)) = (s32) var_r8;
             (*(s32 *)((s8 *)arg0 + 0x48)) = (s32) var_r0_5;
-            if (sub_08014B34(arg0, &sub_080129CC) == 0) {
+            if (actorStartAnimByOrder(arg0, &sub_080129CC) == 0) {
                 (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_080129CC;
             }
         }

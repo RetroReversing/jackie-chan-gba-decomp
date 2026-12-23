@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08004900(s32);                          /* extern */
 M2C_UNK sub_08018ED0(s32);                          /* extern */
-M2C_UNK sub_08018F64(s32, s32);                     /* extern */
+M2C_UNK counterStart(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
 
 struct FixedRec_03004AE0 { u8 m0; u8 pad1[0x1]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u16 m8; u8 padA[0x2]; u16 mC; s16 mE; s16 m10; u8 pad12[0x2]; s32 m14; u8 pad18[0x4]; s32 m1C; u8 pad20[0xC]; s32 m2C; };
@@ -98,7 +98,7 @@ __repair_addr = (char *)((void *)lit_40000D4);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
     sub_08004900(3);
-    sub_08018F64(7, 0);
+    counterStart(7, 0);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = held0_;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held0_;

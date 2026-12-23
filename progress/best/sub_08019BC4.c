@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08017D68(s32, void *, s16, s16, s32);   /* extern */
+M2C_UNK actorSpawnChildSprite(s32, void *, s16, s16, s32);   /* extern */
 
 void sub_08019BC4(void *arg0, s32 arg1) {
   s32 sentinel_const1 = 1;
@@ -80,7 +80,7 @@ void sub_08019BC4(void *arg0, s32 arg1) {
         var_r4 = 0x6C;
     }
     if ((u32) M2C_FIELD(arg0, u32 *, 0x48) <= 4U) {
-        sub_08017D68(var_r1, arg0, 0, 0x38, -8);
-        sub_08017D68(var_r4, arg0, (s16) var_r7, (s16) (0 >> 0x10), (s32) var_r8);
+        actorSpawnChildSprite(var_r1, arg0, 0, 0x38, -8);
+        actorSpawnChildSprite(var_r4, arg0, (s16) var_r7, (s16) (0 >> 0x10), (s32) var_r8);
     } } while (0);
 }

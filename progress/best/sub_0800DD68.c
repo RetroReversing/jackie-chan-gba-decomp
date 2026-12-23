@@ -21,8 +21,8 @@ s32 objDestroy(s32);                          /* extern */
 s32 objUpdateAll();                             /* extern */
 u16 *spriteCreateAt(s32, u8, u8);                     /* extern */
 s32 sub_080048A4(s32);                          /* extern */
-s32 sub_08004980();                             /* extern */
-s32 sub_08018F64(s32, s32);                     /* extern */
+s32 keyPollInput();                             /* extern */
+s32 counterStart(s32, s32);                     /* extern */
 s32 objTryAllocSlot(s32);                          /* extern */
 s32 sub_0801BBBA(s32);                          /* extern */
 s32 sub_0801BE90(s32, s32);                     /* extern */
@@ -171,7 +171,7 @@ s32 sub_0800DD68(void) {
 sub_0801CCD6(0x03004AE0);
     do {
         sub_080048A4(1);
-        sub_08004980();
+        keyPollInput();
         objUpdateAll();
         sub_0801BE90(0x03004B20, 0);
         temp_r3 = 0x80 & (*(u16 *)0x03004FD0);
@@ -346,7 +346,7 @@ block_44:
     sub_080048A4(1);
     sub_0801BE90(0x03004B20, 0);
     if (sp10 == 2) {
-        sub_08018F64(7, 0);
+        counterStart(7, 0);
     }
     ((((struct FixedRec_03004AE0 *)0x03004AE0)->m10)) = 0;
     ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2)) = 0x1F;

@@ -22,7 +22,7 @@ M2C_UNK sub_08009E9C(void *);                       /* extern */
 s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK sub_08004B2C;
 extern M2C_UNK sub_080057F4;
-extern M2C_UNK sub_08005838;
+extern M2C_UNK actorTryHitTarget;
 extern M2C_UNK sub_080058C8;
 
 /**
@@ -34,7 +34,7 @@ void actorInitStage(void *actor) {
     M2C_FIELD(actor, u8 *, 0x29) = (u8) (1 | M2C_FIELD(actor, u8 *, 0x29));
     M2C_FIELD(actor, M2C_UNK **, 0x34) = &sub_080057F4;
     M2C_FIELD(actor, M2C_UNK **, 0x38) = &sub_08004B2C;
-    M2C_FIELD(actor, M2C_UNK **, 0x3C) = &sub_08005838;
+    M2C_FIELD(actor, M2C_UNK **, 0x3C) = &actorTryHitTarget;
     M2C_FIELD(actor, M2C_UNK **, 0x40) = &sub_080058C8;
     M2C_FIELD(actor, s32 *, 0x18) = poolAllocRecord(0x38, 0x03004B20);
     sub_08009E9C(actor);

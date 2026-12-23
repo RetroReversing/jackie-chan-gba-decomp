@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08009A64(void *);                       /* extern */
+M2C_UNK actorSetFacingFromTarget(void *);                       /* extern */
 s8 sub_08009AA0(void *);                            /* extern */
 s32 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08019BC4(void *, s32);                  /* extern */
 extern M2C_UNK sub_08019DA8;
-extern M2C_UNK sub_08019DD8;
-extern M2C_UNK sub_08019E24;
+extern M2C_UNK objCooldownTick;
+extern M2C_UNK objBeginCooldown;
 extern M2C_UNK sub_08019E68;
 
 typedef struct {
@@ -79,10 +79,10 @@ void sub_08019CB4(void *arg0) {
         (((Rec_sub_08019CB4_temp_r1 *) temp_r1)->m8) = 5;
         (((Rec_sub_08019CB4_temp_r1 *) temp_r1)->m9) = (s8) temp_r2;
         (((Rec_sub_08019CB4_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08019CB4_temp_r1 *) temp_r1)->mC));
-        (((Rec_sub_08019CB4_arg0 *) arg0)->m20) = &sub_08019DD8;
+        (((Rec_sub_08019CB4_arg0 *) arg0)->m20) = &objCooldownTick;
         (((Rec_sub_08019CB4_temp_r1 *) temp_r1)->mB) = (s8) temp_r2;
         (((Rec_sub_08019CB4_arg0 *) arg0)->m2B) = 8;
-        sub_08009A64(arg0);
+        actorSetFacingFromTarget(arg0);
         (((Rec_sub_08019CB4_arg0 *) arg0)->m4C) = 4;
         return;
     }
@@ -99,7 +99,7 @@ void sub_08019CB4(void *arg0) {
     temp_r2_2 = (((Rec_sub_08019CB4_arg0 *) arg0)->m44);
     if (temp_r2_2 != 0) {
         if ((8 & M2C_FIELD((((Rec_sub_08019CB4_arg0 *) arg0)->m18), u8 *, 0xC)) && (((((Rec_sub_08019CB4_arg0 *) arg0)->m44) = (s32) (temp_r2_2 - 1), ((((Rec_sub_08019CB4_arg0 *) arg0)->m4C) == 0)) || ((actorCompareTarget(arg0, var_r5, 0x50, 0xA, 0xA, 0) << 0x18) == 0))) {
-            (((Rec_sub_08019CB4_arg0 *) arg0)->m20) = &sub_08019E24;
+            (((Rec_sub_08019CB4_arg0 *) arg0)->m20) = &objBeginCooldown;
         }
     } else {
         temp_r1_3 = *(s32 *)0x03002C60 + 1;

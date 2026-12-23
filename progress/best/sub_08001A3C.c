@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sceneSelectTable();                             /* extern */
-M2C_UNK sub_08004258(s32);                          /* extern */
+M2C_UNK objSpawnEntity(s32);                          /* extern */
 s32 sub_08009F78(u8, s32);                          /* extern */
 M2C_UNK sub_0800A1C8(s32, s32);                     /* extern */
 M2C_UNK sub_0800A590(s32, s32);                     /* extern */
@@ -76,7 +76,7 @@ void sub_08001A3C(u8 arg0) {
     sub_08018EB4();
     do { sub_0801CFE0(0x03003E30, 0x03004AE0, 0x1B, temp_r4); } while (0);
     if (D_03003E84 == 0) {
-        sub_08004258(*(&spC + temp_r7));
+        objSpawnEntity(*(&spC + temp_r7));
     }
     sub_0800A590(D_03003E08, 0x03003E30);
     sub_0800A1C8(D_03003E08, 0x03003E30);

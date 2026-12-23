@@ -20,8 +20,8 @@ extern void sub_08015D20(void);
 extern void sub_08015D24(void);
 extern void sub_08015D28(void);
 extern void sub_08015D2C(void);
-extern void sub_08015C34(void);
-extern void sub_08015CDC(void);
+extern void actorTickAndArm(void);
+extern void objSpawnEffectIfPassed(void);
 extern ObjSub *poolAllocRecord(s32, void *);
 extern s32 randNext(void);
 extern s32 randModulo(s32, s32);
@@ -47,11 +47,11 @@ void objInitByType(Obj *obj) {
     switch (obj->type) {
     case 0x4C:
         kind = 0x41;
-        fn = sub_08015C34;
+        fn = actorTickAndArm;
         break;
     case 0x37:
         kind = 0x71;
-        fn = sub_08015CDC;
+        fn = objSpawnEffectIfPassed;
         break;
     default:
         fn = 0;

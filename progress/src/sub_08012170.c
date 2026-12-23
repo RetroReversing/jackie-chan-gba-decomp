@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK sub_08009A3C;
-extern M2C_UNK sub_080121FC;
+extern M2C_UNK actorInitFlash;
 
 void sub_08012170(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) (0x10 | M2C_FIELD(arg0, u8 *, 0x28));
     M2C_FIELD(arg0, s32 *, 0x6C) = 0x150;
-    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_080121FC;
+    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &actorInitFlash;
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A3C;
     M2C_FIELD(arg0, s32 *, 0x50) = 0xA0;
 }

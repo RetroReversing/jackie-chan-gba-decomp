@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-extern M2C_UNK sub_080116FC;
+extern M2C_UNK actorLinkedAnimGate;
 
 struct FixedRec_030053A8 { u16 m0; u16 m2; u16 m4; u16 m6; };
 void sub_08010B24(void *arg0) {
@@ -52,5 +52,5 @@ void sub_08010B24(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x44) = (s32) var_r7;
     M2C_FIELD(arg0, s32 *, 0x48) = (s32) var_r0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080116FC;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorLinkedAnimGate;
 }

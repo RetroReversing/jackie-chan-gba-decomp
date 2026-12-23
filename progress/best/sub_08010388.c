@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_080117D0(void *);                       /* extern */
-extern M2C_UNK sub_080116FC;
+extern M2C_UNK actorLinkedAnimGate;
 
 typedef struct { unsigned char pad[132]; void * value; } __repair_field_84;
 void sub_08010388(void *arg0) {
@@ -96,6 +96,6 @@ block_15:
                 M2C_FIELD(temp_r1_5, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1_5, u8 *, 0xC));
             }
         }
-        M2C_FIELD(p, M2C_UNK **, 0x20) = &sub_080116FC;
+        M2C_FIELD(p, M2C_UNK **, 0x20) = &actorLinkedAnimGate;
     }
 }

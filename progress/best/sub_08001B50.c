@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08000A00(M2C_UNK *);                    /* extern */
-M2C_UNK sub_08000A24(u16 *);                        /* extern */
+M2C_UNK actorCacheSpriteSlot(u16 *);                        /* extern */
 M2C_UNK sub_08000A64(s32);                          /* extern */
 M2C_UNK sub_08001A3C(u8);                           /* extern */
 M2C_UNK sub_08002B78();                             /* extern */
 M2C_UNK setEaseTarget(u8);                           /* extern */
 M2C_UNK sub_08003110(s32);                          /* extern */
 M2C_UNK sub_0800311C(u8);                           /* extern */
-M2C_UNK sub_08004258(s32);                          /* extern */
+M2C_UNK objSpawnEntity(s32);                          /* extern */
 M2C_UNK sub_08007D54();                             /* extern */
 s32 spawnSpriteAt(s32, u16, u16, u16);               /* extern */
 M2C_UNK sub_0801BBBA(s32);                          /* extern */
@@ -60,8 +60,8 @@ sub_0801CCD6(0x03004AE0);
     sub_0801BE90(0x03004B20, 0);
     sub_0801CCBC(0x03004AE0);
     sub_08001A3C(*(u8 *)0x03003E80);
-    sub_08004258(0x96);
-    sub_08004258(0x97);
+    objSpawnEntity(0x96);
+    objSpawnEntity(0x97);
     sub_08002B78();
     var_r1 = *(u16 **)0x03003E1C;
     if (var_r1 != NULL) {
@@ -95,7 +95,7 @@ sub_0801CCD6(0x03004AE0);
         sub_08000A64(1);
     } else {
         sub_08000A00(&updateTrackedObjPos);
-        sub_08000A24(*(u16 **)0x03003E1C);
+        actorCacheSpriteSlot(*(u16 **)0x03003E1C);
     }
     *(s16 *)0x03004FD0 = *(s16 *)0x03004FD4 = 0;
     *(s32 *)0x03003E04 = -1;

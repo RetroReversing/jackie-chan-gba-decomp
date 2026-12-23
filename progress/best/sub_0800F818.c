@@ -20,7 +20,7 @@ s32 randNext();                                 /* extern */
 u32 randModulo(s32, s32);                         /* extern */
 s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
 extern s32 sub_0800F904;
-extern s32 sub_08011924;
+extern s32 actorBeginWanderTimer;
 
 extern u8 D_08022B89[];
 
@@ -65,7 +65,7 @@ do {
         if ((*(u16 **)((s8 *)arg0 + 0x84)) == NULL) {
             if (randModulo(randNext(), 0xFF) <= 0x95U) {
                 if (((*(s32 *)((s8 *)var_r0 + 0x70)) != 0) && (randModulo(randNext(), 0xFF) < (u32) D_08022B89[D_03003C88]) && ((*(u16 **)((s8 *)arg0 + 0x84)) == NULL) && (objActorOutOfRange(arg0, 0x2D, 3) == 0)) {
-                    var_r0_2 = sub_08011924;
+                    var_r0_2 = actorBeginWanderTimer;
                     goto block_17;
                 }
             } else {

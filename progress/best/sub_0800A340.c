@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 *sub_0800A5C8(s32, M2C_UNK);                    /* extern */
-s32 sub_0800A7A4(s32, M2C_UNK);                     /* extern */
+s32 objInCameraView(s32, M2C_UNK);                     /* extern */
 
 s32 sub_0800A340(void *arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
     s32 temp_r5;
@@ -40,7 +40,7 @@ s32 sub_0800A340(void *arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
         do {
             temp_r4 = arg0 + ((var_r6 * 4) + 0xC);
             temp_r5 = arg0 + ((M2C_FIELD(temp_r4, u8 *, 0) * 0x18) + 0x610);
-            if (sub_0800A7A4(temp_r5, arg3) != 0) {
+            if (objInCameraView(temp_r5, arg3) != 0) {
                 var_r10 += 1;
                 var_r0 = sub_0800A5C8(temp_r5, arg3);
                 if (var_r0 != NULL) {

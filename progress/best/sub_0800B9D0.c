@@ -26,9 +26,9 @@ extern M2C_UNK sub_0800AB5C;
 extern M2C_UNK sub_0800AE90;
 extern M2C_UNK actorBeginTurn;
 extern M2C_UNK sub_0800B96C;
-extern M2C_UNK sub_0800BEC4;
-extern M2C_UNK sub_0800BF1C;
-extern M2C_UNK sub_0800DB80;
+extern M2C_UNK actorInitAnim;
+extern M2C_UNK actorEnterHoldState;
+extern M2C_UNK actorStartRandomWait;
 
 void sub_0800B9D0(void *arg0) {
     s32 opk2_;
@@ -136,7 +136,7 @@ void sub_0800B9D0(void *arg0) {
         }
 block_45:
         if ((0x40 & *(u16 *)0x03004FD4) && (sub_08009EF0(arg0, 0x40) != 0) && !(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & 8) && (var_r5 == NULL)) {
-            var_r5_2 = &sub_0800BEC4;
+            var_r5_2 = &actorInitAnim;
             temp_r1_5 = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
             if (temp_r1_5 != NULL) {
                 var_r2 = temp_r1_5;
@@ -157,7 +157,7 @@ block_45:
         }
         if ((0x80 & *(u16 *)0x03004FD4) && (sub_08009EF0(arg0, 0x80) != 0) && !(opk0_ = 0x10, opk0_ &= M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58)) && (var_r5 == NULL)) {
             temp_r1_6 = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
-            var_r5_2 = &sub_0800BF1C;
+            var_r5_2 = &actorEnterHoldState;
             if (temp_r1_6 != NULL) {
                 var_r2 = temp_r1_6;
                 if (var_r2 != NULL) {
@@ -208,7 +208,7 @@ block_90:
         } else if ((0x100 & *(u16 *)0x03004FD0) && (var_r8 == 0)) {
             M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800AE90;
         } else if (((0x300 & *(u16 *)0x03004FD4) == 0x200) && (var_r5 == NULL)) {
-            var_r5_2 = &sub_0800DB80;
+            var_r5_2 = &actorStartRandomWait;
             temp_r1_8 = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
             if (temp_r1_8 != NULL) {
                 var_r2 = temp_r1_8;

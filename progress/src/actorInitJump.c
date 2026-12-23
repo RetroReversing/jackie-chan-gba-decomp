@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK actorJumpStep(void *);                       /* extern */
 void *poolAllocRecord(s32, s32);                       /* extern */
-extern M2C_UNK sub_08019AB4;
+extern M2C_UNK actorJumpTick;
 
 typedef struct {
     char pad0[0x18];
@@ -45,7 +45,7 @@ typedef struct {
 
 /**
  * Starts an actor's jump. It attaches the shared record returned by poolAllocRecord, clears that record's
- * flag bits, sets the jump counters, runs actorJumpStep, and installs sub_08019AB4 as the per-frame
+ * flag bits, sets the jump counters, runs actorJumpStep, and installs actorJumpTick as the per-frame
  * callback.
  */
 void actorInitJump(void *objIn) {
@@ -71,6 +71,6 @@ void actorInitJump(void *objIn) {
     (((Rec_sub_08019854_arg0 *) obj)->m4C) = 0;
     (((Rec_sub_08019854_arg0 *) obj)->m50) = 0;
     actorJumpStep(obj);
-    (((Rec_sub_08019854_arg0 *) obj)->m20) = &sub_08019AB4;
+    (((Rec_sub_08019854_arg0 *) obj)->m20) = &actorJumpTick;
     objTryAllocSlot(0x4C);
 }

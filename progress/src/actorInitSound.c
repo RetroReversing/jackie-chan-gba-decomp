@@ -32,7 +32,7 @@ extern void sub_08016A70();
 extern void sub_08016A7C();
 extern void sub_08016A88();
 extern void sub_08016A8C();
-extern void sub_080169F0();
+extern void actorStartAltSpawn();
 extern void sub_08011A68();
 Snd *poolAllocRecord(u8, void *);
 extern u8 D_03004B20[];
@@ -53,7 +53,7 @@ void actorInitSound(Obj *obj)
     obj->m40 = sub_08016A88;
     obj->m88 = sub_08016A8C;
     obj->m8C = 0;
-    obj->m90 = sub_080169F0;
+    obj->m90 = actorStartAltSpawn;
     obj->m94 = sub_08011A68;
     switch (obj->m14) {
     case 0x43:

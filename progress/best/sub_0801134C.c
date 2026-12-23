@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 sub_080098B0(void *, s32, s32, s32);                 /* extern */
 extern M2C_UNK sub_08009A3C;
 extern M2C_UNK sub_08010B24;
-extern M2C_UNK sub_080118E0;
+extern M2C_UNK wanderFinishCallback;
 
 extern s32 gRelocBase;
 
@@ -136,7 +136,7 @@ block_29:
             temp_r1_6 = M2C_FIELD(var_r6, M2C_UNK **, 0x18);
             ((struct { u8 lo_:3; u8 f_:1; u8 hi_:4; } *) &M2C_FIELD(temp_r1_6, u8 *, 0x10))->f_ = 0;
         }
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080118E0;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &wanderFinishCallback;
         return;
     }
     temp_r1_7 = M2C_FIELD(arg0, s32 *, 0x58) & 1;

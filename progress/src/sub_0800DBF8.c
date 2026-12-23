@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0800BD7C(void *);                       /* extern */
-extern M2C_UNK sub_0800DB44;
+extern M2C_UNK objBeginFlagWait;
 
 void sub_0800DBF8(void *arg0) {
     void *__repair_hdr_arg0 = arg0;
@@ -26,6 +26,6 @@ void sub_0800DBF8(void *arg0) {
         return;
     }
     if ((s32) (M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28) << 0x1D) < 0) {
-        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800DB44;
+        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &objBeginFlagWait;
     }
 }

@@ -1,6 +1,6 @@
 extern u32 randNext(void);
 extern u32 randModulo(u32, u32);
-extern void sub_080116FC(void);
+extern void actorLinkedAnimGate(void);
 
 struct Range { u16 minX; u16 maxX; u16 minY; u16 maxY; };
 extern struct Range wanderRange;
@@ -34,7 +34,7 @@ static inline u32 RandRange(u32 a, u32 b)
 
 /**
  * Picks a random spot inside wanderRange and moves the actor there. It also clears the three m68-m70
- * motion fields and sets the actor's next callback to sub_080116FC.
+ * motion fields and sets the actor's next callback to actorLinkedAnimGate.
  */
 void actorPickRandomSpot(struct Obj *actor)
 {
@@ -46,5 +46,5 @@ void actorPickRandomSpot(struct Obj *actor)
     y = RandRange(wanderRange.minY, wanderRange.maxY);
     actor->x = x;
     actor->y = y;
-    actor->func = sub_080116FC;
+    actor->func = actorLinkedAnimGate;
 }

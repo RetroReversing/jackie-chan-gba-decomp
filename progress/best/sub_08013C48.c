@@ -20,7 +20,7 @@ s32 randNext();                       /* extern */
 u32 randModulo(s32, s32);                         /* extern */
 s32 sub_08009ADC(void *);                           /* extern */
 extern M2C_UNK sub_08013E54;
-extern M2C_UNK sub_08014A9C;
+extern M2C_UNK actorBeginTargetState;
 
 typedef struct {
     char pad0[0x4];
@@ -102,7 +102,7 @@ void sub_08013C48(void *arg0) {
     (((Rec_sub_08013C48_arg0 *) arg0)->m70) = randModulo(randNext(), 0xFF);
     (((Rec_sub_08013C48_arg0 *) arg0)->m4) = 0x78;
     if ((randModulo(randNext(), 0xFF) <= 0x1DU) || (sub_08009ADC(arg0) != 0)) {
-        var_r0 = &sub_08014A9C;
+        var_r0 = &actorBeginTargetState;
         goto block_37;
     }
     (void)&temp_r2;

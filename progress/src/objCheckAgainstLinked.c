@@ -4,7 +4,7 @@ extern u16 *curActorPtr;
 extern u32 gRelocBase;
 extern void sub_080175FC(void);
 extern void objPickLinkedCallback(void);
-s32 sub_08017D68(s32, void *, s32, s32, s32);
+s32 actorSpawnChildSprite(s32, void *, s32, s32, s32);
 void objTryAllocSlot(u16);
 
 /**
@@ -35,7 +35,7 @@ void objCheckAgainstLinked(Obj *obj) {
     } else if (obj->m5C > linked->m5C && !(obj->m18->flags & 1)) {
         obj->m20 = sub_080175FC;
     } else {
-        obj->m44 = sub_08017D68(0x74, obj, 0x41, 0x4B, -1);
+        obj->m44 = actorSpawnChildSprite(0x74, obj, 0x41, 0x4B, -1);
         rec = obj->m18;
         newType = 2;
         rec->type = newType;

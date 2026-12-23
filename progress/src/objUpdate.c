@@ -5,7 +5,7 @@ struct Obj { u8 m0; u8 m1; u8 pad2[0x16]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj
 void objApplyMotion(Obj *);
 void objSyncSprite(Obj *);
 void objTickFlagTimers(Obj *);
-void objWrapX(Obj *);
+void objClampXToCamera(Obj *);
 extern u32 gRelocBase;
 extern s32 gWindowEnabled;
 extern u8 gSequenceStage;
@@ -64,7 +64,7 @@ s32 objUpdate(Obj *o) {
     if (a->m20)
         a->m20(a);
     if ((s32)(o->mD8 << 27) >= 0)
-        objWrapX(o);
+        objClampXToCamera(o);
     objSyncSprite(d);
     gWindowEnabled = d->m58 & 1 ? -1 : 0;
     if (gSequenceStage != 7)

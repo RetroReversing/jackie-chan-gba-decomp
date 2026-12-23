@@ -31,7 +31,7 @@ typedef struct {
     void *cursor;
 } InputLog;
 
-extern u16 gFlagHoldMask;
+extern u16 gKeysHeld;
 
 /* Records one frame of input. It counts the frames the current buttons have been held and, when the
    buttons change (or on the first frame), closes the previous run and starts a new one. Returns -1
@@ -58,14 +58,14 @@ s32 recordInputFrame(InputLog *log) {
         log->cursor = (void *)(log->bufferStart + 4);
         goto block_7;
     }
-    if (gFlagHoldMask != ((InputRun *)run)->buttons) {
+    if (gKeysHeld != ((InputRun *)run)->buttons) {
         ((InputRun *)run)->frames = runFrames;
         log->cursor = (void *)((log->cursor) + 4);
         do { newRun = -1; } while (0);
     }
     if (newRun != 0) {
 block_7:
-        M2C_FIELD(log->cursor, u16 *, 0) = (u16)gFlagHoldMask;
+        M2C_FIELD(log->cursor, u16 *, 0) = (u16)gKeysHeld;
         log->runFrames = 0U;
     }
     return result;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateEntryFlags(s32, s32);                     /* extern */
 s32 sub_0801CE9C(s32);                              /* extern */
-extern M2C_UNK sub_080032A0;
+extern M2C_UNK actorRepeatCountdownCb;
 
 typedef struct {
     char pad0[0x18];
@@ -56,7 +56,7 @@ typedef struct {
 } Rec_sub_080026BC_temp_r0_3;
 
 extern s32 gRelocBase;
-extern u32 D_03000A98;
+extern u32 gHeldObj;
 extern u8 D_03000AA0;
 extern s32 D_03003E78;
 extern s32 D_03003E8C;
@@ -101,13 +101,13 @@ void sub_080026BC(void) {
                 (((Rec_sub_080026BC_temp_r1_3 *) temp_r1_3)->m9) = (s8) temp_r3;
                 (((Rec_sub_080026BC_temp_r1_3 *) temp_r1_3)->mB) = (s8) temp_r3;
                 (((Rec_sub_080026BC_temp_r1_3 *) temp_r1_3)->mC) = (u8) (0xF7 & (((Rec_sub_080026BC_temp_r1_3 *) temp_r1_3)->mC));
-                (((Rec_sub_080026BC_var_r4 *) var_r4)->m24) = &sub_080032A0;
+                (((Rec_sub_080026BC_var_r4 *) var_r4)->m24) = &actorRepeatCountdownCb;
                 lit0_ = 0xC2;
                 lit1_ = 1;
                 (((Rec_sub_080026BC_var_r4 *) var_r4)->m3) = 0xC2;
                 (((Rec_sub_080026BC_var_r4 *) var_r4)->m4) = lit1_;
-                D_03000A98 = sub_0801CE9C(0x100);
-                updateEntryFlags(D_03000A98, 2);
+                gHeldObj = sub_0801CE9C(0x100);
+                updateEntryFlags(gHeldObj, 2);
                 (((Rec_sub_080026BC_var_r4 *) var_r4)->m0) = (u8) (-2 & (((Rec_sub_080026BC_var_r4 *) var_r4)->m0));
                 temp_r0_3 = (((Rec_sub_080026BC_var_r4 *) var_r4)->m18);
                 (((Rec_sub_080026BC_temp_r0_3 *) temp_r0_3)->mC) = (u8) (0xEF & (((Rec_sub_080026BC_temp_r0_3 *) temp_r0_3)->mC));

@@ -5,16 +5,16 @@ struct Node { u8 m0; u8 m1; u8 m2; u8 pad3[0x11]; s32 m14; s32 m18; s32 m1C; u8 
 struct Obj { u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24)(Obj *); u8 pad28[2]; u8 m2A; u8 pad2B[0x59]; u16 *m84; u8 pad88[0x70]; s32 mF8; };
 void objRunAltCallback(Obj *);
 void sub_0800CDD8(Obj *);
-void sub_0800CF84(Obj *);
-void sub_0800CFC4(Obj *);
+void actorToggleSideAndRearm(Obj *);
+void actorToggleSideAndRearmAlt(Obj *);
 void actorBeginTurn(Obj *);
 void sub_0800522C(Obj *, s32, s32);
 extern u32 gRelocBase;
 extern s32 D_03000C28;
 extern u8 D_03000C24;
 extern Node *scriptCursor;
-extern u16 gFlagSetMask;
-extern u16 gFlagHoldMask;
+extern u16 gKeysPressed;
+extern u16 gKeysHeld;
 extern u16 D_08022686;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -45,7 +45,7 @@ void sub_0800C820(Obj *o) {
             D_03000C24 = o->m18->m9;
         }
     }
-    if (gFlagSetMask & scriptCursor->m2) {
+    if (gKeysPressed & scriptCursor->m2) {
         scriptCursor = scriptCursor->m24;
         o->m24 = sub_0800CDD8;
         o->m20 = objRunAltCallback;
@@ -68,24 +68,24 @@ void sub_0800C820(Obj *o) {
     } else if (scriptCursor->m14 != 0) {
         u16 v;
         if (a->m18->mC & 1)
-            v = gFlagHoldMask & 0x10;
+            v = gKeysHeld & 0x10;
         else
-            v = gFlagHoldMask & 0x20;
-        if (v != 0 && (gFlagSetMask & 1)) {
+            v = gKeysHeld & 0x20;
+        if (v != 0 && (gKeysPressed & 1)) {
             actorBeginTurn(o);
-            o->m24 = sub_0800CF84;
+            o->m24 = actorToggleSideAndRearm;
             o->m20 = objRunAltCallback;
             o->m20(o);
         }
     } else if (scriptCursor->m18 != 0) {
         u16 v;
         if (a->m18->mC & 1)
-            v = gFlagHoldMask & 0x10;
+            v = gKeysHeld & 0x10;
         else
-            v = gFlagHoldMask & 0x20;
-        if (v != 0 && (gFlagSetMask & 2)) {
+            v = gKeysHeld & 0x20;
+        if (v != 0 && (gKeysPressed & 2)) {
             actorBeginTurn(o);
-            o->m24 = sub_0800CFC4;
+            o->m24 = actorToggleSideAndRearmAlt;
             o->m20 = objRunAltCallback;
             o->m20(o);
         }

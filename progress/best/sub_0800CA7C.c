@@ -21,21 +21,21 @@ M2C_UNK sub_080055D4(void *, u16 *);                        /* extern */
 M2C_UNK sub_0800D504(void *, s32);                  /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_0800C7CC;
+extern M2C_UNK scriptCursorResetAlt;
 extern M2C_UNK sub_0800C820;
 extern M2C_UNK actorRunScriptStep;
 extern M2C_UNK actorTickScriptCounter;
-extern M2C_UNK sub_0800D150;
-extern M2C_UNK sub_0800D19C;
-extern M2C_UNK sub_0800D1F0;
+extern M2C_UNK actorStartScriptB;
+extern M2C_UNK actorInitScriptCursor;
+extern M2C_UNK actorInitScriptCursorB;
 extern M2C_UNK objEnterTimedState;
-extern M2C_UNK sub_0800DAF8;
+extern M2C_UNK actorInitIdleState;
 
 extern s32 gRelocBase;
 extern u8 D_03000C24;
 extern s32 D_03000C28;
-extern u16 gFlagSetMask;
-extern u16 gFlagHoldMask;
+extern u16 gKeysPressed;
+extern u16 gKeysHeld;
 
 typedef struct {
     char pad0[0x18];
@@ -111,7 +111,7 @@ void sub_0800CA7C(void *arg0) {
         (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = &sub_0800C820;
         return;
     }
-    do { do { temp_r3 = gFlagSetMask & (((Rec_sub_0800CA7C_temp_r2 *) (temp_r2 = *(void **)0x0300531C))->m2); } while (0); } while (0);
+    do { do { temp_r3 = gKeysPressed & (((Rec_sub_0800CA7C_temp_r2 *) (temp_r2 = *(void **)0x0300531C))->m2); } while (0); } while (0);
     if (temp_r3 != 0) {
         (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = &actorRunScriptStep;
         return;
@@ -157,10 +157,10 @@ void sub_0800CA7C(void *arg0) {
         return;
     }
     if ((((Rec_sub_0800CA7C_temp_r2 *) temp_r2)->mC) != 0) {
-        if (1 & (gFlagHoldMask)) {
-            if (2 & (gFlagHoldMask)) {
+        if (1 & (gKeysHeld)) {
+            if (2 & (gKeysHeld)) {
                 if (0x20 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4)) {
-                    var_r5 = &sub_0800D1F0;
+                    var_r5 = &actorInitScriptCursorB;
                     temp_r1_3 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
                     if (temp_r1_3 != NULL) {
                         var_r0 = temp_r1_3;
@@ -184,9 +184,9 @@ void sub_0800CA7C(void *arg0) {
             goto block_53;
         }
 block_34:
-        if (2 & gFlagHoldMask) {
-            if ((0x40 & gFlagSetMask) && (2 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
-                var_r5 = &sub_0800D19C;
+        if (2 & gKeysHeld) {
+            if ((0x40 & gKeysPressed) && (2 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
+                var_r5 = &actorInitScriptCursor;
                 temp_r1_4 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
                 if (temp_r1_4 != NULL) {
                     var_r0 = temp_r1_4;
@@ -205,8 +205,8 @@ block_34:
                 }
                 goto block_101;
             }
-            if ((2 & gFlagHoldMask) && ((0x140 & gFlagSetMask) == 0x140)) {
-                var_r5 = &sub_0800D150;
+            if ((2 & gKeysHeld) && ((0x140 & gKeysPressed) == 0x140)) {
+                var_r5 = &actorStartScriptB;
                 temp_r1_4 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
 block_50:
                 if (temp_r1_4 != NULL) {
@@ -228,7 +228,7 @@ block_98:
             goto block_53;
         }
 block_53:
-        if ((0x142 & gFlagHoldMask) != 0x142) {
+        if ((0x142 & gKeysHeld) != 0x142) {
             return;
         }
         if (1 & (((Rec_sub_0800CA7C_temp_r1 *) temp_r1)->mC)) {
@@ -279,23 +279,23 @@ block_101:
             var_r0_2 = NULL;
         }
         if (var_r0_2 != NULL) {
-            if (2 & gFlagSetMask) {
+            if (2 & gKeysPressed) {
                 sub_0800D504(arg0, 0);
             }
-        } else if (1 & gFlagHoldMask) {
-            if ((0x40 & gFlagSetMask) && (4 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
-                var_r5 = &sub_0800C7CC;
+        } else if (1 & gKeysHeld) {
+            if ((0x40 & gKeysPressed) && (4 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
+                var_r5 = &scriptCursorResetAlt;
                 temp_r1_4 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
                 goto block_50;
             }
-            if (1 & gFlagHoldMask) {
-                if ((0x100 & gFlagSetMask) && (0x100 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
-                    (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = &sub_0800DAF8;
+            if (1 & gKeysHeld) {
+                if ((0x100 & gKeysPressed) && (0x100 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
+                    (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = &actorInitIdleState;
                     return;
                 }
-                if ((1 & (gFlagHoldMask)) && (2 & (gFlagHoldMask))) {
+                if ((1 & (gKeysHeld)) && (2 & (gKeysHeld))) {
                     if ((0x20 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
-                        var_r5 = &sub_0800D1F0;
+                        var_r5 = &actorInitScriptCursorB;
                         temp_r1_4 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
                         var_r0 = temp_r1_4; if (temp_r1_4 != NULL) {
                             goto block_94;

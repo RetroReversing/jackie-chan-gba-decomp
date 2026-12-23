@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08019FE0;
+extern M2C_UNK actorWaitTimerTick;
 
 typedef struct {
     char pad0[0x8];
@@ -48,5 +48,5 @@ void sub_08019F7C(void *arg0) {
     (((Rec_sub_08019F7C_temp_r1 *) temp_r1)->m9) = 0;
     (((Rec_sub_08019F7C_temp_r1 *) temp_r1)->mB) = 0;
     (((Rec_sub_08019F7C_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08019F7C_temp_r1 *) temp_r1)->mC));
-    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_08019FE0;
+    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorWaitTimerTick;
 }

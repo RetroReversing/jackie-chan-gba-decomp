@@ -37,20 +37,25 @@ typedef struct {
     u8 mC;
 } Rec_sub_08016444_temp_r1;
 
-void objEnterPausedState(void *arg0, M2C_UNK *arg1) {
-    void *temp_r1;
+/**
+ * Puts an object into paused state 2 and sets the callback to run on resume. If the object is already
+ * paused it only replaces the pending callback. Otherwise it sets the anim to 3, stores the resume
+ * callback at +0x24, and runs objRunAltCallback once.
+ */
+void objEnterPausedState(void *obj, M2C_UNK *resumeCallback) {
+    void *anim;
 
-    if ((((Rec_sub_08016444_arg0 *) arg0)->m5) == 2) {
-        (((Rec_sub_08016444_arg0 *) arg0)->m20) = arg1;
+    if ((((Rec_sub_08016444_arg0 *) obj)->m5) == 2) {
+        (((Rec_sub_08016444_arg0 *) obj)->m20) = resumeCallback;
         return;
     }
-    (((Rec_sub_08016444_arg0 *) arg0)->m5) = 2U;
-    temp_r1 = (((Rec_sub_08016444_arg0 *) arg0)->m18);
-    (((Rec_sub_08016444_temp_r1 *) temp_r1)->m8) = 3;
-    (((Rec_sub_08016444_temp_r1 *) temp_r1)->m9) = 0;
-    (((Rec_sub_08016444_temp_r1 *) temp_r1)->mB) = 0;
-    (((Rec_sub_08016444_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08016444_temp_r1 *) temp_r1)->mC));
-    (((Rec_sub_08016444_arg0 *) arg0)->m24) = arg1;
-    (((Rec_sub_08016444_arg0 *) arg0)->m20) = &objRunAltCallback;
-    ((void (*)()) ((((Rec_sub_08016444_arg0 *) arg0)->m20)))(arg0);
+    (((Rec_sub_08016444_arg0 *) obj)->m5) = 2U;
+    anim = (((Rec_sub_08016444_arg0 *) obj)->m18);
+    (((Rec_sub_08016444_temp_r1 *) anim)->m8) = 3;
+    (((Rec_sub_08016444_temp_r1 *) anim)->m9) = 0;
+    (((Rec_sub_08016444_temp_r1 *) anim)->mB) = 0;
+    (((Rec_sub_08016444_temp_r1 *) anim)->mC) = (u8) (0xF7 & (((Rec_sub_08016444_temp_r1 *) anim)->mC));
+    (((Rec_sub_08016444_arg0 *) obj)->m24) = resumeCallback;
+    (((Rec_sub_08016444_arg0 *) obj)->m20) = &objRunAltCallback;
+    ((void (*)()) ((((Rec_sub_08016444_arg0 *) obj)->m20)))(obj);
 }

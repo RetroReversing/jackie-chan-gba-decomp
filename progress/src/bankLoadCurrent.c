@@ -4,7 +4,7 @@ typedef struct { char pad0[0x20]; u8 m20; } Actor;
 typedef struct { char pad0[0xC]; u16 mC; u16 mE; char pad10[0x1C]; s32 m2C; char pad30[4]; u8 m34; u8 m35; } Cfg;
 typedef struct { s32 pad0; Cfg *cfg; void **banks[2]; s32 cur; char pad14[8]; s32 m1C; char pad20[0x10]; s32 m30; char pad34[0xD]; u8 m41; char pad42[0x142]; s32 m184; u32 m188; } G;
 extern G *D_03005474;
-extern void sub_0801E6B8(s32, u32);
+extern void memZeroFast(s32, u32);
 extern u8 sub_0801E984(s32 *, s32, u16, s32 *, u32 *);
 extern void sub_08020D3C(void *, s32);
 
@@ -23,7 +23,7 @@ s32 bankLoadCurrent(s32 *entryCount) {
     u32 count;
 
     if (flag == 0) {
-        sub_0801E6B8(data, size);
+        memZeroFast(data, size);
         D_03005474->m30 = flag;
         D_03005474->cur = 1;
         count = *entryCount;

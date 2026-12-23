@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
-extern M2C_UNK sub_08018640;
+extern M2C_UNK actorSpawnSidePair;
 extern M2C_UNK sub_080187F0;
 extern M2C_UNK sub_08018A28;
 extern M2C_UNK sub_08018A30;
@@ -54,5 +54,5 @@ void actorInitSpawner(void *actor) {
     sub_08017F1C(actor, 0x083C52BC);
     (((Rec_sub_08018A38_arg0 *) actor)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_08018A38_arg0 *) actor)->m0));
     (((Rec_sub_08018A38_arg0 *) actor)->m29) = (u8) (4 | (((Rec_sub_08018A38_arg0 *) actor)->m29));
-    (((Rec_sub_08018A38_arg0 *) actor)->m20) = &sub_08018640;
+    (((Rec_sub_08018A38_arg0 *) actor)->m20) = &actorSpawnSidePair;
 }

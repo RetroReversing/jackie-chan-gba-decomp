@@ -2,11 +2,11 @@ typedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; } Spr;
 typedef struct Obj Obj;
 struct Obj { u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); u8 pad24[4]; u8 m28; u8 pad29[0x2F]; u32 m58; u8 pad5C[0xC]; s32 m68; };
 void sub_0800AB5C(Obj *);
-void sub_0800D0AC(Obj *);
-void sub_0800C728(Obj *);
+void actorStartScript(Obj *);
+void scriptCursorReset(Obj *);
 void sub_0800BD7C(Obj *);
 void screenRunUntilBPressed(const void *);
-extern u16 gFlagSetMask;
+extern u16 gKeysPressed;
 extern s32 D_03000C18;
 extern s32 D_03000C1C;
 
@@ -25,9 +25,9 @@ void playerBackFlipLoop(Obj *obj) {
 
     if (!(obj->m58 & 1))
         obj->m20 = sub_0800AB5C;
-    if (gFlagSetMask & 2)
+    if (gKeysPressed & 2)
         D_03000C18 = -1;
-    else if (gFlagSetMask & 1)
+    else if (gKeysPressed & 1)
         D_03000C1C = -1;
     switch (obj->m18->m8) {
     case 0x20:
@@ -41,9 +41,9 @@ void playerBackFlipLoop(Obj *obj) {
     case 0x22:
         if (obj->m18->mC & 8) {
             if (D_03000C18 != 0)
-                self->m20 = sub_0800D0AC;
+                self->m20 = actorStartScript;
             else if (D_03000C1C != 0)
-                self->m20 = sub_0800C728;
+                self->m20 = scriptCursorReset;
             else
                 set_anim(obj->m18, 0x23);
         }

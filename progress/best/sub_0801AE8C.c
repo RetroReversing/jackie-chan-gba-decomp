@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
-M2C_UNK sub_08004980();                             /* extern */
-M2C_UNK sub_08004A74(u16, M2C_UNK *);               /* extern */
+M2C_UNK keyPollInput();                             /* extern */
+M2C_UNK u32ToDecimalStr(u16, M2C_UNK *);               /* extern */
 s32 sub_0801AC04(s32, u8, u32, M2C_UNK *);          /* extern */
 M2C_UNK sub_0801AD20();                             /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
@@ -71,7 +71,7 @@ char *__repair_addr;
     }
     temp_r4_2 = *(u8 *)0x03003199 + __repair_temp_r0_1;
     if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
-        sub_08004A74(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u16 *, 0xE), sp0);
+        u32ToDecimalStr(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u16 *, 0xE), sp0);
         *(s32 *)(0x03002C68 + (*(u8 *)0x03003158 * 4)) = sub_0801AC04(*(s32 *)0x03003154, temp_r4_2, 0x28U, sp0);
         *(u8 *)0x03003158 += 1;
     }
@@ -83,7 +83,7 @@ char *__repair_addr;
     temp_r4_4 = *(u8 *)0x03003199 + temp_r4_3;
     __repair_hoisted = M2C_FIELD(arg0, M2C_UNK **, 0x18);
     if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
-        sub_08004A74(M2C_FIELD(__repair_hoisted, u16 *, 0x12), sp0);
+        u32ToDecimalStr(M2C_FIELD(__repair_hoisted, u16 *, 0x12), sp0);
 __repair_addr = (char *)(0x03002C68 + (*(u8 *)0x03003158 * 4));
 
         *(s32 *)(__repair_addr) = sub_0801AC04(*(s32 *)0x03003154, temp_r4_4, 0x28U, sp0);
@@ -101,7 +101,7 @@ __repair_addr = (char *)(0x03002C68 + (*(u8 *)0x03003158 * 4));
     *(s8 *)0x03003198 = 5;
     temp_r4_5 = *(u8 *)0x03003199 + 0x28;
     if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
-        sub_08004A74((u16) M2C_FIELD(arg0, s32 *, 0x20), sp0);
+        u32ToDecimalStr((u16) M2C_FIELD(arg0, s32 *, 0x20), sp0);
         *(s32 *)(0x03002C68 + (*(u8 *)0x03003158 * 4)) = sub_0801AC04(*(s32 *)0x03003154, temp_r4_5, 0x38U, sp0);
         *(u8 *)0x03003158 += 1;
     }
@@ -113,7 +113,7 @@ __repair_addr = (char *)(0x03002C68 + (*(u8 *)0x03003158 * 4));
     *(s8 *)0x03003198 = 5;
     
     if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
-        sub_08004A74((u16) M2C_FIELD(arg0, u8 *, 3), sp0);
+        u32ToDecimalStr((u16) M2C_FIELD(arg0, u8 *, 3), sp0);
         *(s32 *)(0x03002C68 + (*(u8 *)0x03003158 * 4)) = sub_0801AC04(*(s32 *)0x03003154, (*(u8 *)0x03003199 + 0x28), 0x48U, sp0);
         *(u8 *)0x03003158 += 1;
     }
@@ -125,7 +125,7 @@ __repair_addr = (char *)(0x03002C68 + (*(u8 *)0x03003158 * 4));
     *(s8 *)0x03003198 = 5;
     temp_r4_7 = *(u8 *)0x03003199 + 0x28;
     if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
-        sub_08004A74((u16) M2C_FIELD(arg0, u8 *, 4), sp0);
+        u32ToDecimalStr((u16) M2C_FIELD(arg0, u8 *, 4), sp0);
         *(s32 *)(0x03002C68 + (*(u8 *)0x03003158 * 4)) = sub_0801AC04(*(s32 *)0x03003154, temp_r4_7, 0x58U, sp0);
         *(u8 *)0x03003158 += 1;
     }
@@ -137,7 +137,7 @@ __repair_addr = (char *)(0x03002C68 + (*(u8 *)0x03003158 * 4));
     *(s8 *)0x03003198 = 5;
     __repair_temp_r0_1 = *(u8 *)0x03003199 + 0x28;
     if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
-        sub_08004A74((u16) M2C_FIELD(arg0, u8 *, 5), sp0);
+        u32ToDecimalStr((u16) M2C_FIELD(arg0, u8 *, 5), sp0);
         *(s32 *)(0x03002C68 + (*(u8 *)0x03003158 * 4)) = sub_0801AC04(*(s32 *)0x03003154, __repair_temp_r0_1, 0x68U, sp0);
         *(u8 *)0x03003158 += 1;
     }
@@ -177,7 +177,7 @@ block_36:
         }
         __repair_temp_r0_1 = *(u8 *)0x03003199 + temp_r4_9;
         if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
-            sub_08004A74((u16) M2C_FIELD(arg0, s32 *, 0x5C), sp0);
+            u32ToDecimalStr((u16) M2C_FIELD(arg0, s32 *, 0x5C), sp0);
             *(s32 *)(0x03002C68 + (*(u8 *)0x03003158 * 4)) = sub_0801AC04(*(s32 *)0x03003154, __repair_temp_r0_1, temp_r7, sp0);
             *(u8 *)0x03003158 = (u8) (*(u8 *)0x03003158 + 1);
         }
@@ -188,7 +188,7 @@ block_36:
         }
         temp_r4_12 = *(u8 *)0x03003199 + lit0_;
         if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
-            sub_08004A74((u16) M2C_FIELD(arg0, s32 *, 0x60), sp0);
+            u32ToDecimalStr((u16) M2C_FIELD(arg0, s32 *, 0x60), sp0);
             *(s32 *)(0x03002C68 + (*(u8 *)0x03003158 * 4)) = sub_0801AC04(*(s32 *)0x03003154, temp_r4_12, temp_r7, sp0);
             *(u8 *)0x03003158 = (u8) (*(u8 *)0x03003158 + 1);
         }
@@ -199,7 +199,7 @@ block_36:
         }
         temp_r4_14 = *(u8 *)0x03003199 + temp_r4_13;
         if ((u32) *(u8 *)0x03003158 <= 0x3FU) {
-            sub_08004A74((u16) M2C_FIELD(arg0, s32 *, 0x64), sp0);
+            u32ToDecimalStr((u16) M2C_FIELD(arg0, s32 *, 0x64), sp0);
             *(s32 *)(0x03002C68 + (*(u8 *)0x03003158 * 4)) = sub_0801AC04(*(s32 *)0x03003154, temp_r4_14, temp_r7, sp0);
             *(u8 *)0x03003158 = (u8) (*(u8 *)0x03003158 + 1);
         }
@@ -210,7 +210,7 @@ block_36:
     }
     do {
         sub_080048A4(1);
-        sub_08004980();
+        keyPollInput();
         objUpdateAll();
         sub_0801BE90(0x03003160, 0x03003E30);
     } while (!(2 & *(u16 *)0x03004FD0));

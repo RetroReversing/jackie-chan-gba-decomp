@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08000A00(M2C_UNK *);                    /* extern */
 extern M2C_UNK updateTrackedObjPos;
-extern M2C_UNK sub_08007A34;
+extern M2C_UNK decayCheckSettled;
 
 void sub_08007A7C(void *arg0) {
     sub_08000A00(&updateTrackedObjPos);
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08007A34;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &decayCheckSettled;
 }

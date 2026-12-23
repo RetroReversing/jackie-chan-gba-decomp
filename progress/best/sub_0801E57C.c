@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK linkQueueWrite(s32);                          /* extern */
-M2C_UNK sub_0801E400();                             /* extern */
+M2C_UNK linkQueueFinish();                             /* extern */
 M2C_UNK dma3Copy16(s16 *, s32, u32);              /* extern */
 
 s32 sub_0801E57C(s32 arg0, u16 *arg1) {
@@ -81,6 +81,6 @@ loop_10:
             goto loop_10;
         }
     }
-    sub_0801E400();
+    linkQueueFinish();
     return var_r4;
 }

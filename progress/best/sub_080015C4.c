@@ -20,10 +20,10 @@ M2C_UNK sub_08001B50(s32);                          /* extern */
 M2C_UNK sub_08001E88();                             /* extern */
 M2C_UNK blendQueueUpdate();                             /* extern */
 s32 sub_08003E1C();                                 /* extern */
-M2C_UNK sub_08004258(s32);                          /* extern */
+M2C_UNK objSpawnEntity(s32);                          /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_080048A4(u8);                           /* extern */
-M2C_UNK sub_08004980();                             /* extern */
+M2C_UNK keyPollInput();                             /* extern */
 s32 sub_08007168(u16 *);                            /* extern */
 M2C_UNK sub_080092B0();                             /* extern */
 M2C_UNK sub_0800A098(s32, s32);                     /* extern */
@@ -35,7 +35,7 @@ void sub_080154E8(s32);
 M2C_UNK sub_08015500();                             /* extern */
 s32 sub_08015524(s32);                              /* extern */
 M2C_UNK sub_08018CB8();                             /* extern */
-M2C_UNK sub_08018F64();               /* extern */
+M2C_UNK counterStart();               /* extern */
 M2C_UNK sub_0801A124();                             /* extern */
 M2C_UNK screenRunMenu();                             /* extern */
 M2C_UNK sub_0801B8B4(u16);                          /* extern */
@@ -65,8 +65,8 @@ extern u8 gSequenceStage;
 extern u16 D_03003E88;
 extern s32 D_03003E8C;
 extern s32 gSequenceJumpPending;
-extern u16 gFlagSetMask;
-extern u16 gFlagHoldMask;
+extern u16 gKeysPressed;
+extern u16 gKeysHeld;
 extern u16 *D_03005040;
 extern u16 *curActorPtr;
 struct R4AE0 { u8 pad0[2]; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u8 pad8[4]; u16 mC; u16 mE; u16 m10; };
@@ -126,7 +126,7 @@ char *__repair_addr;
     sp0 = 0;
     D_03003E8C = var_r7;
     D_03003E78 = arg1;
-    sub_08018F64(7);
+    counterStart(7);
     if ((var_r7 == 0) && (gSequenceStage == 0) && (gSequenceJumpPending == 0)) {
         sub_0801A124();
     }
@@ -140,7 +140,7 @@ char *__repair_addr;
         temp_r0 = sub_08015440();
         var_r10 = temp_r0;
         sub_0801546C(temp_r0, arg0);
-        sub_08004258(0x99);
+        objSpawnEntity(0x99);
     }
     if (arg1 != 0) {
         sp0 = sub_08015440();
@@ -162,7 +162,7 @@ char *__repair_addr;
                 } else { var_r5=0; }
             }
         } else {
-            sub_08004980();
+            keyPollInput();
         }
         if ((arg1 != 0) && (var_r5 != 0)) {
             
@@ -171,26 +171,26 @@ char *__repair_addr;
             } else { var_r5=0; }
         }
         D_03003E88 = (u16) (D_03003E88 + 1);
-        if (0xC & (gFlagSetMask)) {
+        if (0xC & (gKeysPressed)) {
             if (sub_08003E1C() == 0) {
-                sub_08018F64(7, NULL);
+                counterStart(7, NULL);
                 var_r5 = 0;
                 do { var_r9 = 1; } while (0);
             } else {
-                sub_08018F64(7, &sub_08001EC0);
-                D_03000A40 = gFlagHoldMask;
+                counterStart(7, &sub_08001EC0);
+                D_03000A40 = gKeysHeld;
             }
-        } else if (8 & (gFlagSetMask)) {
+        } else if (8 & (gKeysPressed)) {
             screenRunMenu();
         }
         {
             u16 k = D_03000A40;
             if (k != 0) {
-                k &= gFlagHoldMask;
+                k &= gKeysHeld;
                 if (k != 0) {
-                    D_03000A40 = gFlagHoldMask;
-                    gFlagHoldMask = 0U;
-                    gFlagSetMask = 0U;
+                    D_03000A40 = gKeysHeld;
+                    gKeysHeld = 0U;
+                    gKeysPressed = 0U;
                 } else {
                     D_03000A40 = k;
                 }
@@ -240,7 +240,7 @@ __repair_addr = (char *)((void *)0x03003E30);
         D_03003C84 = M2C_FIELD(var_r2, u8 *, 0x2C);
         D_03003DF8 = (s8) M2C_FIELD(var_r2, s32 *, 0xFC);
     }
-    sub_08018F64(7, NULL);
+    counterStart(7, NULL);
     sub_0801BAA0();
     { struct R4AE0 *f = &D_03004AE0; u8 lv = 0x1F; u16 z = 0;
     do { f->m10 = z;

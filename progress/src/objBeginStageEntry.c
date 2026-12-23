@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_080164EC;
-extern M2C_UNK sub_08016510;
+extern M2C_UNK objTimedFlagUpdate;
 
 typedef struct {
     char pad0[0x18];
@@ -69,7 +69,7 @@ void objBeginStageEntry(void *obj) {
         return;
     }
     (((Rec_sub_08016328_arg0 *) obj)->m44) = 0x64;
-    (((Rec_sub_08016328_arg0 *) obj)->m24) = &sub_08016510;
+    (((Rec_sub_08016328_arg0 *) obj)->m24) = &objTimedFlagUpdate;
     (((Rec_sub_08016328_arg0 *) obj)->m20) = &objRunAltCallback;
     ((void (*)()) ((((Rec_sub_08016328_arg0 *) obj)->m20)))(obj);
 }

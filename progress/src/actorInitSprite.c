@@ -1,5 +1,5 @@
 void sub_080173CC(void);
-void sub_0801764C(void);
+void actorAnimCountdownTick(void);
 void sub_08017878(void);
 void sub_080178A8(void);
 void sub_080178AC(void);
@@ -38,7 +38,7 @@ void actorInitSprite(Obj *actor) {
     sub_08017F1C(actor, D_083C5298);
     actor->m0_4 = 0;
     actor->m29 |= 4;
-    actor->m90 = sub_0801764C;
+    actor->m90 = actorAnimCountdownTick;
     actor->m20 = sub_080173CC;
     sub_080031E8(0x2C);
 }

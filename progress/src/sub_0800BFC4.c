@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0800BD7C();                             /* extern */
-extern M2C_UNK sub_0800C0C0;
+extern M2C_UNK actorWaitSettled;
 
 void sub_0800BFC4(void *arg0) {
     sub_0800BD7C();
     M2C_FIELD(arg0, u8 *, 0xD8) = (u8) (0x10 | M2C_FIELD(arg0, u8 *, 0xD8));
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800C0C0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorWaitSettled;
 }

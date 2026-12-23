@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_080116FC;
+extern M2C_UNK actorLinkedAnimGate;
 
 void sub_08011B30(void *arg0) {
     u8 temp_r0;
@@ -25,5 +25,5 @@ void sub_08011B30(void *arg0) {
     if (temp_r0 != 0) {
         *(u8 *)0x03005124 = temp_r0 - 1;
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080116FC;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorLinkedAnimGate;
 }

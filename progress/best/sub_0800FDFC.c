@@ -26,8 +26,8 @@ M2C_UNK objInitWander(void *);                       /* extern */
 extern M2C_UNK sub_08010234;
 extern M2C_UNK objEnterLinkedState;
 extern M2C_UNK objPickBehavior;
-extern M2C_UNK sub_080116FC;
-extern M2C_UNK sub_08011924;
+extern M2C_UNK actorLinkedAnimGate;
+extern M2C_UNK actorBeginWanderTimer;
 
 extern s32 gRelocBase;
 extern u8 D_03003C88;
@@ -108,7 +108,7 @@ u16 __repair_result___repair_result_var_r1;
     temp_r0 = randModulo(randNext(), 0xFF);
     if ((M2C_FIELD(var_r6, s32 *, 0xE0) != 0) && (temp_r0 < (s32) D_08022B89[D_03003C88]) && (((__repair_field_84 *)__repair_hdr_arg0)->value == NULL))
     {
-        var_r0 = &sub_08011924;
+        var_r0 = &actorBeginWanderTimer;
         goto block_45;
     }
     if (temp_r0 <= 0)
@@ -238,7 +238,7 @@ block_45:
         }
         M2C_FIELD(__repair_hdr_arg0, s32 *, 0x44) = (s32) var_r7_2;
         M2C_FIELD(__repair_hdr_arg0, s32 *, 0x48) = (s32) __repair_result_var_r1;
-        var_r0_2 = &sub_080116FC;
+        var_r0_2 = &actorLinkedAnimGate;
 block_60:
         M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = var_r0_2;
     }

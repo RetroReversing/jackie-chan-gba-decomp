@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x18]; Sub *m18; } Obj;
 typedef struct { u8 lo:4; u8 b4:1; u8 b5:1; u8 hi:2; } Bits;
 extern u16 *D_03000A58;
 extern u32 gRelocBase;
-extern void *D_03000A98;
+extern void *gHeldObj;
 extern u8 D_03000AA0;
 u16 *spriteCreateAt(s32, s32, s32);
 void objClearUnkeptFlags(void *);
@@ -19,10 +19,10 @@ void sub_08002778(void) {
     ((Bits *)&first->m18->mC)->b5 = 1;
     first->m18->m2 = 0;
     obj = (Obj *)r2(&D_03000A58, &gRelocBase);
-    { do { do { do { do { do { do { if (!(D_03000A98)) goto guard_skip; } while (0); } while (0); } while (0); } while (0); } while (0); {
-        objClearUnkeptFlags(D_03000A98);
-        sub_0801CF30(D_03000A98);
-        D_03000A98 = 0;
+    { do { do { do { do { do { do { if (!(gHeldObj)) goto guard_skip; } while (0); } while (0); } while (0); } while (0); } while (0); {
+        objClearUnkeptFlags(gHeldObj);
+        sub_0801CF30(gHeldObj);
+        gHeldObj = 0;
     } guard_skip:; } while (0); }
     obj->m18->mC |= 0x10;
     { u8 v = 0xFF; D_03000AA0 = v; }

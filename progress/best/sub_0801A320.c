@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK sub_080048C4(s32);                          /* extern */
+M2C_UNK waitFramesOrKeyPress(s32);                          /* extern */
 M2C_UNK sub_08018ED0(s32);                          /* extern */
-M2C_UNK sub_08018F64(s32, s32);                     /* extern */
+M2C_UNK counterStart(s32, s32);                     /* extern */
 M2C_UNK sub_08018F84(s32);                          /* extern */
 M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
 
@@ -71,8 +71,8 @@ do {
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = size;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
-    sub_080048C4(0xF0);
-    sub_08018F64(7, 0);
+    waitFramesOrKeyPress(0xF0);
+    counterStart(7, 0);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = size;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = size;

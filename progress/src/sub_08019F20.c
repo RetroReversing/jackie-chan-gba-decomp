@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08019F34;
+extern M2C_UNK actorInitPhase3Alt;
 
 void sub_08019F20(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x2C) == 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08019F34;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorInitPhase3Alt;
     }
 }

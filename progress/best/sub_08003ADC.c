@@ -58,7 +58,7 @@ typedef struct {
 
 extern s32 gRelocBase;
 extern u8 D_03000B38;
-extern u16 gFlagSetMask;
+extern u16 gKeysPressed;
 
 static inline u16 *resolve_entry(u16 *entry, u32 base) {
     return entry ? (u16 *)(*entry + base) : entry;
@@ -83,7 +83,7 @@ s32 sub_08003ADC(void) {
     u16 temp;
     int temp2;
 
-    temp = gFlagSetMask;
+    temp = gKeysPressed;
     temp_r1 = temp;
     if (0x40 & temp_r1) {
         s32 var_r0_2_a1;

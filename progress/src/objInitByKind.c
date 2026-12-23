@@ -67,7 +67,7 @@ void sub_08014C18(Obj *);
 void sub_08014C1C(Obj *);
 void objCleanupSprite(Obj *);
 void sub_080134A0(Obj *);
-void sub_0801272C(Obj *);
+void actorSuspend(Obj *);
 
 extern Rec gObjAnimTable[];
 extern Range D_030053B0[];
@@ -162,7 +162,7 @@ void objInitByKind(Obj *arg0) {
     arg0->handle = poolAllocRecord(anim, 0x03004B20);
     v = arg0->b5;
     if (gObjAnimTable[v].fA & 4) {
-        obj->f8C = sub_0801272C;
+        obj->f8C = actorSuspend;
         obj->f88 = sub_08014C1C;
     }
     obj->b2C = gObjAnimTable[arg0->b5].f1[D_03003C88];

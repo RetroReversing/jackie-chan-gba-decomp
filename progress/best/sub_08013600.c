@@ -21,7 +21,7 @@ s32 randModulo(s32, s32);                         /* extern */
 s32 sub_08012D80(void *);                       /* extern */
 s32 sub_08014298(void *, s32 (*)(void *));      /* extern */
 s32 sub_08014354(void *, s32 (*)(void *));      /* extern */
-s32 sub_08014B34(void *, s32 *);                /* extern */
+s32 actorStartAnimByOrder(void *, s32 *);                /* extern */
 extern s32 sub_080129CC;
 
 typedef struct {
@@ -174,7 +174,7 @@ block_34:
         }
         (((Rec_sub_08013600_arg0 *) arg0)->m44) = (s32) var_r8;
         (((Rec_sub_08013600_arg0 *) arg0)->m48) = (s32) var_r0_5;
-        if (sub_08014B34(arg0, &sub_080129CC) == 0) {
+        if (actorStartAnimByOrder(arg0, &sub_080129CC) == 0) {
             (((Rec_sub_08013600_arg0 *) arg0)->m20) = &sub_080129CC;
         }
         return;

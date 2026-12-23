@@ -44,7 +44,7 @@ void sub_08016D40(Obj *);
 void sub_08016D54(Obj *);
 void sub_08016D58(Obj *);
 void sub_08016D5C(Obj *);
-void sub_08016C80(Obj *);
+void objStartKindEvent(Obj *);
 void sub_08011A68(Obj *);
 
 static inline void SetB9(Handle *h, u8 v) {
@@ -70,7 +70,7 @@ void initObjForKind(Obj *arg0) {
     arg0->f40 = sub_08016D58;
     arg0->f88 = sub_08016D5C;
     arg0->f8C = 0;
-    arg0->f90 = sub_08016C80;
+    arg0->f90 = objStartKindEvent;
     arg0->f94 = sub_08011A68;
     switch (arg0->kind) {
     case 0x2E:

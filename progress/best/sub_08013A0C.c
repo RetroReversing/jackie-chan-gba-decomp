@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-s32 sub_08014B34(void *, M2C_UNK *);                /* extern */
+s32 actorStartAnimByOrder(void *, M2C_UNK *);                /* extern */
 extern M2C_UNK sub_080129CC;
 
 extern u8 D_030053B0[];
@@ -107,7 +107,7 @@ __repair_addr = (char *)((var_r0_3 + 0x030053B0));
     }
     M2C_FIELD(arg0, s32 *, 0x44) = (s32) var_r8;
     M2C_FIELD(arg0, s32 *, 0x48) = (s32) var_r0_5;
-    if (sub_08014B34(arg0, &sub_080129CC) == 0)
+    if (actorStartAnimByOrder(arg0, &sub_080129CC) == 0)
     {
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080129CC;
     }

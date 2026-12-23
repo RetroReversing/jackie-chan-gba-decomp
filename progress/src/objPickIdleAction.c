@@ -6,7 +6,7 @@ typedef struct { u8 m0; u8 pad[11]; } Kind;
 u32 randNext(void);
 u32 randModulo(u32, u32);
 s32 sub_08009ADC(Obj *);
-s32 sub_08014B34(Obj *, void (*)(Obj *));
+s32 actorStartAnimByOrder(Obj *, void (*)(Obj *));
 void sub_080129CC(Obj *);
 void sub_08013C48(Obj *);
 extern u32 gRelocBase;
@@ -64,7 +64,7 @@ void objPickIdleAction(Obj *o) {
         y = RandRange(D_030053B0[self->m5 > 5].m4, D_030053B0[self->m5 > 5].m6);
         self->m44 = x;
         self->m48 = y;
-        if (sub_08014B34(self, sub_080129CC) == 0)
+        if (actorStartAnimByOrder(self, sub_080129CC) == 0)
             self->m20 = sub_080129CC;
     } else if (roll <= 0x1D) {
         o->m20 = sub_08013C48;
