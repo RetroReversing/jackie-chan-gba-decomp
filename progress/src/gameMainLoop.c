@@ -41,7 +41,7 @@ s32 advanceSequenceStage(void);
 s32 sub_080015C4(void *, s32);
 s32 sub_0801A024(void);
 s32 sub_0801A320(void);
-void *sub_0801C9C6(u16);
+void *romEntryLookup(u16);
 
 /**
  * Top-level game loop: clears state, boots the video and sound setup, then runs forever dispatching on
@@ -99,7 +99,7 @@ void gameMainLoop(void) {
             break;
         case 9:
             savedValue = gSequenceStage;
-            entryData = sub_0801C9C6(D_080223C0[D_03000B30].id);
+            entryData = romEntryLookup(D_080223C0[D_03000B30].id);
             gSequenceStage = D_080223C0[D_03000B30].value;
             sub_080015C4(entryData, 0);
             gSequenceStage = savedValue;

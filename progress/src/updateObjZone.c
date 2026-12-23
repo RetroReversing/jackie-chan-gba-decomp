@@ -10,7 +10,7 @@ extern u16 D_03003DEC;
 extern u8 D_03004BB8;
 
 Table *sub_0801C2F8(void *, void *);
-s32 sub_0801C9C6(u16);
+s32 romEntryLookup(u16);
 s32 sub_080058F4(s32, s32, s32, s32, s32);
 
 static inline Slot *findIdleSlot(Table *t)
@@ -45,11 +45,11 @@ void updateObjZone(Obj *self)
     Table *table = sub_0801C2F8(D_03004B20, sub);
 
     probeY = self->m60 + ((findIdleSlot(table)->value - 1) << 8);
-    if (sub_080058F4(sub_0801C9C6(D_03003E64), self->m5C, self->m60, self->m64, probeY))
+    if (sub_080058F4(romEntryLookup(D_03003E64), self->m5C, self->m60, self->m64, probeY))
         self->m18->zone = D_03004BB8 + 1;
-    else if (D_03003DF4 && sub_080058F4(sub_0801C9C6(D_03003DF4), self->m5C, self->m60, self->m64, probeY))
+    else if (D_03003DF4 && sub_080058F4(romEntryLookup(D_03003DF4), self->m5C, self->m60, self->m64, probeY))
         self->m18->zone = D_03004BB8;
-    else if (D_03003DEC && !sub_080058F4(sub_0801C9C6(D_03003DEC), self->m5C, self->m60, self->m64, probeY))
+    else if (D_03003DEC && !sub_080058F4(romEntryLookup(D_03003DEC), self->m5C, self->m60, self->m64, probeY))
         self->m18->zone = D_03004BB8 - 2;
     else
         self->m18->zone = D_03004BB8 - 1;

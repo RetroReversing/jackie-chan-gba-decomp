@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
-M2C_UNK sub_08018304(void *, u16 *, s32, s32);              /* extern */
+M2C_UNK addStepClamped(void *, u16 *, s32, s32);              /* extern */
 extern M2C_UNK sub_08017828;
 
 extern s32 gRelocBase;
@@ -58,7 +58,7 @@ do {
         M2C_FIELD(var_r4, u32 *, 0x60) = 0x4100U;
         M2C_FIELD(var_r4, s32 *, 0x6C) = 0;
     }
-    sub_08018304(arg0, (u16 *) ((s8 *) var_r4 + 0x68), 0x20, 0x500);
+    addStepClamped(arg0, (u16 *) ((s8 *) var_r4 + 0x68), 0x20, 0x500);
     if ((u32) M2C_FIELD(arg0, u32 *, 0x64) > (u32) M2C_FIELD(var_r4, u32 *, 0x64)) {
         *var_r1 = (u8) (0x20 | *var_r1);
         var_r0_2 = M2C_FIELD(arg0, u32 *, 0x64);

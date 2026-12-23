@@ -24,7 +24,7 @@ M2C_UNK forEachItemHandle(s32, s32);                     /* extern */
 M2C_UNK sub_08018CF0();                             /* extern */
 M2C_UNK seqStopIfActive();                             /* extern */
 M2C_UNK sub_08018F38(s32);                          /* extern */
-u8 *sub_0801C9C6(u16);                              /* extern */
+u8 *romEntryLookup(u16);                              /* extern */
 M2C_UNK sub_0801CFE0(s32, s32, s32, u8);            /* extern */
 M2C_UNK memCopy(M2C_UNK *, s32, s32);          /* extern */
 
@@ -70,7 +70,7 @@ void sub_08001A3C(u8 arg0) {
     D_03003E5C = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m4);
     D_03003DEC = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m6);
     temp_r5 = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m8);
-    temp = (*sub_0801C9C6(D_03003E64) << 0xB); gMotionLimit = temp + 0xFFFFFF00;
+    temp = (*romEntryLookup(D_03003E64) << 0xB); gMotionLimit = temp + 0xFFFFFF00;
     D_03004BB8 = temp_r5;
     do { do { D_03003E08 = sub_08009F78(temp_r4, 0x03003E30); } while (0); } while (0);
     seqStopIfActive();

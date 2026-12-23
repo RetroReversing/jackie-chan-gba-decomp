@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *sub_0801C9C6(u16);                            /* extern */
+void *romEntryLookup(u16);                            /* extern */
 u16 *sub_0801CE9C(s32);                             /* extern */
 s32 sub_0801CF30(u16 *);                            /* extern */
 s32 sub_0801DB90(u16 *);                            /* extern */
@@ -54,7 +54,7 @@ char *__repair_addr;
     temp2 = (s32) arg2;
     temp = temp2;
     sp4 = (s32) (u16) arg4;
-    temp_r0_2 = sub_0801C9C6(arg0);
+    temp_r0_2 = romEntryLookup(arg0);
     temp_r0_3 = *(s32 *)(0x04000008 + (arg1 * 2));
     if (M2C_FIELD(temp_r0_2, u16 *, 0xC) != 0) {
         var_r6 = M2C_FIELD(temp_r0_2, u16 *, 0xC) + temp_r0_2;

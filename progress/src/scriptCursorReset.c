@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 struct RV_03005240 { s8 m0; s8 m1; s8 m2; u8 p3[0x1]; s32 m4; s8 m8; u8 p9[0x7]; s32 m10; s32 m14; u8 p18[0xc]; s32 m24; M2C_UNK * m28; };
 
-M2C_UNK sub_0800CF04(void *);                       /* extern */
+M2C_UNK scriptCursorApplyUncounted(void *);                       /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK memFill(s32, s32, s32);                /* extern */
 extern M2C_UNK objInitCallbackState;
@@ -26,7 +26,7 @@ extern M2C_UNK objInitCallbackState;
 /**
  * Resets an actor's three counters at +0x68 to +0x70 and clears the script cursor block at 0x03005240
  * with its update callback, the -1 wait slots and the 0x44 opcode. It then allocates pool slot 0x2A
- * and calls sub_0800CF04 on the actor. Callers are the actor turn and back-flip routines.
+ * and calls scriptCursorApplyUncounted on the actor. Callers are the actor turn and back-flip routines.
  */
 void scriptCursorReset(void *arg0) {
 
@@ -48,5 +48,5 @@ void scriptCursorReset(void *arg0) {
     (((struct RV_03005240 *)0x03005240)->m28) = updateCb;
     *(M2C_UNK32 *)0x0300531C = 0x03005240;
     objTryAllocSlot(0x2A);
-    sub_0800CF04(arg0);
+    scriptCursorApplyUncounted(arg0);
 }

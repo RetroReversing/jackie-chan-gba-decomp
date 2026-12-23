@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0801C9C6(u16);                              /* extern */
+s32 romEntryLookup(u16);                              /* extern */
 
 s32 sub_08005DEC(u32 arg0, s32 arg1, u8 arg2, s32 arg3) {
     s32 temp_r0;
@@ -49,11 +49,11 @@ s32 sub_08005DEC(u32 arg0, s32 arg1, u8 arg2, s32 arg3) {
         }
         
         if (var_r0_arm != 0) {
-            do { do { do { var_r3 = sub_0801C9C6(var_r0); } while (0); } while (0); } while (0);
+            do { do { do { var_r3 = romEntryLookup(var_r0); } while (0); } while (0); } while (0);
         }
     } else {
         var_r0 = *(u16 *)0x03003E64;
-        do { var_r3 = sub_0801C9C6(var_r0); } while (0);
+        do { var_r3 = romEntryLookup(var_r0); } while (0);
     }
     do { do { do { do { var_r3_2 = var_r3 + M2C_FIELD((((arg0 >> 0xB) * 2) + var_r3), s16 *, 2); } while (0); } while (0); } while (0); } while (0);
     while (1) {

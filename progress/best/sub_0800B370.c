@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080055D4(u16 *);                        /* extern */
+M2C_UNK objClearSubState(u16 *);                        /* extern */
 M2C_UNK sub_0800D504(void *, s32);                  /* extern */
 extern M2C_UNK initTaskChain;
 extern M2C_UNK scriptCursorReset;
@@ -198,7 +198,7 @@ block_78:
 block_80:
                             temp_r0 = M2C_FIELD(var_r2, M2C_UNK **, 0x18);
                             M2C_FIELD(temp_r0, u8 *, 0xC) = (u8) (0x10 | M2C_FIELD(temp_r0, u8 *, 0xC));
-                            sub_080055D4(var_r2);
+                            objClearSubState(var_r2);
                         }
 block_81:
                         M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = var_r5;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK objSetAnimTier();                             /* extern */
 M2C_UNK objApplyHit(void *, u8);                   /* extern */
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
-M2C_UNK sub_080055D4(u16 *);                        /* extern */
+M2C_UNK objClearSubState(u16 *);                        /* extern */
 extern M2C_UNK sub_0800C218;
 extern M2C_UNK sub_0800C524;
 
@@ -64,7 +64,7 @@ void sub_0800530C(void *arg0, s32 arg1, u8 arg2) {
         if ((var_r2 != NULL) && (M2C_FIELD(var_r2, u8 *, 1) == 4)) {
             temp_r0_2 = M2C_FIELD(var_r2, M2C_UNK **, 0x18);
             M2C_FIELD(temp_r0_2, u8 *, 0xC) = (u8) (0x10 | M2C_FIELD(temp_r0_2, u8 *, 0xC));
-            sub_080055D4(var_r2);
+            objClearSubState(var_r2);
         }
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800C218;
         if ((var_r5 != NULL) && (M2C_FIELD(var_r5, u8 *, 1) != 4)) {

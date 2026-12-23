@@ -20,7 +20,7 @@ M2C_UNK sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08002004();                             /* extern */
 M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
-M2C_UNK sub_08004A58();                             /* extern */
+M2C_UNK resetComboArm();                             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 s32 sub_08019090(s32, u16, u16);                    /* extern */
 s32 allocZeroedBlock108();                                 /* extern */
@@ -53,7 +53,7 @@ char *__repair_addr;
 
     var_r7 = 0;
     var_r8 = 0x258;
-    sub_08004A58();
+    resetComboArm();
     D_03003E14 = 0;
     D_03003DF8 = 0;
     *(s16 *)0x04000008 = 0x1D00;

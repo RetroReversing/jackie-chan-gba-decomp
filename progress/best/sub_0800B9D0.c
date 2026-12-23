@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK actorHandOffPair(void *);                       /* extern */
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
-M2C_UNK sub_080055D4(u16 *);                        /* extern */
+M2C_UNK objClearSubState(u16 *);                        /* extern */
 s32 anyMaskedSlotFlagged(void *, s32);                      /* extern */
 s32 sub_0800B370(void *, s32, s32);                 /* extern */
 M2C_UNK objInitCallbackState(void *);                       /* extern */
@@ -223,7 +223,7 @@ block_107:
                 temp_r0_3 = M2C_FIELD(var_r2, M2C_UNK **, 0x18);
                 __repair_narrow_0 = (u8) (0x10 | M2C_FIELD(temp_r0_3, u8 *, 0xC));
                 M2C_FIELD(temp_r0_3, u8 *, 0xC) = __repair_narrow_0;
-                sub_080055D4(var_r2);
+                objClearSubState(var_r2);
             }
 block_108:
             M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = var_r5_2;

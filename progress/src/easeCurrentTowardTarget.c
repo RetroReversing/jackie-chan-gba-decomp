@@ -40,7 +40,7 @@ extern u16 *D_03000A54;
 /**
  * Moves gEaseCurrent one step toward gEaseTarget: big gaps move by a fraction of the distance, small
  * gaps by 1. It then writes the curve value for the new position into the entry's +9 byte. It is run
- * once a frame from sub_080032F8.
+ * once a frame from easeSpriteFrame.
  */
 void easeCurrentTowardTarget(void) {
     u8 __repair_narrow_0;

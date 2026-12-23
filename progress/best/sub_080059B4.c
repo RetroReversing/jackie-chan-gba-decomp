@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0801C9C6();                              /* extern */
+s32 romEntryLookup();                              /* extern */
 
 s32 sub_080059B4(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp0;
@@ -66,7 +66,7 @@ s32 sub_080059B4(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_r1 = (s32) ((temp_r4_2 + (arg1 & 0xFFFFFF00)) << 8) >> 0x13;
     temp_r4_3 = (s32) ((temp_r4_2 + (arg3 & 0xFFFFFF00)) << 5) >> 0x10;
     sp4 = ((arg0 >> 0xB) * 2) + 2;
-    var_r3 = *(s32 *)((sub_0801C9C6(*(u16 *)0x03003E64)) + sp4) + (sub_0801C9C6(*(u16 *)0x03003E64)); } while (0);
+    var_r3 = *(s32 *)((romEntryLookup(*(u16 *)0x03003E64)) + sp4) + (romEntryLookup(*(u16 *)0x03003E64)); } while (0);
     var_r5 = *var_r3;
     if (var_r5 != 0xFF) {
         u8 temp;
@@ -112,7 +112,7 @@ block_20:
         var_r1 = 0;
         goto block_87;
     }
-    temp_r0_2 = sub_0801C9C6();
+    temp_r0_2 = romEntryLookup();
     var_r3_2 = temp_r0_2 + *(s32 *)(temp_r0_2 + sp4);
     var_r5_2 = *var_r3_2;
     if (var_r5_2 != 0xFF) {
@@ -153,7 +153,7 @@ block_41:
 block_42:
     var_r1 = 0;
     if (*(u16 *)0x03003DEC != 0) {
-        temp_r0_2 = sub_0801C9C6();
+        temp_r0_2 = romEntryLookup();
         var_r3_3 = temp_r0_2 + *(s32 *)(temp_r0_2 + sp4);
         var_r5_3 = *var_r3_3;
         if (var_r5_3 != 0xFF) {
@@ -199,7 +199,7 @@ block_64:
     if (0 == 0) {
 block_65:
         if (*(u16 *)0x03003E5C != 0) {
-            temp_r2_3 = sub_0801C9C6();
+            temp_r2_3 = romEntryLookup();
             var_r3_4 = temp_r2_3 + *(s32 *)(temp_r2_3 + sp4);
             var_r5_4 = *var_r3_4;
             if (var_r5_4 != 0xFF) {

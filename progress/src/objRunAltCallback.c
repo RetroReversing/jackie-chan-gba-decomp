@@ -16,8 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void objRunAltCallback(void *arg0) {
-    if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg0, s32 *, 0x24);
+/**
+ * If the sprite at +0x18 of obj has flag bit 0x08 set, copies the alternate callback at +0x24 into the
+ * callback slot at +0x20. Eight actor and object routines call it each step to switch which callback
+ * runs.
+ */
+void objRunAltCallback(void *obj) {
+    if (8 & M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x18), u8 *, 0xC)) {
+        M2C_FIELD(obj, s32 *, 0x20) = (s32) M2C_FIELD(obj, s32 *, 0x24);
     }
 }

@@ -40,7 +40,7 @@ struct Flags { u8 a : 1; };
 /**
  * Resets the current relocated entry. It looks up the entry through D_03005040, calls
  * markRelocatedEntryFlags, zeroes the counter at D_03005468 and clears the entry's low flag bit. It is
- * called from sub_0801907C.
+ * called from objRemoveFromTable.
  */
 void resetRelocatedEntry(void) {
     u16 *relocEntry;

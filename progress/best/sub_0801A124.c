@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_08001088(u16, s32, s32, s32, s32, s32); /* extern */
-u16 sub_08001308(u16);                              /* extern */
+u16 romEntryPixelWidth(u16);                              /* extern */
 s32 waitSecondsOrKeyPress(s32);                          /* extern */
 s32 bgAddPaletteBank(s32, s32);                     /* extern */
 s32 sub_08018ED0(s32);                          /* extern */
@@ -97,7 +97,7 @@ loop_3:
         ((((struct FixedRec_03004AE0 *)0x03004AE0)->m3)) = held0_;
         ((((struct FixedRec_03004AE0 *)0x03004AE0)->m6)) = held4_;
         sub_0801CCD6(0x03004AE0);
-        temp_r5 = sub_08001308(__repair_narrow_0);
+        temp_r5 = romEntryPixelWidth(__repair_narrow_0);
         var_r4 = 0;
 loop_7:
         waitSecondsOrKeyPress(5);

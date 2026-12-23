@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK setCurrentEntryValue(M2C_UNK *);                    /* extern */
 extern M2C_UNK updateTrackedObjPos;
-extern M2C_UNK sub_08007260;
+extern M2C_UNK objDispatchHandler;
 
 /**
  * Starts position tracking for an object. It registers updateTrackedObjPos as the current entry value
- * and sets the object's +0x20 callback to sub_08007260, which runs each frame after that.
+ * and sets the object's +0x20 callback to objDispatchHandler, which runs each frame after that.
  */
 void objStartTrackedPos(void *obj) {
     setCurrentEntryValue(&updateTrackedObjPos);
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_08007260;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objDispatchHandler;
 }

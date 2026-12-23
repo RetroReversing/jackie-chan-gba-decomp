@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08001048(u8);                               /* extern */
+s32 bitReverseByte(u8);                               /* extern */
 
 void sub_08000CE8(void *arg0, s32 arg1) {
 char *__repair_addr;
@@ -56,9 +56,9 @@ char *__repair_addr;
         }
         temp_r4_3 = arg1 + var_r8;
                 sp0 = var_r2;
-                temp_r4 = sub_08001048(M2C_FIELD(temp_r4_3, u8 *, 0));
+                temp_r4 = bitReverseByte(M2C_FIELD(temp_r4_3, u8 *, 0));
                 temp2 = arg0 + (var_r7 + 3);
-                *(u8 *)temp2 = (s8) ((s32) (u16) (((u32) (((u32) (sub_08001048(M2C_FIELD(temp_r4_3, u8 *, 1)) << 0x18) >> 8) | (temp_r4 << 0x18)) >> 0x10) << var_r2) >> (0x10 - M2C_FIELD(arg0, u8 *, 0)));
+                *(u8 *)temp2 = (s8) ((s32) (u16) (((u32) (((u32) (bitReverseByte(M2C_FIELD(temp_r4_3, u8 *, 1)) << 0x18) >> 8) | (temp_r4 << 0x18)) >> 0x10) << var_r2) >> (0x10 - M2C_FIELD(arg0, u8 *, 0)));
                 var_r2 = (u32) (u8) (M2C_FIELD(arg0, u8 *, 0) + var_r2);
                 if (var_r2 > 7U) {
         var_r2 = (u32) (u8) (var_r2 - 8);

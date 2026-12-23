@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
-M2C_UNK sub_080055D4(void *, u16 *);                        /* extern */
+M2C_UNK objClearSubState(void *, u16 *);                        /* extern */
 M2C_UNK sub_0800D504(void *, s32);                  /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
@@ -33,7 +33,7 @@ extern M2C_UNK actorInitIdleState;
 
 extern s32 gRelocBase;
 extern u8 D_03000C24;
-extern s32 D_03000C28;
+extern s32 scriptCountEnabled;
 extern u16 gKeysPressed;
 extern u16 gKeysHeld;
 
@@ -132,7 +132,7 @@ void sub_0800CA7C(void *arg0) {
             return;
         }
         (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = (M2C_UNK *) (((Rec_sub_0800CA7C_temp_r2 *) temp_r2)->m28);
-        if (D_03000C28 == 0) {
+        if (scriptCountEnabled == 0) {
             return;
         }
         if ((((Rec_sub_0800CA7C_temp_r2 *) temp_r2)->m20) == 0) {
@@ -260,7 +260,7 @@ block_53:
 block_100:
             temp_r0_2 = (((Rec_sub_0800CA7C_var_r2 *) var_r0)->m18);
             (((Rec_sub_0800CA7C_temp_r0_2 *) temp_r0_2)->mC) = (u8) (0x10 | (((Rec_sub_0800CA7C_temp_r0_2 *) temp_r0_2)->mC));
-            sub_080055D4(arg0, var_r0);
+            objClearSubState(arg0, var_r0);
         }
 block_101:
         (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = var_r5;

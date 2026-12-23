@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08001048(u32);                               /* extern */
+s32 bitReverseByte(u32);                               /* extern */
 
 void sub_08000F04(void *arg0, s32 arg1) {
     u8 key;
@@ -70,7 +70,7 @@ void sub_08000F04(void *arg0, s32 arg1) {
             temp_r0_2 = temp_r5_2 << 0x10;
             var_r5 = temp_r5_2;
             if ((u32) var_r6 > 7U) {
-                *(s32 *)(arg1 + key) = sub_08001048(temp_r0_2 >> 0x18);
+                *(s32 *)(arg1 + key) = bitReverseByte(temp_r0_2 >> 0x18);
                 var_r5 <<= 8;
                 do { var_r6 -= 8; } while (0);
                 do { key += 1; } while (0);
@@ -78,5 +78,5 @@ void sub_08000F04(void *arg0, s32 arg1) {
             do { var_r4 += 1; } while (0);
         } while ((u32) var_r4 < (u32) (*(u8 *)((s8 *)arg0 + 1)));
     }
-    *(s32 *)(arg1 + key) = sub_08001048(var_r5 >> 8);
+    *(s32 *)(arg1 + key) = bitReverseByte(var_r5 >> 8);
 }

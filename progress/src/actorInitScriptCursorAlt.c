@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 struct RV_03005240 { s8 m0; s8 m1; s8 m2; u8 p3[0x1]; s32 m4; u8 p8[0x8]; s32 m10; u8 p14[0x10]; s32 m24; s32 * m28; };
 
-s32 sub_0800CF04(void *);                       /* extern */
+s32 scriptCursorApplyUncounted(void *);                       /* extern */
 s32 objTryAllocSlot(s32);                          /* extern */
 s32 memFill(s32, s32, s32);                /* extern */
 extern s32 objInitCallbackState;
@@ -26,7 +26,7 @@ extern s32 objInitCallbackState;
 /**
  * Resets an actor's script fields and the shared script cursor block at 0x03005240, points the global
  * scriptCursor at that block, and allocates an object slot. It is installed as a state callback by
- * sub_0800B370, and it finishes by calling sub_0800CF04 on the actor.
+ * sub_0800B370, and it finishes by calling scriptCursorApplyUncounted on the actor.
  */
 void actorInitScriptCursorAlt(void *actor) {
     (*(s32 *)((s8 *)actor + 0x68)) = 0;
@@ -42,5 +42,5 @@ void actorInitScriptCursorAlt(void *actor) {
     ((struct RV_03005240 *)0x03005240)->m28 = (s32 *)&objInitCallbackState;
     *(s32 *)0x0300531C = 0x03005240;
     objTryAllocSlot(0x2A);
-    sub_0800CF04(actor);
+    scriptCursorApplyUncounted(actor);
 }

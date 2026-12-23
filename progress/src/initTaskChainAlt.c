@@ -1,6 +1,6 @@
 typedef struct { u8 m0; u8 m1; u8 m2; u8 p3; s32 m4; u8 m8; u8 p9[3]; s32 mC; s32 m10; u8 p14[0x10]; void *m24; void *m28; } Rec;
 extern s32 objInitCallbackState;
-s32 sub_0800CF04(void *);
+s32 scriptCursorApplyUncounted(void *);
 s32 objTryAllocSlot(s32);
 s32 memFill(void *, s32, s32);
 
@@ -8,7 +8,7 @@ s32 memFill(void *, s32, s32);
  * Same setup as initTaskChain, with different values in the three records at
  * 0x03005240. Clears the caller's counters at 0x68..0x70, zeroes the records,
  * links them into a chain with the first one as list head, then runs the
- * setup steps (objTryAllocSlot and sub_0800CF04) on the caller's object.
+ * setup steps (objTryAllocSlot and scriptCursorApplyUncounted) on the caller's object.
  */
 void initTaskChainAlt(void *obj) {
     Rec *first;
@@ -45,5 +45,5 @@ void initTaskChainAlt(void *obj) {
     third->m28 = &objInitCallbackState;
     *(Rec **)0x0300531C = first;
     objTryAllocSlot(0x28);
-    sub_0800CF04(obj);
+    scriptCursorApplyUncounted(obj);
 }

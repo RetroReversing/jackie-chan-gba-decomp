@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setCmdByte(s32);                          /* extern */
-extern M2C_UNK sub_0801AB6C;
+extern M2C_UNK objEnterDoneCallback;
 
 typedef struct {
     char pad0[0x18];
@@ -67,5 +67,5 @@ void objWaitMaskCb(void *obj) {
     } else {
         setCmdByte(0x1C);
     }
-    (((Rec_sub_0801AB08_arg0 *) obj)->m20) = &sub_0801AB6C;
+    (((Rec_sub_0801AB08_arg0 *) obj)->m20) = &objEnterDoneCallback;
 }

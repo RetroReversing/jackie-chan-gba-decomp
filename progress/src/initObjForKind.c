@@ -40,7 +40,7 @@ Handle *poolAllocRecord(s32, s32);
 struct Res *findObjById(s32);
 void setCmdByte(s32);
 void sub_08016D34(Obj *);
-void sub_08016D40(Obj *);
+void objSetLatchFlagOnce(Obj *);
 void sub_08016D54(Obj *);
 void sub_08016D58(Obj *);
 void sub_08016D5C(Obj *);
@@ -65,7 +65,7 @@ void initObjForKind(Obj *arg0) {
     struct Res *res;
 
     arg0->f34 = sub_08016D34;
-    arg0->f38 = sub_08016D40;
+    arg0->f38 = objSetLatchFlagOnce;
     arg0->f3C = sub_08016D54;
     arg0->f40 = sub_08016D58;
     arg0->f88 = sub_08016D5C;

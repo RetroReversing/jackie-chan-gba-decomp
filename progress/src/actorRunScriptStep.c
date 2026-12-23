@@ -5,11 +5,11 @@ typedef struct { u8 pad[0x2A]; u8 m2A; } Ent;
 struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24)(Obj *); u8 m28; u8 pad29[0x5B]; u16 *m84; };
 void sub_0800522C(Obj *, s32, s32);
 void objRunAltCallback(Obj *);
-void sub_0800CDD8(Obj *);
+void actorApplyScriptCursor(Obj *);
 void actorTickScriptCounter(Obj *);
 extern Rec *scriptCursor;
 extern u32 gRelocBase;
-extern s32 D_03000C28;
+extern s32 scriptCountEnabled;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -39,7 +39,7 @@ void actorRunScriptStep(Obj *actor) {
     advance = (u32)(actor->m28 << 29) >> 31;
     if (advance) {
         scriptCursor = scriptCursor->m24;
-        do { actor->m24 = sub_0800CDD8;
+        do { actor->m24 = actorApplyScriptCursor;
         actor->m20 = objRunAltCallback;
         actor->m20(actor); } while (0);
         return;
@@ -57,7 +57,7 @@ void actorRunScriptStep(Obj *actor) {
             actor->m20(actor); } while (0);
         } else {
             actor->m20 = cursor->m28;
-            if (D_03000C28 != 0 && cursor->m20 != 0) {
+            if (scriptCountEnabled != 0 && cursor->m20 != 0) {
                 if (actor->m84)
                     ent = (Ent *)resolve_entry(&actor->m84, &gRelocBase);
                 else

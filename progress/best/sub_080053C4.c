@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 sub_080058F4(s32, s32, s32, s32);               /* extern */
 s32 rangeTableLookup(s32, s32, u32, s32);               /* extern */
-s32 sub_0801C9C6();                              /* extern */
+s32 romEntryLookup();                              /* extern */
 
 typedef struct { unsigned char pad[96]; int value; } __repair_field_60;
 void sub_080053C4(void *arg0) {
@@ -59,14 +59,14 @@ do {
         var_r4 = M2C_FIELD(temp_r6, u8 *, 7) << 0xB;
         goto block_25;
     }
-    var_r4 = rangeTableLookup(sub_0801C9C6(*(u16 *)0x03003E64), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
+    var_r4 = rangeTableLookup(romEntryLookup(*(u16 *)0x03003E64), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
     if (*(u16 *)0x03003DF4 != 0) {
-        temp_r0_3 = rangeTableLookup(sub_0801C9C6(), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
+        temp_r0_3 = rangeTableLookup(romEntryLookup(), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
         if (temp_r0_3 > var_r4) {
             var_r4 = temp_r0_3;
         }
         if (*(u16 *)0x03003DEC != 0) {
-            temp_r0_4 = rangeTableLookup(sub_0801C9C6(), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
+            temp_r0_4 = rangeTableLookup(romEntryLookup(), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
             if (temp_r0_4 > var_r4) {
                 var_r4 = temp_r0_4;
             }
@@ -79,13 +79,13 @@ do {
     if (var_r4 >= 0) {
         if ((u32) (var_r4 + 0x800) < (u32) ((__repair_field_60 *)var_r5)->value) {
           s32 var_r0_1;
-            temp_r0_5 = sub_0801C9C6(*(u16 *)0x03003E64);
+            temp_r0_5 = romEntryLookup(*(u16 *)0x03003E64);
             sp0[0] = var_r4;
             if (sub_080058F4(temp_r0_5, M2C_FIELD(arg0, s32 *, 0x5C), var_r4, M2C_FIELD(arg0, s32 *, 0x64)) != 0) {
                 var_r0_1 = *(u8 *)0x03004BB8 + 1;
-            } else if ((*(u16 *)0x03003DF4 != 0) && (temp_r0_6 = sub_0801C9C6(), sp0[0] = var_r4, (sub_080058F4(temp_r0_6, M2C_FIELD(arg0, s32 *, 0x5C), var_r4, M2C_FIELD(arg0, s32 *, 0x64)) != 0))) {
+            } else if ((*(u16 *)0x03003DF4 != 0) && (temp_r0_6 = romEntryLookup(), sp0[0] = var_r4, (sub_080058F4(temp_r0_6, M2C_FIELD(arg0, s32 *, 0x5C), var_r4, M2C_FIELD(arg0, s32 *, 0x64)) != 0))) {
                 var_r0_1 = *(u8 *)0x03004BB8;
-            } else if ((*(u16 *)0x03003DEC != 0) && (temp_r0_7 = sub_0801C9C6(), sp0[0] = var_r4, (sub_080058F4(temp_r0_7, M2C_FIELD(arg0, s32 *, 0x5C), var_r4, M2C_FIELD(arg0, s32 *, 0x64)) == 0))) {
+            } else if ((*(u16 *)0x03003DEC != 0) && (temp_r0_7 = romEntryLookup(), sp0[0] = var_r4, (sub_080058F4(temp_r0_7, M2C_FIELD(arg0, s32 *, 0x5C), var_r4, M2C_FIELD(arg0, s32 *, 0x64)) == 0))) {
                 var_r0_1 = *(u8 *)0x03004BB8 - 2;
             } else {
                 var_r0_1 = *(u8 *)0x03004BB8 - 1;

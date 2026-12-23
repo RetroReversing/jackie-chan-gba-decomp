@@ -702,7 +702,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f06a2103ae9a10d16aada4f8b893235eb1d5e8eabbf067e2620a2a3edc1c94e2"
  },
  {
-  "function": "sub_080092B0",
+  "function": "objAssignSpritePriorities",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6297 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 7033 under its own settings (the saved C: 6818); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338734.827183,
@@ -901,7 +901,7 @@
   "score_after": 2417
  },
  {
-  "function": "sub_080092B0",
+  "function": "objAssignSpritePriorities",
   "text": "Profile probe: this saved C scores 6297 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 7033 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796340537.539086,
@@ -1157,7 +1157,7 @@
   "score_after": 400
  },
  {
-  "function": "sub_0801656C",
+  "function": "objMarkDoneCallback",
   "text": "Profile probe: this saved C scores 235 under old_agbcc -mthumb-interwork -O2 (109 functions of this project were built with it), 430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343218.2145212,
@@ -1329,7 +1329,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:535a37986b282647b43259d4ddf5962aae136e3fbbb488057685e82bc0c81710"
  },
  {
-  "function": "sub_0800706C",
+  "function": "objCallHandlerAt20",
   "text": "Best score 10: only difference is the field load register (target `ldr r1,[r0,#0x20]; cmp r1,#0`, ours uses r0). Tried with no change: local s32/u32 v, pointer temps, void*/s32 arg types, register keyword, do-while call wrapper, ret local initialised to -1, inline byte helper, struct view. Passing arg0 to the call adds moves and is wrong (target bl has no argument setup). search_flags: no flag changes it. Twins sub_08007260 (field 0x24) and sub_08007C5C have the same r1 pattern and are also stuck at 10, so this looks like a shared compiler/context quirk. Next step: find what makes agbcc keep arg0 live in r0 (e.g., arg0 used again on the call path or a second live value), or accept score 10 for the family.",
   "by": "claude-haiku-5-5-2",
   "created_at": 1796343736.543297,
@@ -1655,7 +1655,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b51a6727e408285609238ead26e7aec2d95e039f7d130613315973a7bc1b13f9"
  },
  {
-  "function": "sub_08007260",
+  "function": "objDispatchHandler",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "claude-haiku-5-5-1",
   "created_at": 1796344312.9081259,
@@ -1821,7 +1821,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4e51d5f53cd5d7c94c3cdc32b556b5d132170ee0927aba660f663ca57983308a"
  },
  {
-  "function": "sub_0800CF04",
+  "function": "scriptCursorApplyUncounted",
   "text": "Best score 15 (98.3%). Only diff is register allocation: target keeps the address 0x03000C28 in r2 and zero in r1 (ldr r2,[pc]; movs r1,#0; str r1,[r2]); my variants give r1=address, r0=zero. Tried: separate pointer and zero locals, pointer-first ordering, p[0] indexing. All still 15. Next step: try a `register` or pointer-typed volatile store, or try_local_repairs for temporary lifetime; the call to sub_0800CDD8 is a tail-call with pop {r0}; bx r0 form is not used, so keep plain void call.",
   "by": "claude-haiku-5-5-2",
   "created_at": 1796344690.0591471,
@@ -1846,7 +1846,7 @@
   "score_after": 120
  },
  {
-  "function": "sub_08009B20",
+  "function": "spriteStripSlotByte",
   "text": "Best: score 5 (only diff is register allocation). Source: `extern u8 D_03000BF0[]; u8 sub_08009B20(u8 arg0) { return D_03000BF0[(u32)arg0 + 3]; }`. Target loads base 0x03000BF0 into r1, adds 3 to r1, then adds arg (r0) and ldrb; mine puts +3 into r0. Tried and worse: `*(D+3+arg0)` (700), `u8 *p = D+3; p[arg0]` (700), `u8 *p = D; p[(u32)arg0+3]` (850), signedness/int-return variants (560-ish). Next step: try a non-u8 arg (e.g. u32 arg0 with an explicit 0xFF mask) or split the +3 onto a separate local to force the constant into the second register.",
   "by": "claude-haiku-5-5-1",
   "created_at": 1796344788.670044,
@@ -5888,7 +5888,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:703e77dbd1871efcce3734ebf1297908cea45fde285e79aa408b6dd64e76234d"
  },
  {
-  "function": "sub_080092B0",
+  "function": "objAssignSpritePriorities",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:4948 from 5078; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495593.019799,
@@ -6023,7 +6023,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:345f3afbea5fba76be43d2034391068ee142a6e6d2f0d5b44195d5d122b598be"
  },
  {
-  "function": "sub_08009570",
+  "function": "relocTableRemoveEntry",
   "text": "Submitted a fixed_address_record_view child (work-RAM accesses as record members at the base the target loads); not hand-worked further.",
   "by": "manual-9e7e8e3f96214ace",
   "created_at": 1796501913.598305,
@@ -8384,7 +8384,7 @@
   "score_after": 40
  },
  {
-  "function": "sub_080092B0",
+  "function": "objAssignSpritePriorities",
   "text": "jc-cq: saved 85 stays best. First loop only: target sext i->r2, handle r3, base r4; ours r4,r2,r3. Tried, no better: base in b/k/block local, handle resolve inline (by slot, by index, whole body), s8/s32/u8 index, do{}while(0) depth per loop statement, declaration order. In -dg the sext pseudo (8 refs) sorts below e (18 refs), so the target needs it allocated before e.",
   "by": "manual-f1a926d63568419f",
   "created_at": 1798022034.954811,
@@ -8525,7 +8525,7 @@
   "score_after": 1028
  },
  {
-  "function": "sub_080092B0",
+  "function": "objAssignSpritePriorities",
   "text": "[Released without compiling it once; notes not checked by a compile.] 85 = register tie in loop 1 (i-sext r2 / e r3 / base r4 in target). Tried: prove_chain all (0 gain), -O1 (5295), block-local e/base, idx, ternary and inline resolve forms, while loop; none below 85.",
   "by": "manual-1e5727a84dcf44f1",
   "created_at": 1798029925.721895,
@@ -8605,7 +8605,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
  },
  {
-  "function": "sub_080092B0",
+  "function": "objAssignSpritePriorities",
   "text": "jc-dr: saved best 15 (old_agbcc). Under agbcc a score of 10 exists (only the loop-limit ldrb lands in r2, target r4): loop 1 `u16 **sl=&D_03005134[i].m0; e=(Obj*)*sl; k=D_03000000; if(e){e=(Obj*)(u32)*(u16*)e; e=(Obj*)((u32)e+k);}` then `k=(u32)e->m18; ((Spr*)k)->m2=...` in 4 nested do{}while(0); second loop inner counter is its own u32 (k is the outer counter, the loop-1 base and the m18 pointer). Thousands of fence/limit/load variants did not give ldrb r4.",
   "by": "manual-8837c6480cb741bc",
   "created_at": 1798034012.642928,
@@ -8614,7 +8614,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:296087b9b63a3d1a88c83b586231f5438bf37ae2da1db3f03e706b503bbb4a3e"
  },
  {
-  "function": "sub_080092B0",
+  "function": "objAssignSpritePriorities",
   "text": "saved best 15 (old_agbcc); only the loop-limit register left under agbcc (score 10); see the note on the function",
   "by": "manual-8837c6480cb741bc",
   "created_at": 1798034025.35044,
@@ -8801,5 +8801,30 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
+ },
+ {
+  "function": "sub_08006A64",
+  "text": "jc-dy (claim passed to another agent): saved best 100, registers only. Saved best before 1030 was also unfaithful on the first arm (the x-minimum left unset). Gains in order: lo and right loaded per arm; one variable for the flags copy and the x minimum (lo = temp = p[1]; arm 2 tests lo & 2), which gives score 160 pure registers; s32 pos/temp; do{}while(0) fences round the pos reads (r3). Left: target left in r1 (same variable as flags), x minimum r2, top r6, right r5, constant 2 in r0.",
+  "by": "manual-1cbcd1edd30948d6",
+  "created_at": 1798039509.099618,
+  "score_before": 605,
+  "score_after": 100,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4f5f59e01f68a77188e03c37c7b8b822400f8a3729d9c57f961b5074f3498df6"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: retried forms/compilers; still r0 stall.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798039626.203593,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "sub_08008CE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Wrapper: returns sub_08007EC8(0). sub_08007EC8 is an unmatched screen loop (table record at 0x030050E0, returns its u16 at +0x1C). Needs the callee matched or named before this wrapper can be named well.",
+  "by": "claude-haiku-14",
+  "created_at": 1798039760.6800041,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

@@ -21,7 +21,7 @@ s32 randModulo(s32, s32);                         /* extern */
 s32 sub_080163F8(void *, s32, s32);             /* extern */
 void *poolAllocRecord(s32, s32);                       /* extern */
 extern s32 objBeginWander;
-extern s32 sub_0801656C;
+extern s32 objMarkDoneCallback;
 extern s32 sub_08016580;
 extern s32 sub_08016584;
 extern s32 sub_08016590;
@@ -47,7 +47,7 @@ void objInitAtRandomPos(void *obj) {
     (*(s32 **)((s8 *)obj + 0x40)) = &sub_0801659C;
     subObj = obj + 0x90;
     (*(s32 **)((s8 *)obj + 0x90)) = &objBeginWander;
-    (*(s32 **)((s8 *)(obj + 0x90) + 4)) = &sub_0801656C;
+    (*(s32 **)((s8 *)(obj + 0x90) + 4)) = &objMarkDoneCallback;
     flagByte = (subObj + 4) - 0x6B;
     { s32 andMask = -9; andMask &= *flagByte; *flagByte = andMask; }
     (*(u8 *)((s8 *)obj + 0)) = (u8) (clearMask = -0x11, clearMask &= (*(u8 *)((s8 *)obj + 0)));

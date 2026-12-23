@@ -20,7 +20,7 @@ M2C_UNK spatialGridBuild(void *);                       /* extern */
 M2C_UNK sub_0800A3F0();                             /* extern */
 M2C_UNK poolReset();                             /* extern */
 M2C_UNK levelSpawnObjects(void *, void *, void *);       /* extern */
-s32 sub_0801C9C6(s32);                              /* extern */
+s32 romEntryLookup(s32);                              /* extern */
 void *sub_0801CE9C(s32);                            /* extern */
 M2C_UNK sub_0801CF30(void *);                       /* extern */
 s32 sub_0801DB90(u32 *);                            /* extern */
@@ -53,7 +53,7 @@ void *sub_08009F78(u8 arg0, s32 arg1) {
     temp_r7 = sub_0801CE9C(0xA00);
     temp_r8 = sub_0801CE9C(0x100);
     sub_0800A3F0();
-    temp_r0_2 = sub_0801C9C6(0x1B);
+    temp_r0_2 = romEntryLookup(0x1B);
     temp_r0_3 = M2C_FIELD((temp_r0_2 + (((struct __rows_temp_r0_2_4 *)temp_r0_2)->e[temp_r0].m0)), s32 *, 0x14);
     if (temp_r0_3 != 0) {
         temp_r4 = temp_r0_2;
@@ -68,7 +68,7 @@ void *sub_08009F78(u8 arg0, s32 arg1) {
                 M2C_FIELD((void *)lit_40000D4, M2C_UNK **, 4) = temp_r6;
                 M2C_FIELD((void *)lit_40000D4, s32 *, 8) = (s32) (((u32) *temp_r4 >> 2) | 0x84000000);
             }
-            temp_r0_4 = sub_0801C9C6(0x1B);
+            temp_r0_4 = romEntryLookup(0x1B);
             temp_r4_2 = temp_r0_4 + M2C_FIELD((temp_r0_4 + (((struct __rows_temp_r0_4_4 *)temp_r0_4)->e[temp_r0].m0)), s32 *, 0x10);
             if ((sub_0801DB90(temp_r4_2) << 0x18) != 0) {
                 sub_0801DBAC(temp_r4_2, temp_r7);

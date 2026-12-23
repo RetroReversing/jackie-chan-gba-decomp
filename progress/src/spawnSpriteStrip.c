@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 *spriteCreateAt(s32, s32, u8);                    /* extern */
-u8 sub_08009B20(u8);                                /* extern */
+u8 spriteStripSlotByte(u8);                                /* extern */
 
 extern s32 gRelocBase;
 
@@ -35,7 +35,7 @@ static inline u16 *resolve_entry(u16 **slot) {
 }
 
 /* Spawns six sprites in a row, 10 pixels apart starting at startX, all at height y. Each sprite's
-   info block gets the byte from sub_08009B20 for its slot; a slot whose byte is 0xFF gets flag 0x10. */
+   info block gets the byte from spriteStripSlotByte for its slot; a slot whose byte is 0xFF gets flag 0x10. */
 void spawnSpriteStrip(u8 startX, u8 y) {
     u16 *sprite;
     u8 savedY;
@@ -50,7 +50,7 @@ void spawnSpriteStrip(u8 startX, u8 y) {
         sprite = resolve_entry((u16 **)&sprite);
         M2C_FIELD(M2C_FIELD(sprite, M2C_UNK **, 0x18), s16 *, 0xE) = (s16)(startX + (i * 0xA));
         M2C_FIELD(M2C_FIELD(sprite, M2C_UNK **, 0x18), s16 *, 0x12) = (s16)savedY;
-        tableByte = sub_08009B20(i);
+        tableByte = spriteStripSlotByte(i);
         if (tableByte != 0xFF) {
             M2C_FIELD(M2C_FIELD(sprite, M2C_UNK **, 0x18), u8 *, 9) = tableByte;
         } else {

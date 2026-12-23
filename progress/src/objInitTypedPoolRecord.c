@@ -28,10 +28,10 @@ extern void sub_080168C0(void);
 extern void sub_0801693C(void);
 extern void sub_08016948(void);
 extern void sub_08016954(void);
-extern void sub_080168AC(void);
+extern void objInstallFallCallbacks(void);
 extern void actorStartRepeatSpawn(void);
 extern void sub_08011A68(void);
-extern void sub_08016784(void);
+extern void objCountdownTick(void);
 extern Sub *poolAllocRecord(s32, void *);
 extern u8 D_03004B20[];
 
@@ -52,7 +52,7 @@ void objInitTypedPoolRecord(Obj *obj) {
     obj->f38 = sub_0801693C;
     obj->f3C = sub_08016948;
     obj->f40 = sub_08016954;
-    obj->f88 = sub_080168AC;
+    obj->f88 = objInstallFallCallbacks;
     obj->f8C = 0;
     obj->f90 = actorStartRepeatSpawn;
     obj->f94 = sub_08011A68;
@@ -79,5 +79,5 @@ void objInitTypedPoolRecord(Obj *obj) {
     subMode = obj->m5;
     obj->sub->m9 = subMode;
     self->m48 = 0;
-    obj->f20 = sub_08016784;
+    obj->f20 = objCountdownTick;
 }

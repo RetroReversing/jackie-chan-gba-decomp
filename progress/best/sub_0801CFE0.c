@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0801C9C0();                             /* extern */
-void *sub_0801C9C6(s32);                            /* extern */
+void *romEntryLookup(s32);                            /* extern */
 M2C_UNK sub_0801D15A();                             /* extern */
 M2C_UNK sub_0801D186(void *, s32, s32);             /* extern */
 M2C_UNK sub_0801D266();                             /* extern */
@@ -31,7 +31,7 @@ void sub_0801CFE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *temp;
 
     sub_0801C9C0();
-    temp_r0 = sub_0801C9C6(arg2);
+    temp_r0 = romEntryLookup(arg2);
     temp = (u8 *)(temp_r0 + ((arg3 * 4) + 0xC));
     sub_0801D186(temp_r0, *temp, 0x10001);
     sub_0801DFAC();

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
-M2C_UNK sub_08018304(u16 *, s32, s32);              /* extern */
+M2C_UNK addStepClamped(u16 *, s32, s32);              /* extern */
 M2C_UNK actorJumpStep(void *);                       /* extern */
 extern M2C_UNK actorJumpCooldownCb;
 
@@ -106,7 +106,7 @@ do {
         (((Rec_sub_080196EC_var_r4 *) var_r4)->m60) = 0x7800U;
         (((Rec_sub_080196EC_var_r4 *) var_r4)->m6C) = 0U;
     }
-    sub_08018304((u16 *) ((s8 *) var_r4 + 0x68), 0x20, 0x500);
+    addStepClamped((u16 *) ((s8 *) var_r4 + 0x68), 0x20, 0x500);
     if ((u32) (((Rec_sub_080196EC_arg0 *) arg0)->m64) > (u32) (((Rec_sub_080196EC_var_r4 *) var_r4)->m64)) {
       u32 var_r0_2_1;
       

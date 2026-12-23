@@ -23,7 +23,7 @@ extern M2C_UNK sub_08016EE4;
 extern M2C_UNK sub_08016EF0;
 extern M2C_UNK sub_08016EFC;
 extern M2C_UNK sub_08016F08;
-extern M2C_UNK sub_08016F0C;
+extern M2C_UNK objSetFallState;
 
 typedef struct {
     char pad0[0x4];
@@ -77,7 +77,7 @@ void sub_08016D6C(void *arg0) {
     (((Rec_sub_08016D6C_arg0 *) arg0)->m38) = &sub_08016EF0;
     (((Rec_sub_08016D6C_arg0 *) arg0)->m3C) = &sub_08016EFC;
     (((Rec_sub_08016D6C_arg0 *) arg0)->m40) = &sub_08016F08;
-    (((Rec_sub_08016D6C_arg0 *) arg0)->m88) = &sub_08016F0C;
+    (((Rec_sub_08016D6C_arg0 *) arg0)->m88) = &objSetFallState;
     (*((s32 *) (((char *) (arg0 + 0x88)) + 0x4))) = 0;
     (*((void * *) (((char *) ((arg0 + 0x88) + 4)) + 0x4))) = &sub_08016E38;
     M2C_FIELD((((arg0 + 0x88) + 4) + 4), M2C_UNK **, 4) = &sub_08011A68;

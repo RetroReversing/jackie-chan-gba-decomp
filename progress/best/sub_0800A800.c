@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800C58C(u16 *);                        /* extern */
+M2C_UNK actorStartInit(u16 *);                        /* extern */
 M2C_UNK actorStartTimedAnim(void *);                       /* extern */
 s32 sub_0800D3BC(void *);                           /* extern */
 M2C_UNK sub_0800D504(void *, s32);                  /* extern */
@@ -160,7 +160,7 @@ void sub_0800A800(void *arg0_in) {
         if (var_r4 != NULL) {
             var_r4 = *var_r4 + *(s32 *)0x03000000;
         }
-        sub_0800C58C(var_r4);
+        actorStartInit(var_r4);
         (((Rec_sub_0800A800_var_r4 *) var_r4)->m20) = &sub_0800C390;
     }
     temp_r1 = (((Rec_sub_0800A800_arg0 *) arg0)->mE0);

@@ -19,7 +19,11 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08002D34();                             /* extern */
 extern M2C_UNK objStartTrackedPos;
 
-void objInstallStepCallback(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objStartTrackedPos;
+/**
+ * Installs objStartTrackedPos as the object's callback pointer at +0x20, then calls sub_08002D34 to
+ * run the setup that depends on it. Eight callers across the game use it to start an object's step.
+ */
+void objInstallStepCallback(void *obj) {
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objStartTrackedPos;
     sub_08002D34();
 }

@@ -4,13 +4,13 @@ typedef struct Node Node;
 struct Node { u8 m0; u8 m1; u8 m2; u8 pad3[0x11]; s32 m14; s32 m18; s32 m1C; u8 m20; u8 pad21[3]; Node *m24; void (*m28)(Obj *); };
 struct Obj { u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24)(Obj *); u8 pad28[2]; u8 m2A; u8 pad2B[0x59]; u16 *m84; u8 pad88[0x70]; s32 mF8; };
 void objRunAltCallback(Obj *);
-void sub_0800CDD8(Obj *);
+void actorApplyScriptCursor(Obj *);
 void actorToggleSideAndRearm(Obj *);
 void actorToggleSideAndRearmAlt(Obj *);
 void actorBeginTurn(Obj *);
 void sub_0800522C(Obj *, s32, s32);
 extern u32 gRelocBase;
-extern s32 D_03000C28;
+extern s32 scriptCountEnabled;
 extern u8 D_03000C24;
 extern Node *scriptCursor;
 extern u16 gKeysPressed;
@@ -38,7 +38,7 @@ void sub_0800C820(Obj *o) {
     Obj *a;
     a = o;
 
-    D_03000C28 = -1;
+    scriptCountEnabled = -1;
     if (scriptCursor->m1C != 0) {
         if (D_03000C24 != o->m18->m9) {
             o->mF8++;
@@ -47,13 +47,13 @@ void sub_0800C820(Obj *o) {
     }
     if (gKeysPressed & scriptCursor->m2) {
         scriptCursor = scriptCursor->m24;
-        o->m24 = sub_0800CDD8;
+        o->m24 = actorApplyScriptCursor;
         o->m20 = objRunAltCallback;
         o->m20(o);
     } else if (a->m18->mC & 8) {
         set_anim(a->m18, scriptCursor->m1);
         o->m20 = scriptCursor->m28;
-        if (D_03000C28 != 0 && scriptCursor->m20 != 0) {
+        if (scriptCountEnabled != 0 && scriptCursor->m20 != 0) {
             Obj *b;
             Obj *e;
             do { b = o; } while (0);

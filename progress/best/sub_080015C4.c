@@ -25,11 +25,11 @@ M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK waitFrames(u8);                           /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 s32 objGetFlag43C(u16 *);                            /* extern */
-M2C_UNK sub_080092B0();                             /* extern */
+M2C_UNK objAssignSpritePriorities();                             /* extern */
 M2C_UNK sub_0800A098(s32, s32);                     /* extern */
 s32 recordInputFrame(s32);                              /* extern */
 s32 allocZeroedBlock16();                                 /* extern */
-M2C_UNK sub_0801546C(s32, s32);                     /* extern */
+M2C_UNK demoPlaybackInit(s32, s32);                     /* extern */
 s32 demoPlaybackStep(s32);                              /* extern */
 void sub_080154E8(s32);
 M2C_UNK objInitWorkBuffer();                             /* extern */
@@ -139,7 +139,7 @@ char *__repair_addr;
     if (var_r7 != 0) {
         temp_r0 = allocZeroedBlock16();
         var_r10 = temp_r0;
-        sub_0801546C(temp_r0, arg0);
+        demoPlaybackInit(temp_r0, arg0);
         objSpawnEntity(0x99);
     }
     if (arg1 != 0) {
@@ -198,7 +198,7 @@ char *__repair_addr;
         }
         sub_0800A098(D_03003E08, 0x03003E30);
         objUpdateAll();
-        sub_080092B0();
+        objAssignSpritePriorities();
         flushPendingNumber();
         sub_0801D60C(0x03003E30);
         sub_0801B8B4(D_03003E88);

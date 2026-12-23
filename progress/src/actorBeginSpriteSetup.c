@@ -22,14 +22,14 @@ M2C_UNK sub_08002778();                             /* extern */
 M2C_UNK spawnStaticSprite();                             /* extern */
 M2C_UNK sub_08002858();                             /* extern */
 M2C_UNK sub_080029E0();                             /* extern */
-extern M2C_UNK sub_080032F8;
+extern M2C_UNK easeSpriteFrame;
 
 extern s32 D_03000A50;
 extern s32 D_03000A9C;
 
 /**
  * Starts sprite setup for an actor. It saves the actor's +0x10 value in D_03000A50, sets D_03000A9C to
- * -1, runs the sprite setup and spawn helpers, then installs sub_080032F8 as the actor's next
+ * -1, runs the sprite setup and spawn helpers, then installs easeSpriteFrame as the actor's next
  * callback.
  */
 void actorBeginSpriteSetup(void *actor) {
@@ -41,5 +41,5 @@ void actorBeginSpriteSetup(void *actor) {
     sub_080023F8();
     spawnStaticSprite();
     sub_08002858();
-    M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_080032F8;
+    M2C_FIELD(actor, M2C_UNK **, 0x20) = &easeSpriteFrame;
 }

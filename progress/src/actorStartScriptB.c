@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 struct RV_03005240 { s8 m0; u8 p1[0x1]; s8 m2; u8 p3[0x1]; s32 m4; u8 p8[0x1c]; s32 m24; M2C_UNK * m28; };
 
-M2C_UNK sub_0800CF04(void *);                       /* extern */
+M2C_UNK scriptCursorApplyUncounted(void *);                       /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK memFill(s32, s32, s32);                /* extern */
 extern M2C_UNK objInitCallbackState;
@@ -26,7 +26,7 @@ extern M2C_UNK objInitCallbackState;
 /**
  * Starts the second scripted sequence on an actor. It zeroes the actor's fields at +0x68, +0x6C and
  * +0x70, clears the script cursor at 0x03005240, and sets its length, duration, count and per-frame
- * step callback. It then allocates a slot, links the cursor into scriptCursor, and calls sub_0800CF04
+ * step callback. It then allocates a slot, links the cursor into scriptCursor, and calls scriptCursorApplyUncounted
  * with the actor. Called by sub_0800B370 and sub_0800CA7C.
  */
 void actorStartScriptB(void *actor) {
@@ -48,5 +48,5 @@ __repair_addr = (char *)((void *)0x03005240);
     ((ScriptCursor *)0x03005240)->step = __base_sub_0800BD7C;
     *(M2C_UNK32 *)0x0300531C = 0x03005240;
     objTryAllocSlot(0x28);
-    sub_0800CF04(actor);
+    scriptCursorApplyUncounted(actor);
 }

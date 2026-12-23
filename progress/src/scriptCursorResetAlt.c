@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800CF04(void *);                       /* extern */
+M2C_UNK scriptCursorApplyUncounted(void *);                       /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK memFill(s32, s32, s32);                /* extern */
 extern M2C_UNK objInitCallbackState;
@@ -25,7 +25,7 @@ struct FixedRec_03005240 { s8 m0; s8 m1; s8 m2; u8 pad3[0x1]; s32 m4; u8 pad8[0x
 /**
  * Alternate of scriptCursorReset. It resets the actor's counters at +0x68 to +0x70, clears the script
  * cursor block at 0x03005240 and sets its opcode to 0x48 and wait to -1 at +0x1C. It then allocates
- * pool slot 0x2A and calls sub_0800CF04 on the actor.
+ * pool slot 0x2A and calls scriptCursorApplyUncounted on the actor.
  */
 void scriptCursorResetAlt(void *actor) {
   void * actorRef;
@@ -46,5 +46,5 @@ void scriptCursorResetAlt(void *actor) {
     (((struct FixedRec_03005240 *)0x03005240)->m1C) = -1;
     *(M2C_UNK32 *)0x0300531C = 0x03005240;
     objTryAllocSlot(0x2A);
-    sub_0800CF04(actorRef);
+    scriptCursorApplyUncounted(actorRef);
 }

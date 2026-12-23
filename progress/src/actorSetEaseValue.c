@@ -18,7 +18,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK setEaseTarget(u8);                           /* extern */
 
-void actorSetEaseValue(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x2C) = arg1;
-    setEaseTarget(M2C_FIELD(arg0, u8 *, 0x2C));
+/**
+ * Stores an ease value in the actor's byte at +0x2C and passes it on to setEaseTarget, which records
+ * it as the current ease target. Called when an actor starts or changes an ease.
+ */
+void actorSetEaseValue(void *actor, u8 value) {
+    M2C_FIELD(actor, u8 *, 0x2C) = value;
+    setEaseTarget(M2C_FIELD(actor, u8 *, 0x2C));
 }

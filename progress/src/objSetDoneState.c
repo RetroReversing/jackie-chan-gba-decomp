@@ -4,13 +4,17 @@ typedef struct {
     s32 m20;
 } Rec_sub_08018904_arg0;
 
-void objSetDoneState(void *arg0) {
-    u8 t;
-    u8 x;
-    t = 4;
-    x = ((Rec_sub_08018904_arg0 *) arg0)->m0;
-    t |= x;
-    ((Rec_sub_08018904_arg0 *) arg0)->m20 = 0;
-    t |= 8;
-    ((Rec_sub_08018904_arg0 *) arg0)->m0 = t;
+/**
+ * Marks the object as done: sets bits 0x04 and 0x08 in its flag byte at +0, keeps its other bits, and
+ * clears the word at +0x20. Called from objOnPickup.
+ */
+void objSetDoneState(void *obj) {
+    u8 flags;
+    u8 oldFlags;
+    flags = 4;
+    oldFlags = ((Rec_sub_08018904_arg0 *) obj)->m0;
+    flags |= oldFlags;
+    ((Rec_sub_08018904_arg0 *) obj)->m20 = 0;
+    flags |= 8;
+    ((Rec_sub_08018904_arg0 *) obj)->m0 = flags;
 }

@@ -5,7 +5,7 @@ struct Obj { u8 pad[0x20]; void (*m20)(Obj *); u8 pad24[0x60]; u16 *m84; };
 void sub_0800522C(Obj *, s32, s32);
 extern Rec *scriptCursor;
 extern u32 gRelocBase;
-extern s32 D_03000C28;
+extern s32 scriptCountEnabled;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -28,7 +28,7 @@ void actorTickScriptCounter(Obj *actor) {
 
     cursor = scriptCursor;
     actor->m20 = cursor->m28;
-    if (D_03000C28 != 0 && cursor->m20 != 0) {
+    if (scriptCountEnabled != 0 && cursor->m20 != 0) {
         if (actor->m84)
             linked = (Ent *)resolve_entry(&actor->m84, &gRelocBase);
         else

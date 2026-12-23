@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08007A00();                             /* extern */
+M2C_UNK bumpDecayMode();                             /* extern */
 extern M2C_UNK objStartTrackedPos;
 
 extern u8 gRelocBase;
@@ -40,7 +40,7 @@ extern u16 *D_03005040;
  * Per-frame handler for the object's kind value at offset 0x14. It copies the sprite's animation index
  * into the object and sets flag 0x10. For kind 0x54 it clears that flag, sets the object's field 0x48
  * to 1, and if the resolved entry is at the 0xE stage it installs objStartTrackedPos as that entry's
- * callback. For kind 0x53 it bumps a counter through sub_08007A00. It then clears the object's current
+ * callback. For kind 0x53 it bumps a counter through bumpDecayMode. It then clears the object's current
  * callback.
  */
 void objHandleKindEvent(void *obj) {
@@ -63,7 +63,7 @@ void objHandleKindEvent(void *obj) {
             M2C_FIELD(target, M2C_UNK **, 0x20) = &objStartTrackedPos;
         }
     } else if (kindVal == 0x53) {
-        sub_08007A00();
+        bumpDecayMode();
     }
     M2C_FIELD(obj, s32 *, 0x20) = 0;
 }

@@ -3,7 +3,7 @@ typedef struct Obj { u8 flags; u8 pad1[0x17]; Anim *anim; u8 pad1C[4]; void (*st
 typedef struct { u8 pad0[0x20]; void (*state)(void *); u8 pad24[0x34]; u32 flags; u8 pad5C[0xC]; u32 timer; } Mgr;
 extern u32 gRelocBase;
 extern u16 *curActorPtr;
-void sub_08018304(u32 *, u8, u32);
+void addStepClamped(u32 *, u8, u32);
 s32 objTryAllocSlot(u16);
 void actorHoldCallback(void *);
 
@@ -33,7 +33,7 @@ void actorUpdateAnimHold(Obj *actor) {
     do { } while (0);
     if (anim->flags & 8) anim->flags |= 0x10;
     if (!(((Mgr *)mgrAddr)->flags & 1)) {
-        sub_08018304(&((Mgr *)mgrAddr)->timer, 0x20, 0x500);
+        addStepClamped(&((Mgr *)mgrAddr)->timer, 0x20, 0x500);
     } else {
         if (mgr->state == 0) {
             objTryAllocSlot(0x22);

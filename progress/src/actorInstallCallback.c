@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800C58C(u16 *);                        /* extern */
+M2C_UNK actorStartInit(u16 *);                        /* extern */
 extern M2C_UNK sub_0800C390;
 
 extern s32 gRelocBase;
@@ -31,7 +31,7 @@ static inline u16 *__resolve(u16 **slot, u32 *anchor) {
     return entry;
 }
 /**
- * Resolves the current actor pointer from its relocated offset, passes it to sub_0800C58C, then points
+ * Resolves the current actor pointer from its relocated offset, passes it to actorStartInit, then points
  * the actor's callback at offset 0x20 to sub_0800C390. Called by the actor hold and linked-child
  * update code.
  */
@@ -40,6 +40,6 @@ void actorInstallCallback(void) {
 
     
     actor = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
-    sub_0800C58C(actor);
+    actorStartInit(actor);
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_0800C390;
 }

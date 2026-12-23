@@ -20,7 +20,7 @@ M2C_UNK objTryAllocSlot(s32);                          /* extern */
 u8 sub_0801C34E(s32, void *);                       /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_08016ED0;
+extern M2C_UNK objSnapSlotFromInfo;
 
 void sub_08016E38(void *arg0) {
     s32 opk0_;
@@ -48,7 +48,7 @@ void sub_08016E38(void *arg0) {
         M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1, u8 *, 0xC));
         temp_r1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
         M2C_FIELD(temp_r1_2, u8 *, 0x10) = (u8) (0xFD & M2C_FIELD(temp_r1_2, u8 *, 0x10));
-        M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_08016ED0;
+        M2C_FIELD(arg0, M2C_UNK **, 0x24) = &objSnapSlotFromInfo;
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
         objTryAllocSlot(8);
