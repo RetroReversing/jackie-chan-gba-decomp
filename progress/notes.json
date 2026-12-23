@@ -2401,14 +2401,6 @@
   "score_after": 1240
  },
  {
-  "function": "actorStartIdleStep",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 2490); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796347709.511971,
-  "score_before": 2490,
-  "score_after": 2400
- },
- {
   "function": "sub_0801CF30",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5385 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 6250 under its own settings (the saved C: 5560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2767,14 +2759,6 @@
   "created_at": 1796361051.238763,
   "score_before": 1635,
   "score_after": 1205
- },
- {
-  "function": "actorStartIdleStep",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 2485); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796361490.402206,
-  "score_before": 2485,
-  "score_after": 2400
  },
  {
   "function": "actorTurnAround",
@@ -6727,15 +6711,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7f25abd43058cc85706684a79d764c3fbfdb7e3116ae95e54f336d05c789113b"
  },
  {
-  "function": "actorStartIdleStep",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 2445); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284718.188739,
-  "score_before": 2445,
-  "score_after": 2400,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8c513ad841571e459f17bc2f65e8a10231c067990f7d96a122c9aaae95809e95"
- },
- {
   "function": "actorInitSound",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1875 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2200 under its own settings (the saved C: 995); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7404,15 +7379,6 @@
   "score_before": 955,
   "score_after": 1875,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3be6a6463a36fb5d081ff95e72e7075e29d6acad2b3cd87ce603a7cd9ffbb429"
- },
- {
-  "function": "actorStartIdleStep",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 1860); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797987834.798599,
-  "score_before": 1860,
-  "score_after": 2400,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8c513ad841571e459f17bc2f65e8a10231c067990f7d96a122c9aaae95809e95"
  },
  {
   "function": "objCheckAgainstLinked",
@@ -8850,5 +8816,39 @@
   "score_before": 2840,
   "score_after": 1970,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5a276dd9c7a2358b0bcd8cbdbcac5ef45da4412ff737096e32f586a3b92547d6"
+ },
+ {
+  "function": "actorStartIdleStep",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 2490); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796347709.511971,
+  "score_before": 2490,
+  "score_after": 2400
+ },
+ {
+  "function": "actorStartIdleStep",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 2485); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796361490.402206,
+  "score_before": 2485,
+  "score_after": 2400
+ },
+ {
+  "function": "actorStartIdleStep",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 2445); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284718.188739,
+  "score_before": 2445,
+  "score_after": 2400,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8c513ad841571e459f17bc2f65e8a10231c067990f7d96a122c9aaae95809e95"
+ },
+ {
+  "function": "actorStartIdleStep",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 1860); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797987834.798599,
+  "score_before": 1860,
+  "score_after": 2400,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8c513ad841571e459f17bc2f65e8a10231c067990f7d96a122c9aaae95809e95"
  }
 ]
