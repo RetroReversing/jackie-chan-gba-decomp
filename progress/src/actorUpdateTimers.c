@@ -21,7 +21,7 @@ M2C_UNK actorTickMotionTimer(void *);                       /* extern */
 M2C_UNK actorTickCounters(void *);                       /* extern */
 
 /**
- * Per-frame timer update for an actor, called from sub_08019050. It ticks the motion timer if flag bit
+ * Per-frame timer update for an actor, called from objUpdateFrame. It ticks the motion timer if flag bit
  * 0xDC.0 is set, shifts the position history if flag bit 0xEC.0 is set, and then decrements the two
  * u16 counters at +0x120.
  */

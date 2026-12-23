@@ -4,7 +4,7 @@ struct Obj { u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); u8 pad24[
 void sub_0800AB5C(Obj *);
 void actorStartScript(Obj *);
 void scriptCursorReset(Obj *);
-void sub_0800BD7C(Obj *);
+void objInitCallbackState(Obj *);
 void screenRunUntilBPressed(const void *);
 extern u16 gKeysPressed;
 extern s32 D_03000C18;
@@ -62,7 +62,7 @@ void playerBackFlipLoop(Obj *obj) {
             *p = bits;
         }
         if (obj->m18->mC & 8)
-            sub_0800BD7C(obj);
+            objInitCallbackState(obj);
         break;
     default:
         screenRunUntilBPressed((const void *)0x08022AC8);

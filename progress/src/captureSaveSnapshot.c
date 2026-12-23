@@ -5,9 +5,9 @@ extern u8 gSequenceStage;
 extern u8 D_03003E10;
 extern u8 D_03003C88;
 extern u8 D_03003E18[];
-void sub_08001E4C(void);
+void saveSlotWriteIfEnabled(void);
 
-/* Fills gSaveSnapshot from the current sequence stage and state bytes, then calls sub_08001E4C.
+/* Fills gSaveSnapshot from the current sequence stage and state bytes, then calls saveSlotWriteIfEnabled.
    runChoicePrompt is the caller. */
 void captureSaveSnapshot(void) {
     u8 i;
@@ -18,5 +18,5 @@ void captureSaveSnapshot(void) {
     for (i = 0; i < 3; i++) {
         gSaveSnapshot.d[i] = D_03003E18[i];
     }
-    sub_08001E4C();
+    saveSlotWriteIfEnabled();
 }

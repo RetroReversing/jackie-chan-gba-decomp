@@ -2,7 +2,7 @@ typedef struct { u8 p0[8]; u8 type; u8 f9; u8 pA; u8 fB; u8 flags; } M18;
 typedef struct Obj { u8 p0[0x18]; M18 *m18; u8 p1[4]; void (*m20)(void); u8 p2[0x20]; s32 m44; u8 p3[0x14]; u32 m5C; } Obj;
 extern u16 *curActorPtr;
 extern u32 gRelocBase;
-extern void sub_080175FC(void);
+extern void objEnterAnimStep9(void);
 extern void objPickLinkedCallback(void);
 s32 actorSpawnChildSprite(s32, void *, s32, s32, s32);
 void objTryAllocSlot(u16);
@@ -31,9 +31,9 @@ void objCheckAgainstLinked(Obj *obj) {
         linked = (Obj *)((u32)linked + base);
     }
     if (*(volatile __typeof__(obj->m5C) *)&obj->m5C < *(volatile __typeof__(linked->m5C) *)&linked->m5C && (obj->m18->flags & 1)) {
-        obj->m20 = sub_080175FC;
+        obj->m20 = objEnterAnimStep9;
     } else if (obj->m5C > linked->m5C && !(obj->m18->flags & 1)) {
-        obj->m20 = sub_080175FC;
+        obj->m20 = objEnterAnimStep9;
     } else {
         obj->m44 = actorSpawnChildSprite(0x74, obj, 0x41, 0x4B, -1);
         rec = obj->m18;

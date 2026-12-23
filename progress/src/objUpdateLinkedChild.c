@@ -22,7 +22,7 @@ M2C_UNK sub_08018318(void *, s32, s32);             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 extern M2C_UNK actorHoldCallback;
 extern M2C_UNK sub_0800C488;
-extern M2C_UNK sub_080173A4;
+extern M2C_UNK actorStartWaitState;
 
 extern s32 gRelocBase;
 
@@ -88,5 +88,5 @@ void objUpdateLinkedChild(void *obj) {
         M2C_FIELD(linked, M2C_UNK **, 0x20) = &actorHoldCallback;
     }
 block_13:
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_080173A4;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorStartWaitState;
 }

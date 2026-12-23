@@ -1,5 +1,5 @@
 extern u32 uDivide(u32, u32);
-extern void sub_080188EC(void);
+extern void objTickDelayThenDone(void);
 
 typedef struct Obj {
     u8 pad0[0x20];
@@ -22,7 +22,7 @@ typedef struct Obj {
     u32 m70;
 } Obj;
 
-extern void sub_080182DC(Obj *, Obj *);
+extern void actorUpdateOrderFlag(Obj *, Obj *);
 extern u16 *curActorPtr;
 extern u8 *gRelocBase;
 
@@ -31,7 +31,7 @@ extern u8 *gRelocBase;
  * and sets its turn speed to 0x100, then sets the facing bit from which side
  * the target is on. The axis with the larger gap moves at speed 0x300 and the
  * other axis gets a speed scaled from the gap. It sets the timer m44 to 0xA0
- * and switches the actor to sub_080188EC.
+ * and switches the actor to objTickDelayThenDone.
  */
 void actorStartHomingMove(Obj *actor) {
     u32 *slotPtr = (u32 *)&curActorPtr;
@@ -47,7 +47,7 @@ void actorStartHomingMove(Obj *actor) {
             base = 0;
         target += base;
     }
-    sub_080182DC(actor, (Obj *)target);
+    actorUpdateOrderFlag(actor, (Obj *)target);
     actor->f1 = 0;
     actor->f0 = 0;
     actor->f4 = 0;
@@ -70,5 +70,5 @@ void actorStartHomingMove(Obj *actor) {
         actor->m70 = 0x300;
     }
     actor->m44 = 0xA0;
-    actor->m20 = sub_080188EC;
+    actor->m20 = objTickDelayThenDone;
 }

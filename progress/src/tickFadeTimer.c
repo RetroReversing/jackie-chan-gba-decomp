@@ -16,13 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void tickFadeTimer(void *arg0) {
-    s32 temp_r2;
+/**
+ * Counts down the shared fade timer gFadeTimer (at 0x03000B4C) by one frame. When it reaches zero, it
+ * moves the value at obj+0x24 into obj+0x20 and clears obj+0x24, so a queued fade target takes effect.
+ */
+void tickFadeTimer(void *obj) {
+    s32 timer;
 
-    temp_r2 = *(s32 *)0x03000B4C - 1;
-    *(s32 *)0x03000B4C = temp_r2;
-    if (temp_r2 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg0, s32 *, 0x24);
-        M2C_FIELD(arg0, s32 *, 0x24) = temp_r2;
+    timer = *(s32 *)0x03000B4C - 1;
+    *(s32 *)0x03000B4C = timer;
+    if (timer == 0) {
+        M2C_FIELD(obj, s32 *, 0x20) = (s32) M2C_FIELD(obj, s32 *, 0x24);
+        M2C_FIELD(obj, s32 *, 0x24) = timer;
     }
 }

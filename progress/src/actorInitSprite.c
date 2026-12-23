@@ -1,4 +1,4 @@
-void sub_080173CC(void);
+void actorStartShortWaitState(void);
 void actorAnimCountdownTick(void);
 void actorSnapToBound(void);
 void sub_080178A8(void);
@@ -39,6 +39,6 @@ void actorInitSprite(Obj *actor) {
     actor->m0_4 = 0;
     actor->m29 |= 4;
     actor->m90 = actorAnimCountdownTick;
-    actor->m20 = sub_080173CC;
+    actor->m20 = actorStartShortWaitState;
     setCmdByte(0x2C);
 }

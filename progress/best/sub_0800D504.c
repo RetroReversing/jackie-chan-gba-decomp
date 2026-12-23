@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08020D3C(u16 *);                        /* extern */
 extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_0800D284;
-extern M2C_UNK sub_0800DC6C;
+extern M2C_UNK objStartAltCallback;
 
 extern s32 gRelocBase;
 
@@ -67,7 +67,7 @@ M2C_FIELD(arg0, s32 *, 0xF8) = (s32) (M2C_FIELD(arg0, s32 *, 0xF8) + 1);
             M2C_FIELD(arg0, s32 *, 0x68) = 0;
             M2C_FIELD(arg0, s32 *, 0x6C) = 0;
             M2C_FIELD(arg0, s32 *, 0x70) = 0;
-            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800DC6C;
+            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objStartAltCallback;
         } else {
             temp_r1_3 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
             M2C_FIELD(temp_r1_3, s8 *, 8) = 0x2F;

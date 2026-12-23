@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK actorUpdateFacing(void *);                       /* extern */
-extern M2C_UNK sub_08018854;
+extern M2C_UNK objWaitRecordDone;
 extern M2C_UNK actorBeginResetPhase;
 
 void sub_080187F0(void *arg0) {
@@ -44,7 +44,7 @@ void sub_080187F0(void *arg0) {
         M2C_FIELD(temp_r1, s8 *, 9) = 0;
         M2C_FIELD(temp_r1, s8 *, 0xB) = 0;
         M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1, u8 *, 0xC));
-        var_r0 = &sub_08018854;
+        var_r0 = &objWaitRecordDone;
     }
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = var_r0;
 }

@@ -2,12 +2,12 @@ typedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 padA; u8 mB; u8 mC; u8 padD[3]; u8
 typedef struct { u8 pad0[4]; u8 m4; u8 pad5[0x13]; Spr *m18; u8 pad1C[0x64]; s32 m80; } Ent;
 typedef struct { u8 m0; u8 pad1[0x1F]; s32 m20; u8 pad24[0x60]; u16 *m84; } Obj;
 extern u32 gRelocBase;
-extern u8 D_03005124;
+extern u8 gLinkedStateCountdown;
 /**
  * Cleanup callback, installed as f94 by objInitByKind, that releases the object's sprite link. If the
  * link is set, it clears the sprite's 0x08 flag, moves the sprite to animation 8 when it isn't already
  * there, sets bit 2 of the entry's flags and clears the entry's m80 field, then clears the link. It
- * finally clears D_03005124 and the object's m20 field, and sets bits 0x0C of the object's flag byte.
+ * finally clears gLinkedStateCountdown and the object's m20 field, and sets bits 0x0C of the object's flag byte.
  */
 void objCleanupSprite(Obj *obj) {
     u16 **slot = &obj->m84;
@@ -40,7 +40,7 @@ void objCleanupSprite(Obj *obj) {
         ent->m80 = 0;
         *slot = 0;
     }
-    D_03005124 = 0;
+    gLinkedStateCountdown = 0;
     zero = 0;
     e = (u16 *)(u32)obj->m0;
     k = 4;

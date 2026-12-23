@@ -19,8 +19,13 @@ extern f32 m2c_fbits;
 extern M2C_UNK actorTickStepTimer;
 extern M2C_UNK actorBeginWanderIdle;
 
-void objSetAltCallbacks(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &actorBeginWanderIdle;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorTickStepTimer;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0xA0;
+/**
+ * Puts an object into the alternate state: it installs actorBeginWanderIdle as the +0x24 callback and
+ * actorTickStepTimer as the +0x20 per-frame callback, and loads a 0xA0-frame timer at +0x50. Called by
+ * objStartAltState.
+ */
+void objSetAltCallbacks(void *obj) {
+    M2C_FIELD(obj, M2C_UNK **, 0x24) = &actorBeginWanderIdle;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorTickStepTimer;
+    M2C_FIELD(obj, s32 *, 0x50) = 0xA0;
 }

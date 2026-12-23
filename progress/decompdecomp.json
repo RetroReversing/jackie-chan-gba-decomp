@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798037978.368217,
- "revision": 4414,
+ "saved_at": 1798039350.54753,
+ "revision": 4635,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -57,7 +57,7 @@
  "function_compilers": {
   "17684:134235412": {
    "vram": 134235412,
-   "function": "sub_08004514",
+   "function": "copySpawnParams",
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -84,7 +84,7 @@
   },
   "108820:134326548": {
    "vram": 134326548,
-   "function": "sub_0801A914",
+   "function": "actorStartWaitAnimState",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -93,7 +93,7 @@
   },
   "108688:134326416": {
    "vram": 134326416,
-   "function": "sub_0801A890",
+   "function": "objEnterFollowUpPick",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -102,7 +102,7 @@
   },
   "36504:134254232": {
    "vram": 134254232,
-   "function": "sub_08008E98",
+   "function": "actorAllocFacingRecord",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -111,7 +111,7 @@
   },
   "95140:134312868": {
    "vram": 134312868,
-   "function": "sub_080173A4",
+   "function": "actorStartWaitState",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -120,7 +120,7 @@
   },
   "96936:134314664": {
    "vram": 134314664,
-   "function": "sub_08017AA8",
+   "function": "actorStartEffectWait",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -129,7 +129,7 @@
   },
   "22732:134240460": {
    "vram": 134240460,
-   "function": "sub_080058CC",
+   "function": "objAllocRecordWithHook",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -138,7 +138,7 @@
   },
   "95180:134312908": {
    "vram": 134312908,
-   "function": "sub_080173CC",
+   "function": "actorStartShortWaitState",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -147,7 +147,7 @@
   },
   "91372:134309100": {
    "vram": 134309100,
-   "function": "sub_080164EC",
+   "function": "objBeginWanderHandoff",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -156,7 +156,7 @@
   },
   "109020:134326748": {
    "vram": 134326748,
-   "function": "sub_0801A9DC",
+   "function": "objEnterAnimStep17",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -183,7 +183,7 @@
   },
   "99308:134317036": {
    "vram": 134317036,
-   "function": "sub_080183EC",
+   "function": "actorShiftPosAndFlag",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -372,7 +372,7 @@
   },
   "30780:134248508": {
    "vram": 134248508,
-   "function": "sub_0800783C",
+   "function": "objTickTimerSetFlag4",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -381,7 +381,7 @@
   },
   "29356:134247084": {
    "vram": 134247084,
-   "function": "sub_080072AC",
+   "function": "fadeFinish",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -390,7 +390,7 @@
   },
   "39460:134257188": {
    "vram": 134257188,
-   "function": "sub_08009A24",
+   "function": "actorArmStepTimer",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -399,7 +399,7 @@
   },
   "85976:134303704": {
    "vram": 134303704,
-   "function": "sub_08014FD8",
+   "function": "objArmDecisionStep",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -407,7 +407,7 @@
    ]
   },
   "100048:134317776": {
-   "function": "sub_080186D0",
+   "function": "objArmSpawnStateIfZero",
    "vram": 134317776,
    "toolchain": "old_agbcc",
    "flags": [
@@ -426,7 +426,7 @@
   },
   "95252:134312980": {
    "vram": 134312980,
-   "function": "sub_08017414",
+   "function": "objArmCallbackIfFlag8",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -434,7 +434,7 @@
    ]
   },
   "95896:134313624": {
-   "function": "sub_08017698",
+   "function": "actorCheckRecordFlag",
    "vram": 134313624,
    "toolchain": "old_agbcc",
    "flags": [
@@ -443,7 +443,7 @@
    ]
   },
   "95684:134313412": {
-   "function": "sub_080175C4",
+   "function": "objBeginHitIfFlag8",
    "vram": 134313412,
    "toolchain": "old_agbcc",
    "flags": [
@@ -452,7 +452,7 @@
    ]
   },
   "95572:134313300": {
-   "function": "sub_08017554",
+   "function": "objAttachChildIfFlag8",
    "vram": 134313300,
    "toolchain": "old_agbcc",
    "flags": [
@@ -461,7 +461,7 @@
    ]
   },
   "96068:134313796": {
-   "function": "sub_08017744",
+   "function": "objArmTrackWaitIfFlag8",
    "vram": 134313796,
    "toolchain": "old_agbcc",
    "flags": [
@@ -470,7 +470,7 @@
    ]
   },
   "97116:134314844": {
-   "function": "sub_08017B5C",
+   "function": "actorCheckTargetFlag",
    "vram": 134314844,
    "toolchain": "old_agbcc",
    "flags": [
@@ -488,7 +488,7 @@
    ]
   },
   "108996:134326724": {
-   "function": "sub_0801A9C4",
+   "function": "actorCheckAnimFlag",
    "vram": 134326724,
    "toolchain": "old_agbcc",
    "flags": [
@@ -497,7 +497,7 @@
    ]
   },
   "108936:134326664": {
-   "function": "sub_0801A988",
+   "function": "actorCheckHoldFlag",
    "vram": 134326664,
    "toolchain": "old_agbcc",
    "flags": [
@@ -506,7 +506,7 @@
    ]
   },
   "109192:134326920": {
-   "function": "sub_0801AA88",
+   "function": "objArmWaitStubIfFlag8",
    "vram": 134326920,
    "toolchain": "old_agbcc",
    "flags": [
@@ -516,7 +516,7 @@
   },
   "100588:134318316": {
    "vram": 134318316,
-   "function": "sub_080188EC",
+   "function": "objTickDelayThenDone",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -534,7 +534,7 @@
   },
   "61852:134279580": {
    "vram": 134279580,
-   "function": "sub_0800F19C",
+   "function": "objCheckPickupContact",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -552,7 +552,7 @@
   },
   "72496:134290224": {
    "vram": 134290224,
-   "function": "sub_08011B30",
+   "function": "objLinkedStateAltTick",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -561,7 +561,7 @@
   },
   "84852:134302580": {
    "vram": 134302580,
-   "function": "sub_08014B74",
+   "function": "objTimedAnimAltTick",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -570,7 +570,7 @@
   },
   "96908:134314636": {
    "vram": 134314636,
-   "function": "sub_08017A8C",
+   "function": "actorBeginTargetCheck",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -597,7 +597,7 @@
   },
   "62616:134280344": {
    "vram": 134280344,
-   "function": "sub_0800F498",
+   "function": "objResetMotionState",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -606,7 +606,7 @@
   },
   "86756:134304484": {
    "vram": 134304484,
-   "function": "sub_080152E4",
+   "function": "objTryStartPhase3",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -615,7 +615,7 @@
   },
   "98960:134316688": {
    "vram": 134316688,
-   "function": "sub_08018290",
+   "function": "objCopyRecordFlag",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -624,7 +624,7 @@
   },
   "31880:134249608": {
    "vram": 134249608,
-   "function": "sub_08007C88",
+   "function": "spriteLoadRecord",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -633,7 +633,7 @@
   },
   "49092:134266820": {
    "vram": 134266820,
-   "function": "sub_0800BFC4",
+   "function": "objEnterSettleWait",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -650,7 +650,7 @@
    ]
   },
   "109052:134326780": {
-   "function": "sub_0801A9FC",
+   "function": "actorWaitAnimFlagAlt",
    "vram": 134326780,
    "toolchain": "old_agbcc",
    "flags": [
@@ -659,7 +659,7 @@
    ]
   },
   "108560:134326288": {
-   "function": "sub_0801A810",
+   "function": "actorWaitAnimCountdownFlag",
    "vram": 134326288,
    "toolchain": "old_agbcc",
    "flags": [
@@ -669,7 +669,7 @@
   },
   "95536:134313264": {
    "vram": 134313264,
-   "function": "sub_08017530",
+   "function": "objEnterShortWaitIfIdle",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -687,7 +687,7 @@
   },
   "100632:134318360": {
    "vram": 134318360,
-   "function": "sub_08018918",
+   "function": "objStartFadeIn",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -696,7 +696,7 @@
   },
   "109124:134326852": {
    "vram": 134326852,
-   "function": "sub_0801AA44",
+   "function": "actorWaitTimeout",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -714,7 +714,7 @@
   },
   "98996:134316724": {
    "vram": 134316724,
-   "function": "sub_080182B4",
+   "function": "actorCopyInvertedFlag",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -723,7 +723,7 @@
   },
   "99036:134316764": {
    "vram": 134316764,
-   "function": "sub_080182DC",
+   "function": "actorUpdateOrderFlag",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -732,7 +732,7 @@
   },
   "22220:134239948": {
    "vram": 134239948,
-   "function": "sub_080056CC",
+   "function": "objSelectCallback",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -741,7 +741,7 @@
   },
   "74096:134291824": {
    "vram": 134291824,
-   "function": "sub_08012170",
+   "function": "actorStartFlashState",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -750,7 +750,7 @@
   },
   "102440:134320168": {
    "vram": 134320168,
-   "function": "sub_08019028",
+   "function": "actorClearFlagSetCurrent",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -759,7 +759,7 @@
   },
   "105000:134322728": {
    "vram": 134322728,
-   "function": "sub_08019A28",
+   "function": "objEnterAnimHold",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -768,7 +768,7 @@
   },
   "84744:134302472": {
    "vram": 134302472,
-   "function": "sub_08014B08",
+   "function": "objStartTimedAnim",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -795,7 +795,7 @@
   },
   "61384:134279112": {
    "vram": 134279112,
-   "function": "sub_0800EFC8",
+   "function": "objAllocSmallRecord",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -822,7 +822,7 @@
   },
   "61348:134279076": {
    "vram": 134279076,
-   "function": "sub_0800EFA4",
+   "function": "actorInitPoolRecordSlot",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -867,7 +867,7 @@
   },
   "61892:134279620": {
    "vram": 134279620,
-   "function": "sub_0800F1C4",
+   "function": "actorStopOnFlag58",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -966,7 +966,7 @@
   },
   "29032:134246760": {
    "vram": 134246760,
-   "function": "sub_08007168",
+   "function": "objGetFlag43C",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1020,7 +1020,7 @@
   },
   "87332:134305060": {
    "vram": 134305060,
-   "function": "sub_08015524",
+   "function": "recordAppendEntry",
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1065,7 +1065,7 @@
   },
   "108476:134326204": {
    "vram": 134326204,
-   "function": "sub_0801A7BC",
+   "function": "actorFlipFacingRecordFlag",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1110,7 +1110,7 @@
   },
   "86064:134303792": {
    "vram": 134303792,
-   "function": "sub_08015030",
+   "function": "objStepOnAnimDone",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1128,7 +1128,7 @@
   },
   "100436:134318164": {
    "vram": 134318164,
-   "function": "sub_08018854",
+   "function": "objWaitRecordDone",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1146,7 +1146,7 @@
   },
   "103084:134320812": {
    "vram": 134320812,
-   "function": "sub_080192AC",
+   "function": "objMarkAnimDoneAlt",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1163,7 +1163,7 @@
    ]
   },
   "96264:134313992": {
-   "function": "sub_08017808",
+   "function": "objMarkAnimDone",
    "vram": 134313992,
    "toolchain": "old_agbcc",
    "flags": [
@@ -1182,7 +1182,7 @@
   },
   "124672:134342400": {
    "vram": 134342400,
-   "function": "sub_0801E700",
+   "function": "findThresholdIndex",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1199,7 +1199,7 @@
    ]
   },
   "100612:134318340": {
-   "function": "sub_08018904",
+   "function": "objSetDoneStateCopy",
    "vram": 134318340,
    "toolchain": "old_agbcc",
    "flags": [
@@ -1218,7 +1218,7 @@
   },
   "74496:134292224": {
    "vram": 134292224,
-   "function": "sub_08012300",
+   "function": "objInitPhaseUpdate",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1235,7 +1235,7 @@
    ]
   },
   "74624:134292352": {
-   "function": "sub_08012380",
+   "function": "objInitPhaseUpdateB",
    "vram": 134292352,
    "toolchain": "old_agbcc",
    "flags": [
@@ -1254,7 +1254,7 @@
   },
   "100196:134317924": {
    "vram": 134317924,
-   "function": "sub_08018764",
+   "function": "actorStartFacingStep",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1262,7 +1262,7 @@
    ]
   },
   "108656:134326384": {
-   "function": "sub_0801A870",
+   "function": "objEnterAnimStep3",
    "vram": 134326384,
    "toolchain": "old_agbcc",
    "flags": [
@@ -1389,7 +1389,7 @@
   },
   "118852:134336580": {
    "vram": 134336580,
-   "function": "sub_0801D044",
+   "function": "spriteTableRelease",
    "toolchain": "old_agbcc",
    "flags": [
     "-O2"
@@ -1476,7 +1476,7 @@
   },
   "2560:134220288": {
    "vram": 134220288,
-   "function": "sub_08000A00",
+   "function": "setCurrentEntryValue",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1485,7 +1485,7 @@
   },
   "42440:134260168": {
    "vram": 134260168,
-   "function": "sub_0800A5C8",
+   "function": "releaseItemHandle",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1571,7 +1571,7 @@
   },
   "21932:134239660": {
    "vram": 134239660,
-   "function": "sub_080055AC",
+   "function": "objFlagsContainMask",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1580,7 +1580,7 @@
   },
   "3216:134220944": {
    "vram": 134220944,
-   "function": "sub_08000C90",
+   "function": "getRelocEntryValue",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1589,7 +1589,7 @@
   },
   "12520:134230248": {
    "vram": 134230248,
-   "function": "sub_080030E8",
+   "function": "curObjSetSpriteBit10",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1617,7 +1617,7 @@
   },
   "131852:134349580": {
    "vram": 134349580,
-   "function": "sub_0802030C",
+   "function": "envEvaluate",
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1907,35 +1907,35 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08000A00": {
+  "setCurrentEntryValue": {
    "vram": 134220288,
    "matched_by": "manual-cd4aec1aa28a4815",
-   "readable": false
+   "readable": true
   },
   "actorCacheSpriteSlot": {
    "vram": 134220324,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08000A64": {
+  "spriteSelectSlot": {
    "vram": 134220388,
    "matched_by": "manual-91b138a06e6043b9",
-   "readable": false
+   "readable": true
   },
-  "sub_08000A8C": {
+  "getRelocatedEntry": {
    "vram": 134220428,
    "matched_by": "manual-44b7fbba27f7400b",
-   "readable": false
+   "readable": true
   },
   "sub_08000AA8": {
    "vram": 134220456,
    "best_score": 1365,
    "best_by": ""
   },
-  "sub_08000B5C": {
+  "getCameraPos": {
    "vram": 134220636,
    "matched_by": "manual-3efa15d160174704",
-   "readable": false
+   "readable": true
   },
   "setSpriteOffset": {
    "vram": 134220672,
@@ -1952,10 +1952,10 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_08000C90": {
+  "getRelocEntryValue": {
    "vram": 134220944,
    "matched_by": "manual-1e5727a84dcf44f1",
-   "readable": false
+   "readable": true
   },
   "spriteBeyondLimit": {
    "vram": 134220984,
@@ -2007,20 +2007,20 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_0800131C": {
+  "setBgControl": {
    "vram": 134222620,
    "matched_by": "manual-7c3f121f11ef489c",
-   "readable": false
+   "readable": true
   },
   "sub_080013B8": {
    "vram": 134222776,
    "best_score": 2120,
    "best_by": "autopilot"
   },
-  "sub_0800159C": {
+  "advanceByTableStep": {
    "vram": 134223260,
    "matched_by": "manual-e4ac6dd9803b4084",
-   "readable": false
+   "readable": true
   },
   "sub_080015C4": {
    "vram": 134223300,
@@ -2047,25 +2047,25 @@
    "best_score": 3420,
    "best_by": ""
   },
-  "sub_08001E4C": {
+  "saveSlotWriteIfEnabled": {
    "vram": 134225484,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08001E68": {
+  "saveSlotCheckIfEnabled": {
    "vram": 134225512,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "stageTeardown": {
    "vram": 134225544,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08001EC0": {
+  "sceneRestartCurrent": {
    "vram": 134225600,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "resetSaveSnapshot": {
    "vram": 134225624,
@@ -2172,10 +2172,10 @@
    "matched_by": "manual-971816501fbc4ce8",
    "readable": true
   },
-  "sub_080030E8": {
+  "curObjSetSpriteBit10": {
    "vram": 134230248,
    "matched_by": "manual-1e5727a84dcf44f1",
-   "readable": false
+   "readable": true
   },
   "sub_08003110": {
    "vram": 134230288,
@@ -2197,10 +2197,10 @@
    "matched_by": "manual-060e42b5e430456f",
    "readable": true
   },
-  "sub_080031C0": {
+  "isRelocObjFlag10Clear": {
    "vram": 134230464,
    "matched_by": "manual-65c3a3019ce34bbe",
-   "readable": false
+   "readable": true
   },
   "setCmdByte": {
    "vram": 134230504,
@@ -2212,15 +2212,15 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_08003260": {
+  "actorStartCountdown": {
    "vram": 134230624,
    "matched_by": "manual-3efa15d160174704",
-   "readable": false
+   "readable": true
   },
-  "sub_08003280": {
+  "recordSetCoordAndValue": {
    "vram": 134230656,
    "matched_by": "manual-ce815191937c4077",
-   "readable": false
+   "readable": true
   },
   "actorRepeatCountdownCb": {
    "vram": 134230688,
@@ -2247,25 +2247,25 @@
    "best_score": 270,
    "best_by": "manual-eadd9c1962e04e3c"
   },
-  "sub_0800349C": {
+  "objSetupPoolRecord": {
    "vram": 134231196,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorAllocStateRecord": {
    "vram": 134231228,
    "matched_by": "manual-8cc279127ac842cd",
    "readable": true
   },
-  "sub_080034E8": {
+  "objAllocPoolRecord47": {
    "vram": 134231272,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08003504": {
+  "objAllocPoolRecord2F": {
    "vram": 134231300,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08003524": {
    "vram": 134231332,
@@ -2277,10 +2277,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_080035A4": {
+  "serviceSeqAndSetFlag": {
    "vram": 134231460,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_080035BC": {
    "vram": 134231484,
@@ -2297,10 +2297,10 @@
    "matched_by": "manual-180cae8d0b944ae4",
    "readable": true
   },
-  "sub_08003928": {
+  "initTableAndTimerChannel": {
    "vram": 134232360,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_0800394C": {
    "vram": 134232396,
@@ -2315,12 +2315,12 @@
   "randNext": {
    "vram": 134232420,
    "matched_by": "manual-cfeceabfd2ed4fdc",
-   "readable": false
+   "readable": true
   },
   "randModulo": {
    "vram": 134232444,
    "matched_by": "manual-3efa15d160174704",
-   "readable": false
+   "readable": true
   },
   "sub_08003998": {
    "vram": 134232472,
@@ -2357,27 +2357,27 @@
    "best_score": 7050,
    "best_by": ""
   },
-  "sub_0800418C": {
+  "maybeRunSceneReset": {
    "vram": 134234508,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080041B0": {
+  "objAllocPoolRecord55": {
    "vram": 134234544,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080041CC": {
+  "objAllocPoolRecord23": {
    "vram": 134234572,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objSpawnEntity": {
    "vram": 134234712,
    "best_score": 3125,
    "best_by": ""
   },
-  "sub_08004310": {
+  "createObjRecord": {
    "vram": 134234896,
    "best_score": 3730,
    "best_by": ""
@@ -2392,25 +2392,25 @@
    "matched_by": "manual-9e7e8e3f96214ace",
    "readable": true
   },
-  "sub_080044DC": {
+  "resetObjListAndInit": {
    "vram": 134235356,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080044F4": {
+  "objApplyEntityKind": {
    "vram": 134235380,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "sub_08004514": {
+  "copySpawnParams": {
    "vram": 134235412,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08004534": {
+  "storeSpawnParams": {
    "vram": 134235444,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spriteCreateAt": {
    "vram": 134235472,
@@ -2442,10 +2442,10 @@
    "best_score": 3587,
    "best_by": ""
   },
-  "sub_080048A4": {
+  "waitFrames": {
    "vram": 134236324,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "waitFramesOrKeyPress": {
    "vram": 134236356,
@@ -2462,10 +2462,10 @@
    "matched_by": "manual-91b138a06e6043b9",
    "readable": true
   },
-  "sub_08004968": {
+  "waitForKeyPress": {
    "vram": 134236520,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "keyPollInput": {
    "vram": 134236544,
@@ -2527,10 +2527,10 @@
    "best_score": 2355,
    "best_by": "manual-4fb45e1e7e5e432a"
   },
-  "sub_080055AC": {
+  "objFlagsContainMask": {
    "vram": 134239660,
    "matched_by": "manual-668b3c5bc2a34142",
-   "readable": false
+   "readable": true
   },
   "sub_080055D4": {
    "vram": 134239700,
@@ -2552,25 +2552,25 @@
    "best_score": 770,
    "best_by": "manual-4fb45e1e7e5e432a"
   },
-  "sub_080056CC": {
+  "objSelectCallback": {
    "vram": 134239948,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080056F4": {
+  "actorSetStageMask": {
    "vram": 134239988,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "actorHitRect": {
    "vram": 134240032,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08005760": {
+  "actorAdvanceEase": {
    "vram": 134240096,
    "matched_by": "manual-91b138a06e6043b9",
-   "readable": false
+   "readable": true
   },
   "sub_0800578C": {
    "vram": 134240140,
@@ -2602,10 +2602,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_080058CC": {
+  "objAllocRecordWithHook": {
    "vram": 134240460,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "sub_080058F4": {
    "vram": 134240500,
@@ -2644,8 +2644,8 @@
   },
   "sub_08006A64": {
    "vram": 134244964,
-   "best_score": 1030,
-   "best_by": ""
+   "best_score": 100,
+   "best_by": "manual-1cbcd1edd30948d6"
   },
   "tryObjMoveStep": {
    "vram": 134245128,
@@ -2712,25 +2712,25 @@
    "matched_by": "manual-705012063d6b40b6",
    "readable": true
   },
-  "sub_08007168": {
+  "objGetFlag43C": {
    "vram": 134246760,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "objFindMatchingSlot": {
    "vram": 134246784,
    "matched_by": "manual-8a17b416eac54496",
    "readable": true
   },
-  "sub_08007220": {
+  "actorSyncPhaseAndRunHook": {
    "vram": 134246944,
    "matched_by": "manual-3bb8e591782b4bb0",
-   "readable": false
+   "readable": true
   },
-  "sub_08007244": {
+  "objStartTrackedPos": {
    "vram": 134246980,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08007260": {
    "vram": 134247008,
@@ -2745,17 +2745,17 @@
   "tickFadeTimer": {
    "vram": 134247036,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080072AC": {
+  "fadeFinish": {
    "vram": 134247084,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080072C4": {
+  "waitRelocFlagThenChain": {
    "vram": 134247108,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_080072E0": {
    "vram": 134247136,
@@ -2772,10 +2772,10 @@
    "best_score": 1290,
    "best_by": "manual-cd3b254a2ed44806"
   },
-  "sub_080073C8": {
+  "objBeginFade": {
    "vram": 134247368,
    "matched_by": "manual-3efa15d160174704",
-   "readable": false
+   "readable": true
   },
   "spawnTripleSprite": {
    "vram": 134247412,
@@ -2797,25 +2797,25 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_08007568": {
+  "objStartFadeTask": {
    "vram": 134247784,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080075D0": {
+  "replaceCurrentObject": {
    "vram": 134247888,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_080075EC": {
    "vram": 134247916,
    "best_score": 1585,
    "best_by": ""
   },
-  "sub_08007668": {
+  "objStartFadeTaskAlt": {
    "vram": 134248040,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objStartEaseCallback": {
    "vram": 134248072,
@@ -2837,22 +2837,22 @@
    "matched_by": "manual-4dfd40faa3b942b6",
    "readable": true
   },
-  "sub_080077B4": {
+  "objBeginFadeStep": {
    "vram": 134248372,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080077CC": {
+  "objStartFadeTimer": {
    "vram": 134248396,
    "matched_by": "manual-93872359e4f44b80",
-   "readable": false
+   "readable": true
   },
   "objStartEaseCallbackB": {
    "vram": 134248424,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_0800783C": {
+  "objTickTimerSetFlag4": {
    "vram": 134248508,
    "matched_by": "autopilot",
    "readable": false
@@ -2877,40 +2877,40 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08007910": {
+  "spriteFadeDone": {
    "vram": 134248720,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08007930": {
    "vram": 134248752,
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08007948": {
+  "objBeginFadeTimer": {
    "vram": 134248776,
    "matched_by": "manual-93872359e4f44b80",
-   "readable": false
+   "readable": true
   },
   "sub_08007964": {
    "vram": 134248804,
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_0800797C": {
+  "objStartFadeTaskAlt2": {
    "vram": 134248828,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_080079C8": {
    "vram": 134248904,
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_080079E0": {
+  "objStartFadeTaskAlt3": {
    "vram": 134248928,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08007A00": {
    "vram": 134248960,
@@ -2927,10 +2927,10 @@
    "matched_by": "manual-3efa15d160174704",
    "readable": true
   },
-  "sub_08007A7C": {
+  "objSetPostFadeSteps": {
    "vram": 134249084,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "onFadeDone": {
    "vram": 134249112,
@@ -2987,10 +2987,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08007C88": {
+  "spriteLoadRecord": {
    "vram": 134249608,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08007CAC": {
    "vram": 134249644,
@@ -3000,22 +3000,22 @@
   "objListAppend": {
    "vram": 134249716,
    "matched_by": "manual-91b138a06e6043b9",
-   "readable": false
+   "readable": true
   },
   "actorCountStep": {
    "vram": 134249748,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08007D54": {
+  "initBlockPool": {
    "vram": 134249812,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "sub_08007D7C": {
+  "freeBlockTable": {
    "vram": 134249852,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "objInCameraWindow": {
    "vram": 134249880,
@@ -3097,30 +3097,30 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08008CF0": {
+  "initTableRecord": {
    "vram": 134253808,
    "matched_by": "manual-8835e4f9e6024028",
-   "readable": false
+   "readable": true
   },
   "sub_08008D1C": {
    "vram": 134253852,
    "matched_by": "",
    "readable": false
   },
-  "sub_08008D34": {
+  "romTableLookup": {
    "vram": 134253876,
    "matched_by": "manual-cfeceabfd2ed4fdc",
    "readable": false
   },
-  "sub_08008D44": {
+  "objDestroyChildSlots": {
    "vram": 134253892,
    "matched_by": "manual-dee926019a6a44dd",
-   "readable": false
+   "readable": true
   },
-  "sub_08008D68": {
+  "showDefaultHudPanel": {
    "vram": 134253928,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "bgAddPaletteBank": {
    "vram": 134254036,
@@ -3137,10 +3137,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08008E98": {
+  "actorAllocFacingRecord": {
    "vram": 134254232,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "actorInitPoolRecord": {
    "vram": 134254276,
@@ -3192,10 +3192,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_080094E4": {
+  "actorUpdateFrame": {
    "vram": 134255844,
    "matched_by": "manual-a8358a5cc38b45ec",
-   "readable": false
+   "readable": true
   },
   "spawnSpriteAt": {
    "vram": 134255884,
@@ -3210,7 +3210,7 @@
   "actorFinishCountdown": {
    "vram": 134256112,
    "matched_by": "manual-dba773099ee247f4",
-   "readable": false
+   "readable": true
   },
   "copyMotionRecord": {
    "vram": 134256224,
@@ -3257,15 +3257,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08009A24": {
+  "actorArmStepTimer": {
    "vram": 134257188,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorTickStepTimer": {
    "vram": 134257212,
    "matched_by": "manual-e2c2d0603a6d428a",
-   "readable": false
+   "readable": true
   },
   "actorSetFacingFromTarget": {
    "vram": 134257252,
@@ -3287,10 +3287,10 @@
    "matched_by": "",
    "readable": false
   },
-  "sub_08009B34": {
+  "initMainSlotBuf": {
    "vram": 134257460,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objUpdate": {
    "vram": 134257680,
@@ -3320,7 +3320,7 @@
   "actorClearScratch": {
    "vram": 134258380,
    "matched_by": "manual-2cd8ebd4e14a4b45",
-   "readable": false
+   "readable": true
   },
   "anyMaskedSlotFlagged": {
    "vram": 134258416,
@@ -3385,7 +3385,7 @@
   "queuePush": {
    "vram": 134260068,
    "matched_by": "manual-f173986790b9441e",
-   "readable": false
+   "readable": true
   },
   "sub_0800A58C": {
    "vram": 134260108,
@@ -3397,10 +3397,10 @@
    "matched_by": "manual-40f81c9047cf460e",
    "readable": true
   },
-  "sub_0800A5C8": {
+  "releaseItemHandle": {
    "vram": 134260168,
    "matched_by": "manual-eb4b432fdc6c4bec",
-   "readable": false
+   "readable": true
   },
   "gridInsertObj": {
    "vram": 134260264,
@@ -3472,7 +3472,7 @@
    "best_score": 14380,
    "best_by": ""
   },
-  "sub_0800BD7C": {
+  "objInitCallbackState": {
    "vram": 134266236,
    "best_score": 1710,
    "best_by": ""
@@ -3487,20 +3487,20 @@
    "matched_by": "manual-51303f1aef884826",
    "readable": true
   },
-  "sub_0800BF74": {
+  "actorStopFacingStep": {
    "vram": 134266740,
    "matched_by": "manual-7a11f769a5174b5c",
-   "readable": false
+   "readable": true
   },
   "actorInstallCallback": {
    "vram": 134266772,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_0800BFC4": {
+  "objEnterSettleWait": {
    "vram": 134266820,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objSelectTaskChain": {
    "vram": 134266856,
@@ -3742,10 +3742,10 @@
    "matched_by": "manual-dcd3e70499294dba",
    "readable": true
   },
-  "sub_0800DC6C": {
+  "objStartAltCallback": {
    "vram": 134274156,
    "matched_by": "manual-a8358a5cc38b45ec",
-   "readable": false
+   "readable": true
   },
   "playerBlockNextAnim": {
    "vram": 134274196,
@@ -3757,25 +3757,25 @@
    "matched_by": "manual-05eaf967836d4836",
    "readable": true
   },
-  "sub_0800DD2C": {
+  "objSetTimedStateCallbacks": {
    "vram": 134274348,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_0800DD4C": {
+  "bumpEventCountAndSetFlag": {
    "vram": 134274380,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_0800DD68": {
    "vram": 134274408,
    "best_score": 18254,
    "best_by": ""
   },
-  "sub_0800E244": {
+  "objAllocPoolRecord11": {
    "vram": 134275652,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_0800E25C": {
    "vram": 134275676,
@@ -3852,15 +3852,15 @@
    "matched_by": "manual-dd3dc537850a4a5e",
    "readable": true
   },
-  "sub_0800EFA4": {
+  "actorInitPoolRecordSlot": {
    "vram": 134279076,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "sub_0800EFC8": {
+  "objAllocSmallRecord": {
    "vram": 134279112,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "objAllocPoolRecord": {
    "vram": 134279148,
@@ -3902,10 +3902,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_0800F19C": {
+  "objCheckPickupContact": {
    "vram": 134279580,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_0800F1BC": {
    "vram": 134279612,
@@ -3917,25 +3917,25 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_0800F1C4": {
+  "actorStopOnFlag58": {
    "vram": 134279620,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "sub_0800F2B0": {
    "vram": 134279856,
    "best_score": 1290,
    "best_by": ""
   },
-  "sub_0800F498": {
+  "objResetMotionState": {
    "vram": 134280344,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objStateThreeCallback": {
    "vram": 134280376,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objNoopCallbackA": {
    "vram": 134280404,
@@ -4032,7 +4032,7 @@
    "matched_by": "manual-f4204160c0e74cc6",
    "readable": true
   },
-  "sub_0801093C": {
+  "actorStartIdleStep": {
    "vram": 134285628,
    "best_score": 1860,
    "best_by": ""
@@ -4125,17 +4125,17 @@
   "actorLinkedAnimGate": {
    "vram": 134289148,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08011718": {
+  "objSetWanderCallback": {
    "vram": 134289176,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08011738": {
+  "actorInitMotion": {
    "vram": 134289208,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objStartAltAnim": {
    "vram": 134289232,
@@ -4165,7 +4165,7 @@
   "objSetAltCallbacks": {
    "vram": 134289532,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorBeginWanderIdle": {
    "vram": 134289556,
@@ -4175,22 +4175,22 @@
   "wanderFinishCallback": {
    "vram": 134289632,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080118FC": {
+  "actorResetAnimState": {
    "vram": 134289660,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorBeginWanderTimer": {
    "vram": 134289700,
    "matched_by": "manual-a8cbec044ce34efc",
    "readable": true
   },
-  "sub_08011974": {
+  "objLinkedAnimOrFallback": {
    "vram": 134289780,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objBeginInRangeState": {
    "vram": 134289808,
@@ -4217,10 +4217,10 @@
    "matched_by": "manual-dba510197f6c4c50",
    "readable": true
   },
-  "sub_08011B30": {
+  "objLinkedStateAltTick": {
    "vram": 134290224,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objPickLinkedAnim": {
    "vram": 134290252,
@@ -4252,10 +4252,10 @@
    "matched_by": "manual-8cc279127ac842cd",
    "readable": true
   },
-  "sub_08011C78": {
+  "objBeginFallState": {
    "vram": 134290552,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
   "objBeginRunState": {
    "vram": 134290592,
@@ -4289,13 +4289,13 @@
   },
   "sub_080120F0": {
    "vram": 134291696,
-   "best_score": 1755,
-   "best_by": ""
+   "best_score": 215,
+   "best_by": "manual-e67353445f054746"
   },
-  "sub_08012170": {
+  "actorStartFlashState": {
    "vram": 134291824,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorStartFlash": {
    "vram": 134291912,
@@ -4312,20 +4312,20 @@
    "matched_by": "manual-7c767e8808a042cb",
    "readable": true
   },
-  "sub_080122A8": {
+  "objInitRecordState": {
    "vram": 134292136,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
   "objBeginPhaseWait": {
    "vram": 134292172,
    "matched_by": "manual-e4ac6dd9803b4084",
    "readable": true
   },
-  "sub_08012300": {
+  "objInitPhaseUpdate": {
    "vram": 134292224,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objBeginLongWait": {
    "vram": 134292256,
@@ -4337,20 +4337,20 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_08012380": {
+  "objInitPhaseUpdateB": {
    "vram": 134292352,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objLandWaitTick": {
    "vram": 134292384,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "objStartFall": {
    "vram": 134292412,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_080123E0": {
    "vram": 134292448,
@@ -4505,17 +4505,17 @@
   "objSetPosition": {
    "vram": 134302004,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08014954": {
+  "objBeginSlotUpdate": {
    "vram": 134302036,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08014974": {
+  "objSetSpawnPos": {
    "vram": 134302068,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objStartAnimFromTable": {
    "vram": 134302092,
@@ -4535,22 +4535,22 @@
   "objFinishTimedAnim": {
    "vram": 134302432,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08014B08": {
+  "objStartTimedAnim": {
    "vram": 134302472,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorStartAnimByOrder": {
    "vram": 134302516,
    "matched_by": "manual-99bfc94bba4d4a13",
    "readable": true
   },
-  "sub_08014B74": {
+  "objTimedAnimAltTick": {
    "vram": 134302580,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objUpdateNotifyActor": {
    "vram": 134302608,
@@ -4607,30 +4607,30 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08014FAC": {
+  "objResetAnimAndWait": {
    "vram": 134303660,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "sub_08014FD8": {
+  "objArmDecisionStep": {
    "vram": 134303704,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08014FF0": {
+  "objEnterDecisionStep": {
    "vram": 134303728,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_08015010": {
+  "objEnterRecordWait": {
    "vram": 134303760,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_08015030": {
+  "objStepOnAnimDone": {
    "vram": 134303792,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorStartAnimWait": {
    "vram": 134303824,
@@ -4645,7 +4645,7 @@
   "actorWaitAnimFlag": {
    "vram": 134303952,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorDispatchInit": {
    "vram": 134303988,
@@ -4670,12 +4670,12 @@
   "actorPhase1Start": {
    "vram": 134304436,
    "matched_by": "manual-93872359e4f44b80",
-   "readable": false
+   "readable": true
   },
-  "sub_080152E4": {
+  "objTryStartPhase3": {
    "vram": 134304484,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08015304": {
    "vram": 134304516,
@@ -4687,10 +4687,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_0801530C": {
+  "sceneStartIfEnabled": {
    "vram": 134304524,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objInitHandlers": {
    "vram": 134304568,
@@ -4702,10 +4702,10 @@
    "matched_by": "manual-4fb45e1e7e5e432a",
    "readable": true
   },
-  "sub_08015440": {
+  "allocZeroedBlock16": {
    "vram": 134304832,
    "matched_by": "manual-4e1e16cb6fb848d1",
-   "readable": false
+   "readable": true
   },
   "sub_0801546C": {
    "vram": 134304876,
@@ -4727,15 +4727,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08015500": {
+  "objInitWorkBuffer": {
    "vram": 134305024,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08015524": {
+  "recordAppendEntry": {
    "vram": 134305060,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "emitObjSprite": {
    "vram": 134306156,
@@ -4795,7 +4795,7 @@
   "effectResetCallback": {
    "vram": 134307000,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objSpawnEffectIfPassed": {
    "vram": 134307036,
@@ -4902,10 +4902,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_080164EC": {
+  "objBeginWanderHandoff": {
    "vram": 134309100,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "objTimedFlagUpdate": {
    "vram": 134309136,
@@ -4970,7 +4970,7 @@
   "objFallTickCallback": {
    "vram": 134309984,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objBeginFallTimer": {
    "vram": 134310012,
@@ -5012,10 +5012,10 @@
    "matched_by": "manual-e4ac6dd9803b4084",
    "readable": true
   },
-  "sub_08016A3C": {
+  "actorStartAltState": {
    "vram": 134310460,
    "matched_by": "manual-ce815191937c4077",
-   "readable": false
+   "readable": true
   },
   "sub_08016A64": {
    "vram": 134310500,
@@ -5127,10 +5127,10 @@
    "matched_by": "manual-553c856029614fb3",
    "readable": true
   },
-  "sub_080170F0": {
+  "objAttachLinkedChild": {
    "vram": 134312176,
-   "best_score": 990,
-   "best_by": "manual-7837c4aba7154b5a"
+   "matched_by": "manual-7837c4aba7154b5a",
+   "readable": true
   },
   "objUpdateLinkedChild": {
    "vram": 134312324,
@@ -5147,25 +5147,25 @@
    "best_score": 1635,
    "best_by": ""
   },
-  "sub_080173A4": {
+  "actorStartWaitState": {
    "vram": 134312868,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "sub_080173CC": {
+  "actorStartShortWaitState": {
    "vram": 134312908,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "sub_080173F4": {
+  "objEnterAnimStep6": {
    "vram": 134312948,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_08017414": {
+  "objArmCallbackIfFlag8": {
    "vram": 134312980,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objEnterWaitState": {
    "vram": 134313028,
@@ -5175,7 +5175,7 @@
   "objWaitRecordFlag": {
    "vram": 134313084,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objPickLinkedCallback": {
    "vram": 134313108,
@@ -5187,35 +5187,35 @@
    "matched_by": "manual-93872359e4f44b80",
    "readable": true
   },
-  "sub_08017530": {
+  "objEnterShortWaitIfIdle": {
    "vram": 134313264,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08017554": {
+  "objAttachChildIfFlag8": {
    "vram": 134313300,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorBeginHit": {
    "vram": 134313324,
    "matched_by": "manual-836771cbdc1d4292",
    "readable": true
   },
-  "sub_080175C4": {
+  "objBeginHitIfFlag8": {
    "vram": 134313412,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080175DC": {
+  "objEnterRecordWaitB": {
    "vram": 134313436,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_080175FC": {
+  "objEnterAnimStep9": {
    "vram": 134313468,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
   "actorFlipOnAnimEnd": {
    "vram": 134313500,
@@ -5227,10 +5227,10 @@
    "matched_by": "manual-8cc279127ac842cd",
    "readable": true
   },
-  "sub_08017698": {
+  "actorCheckRecordFlag": {
    "vram": 134313624,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorBeginCountdown": {
    "vram": 134313648,
@@ -5245,32 +5245,32 @@
   "actorResetAnimRecord": {
    "vram": 134313768,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08017744": {
+  "objArmTrackWaitIfFlag8": {
    "vram": 134313796,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_0801775C": {
+  "objEnterTrackWait": {
    "vram": 134313820,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
   "actorTrackWaitCb": {
    "vram": 134313860,
    "matched_by": "manual-e9e04a5c71af4e21",
    "readable": true
   },
-  "sub_080177E8": {
+  "objEnterRecordWaitC": {
    "vram": 134313960,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_08017808": {
+  "objMarkAnimDone": {
    "vram": 134313992,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08017828": {
    "vram": 134314024,
@@ -5332,15 +5332,15 @@
    "best_score": 1400,
    "best_by": ""
   },
-  "sub_08017A8C": {
+  "actorBeginTargetCheck": {
    "vram": 134314636,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08017AA8": {
+  "actorStartEffectWait": {
    "vram": 134314664,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "actorCheckEffectFlag": {
    "vram": 134314704,
@@ -5352,10 +5352,10 @@
    "matched_by": "manual-8cc279127ac842cd",
    "readable": true
   },
-  "sub_08017B5C": {
+  "actorCheckTargetFlag": {
    "vram": 134314844,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objEnterSendState": {
    "vram": 134314868,
@@ -5430,7 +5430,7 @@
   "objWaitRecordFlagCopy": {
    "vram": 134315296,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objInitRecordByKind": {
    "vram": 134315320,
@@ -5470,22 +5470,22 @@
   "actorUpdateFacing": {
    "vram": 134316652,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08018290": {
+  "objCopyRecordFlag": {
    "vram": 134316688,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080182B4": {
+  "actorCopyInvertedFlag": {
    "vram": 134316724,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080182DC": {
+  "actorUpdateOrderFlag": {
    "vram": 134316764,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08018304": {
    "vram": 134316804,
@@ -5507,10 +5507,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_080183EC": {
+  "actorShiftPosAndFlag": {
    "vram": 134317036,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "objStartMoveBy": {
    "vram": 134317060,
@@ -5520,12 +5520,12 @@
   "actorTickMotionTimer": {
    "vram": 134317120,
    "matched_by": "manual-54fba7eac6a041b5",
-   "readable": false
+   "readable": true
   },
   "actorTickCounters": {
    "vram": 134317160,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spawnSpriteRow": {
    "vram": 134317188,
@@ -5552,37 +5552,37 @@
    "matched_by": "manual-686a7fd2c53245cc",
    "readable": true
   },
-  "sub_080186D0": {
+  "objArmSpawnStateIfZero": {
    "vram": 134317776,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_080186E8": {
+  "objStartSpawnState": {
    "vram": 134317800,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
   "actorFaceAndSpawnChild": {
    "vram": 134317844,
    "matched_by": "manual-53f0b19a32364d5a",
    "readable": true
   },
-  "sub_08018764": {
+  "actorStartFacingStep": {
    "vram": 134317924,
    "matched_by": "claude-haiku-5-5-2",
-   "readable": false
+   "readable": true
   },
   "actorStepFacingTarget": {
    "vram": 134317956,
    "matched_by": "manual-e3d1be7a205e41d8",
    "readable": true
   },
-  "sub_080187C0": {
+  "objResetAnimTo4": {
    "vram": 134318016,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_080187EC": {
+  "objNoopCallback": {
    "vram": 134318060,
    "matched_by": "autopilot",
    "readable": false
@@ -5592,35 +5592,35 @@
    "best_score": 2165,
    "best_by": ""
   },
-  "sub_08018854": {
+  "objWaitRecordDone": {
    "vram": 134318164,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorBeginResetPhase": {
    "vram": 134318204,
    "matched_by": "manual-93872359e4f44b80",
    "readable": true
   },
-  "sub_080188C0": {
+  "actorStartPhaseIfFlagged": {
    "vram": 134318272,
    "matched_by": "manual-eadd9c1962e04e3c",
-   "readable": false
+   "readable": true
   },
-  "sub_080188EC": {
+  "objTickDelayThenDone": {
    "vram": 134318316,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08018904": {
+  "objSetDoneStateCopy": {
    "vram": 134318340,
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08018918": {
+  "objStartFadeIn": {
    "vram": 134318360,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objFadeInCb": {
    "vram": 134318396,
@@ -5702,10 +5702,10 @@
    "best_score": 1355,
    "best_by": ""
   },
-  "sub_08018CA0": {
+  "addPendingNumber": {
    "vram": 134319264,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "flushPendingNumber": {
    "vram": 134319288,
@@ -5717,10 +5717,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08018CFC": {
+  "actorInitDelayRecord": {
    "vram": 134319356,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorDelayTick": {
    "vram": 134319392,
@@ -5742,20 +5742,20 @@
    "matched_by": "manual-3efa15d160174704",
    "readable": true
   },
-  "sub_08018EB4": {
+  "seqStopIfActive": {
    "vram": 134319796,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08018ED0": {
    "vram": 134319824,
    "best_score": 710,
    "best_by": "manual-9e7e8e3f96214ace"
   },
-  "sub_08018F1C": {
+  "seqServiceIfActive": {
    "vram": 134319900,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08018F38": {
    "vram": 134319928,
@@ -5765,9 +5765,9 @@
   "counterStart": {
    "vram": 134319972,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08018F84": {
+  "seqSetCueId": {
    "vram": 134320004,
    "matched_by": "",
    "readable": false
@@ -5787,15 +5787,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08019028": {
+  "actorClearFlagSetCurrent": {
    "vram": 134320168,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08019050": {
+  "objUpdateFrame": {
    "vram": 134320208,
    "matched_by": "manual-a8358a5cc38b45ec",
-   "readable": false
+   "readable": true
   },
   "sub_0801907C": {
    "vram": 134320252,
@@ -5807,10 +5807,10 @@
    "best_score": 1550,
    "best_by": ""
   },
-  "sub_08019154": {
+  "allocZeroedBlock108": {
    "vram": 134320468,
    "matched_by": "manual-369821f7caa4411d",
-   "readable": false
+   "readable": true
   },
   "sub_08019180": {
    "vram": 134320512,
@@ -5842,10 +5842,10 @@
    "matched_by": "manual-ab8bcc09acd644d3",
    "readable": true
   },
-  "sub_080192AC": {
+  "objMarkAnimDoneAlt": {
    "vram": 134320812,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "objEnterHeldState": {
    "vram": 134320844,
@@ -5910,7 +5910,7 @@
   "objHeldStateTick": {
    "vram": 134322456,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objInitHeldState": {
    "vram": 134322488,
@@ -5932,10 +5932,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08019A28": {
+  "objEnterAnimHold": {
    "vram": 134322728,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorJumpCooldownCb": {
    "vram": 134322768,
@@ -5955,7 +5955,7 @@
   "actorJumpLandedCallback": {
    "vram": 134323016,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorUpdateBlinkTimer": {
    "vram": 134323048,
@@ -6020,7 +6020,7 @@
   "actorBlinkStart": {
    "vram": 134324148,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorWaitTimerTick": {
    "vram": 134324192,
@@ -6067,120 +6067,120 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_0801A724": {
+  "objResetAnimAndWaitCountdown": {
    "vram": 134326052,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_0801A750": {
+  "objWaitCountdownTick": {
    "vram": 134326096,
    "matched_by": "manual-cd4aec1aa28a4815",
-   "readable": false
+   "readable": true
   },
-  "sub_0801A79C": {
+  "objEnterAnimStep14": {
    "vram": 134326172,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_0801A7BC": {
+  "actorFlipFacingRecordFlag": {
    "vram": 134326204,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "objBeginRandomPick": {
    "vram": 134326236,
    "matched_by": "manual-8cc279127ac842cd",
    "readable": true
   },
-  "sub_0801A810": {
+  "actorWaitAnimCountdownFlag": {
    "vram": 134326288,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objPickRandomCallback": {
    "vram": 134326324,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_0801A870": {
+  "objEnterAnimStep3": {
    "vram": 134326384,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_0801A890": {
+  "objEnterFollowUpPick": {
    "vram": 134326416,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "actorPickRandomFollowUp": {
    "vram": 134326456,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_0801A8F4": {
+  "actorBeginCountdownFlagWait": {
    "vram": 134326516,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_0801A914": {
+  "actorStartWaitAnimState": {
    "vram": 134326548,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "actorUpdateFacingIfFlaggedAlt": {
    "vram": 134326588,
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_0801A988": {
+  "actorCheckHoldFlag": {
    "vram": 134326664,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_0801A9A0": {
+  "actorInitWaitRecord": {
    "vram": 134326688,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_0801A9C4": {
+  "actorCheckAnimFlag": {
    "vram": 134326724,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_0801A9DC": {
+  "objEnterAnimStep17": {
    "vram": 134326748,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "sub_0801A9FC": {
+  "actorWaitAnimFlagAlt": {
    "vram": 134326780,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorWaitForTimer": {
    "vram": 134326816,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_0801AA44": {
+  "actorWaitTimeout": {
    "vram": 134326852,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_0801AA68": {
+  "actorBeginRecordFlagWait": {
    "vram": 134326888,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
-  "sub_0801AA88": {
+  "objArmWaitStubIfFlag8": {
    "vram": 134326920,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorStartStateSeven": {
    "vram": 134326944,
    "matched_by": "manual-8cc279127ac842cd",
-   "readable": false
+   "readable": true
   },
   "actorWaitForTargetIdle": {
    "vram": 134326988,
@@ -6287,10 +6287,10 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_0801BA74": {
+  "waitStartCountdown": {
    "vram": 134330996,
    "matched_by": "manual-1e5727a84dcf44f1",
-   "readable": false
+   "readable": true
   },
   "sub_0801BAA0": {
    "vram": 134331040,
@@ -6577,10 +6577,10 @@
    "best_score": 1720,
    "best_by": ""
   },
-  "sub_0801D044": {
+  "spriteTableRelease": {
    "vram": 134336580,
    "matched_by": "manual-d0223434c6da4bd7",
-   "readable": false
+   "readable": true
   },
   "sub_0801D068": {
    "vram": 134336616,
@@ -6910,7 +6910,7 @@
   "timerCountdownTick": {
    "vram": 134341440,
    "matched_by": "manual-d0223434c6da4bd7",
-   "readable": false
+   "readable": true
   },
   "timerSetChannel": {
    "vram": 134341476,
@@ -6952,20 +6952,20 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_0801E700": {
+  "findThresholdIndex": {
    "vram": 134342400,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_0801E720": {
    "vram": 134342432,
    "best_score": 5950,
    "best_by": ""
   },
-  "sub_0801E95C": {
+  "initObjRecord": {
    "vram": 134343004,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_0801E984": {
    "vram": 134343044,
@@ -7022,20 +7022,20 @@
    "best_score": 1415,
    "best_by": "manual-3efa15d160174704"
   },
-  "sub_0801F85C": {
+  "objInitMotionDefaults": {
    "vram": 134346844,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_0801F888": {
+  "objZeroMotionFieldsThenInit": {
    "vram": 134346888,
    "matched_by": "manual-76f690a4f2104472",
-   "readable": false
+   "readable": true
   },
-  "sub_0801F8A8": {
+  "objInitMotionState": {
    "vram": 134346920,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_0801F8C4": {
    "vram": 134346948,
@@ -7087,10 +7087,10 @@
    "best_score": 5725,
    "best_by": ""
   },
-  "sub_0802030C": {
+  "envEvaluate": {
    "vram": 134349580,
    "matched_by": "manual-8837c6480cb741bc",
-   "readable": false
+   "readable": true
   },
   "trackUpdateVibrato": {
    "vram": 134349784,
@@ -7209,136 +7209,136 @@
   }
  },
  "function_headers": {
-  "sub_08000A00": "local_source_17179869216",
+  "setCurrentEntryValue": "local_source_17179869216",
   "actorCacheSpriteSlot": "local_source_17179869217",
-  "sub_08000C90": "local_source_17179869225",
-  "sub_080030E8": "local_source_17179869269",
+  "getRelocEntryValue": "local_source_17179869225",
+  "curObjSetSpriteBit10": "local_source_17179869269",
   "setEntryStepLevel": "local_source_17179869271",
   "actorRepeatCountdownCb": "local_source_17179869279",
-  "sub_08004514": "local_source_17179869315",
+  "copySpawnParams": "local_source_17179869315",
   "spriteCreateAt": "local_source_17179869317",
-  "sub_080055AC": "local_source_17179869340",
+  "objFlagsContainMask": "local_source_17179869340",
   "sub_080055D4": "local_source_17179869341",
   "actorInitStage": "local_source_17179869342",
-  "sub_080056CC": "local_source_17179869345",
+  "objSelectCallback": "local_source_17179869345",
   "actorHitRect": "local_source_17179869347",
   "actorSideCheck": "local_source_17179869351",
   "rectsOverlap": "local_source_17179869353",
-  "sub_080058CC": "local_source_17179869355",
-  "sub_08007168": "local_source_17179869378",
+  "objAllocRecordWithHook": "local_source_17179869355",
+  "objGetFlag43C": "local_source_17179869378",
   "objFindMatchingSlot": "local_source_17179869379",
   "tickFadeTimer": "local_source_17179869384",
-  "sub_080072AC": "local_source_17179869385",
+  "fadeFinish": "local_source_17179869385",
   "actorDestroySideSprites": "local_source_17179869388",
   "phase8DoubleObjSpeeds": "local_source_17179869400",
-  "sub_0800783C": "local_source_17179869406",
-  "sub_08007C88": "local_source_17179869433",
+  "objTickTimerSetFlag4": "local_source_17179869406",
+  "spriteLoadRecord": "local_source_17179869433",
   "actorCountStep": "local_source_17179869436",
   "objAllocAnimRecord": "local_source_17179869462",
-  "sub_08008E98": "local_source_17179869463",
+  "actorAllocFacingRecord": "local_source_17179869463",
   "actorUpdatePosition": "local_source_17179869472",
   "motionPositionOutOfRange": "local_source_17179869484",
   "objRunAltCallback": "local_source_17179869486",
-  "sub_08009A24": "local_source_17179869487",
+  "actorArmStepTimer": "local_source_17179869487",
   "anyMaskedSlotFlagged": "local_source_17179869500",
-  "sub_0800A5C8": "local_source_17179869515",
-  "sub_0800BFC4": "local_source_17179869535",
+  "releaseItemHandle": "local_source_17179869515",
+  "objEnterSettleWait": "local_source_17179869535",
   "actorHandleAbKeys": "local_source_17179869537",
   "actorWaitSettled": "local_source_17179869538",
   "objBeginAltState": "local_source_17179869549",
   "actorToggleSideAndRearm": "local_source_17179869560",
   "objTickFlagWait": "local_source_17179869582",
-  "sub_0800EFA4": "local_source_17179869606",
-  "sub_0800EFC8": "local_source_17179869607",
+  "actorInitPoolRecordSlot": "local_source_17179869606",
+  "objAllocSmallRecord": "local_source_17179869607",
   "objAllocPoolRecord": "local_source_17179869608",
   "objSetDoneState": "local_source_17179869615",
-  "sub_0800F19C": "local_source_17179869616",
-  "sub_0800F1C4": "local_source_17179869619",
-  "sub_0800F498": "local_source_17179869621",
+  "objCheckPickupContact": "local_source_17179869616",
+  "actorStopOnFlag58": "local_source_17179869619",
+  "objResetMotionState": "local_source_17179869621",
   "objStateThreeCallback": "local_source_17179869622",
   "objEnterLinkedState": "local_source_17179869647",
   "actorSetupDefaults": "local_source_17179869665",
   "objBeginInRangeState": "local_source_17179869674",
-  "sub_08011B30": "local_source_17179869679",
-  "sub_08012170": "local_source_17179869694",
-  "sub_08012300": "local_source_17179869700",
+  "objLinkedStateAltTick": "local_source_17179869679",
+  "actorStartFlashState": "local_source_17179869694",
+  "objInitPhaseUpdate": "local_source_17179869700",
   "objEnterTimedAnim": "local_source_17179869723",
   "objEnterTimedWait": "local_source_17179869730",
-  "sub_08014B08": "local_source_17179869743",
-  "sub_08014B74": "local_source_17179869745",
-  "sub_08014FD8": "local_source_17179869758",
-  "sub_08015030": "local_source_17179869761",
+  "objStartTimedAnim": "local_source_17179869743",
+  "objTimedAnimAltTick": "local_source_17179869745",
+  "objArmDecisionStep": "local_source_17179869758",
+  "objStepOnAnimDone": "local_source_17179869761",
   "actorWaitAnimFlag": "local_source_17179869764",
   "actorDispatchInit": "local_source_17179869765",
-  "sub_080152E4": "local_source_17179869770",
-  "sub_08015524": "local_source_17179869782",
+  "objTryStartPhase3": "local_source_17179869770",
+  "recordAppendEntry": "local_source_17179869782",
   "effectResetCallback": "local_source_17179869795",
   "objEnterWanderState": "local_source_17179869815",
-  "sub_080164EC": "local_source_17179869817",
+  "objBeginWanderHandoff": "local_source_17179869817",
   "sub_08016784": "local_source_17179869827",
   "sub_08016D40": "local_source_17179869848",
   "sub_08016ED0": "local_source_17179869854",
-  "sub_080173A4": "local_source_17179869866",
-  "sub_080173CC": "local_source_17179869867",
-  "sub_08017414": "local_source_17179869869",
+  "actorStartWaitState": "local_source_17179869866",
+  "actorStartShortWaitState": "local_source_17179869867",
+  "objArmCallbackIfFlag8": "local_source_17179869869",
   "objEnterWaitState": "local_source_17179869870",
   "objWaitRecordFlag": "local_source_17179869871",
   "objPickLinkedCallback": "local_source_17179869872",
-  "sub_08017530": "local_source_17179869874",
+  "objEnterShortWaitIfIdle": "local_source_17179869874",
   "actorFlipOnAnimEnd": "local_source_17179869880",
   "actorResetAnimRecord": "local_source_17179869885",
   "sub_08017950": "local_source_17179869898",
-  "sub_08017A8C": "local_source_17179869903",
-  "sub_08017AA8": "local_source_17179869904",
+  "actorBeginTargetCheck": "local_source_17179869903",
+  "actorStartEffectWait": "local_source_17179869904",
   "sub_08017D10": "local_source_17179869921",
   "actorUpdateFacing": "local_source_17179869930",
-  "sub_08018290": "local_source_17179869931",
-  "sub_080182B4": "local_source_17179869932",
-  "sub_080182DC": "local_source_17179869933",
+  "objCopyRecordFlag": "local_source_17179869931",
+  "actorCopyInvertedFlag": "local_source_17179869932",
+  "actorUpdateOrderFlag": "local_source_17179869933",
   "sub_08018304": "local_source_17179869934",
   "sub_08018318": "local_source_17179869935",
-  "sub_080183EC": "local_source_17179869938",
+  "actorShiftPosAndFlag": "local_source_17179869938",
   "actorTickCounters": "local_source_17179869941",
   "actorFaceAndSpawnChild": "local_source_17179869949",
-  "sub_08018764": "local_source_17179869950",
+  "actorStartFacingStep": "local_source_17179869950",
   "actorStepFacingTarget": "local_source_17179869951",
-  "sub_08018854": "local_source_17179869955",
-  "sub_080188EC": "local_source_17179869958",
-  "sub_08018918": "local_source_17179869960",
+  "objWaitRecordDone": "local_source_17179869955",
+  "objTickDelayThenDone": "local_source_17179869958",
+  "objStartFadeIn": "local_source_17179869960",
   "fadeOutTickCb": "local_source_17179869963",
-  "sub_08019028": "local_source_17179869994",
-  "sub_080192AC": "local_source_17179870005",
+  "actorClearFlagSetCurrent": "local_source_17179869994",
+  "objMarkAnimDoneAlt": "local_source_17179870005",
   "actorUpdateAnimHold": "local_source_17179870012",
   "objEnterLandedState": "local_source_17179870021",
   "actorTimedWaitFrame": "local_source_17179870022",
-  "sub_08019A28": "local_source_17179870023",
+  "objEnterAnimHold": "local_source_17179870023",
   "actorFaceAndResume": "local_source_17179870034",
   "sub_08019F0C": "local_source_17179870036",
   "sub_08019F20": "local_source_17179870037",
   "actorBlinkStart": "local_source_17179870040",
   "actorWaitInit": "local_source_17179870049",
-  "sub_0801A7BC": "local_source_17179870053",
+  "actorFlipFacingRecordFlag": "local_source_17179870053",
   "objPickRandomCallback": "local_source_17179870056",
-  "sub_0801A890": "local_source_17179870058",
+  "objEnterFollowUpPick": "local_source_17179870058",
   "actorPickRandomFollowUp": "local_source_17179870059",
-  "sub_0801A914": "local_source_17179870061",
-  "sub_0801A9DC": "local_source_17179870066",
+  "actorStartWaitAnimState": "local_source_17179870061",
+  "objEnterAnimStep17": "local_source_17179870066",
   "actorWaitForTimer": "local_source_17179870068",
-  "sub_0801AA44": "local_source_17179870069",
+  "actorWaitTimeout": "local_source_17179870069",
   "sub_0801B6F0": "local_source_17179870087",
   "actorMarkFlag4": "local_source_17179870090",
   "objAllocCenteredSprite": "local_source_17179870098",
-  "sub_0801D044": "local_source_17179870170",
+  "spriteTableRelease": "local_source_17179870170",
   "setActiveTableForKind": "local_source_17179870266",
   "timerSetChannel": "local_source_17179870268",
   "dma3Copy16": "local_source_17179870271",
-  "sub_0801E700": "local_source_17179870276",
+  "findThresholdIndex": "local_source_17179870276",
   "bankLoadCurrent": "local_source_17179870282",
   "swapActorBank": "local_source_17179870284",
   "trackSetVoiceState": "local_source_17179870298",
   "trackProcessRow": "local_source_17179870300",
   "trackUpdateMotion": "local_source_17179870301",
-  "sub_0802030C": "local_source_17179870303",
+  "envEvaluate": "local_source_17179870303",
   "memCopy": "local_source_17179870339",
   "memFill": "local_source_17179870340",
   "stringLength": "local_source_17179870341"
@@ -7531,7 +7531,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08000A00",
+   "name": "setCurrentEntryValue",
    "vram": 134220288,
    "size": 36,
    "status": "open"
@@ -7543,13 +7543,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08000A64",
+   "name": "spriteSelectSlot",
    "vram": 134220388,
    "size": 40,
    "status": "open"
   },
   {
-   "name": "sub_08000A8C",
+   "name": "getRelocatedEntry",
    "vram": 134220428,
    "size": 28,
    "status": "open"
@@ -7561,7 +7561,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08000B5C",
+   "name": "getCameraPos",
    "vram": 134220636,
    "size": 36,
    "status": "open"
@@ -7585,7 +7585,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08000C90",
+   "name": "getRelocEntryValue",
    "vram": 134220944,
    "size": 40,
    "status": "open"
@@ -7651,7 +7651,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800131C",
+   "name": "setBgControl",
    "vram": 134222620,
    "size": 24,
    "status": "open"
@@ -7663,7 +7663,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800159C",
+   "name": "advanceByTableStep",
    "vram": 134223260,
    "size": 24,
    "status": "open"
@@ -7699,13 +7699,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08001E4C",
+   "name": "saveSlotWriteIfEnabled",
    "vram": 134225484,
    "size": 28,
    "status": "open"
   },
   {
-   "name": "sub_08001E68",
+   "name": "saveSlotCheckIfEnabled",
    "vram": 134225512,
    "size": 30,
    "status": "open"
@@ -7717,7 +7717,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08001EC0",
+   "name": "sceneRestartCurrent",
    "vram": 134225600,
    "size": 24,
    "status": "open"
@@ -7849,7 +7849,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080030E8",
+   "name": "curObjSetSpriteBit10",
    "vram": 134230248,
    "size": 40,
    "status": "open"
@@ -7879,7 +7879,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080031C0",
+   "name": "isRelocObjFlag10Clear",
    "vram": 134230464,
    "size": 40,
    "status": "open"
@@ -7897,13 +7897,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08003260",
+   "name": "actorStartCountdown",
    "vram": 134230624,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_08003280",
+   "name": "recordSetCoordAndValue",
    "vram": 134230656,
    "size": 32,
    "status": "open"
@@ -7939,7 +7939,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800349C",
+   "name": "objSetupPoolRecord",
    "vram": 134231196,
    "size": 32,
    "status": "open"
@@ -7951,13 +7951,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080034E8",
+   "name": "objAllocPoolRecord47",
    "vram": 134231272,
    "size": 28,
    "status": "open"
   },
   {
-   "name": "sub_08003504",
+   "name": "objAllocPoolRecord2F",
    "vram": 134231300,
    "size": 28,
    "status": "open"
@@ -7975,7 +7975,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080035A4",
+   "name": "serviceSeqAndSetFlag",
    "vram": 134231460,
    "size": 24,
    "status": "open"
@@ -7999,7 +7999,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08003928",
+   "name": "initTableAndTimerChannel",
    "vram": 134232360,
    "size": 24,
    "status": "open"
@@ -8071,19 +8071,19 @@
    "status": "open"
   },
   {
-   "name": "sub_0800418C",
+   "name": "maybeRunSceneReset",
    "vram": 134234508,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "sub_080041B0",
+   "name": "objAllocPoolRecord55",
    "vram": 134234544,
    "size": 28,
    "status": "open"
   },
   {
-   "name": "sub_080041CC",
+   "name": "objAllocPoolRecord23",
    "vram": 134234572,
    "size": 28,
    "status": "open"
@@ -8095,7 +8095,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08004310",
+   "name": "createObjRecord",
    "vram": 134234896,
    "size": 224,
    "status": "open"
@@ -8113,25 +8113,25 @@
    "status": "open"
   },
   {
-   "name": "sub_080044DC",
+   "name": "resetObjListAndInit",
    "vram": 134235356,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "sub_080044F4",
+   "name": "objApplyEntityKind",
    "vram": 134235380,
    "size": 28,
    "status": "open"
   },
   {
-   "name": "sub_08004514",
+   "name": "copySpawnParams",
    "vram": 134235412,
    "size": 30,
    "status": "open"
   },
   {
-   "name": "sub_08004534",
+   "name": "storeSpawnParams",
    "vram": 134235444,
    "size": 28,
    "status": "open"
@@ -8173,7 +8173,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080048A4",
+   "name": "waitFrames",
    "vram": 134236324,
    "size": 32,
    "status": "open"
@@ -8197,7 +8197,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08004968",
+   "name": "waitForKeyPress",
    "vram": 134236520,
    "size": 24,
    "status": "open"
@@ -8275,7 +8275,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080055AC",
+   "name": "objFlagsContainMask",
    "vram": 134239660,
    "size": 38,
    "status": "open"
@@ -8305,13 +8305,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080056CC",
+   "name": "objSelectCallback",
    "vram": 134239948,
    "size": 40,
    "status": "open"
   },
   {
-   "name": "sub_080056F4",
+   "name": "actorSetStageMask",
    "vram": 134239988,
    "size": 44,
    "status": "open"
@@ -8323,7 +8323,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08005760",
+   "name": "actorAdvanceEase",
    "vram": 134240096,
    "size": 44,
    "status": "open"
@@ -8365,7 +8365,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080058CC",
+   "name": "objAllocRecordWithHook",
    "vram": 134240460,
    "size": 40,
    "status": "open"
@@ -8503,7 +8503,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007168",
+   "name": "objGetFlag43C",
    "vram": 134246760,
    "size": 24,
    "status": "open"
@@ -8515,13 +8515,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08007220",
+   "name": "actorSyncPhaseAndRunHook",
    "vram": 134246944,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "sub_08007244",
+   "name": "objStartTrackedPos",
    "vram": 134246980,
    "size": 28,
    "status": "open"
@@ -8545,13 +8545,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080072AC",
+   "name": "fadeFinish",
    "vram": 134247084,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "sub_080072C4",
+   "name": "waitRelocFlagThenChain",
    "vram": 134247108,
    "size": 26,
    "status": "open"
@@ -8575,7 +8575,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080073C8",
+   "name": "objBeginFade",
    "vram": 134247368,
    "size": 44,
    "status": "open"
@@ -8605,13 +8605,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08007568",
+   "name": "objStartFadeTask",
    "vram": 134247784,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_080075D0",
+   "name": "replaceCurrentObject",
    "vram": 134247888,
    "size": 28,
    "status": "open"
@@ -8623,7 +8623,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007668",
+   "name": "objStartFadeTaskAlt",
    "vram": 134248040,
    "size": 32,
    "status": "open"
@@ -8653,13 +8653,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080077B4",
+   "name": "objBeginFadeStep",
    "vram": 134248372,
    "size": 22,
    "status": "open"
   },
   {
-   "name": "sub_080077CC",
+   "name": "objStartFadeTimer",
    "vram": 134248396,
    "size": 28,
    "status": "open"
@@ -8671,7 +8671,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800783C",
+   "name": "objTickTimerSetFlag4",
    "vram": 134248508,
    "size": 22,
    "status": "open"
@@ -8701,7 +8701,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007910",
+   "name": "spriteFadeDone",
    "vram": 134248720,
    "size": 32,
    "status": "open"
@@ -8713,7 +8713,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007948",
+   "name": "objBeginFadeTimer",
    "vram": 134248776,
    "size": 28,
    "status": "open"
@@ -8725,7 +8725,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800797C",
+   "name": "objStartFadeTaskAlt2",
    "vram": 134248828,
    "size": 32,
    "status": "open"
@@ -8737,7 +8737,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080079E0",
+   "name": "objStartFadeTaskAlt3",
    "vram": 134248928,
    "size": 32,
    "status": "open"
@@ -8761,7 +8761,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007A7C",
+   "name": "objSetPostFadeSteps",
    "vram": 134249084,
    "size": 28,
    "status": "open"
@@ -8833,7 +8833,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007C88",
+   "name": "spriteLoadRecord",
    "vram": 134249608,
    "size": 36,
    "status": "open"
@@ -8857,13 +8857,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08007D54",
+   "name": "initBlockPool",
    "vram": 134249812,
    "size": 40,
    "status": "open"
   },
   {
-   "name": "sub_08007D7C",
+   "name": "freeBlockTable",
    "vram": 134249852,
    "size": 28,
    "status": "open"
@@ -8965,7 +8965,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08008CF0",
+   "name": "initTableRecord",
    "vram": 134253808,
    "size": 42,
    "status": "open"
@@ -8977,19 +8977,19 @@
    "status": "open"
   },
   {
-   "name": "sub_08008D34",
+   "name": "romTableLookup",
    "vram": 134253876,
    "size": 16,
    "status": "open"
   },
   {
-   "name": "sub_08008D44",
+   "name": "objDestroyChildSlots",
    "vram": 134253892,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "sub_08008D68",
+   "name": "showDefaultHudPanel",
    "vram": 134253928,
    "size": 28,
    "status": "open"
@@ -9013,7 +9013,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08008E98",
+   "name": "actorAllocFacingRecord",
    "vram": 134254232,
    "size": 40,
    "status": "open"
@@ -9079,7 +9079,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080094E4",
+   "name": "actorUpdateFrame",
    "vram": 134255844,
    "size": 38,
    "status": "open"
@@ -9157,7 +9157,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08009A24",
+   "name": "actorArmStepTimer",
    "vram": 134257188,
    "size": 24,
    "status": "open"
@@ -9193,7 +9193,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08009B34",
+   "name": "initMainSlotBuf",
    "vram": 134257460,
    "size": 24,
    "status": "open"
@@ -9325,7 +9325,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800A5C8",
+   "name": "releaseItemHandle",
    "vram": 134260168,
    "size": 40,
    "status": "open"
@@ -9415,7 +9415,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800BD7C",
+   "name": "objInitCallbackState",
    "vram": 134266236,
    "size": 328,
    "status": "open"
@@ -9433,7 +9433,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800BF74",
+   "name": "actorStopFacingStep",
    "vram": 134266740,
    "size": 30,
    "status": "open"
@@ -9445,7 +9445,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800BFC4",
+   "name": "objEnterSettleWait",
    "vram": 134266820,
    "size": 36,
    "status": "open"
@@ -9739,7 +9739,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800DC6C",
+   "name": "objStartAltCallback",
    "vram": 134274156,
    "size": 40,
    "status": "open"
@@ -9757,13 +9757,13 @@
    "status": "open"
   },
   {
-   "name": "sub_0800DD2C",
+   "name": "objSetTimedStateCallbacks",
    "vram": 134274348,
    "size": 28,
    "status": "open"
   },
   {
-   "name": "sub_0800DD4C",
+   "name": "bumpEventCountAndSetFlag",
    "vram": 134274380,
    "size": 28,
    "status": "open"
@@ -9775,7 +9775,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800E244",
+   "name": "objAllocPoolRecord11",
    "vram": 134275652,
    "size": 24,
    "status": "open"
@@ -9871,13 +9871,13 @@
    "status": "open"
   },
   {
-   "name": "sub_0800EFA4",
+   "name": "actorInitPoolRecordSlot",
    "vram": 134279076,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "sub_0800EFC8",
+   "name": "objAllocSmallRecord",
    "vram": 134279112,
    "size": 36,
    "status": "open"
@@ -9931,7 +9931,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800F19C",
+   "name": "objCheckPickupContact",
    "vram": 134279580,
    "size": 28,
    "status": "open"
@@ -9949,7 +9949,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800F1C4",
+   "name": "actorStopOnFlag58",
    "vram": 134279620,
    "size": 30,
    "status": "open"
@@ -9961,7 +9961,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800F498",
+   "name": "objResetMotionState",
    "vram": 134280344,
    "size": 30,
    "status": "open"
@@ -10087,7 +10087,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801093C",
+   "name": "actorStartIdleStep",
    "vram": 134285628,
    "size": 152,
    "status": "open"
@@ -10201,13 +10201,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08011718",
+   "name": "objSetWanderCallback",
    "vram": 134289176,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_08011738",
+   "name": "actorInitMotion",
    "vram": 134289208,
    "size": 24,
    "status": "open"
@@ -10261,7 +10261,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080118FC",
+   "name": "actorResetAnimState",
    "vram": 134289660,
    "size": 40,
    "status": "open"
@@ -10273,7 +10273,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08011974",
+   "name": "objLinkedAnimOrFallback",
    "vram": 134289780,
    "size": 28,
    "status": "open"
@@ -10309,7 +10309,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08011B30",
+   "name": "objLinkedStateAltTick",
    "vram": 134290224,
    "size": 28,
    "status": "open"
@@ -10351,7 +10351,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08011C78",
+   "name": "objBeginFallState",
    "vram": 134290552,
    "size": 40,
    "status": "open"
@@ -10399,7 +10399,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08012170",
+   "name": "actorStartFlashState",
    "vram": 134291824,
    "size": 40,
    "status": "open"
@@ -10423,7 +10423,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080122A8",
+   "name": "objInitRecordState",
    "vram": 134292136,
    "size": 34,
    "status": "open"
@@ -10435,7 +10435,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08012300",
+   "name": "objInitPhaseUpdate",
    "vram": 134292224,
    "size": 32,
    "status": "open"
@@ -10453,7 +10453,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08012380",
+   "name": "objInitPhaseUpdateB",
    "vram": 134292352,
    "size": 32,
    "status": "open"
@@ -10657,13 +10657,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08014954",
+   "name": "objBeginSlotUpdate",
    "vram": 134302036,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_08014974",
+   "name": "objSetSpawnPos",
    "vram": 134302068,
    "size": 24,
    "status": "open"
@@ -10693,7 +10693,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08014B08",
+   "name": "objStartTimedAnim",
    "vram": 134302472,
    "size": 44,
    "status": "open"
@@ -10705,7 +10705,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08014B74",
+   "name": "objTimedAnimAltTick",
    "vram": 134302580,
    "size": 28,
    "status": "open"
@@ -10777,31 +10777,31 @@
    "status": "open"
   },
   {
-   "name": "sub_08014FAC",
+   "name": "objResetAnimAndWait",
    "vram": 134303660,
    "size": 44,
    "status": "open"
   },
   {
-   "name": "sub_08014FD8",
+   "name": "objArmDecisionStep",
    "vram": 134303704,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "sub_08014FF0",
+   "name": "objEnterDecisionStep",
    "vram": 134303728,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_08015010",
+   "name": "objEnterRecordWait",
    "vram": 134303760,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_08015030",
+   "name": "objStepOnAnimDone",
    "vram": 134303792,
    "size": 32,
    "status": "open"
@@ -10855,7 +10855,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080152E4",
+   "name": "objTryStartPhase3",
    "vram": 134304484,
    "size": 32,
    "status": "open"
@@ -10873,7 +10873,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801530C",
+   "name": "sceneStartIfEnabled",
    "vram": 134304524,
    "size": 44,
    "status": "open"
@@ -10891,7 +10891,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08015440",
+   "name": "allocZeroedBlock16",
    "vram": 134304832,
    "size": 44,
    "status": "open"
@@ -10921,13 +10921,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08015500",
+   "name": "objInitWorkBuffer",
    "vram": 134305024,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "sub_08015524",
+   "name": "recordAppendEntry",
    "vram": 134305060,
    "size": 28,
    "status": "open"
@@ -11137,7 +11137,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080164EC",
+   "name": "objBeginWanderHandoff",
    "vram": 134309100,
    "size": 36,
    "status": "open"
@@ -11269,7 +11269,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08016A3C",
+   "name": "actorStartAltState",
    "vram": 134310460,
    "size": 40,
    "status": "open"
@@ -11407,7 +11407,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080170F0",
+   "name": "objAttachLinkedChild",
    "vram": 134312176,
    "size": 148,
    "status": "open"
@@ -11431,25 +11431,25 @@
    "status": "open"
   },
   {
-   "name": "sub_080173A4",
+   "name": "actorStartWaitState",
    "vram": 134312868,
    "size": 40,
    "status": "open"
   },
   {
-   "name": "sub_080173CC",
+   "name": "actorStartShortWaitState",
    "vram": 134312908,
    "size": 40,
    "status": "open"
   },
   {
-   "name": "sub_080173F4",
+   "name": "objEnterAnimStep6",
    "vram": 134312948,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_08017414",
+   "name": "objArmCallbackIfFlag8",
    "vram": 134312980,
    "size": 24,
    "status": "open"
@@ -11479,13 +11479,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08017530",
+   "name": "objEnterShortWaitIfIdle",
    "vram": 134313264,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "sub_08017554",
+   "name": "objAttachChildIfFlag8",
    "vram": 134313300,
    "size": 24,
    "status": "open"
@@ -11497,19 +11497,19 @@
    "status": "open"
   },
   {
-   "name": "sub_080175C4",
+   "name": "objBeginHitIfFlag8",
    "vram": 134313412,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "sub_080175DC",
+   "name": "objEnterRecordWaitB",
    "vram": 134313436,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_080175FC",
+   "name": "objEnterAnimStep9",
    "vram": 134313468,
    "size": 32,
    "status": "open"
@@ -11527,7 +11527,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08017698",
+   "name": "actorCheckRecordFlag",
    "vram": 134313624,
    "size": 24,
    "status": "open"
@@ -11551,13 +11551,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08017744",
+   "name": "objArmTrackWaitIfFlag8",
    "vram": 134313796,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "sub_0801775C",
+   "name": "objEnterTrackWait",
    "vram": 134313820,
    "size": 40,
    "status": "open"
@@ -11569,13 +11569,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080177E8",
+   "name": "objEnterRecordWaitC",
    "vram": 134313960,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_08017808",
+   "name": "objMarkAnimDone",
    "vram": 134313992,
    "size": 32,
    "status": "open"
@@ -11653,13 +11653,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08017A8C",
+   "name": "actorBeginTargetCheck",
    "vram": 134314636,
    "size": 28,
    "status": "open"
   },
   {
-   "name": "sub_08017AA8",
+   "name": "actorStartEffectWait",
    "vram": 134314664,
    "size": 40,
    "status": "open"
@@ -11677,7 +11677,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08017B5C",
+   "name": "actorCheckTargetFlag",
    "vram": 134314844,
    "size": 24,
    "status": "open"
@@ -11821,19 +11821,19 @@
    "status": "open"
   },
   {
-   "name": "sub_08018290",
+   "name": "objCopyRecordFlag",
    "vram": 134316688,
    "size": 34,
    "status": "open"
   },
   {
-   "name": "sub_080182B4",
+   "name": "actorCopyInvertedFlag",
    "vram": 134316724,
    "size": 38,
    "status": "open"
   },
   {
-   "name": "sub_080182DC",
+   "name": "actorUpdateOrderFlag",
    "vram": 134316764,
    "size": 38,
    "status": "open"
@@ -11863,7 +11863,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080183EC",
+   "name": "actorShiftPosAndFlag",
    "vram": 134317036,
    "size": 24,
    "status": "open"
@@ -11917,13 +11917,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080186D0",
+   "name": "objArmSpawnStateIfZero",
    "vram": 134317776,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "sub_080186E8",
+   "name": "objStartSpawnState",
    "vram": 134317800,
    "size": 44,
    "status": "open"
@@ -11935,7 +11935,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08018764",
+   "name": "actorStartFacingStep",
    "vram": 134317924,
    "size": 32,
    "status": "open"
@@ -11947,13 +11947,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080187C0",
+   "name": "objResetAnimTo4",
    "vram": 134318016,
    "size": 44,
    "status": "open"
   },
   {
-   "name": "sub_080187EC",
+   "name": "objNoopCallback",
    "vram": 134318060,
    "size": 2,
    "status": "open"
@@ -11965,7 +11965,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08018854",
+   "name": "objWaitRecordDone",
    "vram": 134318164,
    "size": 40,
    "status": "open"
@@ -11977,25 +11977,25 @@
    "status": "open"
   },
   {
-   "name": "sub_080188C0",
+   "name": "actorStartPhaseIfFlagged",
    "vram": 134318272,
    "size": 44,
    "status": "open"
   },
   {
-   "name": "sub_080188EC",
+   "name": "objTickDelayThenDone",
    "vram": 134318316,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "sub_08018904",
+   "name": "objSetDoneStateCopy",
    "vram": 134318340,
    "size": 18,
    "status": "open"
   },
   {
-   "name": "sub_08018918",
+   "name": "objStartFadeIn",
    "vram": 134318360,
    "size": 36,
    "status": "open"
@@ -12097,7 +12097,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08018CA0",
+   "name": "addPendingNumber",
    "vram": 134319264,
    "size": 24,
    "status": "open"
@@ -12115,7 +12115,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08018CFC",
+   "name": "actorInitDelayRecord",
    "vram": 134319356,
    "size": 36,
    "status": "open"
@@ -12145,7 +12145,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08018EB4",
+   "name": "seqStopIfActive",
    "vram": 134319796,
    "size": 28,
    "status": "open"
@@ -12157,7 +12157,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08018F1C",
+   "name": "seqServiceIfActive",
    "vram": 134319900,
    "size": 28,
    "status": "open"
@@ -12175,7 +12175,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08018F84",
+   "name": "seqSetCueId",
    "vram": 134320004,
    "size": 16,
    "status": "open"
@@ -12199,13 +12199,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08019028",
+   "name": "actorClearFlagSetCurrent",
    "vram": 134320168,
    "size": 40,
    "status": "open"
   },
   {
-   "name": "sub_08019050",
+   "name": "objUpdateFrame",
    "vram": 134320208,
    "size": 44,
    "status": "open"
@@ -12223,7 +12223,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08019154",
+   "name": "allocZeroedBlock108",
    "vram": 134320468,
    "size": 44,
    "status": "open"
@@ -12265,7 +12265,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080192AC",
+   "name": "objMarkAnimDoneAlt",
    "vram": 134320812,
    "size": 32,
    "status": "open"
@@ -12373,7 +12373,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08019A28",
+   "name": "objEnterAnimHold",
    "vram": 134322728,
    "size": 40,
    "status": "open"
@@ -12535,13 +12535,13 @@
    "status": "open"
   },
   {
-   "name": "sub_0801A724",
+   "name": "objResetAnimAndWaitCountdown",
    "vram": 134326052,
    "size": 44,
    "status": "open"
   },
   {
-   "name": "sub_0801A750",
+   "name": "objWaitCountdownTick",
    "vram": 134326096,
    "size": 24,
    "status": "open"
@@ -12553,13 +12553,13 @@
    "status": "open"
   },
   {
-   "name": "sub_0801A79C",
+   "name": "objEnterAnimStep14",
    "vram": 134326172,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_0801A7BC",
+   "name": "actorFlipFacingRecordFlag",
    "vram": 134326204,
    "size": 32,
    "status": "open"
@@ -12571,7 +12571,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801A810",
+   "name": "actorWaitAnimCountdownFlag",
    "vram": 134326288,
    "size": 36,
    "status": "open"
@@ -12583,13 +12583,13 @@
    "status": "open"
   },
   {
-   "name": "sub_0801A870",
+   "name": "objEnterAnimStep3",
    "vram": 134326384,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_0801A890",
+   "name": "objEnterFollowUpPick",
    "vram": 134326416,
    "size": 40,
    "status": "open"
@@ -12601,13 +12601,13 @@
    "status": "open"
   },
   {
-   "name": "sub_0801A8F4",
+   "name": "actorBeginCountdownFlagWait",
    "vram": 134326516,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_0801A914",
+   "name": "actorStartWaitAnimState",
    "vram": 134326548,
    "size": 40,
    "status": "open"
@@ -12619,31 +12619,31 @@
    "status": "open"
   },
   {
-   "name": "sub_0801A988",
+   "name": "actorCheckHoldFlag",
    "vram": 134326664,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "sub_0801A9A0",
+   "name": "actorInitWaitRecord",
    "vram": 134326688,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "sub_0801A9C4",
+   "name": "actorCheckAnimFlag",
    "vram": 134326724,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "sub_0801A9DC",
+   "name": "objEnterAnimStep17",
    "vram": 134326748,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_0801A9FC",
+   "name": "actorWaitAnimFlagAlt",
    "vram": 134326780,
    "size": 36,
    "status": "open"
@@ -12655,19 +12655,19 @@
    "status": "open"
   },
   {
-   "name": "sub_0801AA44",
+   "name": "actorWaitTimeout",
    "vram": 134326852,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "sub_0801AA68",
+   "name": "actorBeginRecordFlagWait",
    "vram": 134326888,
    "size": 32,
    "status": "open"
   },
   {
-   "name": "sub_0801AA88",
+   "name": "objArmWaitStubIfFlag8",
    "vram": 134326920,
    "size": 24,
    "status": "open"
@@ -12805,7 +12805,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801BA74",
+   "name": "waitStartCountdown",
    "vram": 134330996,
    "size": 44,
    "status": "open"
@@ -13261,7 +13261,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801D044",
+   "name": "spriteTableRelease",
    "vram": 134336580,
    "size": 36,
    "status": "open"
@@ -13897,7 +13897,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801E700",
+   "name": "findThresholdIndex",
    "vram": 134342400,
    "size": 32,
    "status": "open"
@@ -13909,7 +13909,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801E95C",
+   "name": "initObjRecord",
    "vram": 134343004,
    "size": 40,
    "status": "open"
@@ -13981,19 +13981,19 @@
    "status": "open"
   },
   {
-   "name": "sub_0801F85C",
+   "name": "objInitMotionDefaults",
    "vram": 134346844,
    "size": 44,
    "status": "open"
   },
   {
-   "name": "sub_0801F888",
+   "name": "objZeroMotionFieldsThenInit",
    "vram": 134346888,
    "size": 30,
    "status": "open"
   },
   {
-   "name": "sub_0801F8A8",
+   "name": "objInitMotionState",
    "vram": 134346920,
    "size": 26,
    "status": "open"
@@ -14059,7 +14059,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0802030C",
+   "name": "envEvaluate",
    "vram": 134349580,
    "size": 204,
    "status": "open"
@@ -14307,6 +14307,18 @@
    "kind": "data"
   },
   {
+   "name": "gCurSprite",
+   "address": 50334256,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gCurSpriteSlot",
+   "address": 50334260,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "gCurObjRef",
    "address": 50334304,
    "size": 4,
@@ -14346,6 +14358,12 @@
    "name": "gBlendSlotIndex",
    "address": 50334505,
    "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gRandSeed",
+   "address": 50334516,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -14397,6 +14415,12 @@
    "kind": "data"
   },
   {
+   "name": "gHudPanelActive",
+   "address": 50334692,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gTrackWaitTimer",
    "address": 50334804,
    "size": 1,
@@ -14441,19 +14465,25 @@
   {
    "name": "gTimerCountdown",
    "address": 50346074,
-   "size": 0,
+   "size": 2,
    "kind": "data"
   },
   {
    "name": "gTimerExpired",
    "address": 50346076,
-   "size": 0,
+   "size": 1,
    "kind": "data"
   },
   {
    "name": "gTimerRegPtr",
    "address": 50346080,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPhaseStarted",
+   "address": 50347136,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -14535,8 +14565,20 @@
    "kind": "data"
   },
   {
+   "name": "gBlockTable",
+   "address": 50352208,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gWindowEnabled",
    "address": 50352336,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gLinkedStateCountdown",
+   "address": 50352420,
    "size": 0,
    "kind": "data"
   },
@@ -14583,9 +14625,33 @@
    "kind": "func"
   },
   {
+   "name": "setCurrentEntryValue",
+   "address": 134220288,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "actorCacheSpriteSlot",
    "address": 134220324,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "spriteSelectSlot",
+   "address": 134220388,
+   "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "getRelocatedEntry",
+   "address": 134220428,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "getCameraPos",
+   "address": 134220636,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -14607,6 +14673,12 @@
    "kind": "func"
   },
   {
+   "name": "getRelocEntryValue",
+   "address": 134220944,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "spriteBeyondLimit",
    "address": 134220984,
    "size": 48,
@@ -14619,15 +14691,45 @@
    "kind": "func"
   },
   {
+   "name": "setBgControl",
+   "address": 134222620,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "advanceByTableStep",
+   "address": 134223260,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "sceneSelectTable",
    "address": 134224108,
    "size": 336,
    "kind": "func"
   },
   {
+   "name": "saveSlotWriteIfEnabled",
+   "address": 134225484,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "saveSlotCheckIfEnabled",
+   "address": 134225512,
+   "size": 30,
+   "kind": "func"
+  },
+  {
    "name": "stageTeardown",
    "address": 134225544,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "sceneRestartCurrent",
+   "address": 134225600,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -14697,6 +14799,12 @@
    "kind": "func"
   },
   {
+   "name": "curObjSetSpriteBit10",
+   "address": 134230248,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "setEntryStepLevel",
    "address": 134230300,
    "size": 52,
@@ -14715,6 +14823,12 @@
    "kind": "func"
   },
   {
+   "name": "isRelocObjFlag10Clear",
+   "address": 134230464,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "setCmdByte",
    "address": 134230504,
    "size": 12,
@@ -14724,6 +14838,18 @@
    "name": "actorClearHeld",
    "address": 134230544,
    "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartCountdown",
+   "address": 134230624,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "recordSetCoordAndValue",
+   "address": 134230656,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -14745,9 +14871,27 @@
    "kind": "func"
   },
   {
+   "name": "objSetupPoolRecord",
+   "address": 134231196,
+   "size": 32,
+   "kind": "func"
+  },
+  {
    "name": "actorAllocStateRecord",
    "address": 134231228,
    "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "objAllocPoolRecord47",
+   "address": 134231272,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "objAllocPoolRecord2F",
+   "address": 134231300,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -14757,9 +14901,21 @@
    "kind": "func"
   },
   {
+   "name": "serviceSeqAndSetFlag",
+   "address": 134231460,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "gameMainLoop",
    "address": 134231924,
    "size": 436,
+   "kind": "func"
+  },
+  {
+   "name": "initTableAndTimerChannel",
+   "address": 134232360,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -14787,9 +14943,33 @@
    "kind": "func"
   },
   {
+   "name": "maybeRunSceneReset",
+   "address": 134234508,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "objAllocPoolRecord55",
+   "address": 134234544,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "objAllocPoolRecord23",
+   "address": 134234572,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "objSpawnEntity",
    "address": 134234712,
    "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "createObjRecord",
+   "address": 134234896,
+   "size": 224,
    "kind": "func"
   },
   {
@@ -14802,6 +14982,30 @@
    "name": "objUpdateAll",
    "address": 134235244,
    "size": 110,
+   "kind": "func"
+  },
+  {
+   "name": "resetObjListAndInit",
+   "address": 134235356,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "objApplyEntityKind",
+   "address": 134235380,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "copySpawnParams",
+   "address": 134235412,
+   "size": 30,
+   "kind": "func"
+  },
+  {
+   "name": "storeSpawnParams",
+   "address": 134235444,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -14823,6 +15027,12 @@
    "kind": "func"
   },
   {
+   "name": "waitFrames",
+   "address": 134236324,
+   "size": 32,
+   "kind": "func"
+  },
+  {
    "name": "waitFramesOrKeyPress",
    "address": 134236356,
    "size": 60,
@@ -14838,6 +15048,12 @@
    "name": "waitSecondsOrKeyPress",
    "address": 134236460,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "waitForKeyPress",
+   "address": 134236520,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -14871,6 +15087,12 @@
    "kind": "func"
   },
   {
+   "name": "objFlagsContainMask",
+   "address": 134239660,
+   "size": 38,
+   "kind": "func"
+  },
+  {
    "name": "actorInitStage",
    "address": 134239720,
    "size": 92,
@@ -14883,9 +15105,27 @@
    "kind": "func"
   },
   {
+   "name": "objSelectCallback",
+   "address": 134239948,
+   "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "actorSetStageMask",
+   "address": 134239988,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "actorHitRect",
    "address": 134240032,
    "size": 62,
+   "kind": "func"
+  },
+  {
+   "name": "actorAdvanceEase",
+   "address": 134240096,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -14904,6 +15144,12 @@
    "name": "rectsOverlap",
    "address": 134240396,
    "size": 58,
+   "kind": "func"
+  },
+  {
+   "name": "objAllocRecordWithHook",
+   "address": 134240460,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -14997,9 +15243,27 @@
    "kind": "func"
   },
   {
+   "name": "objGetFlag43C",
+   "address": 134246760,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "objFindMatchingSlot",
    "address": 134246784,
    "size": 158,
+   "kind": "func"
+  },
+  {
+   "name": "actorSyncPhaseAndRunHook",
+   "address": 134246944,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "objStartTrackedPos",
+   "address": 134246980,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -15009,9 +15273,27 @@
    "kind": "func"
   },
   {
+   "name": "fadeFinish",
+   "address": 134247084,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "waitRelocFlagThenChain",
+   "address": 134247108,
+   "size": 26,
+   "kind": "func"
+  },
+  {
    "name": "actorDestroySideSprites",
    "address": 134247148,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "objBeginFade",
+   "address": 134247368,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -15039,6 +15321,24 @@
    "kind": "func"
   },
   {
+   "name": "objStartFadeTask",
+   "address": 134247784,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "replaceCurrentObject",
+   "address": 134247888,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "objStartFadeTaskAlt",
+   "address": 134248040,
+   "size": 32,
+   "kind": "func"
+  },
+  {
    "name": "objStartEaseCallback",
    "address": 134248072,
    "size": 56,
@@ -15063,9 +15363,27 @@
    "kind": "func"
   },
   {
+   "name": "objBeginFadeStep",
+   "address": 134248372,
+   "size": 22,
+   "kind": "func"
+  },
+  {
+   "name": "objStartFadeTimer",
+   "address": 134248396,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "objStartEaseCallbackB",
    "address": 134248424,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "objTickTimerSetFlag4",
+   "address": 134248508,
+   "size": 22,
    "kind": "func"
   },
   {
@@ -15081,9 +15399,39 @@
    "kind": "func"
   },
   {
+   "name": "spriteFadeDone",
+   "address": 134248720,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objBeginFadeTimer",
+   "address": 134248776,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "objStartFadeTaskAlt2",
+   "address": 134248828,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objStartFadeTaskAlt3",
+   "address": 134248928,
+   "size": 32,
+   "kind": "func"
+  },
+  {
    "name": "decayCheckSettled",
    "address": 134249012,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "objSetPostFadeSteps",
+   "address": 134249084,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -15123,6 +15471,12 @@
    "kind": "func"
   },
   {
+   "name": "spriteLoadRecord",
+   "address": 134249608,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "objListAppend",
    "address": 134249716,
    "size": 32,
@@ -15132,6 +15486,18 @@
    "name": "actorCountStep",
    "address": 134249748,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "initBlockPool",
+   "address": 134249812,
+   "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "freeBlockTable",
+   "address": 134249852,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -15183,6 +15549,30 @@
    "kind": "func"
   },
   {
+   "name": "initTableRecord",
+   "address": 134253808,
+   "size": 42,
+   "kind": "func"
+  },
+  {
+   "name": "romTableLookup",
+   "address": 134253876,
+   "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "objDestroyChildSlots",
+   "address": 134253892,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "showDefaultHudPanel",
+   "address": 134253928,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "bgAddPaletteBank",
    "address": 134254036,
    "size": 76,
@@ -15198,6 +15588,12 @@
    "name": "objAllocAnimRecord",
    "address": 134254180,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "actorAllocFacingRecord",
+   "address": 134254232,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -15246,6 +15642,12 @@
    "name": "syncSpritePosition",
    "address": 134255792,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "actorUpdateFrame",
+   "address": 134255844,
+   "size": 38,
    "kind": "func"
   },
   {
@@ -15309,6 +15711,12 @@
    "kind": "func"
   },
   {
+   "name": "actorArmStepTimer",
+   "address": 134257188,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "actorTickStepTimer",
    "address": 134257212,
    "size": 40,
@@ -15324,6 +15732,12 @@
    "name": "spriteOffscreenX",
    "address": 134257372,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "initMainSlotBuf",
+   "address": 134257460,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -15411,6 +15825,12 @@
    "kind": "func"
   },
   {
+   "name": "releaseItemHandle",
+   "address": 134260168,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "gridInsertObj",
    "address": 134260264,
    "size": 88,
@@ -15459,6 +15879,12 @@
    "kind": "func"
   },
   {
+   "name": "objInitCallbackState",
+   "address": 134266236,
+   "size": 328,
+   "kind": "func"
+  },
+  {
    "name": "actorInitAnim",
    "address": 134266564,
    "size": 88,
@@ -15471,9 +15897,21 @@
    "kind": "func"
   },
   {
+   "name": "actorStopFacingStep",
+   "address": 134266740,
+   "size": 30,
+   "kind": "func"
+  },
+  {
    "name": "actorInstallCallback",
    "address": 134266772,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterSettleWait",
+   "address": 134266820,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -15675,6 +16113,12 @@
    "kind": "func"
   },
   {
+   "name": "objStartAltCallback",
+   "address": 134274156,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "playerBlockNextAnim",
    "address": 134274196,
    "size": 84,
@@ -15684,6 +16128,24 @@
    "name": "actorCheckHandOff",
    "address": 134274280,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "objSetTimedStateCallbacks",
+   "address": 134274348,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "bumpEventCountAndSetFlag",
+   "address": 134274380,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "objAllocPoolRecord11",
+   "address": 134275652,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -15753,6 +16215,18 @@
    "kind": "func"
   },
   {
+   "name": "actorInitPoolRecordSlot",
+   "address": 134279076,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "objAllocSmallRecord",
+   "address": 134279112,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "objAllocPoolRecord",
    "address": 134279148,
    "size": 56,
@@ -15801,6 +16275,24 @@
    "kind": "func"
   },
   {
+   "name": "objCheckPickupContact",
+   "address": 134279580,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "actorStopOnFlag58",
+   "address": 134279620,
+   "size": 30,
+   "kind": "func"
+  },
+  {
+   "name": "objResetMotionState",
+   "address": 134280344,
+   "size": 30,
+   "kind": "func"
+  },
+  {
    "name": "objStateThreeCallback",
    "address": 134280376,
    "size": 28,
@@ -15846,6 +16338,12 @@
    "name": "chooseWanderTarget",
    "address": 134285320,
    "size": 308,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartIdleStep",
+   "address": 134285628,
+   "size": 152,
    "kind": "func"
   },
   {
@@ -15921,6 +16419,18 @@
    "kind": "func"
   },
   {
+   "name": "objSetWanderCallback",
+   "address": 134289176,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "actorInitMotion",
+   "address": 134289208,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "objStartAltAnim",
    "address": 134289232,
    "size": 60,
@@ -15969,9 +16479,21 @@
    "kind": "func"
   },
   {
+   "name": "actorResetAnimState",
+   "address": 134289660,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "actorBeginWanderTimer",
    "address": 134289700,
    "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "objLinkedAnimOrFallback",
+   "address": 134289780,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -15999,6 +16521,12 @@
    "kind": "func"
   },
   {
+   "name": "objLinkedStateAltTick",
+   "address": 134290224,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "objPickLinkedAnim",
    "address": 134290252,
    "size": 82,
@@ -16014,6 +16542,12 @@
    "name": "actorIdleSwapCallback",
    "address": 134290488,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "objBeginFallState",
+   "address": 134290552,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -16047,6 +16581,12 @@
    "kind": "func"
   },
   {
+   "name": "actorStartFlashState",
+   "address": 134291824,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "actorStartFlash",
    "address": 134291912,
    "size": 52,
@@ -16065,9 +16605,21 @@
    "kind": "func"
   },
   {
+   "name": "objInitRecordState",
+   "address": 134292136,
+   "size": 34,
+   "kind": "func"
+  },
+  {
    "name": "objBeginPhaseWait",
    "address": 134292172,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "objInitPhaseUpdate",
+   "address": 134292224,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -16080,6 +16632,12 @@
    "name": "objBeginTimedPhase",
    "address": 134292304,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "objInitPhaseUpdateB",
+   "address": 134292352,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -16161,6 +16719,18 @@
    "kind": "func"
   },
   {
+   "name": "objBeginSlotUpdate",
+   "address": 134302036,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objSetSpawnPos",
+   "address": 134302068,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "objStartAnimFromTable",
    "address": 134302092,
    "size": 76,
@@ -16185,9 +16755,21 @@
    "kind": "func"
   },
   {
+   "name": "objStartTimedAnim",
+   "address": 134302472,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "actorStartAnimByOrder",
    "address": 134302516,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "objTimedAnimAltTick",
+   "address": 134302580,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -16233,6 +16815,36 @@
    "kind": "func"
   },
   {
+   "name": "objResetAnimAndWait",
+   "address": 134303660,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "objArmDecisionStep",
+   "address": 134303704,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterDecisionStep",
+   "address": 134303728,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterRecordWait",
+   "address": 134303760,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objStepOnAnimDone",
+   "address": 134303792,
+   "size": 32,
+   "kind": "func"
+  },
+  {
    "name": "actorStartAnimWait",
    "address": 134303824,
    "size": 64,
@@ -16275,6 +16887,18 @@
    "kind": "func"
   },
   {
+   "name": "objTryStartPhase3",
+   "address": 134304484,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "sceneStartIfEnabled",
+   "address": 134304524,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "objInitHandlers",
    "address": 134304568,
    "size": 96,
@@ -16287,9 +16911,27 @@
    "kind": "func"
   },
   {
+   "name": "allocZeroedBlock16",
+   "address": 134304832,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "demoPlaybackStep",
    "address": 134304900,
    "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "objInitWorkBuffer",
+   "address": 134305024,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "recordAppendEntry",
+   "address": 134305060,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -16431,6 +17073,12 @@
    "kind": "func"
   },
   {
+   "name": "objBeginWanderHandoff",
+   "address": 134309100,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "objTimedFlagUpdate",
    "address": 134309136,
    "size": 90,
@@ -16497,6 +17145,12 @@
    "kind": "func"
   },
   {
+   "name": "actorStartAltState",
+   "address": 134310460,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "initObjForKind",
    "address": 134310556,
    "size": 484,
@@ -16521,9 +17175,39 @@
    "kind": "func"
   },
   {
+   "name": "objAttachLinkedChild",
+   "address": 134312176,
+   "size": 148,
+   "kind": "func"
+  },
+  {
    "name": "objUpdateLinkedChild",
    "address": 134312324,
    "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartWaitState",
+   "address": 134312868,
+   "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartShortWaitState",
+   "address": 134312908,
+   "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterAnimStep6",
+   "address": 134312948,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objArmCallbackIfFlag8",
+   "address": 134312980,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -16551,9 +17235,39 @@
    "kind": "func"
   },
   {
+   "name": "objEnterShortWaitIfIdle",
+   "address": 134313264,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "objAttachChildIfFlag8",
+   "address": 134313300,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "actorBeginHit",
    "address": 134313324,
    "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "objBeginHitIfFlag8",
+   "address": 134313412,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterRecordWaitB",
+   "address": 134313436,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterAnimStep9",
+   "address": 134313468,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -16566,6 +17280,12 @@
    "name": "actorAnimCountdownTick",
    "address": 134313548,
    "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "actorCheckRecordFlag",
+   "address": 134313624,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -16587,9 +17307,33 @@
    "kind": "func"
   },
   {
+   "name": "objArmTrackWaitIfFlag8",
+   "address": 134313796,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterTrackWait",
+   "address": 134313820,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "actorTrackWaitCb",
    "address": 134313860,
    "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterRecordWaitC",
+   "address": 134313960,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objMarkAnimDone",
+   "address": 134313992,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -16617,6 +17361,18 @@
    "kind": "func"
   },
   {
+   "name": "actorBeginTargetCheck",
+   "address": 134314636,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartEffectWait",
+   "address": 134314664,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "actorCheckEffectFlag",
    "address": 134314704,
    "size": 88,
@@ -16626,6 +17382,12 @@
    "name": "objChooseSendState",
    "address": 134314792,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "actorCheckTargetFlag",
+   "address": 134314844,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -16713,6 +17475,24 @@
    "kind": "func"
   },
   {
+   "name": "objCopyRecordFlag",
+   "address": 134316688,
+   "size": 34,
+   "kind": "func"
+  },
+  {
+   "name": "actorCopyInvertedFlag",
+   "address": 134316724,
+   "size": 38,
+   "kind": "func"
+  },
+  {
+   "name": "actorUpdateOrderFlag",
+   "address": 134316764,
+   "size": 38,
+   "kind": "func"
+  },
+  {
    "name": "resetRelocatedEntry",
    "address": 134316844,
    "size": 56,
@@ -16722,6 +17502,12 @@
    "name": "actorUpdateTimers",
    "address": 134316984,
    "size": 50,
+   "kind": "func"
+  },
+  {
+   "name": "actorShiftPosAndFlag",
+   "address": 134317036,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -16773,9 +17559,27 @@
    "kind": "func"
   },
   {
+   "name": "objArmSpawnStateIfZero",
+   "address": 134317776,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "objStartSpawnState",
+   "address": 134317800,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "actorFaceAndSpawnChild",
    "address": 134317844,
    "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartFacingStep",
+   "address": 134317924,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -16785,9 +17589,51 @@
    "kind": "func"
   },
   {
+   "name": "objResetAnimTo4",
+   "address": 134318016,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "objNoopCallback",
+   "address": 134318060,
+   "size": 2,
+   "kind": "func"
+  },
+  {
+   "name": "objWaitRecordDone",
+   "address": 134318164,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "actorBeginResetPhase",
    "address": 134318204,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartPhaseIfFlagged",
+   "address": 134318272,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "objTickDelayThenDone",
+   "address": 134318316,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "objSetDoneStateCopy",
+   "address": 134318340,
+   "size": 18,
+   "kind": "func"
+  },
+  {
+   "name": "objStartFadeIn",
+   "address": 134318360,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -16845,9 +17691,21 @@
    "kind": "func"
   },
   {
+   "name": "addPendingNumber",
+   "address": 134319264,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "flushPendingNumber",
    "address": 134319288,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "actorInitDelayRecord",
+   "address": 134319356,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -16875,9 +17733,27 @@
    "kind": "func"
   },
   {
+   "name": "seqStopIfActive",
+   "address": 134319796,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "seqServiceIfActive",
+   "address": 134319900,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "counterStart",
    "address": 134319972,
    "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "seqSetCueId",
+   "address": 134320004,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -16890,6 +17766,24 @@
    "name": "objTryAllocWhenSeqActive",
    "address": 134320072,
    "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "actorClearFlagSetCurrent",
+   "address": 134320168,
+   "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "objUpdateFrame",
+   "address": 134320208,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "allocZeroedBlock108",
+   "address": 134320468,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -16920,6 +17814,12 @@
    "name": "objAllocStateRecordMid",
    "address": 134320756,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "objMarkAnimDoneAlt",
+   "address": 134320812,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -16998,6 +17898,12 @@
    "name": "actorTimedWaitFrame",
    "address": 134322664,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterAnimHold",
+   "address": 134322728,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -17109,9 +18015,39 @@
    "kind": "func"
   },
   {
+   "name": "objResetAnimAndWaitCountdown",
+   "address": 134326052,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "objWaitCountdownTick",
+   "address": 134326096,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterAnimStep14",
+   "address": 134326172,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "actorFlipFacingRecordFlag",
+   "address": 134326204,
+   "size": 32,
+   "kind": "func"
+  },
+  {
    "name": "objBeginRandomPick",
    "address": 134326236,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "actorWaitAnimCountdownFlag",
+   "address": 134326288,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -17121,9 +18057,33 @@
    "kind": "func"
   },
   {
+   "name": "objEnterAnimStep3",
+   "address": 134326384,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterFollowUpPick",
+   "address": 134326416,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "actorPickRandomFollowUp",
    "address": 134326456,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "actorBeginCountdownFlagWait",
+   "address": 134326516,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartWaitAnimState",
+   "address": 134326548,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -17133,9 +18093,57 @@
    "kind": "func"
   },
   {
+   "name": "actorCheckHoldFlag",
+   "address": 134326664,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "actorInitWaitRecord",
+   "address": 134326688,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "actorCheckAnimFlag",
+   "address": 134326724,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterAnimStep17",
+   "address": 134326748,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "actorWaitAnimFlagAlt",
+   "address": 134326780,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "actorWaitForTimer",
    "address": 134326816,
    "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "actorWaitTimeout",
+   "address": 134326852,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "actorBeginRecordFlagWait",
+   "address": 134326888,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "objArmWaitStubIfFlag8",
+   "address": 134326920,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -17193,6 +18201,12 @@
    "kind": "func"
   },
   {
+   "name": "waitStartCountdown",
+   "address": 134330996,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "objAllocCenteredSprite",
    "address": 134331092,
    "size": 52,
@@ -17202,6 +18216,12 @@
    "name": "poolAllocRecord",
    "address": 134331884,
    "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "spriteTableRelease",
+   "address": 134336580,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -17265,6 +18285,18 @@
    "kind": "func"
   },
   {
+   "name": "findThresholdIndex",
+   "address": 134342400,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "initObjRecord",
+   "address": 134343004,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "bankLoadCurrent",
    "address": 134344984,
    "size": 270,
@@ -17295,6 +18327,24 @@
    "kind": "func"
   },
   {
+   "name": "objInitMotionDefaults",
+   "address": 134346844,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "objZeroMotionFieldsThenInit",
+   "address": 134346888,
+   "size": 30,
+   "kind": "func"
+  },
+  {
+   "name": "objInitMotionState",
+   "address": 134346920,
+   "size": 26,
+   "kind": "func"
+  },
+  {
    "name": "trackSetVoiceState",
    "address": 134347940,
    "size": 68,
@@ -17316,6 +18366,12 @@
    "name": "trackUpdateMotion",
    "address": 134348548,
    "size": 158,
+   "kind": "func"
+  },
+  {
+   "name": "envEvaluate",
+   "address": 134349580,
+   "size": 204,
    "kind": "func"
   },
   {
@@ -17556,12 +18612,22 @@
  "global_types": [
   {
    "address": 50331648,
+   "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 50334256,
    "type": "s32",
    "source": "match"
   },
   {
+   "address": 50334260,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 50334304,
-   "type": "s32",
+   "type": "u16 *",
    "source": "match"
   },
   {
@@ -17645,6 +18711,21 @@
    "source": "match"
   },
   {
+   "address": 50346074,
+   "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 50346076,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 50347136,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 50347152,
    "type": "struct __at_D_03003C90_14",
    "source": "match"
@@ -17656,7 +18737,7 @@
   },
   {
    "address": 50347568,
-   "type": "struct __at_D_03003E30_C",
+   "type": "struct S03003E30",
    "source": "match"
   },
   {
@@ -17705,6 +18786,11 @@
    "source": "match"
   },
   {
+   "address": 50352208,
+   "type": "s32 *[]",
+   "source": "match"
+  },
+  {
    "address": 50352924,
    "type": "Rec *",
    "source": "match"
@@ -17731,7 +18817,7 @@
   },
   {
    "address": 134358592,
-   "type": "const s32",
+   "type": "u16 *",
    "source": "match"
   },
   {

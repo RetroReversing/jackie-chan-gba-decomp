@@ -11,10 +11,10 @@ u32 randNext(void);
 u32 randModulo(u32, u32);
 void objRunAltCallback(Obj *);
 void chooseWanderTarget(Obj *);
-void sub_08011738(Obj *);
+void actorInitMotion(Obj *);
 void objTryAllocSlot(u32);
 extern u32 gRelocBase;
-extern u8 D_03005124;
+extern u8 gLinkedStateCountdown;
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
 
@@ -64,13 +64,13 @@ void sub_080106C4(Obj *o) {
         if (a->m2C == 0) {
             objTryAllocSlot(0x15);
             o->m18->m10 &= 0xF7;
-            sub_08011738(o);
+            actorInitMotion(o);
         } else if (!(a->m2C & 7)) {
             a->m2C &= 0xF8;
             objTryAllocSlot(0x1D);
-            if (D_03005124 != 0)
-                D_03005124--;
-            sub_08011738(o);
+            if (gLinkedStateCountdown != 0)
+                gLinkedStateCountdown--;
+            actorInitMotion(o);
         } else {
             if ((s32)RandN(0xFF) <= 0x7E) {
                 objTryAllocSlot(0x1C);

@@ -1,4 +1,4 @@
-s8 sub_0802030C(void *, s32, void *);               /* extern */
+s8 envEvaluate(void *, s32, void *);               /* extern */
 void trackUpdateVibrato(void *);                       /* extern */
 void sub_08020418(void *);                       /* extern */
 
@@ -13,7 +13,7 @@ typedef struct {char pad0[0x15]; u8 m15; s8 m16; u8 m17; char pad18[2]; s16 m1A;
 void trackUpdateMotion(Obj *track) {
 
     if (track->m3C != NULL) {
-        track->m16 = sub_0802030C(track, ((s32 *) track->m3C)[31], (u8 *)track + 0x38);
+        track->m16 = envEvaluate(track, ((s32 *) track->m3C)[31], (u8 *)track + 0x38);
         trackUpdateVibrato(track);
         sub_08020418(track);
     }

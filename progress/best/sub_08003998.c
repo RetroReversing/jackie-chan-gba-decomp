@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800418C();                             /* extern */
-M2C_UNK sub_08018EB4();                             /* extern */
+M2C_UNK maybeRunSceneReset();                             /* extern */
+M2C_UNK seqStopIfActive();                             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 
 typedef struct {
@@ -150,12 +150,12 @@ s32 sub_08003998(void *arg0) {
             (((Rec_sub_08003998_arg0 *) arg0)->m4) = 1;
             (((Rec_sub_08003998_arg0 *) arg0)->m5) = 2U;
             *(s32 *)0x03003E60 = -1;
-            sub_0800418C();
+            maybeRunSceneReset();
         } else {
             (((Rec_sub_08003998_arg0 *) arg0)->m4) = 3;
             (((Rec_sub_08003998_arg0 *) arg0)->m5) = 4U;
             *(s32 *)0x03003E60 = (s32) temp_r1_7;
-            sub_08018EB4();
+            seqStopIfActive();
         }
         var_r7 = (((Rec_sub_08003998_arg0 *) arg0)->m8);
         if (var_r7 != NULL) {

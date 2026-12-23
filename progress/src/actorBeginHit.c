@@ -19,7 +19,7 @@ extern u32 gRelocBase;
 extern u8 D_03003C88;
 extern u16 *curActorPtr;
 u8 objApplyHit(u16 *, u8);
-void sub_08017554(void);
+void objAttachChildIfFlag8(void);
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -39,12 +39,12 @@ static inline void SetAnim(Spr *spr, s32 n) {
 /**
  * Starts the hit reaction for the current actor. It switches the task's sprite to animation 5, applies
  * a hit with the strength picked from D_083C5290 by D_03003C88, and sets the task's callback to
- * sub_08017554. It is called from sub_080175C4.
+ * objAttachChildIfFlag8. It is called from objBeginHitIfFlag8.
  */
 void actorBeginHit(Task *task) {
     u16 *curActor = (u16 *)task;
     curActor = resolve_entry(&curActorPtr, &gRelocBase);
     SetAnim(task->spr, 5);
     objApplyHit(curActor, D_083C5290[D_03003C88]);
-    task->callback = sub_08017554;
+    task->callback = objAttachChildIfFlag8;
 }

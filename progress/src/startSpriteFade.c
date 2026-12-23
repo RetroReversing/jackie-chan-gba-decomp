@@ -6,7 +6,7 @@ extern void (*gObjDoneHook)(void);
 extern s32 gFadeTimer;
 void tickFadeTimer(void);
 void sub_080078F8(void);
-void sub_08007910(void);
+void spriteFadeDone(void);
 
 
 /**
@@ -21,7 +21,7 @@ void startSpriteFade(struct Arg06D40 *fade) {
     gSpriteTable.b->flags &= 0xFD;
     gSpriteTable.a->h1C = 0x800;
     gSpriteTable.b->h1C = 4;
-    gObjDoneHook = sub_08007910;
+    gObjDoneHook = spriteFadeDone;
     {
         s32 n = 2;
         void (*cb)(void) = sub_080078F8;

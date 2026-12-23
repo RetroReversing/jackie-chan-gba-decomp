@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
-M2C_UNK sub_0800BD7C(void *);                       /* extern */
+M2C_UNK objInitCallbackState(void *);                       /* extern */
 M2C_UNK sub_0800D698(void *);                       /* extern */
 void *sub_0801C2F8(s32, void *);                    /* extern */
 M2C_UNK sub_08020D3C(u16 *);                        /* extern */
@@ -46,7 +46,7 @@ void sub_0800D804(void *arg0) {
     temp_r9 = M2C_FIELD(__repair_hdr_arg0, s32 *, 0x60);
     __repair_web_temp_r10 = M2C_FIELD(__repair_hdr_arg0, s32 *, 0x5C);
     if (var_r4 == NULL) {
-        sub_0800BD7C(arg0);
+        objInitCallbackState(arg0);
         return;
     }
     M2C_FIELD(var_r4, s32 *, 0x58) = 0;
@@ -72,6 +72,6 @@ void sub_0800D804(void *arg0) {
     }
     if (8 & M2C_FIELD(M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
         M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD8) = (u8) (2 | M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD8));
-        do { do { sub_0800BD7C(arg0); } while (0); } while (0);
+        do { do { objInitCallbackState(arg0); } while (0); } while (0);
     }
 }

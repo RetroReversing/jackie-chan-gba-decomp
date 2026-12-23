@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_080056CC;
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objSelectCallback;
+extern M2C_UNK objInitCallbackState;
 extern M2C_UNK initTaskChain;
 extern M2C_UNK initTaskChainAlt;
 
 /**
  * Chooses the task chain for a new object. It clears the object's +0x68 counter, then picks
  * initTaskChainAlt or initTaskChain when a global flag is set; otherwise it sets the sprite's
- * animation fields and installs sub_080056CC as the callback. It finishes by clearing bit 2 of the
+ * animation fields and installs objSelectCallback as the callback. It finishes by clearing bit 2 of the
  * byte at +0xD8.
  */
 void objSelectTaskChain(void *obj) {
@@ -46,8 +46,8 @@ void objSelectTaskChain(void *obj) {
             M2C_FIELD(sprite, s8 *, 9) = (s8) temp_r2;
             M2C_FIELD(sprite, s8 *, 0xB) = (s8) temp_r2;
             M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sprite, u8 *, 0xC));
-            M2C_FIELD(obj, M2C_UNK **, 0x24) = &sub_0800BD7C;
-            M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_080056CC;
+            M2C_FIELD(obj, M2C_UNK **, 0x24) = &objInitCallbackState;
+            M2C_FIELD(obj, M2C_UNK **, 0x20) = &objSelectCallback;
             ((void (*)()) (M2C_FIELD(obj, M2C_UNK **, 0x20)))(obj);
         }
     }

@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_08016A3C;
+extern M2C_UNK actorStartAltState;
 
 /**
  * Starts an actor's alternate spawn sequence when its counter at +0x80 is zero: it clears the actor's
- * state bit, resets its sprite, installs sub_08016A3C and objRunAltCallback as callbacks, runs the
+ * state bit, resets its sprite, installs actorStartAltState and objRunAltCallback as callbacks, runs the
  * callback once, and allocates an 8-byte slot. Called by actorInitSound.
  */
 void actorStartAltSpawn(void *actor) {
@@ -42,7 +42,7 @@ void actorStartAltSpawn(void *actor) {
         M2C_FIELD(sprite, s8 *, 9) = (s8) count;
         M2C_FIELD(sprite, s8 *, 0xB) = (s8) count;
         do { M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sprite, u8 *, 0xC)); } while (0);
-        M2C_FIELD(actor, M2C_UNK **, 0x24) = &sub_08016A3C;
+        M2C_FIELD(actor, M2C_UNK **, 0x24) = &actorStartAltState;
         M2C_FIELD(actor, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(actor, M2C_UNK **, 0x20)))(actor);
         objTryAllocSlot(8);

@@ -1,4 +1,4 @@
-u16 *sub_0800A5C8(void *, s32);
+u16 *releaseItemHandle(void *, s32);
 extern u32 gRelocBase;
 typedef struct { u8 pad0[0x14]; u8 f14; } Item;
 typedef struct { u32 n; Item *items[1]; } List;
@@ -17,7 +17,7 @@ body:
     {
         do { it = *Slot(arg0->list, i);
         if (it != NULL && (it->f14 & 0x3F) <= arg0->f38) {
-            e = (u32)sub_0800A5C8(it, 0x03003E30);
+            e = (u32)releaseItemHandle(it, 0x03003E30);
             base = gRelocBase;
             if (e != 0) {
                 e = *(u16 *)e;

@@ -21,7 +21,7 @@ s32 randModulo(s32, s32);                         /* extern */
 extern M2C_UNK sub_08010234;
 extern M2C_UNK actorStartWander;
 extern M2C_UNK actorLinkedAnimGate;
-extern M2C_UNK sub_08011974;
+extern M2C_UNK objLinkedAnimOrFallback;
 
 typedef struct { unsigned char pad[132]; void * value; } __repair_field_84;
 extern u16 gRelocBase;
@@ -87,7 +87,7 @@ __repair_addr = (char *)((void *)0x030053A8);
         return;
     }
     if ((temp_r0 <= 0x81) && (0x20 & M2C_FIELD((((0x7F & M2C_FIELD(arg0, u8 *, 5)) * 0xC) + 0x03005370), u8 *, 0xA))) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08011974;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objLinkedAnimOrFallback;
         return;
     }
     temp_r1 = ((__repair_field_84 *)arg0)->value;

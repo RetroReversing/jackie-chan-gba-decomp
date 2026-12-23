@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 u16 *objSpawnEntity(s32);                             /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
-M2C_UNK sub_080048A4(s32);                          /* extern */
+M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
@@ -117,7 +117,7 @@ void sub_0800E80C(void) {
     var_r4_2 = 0;
     for (;;) {
         M2C_FIELD((((Rec_sub_0800E80C_var_r5 *) var_r5)->m18), s16 *, 0xE) = (s16) ((0xD * var_r4_2) + 0x6E);
-        sub_080048A4(1);
+        waitFrames(1);
         keyPollInput();
         objUpdateAll();
         sub_0801BE90(0x03004B20, 0);
@@ -125,7 +125,7 @@ void sub_0800E80C(void) {
         if (((1 & (gKeysPressed)) || (8 & (gKeysPressed))) && (var_r4_2 == 2)) {
             temp_r0 = (((Rec_sub_0800E80C_var_r5 *) var_r5)->m18);
             (((Rec_sub_0800E80C_temp_r0 *) temp_r0)->mC) = (u8) (0x10 | (((Rec_sub_0800E80C_temp_r0 *) temp_r0)->mC));
-            sub_080048A4(1);
+            waitFrames(1);
             objUpdateAll();
             sub_0801BE90(0x03004B20, 0);
         } else {

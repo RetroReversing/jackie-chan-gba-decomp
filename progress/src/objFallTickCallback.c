@@ -18,8 +18,13 @@ extern f32 m2c_fbits;
 
 s32 tickObjStateTimer();                                 /* extern */
 
-void objFallTickCallback(void *arg0) {
+/**
+ * Per-frame callback installed by objBeginFallTimer while an object is falling. It advances the fall
+ * through tickObjStateTimer and, once that reports the fall has finished, clears the object's 0x80
+ * field.
+ */
+void objFallTickCallback(void *obj) {
     if (tickObjStateTimer() != 0) {
-        M2C_FIELD(arg0, s32 *, 0x80) = 0;
+        M2C_FIELD(obj, s32 *, 0x80) = 0;
     }
 }

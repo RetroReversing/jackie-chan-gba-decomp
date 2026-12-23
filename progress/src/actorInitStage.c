@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK curActorCopyStageVars();                             /* extern */
-M2C_UNK sub_080056F4(void *, u8);                   /* extern */
+M2C_UNK actorSetStageMask(void *, u8);                   /* extern */
 M2C_UNK actorBeginEase(void *);                       /* extern */
 s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK sub_08004B2C;
@@ -39,5 +39,5 @@ void actorInitStage(void *actor) {
     M2C_FIELD(actor, s32 *, 0x18) = poolAllocRecord(0x38, 0x03004B20);
     actorBeginEase(actor);
     curActorCopyStageVars();
-    sub_080056F4(actor, *(u8 *)0x03003E80);
+    actorSetStageMask(actor, *(u8 *)0x03003E80);
 }

@@ -18,9 +18,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK objFallStateUpdate(void *);                       /* extern */
 
-void objStartFall(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x4C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0x280;
-    objFallStateUpdate(arg0);
-    M2C_FIELD(arg0, M2C_UNK (**)(void *), 0x20) = objFallStateUpdate;
+/**
+ * Puts an object into its falling state: sets the fall flag at 0x4C,
+ * sets the fall speed at 0x50 to 0x280, runs one update step, then
+ * installs objFallStateUpdate as the per-frame callback at 0x20.
+ */
+void objStartFall(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x4C) = 1;
+    M2C_FIELD(obj, s32 *, 0x50) = 0x280;
+    objFallStateUpdate(obj);
+    M2C_FIELD(obj, M2C_UNK (**)(void *), 0x20) = objFallStateUpdate;
 }

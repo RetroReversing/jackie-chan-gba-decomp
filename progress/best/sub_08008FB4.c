@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080044F4();                             /* extern */
+M2C_UNK objApplyEntityKind();                             /* extern */
 M2C_UNK screenRunUntilBPressed(s32);                          /* extern */
 
 struct __rows_arg0_8 { char pad[0x98]; struct { s16 m0; char p2[0x6]; } e[1]; };
@@ -26,7 +26,7 @@ void sub_08008FB4(void *arg0) {
     u32 temp;
 u32 __repair_phase_temp;
 
-    sub_080044F4();
+    objApplyEntityKind();
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;

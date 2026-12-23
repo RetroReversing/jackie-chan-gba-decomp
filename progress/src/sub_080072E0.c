@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_080072C4;
+extern M2C_UNK waitRelocFlagThenChain;
 
 void sub_080072E0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080072C4;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &waitRelocFlagThenChain;
 }

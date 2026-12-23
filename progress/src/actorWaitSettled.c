@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK spriteReadOffset(s32 *, s32 *);                 /* extern */
-M2C_UNK sub_0800BD7C(void *);                       /* extern */
+M2C_UNK objInitCallbackState(void *);                       /* extern */
 
 /**
  * Per-frame callback that waits for an actor to settle. While bit 0 of its flags is set it counts a
  * timer at +0xE6. When the sprite-table offsets are both zero, it clears the wait flag and resets the
- * actor through sub_0800BD7C.
+ * actor through objInitCallbackState.
  */
 void actorWaitSettled(void *actor) {
     s32 offsetX;
@@ -36,6 +36,6 @@ void actorWaitSettled(void *actor) {
         int temp;
         temp = -0x11 & M2C_FIELD(actor, u8 *, 0xD8);
         M2C_FIELD(actor, u8 *, 0xD8) = (u8) temp;
-        sub_0800BD7C(actor);
+        objInitCallbackState(actor);
     }
 }

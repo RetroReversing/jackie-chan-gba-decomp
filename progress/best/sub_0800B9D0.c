@@ -21,7 +21,7 @@ M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 M2C_UNK sub_080055D4(u16 *);                        /* extern */
 s32 anyMaskedSlotFlagged(void *, s32);                      /* extern */
 s32 sub_0800B370(void *, s32, s32);                 /* extern */
-M2C_UNK sub_0800BD7C(void *);                       /* extern */
+M2C_UNK objInitCallbackState(void *);                       /* extern */
 extern M2C_UNK sub_0800AB5C;
 extern M2C_UNK sub_0800AE90;
 extern M2C_UNK actorBeginTurn;
@@ -70,14 +70,14 @@ void sub_0800B9D0(void *arg0) {
     if (var_r5 == NULL) {
         temp_r0 = M2C_FIELD(M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18), u8 *, 8);
         if (temp_r0 == 0) {
-            sub_0800BD7C(arg0);
+            objInitCallbackState(arg0);
         } else if (temp_r0 == 0x43) {
-            sub_0800BD7C(arg0);
+            objInitCallbackState(arg0);
         }
     }
     temp_r1_2 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
     if ((8 & M2C_FIELD(temp_r1_2, u8 *, 0xC)) && (M2C_FIELD(temp_r1_2, u8 *, 8) == 0x4B)) {
-        sub_0800BD7C(arg0);
+        objInitCallbackState(arg0);
     }
     var_r8 = 0;
     if ((var_r5 != NULL) && (M2C_FIELD(var_r5, u8 *, 1) != 4)) {
@@ -97,7 +97,7 @@ void sub_0800B9D0(void *arg0) {
     } else if (M2C_FIELD(__repair_hdr_arg0, u16 *, 0x30) != 0) {
         M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28) = (u8) (-2 & M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28));
         M2C_FIELD(__repair_hdr_arg0, u16 *, 0x30) = 0U;
-        sub_0800BD7C(arg0);
+        objInitCallbackState(arg0);
     } else if (sub_0800B370(arg0, -1, 0) != 0) {
 
     } else {

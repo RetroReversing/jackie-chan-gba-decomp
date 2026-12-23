@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_080173CC;
+extern M2C_UNK actorStartShortWaitState;
 
 typedef struct {
     char pad0[0x18];
@@ -40,7 +40,7 @@ typedef struct {
 /**
  * Called each frame while an actor plays an animation. When the sprite's animation-end flag (bit 3) is
  * set, it toggles the facing bit (bit 0), restarts the sprite at animation 0, and installs
- * sub_080173CC as the next callback.
+ * actorStartShortWaitState as the next callback.
  */
 void actorFlipOnAnimEnd(void *actor) {
     u8 spriteFlags;
@@ -56,6 +56,6 @@ void actorFlipOnAnimEnd(void *actor) {
         (((Rec_sub_0801761C_temp_r1_2 *) restarted)->m9) = 0;
         (((Rec_sub_0801761C_temp_r1_2 *) restarted)->mB) = 0;
         (((Rec_sub_0801761C_temp_r1_2 *) restarted)->mC) = (u8) (0xF7 & (((Rec_sub_0801761C_temp_r1_2 *) restarted)->mC));
-        (((Rec_sub_0801761C_arg0 *) actor)->m20) = &sub_080173CC;
+        (((Rec_sub_0801761C_arg0 *) actor)->m20) = &actorStartShortWaitState;
     }
 }

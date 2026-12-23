@@ -33,7 +33,7 @@ static inline void *res(u16 **s, u32 *a) { u32 e; u32 base = *a; e = (u32)*s; if
 
 u16 *spawnSpriteAt(s32, u16, u16, u16);
 extern void sub_08009A10(struct Obj *);
-extern void sub_080118FC(struct Obj *);
+extern void actorResetAnimState(struct Obj *);
 
 static inline void *resolve(void *p) {
     u32 base;
@@ -73,7 +73,7 @@ void actorSpawnAttachedSprite(struct Obj *actor) {
 facing = actor->anim->mC & 1;do { do { do { do { do { do { spriteBits = (struct Bits *)(spriteRef + 0x28); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);spriteBits->a3 = facing;
     anim = actor->anim;
     SetAnim(anim, 0x16);
-    actor->m24 = sub_080118FC;
+    actor->m24 = actorResetAnimState;
     actor->m20 = sub_08009A10;
     actor->m20(actor);
 }

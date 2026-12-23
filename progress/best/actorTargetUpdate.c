@@ -27,7 +27,7 @@ extern M2C_UNK sub_08012B5C;
 extern M2C_UNK objPickIdleAction;
 extern M2C_UNK sub_08013A0C;
 extern M2C_UNK sub_08013C48;
-extern M2C_UNK sub_08014B08;
+extern M2C_UNK objStartTimedAnim;
 
 typedef struct {
     char pad0[0x4];
@@ -158,7 +158,7 @@ s32 __repair_phase_temp_r1_6;
         return;
     }
     if (((((Rec_sub_08014010_var_r2 *) var_r2)->mE0) != 0) && (spriteOffscreenX(arg0) != 0) && (randModulo(arg0, randNext(), 0xFF) <= 0x31U)) {
-        var_r0 = &sub_08014B08;
+        var_r0 = &objStartTimedAnim;
         goto block_50;
     }
     temp_r1_2 = (((Rec_sub_08014010_arg0 *) arg0)->m4); temp_r2 = motionPositionOutOfRange(arg0) & temp_r1_2;

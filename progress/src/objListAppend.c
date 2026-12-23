@@ -1,9 +1,14 @@
-extern s32 *D_03005050[];
+extern s32 *gBlockTable[];
 
-void objListAppend(u8 *arg0) {
-    s32 *list = D_03005050[arg0[0x15] - 1];
-    s32 count = (*list)++;
-    list++;
-    list += count;
-    *list = (s32)arg0;
+/**
+ * Appends an object pointer to the block list selected by the object's block index at +0x15 (1-based
+ * into gBlockTable). The list's first word is its element count, which the function bumps before
+ * storing the pointer.
+ */
+void objListAppend(u8 *obj) {
+    s32 *blockList = gBlockTable[obj[0x15] - 1];
+    s32 oldCount = (*blockList)++;
+    blockList++;
+    blockList += oldCount;
+    *blockList = (s32)obj;
 }

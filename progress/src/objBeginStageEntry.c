@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_080164EC;
+extern M2C_UNK objBeginWanderHandoff;
 extern M2C_UNK objTimedFlagUpdate;
 
 typedef struct {
@@ -63,7 +63,7 @@ void objBeginStageEntry(void *obj) {
     (((Rec_sub_08016328_temp_r1 *) sprite)->mB) = 0;
     (((Rec_sub_08016328_temp_r1 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_08016328_temp_r1 *) sprite)->mC));
     if (*(u8 *)0x03003E80 == 0xE) {
-        (((Rec_sub_08016328_arg0 *) obj)->m24) = &sub_080164EC;
+        (((Rec_sub_08016328_arg0 *) obj)->m24) = &objBeginWanderHandoff;
         (((Rec_sub_08016328_arg0 *) obj)->m20) = &objRunAltCallback;
         ((void (*)()) ((((Rec_sub_08016328_arg0 *) obj)->m20)))(obj);
         return;

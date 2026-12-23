@@ -8,7 +8,7 @@ struct Obj {
     u8 pad3[0xFE];
     u16 timer;
 };
-extern u8 D_03003C80;
+extern u8 gPhaseStarted;
 extern void sceneSelectTable(void);
 extern void counterStart(s8 kind, s32 cb);
 
@@ -26,7 +26,7 @@ void actorUpdateBlinkTimer(struct Obj *actor) {
             actor->sprite->flags &= 0xBF;
         }
     } else {
-        { s32 one = 1; D_03003C80 = one; }
+        { s32 one = 1; gPhaseStarted = one; }
         actor->flags |= 4;
  actor->unk20 = 0;
  actor->flags |= 8;

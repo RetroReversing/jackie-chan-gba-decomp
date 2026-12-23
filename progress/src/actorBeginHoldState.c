@@ -17,12 +17,12 @@ struct Ent_0801A55C {
     u8 pad29[2];
     u8 m2B;
 };
-void sub_0801A988(void);
+void actorCheckHoldFlag(void);
 
 /**
  * Starts the hold state for an actor: sets its hold timer to 0xF, copies bit 0 of the object's flags
  * into the actor's flag bit 3, resets the object's counters and clears flag bit 3 of the object, then
- * installs sub_0801A988 as the next callback. Called from sub_0801A400 when the actor should pause.
+ * installs actorCheckHoldFlag as the next callback. Called from sub_0801A400 when the actor should pause.
  */
 void actorBeginHoldState(struct Ent_0801A55C *actor) {
     struct Obj_0801A55C *o;
@@ -37,5 +37,5 @@ void actorBeginHoldState(struct Ent_0801A55C *actor) {
     o->m9 = 0;
     o->mB = 0;
     o->flags &= 0xF7;
-    actor->cb = sub_0801A988;
+    actor->cb = actorCheckHoldFlag;
 }

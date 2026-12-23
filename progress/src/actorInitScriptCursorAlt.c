@@ -21,7 +21,7 @@ struct RV_03005240 { s8 m0; s8 m1; s8 m2; u8 p3[0x1]; s32 m4; u8 p8[0x8]; s32 m1
 s32 sub_0800CF04(void *);                       /* extern */
 s32 objTryAllocSlot(s32);                          /* extern */
 s32 memFill(s32, s32, s32);                /* extern */
-extern s32 sub_0800BD7C;
+extern s32 objInitCallbackState;
 
 /**
  * Resets an actor's script fields and the shared script cursor block at 0x03005240, points the global
@@ -39,7 +39,7 @@ void actorInitScriptCursorAlt(void *actor) {
     ((struct RV_03005240 *)0x03005240)->m4 = 5;
     ((struct RV_03005240 *)0x03005240)->m24 = 0;
     ((struct RV_03005240 *)0x03005240)->m10 = -1;
-    ((struct RV_03005240 *)0x03005240)->m28 = (s32 *)&sub_0800BD7C;
+    ((struct RV_03005240 *)0x03005240)->m28 = (s32 *)&objInitCallbackState;
     *(s32 *)0x0300531C = 0x03005240;
     objTryAllocSlot(0x2A);
     sub_0800CF04(actor);

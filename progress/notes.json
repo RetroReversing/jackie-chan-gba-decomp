@@ -9,7 +9,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:85b1c6fd959b820ca534ed3211f9ef404b74cedf71a31afe17c183d80f7b43e4"
  },
  {
-  "function": "sub_08015524",
+  "function": "recordAppendEntry",
   "text": "Profile probe: this saved C scores 225 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338672.8721762,
@@ -933,7 +933,7 @@
   "score_after": 7857
  },
  {
-  "function": "sub_080175FC",
+  "function": "objEnterAnimStep9",
   "text": "Compiler detection: sub_080175FC's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 4 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342158.0895302,
@@ -941,7 +941,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_080173F4",
+  "function": "objEnterAnimStep6",
   "text": "Compiler detection: sub_080173F4's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 5 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342173.247357,
@@ -949,7 +949,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_08015010",
+  "function": "objEnterRecordWait",
   "text": "Compiler detection: sub_08015010's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342180.917778,
@@ -957,7 +957,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_0801AA68",
+  "function": "actorBeginRecordFlagWait",
   "text": "Compiler detection: sub_0801AA68's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 4 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342195.667614,
@@ -965,7 +965,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_0801A79C",
+  "function": "objEnterAnimStep14",
   "text": "Compiler detection: sub_0801A79C's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 5 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342264.809336,
@@ -973,7 +973,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_0801A8F4",
+  "function": "actorBeginCountdownFlagWait",
   "text": "Compiler detection: sub_0801A8F4's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 6 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342281.836704,
@@ -981,7 +981,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_08014FF0",
+  "function": "objEnterDecisionStep",
   "text": "Compiler detection: sub_08014FF0's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342287.0039492,
@@ -989,7 +989,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_08018764",
+  "function": "actorStartFacingStep",
   "text": "Compiler detection: sub_08018764's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342297.3848891,
@@ -997,7 +997,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_08011C78",
+  "function": "objBeginFallState",
   "text": "Compiler detection: sub_08011C78's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342393.2888498,
@@ -1005,7 +1005,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_0801A870",
+  "function": "objEnterAnimStep3",
   "text": "Compiler detection: sub_0801A870's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342416.564159,
@@ -1013,7 +1013,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_0801775C",
+  "function": "objEnterTrackWait",
   "text": "Compiler detection: sub_0801775C's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 7 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342420.3023841,
@@ -1021,7 +1021,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_0801A9A0",
+  "function": "actorInitWaitRecord",
   "text": "Compiler detection: sub_0801A9A0's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342431.6742048,
@@ -1029,7 +1029,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_080177E8",
+  "function": "objEnterRecordWaitC",
   "text": "Compiler detection: sub_080177E8's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 6 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342522.6680582,
@@ -1037,7 +1037,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_080175DC",
+  "function": "objEnterRecordWaitB",
   "text": "Compiler detection: sub_080175DC's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 80 under its own settings. Evidence: 10 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342527.3421812,
@@ -1053,7 +1053,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_0800BF74",
+  "function": "actorStopFacingStep",
   "text": "Compiler detection: sub_0800BF74's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 240 under its own settings. Evidence: 3 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342682.909599,
@@ -1061,7 +1061,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_08007168",
+  "function": "objGetFlag43C",
   "text": "Compiler detection: sub_08007168's saved C scores 70 under old_agbcc -mthumb-interwork -O2, 275 under its own settings. Evidence: 2 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342731.679274,
@@ -1069,7 +1069,7 @@
   "score_after": 70
  },
  {
-  "function": "sub_08015524",
+  "function": "recordAppendEntry",
   "text": "Profile probe: this saved C scores 25 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796342740.2742882,
@@ -1085,7 +1085,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_080122A8",
+  "function": "objInitRecordState",
   "text": "Compiler detection: sub_080122A8's saved C scores 20 under old_agbcc -mthumb-interwork -O2, 300 under its own settings. Evidence: 3 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796342778.80814,
@@ -1093,7 +1093,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_080122A8",
+  "function": "objInitRecordState",
   "text": "Profile probe: this saved C scores 20 under old_agbcc -mthumb-interwork -O2 (105 functions of this project were built with it), 300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796342779.111451,
@@ -1117,7 +1117,7 @@
   "score_after": 910
  },
  {
-  "function": "sub_08018854",
+  "function": "objWaitRecordDone",
   "text": "Profile probe: this saved C scores 550 under old_agbcc -mthumb-interwork -O2 (109 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343054.879127,
@@ -1165,7 +1165,7 @@
   "score_after": 235
  },
  {
-  "function": "sub_0800159C",
+  "function": "advanceByTableStep",
   "text": "Profile probe: this saved C scores 225 under old_agbcc -mthumb-interwork -O2 (111 functions of this project were built with it), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343252.181997,
@@ -1173,7 +1173,7 @@
   "score_after": 225
  },
  {
-  "function": "sub_080192AC",
+  "function": "objMarkAnimDoneAlt",
   "text": "Profile probe: this saved C scores 565 under old_agbcc -mthumb-interwork -O2 (111 functions of this project were built with it), 1120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343305.526277,
@@ -1181,7 +1181,7 @@
   "score_after": 565
  },
  {
-  "function": "sub_08003260",
+  "function": "actorStartCountdown",
   "text": "Profile probe: this saved C scores 1030 under old_agbcc -mthumb-interwork -O2 (112 functions of this project were built with it), 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343325.9419541,
@@ -1189,7 +1189,7 @@
   "score_after": 1030
  },
  {
-  "function": "sub_0801E700",
+  "function": "findThresholdIndex",
   "text": "Profile probe: this saved C scores 590 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343337.164835,
@@ -1205,7 +1205,7 @@
   "score_after": 1105
  },
  {
-  "function": "sub_08000A00",
+  "function": "setCurrentEntryValue",
   "text": "Profile probe: this saved C scores 990 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343374.326512,
@@ -1213,7 +1213,7 @@
   "score_after": 990
  },
  {
-  "function": "sub_08012380",
+  "function": "objInitPhaseUpdateB",
   "text": "Profile probe: this saved C scores 1000 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343398.024514,
@@ -1221,7 +1221,7 @@
   "score_after": 1000
  },
  {
-  "function": "sub_080031C0",
+  "function": "isRelocObjFlag10Clear",
   "text": "Profile probe: this saved C scores 1395 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343445.64489,
@@ -1237,7 +1237,7 @@
   "score_after": 1525
  },
  {
-  "function": "sub_08000C90",
+  "function": "getRelocEntryValue",
   "text": "Profile probe: this saved C scores 990 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343505.135629,
@@ -1245,7 +1245,7 @@
   "score_after": 990
  },
  {
-  "function": "sub_080030E8",
+  "function": "curObjSetSpriteBit10",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 985 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), the saved C scores 1395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343534.886944,
@@ -1303,7 +1303,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:97e7c45ee597046211f83d35d2f1ffa3675bd1a3cab26b40962dfb1b04cd42e2"
  },
  {
-  "function": "sub_080077CC",
+  "function": "objStartFadeTimer",
   "text": "Target stores 2 to 0x03000B4C, then sub_080077B4 (thumb pointer) at arg0+0x24, then sub_0800727C at arg0+0x20. Stores via function-pointer casts get the literal pool mixed up (linker reports pointer to sub_080077B4 where original has 0x03000B4C). Best C scores 420 (revision 0b9cf8b6fe370fa68553); saved best 355 from earlier attempt is better. Remaining diff: the diff window also shows lsrs/lsls/strb r5 that look like a neighbouring function, so check the extent. Next step: check whether the function's boundary is right before more C edits.",
   "by": "claude-haiku-5-5-1",
   "created_at": 1796343696.920715,
@@ -1320,7 +1320,7 @@
   "score_after": 1225
  },
  {
-  "function": "sub_08012300",
+  "function": "objInitPhaseUpdate",
   "text": "Pointer must be extern void sub_08012034(void) (stores its thumb address). Best C score 570 (revision 45754c9cc37b168761c3): t=-0x11; u=*arg0; *arg0=t&u; arg0+=0x28; t=-3; u=*arg0; *arg0=t&u. Remaining diffs: target materialises the -3 via movs #3 / rsbs (mine folds it to adds #0xe) and the register choice for constant vs load is swapped; trailing bytes after the function differ (movs r0,#0x35 from neighbour). Tried without gain: t=3;t=-t; u&t order swap; int-typed masks. Next step: check the unit's end boundary (extra trailing instructions) before more register edits.",
   "by": "claude-haiku-5-5-1",
   "created_at": 1796343726.32867,
@@ -1338,7 +1338,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2fc165b460684809154519b107e7ca1e807f7401c82e4c645920ee710a235823"
  },
  {
-  "function": "sub_08018764",
+  "function": "actorStartFacingStep",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under old_agbcc -mthumb-interwork -O2 the struct-pointer version (temp_r2 typed, p->m8=3; p->m9=0; p->mB=0; p->mC&=0xF7; m20=sub_08018784 as void(void) extern) scores 20. Only remaining diff: register swap of constants. Target uses r1=3 (m8) and r3=0 (m9, mB); mine gives r3=3, r1=0. Tried without gain: u8 z=0 temp, the 0 stores reordered, a u8 three=3 temp (worse, 220). Next step: try writing the 3 store through a variable declared after p, or keep struct field order but make m9/mB stores use a shared zero local.",
   "by": "claude-haiku-5-5-1",
   "created_at": 1796343745.7379332,
@@ -1673,7 +1673,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efb6a058b4397a954bce50df76c19b5b4b7c3974bfd21c80cdcd33569ebf665a"
  },
  {
-  "function": "sub_08008D34",
+  "function": "romTableLookup",
   "text": "Score 60: the body is ldr r1,=0x083C5248; lsls r0,r0,#2; adds r0,r0,r1; ldr r0,[r0]; bx lr. Ours computes lsls before the constant load. Tried: (a) direct `*(s32*)(0x083C5248 + arg0*4)`, (b) `s32 *table = (s32*)0x083C5248; table[arg0]`, (c) `u32 base=...; *(base+arg0*4)`, (d) `*((s32*)0x083C5248 + arg0)`. All stuck at 60. The compiler emits the shift before the pool load in every variant.\naddress-as-constant pointer variants (a)-(d) in notes\nall stuck at score 60; shift emitted before the constant load",
   "by": "claude-haiku-5-5-1",
   "created_at": 1796344378.230141,
@@ -2410,7 +2410,7 @@
   "score_after": 1240
  },
  {
-  "function": "sub_0801093C",
+  "function": "actorStartIdleStep",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 2490); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347709.511971,
@@ -2746,7 +2746,7 @@
   "score_after": 1815
  },
  {
-  "function": "sub_080094E4",
+  "function": "actorUpdateFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiles: another agent is sweeping this function.",
   "by": "manual-81d0f6cba1294501",
   "created_at": 1796359453.625995,
@@ -2754,7 +2754,7 @@
   "score_after": 10
  },
  {
-  "function": "sub_08019050",
+  "function": "objUpdateFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiles: another agent is sweeping this function.",
   "by": "manual-81d0f6cba1294501",
   "created_at": 1796359458.8714392,
@@ -2762,7 +2762,7 @@
   "score_after": 10
  },
  {
-  "function": "sub_0800DC6C",
+  "function": "objStartAltCallback",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: another agent has been assigned this function; no new findings.",
   "by": "manual-fb00d534679245a9",
   "created_at": 1796359459.30124,
@@ -2786,7 +2786,7 @@
   "score_after": 1205
  },
  {
-  "function": "sub_0801093C",
+  "function": "actorStartIdleStep",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 2485); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796361490.402206,
@@ -2943,7 +2943,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
  },
  {
-  "function": "sub_08004310",
+  "function": "createObjRecord",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
   "created_at": 1796363675.275006,
@@ -3063,7 +3063,7 @@
   "score_after": 780
  },
  {
-  "function": "sub_08005760",
+  "function": "actorAdvanceEase",
   "text": "Screening sweep: existing families took it 95 -> 60 (saved); no single prove_chain step goes further.",
   "by": "manual-8cc279127ac842cd",
   "created_at": 1796376663.175854,
@@ -3142,7 +3142,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1ee0c8f9821188fcc06916bce8d9bc753e023c028c8e36992e0d294ca6a586a3"
  },
  {
-  "function": "sub_080073C8",
+  "function": "objBeginFade",
   "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
   "created_at": 1796379081.3339698,
@@ -3187,7 +3187,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:de46f7ae2654c643cc6c2c1d4a47e47457895ea5320031b908e673a6262cafce"
  },
  {
-  "function": "sub_080188C0",
+  "function": "actorStartPhaseIfFlagged",
   "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
   "created_at": 1796379095.281183,
@@ -3391,7 +3391,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1f8724a36839c44a615b0bc9a790a068e18614e6c70a3829ca24285dee480d60"
  },
  {
-  "function": "sub_0800A5C8",
+  "function": "releaseItemHandle",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 430 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383564.36815,
@@ -3562,7 +3562,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3b719eb1451f7addd75c25162b3b3f68d18bc62f99ef3ee9e89760be273a7fa8"
  },
  {
-  "function": "sub_08000A8C",
+  "function": "getRelocatedEntry",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 625 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383577.009656,
@@ -3652,7 +3652,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:70051364bd3d3dc03e137d38f43d0edaa50aee98da9c2cb03efabbfa7f9651e5"
  },
  {
-  "function": "sub_08000A00",
+  "function": "setCurrentEntryValue",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 775 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383583.521631,
@@ -3697,7 +3697,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
  },
  {
-  "function": "sub_08015440",
+  "function": "allocZeroedBlock16",
   "text": "Screening sweep: submitted a repair-family candidate (constant_store_local), score 835 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383592.424834,
@@ -3859,7 +3859,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5687774ff782fc1177eb32af1e9a162b375e53535648d71eb711e1ed0b4885c7"
  },
  {
-  "function": "sub_080031C0",
+  "function": "isRelocObjFlag10Clear",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 985 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383604.957333,
@@ -4219,7 +4219,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f62bc4fa4dbd214dde2d8b19acf871246650b9bace93315a3b58fe213b6f96cf"
  },
  {
-  "function": "sub_080170F0",
+  "function": "objAttachLinkedChild",
   "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield), score 2110 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383630.5920799,
@@ -5321,7 +5321,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5d6fd9457edfe026fb4d502affb07ceda2d7262f156bb213e60930e767b82f8e"
  },
  {
-  "function": "sub_08000A64",
+  "function": "spriteSelectSlot",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:220 from 720; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495155.041984,
@@ -5753,7 +5753,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a73f1a7d67cbc677f32d0bb7d8fae5b6063de8ba8d8ed7447e6402772f4f5df6"
  },
  {
-  "function": "sub_0800BD7C",
+  "function": "objInitCallbackState",
   "text": "Library sweep (decomp-repair main): byte_mask_bitfield:2380 from 2460; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495318.664085,
@@ -5879,7 +5879,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8d734d7f10a54df952582c7b98f10b0b6f04e7ac800b996c52d2def3899a7de5"
  },
  {
-  "function": "sub_08004310",
+  "function": "createObjRecord",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:4435,fixed_address_indexed_array:4425 from 4575; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495589.4236522,
@@ -6209,7 +6209,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:80f136bf9fcb84e68bd83360eb0522088f2c358c9af40c12e0b36a0ed9f41039"
  },
  {
-  "function": "sub_0800A5C8",
+  "function": "releaseItemHandle",
   "text": "Repair-family sweep saved an improvement (nullable_offset_resolve, score 240); no hand work done.",
   "by": "manual-3788e3ae76eb4390",
   "created_at": 1797193856.488912,
@@ -6218,7 +6218,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3d7f159e95c6dddc664d9e8d3ce9fe9316764600b0155f7bff3f888768e92fe3"
  },
  {
-  "function": "sub_08000B5C",
+  "function": "getCameraPos",
   "text": "Repair-family sweep saved an improvement (score 50); no hand work done.",
   "by": "manual-3788e3ae76eb4390",
   "created_at": 1797194041.410755,
@@ -6315,7 +6315,7 @@
   "score_after": 90
  },
  {
-  "function": "sub_0801A750",
+  "function": "objWaitCountdownTick",
   "text": "Boundary: the extent swallows the next function at 0x0801A768 (push {r4,lr}; this function stores its address+1). The C for this part is the m2c draft; only the boundary is wrong. propose_change split_end refuses non-MIPS.",
   "by": "manual-d0223434c6da4bd7",
   "created_at": 1797194839.046491,
@@ -6323,7 +6323,7 @@
   "score_after": 200
  },
  {
-  "function": "sub_0801A750",
+  "function": "objWaitCountdownTick",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: the extent swallows the next function at 0x0801A768; propose_change split_end refuses non-MIPS projects, so nothing to match until the boundary is split.",
   "by": "manual-d0223434c6da4bd7",
   "created_at": 1797194849.073184,
@@ -6409,7 +6409,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4a822073425a997901f48869b9b15ab37d5a14b35daf064fb73de1ba7b16402e"
  },
  {
-  "function": "sub_080055AC",
+  "function": "objFlagsContainMask",
   "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
   "by": "manual-bd38819d962a4fd1",
   "created_at": 1797196020.637483,
@@ -6490,7 +6490,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:233374d9d4e8d41eb499c2718a0d645a8bb19ed4183c0c5f48775c4ba515d22f"
  },
  {
-  "function": "sub_080031C0",
+  "function": "isRelocObjFlag10Clear",
   "text": "Profile probe: this saved C scores 415 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284690.817342,
@@ -6499,7 +6499,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f253ed9bfc126c3fd7d2f98021bb9a02e5fe9a97a3419fabfdd2fb033c2bf225"
  },
  {
-  "function": "sub_0800A5C8",
+  "function": "releaseItemHandle",
   "text": "Profile probe: this saved C scores 50 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284691.6029708,
@@ -6796,7 +6796,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7f25abd43058cc85706684a79d764c3fbfdb7e3116ae95e54f336d05c789113b"
  },
  {
-  "function": "sub_0801093C",
+  "function": "actorStartIdleStep",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 2445); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284718.188739,
@@ -7111,7 +7111,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:43123dc564804532e9fd04198c46f7111620881500caa6b235a90492f3ed79b5"
  },
  {
-  "function": "sub_0800A5C8",
+  "function": "releaseItemHandle",
   "text": "Compiler detection: sub_0800A5C8's saved C scores 50 under old_agbcc -mthumb-interwork -O1, 240 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1797284805.511246,
@@ -7119,7 +7119,7 @@
   "score_after": 50
  },
  {
-  "function": "sub_08000A8C",
+  "function": "getRelocatedEntry",
   "text": "Profile probe: this saved C scores 520 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797284835.1364899,
@@ -7143,7 +7143,7 @@
   "score_after": 745
  },
  {
-  "function": "sub_08015440",
+  "function": "allocZeroedBlock16",
   "text": "Profile probe: this saved C scores 640 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797285537.85657,
@@ -7484,7 +7484,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3be6a6463a36fb5d081ff95e72e7075e29d6acad2b3cd87ce603a7cd9ffbb429"
  },
  {
-  "function": "sub_0801093C",
+  "function": "actorStartIdleStep",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2400 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4805 under its own settings (the saved C: 1860); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987834.798599,
@@ -7802,7 +7802,7 @@
   "score_after": 975
  },
  {
-  "function": "sub_08019154",
+  "function": "allocZeroedBlock108",
   "text": "Profile probe: this saved C scores 220 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797988482.7196422,
@@ -8243,7 +8243,7 @@
   "score_after": 700
  },
  {
-  "function": "sub_080031C0",
+  "function": "isRelocObjFlag10Clear",
   "text": "jc-bp: with `struct Spr{u8 pad[0xC]; u8 lo:4; u8 b4:1; u8 hi:3;}` and `return !o->m18->b4;` everything matches except the `adds r0, r1, #0` copy after the resolve (705 vs saved 415). No C form of the resolve kept that copy (helpers, unions, dead inits, register vars are refused: the judge rejects any asm). Same shape of problem as sub_08003074 (arg kept in r0): a single-block resolve would give both, C branches don't.",
   "by": "manual-521756637b2b437f",
   "created_at": 1798012959.215827,
@@ -8251,7 +8251,7 @@
   "score_after": 415
  },
  {
-  "function": "sub_080031C0",
+  "function": "isRelocObjFlag10Clear",
   "text": "[Released without compiling it once; notes not checked by a compile.] see note",
   "by": "manual-521756637b2b437f",
   "created_at": 1798012959.592006,
@@ -8759,5 +8759,47 @@
   "score_before": 935,
   "score_after": 775,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0a19c8515736475b1071667a822084b042317dbe4aee014c1aadb220a6c31d77"
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "jc-ea: still 55. Priority analysis (old_agbcc -dl -dg): p .324 > const(0xFFFFFF00) .30, so p takes r5; target needs order lo(r4), hi2(r5), const(r6), p(r7), i.e. hi2 above const and p below it. Tried: do-while depth on every line, 4 handle-resolve forms, inline resolver (1260), arg2 reused as hi2 (595+), mask/shift temps, statement order hill-climb (~9000 variants): none below 55. agbcc gives 75 (p in r4), no gain.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798038514.936088,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: stalled on register swap for 30 minutes; see note.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798038558.902509,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "sub_0800AE90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: listing extent ends in a .byte blob that is a second function (starts push {r4,r5,r6,lr}); excluded from matching here.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798038566.812754,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_080120F0",
+  "text": "jc-ea: 215 (was 1755); body is exact with an inline resolve of *curActorPtr + gRelocBase, u8 flag bitfields b3 (if/else), b4, b0, b1, and `Obj *self = arg0;` for the m68..m6C writes. Only the resolve differs: target h in r1, base in r0 and a copy `adds r0, r1` after the join. Tried ~5000 resolve forms (inline/macro/ternary/nested/do-while/agbcc): the copy never appears.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798039291.291884,
+  "score_before": 230,
+  "score_after": 215,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
+ },
+ {
+  "function": "sub_080120F0",
+  "text": "jc-ea: stalled on one register copy; see note.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798039291.643971,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
  }
 ]

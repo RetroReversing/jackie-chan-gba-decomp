@@ -18,12 +18,17 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK objRunPhaseStep;
 
-void actorPhase1Start(void *arg0) {
-    s32 lit0_;
-    if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        lit0_ = 1;
-        *(s8 *)0x03003C80 = lit0_;
-        M2C_FIELD(arg0, s16 *, 0x122) = 0x32;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunPhaseStep;
+/**
+ * Starts phase 1 of an actor when its record at +0x18 has flag bit 0x08 set at +0xC: it sets a global
+ * start flag, sets the actor's timer to 50 frames, and installs objRunPhaseStep as the next callback.
+ * Called from actorInitPhase3.
+ */
+void actorPhase1Start(void *actor) {
+    s32 one;
+    if (8 & M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 0xC)) {
+        one = 1;
+        *(s8 *)0x03003C80 = one;
+        M2C_FIELD(actor, s16 *, 0x122) = 0x32;
+        M2C_FIELD(actor, M2C_UNK **, 0x20) = &objRunPhaseStep;
     }
 }

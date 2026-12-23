@@ -20,7 +20,7 @@ M2C_UNK sub_08004F10(u16 *, u16 *, void *, u8, s32); /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_08011718;
+extern M2C_UNK objSetWanderCallback;
 extern M2C_UNK objStartAltAnim;
 extern M2C_UNK actorInitLinkedSprite;
 
@@ -50,7 +50,7 @@ char *__repair_addr;
     M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1, u8 *, 0xC));
     objTryAllocSlot(0x22);
     if ((s32) (M2C_FIELD(arg0, u8 *, 0x29) << 0x1B) < 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x90) = &sub_08011718;
+        M2C_FIELD(arg0, M2C_UNK **, 0x90) = &objSetWanderCallback;
         do { do {
 __repair_addr = (char *)((void *)0x03004FF8);
  sub_08004F10(var_r6, var_r6, arg0, M2C_FIELD(__repair_addr, u8 *, 1), 6); } while (0); } while (0);

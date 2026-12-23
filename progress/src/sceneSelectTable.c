@@ -2,7 +2,7 @@ extern u8 gSequenceStage;
 extern u32 D_03003E00;
 extern s32 gSequenceJumpPending;
 extern s32 D_03003E60;
-void sub_08018F84(s32);
+void seqSetCueId(s32);
 void sub_08018ED0(u32);
 
 /**
@@ -55,7 +55,7 @@ void sceneSelectTable(void) {
         D_03003E00 = 0x083778F8;
     }
     if (D_03003E60 != 0) {
-        sub_08018F84(0xFF);
+        seqSetCueId(0xFF);
         sub_08018ED0(D_03003E00);
     }
 }

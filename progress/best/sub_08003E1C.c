@@ -20,13 +20,13 @@ M2C_UNK updateEntryFlags(M2C_UNK *, s32);               /* extern */
 M2C_UNK objClearUnkeptFlags(M2C_UNK *);                    /* extern */
 M2C_UNK objDestroy(u16 *);                        /* extern */
 u16 *spriteCreateAt(s32, u8, u8);                     /* extern */
-M2C_UNK sub_080048A4(s32);                          /* extern */
+M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK counterStart(s32, M2C_UNK *);               /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 u8 sub_08020D3C(s32, s32);                          /* extern */
 M2C_UNK memCopy(s32, s32, s32);                /* extern */
-extern M2C_UNK sub_0800418C;
+extern M2C_UNK maybeRunSceneReset;
 
 typedef struct {
     char pad0[0x18];
@@ -112,7 +112,7 @@ s32 sub_08003E1C(void) {
     void *var_r8;
 
     *(u8 *)0x03000B38 = 0;
-    counterStart(7, &sub_0800418C);
+    counterStart(7, &maybeRunSceneReset);
     updateEntryFlags(sp0, 9);
     memCopy(0x03004B70, 0x08022400, 0x3C);
     temp_r0 = spriteCreateAt(0x19, 0x78U, 0x14U);
@@ -168,7 +168,7 @@ s32 sub_08003E1C(void) {
     (((Rec_sub_08003E1C_temp_r1_5 *) temp_r1_5)->mB) = 0;
     (((Rec_sub_08003E1C_temp_r1_5 *) temp_r1_5)->mC) = (u8) (0xF7 & (((Rec_sub_08003E1C_temp_r1_5 *) temp_r1_5)->mC));
     do {
-        sub_080048A4(1);
+        waitFrames(1);
         keyPollInput();
         temp_r0_4 = *(u8 *)0x03000B38 * 0x14;
         temp_r6 = sub_08020D3C(temp_r0_4 + 0x03004B70, *(s32 *)(0x03004B7C + temp_r0_4));

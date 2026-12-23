@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
-extern M2C_UNK sub_08018904;
+extern M2C_UNK objSetDoneStateCopy;
 
 extern u8 D_083C52CC[];
 
@@ -33,5 +33,5 @@ void objNotifyOwnerDone(void *arg0, void *arg1) {
     if ((M2C_FIELD(owner, u8 *, 1) == 3) && ((M2C_FIELD(owner, u8 *, 0xD8) << 0x1F) == 0)) {
         sub_0800530C(owner, actor, D_083C52CC[*(u8 *)0x03003C88]);
     }
-    M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_08018904;
+    M2C_FIELD(actor, M2C_UNK **, 0x20) = &objSetDoneStateCopy;
 }

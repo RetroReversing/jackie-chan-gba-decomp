@@ -16,7 +16,7 @@ typedef struct Big {
 } Big;
 extern struct Big *D_03000C58;
 extern u16 D_04000050[];
-void sub_080187C0(void);
+void objResetAnimTo4(void);
 void fadeInTickCb(void);
 /**
  * Per-frame callback for the fade-in. While the object's timer (m5C) is within its limit, it starts
@@ -29,7 +29,7 @@ void objFadeInCb(Obj *obj) {
     vu16 *reg;
     if (self->m5C <= 0x116FFF) {
         if (D_03000C58 != NULL) {
-            D_03000C58->m20 = sub_080187C0;
+            D_03000C58->m20 = objResetAnimTo4;
             D_03000C58->m122 = 0xFA;
         }
         reg = (vu16 *) D_04000050;

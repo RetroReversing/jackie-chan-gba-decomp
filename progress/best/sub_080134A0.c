@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objRunAltCallback(void *);                       /* extern */
-M2C_UNK sub_08014974(void *);                       /* extern */
+M2C_UNK objSetSpawnPos(void *);                       /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK sub_08013600;
@@ -74,7 +74,7 @@ typedef struct {
 } Rec_sub_080134A0_temp_r1_6;
 
 extern s32 gRelocBase;
-extern u8 D_03005124;
+extern u8 gLinkedStateCountdown;
 
 extern s32 gObjAnimTable[][3];
 
@@ -131,17 +131,17 @@ __repair_addr = (char *)((((((Rec_sub_080134A0_arg0 *) arg0)->m5) * 0xC) + 0x030
     do { temp_r1_5 = (((Rec_sub_080134A0_arg0 *) arg0)->m2C);
     if (temp_r1_5 == 0) {
         objTryAllocSlot(0x17);
-        M2C_FIELD(__repair_hdr_arg0, M2C_UNK (**)(void *), 0x20) = sub_08014974;
+        M2C_FIELD(__repair_hdr_arg0, M2C_UNK (**)(void *), 0x20) = objSetSpawnPos;
         return;
     }
     if (!(7 & temp_r1_5)) {
         (((Rec_sub_080134A0_arg0 *) arg0)->m2C) = (u8) (0xF8 & temp_r1_5);
-        temp_r0 = D_03005124;
+        temp_r0 = gLinkedStateCountdown;
         if (temp_r0 != 0) {
-            D_03005124 = temp_r0 - 1;
+            gLinkedStateCountdown = temp_r0 - 1;
         }
         objTryAllocSlot(0x19);
-        do { sub_08014974(arg0); } while (0);
+        do { objSetSpawnPos(arg0); } while (0);
         return;
     }
     temp_r1_6 = (((Rec_sub_080134A0_arg0 *) arg0)->m18); } while (0);

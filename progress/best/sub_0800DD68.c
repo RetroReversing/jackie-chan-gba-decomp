@@ -20,7 +20,7 @@ s32 sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
 s32 objDestroy(s32);                          /* extern */
 s32 objUpdateAll();                             /* extern */
 u16 *spriteCreateAt(s32, u8, u8);                     /* extern */
-s32 sub_080048A4(s32);                          /* extern */
+s32 waitFrames(s32);                          /* extern */
 s32 keyPollInput();                             /* extern */
 s32 counterStart(s32, s32);                     /* extern */
 s32 objTryAllocSlot(s32);                          /* extern */
@@ -170,7 +170,7 @@ s32 sub_0800DD68(void) {
     do {
 sub_0801CCD6(0x03004AE0);
     do {
-        sub_080048A4(1);
+        waitFrames(1);
         keyPollInput();
         objUpdateAll();
         sub_0801BE90(0x03004B20, 0);
@@ -343,7 +343,7 @@ block_44:
         var_r4_2 += 1;
     } while ((u32) var_r4_2 <= 0xEU);
     objUpdateAll();
-    sub_080048A4(1);
+    waitFrames(1);
     sub_0801BE90(0x03004B20, 0);
     if (sp10 == 2) {
         counterStart(7, 0);

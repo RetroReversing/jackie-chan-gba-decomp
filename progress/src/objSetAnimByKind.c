@@ -30,12 +30,12 @@ void objHandleHit(Obj *);
 void sub_080123E8(Obj *);
 void objStartFall(Obj *);
 void sub_08011A68(Obj *);
-void sub_080122A8(Obj *);
+void objInitRecordState(Obj *);
 void objBeginPhaseWait(Obj *);
-void sub_08012300(Obj *);
+void objInitPhaseUpdate(Obj *);
 void objBeginLongWait(Obj *);
 void objBeginTimedPhase(Obj *);
-void sub_08012380(Obj *);
+void objInitPhaseUpdateB(Obj *);
 
 static inline void SetHandle(Obj *o, s32 id) {
     o->handle = poolAllocRecord(id, 0x03004B20);
@@ -62,7 +62,7 @@ void objSetAnimByKind(Obj *arg0) {
     switch (arg0->kind) {
     case 0x56:
         animId = 0x6E;
-        init = sub_08012380;
+        init = objInitPhaseUpdateB;
         arg0->b4 = 8;
         obj->b2B = arg0->b5 = 0xA;
         break;
@@ -74,91 +74,91 @@ void objSetAnimByKind(Obj *arg0) {
         break;
     case 0x58:
         animId = 0x67;
-        init = sub_08012300;
+        init = objInitPhaseUpdate;
         arg0->b4 = 8;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x59:
         animId = 7;
-        init = sub_08012380;
+        init = objInitPhaseUpdateB;
         arg0->b4 = 8;
         obj->b2B = arg0->b5 = 0xA;
         break;
     case 0x5A:
         animId = 0x7D;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x5B:
         animId = 0xE;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x5C:
         animId = 0x5A;
-        init = sub_08012380;
+        init = objInitPhaseUpdateB;
         arg0->b4 = 8;
         obj->b2B = arg0->b5 = 0xA;
         break;
     case 0x5D:
         animId = 0xF;
-        init = sub_080122A8;
+        init = objInitRecordState;
         obj->b2B = arg0->b4 = 0;
         arg0->b5 = 5;
         break;
     case 0x5E:
         animId = 0x10;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x5F:
         animId = 0x1F;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x60:
         animId = 0x21;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x61:
         animId = 0x2C;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x62:
         animId = 0x35;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x63:
         animId = 0x51;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x64:
         animId = 0x5F;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x65:
         animId = 0x72;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;
     case 0x66:
         animId = 0x85;
-        init = sub_080122A8;
+        init = objInitRecordState;
         arg0->b4 = 0;
         obj->b2B = arg0->b5 = 5;
         break;

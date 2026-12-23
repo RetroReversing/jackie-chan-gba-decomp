@@ -31,7 +31,7 @@ extern M2C_UNK actorBeginWanderTimer;
 
 extern s32 gRelocBase;
 extern u8 D_03003C88;
-extern u8 D_03005124;
+extern u8 gLinkedStateCountdown;
 
 typedef struct { unsigned char pad[132]; void * value; } __repair_field_84;
 extern u8 D_080229A3[];
@@ -188,15 +188,15 @@ block_32:
         objInitWander(arg0);
         return;
     }
-    if (((u32) D_03005124 < (u32) D_080229A3[D_03003C88]) && (temp_r0 < (s32) (*(s32 *)(D_03005377 + (s32) (D_03003C88 + ((0x7F & M2C_FIELD(__repair_hdr_arg0, u8 *, 5)) * 0xC))) + 1)))
+    if (((u32) gLinkedStateCountdown < (u32) D_080229A3[D_03003C88]) && (temp_r0 < (s32) (*(s32 *)(D_03005377 + (s32) (D_03003C88 + ((0x7F & M2C_FIELD(__repair_hdr_arg0, u8 *, 5)) * 0xC))) + 1)))
     {
         if (((__repair_field_84 *)__repair_hdr_arg0)->value != NULL)
         {
-            D_03005124 = D_03005124 + 1;
+            gLinkedStateCountdown = gLinkedStateCountdown + 1;
             var_r0_2 = &objEnterLinkedState;
             goto block_60;
         }
-        D_03005124 = D_03005124 + 1;
+        gLinkedStateCountdown = gLinkedStateCountdown + 1;
         var_r0 = &objPickBehavior;
 block_45:
         M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = var_r0;

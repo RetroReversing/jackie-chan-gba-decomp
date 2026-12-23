@@ -22,7 +22,7 @@ s32 sub_08009F78(u8, s32);                          /* extern */
 M2C_UNK sub_0800A1C8(s32, s32);                     /* extern */
 M2C_UNK forEachItemHandle(s32, s32);                     /* extern */
 M2C_UNK sub_08018CF0();                             /* extern */
-M2C_UNK sub_08018EB4();                             /* extern */
+M2C_UNK seqStopIfActive();                             /* extern */
 M2C_UNK sub_08018F38(s32);                          /* extern */
 u8 *sub_0801C9C6(u16);                              /* extern */
 M2C_UNK sub_0801CFE0(s32, s32, s32, u8);            /* extern */
@@ -73,7 +73,7 @@ void sub_08001A3C(u8 arg0) {
     temp = (*sub_0801C9C6(D_03003E64) << 0xB); gMotionLimit = temp + 0xFFFFFF00;
     D_03004BB8 = temp_r5;
     do { do { D_03003E08 = sub_08009F78(temp_r4, 0x03003E30); } while (0); } while (0);
-    sub_08018EB4();
+    seqStopIfActive();
     do { sub_0801CFE0(0x03003E30, 0x03004AE0, 0x1B, temp_r4); } while (0);
     if (D_03003E84 == 0) {
         objSpawnEntity(*(&spC + temp_r7));

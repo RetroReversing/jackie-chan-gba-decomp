@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
-<title id="title">745 / 1,139 functions matched (65.4%)</title>
+<title id="title">746 / 1,139 functions matched (65.5%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="330" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">745 / 1,139 functions matched (65.4%)</text>
+<text x="20" y="59" font-size="16">746 / 1,139 functions matched (65.5%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="523.266" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="523.968" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 745</text>
+<text x="36" y="118" font-size="13">Matched: 746</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 335</text>
+<text x="236" y="118" font-size="13">Attempt: 334</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 59</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -110,22 +110,22 @@
 <g><title>sub_080009F4: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08000A00: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCurrentEntryValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorCacheSpriteSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08000A64: {&#x27;matched&#x27;: 1}</title>
+<g><title>spriteSelectSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08000A8C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRelocatedEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08000AA8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="370.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08000B5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCameraPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setSpriteOffset: {&#x27;matched&#x27;: 1}</title>
@@ -137,7 +137,7 @@
 <g><title>clampPosToBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08000C90: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRelocEntryValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spriteBeyondLimit: {&#x27;matched&#x27;: 1}</title>
@@ -170,13 +170,13 @@
 <g><title>sub_08001308: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800131C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setBgControl: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080013B8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="540.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0800159C: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceByTableStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080015C4: {&#x27;attempt&#x27;: 1}</title>
@@ -194,16 +194,16 @@
 <g><title>sub_08001CD0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="600.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08001E4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>saveSlotWriteIfEnabled: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08001E68: {&#x27;matched&#x27;: 1}</title>
+<g><title>saveSlotCheckIfEnabled: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stageTeardown: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08001EC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>sceneRestartCurrent: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetSaveSnapshot: {&#x27;matched&#x27;: 1}</title>
@@ -269,7 +269,7 @@
 <g><title>actorSetAnimState: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080030E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>curObjSetSpriteBit10: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08003110: {&#x27;matched&#x27;: 1}</title>
@@ -284,7 +284,7 @@
 <g><title>markRelocatedEntryFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080031C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>isRelocObjFlag10Clear: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setCmdByte: {&#x27;matched&#x27;: 1}</title>
@@ -293,10 +293,10 @@
 <g><title>actorClearHeld: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08003260: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08003280: {&#x27;matched&#x27;: 1}</title>
+<g><title>recordSetCoordAndValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorRepeatCountdownCb: {&#x27;matched&#x27;: 1}</title>
@@ -314,16 +314,16 @@
 <g><title>sub_08003394: {&#x27;attempt&#x27;: 1}</title>
 <rect x="200.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0800349C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetupPoolRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorAllocStateRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080034E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objAllocPoolRecord47: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08003504: {&#x27;matched&#x27;: 1}</title>
+<g><title>objAllocPoolRecord2F: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08003524: {&#x27;attempt&#x27;: 1}</title>
@@ -332,7 +332,7 @@
 <g><title>frameSystemsTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080035A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>serviceSeqAndSetFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080035BC: {&#x27;matched&#x27;: 1}</title>
@@ -344,7 +344,7 @@
 <g><title>gameMainLoop: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08003928: {&#x27;matched&#x27;: 1}</title>
+<g><title>initTableAndTimerChannel: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800394C: {&#x27;matched&#x27;: 1}</title>
@@ -380,19 +380,19 @@
 <g><title>sub_08003FAC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="420.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0800418C: {&#x27;matched&#x27;: 1}</title>
+<g><title>maybeRunSceneReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080041B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>objAllocPoolRecord55: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080041CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objAllocPoolRecord23: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objSpawnEntity: {&#x27;attempt&#x27;: 1}</title>
 <rect x="460.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08004310: {&#x27;attempt&#x27;: 1}</title>
+<g><title>createObjRecord: {&#x27;attempt&#x27;: 1}</title>
 <rect x="470.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>objDestroy: {&#x27;attempt&#x27;: 1}</title>
@@ -401,16 +401,16 @@
 <g><title>objUpdateAll: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080044DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetObjListAndInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080044F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>objApplyEntityKind: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08004514: {&#x27;matched&#x27;: 1}</title>
+<g><title>copySpawnParams: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08004534: {&#x27;matched&#x27;: 1}</title>
+<g><title>storeSpawnParams: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spriteCreateAt: {&#x27;matched&#x27;: 1}</title>
@@ -431,7 +431,7 @@
 <g><title>sub_080047FC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="590.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080048A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitFrames: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>waitFramesOrKeyPress: {&#x27;matched&#x27;: 1}</title>
@@ -443,7 +443,7 @@
 <g><title>waitSecondsOrKeyPress: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08004968: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitForKeyPress: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>keyPollInput: {&#x27;matched&#x27;: 1}</title>
@@ -482,7 +482,7 @@
 <g><title>sub_080053C4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="760.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080055AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objFlagsContainMask: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080055D4: {&#x27;matched&#x27;: 1}</title>
@@ -497,16 +497,16 @@
 <g><title>sub_08005654: {&#x27;attempt&#x27;: 1}</title>
 <rect x="810.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080056CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSelectCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080056F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorSetStageMask: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorHitRect: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08005760: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorAdvanceEase: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800578C: {&#x27;attempt&#x27;: 1}</title>
@@ -527,7 +527,7 @@
 <g><title>sub_080058C8: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080058CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objAllocRecordWithHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080058F4: {&#x27;attempt&#x27;: 1}</title>
@@ -596,16 +596,16 @@
 <g><title>objHandleMsg: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007168: {&#x27;matched&#x27;: 1}</title>
+<g><title>objGetFlag43C: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objFindMatchingSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007220: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorSyncPhaseAndRunHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007244: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartTrackedPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08007260: {&#x27;matched&#x27;: 1}</title>
@@ -617,10 +617,10 @@
 <g><title>tickFadeTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080072AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>fadeFinish: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080072C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitRelocFlagThenChain: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080072E0: {&#x27;matched&#x27;: 1}</title>
@@ -632,7 +632,7 @@
 <g><title>sub_08007334: {&#x27;attempt&#x27;: 1}</title>
 <rect x="460.000" y="180" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080073C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objBeginFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnTripleSprite: {&#x27;matched&#x27;: 1}</title>
@@ -647,16 +647,16 @@
 <g><title>sendAltStateCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007568: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartFadeTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080075D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>replaceCurrentObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080075EC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="540.000" y="180" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08007668: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartFadeTaskAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objStartEaseCallback: {&#x27;matched&#x27;: 1}</title>
@@ -671,16 +671,16 @@
 <g><title>enterPhase8: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080077B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>objBeginFadeStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080077CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartFadeTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objStartEaseCallbackB: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800783C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objTickTimerSetFlag4: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>maybeSpawnMarkerSprite: {&#x27;matched&#x27;: 1}</title>
@@ -695,25 +695,25 @@
 <g><title>sub_080078F8: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007910: {&#x27;matched&#x27;: 1}</title>
+<g><title>spriteFadeDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08007930: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007948: {&#x27;matched&#x27;: 1}</title>
+<g><title>objBeginFadeTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08007964: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800797C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartFadeTaskAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080079C8: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080079E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartFadeTaskAlt3: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08007A00: {&#x27;matched&#x27;: 1}</title>
@@ -725,7 +725,7 @@
 <g><title>decayCheckSettled: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007A7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetPostFadeSteps: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>onFadeDone: {&#x27;matched&#x27;: 1}</title>
@@ -761,7 +761,7 @@
 <g><title>sub_08007C70: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007C88: {&#x27;matched&#x27;: 1}</title>
+<g><title>spriteLoadRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08007CAC: {&#x27;attempt&#x27;: 1}</title>
@@ -773,10 +773,10 @@
 <g><title>actorCountStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007D54: {&#x27;matched&#x27;: 1}</title>
+<g><title>initBlockPool: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007D7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeBlockTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objInCameraWindow: {&#x27;matched&#x27;: 1}</title>
@@ -827,19 +827,19 @@
 <g><title>sub_08008CE0: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08008CF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initTableRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08008D1C: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08008D34: {&#x27;matched&#x27;: 1}</title>
+<g><title>romTableLookup: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08008D44: {&#x27;matched&#x27;: 1}</title>
+<g><title>objDestroyChildSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08008D68: {&#x27;matched&#x27;: 1}</title>
+<g><title>showDefaultHudPanel: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>bgAddPaletteBank: {&#x27;matched&#x27;: 1}</title>
@@ -851,7 +851,7 @@
 <g><title>objAllocAnimRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08008E98: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorAllocFacingRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorInitPoolRecord: {&#x27;matched&#x27;: 1}</title>
@@ -884,7 +884,7 @@
 <g><title>syncSpritePosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080094E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorUpdateFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnSpriteAt: {&#x27;attempt&#x27;: 1}</title>
@@ -923,7 +923,7 @@
 <g><title>objRunAltCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08009A24: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorArmStepTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorTickStepTimer: {&#x27;matched&#x27;: 1}</title>
@@ -941,7 +941,7 @@
 <g><title>sub_08009B20: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08009B34: {&#x27;matched&#x27;: 1}</title>
+<g><title>initMainSlotBuf: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objUpdate: {&#x27;matched&#x27;: 1}</title>
@@ -1007,7 +1007,7 @@
 <g><title>forEachItemHandle: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800A5C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseItemHandle: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gridInsertObj: {&#x27;matched&#x27;: 1}</title>
@@ -1052,7 +1052,7 @@
 <g><title>sub_0800B9D0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="260.000" y="200" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0800BD7C: {&#x27;attempt&#x27;: 1}</title>
+<g><title>objInitCallbackState: {&#x27;attempt&#x27;: 1}</title>
 <rect x="270.000" y="200" width="8.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>actorInitAnim: {&#x27;matched&#x27;: 1}</title>
@@ -1061,13 +1061,13 @@
 <g><title>actorEnterHoldState: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800BF74: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStopFacingStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorInstallCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800BFC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterSettleWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objSelectTaskChain: {&#x27;matched&#x27;: 1}</title>
@@ -1214,7 +1214,7 @@
 <g><title>actorResetToStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800DC6C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartAltCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>playerBlockNextAnim: {&#x27;matched&#x27;: 1}</title>
@@ -1223,16 +1223,16 @@
 <g><title>actorCheckHandOff: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800DD2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetTimedStateCallbacks: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800DD4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>bumpEventCountAndSetFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800DD68: {&#x27;attempt&#x27;: 1}</title>
 <rect x="60.000" y="210" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0800E244: {&#x27;matched&#x27;: 1}</title>
+<g><title>objAllocPoolRecord11: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800E25C: {&#x27;attempt&#x27;: 1}</title>
@@ -1280,10 +1280,10 @@
 <g><title>recInitPooled: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800EFA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorInitPoolRecordSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800EFC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objAllocSmallRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objAllocPoolRecord: {&#x27;matched&#x27;: 1}</title>
@@ -1310,7 +1310,7 @@
 <g><title>objSetDoneState: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800F19C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objCheckPickupContact: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800F1BC: {&#x27;matched&#x27;: 1}</title>
@@ -1319,13 +1319,13 @@
 <g><title>sub_0800F1C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800F1C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStopOnFlag58: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800F2B0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="370.000" y="210" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0800F498: {&#x27;matched&#x27;: 1}</title>
+<g><title>objResetMotionState: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objStateThreeCallback: {&#x27;matched&#x27;: 1}</title>
@@ -1388,7 +1388,7 @@
 <g><title>chooseWanderTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801093C: {&#x27;attempt&#x27;: 1}</title>
+<g><title>actorStartIdleStep: {&#x27;attempt&#x27;: 1}</title>
 <rect x="590.000" y="210" width="8.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>sub_080109D4: {&#x27;attempt&#x27;: 1}</title>
@@ -1445,10 +1445,10 @@
 <g><title>actorLinkedAnimGate: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011718: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetWanderCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011738: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorInitMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objStartAltAnim: {&#x27;matched&#x27;: 1}</title>
@@ -1475,13 +1475,13 @@
 <g><title>wanderFinishCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080118FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorResetAnimState: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorBeginWanderTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011974: {&#x27;matched&#x27;: 1}</title>
+<g><title>objLinkedAnimOrFallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objBeginInRangeState: {&#x27;matched&#x27;: 1}</title>
@@ -1499,7 +1499,7 @@
 <g><title>objInitWander: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011B30: {&#x27;matched&#x27;: 1}</title>
+<g><title>objLinkedStateAltTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objPickLinkedAnim: {&#x27;matched&#x27;: 1}</title>
@@ -1520,7 +1520,7 @@
 <g><title>actorIdleSwapCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011C78: {&#x27;matched&#x27;: 1}</title>
+<g><title>objBeginFallState: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objBeginRunState: {&#x27;matched&#x27;: 1}</title>
@@ -1544,7 +1544,7 @@
 <g><title>sub_080120F0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="300.000" y="220" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08012170: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartFlashState: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorStartFlash: {&#x27;matched&#x27;: 1}</title>
@@ -1556,13 +1556,13 @@
 <g><title>actorUpdateFlash: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080122A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objInitRecordState: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objBeginPhaseWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08012300: {&#x27;matched&#x27;: 1}</title>
+<g><title>objInitPhaseUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objBeginLongWait: {&#x27;matched&#x27;: 1}</title>
@@ -1571,7 +1571,7 @@
 <g><title>objBeginTimedPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08012380: {&#x27;matched&#x27;: 1}</title>
+<g><title>objInitPhaseUpdateB: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objLandWaitTick: {&#x27;matched&#x27;: 1}</title>
@@ -1673,10 +1673,10 @@
 <g><title>objSetPosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014954: {&#x27;matched&#x27;: 1}</title>
+<g><title>objBeginSlotUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014974: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetSpawnPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objStartAnimFromTable: {&#x27;matched&#x27;: 1}</title>
@@ -1691,13 +1691,13 @@
 <g><title>objFinishTimedAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014B08: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartTimedAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorStartAnimByOrder: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014B74: {&#x27;matched&#x27;: 1}</title>
+<g><title>objTimedAnimAltTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objUpdateNotifyActor: {&#x27;matched&#x27;: 1}</title>
@@ -1733,19 +1733,19 @@
 <g><title>actorBeginTrackState: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014FAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objResetAnimAndWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014FD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objArmDecisionStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08014FF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterDecisionStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015010: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterRecordWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015030: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStepOnAnimDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorStartAnimWait: {&#x27;matched&#x27;: 1}</title>
@@ -1772,7 +1772,7 @@
 <g><title>actorPhase1Start: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080152E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>objTryStartPhase3: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08015304: {&#x27;matched&#x27;: 1}</title>
@@ -1781,7 +1781,7 @@
 <g><title>sub_08015308: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801530C: {&#x27;matched&#x27;: 1}</title>
+<g><title>sceneStartIfEnabled: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objInitHandlers: {&#x27;matched&#x27;: 1}</title>
@@ -1790,7 +1790,7 @@
 <g><title>recordInputFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015440: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocZeroedBlock16: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801546C: {&#x27;matched&#x27;: 1}</title>
@@ -1805,10 +1805,10 @@
 <g><title>sub_080154F4: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015500: {&#x27;matched&#x27;: 1}</title>
+<g><title>objInitWorkBuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08015524: {&#x27;matched&#x27;: 1}</title>
+<g><title>recordAppendEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08015540: {&#x27;open&#x27;: 1}</title>
@@ -1913,7 +1913,7 @@
 <g><title>actorSetupWanderDefaults: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080164EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objBeginWanderHandoff: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objTimedFlagUpdate: {&#x27;matched&#x27;: 1}</title>
@@ -1979,7 +1979,7 @@
 <g><title>actorStartAltSpawn: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08016A3C: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartAltState: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08016A64: {&#x27;attempt&#x27;: 1}</title>
@@ -2048,8 +2048,8 @@
 <g><title>objCheckAgainstLinked: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080170F0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="390.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>objAttachLinkedChild: {&#x27;matched&#x27;: 1}</title>
+<rect x="390.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objUpdateLinkedChild: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -2060,16 +2060,16 @@
 <g><title>sub_080172F0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="420.000" y="240" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080173A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartWaitState: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080173CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartShortWaitState: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080173F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterAnimStep6: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017414: {&#x27;matched&#x27;: 1}</title>
+<g><title>objArmCallbackIfFlag8: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objEnterWaitState: {&#x27;matched&#x27;: 1}</title>
@@ -2084,22 +2084,22 @@
 <g><title>objStartTimedWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017530: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterShortWaitIfIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017554: {&#x27;matched&#x27;: 1}</title>
+<g><title>objAttachChildIfFlag8: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorBeginHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080175C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>objBeginHitIfFlag8: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080175DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterRecordWaitB: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080175FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterAnimStep9: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorFlipOnAnimEnd: {&#x27;matched&#x27;: 1}</title>
@@ -2108,7 +2108,7 @@
 <g><title>actorAnimCountdownTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017698: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorCheckRecordFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorBeginCountdown: {&#x27;matched&#x27;: 1}</title>
@@ -2120,19 +2120,19 @@
 <g><title>actorResetAnimRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017744: {&#x27;matched&#x27;: 1}</title>
+<g><title>objArmTrackWaitIfFlag8: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801775C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterTrackWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorTrackWaitCb: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080177E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterRecordWaitC: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017808: {&#x27;matched&#x27;: 1}</title>
+<g><title>objMarkAnimDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08017828: {&#x27;attempt&#x27;: 1}</title>
@@ -2171,10 +2171,10 @@
 <g><title>sub_080179AC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="790.000" y="240" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08017A8C: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorBeginTargetCheck: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017AA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartEffectWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorCheckEffectFlag: {&#x27;matched&#x27;: 1}</title>
@@ -2183,7 +2183,7 @@
 <g><title>objChooseSendState: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017B5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorCheckTargetFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objEnterSendState: {&#x27;matched&#x27;: 1}</title>
@@ -2255,13 +2255,13 @@
 <g><title>actorUpdateFacing: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018290: {&#x27;matched&#x27;: 1}</title>
+<g><title>objCopyRecordFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080182B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorCopyInvertedFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080182DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorUpdateOrderFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08018304: {&#x27;matched&#x27;: 1}</title>
@@ -2276,7 +2276,7 @@
 <g><title>actorUpdateTimers: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080183EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorShiftPosAndFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objStartMoveBy: {&#x27;matched&#x27;: 1}</title>
@@ -2303,46 +2303,46 @@
 <g><title>actorResetSubRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080186D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>objArmSpawnStateIfZero: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080186E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartSpawnState: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorFaceAndSpawnChild: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018764: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartFacingStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorStepFacingTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080187C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>objResetAnimTo4: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080187EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objNoopCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080187F0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="510.000" y="250" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08018854: {&#x27;matched&#x27;: 1}</title>
+<g><title>objWaitRecordDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorBeginResetPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080188C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartPhaseIfFlagged: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080188EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objTickDelayThenDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018904: {&#x27;matched&#x27;: 1}</title>
+<g><title>objSetDoneStateCopy: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018918: {&#x27;matched&#x27;: 1}</title>
+<g><title>objStartFadeIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objFadeInCb: {&#x27;matched&#x27;: 1}</title>
@@ -2393,7 +2393,7 @@
 <g><title>spawnNumberDigits: {&#x27;attempt&#x27;: 1}</title>
 <rect x="730.000" y="250" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08018CA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>addPendingNumber: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>flushPendingNumber: {&#x27;matched&#x27;: 1}</title>
@@ -2402,7 +2402,7 @@
 <g><title>sub_08018CF0: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018CFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorInitDelayRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorDelayTick: {&#x27;matched&#x27;: 1}</title>
@@ -2417,13 +2417,13 @@
 <g><title>vcountIrqSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018EB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>seqStopIfActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08018ED0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="30.000" y="260" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08018F1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>seqServiceIfActive: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08018F38: {&#x27;matched&#x27;: 1}</title>
@@ -2432,7 +2432,7 @@
 <g><title>counterStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018F84: {&#x27;matched&#x27;: 1}</title>
+<g><title>seqSetCueId: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objTryAllocSlot: {&#x27;matched&#x27;: 1}</title>
@@ -2444,10 +2444,10 @@
 <g><title>sub_08019014: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08019028: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorClearFlagSetCurrent: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08019050: {&#x27;matched&#x27;: 1}</title>
+<g><title>objUpdateFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801907C: {&#x27;matched&#x27;: 1}</title>
@@ -2456,7 +2456,7 @@
 <g><title>sub_08019090: {&#x27;attempt&#x27;: 1}</title>
 <rect x="140.000" y="260" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08019154: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocZeroedBlock108: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08019180: {&#x27;matched&#x27;: 1}</title>
@@ -2477,7 +2477,7 @@
 <g><title>objAllocStateRecordMid: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080192AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objMarkAnimDoneAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objEnterHeldState: {&#x27;matched&#x27;: 1}</title>
@@ -2531,7 +2531,7 @@
 <g><title>actorTimedWaitFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08019A28: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterAnimHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorJumpCooldownCb: {&#x27;matched&#x27;: 1}</title>
@@ -2612,73 +2612,73 @@
 <g><title>actorWaitInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A724: {&#x27;matched&#x27;: 1}</title>
+<g><title>objResetAnimAndWaitCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A750: {&#x27;matched&#x27;: 1}</title>
+<g><title>objWaitCountdownTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_0801A768: {&#x27;open&#x27;: 1}</title>
 <rect x="690.000" y="260" width="8.000" height="8" fill="#64748b"/>
 </g>
-<g><title>sub_0801A79C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterAnimStep14: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A7BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorFlipFacingRecordFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objBeginRandomPick: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A810: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorWaitAnimCountdownFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objPickRandomCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A870: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterAnimStep3: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A890: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterFollowUpPick: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorPickRandomFollowUp: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A8F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorBeginCountdownFlagWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A914: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStartWaitAnimState: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorUpdateFacingIfFlaggedAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A988: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorCheckHoldFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A9A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorInitWaitRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A9C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorCheckAnimFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A9DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterAnimStep17: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A9FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorWaitAnimFlagAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorWaitForTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801AA44: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorWaitTimeout: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801AA68: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorBeginRecordFlagWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801AA88: {&#x27;matched&#x27;: 1}</title>
+<g><title>objArmWaitStubIfFlag8: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorStartStateSeven: {&#x27;matched&#x27;: 1}</title>
@@ -2747,7 +2747,7 @@
 <g><title>resetSceneState: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801BA74: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitStartCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801BAA0: {&#x27;matched&#x27;: 1}</title>
@@ -2975,7 +2975,7 @@
 <g><title>sub_0801CFE0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="270.000" y="280" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0801D044: {&#x27;matched&#x27;: 1}</title>
+<g><title>spriteTableRelease: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801D068: {&#x27;attempt&#x27;: 1}</title>
@@ -3293,13 +3293,13 @@
 <g><title>memZeroFast: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801E700: {&#x27;matched&#x27;: 1}</title>
+<g><title>findThresholdIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801E720: {&#x27;attempt&#x27;: 1}</title>
 <rect x="550.000" y="290" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0801E95C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initObjRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801E984: {&#x27;attempt&#x27;: 1}</title>
@@ -3335,13 +3335,13 @@
 <g><title>sub_0801F80C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="670.000" y="290" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0801F85C: {&#x27;matched&#x27;: 1}</title>
+<g><title>objInitMotionDefaults: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801F888: {&#x27;matched&#x27;: 1}</title>
+<g><title>objZeroMotionFieldsThenInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801F8A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>objInitMotionState: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801F8C4: {&#x27;matched&#x27;: 1}</title>
@@ -3374,7 +3374,7 @@
 <g><title>sub_08020234: {&#x27;attempt&#x27;: 1}</title>
 <rect x="800.000" y="290" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0802030C: {&#x27;matched&#x27;: 1}</title>
+<g><title>envEvaluate: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>trackUpdateVibrato: {&#x27;matched&#x27;: 1}</title>

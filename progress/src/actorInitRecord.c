@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08003280(void *, s32, M2C_UNK *);       /* extern */
+M2C_UNK recordSetCoordAndValue(void *, s32, M2C_UNK *);       /* extern */
 s32 poolAllocRecord(s32, s32);                         /* extern */
 extern M2C_UNK actorMarkFlag4;
 
 /**
  * Sets up a new actor's record: allocates a 0x25-byte record from the pool at 0x03004B20 into +0x18,
- * sets its +0x24 callback to actorMarkFlag4 through sub_08003280 with x = 0x168, and installs the
+ * sets its +0x24 callback to actorMarkFlag4 through recordSetCoordAndValue with x = 0x168, and installs the
  * 0x08002029 routine as the actor's +0x20 callback.
  */
 void actorInitRecord(void *actor) {
     M2C_FIELD(actor, s32 *, 0x18) = poolAllocRecord(0x25, 0x03004B20);
-    sub_08003280(actor, 0x168, &actorMarkFlag4);
+    recordSetCoordAndValue(actor, 0x168, &actorMarkFlag4);
     M2C_FIELD(actor, s32 *, 0x20) = 0x08002029;
 }

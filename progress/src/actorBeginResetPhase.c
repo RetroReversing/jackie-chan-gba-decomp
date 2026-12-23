@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0801812C();                             /* extern */
-extern M2C_UNK sub_080188C0;
+extern M2C_UNK actorStartPhaseIfFlagged;
 
 typedef struct {
     u8 m0;
@@ -38,7 +38,7 @@ typedef struct {
 /**
  * Starts the reset phase for an actor. It sets the global mode byte at 0x03003C80 to 3, runs the reset
  * pass sub_0801812C, sets flag 0x08 on the actor, puts its sprite into anim 6, and installs
- * sub_080188C0 as the next callback. That callback moves the mode to 1 once the sprite's flag 0x08 is
+ * actorStartPhaseIfFlagged as the next callback. That callback moves the mode to 1 once the sprite's flag 0x08 is
  * set.
  */
 void actorBeginResetPhase(void *actor) {
@@ -55,5 +55,5 @@ void actorBeginResetPhase(void *actor) {
     (((Rec_sub_0801887C_temp_r1 *) sprite)->m9) = 0;
     (((Rec_sub_0801887C_temp_r1 *) sprite)->mB) = 0;
     (((Rec_sub_0801887C_temp_r1 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_0801887C_temp_r1 *) sprite)->mC));
-    (((Rec_sub_0801887C_arg0 *) actor)->m20) = &sub_080188C0;
+    (((Rec_sub_0801887C_arg0 *) actor)->m20) = &actorStartPhaseIfFlagged;
 }

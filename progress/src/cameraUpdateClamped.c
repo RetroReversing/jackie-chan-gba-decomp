@@ -1,6 +1,6 @@
 typedef struct Pos { u8 pad[0xD]; u8 xlo; u16 xhi; u8 pad10; u8 ylo; u16 yhi; } Pos;
 typedef struct Obj { u8 pad[0x18]; Pos *pos; u8 pad1C[0x10]; s32 left; s32 right; } Obj;
-Obj *sub_08000A8C(void);
+Obj *getRelocatedEntry(void);
 void sub_08000AA8(s32, s32, s32);
 void clampPosToBounds(s32 *, s32 *);
 extern u32 gRelocBase;
@@ -31,7 +31,7 @@ void cameraUpdateClamped(void) {
     get_pos(boundsObj, &boundsX, &boundsY, &origin);
     minX = boundsX - (boundsObj->left << 8);
     maxX = boundsX + (boundsObj->right << 8);
-    get_pos(sub_08000A8C(), &targetX, &targetY, &origin);
+    get_pos(getRelocatedEntry(), &targetX, &targetY, &origin);
     if (targetX < minX) targetX = minX;
     if (targetX > maxX) targetX = maxX;
     clampPosToBounds(&targetX, &targetY);

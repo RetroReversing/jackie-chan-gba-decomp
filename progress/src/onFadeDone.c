@@ -17,23 +17,23 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setCmdByte(s32);                          /* extern */
-extern M2C_UNK sub_080072AC;
-extern M2C_UNK sub_080072C4;
-extern M2C_UNK sub_08007A7C;
+extern M2C_UNK fadeFinish;
+extern M2C_UNK waitRelocFlagThenChain;
+extern M2C_UNK objSetPostFadeSteps;
 
 /**
  * Done hook for a fade transition, called when the fade timer ends. If sDecayMode is 2 or lower, it
- * installs sub_08007A7C as the next step and clears bit 0 of the object's flags at +0x43C. Otherwise
+ * installs objSetPostFadeSteps as the next step and clears bit 0 of the object's flags at +0x43C. Otherwise
  * it calls setCmdByte(0x24) and installs the next two callbacks.
  */
 void onFadeDone(void *obj) {
     if ((u32) *(u8 *)0x03000B50 <= 2U) {
-        M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_08007A7C;
+        M2C_FIELD(obj, M2C_UNK **, 0x20) = &objSetPostFadeSteps;
         do { do {
   int flags; flags = -2 & M2C_FIELD(obj, u8 *, 0x43C); M2C_FIELD(obj, u8 *, 0x43C) = (u8) flags; } while (0); } while (0);
         return;
     }
     setCmdByte(0x24);
-    M2C_FIELD(obj, M2C_UNK **, 0x24) = &sub_080072AC;
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_080072C4;
+    M2C_FIELD(obj, M2C_UNK **, 0x24) = &fadeFinish;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &waitRelocFlagThenChain;
 }

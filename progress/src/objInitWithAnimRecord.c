@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-M2C_UNK sub_0801BA74(s32);                          /* extern */
+M2C_UNK waitStartCountdown(s32);                          /* extern */
 void *poolAllocRecord(s32, s32);                       /* extern */
 extern M2C_UNK objInitHeldState;
 
 /**
  * Sets up an object with a new animation record of type 0x6B from poolAllocRecord. It clears the record's
  * state, zeros the values at +0x6C and +0x70, sets +0x68 to 0x200, sets flag bits in the object's byte
- * at +0x2B, installs objInitHeldState as the callback, and then allocates a slot and calls sub_0801BA74
+ * at +0x2B, installs objInitHeldState as the callback, and then allocates a slot and calls waitStartCountdown
  * (0x46).
  */
 void objInitWithAnimRecord(void *objArg) {
@@ -50,5 +50,5 @@ void objInitWithAnimRecord(void *objArg) {
     ((struct { u8 lo_:1; u8 f_:1; u8 hi_:6; } *) &*flagsPtr)->f_ = 0;
     M2C_FIELD(obj, M2C_UNK **, 0x20) = &objInitHeldState;
     objTryAllocSlot(0x3D);
-    sub_0801BA74(0x46);
+    waitStartCountdown(0x46);
 }

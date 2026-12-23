@@ -1,7 +1,7 @@
 typedef struct { u8 pad[0xD]; u8 xf; u16 x; u8 pad10; u8 yf; u16 y; } Spr;
 typedef struct { u8 pad[0x18]; Spr *spr; } Obj;
 typedef struct { s32 x; s32 y; } Pos;
-Obj *sub_08000A8C(void);
+Obj *getRelocatedEntry(void);
 void clampPosToBounds(s32 *, s32 *);
 void sub_08000AA8(s32, s32, s32);
 s32 objFindMatchingSlot(u16 *, s32, s32);
@@ -33,7 +33,7 @@ static inline void get_pos(Obj *obj, s32 *x, s32 *y) {
  * sub_08007CAC.
  */
 void updateTrackedObjPos(void) {
-    Obj *obj = sub_08000A8C();
+    Obj *obj = getRelocatedEntry();
     Pos p;
     u16 *h;
 

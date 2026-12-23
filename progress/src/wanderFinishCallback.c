@@ -19,8 +19,12 @@ extern f32 m2c_fbits;
 s32 objPickLinkedAnim(void *, M2C_UNK *);                /* extern */
 extern M2C_UNK sub_0800FDFC;
 
-void wanderFinishCallback(void *arg0) {
-    if (objPickLinkedAnim(arg0, &sub_0800FDFC) == 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800FDFC;
+/**
+ * Runs when a wander animation finishes. It tries to start a linked animation via objPickLinkedAnim;
+ * if none starts, it makes sub_0800FDFC (the wander decision step) the object's next step at +0x20.
+ */
+void wanderFinishCallback(void *obj) {
+    if (objPickLinkedAnim(obj, &sub_0800FDFC) == 0) {
+        M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_0800FDFC;
     }
 }

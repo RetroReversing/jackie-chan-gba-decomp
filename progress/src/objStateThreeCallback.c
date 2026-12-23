@@ -18,9 +18,14 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK sub_0800F2B0;
 
-void objStateThreeCallback(void *arg0, void *arg1) {
-    if (M2C_FIELD(arg1, u8 *, 1) == 3) {
-        M2C_FIELD(arg0, u8 *, 0x28) = (u8) (0x7F & M2C_FIELD(arg0, u8 *, 0x28));
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800F2B0;
+/**
+ * State callback installed in the object's +0x34 slot by objInitPoolRecord. When the context's byte at
+ * +1 is 3, it clears flag 0x80 in the object's flags at +0x28 and makes sub_0800F2B0 the object's
+ * per-frame step at +0x20.
+ */
+void objStateThreeCallback(void *obj, void *ctx) {
+    if (M2C_FIELD(ctx, u8 *, 1) == 3) {
+        M2C_FIELD(obj, u8 *, 0x28) = (u8) (0x7F & M2C_FIELD(obj, u8 *, 0x28));
+        M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_0800F2B0;
     }
 }

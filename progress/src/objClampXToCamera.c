@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08000B5C(s32 *, M2C_UNK *);             /* extern */
+M2C_UNK getCameraPos(s32 *, M2C_UNK *);             /* extern */
 
 /**
- * Clamps an object's X position (+0x5C) into a window around the camera X from sub_08000B5C. The
+ * Clamps an object's X position (+0x5C) into a window around the camera X from getCameraPos. The
  * window runs from camera X + 0x2000 to camera X + 0xD000, and it is called every frame from
  * objUpdate.
  */
@@ -32,7 +32,7 @@ void objClampXToCamera(void *arg0) {
     s32 temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x5C);
-    sub_08000B5C(&sp0, &sp4);
+    getCameraPos(&sp0, &sp4);
     if (temp_r4 < (s32) (sp0 + 0x2000)) {
         s32 temp;
         temp = (s32) (M2C_FIELD(arg0, s32 *, 0x5C) + (sp0 - (named_sum = temp_r4 + 0xFFFFE000)));

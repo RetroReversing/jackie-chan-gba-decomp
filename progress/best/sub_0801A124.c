@@ -22,7 +22,7 @@ s32 waitSecondsOrKeyPress(s32);                          /* extern */
 s32 bgAddPaletteBank(s32, s32);                     /* extern */
 s32 sub_08018ED0(s32);                          /* extern */
 s32 counterStart(s32, s32);                     /* extern */
-s32 sub_08018F84(s32);                          /* extern */
+s32 seqSetCueId(s32);                          /* extern */
 s32 sub_0801CCD6(s32);                      /* extern */
 
 struct FixedRec_03004AE0 { u8 m0; u8 pad1[0x1]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u16 m8; u8 padA[0x2]; u16 mC; s16 mE; s16 m10; u8 pad12[0x2]; s32 m14; u8 pad18[0x4]; s32 m1C; u8 pad20[0xC]; s32 m2C; };
@@ -68,7 +68,7 @@ void sub_0801A124(void) {
     (*(s16 *)((s8 *)((void *)0x04000010 + 2) + 2)) = 0;
     (*(s16 *)((s8 *)(((void *)0x04000010 + 2) + 2) + 2)) = 0;
     if (*(s32 *)0x03003E60 != 0) {
-        sub_08018F84(0xFF);
+        seqSetCueId(0xFF);
         sub_08018ED0(0x083778F8);
     }
     var_r2 = 0;

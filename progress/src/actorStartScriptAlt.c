@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 s32 sub_0800CF04(void *);                       /* extern */
 s32 objTryAllocSlot(s32);                          /* extern */
 s32 memFill(s32, s32, s32);                /* extern */
-extern s32 sub_0800BD7C;
+extern s32 objInitCallbackState;
 
 /**
  * Starts a short scripted sequence on an actor. It zeroes the actor's three velocity fields, clears
- * the script cursor record at 0x03005240 and sets its length, duration and step callback (sub_0800BD7C),
+ * the script cursor record at 0x03005240 and sets its length, duration and step callback (objInitCallbackState),
  * then publishes the record in scriptCursor and calls objTryAllocSlot(0x28) and sub_0800CF04.
  */
 void actorStartScriptAlt(void *actor) {
@@ -39,7 +39,7 @@ void actorStartScriptAlt(void *actor) {
     cursor->flags = 0;
     cursor->duration = 0xC;
     cursor->count = 0;
-    cursor->step = (void *)&sub_0800BD7C;
+    cursor->step = (void *)&objInitCallbackState;
     *(ScriptCursor **)0x0300531C = cursor;
     objTryAllocSlot(0x28);
     sub_0800CF04(actor);

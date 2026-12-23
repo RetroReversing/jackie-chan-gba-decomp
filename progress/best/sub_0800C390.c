@@ -21,7 +21,7 @@ M2C_UNK setEaseTarget(u8);                           /* extern */
 M2C_UNK setEntryStepLevel(u8);                           /* extern */
 M2C_UNK updateObjZone(void *);                       /* extern */
 M2C_UNK actorBeginEase(void *);                       /* extern */
-M2C_UNK sub_0800BFC4(void *);                       /* extern */
+M2C_UNK objEnterSettleWait(void *);                       /* extern */
 s32 sub_0800E5B4();                                 /* extern */
 M2C_UNK sub_0801CBDA();                             /* extern */
 
@@ -75,7 +75,7 @@ do {
             M2C_FIELD(arg0, s32 *, 0x84) = 0;
             M2C_FIELD(temp_r1, u8 *, 0x54) = (u8) (1 | M2C_FIELD(temp_r1, u8 *, 0x54));
             M2C_FIELD(arg0, u16 *, 0xE6) = (u16) *(u16 *)0x0802267C;
-            sub_0800BFC4(arg0);
+            objEnterSettleWait(arg0);
         }
     }
 }

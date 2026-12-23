@@ -4,9 +4,9 @@ extern u32 gRelocBase;
 extern u16 *gSideSpriteLeft;
 extern u16 *gSideSpriteRight;
 u16 *spawnSpriteAt(s32, u16, u16, u16);
-void sub_0800BF74(void *);
+void actorStopFacingStep(void *);
 void setCmdByte(s8);
-void sub_080072C4(void *);
+void waitRelocFlagThenChain(void *);
 void actorDestroySideSprites(void *);
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -29,8 +29,8 @@ void sub_08007334(Obj *self) {
     gSideSpriteLeft = spawnSpriteAt(0x48, x - 0x28, y, z);
     x += 0x28;
     gSideSpriteRight = spawnSpriteAt(0x44, x, y, z);
-    sub_0800BF74(o);
+    actorStopFacingStep(o);
     setCmdByte(0);
     self->m24 = (void (*)(Obj *))actorDestroySideSprites;
-    self->m20 = (void (*)(Obj *))sub_080072C4;
+    self->m20 = (void (*)(Obj *))waitRelocFlagThenChain;
 }

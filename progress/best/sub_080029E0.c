@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080030E8();                             /* extern */
+M2C_UNK curObjSetSpriteBit10();                             /* extern */
 u16 *spriteCreateAt(s32, s32, s32);                   /* extern */
 
 typedef struct {
@@ -82,5 +82,5 @@ void sub_080029E0(void) {
     var_r0_2_ = resolve_entry((u16 **)&(*(u16 **)0x03000A5C), (u32 *)&gRelocBase);
     temp_r1_2 = (((Rec_sub_080029E0_var_r0_3 *) var_r0_2_)->m18);
     (((Rec_sub_080029E0_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0x10 | (((Rec_sub_080029E0_temp_r1_2 *) temp_r1_2)->mC));
-    sub_080030E8();
+    curObjSetSpriteBit10();
 }

@@ -12,7 +12,7 @@ void actorUpdateFacing(Obj *, Other *);
 void actorWaitForTimer(Obj *);
 extern u16 *curActorPtr;
 extern u32 gRelocBase;
-extern u8 D_03003C80;
+extern u8 gPhaseStarted;
 
 static inline void set_anim(Spr *s, u8 v) {
     s->m8 = v;
@@ -48,7 +48,7 @@ void actorBeginWait(Obj *actor) {
     actor->b7 = 0;
     me->m122 = 0x1E;
     if (actor->m2C == 0) {
-        { u8 v = 3; D_03003C80 = v; }
+        { u8 v = 3; gPhaseStarted = v; }
         sub_0801812C();
     }
     actor->m6C = 0x200;

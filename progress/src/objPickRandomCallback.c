@@ -19,20 +19,20 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-extern M2C_UNK sub_0801A870;
-extern M2C_UNK sub_0801A890;
+extern M2C_UNK objEnterAnimStep3;
+extern M2C_UNK objEnterFollowUpPick;
 
 /**
  * Once the object's sprite done bit (0x08) is set, picks the object's next
- * callback at random: sub_0801A870 one time in three, sub_0801A890 otherwise.
+ * callback at random: objEnterAnimStep3 one time in three, objEnterFollowUpPick otherwise.
  */
 void objPickRandomCallback(void *obj) {
     void *__repair_hdr_arg0 = obj;
     if (8 & M2C_FIELD(M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
         if (randModulo(randNext(), 3) != 0) {
-            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0801A890;
+            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &objEnterFollowUpPick;
             return;
         }
-        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0801A870;
+        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &objEnterAnimStep3;
     }
 }

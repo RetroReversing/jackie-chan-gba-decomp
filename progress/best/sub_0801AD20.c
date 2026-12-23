@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objUpdateAll();                             /* extern */
-M2C_UNK sub_080048A4(s32);                          /* extern */
+M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
 extern s8 gRelocBase;
@@ -69,7 +69,7 @@ __repair_literal = 0U;
         } while (var_r2_2 < (u32) (*__base_D_03003150));
       (*(&D_03003150)) = 0;
     }
-    sub_080048A4(1);
+    waitFrames(1);
     objUpdateAll();
     sub_0801BE90(0x03003160, 0x03003E30);
 }

@@ -5,7 +5,7 @@ typedef struct {
 
 s32 actorCompareTarget(Obj *, u16 *, s32, s32, s32, s32);
 void sub_08017228(void);
-void sub_080177E8(void);
+void objEnterRecordWaitC(void);
 extern u32 gRelocBase;
 extern u8 gTrackWaitTimer;
 extern u16 *curActorPtr;
@@ -37,7 +37,7 @@ void actorTrackWaitCb(Obj *actor) {
     if (gTrackWaitTimer != 0) {
         gTrackWaitTimer--;
     } else {
-        self->cb = sub_080177E8;
+        self->cb = objEnterRecordWaitC;
     }
     actor = 0;
 }

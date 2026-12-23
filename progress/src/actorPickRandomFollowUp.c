@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-extern M2C_UNK sub_0801A8F4;
-extern M2C_UNK sub_0801A914;
+extern M2C_UNK actorBeginCountdownFlagWait;
+extern M2C_UNK actorStartWaitAnimState;
 
 /**
  * Per-frame step that runs once the actor's 0x08 sprite flag is set. It picks at random (two chances
- * in three for the first state) between two follow-up states, sub_0801A914 and sub_0801A8F4, and
+ * in three for the first state) between two follow-up states, actorStartWaitAnimState and actorBeginCountdownFlagWait, and
  * installs that state's callback.
  */
 void actorPickRandomFollowUp(void *actor) {
     void *__repair_hdr_arg0 = actor;
     if (8 & M2C_FIELD(M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
         if (randModulo(randNext(), 3) != 0) {
-            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0801A914;
+            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorStartWaitAnimState;
             return;
         }
-        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0801A8F4;
+        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorBeginCountdownFlagWait;
     }
 }

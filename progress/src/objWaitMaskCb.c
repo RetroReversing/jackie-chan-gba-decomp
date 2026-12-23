@@ -38,7 +38,7 @@ typedef struct {
 
 /**
  * Per-frame callback for an object that waits on its mask at 0x122. While the mask has bit 2 set, it
- * sets the sprite flag 0x10 and returns. When the mask is zero, it marks the global D_03003C80, runs a
+ * sets the sprite flag 0x10 and returns. When the mask is zero, it marks the global gPhaseStarted, runs a
  * sequence-stage-dependent setup, and moves the object to its done state. Otherwise it clears the
  * sprite flag 0x10.
  */

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08017698;
+extern M2C_UNK actorCheckRecordFlag;
 extern M2C_UNK actorBeginCountdown;
 
 typedef struct {
@@ -43,7 +43,7 @@ typedef struct {
 /**
  * Per-frame tick. When the flag at 0x2C is clear it just installs actorBeginCountdown. When it is set, it
  * counts the timer at 0x48 down (or sets flag bit 2 at 0x29 when the timer is zero), plays anim 1 and
- * installs sub_08017698.
+ * installs actorCheckRecordFlag.
  */
 void actorAnimCountdownTick(void *actor) {
     s32 anim;
@@ -66,7 +66,7 @@ void actorAnimCountdownTick(void *actor) {
         (((Rec_sub_0801764C_temp_r1 *) sprite)->m9) = 0;
         (((Rec_sub_0801764C_temp_r1 *) sprite)->mB) = 0;
         (((Rec_sub_0801764C_temp_r1 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_0801764C_temp_r1 *) sprite)->mC));
-        nextCallback = &sub_08017698;
+        nextCallback = &actorCheckRecordFlag;
     }
     (((Rec_sub_0801764C_arg0 *) actor)->m20) = nextCallback;
 }

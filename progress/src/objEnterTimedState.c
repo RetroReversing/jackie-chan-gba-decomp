@@ -28,12 +28,12 @@ typedef struct {
     s32 mE0;
 } Obj;
 
-void sub_0800DD2C(void);
+void objSetTimedStateCallbacks(void);
 
 /**
  * Puts an object into a timed state. It clears its +0xE0 counter, sets flag bit 0, resets the
  * sub-struct animation fields to state 0x3C, and loads the initial values for +0x68 and +0x6C from ROM
- * at 0x08022680 and 0x08022682. It toggles flag bit 3, sets flag bit 4, and installs sub_0800DD2C as
+ * at 0x08022680 and 0x08022682. It toggles flag bit 3, sets flag bit 4, and installs objSetTimedStateCallbacks as
  * the callback.
  */
 void objEnterTimedState(Obj *arg0) {
@@ -63,5 +63,5 @@ void objEnterTimedState(Obj *arg0) {
     }
     obj->f.b4 = 1;
     obj->m6C = *(u16 *)0x08022682;
-    arg0->m20 = sub_0800DD2C;
+    arg0->m20 = objSetTimedStateCallbacks;
 }

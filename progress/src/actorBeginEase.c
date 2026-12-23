@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK actorSetEaseValue(void *, s32);                  /* extern */
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objInitCallbackState;
 
 /**
  * Starts an ease on an actor. It sets the ease target to 100, clears bit 3 of the actor's flags at
- * +0x28 and bit 0 of its pool record, then installs sub_0800BD7C as the next callback. The callee's
+ * +0x28 and bit 0 of its pool record, then installs objInitCallbackState as the next callback. The callee's
  * own name is not yet known.
  */
 void actorBeginEase(void *actor) {
@@ -37,5 +37,5 @@ void actorBeginEase(void *actor) {
     }
     while (0);
     M2C_FIELD(rec, u8 *, 0xC) = (u8) (0xFE & M2C_FIELD(rec, u8 *, 0xC));
-    M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_0800BD7C;
+    M2C_FIELD(actor, M2C_UNK **, 0x20) = &objInitCallbackState;
 }

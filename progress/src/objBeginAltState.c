@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08020D3C();                             /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objInitCallbackState;
 
 /**
  * Resets an object when it enters its alternate state: clears its three motion values, sets the sprite
@@ -36,7 +36,7 @@ void objBeginAltState(void *obj) {
     M2C_FIELD(sprite, s8 *, 9) = 0;
     M2C_FIELD(sprite, s8 *, 0xB) = 0;
     M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sprite, u8 *, 0xC));
-    M2C_FIELD(obj, M2C_UNK **, 0x24) = &sub_0800BD7C;
+    M2C_FIELD(obj, M2C_UNK **, 0x24) = &objInitCallbackState;
     M2C_FIELD(obj, M2C_UNK **, 0x20) = &objRunAltCallback;
     sub_08020D3C();
 }

@@ -16,18 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void actorTickStepTimer(void *arg0) {
-    s32 var_r0;
-    void *base = arg0;
+/**
+ * Counts down the actor's step timer (field 0x50). When it reaches zero, the actor
+ * moves to the next step in field 0x94 if one is set; otherwise, if bit 0 of field
+ * 0x58 is set, it switches to the alternate callback in field 0x24.
+ */
+void actorTickStepTimer(void *actor) {
+    s32 nextStep;
+    void *base = actor;
 
-    if (--M2C_FIELD(arg0, s32 *, 0x50) == 0) {
-        var_r0 = M2C_FIELD(arg0, s32 *, 0x94);
-        if (var_r0 != 0) {
-            M2C_FIELD(arg0, s32 *, 0x20) = var_r0;
+    if (--M2C_FIELD(actor, s32 *, 0x50) == 0) {
+        nextStep = M2C_FIELD(actor, s32 *, 0x94);
+        if (nextStep != 0) {
+            M2C_FIELD(actor, s32 *, 0x20) = nextStep;
             return;
         }
     }
     if (M2C_FIELD(base, s32 *, 0x58) & 1) {
-        M2C_FIELD(arg0, s32 *, 0x20) = M2C_FIELD(arg0, s32 *, 0x24);
+        M2C_FIELD(actor, s32 *, 0x20) = M2C_FIELD(actor, s32 *, 0x24);
     }
 }

@@ -19,11 +19,16 @@ extern f32 m2c_fbits;
 s32 actorStartAnimByOrder(void *, M2C_UNK *);                /* extern */
 extern M2C_UNK sub_08012F88;
 
-void objFinishTimedAnim(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    if (actorStartAnimByOrder(arg0, &sub_08012F88) == 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08012F88;
+/**
+ * Finishes a timed animation on an object by clearing its three timer fields at 0x68, 0x6C and 0x70.
+ * It then starts the anim with sub_08012F88 as the follow-up callback, and if no anim starts it
+ * installs sub_08012F88 as the object's per-frame callback at 0x20.
+ */
+void objFinishTimedAnim(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x68) = 0;
+    M2C_FIELD(obj, s32 *, 0x6C) = 0;
+    M2C_FIELD(obj, s32 *, 0x70) = 0;
+    if (actorStartAnimByOrder(obj, &sub_08012F88) == 0) {
+        M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_08012F88;
     }
 }

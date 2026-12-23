@@ -27,12 +27,12 @@ typedef struct TimedObj {
 extern u8 gObjAnimTable[][12];
 extern u32 gRelocBase;
 extern void objRunAltCallback(TimedObj *);
-extern void sub_08014B74(void);
+extern void objTimedAnimAltTick(void);
 
 /**
  * Second phase of a timed-animation object. It sets the object's animation from
  * gObjAnimTable[animIndex] plus 6, sets the linked child's animation to 5 and flags the child,
- * then installs sub_08014B74 as the alternate callback and runs objRunAltCallback once.
+ * then installs objTimedAnimAltTick as the alternate callback and runs objRunAltCallback once.
  */
 void objEnterTimedAnim(TimedObj *a)
 {
@@ -77,7 +77,7 @@ void objEnterTimedAnim(TimedObj *a)
     }
     obj->flags |= 4;
     do {
-    a->altUpdate = sub_08014B74;
+    a->altUpdate = objTimedAnimAltTick;
     } while (0);
     do {
     do {

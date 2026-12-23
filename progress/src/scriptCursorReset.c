@@ -21,7 +21,7 @@ struct RV_03005240 { s8 m0; s8 m1; s8 m2; u8 p3[0x1]; s32 m4; s8 m8; u8 p9[0x7];
 M2C_UNK sub_0800CF04(void *);                       /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK memFill(s32, s32, s32);                /* extern */
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objInitCallbackState;
 
 /**
  * Resets an actor's three counters at +0x68 to +0x70 and clears the script cursor block at 0x03005240
@@ -44,7 +44,7 @@ void scriptCursorReset(void *arg0) {
     (((struct RV_03005240 *)0x03005240)->m24) = 0;
     (((struct RV_03005240 *)0x03005240)->m10) = -1;
     (((struct RV_03005240 *)0x03005240)->m14) = -1;
-    updateCb = &sub_0800BD7C;
+    updateCb = &objInitCallbackState;
     (((struct RV_03005240 *)0x03005240)->m28) = updateCb;
     *(M2C_UNK32 *)0x0300531C = 0x03005240;
     objTryAllocSlot(0x2A);

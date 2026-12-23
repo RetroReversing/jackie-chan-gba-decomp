@@ -21,7 +21,7 @@ struct RV_03005240 { s8 m0; u8 p1[0x1]; s8 m2; u8 p3[0x1]; s32 m4; u8 p8[0x1c]; 
 M2C_UNK sub_0800CF04(void *);                       /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK memFill(s32, s32, s32);                /* extern */
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objInitCallbackState;
 
 /**
  * Resets an actor's script fields and the shared script cursor block at 0x03005240, points the global
@@ -44,7 +44,7 @@ __repair_addr = (char *)((void *)0x03005240);
     (((struct RV_03005240 *)0x03005240)->m2) = 0;
     (((struct RV_03005240 *)0x03005240)->m4) = 0xD;
     (((struct RV_03005240 *)0x03005240)->m24) = 0;
-    __base_sub_0800BD7C = &sub_0800BD7C;
+    __base_sub_0800BD7C = &objInitCallbackState;
     (((struct RV_03005240 *)0x03005240)->m28) = __base_sub_0800BD7C;
     *(M2C_UNK32 *)0x0300531C = 0x03005240;
     objTryAllocSlot(0x28);

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK actorSpawnChildSprite(s32, void *, s32, s32, s32);   /* extern */
 M2C_UNK actorUpdateFacing(void *, u16 *);                /* extern */
-extern M2C_UNK sub_08018764;
+extern M2C_UNK actorStartFacingStep;
 
 extern s32 gRelocBase;
 
@@ -36,7 +36,7 @@ extern u16 *curActorPtr;
 /**
  * Turns the actor to face the current target actor (curActorPtr), then, when the actor's flag bit 3 is
  * set, spawns a child sprite with actorSpawnChildSprite and switches the actor's callback to
- * sub_08018764. It is called by sub_080186E8.
+ * actorStartFacingStep. It is called by objStartSpawnState.
  */
 void actorFaceAndSpawnChild(void *actor) {
     u16 *target;
@@ -48,6 +48,6 @@ void actorFaceAndSpawnChild(void *actor) {
     actorUpdateFacing(actor, target);
     if (8 & M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 0xC)) {
         actorSpawnChildSprite(0x78, actor, 0x25, 0x37, 0);
-        M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_08018764;
+        M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorStartFacingStep;
     }
 }

@@ -20,10 +20,10 @@ M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
 M2C_UNK counterStart(s32, M2C_UNK *);               /* extern */
 extern M2C_UNK actorBeginTrackState;
 extern M2C_UNK actorDispatchInit;
-extern M2C_UNK sub_080152E4;
+extern M2C_UNK objTryStartPhase3;
 extern M2C_UNK sub_08015304;
 extern M2C_UNK sub_08015308;
-extern M2C_UNK sub_0801530C;
+extern M2C_UNK sceneStartIfEnabled;
 
 /**
  * Sets up an object's callbacks: it installs the handler pointers at +0x20 to +0x40 and +0x90, loads
@@ -33,12 +33,12 @@ extern M2C_UNK sub_0801530C;
 void objInitHandlers(void *obj) {
     int flags;
     M2C_FIELD(obj, s32 *, 0x34) = 0x080152E1;
-    M2C_FIELD(obj, M2C_UNK **, 0x38) = &sub_080152E4;
+    M2C_FIELD(obj, M2C_UNK **, 0x38) = &objTryStartPhase3;
     M2C_FIELD(obj, M2C_UNK **, 0x3C) = &sub_08015304;
     M2C_FIELD(obj, M2C_UNK **, 0x40) = &sub_08015308;
     M2C_FIELD(obj, M2C_UNK **, 0x90) = &actorDispatchInit;
     sub_08017F1C(obj, 0x083C526C);
-    counterStart(7, &sub_0801530C);
+    counterStart(7, &sceneStartIfEnabled);
     flags = -0x11 & M2C_FIELD(obj, u8 *, 0);
     M2C_FIELD(obj, u8 *, 0) = (u8) flags;
     M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorBeginTrackState;

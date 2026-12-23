@@ -24,7 +24,7 @@ extern M2C_UNK actorUpdateFlash;
 /**
  * Clears the actor's motion fields and starts a hit flash. When the actor's flag bit 3 is set it picks
  * actorStartFlash as the alternate callback, otherwise it sets a 100-frame flash driven by
- * actorUpdateFlash, and then runs the callback once. Called from sub_08012170.
+ * actorUpdateFlash, and then runs the callback once. Called from actorStartFlashState.
  */
 void actorInitFlash(void *actor) {
     M2C_FIELD(actor, s32 *, 0x68) = 0;

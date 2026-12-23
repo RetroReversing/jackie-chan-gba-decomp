@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_0800A5C8(s32, M2C_UNK);                    /* extern */
+u16 *releaseItemHandle(s32, M2C_UNK);                    /* extern */
 s32 objInCameraView(s32, M2C_UNK);                     /* extern */
 
 s32 sub_0800A340(void *arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
@@ -42,7 +42,7 @@ s32 sub_0800A340(void *arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
             temp_r5 = arg0 + ((M2C_FIELD(temp_r4, u8 *, 0) * 0x18) + 0x610);
             if (objInCameraView(temp_r5, arg3) != 0) {
                 var_r10 += 1;
-                var_r0 = sub_0800A5C8(temp_r5, arg3);
+                var_r0 = releaseItemHandle(temp_r5, arg3);
                 if (var_r0 != NULL) {
                     var_r0 = *var_r0 + *(s32 *)0x03000000;
                 }

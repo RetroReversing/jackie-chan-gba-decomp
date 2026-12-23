@@ -16,11 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08014FAC;
+extern M2C_UNK objResetAnimAndWait;
 
-void actorWaitAnimFlag(void *arg0) {
-    if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        M2C_FIELD(arg0, s16 *, 0x122) = 0x28;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08014FAC;
+/**
+ * Checks bit 0x08 of the anim record that the actor points to at +0x18. If it is set, the actor gets a
+ * wait value of 0x28 at +0x122 and its callback switches to objResetAnimAndWait. Used by the
+ * anim-start paths: objStartRandomAnim, actorStartAnimWait and actorInitTrackAnim.
+ */
+void actorWaitAnimFlag(void *actor) {
+    if (8 & M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 0xC)) {
+        M2C_FIELD(actor, s16 *, 0x122) = 0x28;
+        M2C_FIELD(actor, M2C_UNK **, 0x20) = &objResetAnimAndWait;
     }
 }

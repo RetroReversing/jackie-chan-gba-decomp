@@ -5,7 +5,7 @@ struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); u8 pad24[4
 void playerStartBackFlip(Obj *);
 void scriptCursorReset(Obj *);
 void actorStartScript(Obj *);
-void sub_0800BD7C(Obj *);
+void objInitCallbackState(Obj *);
 extern u32 gRelocBase;
 extern u16 gKeysPressed;
 extern u16 gKeysHeld;
@@ -61,6 +61,6 @@ void actorTurnAround(Obj *arg) {
             bits |= obj->u.m28;
             obj->u.m28 = bits;
         }
-        sub_0800BD7C(arg);
+        objInitCallbackState(arg);
     }
 }

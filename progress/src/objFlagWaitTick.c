@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0800BD7C(void *);                       /* extern */
+s32 objInitCallbackState(void *);                       /* extern */
 
 /**
  * Per-frame callback installed by objBeginFlagWait. Once the sprite's done
  * bit (0x08 in its flags) is set, it copies the sprite's bit 0 into bit 3 of
- * the object's state byte, then calls sub_0800BD7C to finish the step.
+ * the object's state byte, then calls objInitCallbackState to finish the step.
  */
 void objFlagWaitTick(void *obj) {
     s8 *var_r1;
@@ -36,6 +36,6 @@ void objFlagWaitTick(void *obj) {
             var_r0 = -9 & (*(u8 *)((s8 *)obj + 0x28));
         }
         *var_r1 = var_r0;
-        sub_0800BD7C(obj);
+        objInitCallbackState(obj);
     }
 }

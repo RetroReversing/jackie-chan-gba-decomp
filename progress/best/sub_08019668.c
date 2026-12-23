@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK actorJumpStep(void *);                       /* extern */
 extern M2C_UNK sub_0800C488;
-extern M2C_UNK sub_08019A28;
+extern M2C_UNK objEnterAnimHold;
 
 typedef struct {
     char pad0[0x20];
@@ -53,7 +53,7 @@ void sub_08019668(void *arg0) {
 
     temp = *(u16 **)0x03003E1C;
 
-    __base_sub_08019A28 = &sub_08019A28;
+    __base_sub_08019A28 = &objEnterAnimHold;
 
     var_r5 = temp;
     if (var_r5 != NULL) {

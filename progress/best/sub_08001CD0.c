@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK resetSaveSnapshot();                             /* extern */
 M2C_UNK waitFramesOrKeyPress(s32);                          /* extern */
-M2C_UNK sub_08018EB4();                             /* extern */
-M2C_UNK sub_08018F84(s32);                          /* extern */
+M2C_UNK seqStopIfActive();                             /* extern */
+M2C_UNK seqSetCueId(s32);                          /* extern */
 u16 sub_0801E4C4(u16, M2C_UNK *);                   /* extern */
 u16 sub_0801E57C(u16, M2C_UNK *);                   /* extern */
 s32 saveSlotCompare(u16, M2C_UNK *);                   /* extern */
@@ -49,9 +49,9 @@ s32 sub_08001CD0(s32 arg0) {
 
     var_r5 = 1;
     var_r9 = 3;
-    sub_08018F84(0);
+    seqSetCueId(0);
     waitFramesOrKeyPress(3);
-    sub_08018EB4();
+    seqStopIfActive();
     waitFramesOrKeyPress(3);
     sp8 = 0x38 & *(volatile u16 *)0x04000004;
     upd1 = *(volatile u16 *)0x04000004;

@@ -22,18 +22,18 @@ M2C_UNK blendQueueUpdate();                             /* extern */
 s32 sub_08003E1C();                                 /* extern */
 M2C_UNK objSpawnEntity(s32);                          /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
-M2C_UNK sub_080048A4(u8);                           /* extern */
+M2C_UNK waitFrames(u8);                           /* extern */
 M2C_UNK keyPollInput();                             /* extern */
-s32 sub_08007168(u16 *);                            /* extern */
+s32 objGetFlag43C(u16 *);                            /* extern */
 M2C_UNK sub_080092B0();                             /* extern */
 M2C_UNK sub_0800A098(s32, s32);                     /* extern */
 s32 recordInputFrame(s32);                              /* extern */
-s32 sub_08015440();                                 /* extern */
+s32 allocZeroedBlock16();                                 /* extern */
 M2C_UNK sub_0801546C(s32, s32);                     /* extern */
 s32 demoPlaybackStep(s32);                              /* extern */
 void sub_080154E8(s32);
-M2C_UNK sub_08015500();                             /* extern */
-s32 sub_08015524(s32);                              /* extern */
+M2C_UNK objInitWorkBuffer();                             /* extern */
+s32 recordAppendEntry(s32);                              /* extern */
 M2C_UNK flushPendingNumber();                             /* extern */
 M2C_UNK counterStart();               /* extern */
 M2C_UNK sub_0801A124();                             /* extern */
@@ -45,13 +45,13 @@ M2C_UNK sub_0801BE90(M2C_UNK, M2C_UNK);             /* extern */
 M2C_UNK sub_0801CCD6();                             /* extern */
 M2C_UNK sub_0801D60C(s32);                          /* extern */
 M2C_UNK sub_0801DDC0(s32);                          /* extern */
-extern M2C_UNK sub_08001EC0;
+extern M2C_UNK sceneRestartCurrent;
 
 struct FixedRec_03004AE0 { u8 pad0[0x2]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u8 pad8[0x4]; u16 mC; u16 mE; s16 m10; };
 struct FixedRec_03004B20 { s8 m0; u8 m1; };
 extern u8 gRelocBase;
 extern u16 D_03000A40;
-extern u8 D_03003C80;
+extern u8 gPhaseStarted;
 extern u8 D_03003C84;
 extern s8 D_03003DF8;
 extern s32 gSequenceEnabled;
@@ -133,23 +133,23 @@ char *__repair_addr;
     D_03003E0C = 0;
     var_r9 = 6;
     D_03003E88 = 0;
-    D_03003C80 = 1;
+    gPhaseStarted = 1;
     sub_08001B50(0);
     do { resetSceneState(); } while (0);
     if (var_r7 != 0) {
-        temp_r0 = sub_08015440();
+        temp_r0 = allocZeroedBlock16();
         var_r10 = temp_r0;
         sub_0801546C(temp_r0, arg0);
         objSpawnEntity(0x99);
     }
     if (arg1 != 0) {
-        sp0 = sub_08015440();
-        sub_08015500();
+        sp0 = allocZeroedBlock16();
+        objInitWorkBuffer();
     }
     var_r5 = -1;
     D_03003E6C = 0;
     for (;;) {
-        sub_080048A4(D_03003C80);
+        waitFrames(gPhaseStarted);
         if (var_r7 != 0) {
             temp = (*(volatile u16 *)0x04000130 ^ 0x3FF) & 0x3FF;
             if (temp) {
@@ -177,7 +177,7 @@ char *__repair_addr;
                 var_r5 = 0;
                 do { var_r9 = 1; } while (0);
             } else {
-                counterStart(7, &sub_08001EC0);
+                counterStart(7, &sceneRestartCurrent);
                 D_03000A40 = gKeysHeld;
             }
         } else if (8 & (gKeysPressed)) {
@@ -209,7 +209,7 @@ __repair_addr = (char *)((void *)0x03003E30);
         (((struct FixedRec_03004B20 *)0x03004B20)->m0) = (s8) ((((struct FixedRec_03004B20 *)0x03004B20)->m1) + 1);
         sub_0801BE90(0x03004B20, 0x03003E30);
         var_r0 = res0((u16 **)&D_03005040, (u32 *)&gRelocBase);
-        temp_r0_4 = sub_08007168(var_r0);
+        temp_r0_4 = objGetFlag43C(var_r0);
         if (temp_r0_4 != 0) {
             gSequenceEnabled = -1;
         } else {
@@ -229,7 +229,7 @@ __repair_addr = (char *)((void *)0x03003E30);
         sub_080154E8(var_r10);
     }
     if (arg1 != 0) {
-        D_03003E0C = sub_08015524(sp0);
+        D_03003E0C = recordAppendEntry(sp0);
     }
     {
     s32 *flagp = &D_03003E6C;

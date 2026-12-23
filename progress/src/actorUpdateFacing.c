@@ -35,19 +35,24 @@ typedef struct {
     u8 mC;
 } Rec_sub_0801826C_temp_r0;
 
-void actorUpdateFacing(void *arg0, void *arg1) {
+/**
+ * Sets the facing flag of an actor from its target. If the actor's position word (+0x5C) is below the
+ * target's, it clears bit 0x01 of the flags at +0x0C of the actor's anim record (at +0x18). Otherwise it
+ * sets bit 0x01 there.
+ */
+void actorUpdateFacing(void *actor, void *target) {
     void *temp_r0;
     void *temp_r1;
 
-    do { if ((u32) (((Rec_sub_0801826C_arg0 *) arg0)->m5C) < (u32) (((Rec_sub_0801826C_arg1 *) arg1)->m5C)) {
+    do { if ((u32) (((Rec_sub_0801826C_arg0 *) actor)->m5C) < (u32) (((Rec_sub_0801826C_arg1 *) target)->m5C)) {
         do
         {
-          temp_r1 = (((Rec_sub_0801826C_arg0 *) arg0)->m18);
+          temp_r1 = (((Rec_sub_0801826C_arg0 *) actor)->m18);
         }
         while (0);
         (((Rec_sub_0801826C_temp_r1 *) temp_r1)->mC) = (u8) (0xFE & (((Rec_sub_0801826C_temp_r1 *) temp_r1)->mC));
         return;
     }
-    temp_r0 = (((Rec_sub_0801826C_arg0 *) arg0)->m18); } while (0);
+    temp_r0 = (((Rec_sub_0801826C_arg0 *) actor)->m18); } while (0);
     (((Rec_sub_0801826C_temp_r0 *) temp_r0)->mC) = (u8) (1 | (((Rec_sub_0801826C_temp_r0 *) temp_r0)->mC));
 }

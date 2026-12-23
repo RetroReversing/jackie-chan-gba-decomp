@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK actorTickStepTimer;
-extern M2C_UNK sub_08012170;
+extern M2C_UNK actorStartFlashState;
 
 typedef struct {
     u8 m0;
@@ -73,7 +73,7 @@ void sub_08012034(void *arg0) {
         }
         
         (((Rec_sub_08012034_arg0 *) arg0)->m68) = 0x80;
-        (((Rec_sub_08012034_arg0 *) arg0)->m24) = &sub_08012170;
+        (((Rec_sub_08012034_arg0 *) arg0)->m24) = &actorStartFlashState;
         (((Rec_sub_08012034_arg0 *) arg0)->m28) = (u8) (0x10 | (((Rec_sub_08012034_arg0 *) arg0)->m28));
         (((Rec_sub_08012034_arg0 *) arg0)->m6C) = 0x300;
         (((Rec_sub_08012034_arg0 *) arg0)->m28) = (u8) (1 | (((Rec_sub_08012034_arg0 *) arg0)->m28) | 2);

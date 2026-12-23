@@ -21,7 +21,7 @@ struct RV_03005240 { s8 m0; u8 p1[0x1]; s8 m2; u8 p3[0x1]; s32 m4; u8 p8[0x1c]; 
 M2C_UNK sub_0800CF04(void *);                       /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK memFill(s32, s32, s32);                /* extern */
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objInitCallbackState;
 
 /**
  * Starts the second scripted sequence on an actor. It zeroes the actor's fields at +0x68, +0x6C and
@@ -44,7 +44,7 @@ __repair_addr = (char *)((void *)0x03005240);
     ((ScriptCursor *)0x03005240)->flags = 0;
     ((ScriptCursor *)0x03005240)->duration = 0x12;
     ((ScriptCursor *)0x03005240)->count = 0;
-    __base_sub_0800BD7C = &sub_0800BD7C;
+    __base_sub_0800BD7C = &objInitCallbackState;
     ((ScriptCursor *)0x03005240)->step = __base_sub_0800BD7C;
     *(M2C_UNK32 *)0x0300531C = 0x03005240;
     objTryAllocSlot(0x28);

@@ -18,9 +18,14 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK actorWaitInit;
 
-void actorWaitForTimer(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 0x122) == 0) {
-        M2C_FIELD(arg0, u8 *, 0x28) = (u8) (0x80 | M2C_FIELD(arg0, u8 *, 0x28));
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorWaitInit;
+/**
+ * Wait-state tick check: once the actor's timer at +0x122 has run out,
+ * sets bit 0x80 of the flags byte at +0x28 and switches the callback at
+ * +0x20 to actorWaitInit.
+ */
+void actorWaitForTimer(void *actor) {
+    if (M2C_FIELD(actor, u16 *, 0x122) == 0) {
+        M2C_FIELD(actor, u8 *, 0x28) = (u8) (0x80 | M2C_FIELD(actor, u8 *, 0x28));
+        M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorWaitInit;
     }
 }

@@ -1,5 +1,5 @@
 typedef struct { u8 m0; u8 m1; u8 m2; u8 p3; s32 m4; u8 m8; u8 p9[3]; s32 mC; s32 m10; u8 p14[0xC]; u8 m20; u8 p21[3]; void *m24; void *m28; } Rec;
-extern s32 sub_0800BD7C;
+extern s32 objInitCallbackState;
 s32 sub_0800CF04(void *);
 s32 objTryAllocSlot(s32);
 s32 memFill(void *, s32, s32);
@@ -24,14 +24,14 @@ void scriptCursorInit(void *arg0) {
     cursor->m2 = 1;
     cursor->m4 = 7;
     cursor->m24 = cursorLink;
-    cursor->m28 = &sub_0800BD7C;
+    cursor->m28 = &objInitCallbackState;
     cursorLink->m0 = 0x28;
     cursorLink->m20 = 4;
     cursorLink->m1 = 0;
     cursorLink->m2 = 0;
     cursorLink->m4 = 8;
     cursorLink->m24 = 0;
-    cursorLink->m28 = &sub_0800BD7C;
+    cursorLink->m28 = &objInitCallbackState;
     *(Rec **)0x0300531C = cursor;
     objTryAllocSlot(0x46);
     sub_0800CF04(arg0);

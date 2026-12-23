@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
 M2C_UNK actorSetupDefaults(void *);                       /* extern */
 extern M2C_UNK wanderFinishCallback;
-extern M2C_UNK sub_080118FC;
+extern M2C_UNK actorResetAnimState;
 
 void sub_0800FD2C(void *arg0) {
     s32 opk0_;
@@ -64,5 +64,5 @@ block_18:
         }
         return;
     }
-    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_080118FC;
+    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorResetAnimState;
 }

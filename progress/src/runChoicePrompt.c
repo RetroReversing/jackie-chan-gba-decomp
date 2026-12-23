@@ -3,7 +3,7 @@ typedef struct Obj Obj;
 struct Obj { u8 pad0[0x18]; Spr *m18; };
 u16 *objSpawnEntity(s32);
 void objUpdateAll(void);
-void sub_080048A4(s32);
+void waitFrames(s32);
 void keyPollInput(void);
 void sub_0800E80C(void);
 void captureSaveSnapshot(void);
@@ -24,7 +24,7 @@ static inline void set_anim(Spr *s, u8 v) {
 }
 
 static inline void tick(void) {
-    sub_080048A4(1);
+    waitFrames(1);
     keyPollInput();
     objUpdateAll();
     sub_0801BE90(&D_03004B20, 0);

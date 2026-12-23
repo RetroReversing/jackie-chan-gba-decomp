@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0801E700(u16);                              /* extern */
+s32 findThresholdIndex(u16);                              /* extern */
 s32 uDivide(s32, s32);                         /* extern */
 
 typedef struct { u8 pad[0x18]; struct { u8 b[0x2]; } r[1]; } sub_0801E720_view1;
@@ -81,7 +81,7 @@ void sub_0801E720(void *arg0) {
         M2C_FIELD(arg0, u16 *, 0xE) = 0U;
     }
     (void)&sp4;
-    sp4 = *(s32 *)(0x083C0848 + (sub_0801E700(var_r2) * 8));
+    sp4 = *(s32 *)(0x083C0848 + (findThresholdIndex(var_r2) * 8));
     temp_r3 = M2C_FIELD(arg0, u16 *, 0xC);
     
     if (4 & temp_r3) {

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-M2C_UNK sub_0801BA74(s32);                          /* extern */
+M2C_UNK waitStartCountdown(s32);                          /* extern */
 extern M2C_UNK objWaitRecordFlag;
 
 /**
@@ -38,5 +38,5 @@ void objEnterWaitState(void *obj) {
     M2C_FIELD(rec, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(rec, u8 *, 0xC));
     objTryAllocSlot(3);
     M2C_FIELD(obj, M2C_UNK **, 0x20) = &objWaitRecordFlag;
-    sub_0801BA74(0x14);
+    waitStartCountdown(0x14);
 }

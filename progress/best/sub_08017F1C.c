@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08000A00(s32);                          /* extern */
+M2C_UNK setCurrentEntryValue(s32);                          /* extern */
 M2C_UNK sub_080028D0(u8, u8);                       /* extern */
-M2C_UNK sub_080183EC(void *);                       /* extern */
+M2C_UNK actorShiftPosAndFlag(void *);                       /* extern */
 s32 poolAllocRecord(void *, void *, u8, s32);                          /* extern */
 s8 uDivide(u8, s32);                           /* extern */
 
@@ -52,7 +52,7 @@ void sub_08017F1C(void *arg0, void *arg1) {
     temp_copy = (u8) M2C_FIELD(arg1, u8 *, 8);
     M2C_FIELD(arg0, u8 *, 0x2C) = temp_copy;
     if ((temp_r3 << 0x1F) != 0) {
-        sub_080183EC(arg0);
+        actorShiftPosAndFlag(arg0);
     }
     sub_080028D0(M2C_FIELD(arg1, u8 *, 9), M2C_FIELD(arg0, u8 *, 0x2C));
     M2C_FIELD(arg0, s8 *, 0xD8) = (temp_r0 = uDivide(M2C_FIELD(arg0, u8 *, 0x2C), 3));
@@ -60,6 +60,6 @@ void sub_08017F1C(void *arg0, void *arg1) {
     M2C_FIELD((arg0 + 0xD8), s8 *, 1) = __repair_narrow_0;
     if (M2C_FIELD(arg1, s32 *, 0xC) != 0) {
         *var_r7 = (u8) (1 | *var_r7);
-        sub_08000A00(M2C_FIELD(arg1, s32 *, 0xC));
+        setCurrentEntryValue(M2C_FIELD(arg1, s32 *, 0xC));
     }
 }

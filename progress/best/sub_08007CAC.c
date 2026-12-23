@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08000A00(M2C_UNK *);                    /* extern */
-M2C_UNK sub_08007220(u16 *, void *);                /* extern */
+M2C_UNK setCurrentEntryValue(M2C_UNK *);                    /* extern */
+M2C_UNK actorSyncPhaseAndRunHook(u16 *, void *);                /* extern */
 extern M2C_UNK cameraUpdateClamped;
 extern M2C_UNK sub_08007E20;
 
@@ -34,7 +34,7 @@ void sub_08007CAC(void *arg0) {
         var_r1 = (*(s32 *)0x03000000) + (*var_r1);
     }
     *(s32 *)0x030050D4 = M2C_FIELD(arg0, s32 *, 0x10);
-    sub_08007220(var_r1, arg0);
-    sub_08000A00(&cameraUpdateClamped);
+    actorSyncPhaseAndRunHook(var_r1, arg0);
+    setCurrentEntryValue(&cameraUpdateClamped);
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = __base_sub_08007E20;
 }

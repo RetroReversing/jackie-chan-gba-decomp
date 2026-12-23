@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08007A00();                             /* extern */
-extern M2C_UNK sub_08007244;
+extern M2C_UNK objStartTrackedPos;
 
 extern u8 gRelocBase;
 
@@ -39,7 +39,7 @@ extern u16 *D_03005040;
 /**
  * Per-frame handler for the object's kind value at offset 0x14. It copies the sprite's animation index
  * into the object and sets flag 0x10. For kind 0x54 it clears that flag, sets the object's field 0x48
- * to 1, and if the resolved entry is at the 0xE stage it installs sub_08007244 as that entry's
+ * to 1, and if the resolved entry is at the 0xE stage it installs objStartTrackedPos as that entry's
  * callback. For kind 0x53 it bumps a counter through sub_08007A00. It then clears the object's current
  * callback.
  */
@@ -60,7 +60,7 @@ void objHandleKindEvent(void *obj) {
         M2C_FIELD(obj, s32 *, 0x48) = 1;
         target = resolve_entry((u16 **)&(D_03005040), (u32 *)&gRelocBase);
         if (M2C_FIELD(target, s32 *, 0x428) == 0xE) {
-            M2C_FIELD(target, M2C_UNK **, 0x20) = &sub_08007244;
+            M2C_FIELD(target, M2C_UNK **, 0x20) = &objStartTrackedPos;
         }
     } else if (kindVal == 0x53) {
         sub_08007A00();

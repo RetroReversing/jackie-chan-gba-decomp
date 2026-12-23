@@ -16,13 +16,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+struct BlinkSprite {
+    u8 pad[0xC];
+    u8 flags;
+};
+
+struct BlinkActor {
+    u8 pad0[0x18];
+    struct BlinkSprite *sprite;
+    u8 pad1[4];
+    s32 updateHook;
+    u8 pad2[0xFE];
+    s16 timer;
+};
+
 M2C_UNK setCmdByte(s32);                          /* extern */
 extern M2C_UNK actorUpdateBlinkTimer;
 
-void actorBlinkStart(void *arg0) {
-    if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        M2C_FIELD(arg0, s16 *, 0x122) = 0x32;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorUpdateBlinkTimer;
+/**
+ * Starts a blink on an actor when its sprite has flag bit 0x08 set. It sets the blink timer to 0x32
+ * frames, installs actorUpdateBlinkTimer as the per-frame update hook, and sends command 0x27.
+ */
+void actorBlinkStart(struct BlinkActor *actor) {
+    if (actor->sprite->flags & 8) {
+        actor->timer = 0x32;
+        actor->updateHook = (s32)&actorUpdateBlinkTimer;
         setCmdByte(0x27);
     }
 }

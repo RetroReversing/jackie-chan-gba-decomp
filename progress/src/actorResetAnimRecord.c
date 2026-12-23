@@ -16,15 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08017744;
+extern M2C_UNK objArmTrackWaitIfFlag8;
 
-void actorResetAnimRecord(void *arg0) {
-    void *temp_r2;
+/**
+ * Resets an actor's animation record at +0x18 to state 0 with its frame and timer cleared and bit 3 of
+ * its flags cleared. It then installs objArmTrackWaitIfFlag8 as the actor's update callback. It is called from
+ * actorInitAnimRecord.
+ */
+void actorResetAnimRecord(void *actor) {
+    void *anim;
 
-    temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-    M2C_FIELD(temp_r2, s8 *, 8) = 0;
-    M2C_FIELD(temp_r2, s8 *, 9) = 0;
-    M2C_FIELD(temp_r2, s8 *, 0xB) = 0;
-    M2C_FIELD(temp_r2, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r2, u8 *, 0xC));
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08017744;
+    anim = M2C_FIELD(actor, M2C_UNK **, 0x18);
+    M2C_FIELD(anim, s8 *, 8) = 0;
+    M2C_FIELD(anim, s8 *, 9) = 0;
+    M2C_FIELD(anim, s8 *, 0xB) = 0;
+    M2C_FIELD(anim, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(anim, u8 *, 0xC));
+    M2C_FIELD(actor, M2C_UNK **, 0x20) = &objArmTrackWaitIfFlag8;
 }

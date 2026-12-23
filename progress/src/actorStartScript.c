@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK memFill(s32, s32, s32);                        /* extern */
 M2C_UNK sub_0800CF04(void *);                          /* extern */
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objInitCallbackState;
 
 typedef struct {
     s8 length;      /* 0x00: starts at 0x24 */
@@ -38,7 +38,7 @@ typedef struct {
 
 /**
  * Starts a scripted sequence on an actor. It zeroes the actor's three velocity fields, clears the
- * shared script cursor record at 0x03005240 and sets its step callback to sub_0800BD7C. It then
+ * shared script cursor record at 0x03005240 and sets its step callback to objInitCallbackState. It then
  * stores the record in scriptCursor and calls objTryAllocSlot(0x28) and sub_0800CF04.
  */
 void actorStartScript(void *arg0) {
@@ -56,7 +56,7 @@ void actorStartScript(void *arg0) {
     cursor->count = 0;
     cursor->target = -1;
     cursor->next = -1;
-    cursor->step = &sub_0800BD7C;
+    cursor->step = &objInitCallbackState;
     *(ScriptCursor_actorStartScript **)0x0300531C = cursor;
     objTryAllocSlot(0x28);
     sub_0800CF04(arg0);

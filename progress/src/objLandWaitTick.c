@@ -16,23 +16,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void objLandWaitTick(void *arg0) {
-    s32 temp_r1;
-    s32 temp2;
-    s32 temp3;
+/**
+ * Step callback for an object waiting after a landing. It counts down the wait at +0x44. When the
+ * count reaches zero, it clears the step at +0x20 and sets flags 0x04 and 0x08 in the object's
+ * flag byte at +0x00.
+ */
+void objLandWaitTick(void *obj) {
+    s32 remaining;
+    s32 flags;
+    s32 temp;
 
-    temp3 = (*(s32 *)((s8 *)arg0 + 0x44)) - 1;
-    temp_r1 = temp3;
-    (*(s32 *)((s8 *)arg0 + 0x44)) = temp_r1;
-    if (temp_r1 == 0) {
-        int temp;
-        do
-        {
-          temp2 = (*(u8 *)((s8 *)arg0 + 0));
-        }
-        while (0);
-        temp = 4 | temp2;
-        (*(s32 *)((s8 *)arg0 + 0x20)) = temp_r1;
-        (*(u8 *)((s8 *)arg0 + 0)) = (u8) (temp | 8);
+    remaining = (*(s32 *)((s8 *)obj + 0x44)) - 1;
+    (*(s32 *)((s8 *)obj + 0x44)) = remaining;
+    if (remaining == 0) {
+        do {
+            flags = (*(u8 *)((s8 *)obj + 0));
+        } while (0);
+        temp = 4 | flags;
+        (*(s32 *)((s8 *)obj + 0x20)) = remaining;
+        (*(u8 *)((s8 *)obj + 0)) = (u8) (temp | 8);
     }
 }

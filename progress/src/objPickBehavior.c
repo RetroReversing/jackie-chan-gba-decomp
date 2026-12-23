@@ -8,10 +8,10 @@ u32 randModulo(u32, u32);
 void sub_0800FBD0(Obj *, u32, u32);
 void objRunAltCallback(Obj *);
 void objStartIdleState(Obj *);
-void sub_08011B30(Obj *);
+void objLinkedStateAltTick(Obj *);
 extern Kind D_03005370[];
 extern u8 D_03003C88;
-extern u8 D_03005124;
+extern u8 gLinkedStateCountdown;
 extern Range wanderRange;
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
@@ -32,7 +32,7 @@ static inline void set_anim(Spr *s, u8 v) {
 }
 
 static inline void start(Obj *o) {
-    o->m24 = sub_08011B30;
+    o->m24 = objLinkedStateAltTick;
     o->m20 = objRunAltCallback;
     o->m20(o);
 }
@@ -65,14 +65,14 @@ void objPickBehavior(Obj *o) {
         start(o);
     } else if ((s32)roll <= 0xE5 && (behaviorFlags & 0x20)) {
         u32 x, y;
-        if (D_03005124 != 0)
-            D_03005124--;
+        if (gLinkedStateCountdown != 0)
+            gLinkedStateCountdown--;
         x = RandRange(wanderRange.m0, wanderRange.m2);
         y = RandRange(wanderRange.m4, wanderRange.m6);
         sub_0800FBD0(o, x, y);
     } else if (behaviorFlags & 1) {
-        if (D_03005124 != 0)
-            D_03005124--;
+        if (gLinkedStateCountdown != 0)
+            gLinkedStateCountdown--;
         o->m20 = objStartIdleState;
     }
 }

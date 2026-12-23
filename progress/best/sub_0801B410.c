@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objUpdateAll();                             /* extern */
-M2C_UNK sub_080048A4(s32);                          /* extern */
+M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK sub_0801AD20();                             /* extern */
 M2C_UNK sub_0801ADC0(u8, u8, u8);                   /* extern */
@@ -43,7 +43,7 @@ void sub_0801B410(void) {
     var_r8 = -1;
     *(s8 *)0x03003158 = 0;
 loop_1:
-    sub_080048A4(1);
+    waitFrames(1);
     keyPollInput();
     objUpdateAll();
     sub_0801BE90(0x03003160, 0x03003E30);

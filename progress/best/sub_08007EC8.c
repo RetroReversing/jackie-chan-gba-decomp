@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 s32 objUpdateAll();                             /* extern */
-s32 sub_080048A4(s32);                          /* extern */
+s32 waitFrames(s32);                          /* extern */
 s32 keyPollInput();                             /* extern */
 s32 loadBgLayer(u16, u8, s32 *);           /* extern */
 s32 sub_080085F0(s32);                      /* extern */
 s32 videoResetRegs(s32 *);                    /* extern */
-s32 sub_08008CF0(s32, s32);                     /* extern */
+s32 initTableRecord(s32, s32);                     /* extern */
 s32 sub_08008D1C(s32);                      /* extern */
-s32 sub_08008D44(s32);                      /* extern */
+s32 objDestroyChildSlots(s32);                      /* extern */
 s32 sub_0801BBBA(s32);                          /* extern */
 s32 sub_0801BE90(s32, s32);                     /* extern */
 s32 sub_0801CCBC(s32);                          /* extern */
@@ -53,7 +53,7 @@ s32 __repair_phase_arg0;
   __repair_phase_arg0 = arg0_in;
 
     lit_30050E0 = 0x30050E0;
-    sub_08008CF0(lit_30050E0, __repair_phase_arg0);
+    initTableRecord(lit_30050E0, __repair_phase_arg0);
     videoResetRegs(&unksp0);
     temp4 = *(s8 *)((s8 *)((void *)lit_30050E0) + 0);
     temp2 = temp4;
@@ -71,7 +71,7 @@ s32 __repair_phase_arg0;
             }
             loadBgLayer((*(u16 *)((s8 *)(*(s32 **)((s8 *)((void *)lit_30050E0) + 4)) + 0)), (*(u8 *)((s8 *)((void *)lit_30050E0) + 8)), &unksp0);
             *(s8 *)0x03000BE8 = 0;
-            sub_08008D44(lit_30050E0);
+            objDestroyChildSlots(lit_30050E0);
             sub_080085F0(lit_30050E0);
             sub_0801BE90(0x03004B20, 0);
             sub_0801CCBC(0x03004AE0);
@@ -89,7 +89,7 @@ s32 __repair_phase_arg0;
             *(u8 *)0x03000BE7 = 2;
             do {
                 { do {
-                    sub_080048A4(1);
+                    waitFrames(1);
                     keyPollInput();
                     objUpdateAll();
                     sub_0801BE90(0x03004B20, 0);
@@ -101,12 +101,12 @@ s32 __repair_phase_arg0;
             } while (var_r5 != 0);
             *(u8 *)0x03000BE7 = 1;
             loop_2: { do {
-                sub_080048A4(1);
+                waitFrames(1);
                 objUpdateAll();
                 sub_0801BE90(0x03004B20, 0);
                 arg0_a1 = 1 & *(u8 *)0x03000BE7;
             } while (0); } if (arg0_a1 != 0) goto loop_2;
-            sub_08008D44(lit_30050E0);
+            objDestroyChildSlots(lit_30050E0);
             if ((*(s8 *)((s8 *)((void *)lit_30050E0) + 0)) != -1) {
                 arg7C = arg0_a1;
                 biosCpuFastSet(&arg7C);

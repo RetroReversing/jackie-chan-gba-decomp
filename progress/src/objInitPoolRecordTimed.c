@@ -18,9 +18,9 @@ typedef struct {
 } Obj;
 
 u8 *poolAllocRecord(s32, s32);
-void sub_08018918(void);
+void objStartFadeIn(void);
 
-/* Sets up a timed object: clears the four motion words, allocates a 0x1D-byte record from pool 0x03004B20 (stored at 0x18), sets the record's byte 0x15 to 3, starts the timer at 0x3C and installs sub_08018918 as the callback. */
+/* Sets up a timed object: clears the four motion words, allocates a 0x1D-byte record from pool 0x03004B20 (stored at 0x18), sets the record's byte 0x15 to 3, starts the timer at 0x3C and installs objStartFadeIn as the callback. */
 void objInitPoolRecordTimed(Obj *obj) {
     obj->unk34 = 0;
     obj->unk38 = 0;
@@ -31,5 +31,5 @@ void objInitPoolRecordTimed(Obj *obj) {
     obj->c1 = 0;
     obj->timer = 0x3C;
     obj->record[0x15] = 3;
-    obj->callback = sub_08018918;
+    obj->callback = objStartFadeIn;
 }

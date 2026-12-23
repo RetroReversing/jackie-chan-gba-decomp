@@ -20,7 +20,7 @@ s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 u8 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 extern M2C_UNK objStartRandomAnim;
-extern M2C_UNK sub_08015010;
+extern M2C_UNK objEnterRecordWait;
 extern M2C_UNK sub_08015200;
 
 void sub_08014D84(void *arg0) {
@@ -38,7 +38,7 @@ void sub_08014D84(void *arg0) {
 
     temp2 = *(u16 **)0x03003E1C;
 
-    __base_sub_08015010 = &sub_08015010;
+    __base_sub_08015010 = &objEnterRecordWait;
     temp = temp2;
     var_r5 = temp;
     if (var_r5 != NULL) {

@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08008D34(int);                               /* extern */
+s32 romTableLookup(int);                               /* extern */
 
 void sub_08008D1C(void *arg0, s32 arg1) {
-    do { M2C_FIELD(arg0, s32 *, 4) = sub_08008D34(arg1);
+    do { M2C_FIELD(arg0, s32 *, 4) = romTableLookup(arg1);
     M2C_FIELD(arg0, s8 *, 0) = arg1; } while (0);
 }

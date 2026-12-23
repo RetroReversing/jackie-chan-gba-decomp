@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 M2C_UNK sub_08005EA0(u16 *, void *);                /* extern */
-M2C_UNK sub_0800BD7C(void *);                       /* extern */
+M2C_UNK objInitCallbackState(void *);                       /* extern */
 void *sub_0801C2F8(void *, s32, void *);                    /* extern */
 
 extern s32 gRelocBase;
@@ -59,7 +59,7 @@ void sub_0800D698(void *arg0) {
     var_r5 = M2C_FIELD(arg0, s32 *, 0x60);
     var_r7 = M2C_FIELD(arg0, s32 *, 0x64);
     if (var_r4 == NULL) {
-        sub_0800BD7C(arg0);
+        objInitCallbackState(arg0);
         return;
     }
     M2C_FIELD(var_r4, s32 *, 0x58) = held0_;
@@ -127,6 +127,6 @@ void sub_0800D698(void *arg0) {
     }
     if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
         M2C_FIELD(arg0, u8 *, 0xD8) = (u8) (2 | M2C_FIELD(arg0, u8 *, 0xD8));
-        sub_0800BD7C(arg0);
+        objInitCallbackState(arg0);
     }
 }

@@ -1,4 +1,4 @@
-extern u8 D_03003C80;
+extern u8 gPhaseStarted;
 void setCmdByte(s32);
 
 typedef struct {
@@ -31,7 +31,7 @@ void objSendFinishCmd(Obj_08017BA8 *obj) {
         setCmdByte(0x1A);
         {
             u8 one = 1;
-            D_03003C80 = one;
+            gPhaseStarted = one;
         }
         obj->f2 = 1;
         obj->m20 = 0;

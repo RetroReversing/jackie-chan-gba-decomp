@@ -3,7 +3,7 @@ typedef struct Obj Obj;
 struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24)(Obj *);
     u8 m28; u8 pad29[3]; u8 m2C; u8 pad2D[0x2B]; s32 m58; u8 pad5C[0xC]; s32 m68; s32 m6C; s32 m70;
     u8 pad74[0x10]; u16 *m84; u8 pad88[0x50]; u8 mD8; u8 padD9[7]; s32 mE0; };
-void sub_0800BD7C(Obj *);
+void objInitCallbackState(Obj *);
 void objRunAltCallback(Obj *);
 void objInitFacingTarget(Obj *);
 void sub_0800C488(Obj *);
@@ -74,7 +74,7 @@ void sub_0800C218(Obj *arg) {
                 o->m28 = m;
             }
         }
-        arg->m24 = sub_0800BD7C;
+        arg->m24 = objInitCallbackState;
         arg->m20 = objRunAltCallback;
         arg->m20(arg);
     }

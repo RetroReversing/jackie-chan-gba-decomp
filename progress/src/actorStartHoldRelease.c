@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08020D3C();                             /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objInitCallbackState;
 
 typedef struct {
     char pad0[0x18];
@@ -38,7 +38,7 @@ typedef struct {
 
 /**
  * Starts the release state of an actor's hold when the shared hold timer reaches zero with the flag
- * set. It resets the sprite's state fields, clears bit 3 of its flags, installs sub_0800BD7C as the
+ * set. It resets the sprite's state fields, clears bit 3 of its flags, installs objInitCallbackState as the
  * next callback, and then runs objRunAltCallback once.
  */
 void actorStartHoldRelease(void *actor) {
@@ -51,7 +51,7 @@ void actorStartHoldRelease(void *actor) {
     (((Rec_sub_0800C5A0_temp_r2 *) sprite)->m9) = 0;
     (((Rec_sub_0800C5A0_temp_r2 *) sprite)->mB) = 0;
     (((Rec_sub_0800C5A0_temp_r2 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_0800C5A0_temp_r2 *) sprite)->mC));
-    (((Rec_sub_0800C5A0_arg0 *) actor)->m24) = &sub_0800BD7C;
+    (((Rec_sub_0800C5A0_arg0 *) actor)->m24) = &objInitCallbackState;
     (((Rec_sub_0800C5A0_arg0 *) actor)->m20) = &objRunAltCallback;
     ((void (*)()) ((((Rec_sub_0800C5A0_arg0 *) actor)->m20)))(actor);
 }

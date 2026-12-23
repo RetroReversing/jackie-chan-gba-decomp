@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 void *poolAllocRecord(s32, s32);                       /* extern */
-extern M2C_UNK sub_080192AC;
+extern M2C_UNK objMarkAnimDoneAlt;
 
 /**
  * Same as objAllocStateRecord, but allocates a 0x76-byte record instead of 0x74. It allocates the
  * record from the shared pool and stores it at offset 0x18. It sets the object's callback at offset
- * 0x20 to sub_080192AC. If the record's byte at offset 8 is set, it clears bytes 8, 9 and 0xB and
+ * 0x20 to objMarkAnimDoneAlt. If the record's byte at offset 8 is set, it clears bytes 8, 9 and 0xB and
  * clears bit 0x08 in byte 0xC.
  */
 void objAllocStateRecordMid(void *obj) {
@@ -31,7 +31,7 @@ void objAllocStateRecordMid(void *obj) {
 
     rec = poolAllocRecord(0x76, 0x03004B20);
     M2C_FIELD(obj, M2C_UNK **, 0x18) = rec;
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_080192AC;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objMarkAnimDoneAlt;
     if (M2C_FIELD(rec, u8 *, 8) != 0) {
         M2C_FIELD(rec, u8 *, 8) = zero;
         M2C_FIELD(rec, s8 *, 9) = zero;

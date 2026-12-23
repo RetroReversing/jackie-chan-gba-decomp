@@ -31,11 +31,11 @@ extern s32 sub_080129CC;
 extern s32 objEnterTimedAnim;
 extern s32 sub_08013B6C;
 extern s32 sub_08013C48;
-extern s32 sub_08014B08;
+extern s32 objStartTimedAnim;
 
 extern s32 gRelocBase;
 extern u8 D_03003C88;
-extern volatile u8 D_03005124;
+extern volatile u8 gLinkedStateCountdown;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -86,7 +86,7 @@ void sub_08012F88(void *arg0) {
     var_r4 = resolve_entry((u16 **)&(curActorPtr), (u32 *)&gRelocBase);
     temp_r5 = randModulo(randNext(), 0xFF);
     if (((*(s32 *)((s8 *)var_r4 + 0x38)) != 0) && (temp_r5 < (s32) D_08022BE8[D_03003C88])) {
-        (*(s32 **)((s8 *)arg0_2 + 0x20)) = &sub_08014B08;
+        (*(s32 **)((s8 *)arg0_2 + 0x20)) = &objStartTimedAnim;
         return;
     }
     if (__repair_inline(temp_r5, 0)) {
@@ -100,11 +100,11 @@ void sub_08012F88(void *arg0) {
             return;
         }
         temp_r2 = D_03003C88;
-        temp_r3 = D_03005124;
+        temp_r3 = gLinkedStateCountdown;
         if ((u32) temp_r3 < (u32) *(s32 *)(0x080229A3 + temp_r2)) {
             if ((*(s32 *)((s8 *)arg0 + 0x84)) != 0) {
                 if (temp_r5 < (s32) (*(s32 *)(0x030053C7 + (s32) (temp_r2 + ((*(u8 *)((s8 *)arg0 + 5)) * 0xC))) + 6)) {
-                    (*(s32 **)((s8 *)arg0 + 0x20)) = &objEnterTimedAnim; D_03005124 = temp_r3 + 1;
+                    (*(s32 **)((s8 *)arg0 + 0x20)) = &objEnterTimedAnim; gLinkedStateCountdown = temp_r3 + 1;
                     return;
                 }
                 {
@@ -247,7 +247,7 @@ goto block_47;
     sub_08012D80(arg0);
     return;
 repair_exit:
-    D_03005124 = temp_r3 + 1;
+    gLinkedStateCountdown = temp_r3 + 1;
                 (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_08013B6C;
                 return;
 }

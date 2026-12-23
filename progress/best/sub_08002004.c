@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08018ED0(s32);                          /* extern */
-M2C_UNK sub_08018F84(s32);                          /* extern */
+M2C_UNK seqSetCueId(s32);                          /* extern */
 
 void sub_08002004(void) {
     if (*(s32 *)0x03003E60 != 0) {
-        sub_08018F84(0xFF);
+        seqSetCueId(0xFF);
         sub_08018ED0(0x08374BD4);
     }
 }

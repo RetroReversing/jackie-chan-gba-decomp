@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK memZeroFast(void *, u32);                  /* extern */
-s32 sub_0801E700(void *, u16);                              /* extern */
+s32 findThresholdIndex(void *, u16);                              /* extern */
 s32 sub_0801E984(void *, s32, u16, M2C_UNK **, u32 *); /* extern */
 M2C_UNK sub_0801EBF8();                             /* extern */
 M2C_UNK sub_08020D3C(s32 **, s32);                  /* extern */
@@ -146,7 +146,7 @@ s32 sub_0801EC54(void *arg0) {
     sp4 = temp_r2_2 + 8;
     sp8 = (sp8 - temp_r1_2) - 8;
     M2C_FIELD(temp_r3, M2C_UNK **, 0x14) = temp_r2_2;
-    temp_r4 = sub_0801E700(arg0, ((__repair_record_arg0*)arg0)->field_8);
+    temp_r4 = findThresholdIndex(arg0, ((__repair_record_arg0*)arg0)->field_8);
     M2C_FIELD(temp_r2_2, s8 *, 0) = 8;
     M2C_FIELD(temp_r2_2, s8 *, 1) = 1;
     temp_r4_2 = temp_r4 * 8;

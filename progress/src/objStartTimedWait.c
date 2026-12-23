@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08017530;
+extern M2C_UNK objEnterShortWaitIfIdle;
 
 /**
  * Starts a timed wait on an object: clears bit 2 of its state byte, sets the
  * word at 0x48 to 2, sets its sprite frame to 3, sets the timer at 0x122 to
- * 200 frames, and installs sub_08017530 as the per-frame callback.
+ * 200 frames, and installs objEnterShortWaitIfIdle as the per-frame callback.
  */
 void objStartTimedWait(void *obj) {
     s32 lit0_;
@@ -40,5 +40,5 @@ void objStartTimedWait(void *obj) {
     M2C_FIELD(sprite, s8 *, 0xB) = lit1_;
     M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sprite, u8 *, 0xC));
     M2C_FIELD(obj, s16 *, 0x122) = 0xC8;
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_08017530;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objEnterShortWaitIfIdle;
 }

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK objDestroy(u16 *);                        /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
 u16 *spriteCreateAt(s32, s32, s32);                   /* extern */
-M2C_UNK sub_080048A4(s32);                          /* extern */
+M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
@@ -87,7 +87,7 @@ s32 sub_08003FAC(void) {
     var_r8 = -1;
     *(u8 *)0x03000B38 = 1U;
     do {
-        sub_080048A4(1);
+        waitFrames(1);
         keyPollInput();
         if (9 & *(u16 *)0x03004FD0) {
             objTryAllocSlot(0x30);

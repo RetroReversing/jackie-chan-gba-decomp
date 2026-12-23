@@ -19,10 +19,14 @@ extern f32 m2c_fbits;
 s32 actorStartAnimByOrder(void *, M2C_UNK *);                /* extern */
 extern M2C_UNK sub_080129CC;
 
-void objSetPosition(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x48) = arg2;
-    if (actorStartAnimByOrder(arg0, &sub_080129CC) == 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080129CC;
+/**
+ * Stores a new X and Y position on the object at +0x44 and +0x48. If the actor start-animation helper
+ * returns 0, it also sets the object's step callback at +0x20 to sub_080129CC.
+ */
+void objSetPosition(void *obj, s32 x, s32 y) {
+    M2C_FIELD(obj, s32 *, 0x44) = x;
+    M2C_FIELD(obj, s32 *, 0x48) = y;
+    if (actorStartAnimByOrder(obj, &sub_080129CC) == 0) {
+        M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_080129CC;
     }
 }

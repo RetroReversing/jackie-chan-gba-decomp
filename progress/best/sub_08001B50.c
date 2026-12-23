@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08000A00(M2C_UNK *);                    /* extern */
+M2C_UNK setCurrentEntryValue(M2C_UNK *);                    /* extern */
 M2C_UNK actorCacheSpriteSlot(u16 *);                        /* extern */
-M2C_UNK sub_08000A64(s32);                          /* extern */
+M2C_UNK spriteSelectSlot(s32);                          /* extern */
 M2C_UNK sub_08001A3C(u8);                           /* extern */
 M2C_UNK sub_08002B78();                             /* extern */
 M2C_UNK setEaseTarget(u8);                           /* extern */
 M2C_UNK sub_08003110(s32);                          /* extern */
 M2C_UNK setEntryStepLevel(u8);                           /* extern */
 M2C_UNK objSpawnEntity(s32);                          /* extern */
-M2C_UNK sub_08007D54();                             /* extern */
+M2C_UNK initBlockPool();                             /* extern */
 s32 spawnSpriteAt(s32, u16, u16, u16);               /* extern */
 M2C_UNK sub_0801BBBA(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
@@ -42,7 +42,7 @@ void sub_08001B50(void) {
     s32 temp_r1;
     u16 *var_r1;
 
-    sub_08007D54();
+    initBlockPool();
     *(s8 *)0x03005124 = 0;
     *(s16 *)0x04000000 = 0x1F40;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
@@ -91,10 +91,10 @@ sub_0801CCD6(0x03004AE0);
 sub_0801CCD6(0x03004AE0);
     *(s32 *)0x03003E58 = spawnSpriteAt(0x11, (u16) M2C_FIELD(var_r1, s32 *, 0x5C), (u16) M2C_FIELD(var_r1, s32 *, 0x60), (u16) M2C_FIELD(var_r1, s32 *, 0x64));
     if (*(s32 *)0x03003E84 != 0) {
-        sub_08000A00(&sub_08000800);
-        sub_08000A64(1);
+        setCurrentEntryValue(&sub_08000800);
+        spriteSelectSlot(1);
     } else {
-        sub_08000A00(&updateTrackedObjPos);
+        setCurrentEntryValue(&updateTrackedObjPos);
         actorCacheSpriteSlot(*(u16 **)0x03003E1C);
     }
     *(s16 *)0x03004FD0 = *(s16 *)0x03004FD4 = 0;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 u8 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 s32 actorUpdateFacing(void *, u16 *);                /* extern */
-extern s32 sub_08017AA8;
+extern s32 actorStartEffectWait;
 
 extern s32 gRelocBase;
 
@@ -98,7 +98,7 @@ block_9:
         var_r0 = arg0 + 0x122;
 block_10:
         if (*var_r0 == 0) {
-            (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_08017AA8;
+            (*(s32 **)((s8 *)arg0 + 0x20)) = &actorStartEffectWait;
         }
     }
 }

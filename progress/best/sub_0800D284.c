@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 M2C_UNK sub_08005EA0(u16 *, void *);                /* extern */
-M2C_UNK sub_0800BD7C(void *);                       /* extern */
+M2C_UNK objInitCallbackState(void *);                       /* extern */
 void *sub_0801C2F8(s32, void *);                    /* extern */
 extern M2C_UNK actorResetToStart;
 
@@ -122,6 +122,6 @@ void sub_0800D284(void *arg0) {
             M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorResetToStart;
         }
     } else {
-        sub_0800BD7C(arg0);
+        objInitCallbackState(arg0);
     }
 }

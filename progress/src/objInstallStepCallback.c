@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08002D34();                             /* extern */
-extern M2C_UNK sub_08007244;
+extern M2C_UNK objStartTrackedPos;
 
 void objInstallStepCallback(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08007244;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objStartTrackedPos;
     sub_08002D34();
 }

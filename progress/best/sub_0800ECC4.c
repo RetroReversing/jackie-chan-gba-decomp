@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08001E4C();                             /* extern */
+s32 saveSlotWriteIfEnabled();                             /* extern */
 
 extern u32 D_03003E14;
 extern u8 gSequenceStage;
@@ -93,6 +93,6 @@ __repair_addr = (char *)(0x03003C94 + (s32) ((var_r3 * 8) + (gSequenceStage * 0x
             *(s32 *)(gSaveSnapshot + (s32) (var_r2 + (temp_r0_a1 + (gSequenceStage * 0x18)))) = (u8) *(s32 *)(0x03003E18 + (s32) var_r2);
             var_r2 = (void *) (u8) (var_r2 + 1);
         } while ((u32) var_r2 <= 2U); } while (0);
-        sub_08001E4C();
+        saveSlotWriteIfEnabled();
     }
 }

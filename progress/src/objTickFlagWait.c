@@ -16,18 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800BD7C(void *);                       /* extern */
+M2C_UNK objInitCallbackState(void *);                       /* extern */
 extern M2C_UNK objBeginFlagWait;
 
 /**
  * Per-frame callback that waits on a flag. If the sprite's flag 0x08 is set, it passes the object to
- * sub_0800BD7C and returns. Otherwise, if the object's flag 0x08 at offset 0x28 is set, it installs
+ * objInitCallbackState and returns. Otherwise, if the object's flag 0x08 at offset 0x28 is set, it installs
  * objBeginFlagWait as the update callback. actorInitIdleState calls it.
  */
 void objTickFlagWait(void *obj) {
     void *__repair_hdr_arg0 = obj;
     if (8 & M2C_FIELD(M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        sub_0800BD7C(obj);
+        objInitCallbackState(obj);
         return;
     }
     if ((s32) (M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28) << 0x1D) < 0) {

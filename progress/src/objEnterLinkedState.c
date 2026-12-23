@@ -3,12 +3,12 @@ typedef struct { u8 pad0[4]; u8 m4; u8 pad5[0x13]; Anim *m18; } Obj;
 typedef struct Arg { u8 pad0[0x18]; Anim *m18; u8 pad1C[4]; void (*m20)(struct Arg *); void (*m24)(void); u8 pad28[0x5C]; u16 *m84; } Arg;
 extern u32 gRelocBase;
 extern void objRunAltCallback(Arg *);
-extern void sub_08011B30(void);
+extern void objLinkedStateAltTick(void);
 
 /**
  * Puts this object into its linked state and sets up the object it is linked to. It resets both
  * animation records to their state values, sets bit 2 in the target's flag byte, then installs
- * sub_08011B30 and objRunAltCallback as the callbacks and runs the alt callback.
+ * objLinkedStateAltTick and objRunAltCallback as the callbacks and runs the alt callback.
  */
 void objEnterLinkedState(Arg *self)
 {
@@ -49,7 +49,7 @@ void objEnterLinkedState(Arg *self)
     }
     target->m4 |= 4;
     do { do { do {
-    self->m24 = sub_08011B30;
+    self->m24 = objLinkedStateAltTick;
     self->m20 = objRunAltCallback;
     self->m20(self);
     } while (0); } while (0); } while (0);

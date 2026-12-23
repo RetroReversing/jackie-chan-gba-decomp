@@ -21,7 +21,7 @@ M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
 extern M2C_UNK objEnterTimedWait;
-extern M2C_UNK sub_08014954;
+extern M2C_UNK objBeginSlotUpdate;
 extern M2C_UNK objStartAnimFromTable;
 
 struct FixedRec_03004FF8 { u8 pad0[0x1]; u8 m1; };
@@ -47,7 +47,7 @@ void sub_08013920(void *arg0) {
     M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1, u8 *, 0xC));
     objTryAllocSlot(0x22);
     if ((s32) (M2C_FIELD(arg0, u8 *, 0x29) << 0x1B) < 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x90) = &sub_08014954;
+        M2C_FIELD(arg0, M2C_UNK **, 0x90) = &objBeginSlotUpdate;
         sub_08004F10(var_r6, var_r6, arg0, (((struct FixedRec_03004FF8 *)0x03004FF8)->m1), 6);
         M2C_FIELD(arg0, u8 *, 0x29) = (u8) (-0x11 & M2C_FIELD(arg0, u8 *, 0x29));
     }

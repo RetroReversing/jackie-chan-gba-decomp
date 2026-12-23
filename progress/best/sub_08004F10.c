@@ -21,7 +21,7 @@ M2C_UNK actorSetAnimState(u8);                           /* extern */
 u16 *spriteCreateAt(s32);                             /* extern */
 M2C_UNK sub_08004D28(M2C_UNK *, M2C_UNK *, u16 *, u16 *); /* extern */
 M2C_UNK sub_08008F0C(void *, u32);                  /* extern */
-M2C_UNK sub_08018CA0(void *, u16);                  /* extern */
+M2C_UNK addPendingNumber(void *, u16);                  /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK screenRunUntilBPressed(s32);                          /* extern */
 void *sub_0801C2F8(s32, void *);                    /* extern */
@@ -312,7 +312,7 @@ loop_34:
             temp_r4 = temp_r4 - var_r0_3;
             (((Rec_sub_08004F10_temp_r3_3 *) temp_r3_3)->m2) = temp_r4;
             (((Rec_sub_08004F10_sp1C *) sp1C)->mFC) = (s32) ((((Rec_sub_08004F10_sp1C *) sp1C)->mFC) + 1);
-            sub_08018CA0(arg2, (u16) (objSetAnimTier() * temp_r4));
+            addPendingNumber(arg2, (u16) (objSetAnimTier() * temp_r4));
         }
         actorSetAnimState(*(s32 *)(0x03004FE0 + (arg4 * 4)));
     }

@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080044F4();                             /* extern */
+M2C_UNK objApplyEntityKind();                             /* extern */
 
 void sub_08007C48(void *arg0) {
-    sub_080044F4();
+    objApplyEntityKind();
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
 }

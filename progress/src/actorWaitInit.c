@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0801AA44;
+extern M2C_UNK actorWaitTimeout;
 extern M2C_UNK objWaitMaskCb;
 
 /**
@@ -41,7 +41,7 @@ void actorWaitInit(void *actor) {
         waitCb = &objWaitMaskCb;
     } else {
         M2C_FIELD(actor, s16 *, 0x122) = 0x50;
-        waitCb = &sub_0801AA44;
+        waitCb = &actorWaitTimeout;
     }
     M2C_FIELD(actor, M2C_UNK **, 0x20) = waitCb;
 }

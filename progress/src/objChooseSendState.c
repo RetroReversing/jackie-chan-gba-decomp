@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08017B5C;
+extern M2C_UNK actorCheckTargetFlag;
 extern M2C_UNK objEnterSendState;
 
 typedef struct {
@@ -39,7 +39,7 @@ typedef struct {
 /**
  * Chooses the callback that runs next for an object. If its flag at 0x2C is clear, it installs
  * objEnterSendState. Otherwise it sets the sprite's state to 3, clears its 0x08 bit, and installs
- * sub_08017B5C.
+ * actorCheckTargetFlag.
  */
 void objChooseSendState(void *obj) {
     s32 lit0_;
@@ -55,7 +55,7 @@ void objChooseSendState(void *obj) {
         (((Rec_sub_08017B28_temp_r1 *) sprite)->m9) = 0;
         (((Rec_sub_08017B28_temp_r1 *) sprite)->mB) = 0;
         (((Rec_sub_08017B28_temp_r1 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_08017B28_temp_r1 *) sprite)->mC));
-        next = &sub_08017B5C;
+        next = &actorCheckTargetFlag;
     }
     (((Rec_sub_08017B28_arg0 *) obj)->m20) = next;
 }

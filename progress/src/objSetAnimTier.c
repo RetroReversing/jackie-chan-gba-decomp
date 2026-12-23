@@ -3,7 +3,7 @@ struct ObjRec { u8 pad0[0x18]; struct AnimRec *anim; u8 pad1C[4]; void (*cb)(voi
 
 extern u16 *gCurObjRef;
 extern u8 gRelocBase[];
-void sub_08003260(void);
+void actorStartCountdown(void);
 
 /**
  * Sets the animation tier of the current object. Values up to 9 give tier 1,
@@ -48,6 +48,6 @@ s32 objSetAnimTier(u32 value) {
         anim->flags &= 0xF7;
         tier = 3;
     }
-    obj->cb = sub_08003260;
+    obj->cb = actorStartCountdown;
     return tier;
 }

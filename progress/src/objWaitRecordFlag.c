@@ -16,10 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_080173CC;
+extern M2C_UNK actorStartShortWaitState;
 
-void objWaitRecordFlag(void *arg0) {
-    if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080173CC;
+/**
+ * Checks the record at the actor's +0x18 pointer. If its flag bit 0x08 (byte +0xC) is set, it points
+ * the actor's +0x20 callback at actorStartShortWaitState. It is the per-frame check used while an
+ * actor waits to start.
+ */
+void objWaitRecordFlag(void *obj) {
+    if (8 & M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x18), u8 *, 0xC)) {
+        M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorStartShortWaitState;
     }
 }

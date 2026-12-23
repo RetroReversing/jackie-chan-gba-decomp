@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08020D3C();                             /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_08011C78;
+extern M2C_UNK objBeginFallState;
 
 typedef struct {
     char pad0[0x18];
@@ -38,7 +38,7 @@ typedef struct {
 
 /*
  * Puts an object into its run state: sets the sprite's animation to 0x19,
- * clears two sprite fields and flag bit 0x08, installs sub_08011C78 as the
+ * clears two sprite fields and flag bit 0x08, installs objBeginFallState as the
  * next callback and objRunAltCallback as the step callback, then runs that
  * step callback once right away.
  */
@@ -52,7 +52,7 @@ void objBeginRunState(void *arg0) {
     (((ObjRunSprite *) sprite)->unk9) = 0;
     (((ObjRunSprite *) sprite)->unkB) = 0;
     (((ObjRunSprite *) sprite)->flags) = (u8) (0xF7 & (((ObjRunSprite *) sprite)->flags));
-    (((ObjRunBase *) arg0)->nextCallback) = &sub_08011C78;
+    (((ObjRunBase *) arg0)->nextCallback) = &objBeginFallState;
     (((ObjRunBase *) arg0)->stepCallback) = &objRunAltCallback;
     ((void (*)()) ((((ObjRunBase *) arg0)->stepCallback)))(arg0);
 }

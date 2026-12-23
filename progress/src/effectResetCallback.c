@@ -18,14 +18,19 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK actorTickAndArm;
 
-void effectResetCallback(void *arg0) {
-    void *temp_r2;
+/**
+ * Resets an effect object for a new run: sets bit 0x10 of its flags
+ * byte, clears the timer bytes and bit 0x08 of the record at 0x18,
+ * then installs actorTickAndArm as the per-frame callback at 0x20.
+ */
+void effectResetCallback(void *obj) {
+    void *rec;
 
-    M2C_FIELD(arg0, u8 *, 0) = (u8) (0x10 | M2C_FIELD(arg0, u8 *, 0));
-    temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-    M2C_FIELD(temp_r2, s8 *, 8) = 0;
-    M2C_FIELD(temp_r2, s8 *, 9) = 0;
-    M2C_FIELD(temp_r2, s8 *, 0xB) = 0;
-    M2C_FIELD(temp_r2, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r2, u8 *, 0xC));
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorTickAndArm;
+    M2C_FIELD(obj, u8 *, 0) = (u8) (0x10 | M2C_FIELD(obj, u8 *, 0));
+    rec = M2C_FIELD(obj, M2C_UNK **, 0x18);
+    M2C_FIELD(rec, s8 *, 8) = 0;
+    M2C_FIELD(rec, s8 *, 9) = 0;
+    M2C_FIELD(rec, s8 *, 0xB) = 0;
+    M2C_FIELD(rec, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(rec, u8 *, 0xC));
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorTickAndArm;
 }

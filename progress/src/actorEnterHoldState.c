@@ -3,13 +3,13 @@ struct Obj { u8 pad0[0x18]; struct Sub *m18; u8 pad1C[4]; void (*m20)(void); voi
 extern u16 D_08022688[];
 extern s32 D_03000C18;
 extern s32 D_03000C1C;
-void sub_0800BD7C(void);
+void objInitCallbackState(void);
 void objRunAltCallback(void);
 void sub_08020D3C(struct Obj *);
 
 /**
  * Enters the held-input state for an actor: it sets the anim state to 0x1E, clears the anim flags,
- * loads the 0x180 starting timer from a table, and installs sub_0800BD7C and objRunAltCallback as the
+ * loads the 0x180 starting timer from a table, and installs objInitCallbackState and objRunAltCallback as the
  * per-frame and alternate callbacks. Called from sub_0800B9D0 when the 0x80 input mask is held.
  */
 void actorEnterHoldState(struct Obj *obj) {
@@ -22,7 +22,7 @@ void actorEnterHoldState(struct Obj *obj) {
     obj->f28 = 0;
     D_03000C18 = 0;
     D_03000C1C = 0;
-    obj->m24 = sub_0800BD7C;
+    obj->m24 = objInitCallbackState;
     obj->m20 = objRunAltCallback;
     sub_08020D3C(obj);
 }

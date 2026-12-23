@@ -16,7 +16,7 @@ struct Obj {
 extern void (*gObjPreHook)(Obj *);
 extern void (*gObjDoneHook)(Obj *);
 extern u32 gSlotDefaults[];
-void sub_08007244(Obj *);
+void objStartTrackedPos(Obj *);
 void sub_08007270(void);
 
 /**
@@ -30,7 +30,7 @@ void objHandleMsg(Obj *obj, Msg *msg) {
     }
     obj->slots[msg->id] = gSlotDefaults[0];
     msg->handled = 1;
-    sub_08007244(obj);
+    objStartTrackedPos(obj);
     if (msg->id == obj->lastId) {
         if (gObjDoneHook != 0) {
             gObjDoneHook(obj);

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08020D3C();                             /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objInitCallbackState;
 
 typedef struct {
     char pad0[0x18];
@@ -43,7 +43,7 @@ typedef struct {
 
 /**
  * Starts an actor's animation state. It sets the sprite's animation index to 0x1F, loads a timer from
- * a constant table, sets the 0x20 state flag, resets the two global counters and installs sub_0800BD7C
+ * a constant table, sets the 0x20 state flag, resets the two global counters and installs objInitCallbackState
  * as the update callback. It then runs objRunAltCallback once. The purpose is inferred from its
  * callees, so treat the name as provisional.
  */
@@ -61,7 +61,7 @@ void actorInitAnim(void *arg0) {
     (((Rec_sub_0800BEC4_arg0 *) arg0)->m28) = (u8) (0x20 | (((Rec_sub_0800BEC4_arg0 *) arg0)->m28));
     D_03000C18 = 0;
     D_03000C1C = 0;
-    (((Rec_sub_0800BEC4_arg0 *) arg0)->m24) = &sub_0800BD7C;
+    (((Rec_sub_0800BEC4_arg0 *) arg0)->m24) = &objInitCallbackState;
     (((Rec_sub_0800BEC4_arg0 *) arg0)->m20) = &objRunAltCallback;
     ((void (*)()) ((((Rec_sub_0800BEC4_arg0 *) arg0)->m20)))(arg0);
 }

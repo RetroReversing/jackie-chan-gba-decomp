@@ -23,15 +23,15 @@ extern s32 D_03004FC0;
 extern Entry D_080223C0[];
 
 void sub_080047FC(void);
-void sub_08003928(void);
-void sub_08001E68(void);
+void initTableAndTimerChannel(void);
+void saveSlotCheckIfEnabled(void);
 s32 vcountIrqSetup(void);
 void screenRunUntilBPressed(void *);
 void sub_0801C9E8(S *);
 void sub_0801BB0C(s32, void *, S *, s32);
 void sub_080035BC(void *);
-void sub_08009B34(void);
-void sub_080044DC(void);
+void initMainSlotBuf(void);
+void resetObjListAndInit(void);
 void sub_08004584(void);
 u16 sub_08008CE0(void);
 s32 sub_080045F8(void);
@@ -56,8 +56,8 @@ void gameMainLoop(void) {
     for (idx = 0; idx < 3; idx++) {
         D_03003E18[idx] = 0;
     }
-    sub_08003928();
-    sub_08001E68();
+    initTableAndTimerChannel();
+    saveSlotCheckIfEnabled();
     if (vcountIrqSetup() == 0) {
         screenRunUntilBPressed(D_080223CC);
         for (;;) {
@@ -70,12 +70,12 @@ void gameMainLoop(void) {
     sub_0801C9E8(&D_03004AE0);
     sub_0801BB0C(0x1C, D_03004B20, &D_03004AE0, 0);
     sub_080035BC(D_03004B20);
-    sub_08009B34();
+    initMainSlotBuf();
     D_03000B30 = 0;
     D_03000B32 = 3;
     D_03003E60 = -1;
     for (;;) {
-        sub_080044DC();
+        resetObjListAndInit();
         switch (D_03000B32) {
         case 4:
             gSequenceStage = 0;

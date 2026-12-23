@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08002004();                             /* extern */
-M2C_UNK sub_080048A4(s32);                          /* extern */
+M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK sub_08004A58();                             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 s32 sub_08019090(s32, u16, u16);                    /* extern */
-s32 sub_08019154();                                 /* extern */
+s32 allocZeroedBlock108();                                 /* extern */
 M2C_UNK sub_08019180(void);                          /* extern */
 M2C_UNK listAppendSeq(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
@@ -77,14 +77,14 @@ char *__repair_addr;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
     sub_0801CCD6(0x03004AE0);
-    temp_r0_2 = sub_08019154();
+    temp_r0_2 = allocZeroedBlock108();
     listAppendSeq(temp_r0_2, 0x083C51FC);
     listAppendSeq(temp_r0_2, 0x083C521E);
     listAppendSeq(temp_r0_2, 0x083C5240);
     listAppendSeq(temp_r0_2, 0x083C520C);
     listAppendSeq(temp_r0_2, 0x083C522C);
     for (;;) {
-        sub_080048A4(1);
+        waitFrames(1);
         keyPollInput();
         if (gKeysHeld != 0) {
             var_r8 = 0x258;

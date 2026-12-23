@@ -1,4 +1,4 @@
-extern void sub_08003260(void);
+extern void actorStartCountdown(void);
 extern u32 D_03000A5C;
 extern u32 gRelocBase;
 struct Anim { char pad0[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; };
@@ -6,7 +6,7 @@ struct Obj { char pad0[0x18]; struct Anim *anim; char pad1C[4]; void (*func)(voi
 
 /**
  * Sets the current actor's animation id and clears some of its animation flags, then installs
- * sub_08003260 as the actor's callback. The actor pointer comes from D_03000A5C, and gRelocBase is
+ * actorStartCountdown as the actor's callback. The actor pointer comes from D_03000A5C, and gRelocBase is
  * added to it unless bit 16 of the stored value is set. It is used when an actor switches to a new
  * animation.
  */
@@ -33,5 +33,5 @@ void actorSetAnimState(s32 animId) {
     animId = 0xF7;
     do { animId &= q; } while (0);
     ((struct Anim *)base)->mC = animId;
-    ((struct Obj *)p)->func = sub_08003260;
+    ((struct Obj *)p)->func = actorStartCountdown;
 }

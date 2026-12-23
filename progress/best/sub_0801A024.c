@@ -17,19 +17,19 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0800099C();                             /* extern */
-M2C_UNK sub_08000A00(M2C_UNK *);                    /* extern */
-M2C_UNK sub_08000A64(s32);                          /* extern */
+M2C_UNK setCurrentEntryValue(M2C_UNK *);                    /* extern */
+M2C_UNK spriteSelectSlot(s32);                          /* extern */
 s32 spriteBeyondLimit();                                 /* extern */
 M2C_UNK sceneSelectTable();                             /* extern */
 M2C_UNK objSpawnEntity(s32);                          /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK objDestroyAll();                             /* extern */
-M2C_UNK sub_080048A4(s32);                          /* extern */
+M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK counterStart(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCD6();                      /* extern */
 M2C_UNK sub_0801CFE0(M2C_UNK, s32, s32, s32);       /* extern */
-M2C_UNK sub_0801D044(s32);                          /* extern */
+M2C_UNK spriteTableRelease(s32);                          /* extern */
 M2C_UNK sub_0801D60C(s32);                          /* extern */
 extern M2C_UNK sub_080009B0;
 
@@ -60,9 +60,9 @@ char *__repair_addr;
     sceneSelectTable();
     objSpawnEntity(0x96);
     sub_0800099C();
-    sub_08000A00(&sub_080009B0);
+    setCurrentEntryValue(&sub_080009B0);
     held0_ = 0xFFFFU;
-    sub_08000A64(0);
+    spriteSelectSlot(0);
     temp = M2C_FIELD(((void *)0x03004AE0), s32 *, 0x2C);
     temp_r0 = temp;
     carry = (void *)0x03004AE0;
@@ -83,7 +83,7 @@ __repair_addr = (char *)((void *)0x03004AE0);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
     loop_0: {
-        sub_080048A4(1);
+        waitFrames(1);
         keyPollInput();
         
         if ((0xC & (*(u16 *)0x03004FD0)) || (1 & (*(u16 *)0x03004FD0)) || (2 & (*(u16 *)0x03004FD0))) {
@@ -105,7 +105,7 @@ __repair_addr = (char *)((void *)0x03004AE0);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
     sub_0801CCD6();
     objDestroyAll();
-    sub_0801D044(0x03003E30);
+    spriteTableRelease(0x03003E30);
     do { do { *(u8 *)0x03003E80 = temp_r5; } while (0); } while (0);
     return 1;
 }

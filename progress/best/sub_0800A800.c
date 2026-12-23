@@ -23,7 +23,7 @@ M2C_UNK sub_0800D504(void *, s32);                  /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_0800BD7C;
+extern M2C_UNK objInitCallbackState;
 extern M2C_UNK sub_0800C390;
 
 typedef struct {
@@ -298,7 +298,7 @@ do {
         (((Rec_sub_0800A800_arg0 *) arg0)->m68) = 0U;
         (((Rec_sub_0800A800_arg0 *) arg0)->m6C) = 0;
         (((Rec_sub_0800A800_arg0 *) arg0)->m70) = 0U;
-        (((Rec_sub_0800A800_arg0 *) arg0)->m24) = &sub_0800BD7C;
+        (((Rec_sub_0800A800_arg0 *) arg0)->m24) = &objInitCallbackState;
         (((Rec_sub_0800A800_arg0 *) arg0)->m20) = &objRunAltCallback;
         sub_08020D3C(arg0);
         return;
