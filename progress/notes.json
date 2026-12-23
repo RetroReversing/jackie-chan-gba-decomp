@@ -3862,15 +3862,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8ea2d5a7b0bafc438f2daa418d2318c4af453134a513bb0a8a8896661118ec1f"
  },
  {
-  "function": "sub_080053C4",
-  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield), score 2355 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383633.140827,
-  "score_before": 3445,
-  "score_after": 2355,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a908345f76ac223f8a1013241652f2cb340ed3dcc0ab1054a7f7e887746ce5d2"
- },
- {
   "function": "sub_08017228",
   "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, constant_store_local), score 2365 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8876,5 +8867,14 @@
   "score_before": 9210,
   "score_after": 7230,
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:73f7a80de38067ca9fca522a3c6e003cb344067693991d57990d288b8ead4a06"
+ },
+ {
+  "function": "sub_080053C4",
+  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield), score 2355 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383633.140827,
+  "score_before": 3445,
+  "score_after": 2355,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a908345f76ac223f8a1013241652f2cb340ed3dcc0ab1054a7f7e887746ce5d2"
  }
 ]
