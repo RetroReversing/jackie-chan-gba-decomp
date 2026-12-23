@@ -1614,6 +1614,16 @@
     "-O2",
     "-fno-expensive-optimizations"
    ]
+  },
+  "83208:134300936": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "sub_08014508",
+   "vram": 134300936
   }
  },
  "instructions": "",
@@ -1769,7 +1779,8 @@
   "local_source_17179870301": "common_local_source_17179870301.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h"
+  "local_source_17179870341": "common_local_source_17179870341.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_08000258": {
