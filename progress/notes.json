@@ -6243,5 +6243,14 @@
   "score_before": 2045,
   "score_after": 205,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6820284505638d60b3a884b8007730f1c857861cb87a7d0de687af10ccd30573"
+ },
+ {
+  "function": "sub_0800DCE8",
+  "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
+  "by": "manual-bd38819d962a4fd1",
+  "created_at": 1797195990.864695,
+  "score_before": 795,
+  "score_after": 450,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4a822073425a997901f48869b9b15ab37d5a14b35daf064fb73de1ba7b16402e"
  }
 ]

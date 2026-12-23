@@ -16,17 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080051B8(void *);                       /* extern */
+M2C_UNK sub_080051B8(void *, s32);
 extern M2C_UNK sub_0800DC94;
 
 void sub_0800DCE8(void *arg0) {
+    void *arg0_2 = arg0;
   int temp;
     temp = 0x300 & *(u16 *)0x03004FD4;
     if ((temp == 0x300) && (M2C_FIELD(arg0, s32 *, 0x7C) != 0)) {
-        sub_080051B8(arg0);
+        sub_080051B8(arg0, M2C_FIELD(arg0, s32 *, 0x7C));
         return;
     }
-    if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = sub_0800DC94;
+    if (8 & M2C_FIELD(M2C_FIELD(arg0_2, M2C_UNK **, 0x18), u8 *, 0xC)) {
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800DC94;
     }
 }
