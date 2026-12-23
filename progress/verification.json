@@ -49520,6 +49520,78 @@
    "vram": 134221032,
    "unit": "rom",
    "mode": "rom"
+  },
+  "sub_0800A098": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "805a6c224db490650371cda132d57e5c7e4e5c707e8b4a1b1b6ce4adad64f246",
+   "recorded_at": 1798066394.606642,
+   "attempt_id": 17179881083,
+   "source_sha256": "56d36924de9311097ae35927cbca7764cf7268663d11699f05ba5afa34fd2ee5",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "7024b70695e1ede54b5faaba5044736540aecc3c71c1e7c57aa380ef470eaf71",
+   "relocations_sha256": "d661c6aa99ecaf5f6256b0861440ee7551f600e7ea31940c8c6dcd35532f8a74",
+   "vram": 134258840,
+   "unit": "rom",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -50335,7 +50407,8 @@
   "a17476cd2ce53a37cb375667e6d361c882863bdff888e9c6e1eaa7e35b545882": "typedef struct { u16 xMin, xMax, yMin, yMax; } SpeedRange;\ntypedef struct {\n    u8 pad0[5];\n    u8 type;\n    u8 pad6[0x1A];\n    void *update;\n    u8 pad24[4];\n    u8 b0 : 1;\n    u8 b1 : 6;\n    u8 b7 : 1;\n    u8 pad29[0x1B];\n    s32 velX;\n    s32 velY;\n} SpeedObj;\n\nextern SpeedRange D_030053B0[];\ns32 randNext();\ns32 randModulo(s32, s32);\ns32 actorStartAnimByOrder();\nvoid sub_080129CC();\n\nstatic inline u32 RandRange(u32 a, u32 b) {\n    if (a < b) {\n        u32 d = b - a;\n        return randModulo(randNext(), d) + a;\n    } else if (b < a) {\n        u32 d = a - b;\n        return randModulo(randNext(), d) + b;\n    } else\n        return a;\n}\n\nstatic inline void SetAnim(SpeedObj *obj, void *fn) {\n    if (actorStartAnimByOrder(obj, fn) == 0)\n        obj->update = fn;\n}\n\nvoid sub_08013A0C(SpeedObj *obj) {\n    u32 x, y;\n\n    obj->b7 = 1;\n    obj->b0 = 0;\n    x = RandRange(D_030053B0[obj->type > 5].xMin, D_030053B0[obj->type > 5].xMin);\n    y = RandRange(D_030053B0[obj->type > 5].yMin, D_030053B0[obj->type > 5].yMax);\n    obj->velX = x;\n    obj->velY = y;\n    SetAnim(obj, sub_080129CC);\n}\n",
   "66108f2d1b1ec46e37058cc20d4e58ff6a40c4327508044ad651c55d14dcd993": "typedef struct { u8 pad0; u8 type; } Ent;\ntypedef struct { u8 pad0[0xC]; u8 flags; } Sprite;\ntypedef struct { u8 pad0[0x18]; Sprite *sprite; u8 pad1C[0x2C]; s32 f48; } Obj;\nextern u16 D_03004BB0;\nextern Ent *D_03004BC0[];\nextern u16 D_083C56E4;\nextern u16 D_083C56E8;\ns32 actorSpawnChildSprite(s32, Obj *, s16, s16, s16);\n\nvoid sub_08019BC4(Obj *obj, s32 kind) {\n    Obj *self = obj;\n    s16 x = 0x30;\n    s16 y = 0;\n    s16 z = -10;\n    u8 n = 0;\n    u8 i;\n    s32 id1;\n    s32 id2;\n\n    for (i = 0; i < D_03004BB0; i++) {\n        if (D_03004BC0[i]->type == 1)\n            n++;\n    }\n    self->f48 = n;\n    switch (kind) {\n    case 1:\n    default:\n        id1 = 0x83;\n        id2 = 0x6C;\n        break;\n    case 2:\n        x = 0x20;\n        z = 0;\n        id1 = 0x80;\n        id2 = 0x7D;\n        break;\n    case 0:\n        id1 = 0x81;\n        id2 = 0x7E;\n        break;\n    case 3:\n        x = D_083C56E4;\n        y = 0;\n        z = -8;\n        if (obj->sprite->flags & 1)\n            x = D_083C56E8;\n        id1 = 0x82;\n        id2 = 0x7F;\n        break;\n    }\n    if ((u32)self->f48 <= 4) {\n        actorSpawnChildSprite(id1, self, 0, 0x38, -8);\n        actorSpawnChildSprite(id2, self, x, y, z);\n    }\n}\n",
   "3b632238c4b64ece8b6612950ea3ac20d00cbfa873084f3ce028ae057c54af4b": "typedef struct { u16 x; u16 y; } Pos;\ntypedef struct {\n    u8 pad0[2];\n    u8 b2;\n    u8 b3;\n    u8 pad4[2];\n    u16 mode;\n    u8 pad8[4];\n    u16 mC;\n    u16 mE;\n    u16 m10;\n    u8 pad12[2];\n    s32 m14;\n    s32 m18;\n    u8 pad1C[0x10];\n    s32 m2C;\n    s32 m30;\n} Screen;\n\nextern void sub_0801CFE0(Pos *, Screen *, int, int);\nextern void sceneSelectTable(void);\nextern void objSpawnEntity(int);\nextern void sub_0800099C(void);\nextern void setCurrentEntryValue(void *);\nextern void spriteSelectSlot(int);\nextern void sub_0801CCD6(Screen *);\nextern void waitFrames(int);\nextern void keyPollInput(void);\nextern void sub_0801D60C(Pos *);\nextern int spriteBeyondLimit(void);\nextern void counterStart(int, int);\nextern void objUpdateAll(void);\nextern void objDestroyAll(void);\nextern void sub_0801D044(Pos *);\nextern void spriteTableRelease(Pos *);\nextern void sub_080009B0(void);\n\nextern u8 D_03003E80;\nextern Pos D_03003E30;\nextern Screen D_03004AE0;\nextern u16 D_03004FD0;\n\nstatic inline void setColour(Screen *s, int v)\n{\n    s->b2 = v;\n    s->b3 = v;\n}\n\nstatic inline void restore(Screen *s, int v, s32 a, s32 b)\n{\n    if (a != 0) {\n        s->m14 = a;\n        s->mC = 0xFFFF;\n    }\n    if (b != 0) {\n        s->m18 = b;\n        s->mE = 0xFFFF;\n    }\n    setColour(s, v);\n}\n\nstatic inline void fadeSet(Screen *s, int v, int z)\n{\n    s->m10 = z;\n    setColour(s, v);\n}\n\nint sub_0801A024(void)\n{\n    u8 saved;\n    int running;\n\n    saved = D_03003E80;\n    D_03003E80 = 0xF;\n    D_03003E30.x = 0;\n    D_03003E30.y = 0;\n    sub_0801CFE0(&D_03003E30, &D_03004AE0, 0x1B, 0xF);\n    sceneSelectTable();\n    objSpawnEntity(0x96);\n    sub_0800099C();\n    setCurrentEntryValue(sub_080009B0);\n    spriteSelectSlot(0);\n    restore(&D_03004AE0, 0x1F, D_03004AE0.m2C, D_03004AE0.m30);\n    D_03004AE0.mode = 1;\n    sub_0801CCD6(&D_03004AE0);\n    running = -1;\n    do {\n            waitFrames(1);\n        keyPollInput();\n        if (D_03004FD0 & 0xC || D_03004FD0 & 1 || D_03004FD0 & 2)\n            running = 0;\n        objUpdateAll();\n        sub_0801D60C(&D_03003E30);\n        if (spriteBeyondLimit() != 0)\n            running = 0;\n    } while (running != 0);\n    if (running)\n        running = 0;\n    counterStart(7, 0);\n    fadeSet(&D_03004AE0, 0x1F, 0);\n    D_03004AE0.mC |= 0xFFFF;\n    D_03004AE0.mE |= 0xFFFF;\n    D_03004AE0.mode = 9;\n    sub_0801CCD6(&D_03004AE0);\n    objDestroyAll();\n    sub_0801D044(&D_03003E30);\n    D_03003E80 = saved;\n    return 1;\n}\n",
-  "8ed1a3ef86337563f2ececa69a606117f64a5c8d9165576bd880516901317c85": "s32 bitReverseByte(u8);\n\ntypedef struct {\n    u8 bits;\n    u8 dataLen;\n    u8 checkLen;\n    u8 data[64];\n} CodeBuf;\n\nvoid sub_08000CE8(CodeBuf *code, u8 *src) {\n    u8 i;\n    u8 shift = 0;\n    u8 j = 0;\n    u8 add;\n    u8 mask;\n    u8 part;\n    u32 hash;\n    u32 hashMask;\n\n    for (i = 0; i < code->dataLen; i++) {\n        u16 v = ((u8)bitReverseByte(src[j]) << 8) | (u8)bitReverseByte(src[j + 1]);\n        v <<= shift;\n        part = v >> (16 - code->bits);\n        code->data[i] = part;\n        shift += code->bits;\n        if (shift > 7) {\n            shift -= 8;\n            j++;\n        }\n    }\n    add = 0x17;\n    mask = (1 << code->bits) - 1;\n    for (i = 0; i < code->dataLen; i++) {\n        code->data[i] = (code->data[i] + add) & mask;\n        add += 0x11;\n    }\n\n    hashMask = (1 << (code->bits * code->checkLen)) - 1;\n    hash = 0;\n    for (i = 0; i < code->dataLen; i++) {\n        hash += (hash << 4) + (hash << 8) + (hash << 12);\n        hash = (code->data[i] + hash) & hashMask;\n    }\n    hash = (hash + 0x5189B6F1) & hashMask;\n    for (i = 0; i < code->checkLen; i++) {\n        part = hash & ((1 << code->bits) - 1);\n        hash >>= code->bits;\n        code->data[code->dataLen + i] = part;\n    }\n\n    for (i = 0; i < code->dataLen + code->checkLen - 1; i++) {\n        code->data[i] ^= code->data[code->dataLen + code->checkLen - 1];\n    }\n}\n"
+  "8ed1a3ef86337563f2ececa69a606117f64a5c8d9165576bd880516901317c85": "s32 bitReverseByte(u8);\n\ntypedef struct {\n    u8 bits;\n    u8 dataLen;\n    u8 checkLen;\n    u8 data[64];\n} CodeBuf;\n\nvoid sub_08000CE8(CodeBuf *code, u8 *src) {\n    u8 i;\n    u8 shift = 0;\n    u8 j = 0;\n    u8 add;\n    u8 mask;\n    u8 part;\n    u32 hash;\n    u32 hashMask;\n\n    for (i = 0; i < code->dataLen; i++) {\n        u16 v = ((u8)bitReverseByte(src[j]) << 8) | (u8)bitReverseByte(src[j + 1]);\n        v <<= shift;\n        part = v >> (16 - code->bits);\n        code->data[i] = part;\n        shift += code->bits;\n        if (shift > 7) {\n            shift -= 8;\n            j++;\n        }\n    }\n    add = 0x17;\n    mask = (1 << code->bits) - 1;\n    for (i = 0; i < code->dataLen; i++) {\n        code->data[i] = (code->data[i] + add) & mask;\n        add += 0x11;\n    }\n\n    hashMask = (1 << (code->bits * code->checkLen)) - 1;\n    hash = 0;\n    for (i = 0; i < code->dataLen; i++) {\n        hash += (hash << 4) + (hash << 8) + (hash << 12);\n        hash = (code->data[i] + hash) & hashMask;\n    }\n    hash = (hash + 0x5189B6F1) & hashMask;\n    for (i = 0; i < code->checkLen; i++) {\n        part = hash & ((1 << code->bits) - 1);\n        hash >>= code->bits;\n        code->data[code->dataLen + i] = part;\n    }\n\n    for (i = 0; i < code->dataLen + code->checkLen - 1; i++) {\n        code->data[i] ^= code->data[code->dataLen + code->checkLen - 1];\n    }\n}\n",
+  "56d36924de9311097ae35927cbca7764cf7268663d11699f05ba5afa34fd2ee5": "typedef struct {\n    u8 width;\n    u8 height;\n    u8 pad02[0x14];\n    u16 y;\n    u8 pad18[2];\n    u16 x;\n} MapLayer;\n\ntypedef struct {\n    u8 pad00[4];\n    u32 wrapX : 1;\n    u32 wrapY : 1;\n    u8 pad05[7];\n    MapLayer *layers[4];\n} MapInfo;\n\ntypedef struct {\n    u16 tileX;\n    u16 tileY;\n    u32 pad04;\n    s32 layer;\n} MapCam;\n\nvoid sub_0800A340(MapCam *, s32, s32, MapInfo *);\nstatic inline s32 Max(s32 a, s32 b) { if (a > b) return a; else return b; }\nstatic inline s32 Min(s32 a, s32 b) { if (a < b) return a; else return b; }\n\n#define LAYER map->layers[cam->layer]\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\n\nvoid sub_0800A098(MapCam *cam, MapInfo *map) {\n    s32 tileY = LAYER->y >> 5;\n    s32 tileX = LAYER->x >> 5;\n\n    if (tileX != cam->tileY) {\n        s32 i;\n        u16 col; if (map->wrapY) col = tileX - 1; else col = tileX + 6;\n        i = (s16)col;\n        if (i >= 0) {\n            if (i < map->layers[cam->layer]->height) {\n                u32 end; s32 t;\n                t = map->layers[cam->layer]->y >> 5; t--; i = t > 0 ? (s16)t : 0;\n                t = map->layers[cam->layer]->y + 0xF0; end = (t >> 5) + 1 < map->layers[cam->layer]->width ? (s16)((t >> 5) + 1) : map->layers[cam->layer]->width;\n                for (; i <= end; i++) {\n                    sub_0800A340(cam, i, (s16)col, map);\n                }\n            }\n        }\n        cam->tileY = tileX;\n    }\n    if (tileY != cam->tileX) {\n        s32 i;\n        u16 row; if (map->wrapX) row = tileY - 1; else row = tileY + 8;\n        i = (s16)row;\n        if (i >= 0) {\n            if (i < map->layers[cam->layer]->width) {\n                u32 end; s32 t;\n                t = map->layers[cam->layer]->x >> 5; t--; i = t > 0 ? (s16)t : 0;\n                t = map->layers[cam->layer]->x + 0xA0; end = (t >> 5) + 1 < map->layers[cam->layer]->height ? (s16)((t >> 5) + 1) : map->layers[cam->layer]->height;\n                for (; i <= end; i++) {\n                    sub_0800A340(cam, (s16)row, i, map);\n                }\n            }\n        }\n        cam->tileX = tileY;\n    }\n}\n"
  },
  "headers": {
   "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
