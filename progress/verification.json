@@ -48872,6 +48872,78 @@
    "vram": 134241772,
    "unit": "rom",
    "mode": "rom"
+  },
+  "sub_0801ADC0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "805a6c224db490650371cda132d57e5c7e4e5c707e8b4a1b1b6ce4adad64f246",
+   "recorded_at": 1798062615.985334,
+   "attempt_id": 17179881052,
+   "source_sha256": "38cae8840b44f07f9ca004faf250d3406d928ae1bc5ac5a37ca6bb4ffed3d618",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "51f9b27de09b439785305966bb5019cff638e8f67a8537a3b7dadf981e07efcd",
+   "relocations_sha256": "45e927de31009c90b55fe5dbd855d5838c7e9cf918f34c79a14de93e442daec6",
+   "vram": 134327744,
+   "unit": "rom",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -49678,7 +49750,8 @@
   "e763cf6c619cce582bd29d79a8877f90e15480833b1a46837ca81849ecd23fee": "typedef struct {\n    s32 min;\n    s32 max;\n    s32 size;\n    s32 step;\n    u16 delay;\n    u8 pad[10];\n} Sweep;\n\ntypedef struct {\n    u8 pad0[0x14];\n    Sweep sweeps[1];\n} Inst;\n\ntypedef struct {\n    u8 pad0[0x10];\n    u8 index;\n    u8 pad11;\n    u8 active;\n    s8 dir;\n    u8 timer;\n    u8 pad15[0x27];\n    Inst *inst;\n    u8 pad40[4];\n    s32 addr;\n    s32 pos;\n} Voice;\n\nvoid sub_08020418(Voice *voice) {\n    if (voice->active != 0) {\n        if (--voice->timer == 0) {\n            s32 old = voice->pos;\n            Inst *inst = voice->inst;\n\n            voice->timer = inst->sweeps[voice->index].delay;\n            if (voice->dir > 0) {\n                voice->pos = old + inst->sweeps[voice->index].step;\n                if (voice->pos + inst->sweeps[voice->index].size > inst->sweeps[voice->index].max) {\n                    voice->pos -= inst->sweeps[voice->index].step * 2;\n                    voice->dir |= -1;\n                }\n            } else {\n                voice->pos = old - inst->sweeps[voice->index].step;\n                if (voice->pos < inst->sweeps[voice->index].min) {\n                    voice->pos += inst->sweeps[voice->index].step * 2;\n                    voice->dir = 1;\n                }\n            }\n            voice->addr = voice->addr - (old << 11) + (voice->pos << 11);\n        }\n    }\n}\n",
   "beab35c87e2158f8a49901381dde7afbd3a6377813ca5d07d16a157f47d5499a": "typedef struct {\n    u8 pad0[8];\n    u8 id;\n    u8 frame;\n    u8 padA;\n    u8 timer;\n    u8 lo : 3;\n    u8 done : 1;\n    u8 hi : 4;\n} Anim;\n\ntypedef struct Obj {\n    u8 pad00[4];\n    u8 timer;\n    u8 pad05[0x13];\n    Anim *anim;\n    u8 pad1C[4];\n    void (*callback)(struct Obj *);\n    u8 pad24[4];\n    u32 b0 : 3;\n    u32 b3 : 1;\n    u32 b4 : 1;\n    u32 b5 : 1;\n    u32 b6 : 2;\n    u8 pad29[0x2C];\n    u32 flags;\n    u8 pad5C[0xC];\n    s32 vx;\n    s32 vy;\n    s32 vz;\n    u8 pad74[0x10];\n    u16 *handle;\n} Obj;\n\nextern u32 gRelocBase;\nextern const u8 D_083C5260[];\ns32 sub_08003964(void);\ns32 sub_0800397C(s32, s32);\nvoid sub_08010388(Obj *);\n\nstatic inline void SetAnim(Anim *anim, u8 id)\n{\n    anim->id = id;\n    anim->frame = 0;\n    anim->timer = 0;\n    ((u8 *)anim)[0xC] &= 0xF7;\n}\n\nstatic inline u32 Rand(u32 n)\n{\n    return sub_0800397C(sub_08003964(), n);\n}\n\nvoid sub_08010234(Obj *obj)\n{\n    Obj *self = obj;\n    s32 stop;\n    Obj *other;\n    u32 base;\n    u16 **anchor = &obj->handle;\n    u32 *bank = &gRelocBase;\n\n    other = (Obj *)*anchor;\n    do { base = *bank; } while (0);\n    if (other != 0) { other = (Obj *)(u32)*(u16 *)other; if ((u32)other & 0x10000) base = 0; other = (Obj *)((u8 *)other + base); }\n    stop = 0;\n    obj->vx = Rand(0xFF) + 0x100;\n    obj->vz = Rand(0xFF);\n    obj->timer = 0x78;\n    if (!(obj->flags & 0x808) && Rand(0xFF) <= 0x7E)\n        obj->b5 = 1;\n    else if (!(self->flags & 0x1010))\n        self->b5 = 0;\n    else\n        stop = 1;\n    if (!(self->flags & 0x404) && Rand(0xFF) <= 0x7E)\n        self->b3 = 1;\n    else if (!(self->flags & 0x202))\n        self->b3 = 0;\n    else\n        stop |= 2;\n    if (stop == 3) {\n        self->vx = 0;\n        self->vy = 0;\n        self->vz = 0;\n    } else {\n        obj->timer = Rand(0x1E) + 0xA;\n        {\n            Anim *anim;\n            u8 id = D_083C5260[self->handle != 0 ? 3 : 2];\n            anim = obj->anim;\n            if (anim->id != id)\n                SetAnim(anim, id);\n        }\n        if (self->handle != 0 && other->anim->id != 3)\n            SetAnim(other->anim, 3);\n        obj->callback = sub_08010388;\n    }\n}\n",
   "3126bb2e51bb23aa3b60d7c8a787e3d817cad610e12d8cd41992c4c8a56e5c90": "\n#define DmaSet(src, dest, control)            \\\n{                                             \\\n    vu32 *dmaRegs = (vu32 *)0x040000D4;       \\\n    dmaRegs[0] = (vu32)(src);                 \\\n    dmaRegs[1] = (vu32)(dest);                \\\n    dmaRegs[2] = (vu32)(control);             \\\n    dmaRegs[2];                               \\\n}\n\n#define DmaFill32(value, dest, control)       \\\n{                                             \\\n    vu32 tmp = (vu32)(value);                 \\\n    DmaSet(&tmp, dest, control);              \\\n}\n\nvoid sub_08003524(void);\nvoid sub_0801CDC0(void);\n\nvoid sub_080047FC(void)\n{\n    *(vu16 *)0x04000204 = 0x45B4;\n    DmaFill32(0, 0x03000000, 0x85001F28);\n    DmaFill32(0, 0x02000000, 0x85010000);\n    DmaFill32(0, 0x06000000, 0x85006000);\n    DmaFill32(0, 0x07000000, 0x85000100);\n    sub_08003524();\n    sub_0801CDC0();\n    *(vu16 *)0x04000208 = 1;\n    *(vu16 *)0x04000200 = 0x441;\n    *(vu16 *)0x04000004 = 8;\n    *(vu16 *)0x04000000 = 0;\n}\n",
-  "512b05e3fe2a543859aedcb0fd7d696b66455e976b955ed547dca61922a7fdf6": "extern s32 D_03004BB4;\nextern u8 D_03004BB8;\nextern u16 D_03003E64;\nextern u16 D_03003DEC;\nextern u16 D_03003DF4;\n\nu8 *romEntryLookup(u16 id);\n\ns32 sub_08005DEC(u32 x, s32 y, u8 layer, u8 *map)\n{\n    u32 height;\n    s32 row;\n    u8 *seg;\n    u8 start;\n    u8 flags;\n    u8 level;\n    u8 end;\n\n    height = (u32)(D_03004BB4 - y) >> 8;\n    row = (s32)height >> 3;\n    switch (D_03004BB8 - layer) {\n    case 0:\n        map = romEntryLookup(D_03003E64);\n        break;\n    case 1:\n        if (D_03003DF4 != 0)\n            map = romEntryLookup(D_03003DF4);\n        break;\n    default:\n        if (D_03003DEC != 0)\n            map = romEntryLookup(D_03003DEC);\n        break;\n    }\n    seg = map + *(s16 *)(map + (x >> 11) * 2 + 2);\n    while ((start = seg[0]) != 0xFF) {\n        flags = seg[1];\n        level = seg[2];\n        end = seg[4];\n        if ((flags & 2) && row < end) {\n            if (flags & 1) {\n                if (start > row)\n                    return 0;\n                if (row >= start)\n                    return (level << 11) - 0x100;\n            } else {\n                if (start > row + 1)\n                    return 0;\n                if (row >= start - 1)\n                    return (height + (level - start) * 8) << 8;\n            }\n        }\n        seg += 4;\n    }\n    return 0;\n}\n"
+  "512b05e3fe2a543859aedcb0fd7d696b66455e976b955ed547dca61922a7fdf6": "extern s32 D_03004BB4;\nextern u8 D_03004BB8;\nextern u16 D_03003E64;\nextern u16 D_03003DEC;\nextern u16 D_03003DF4;\n\nu8 *romEntryLookup(u16 id);\n\ns32 sub_08005DEC(u32 x, s32 y, u8 layer, u8 *map)\n{\n    u32 height;\n    s32 row;\n    u8 *seg;\n    u8 start;\n    u8 flags;\n    u8 level;\n    u8 end;\n\n    height = (u32)(D_03004BB4 - y) >> 8;\n    row = (s32)height >> 3;\n    switch (D_03004BB8 - layer) {\n    case 0:\n        map = romEntryLookup(D_03003E64);\n        break;\n    case 1:\n        if (D_03003DF4 != 0)\n            map = romEntryLookup(D_03003DF4);\n        break;\n    default:\n        if (D_03003DEC != 0)\n            map = romEntryLookup(D_03003DEC);\n        break;\n    }\n    seg = map + *(s16 *)(map + (x >> 11) * 2 + 2);\n    while ((start = seg[0]) != 0xFF) {\n        flags = seg[1];\n        level = seg[2];\n        end = seg[4];\n        if ((flags & 2) && row < end) {\n            if (flags & 1) {\n                if (start > row)\n                    return 0;\n                if (row >= start)\n                    return (level << 11) - 0x100;\n            } else {\n                if (start > row + 1)\n                    return 0;\n                if (row >= start - 1)\n                    return (height + (level - start) * 8) << 8;\n            }\n        }\n        seg += 4;\n    }\n    return 0;\n}\n",
+  "38cae8840b44f07f9ca004faf250d3406d928ae1bc5ac5a37ca6bb4ffed3d618": "extern const u8 D_08022CD0[];\ntypedef struct { u8 pad[0xC]; const u8 *name; } Entry;\nextern Entry *D_03004BC0[];\n#define gColor (*(u8 *)0x03003198)\n#define gCount (*(u8 *)0x03003158)\nextern s32 D_03002C68[];\n#define gItems D_03002C68\ns32 sub_0801AC04(s32, s32, u8, const u8 *);\nstatic inline void addText(s32 x, u8 y, const u8 *str)\n{\n    if (gCount < 0x40) {\n        gItems[gCount] = sub_0801AC04(*(s32 *)0x03003154, x, y, str);\n        gCount++;\n    }\n}\nvoid sub_0801ADC0(u8 first, u8 last, u8 sel)\n{\n    u8 y = 0x28;\n    u8 i;\n    { u8 c = 3; gColor = c; }\n    addText(0x50, 0x14, D_08022CD0);\n    for (i = first; i < last; i++) {\n        Entry *e = D_03004BC0[i];\n        gColor = i == sel ? 2 : 1;\n        addText(0x28, y, e->name);\n        y += 0x10;\n    }\n}\n"
  },
  "headers": {
   "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
