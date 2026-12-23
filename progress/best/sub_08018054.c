@@ -1,5 +1,5 @@
 /* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-s32 sub_08021324(s32, u16);                         /* extern */
+s32 uDivide(s32, u16);                         /* extern */
 
 typedef struct {
     char pad0[0x28];
@@ -97,9 +97,9 @@ void sub_08018054(void *arg0_in, s32 arg1, s32 arg2_in, s32 arg3, s32 arg4) {
         var_r0_3 = (opk1_ = 0x20, opk1_ |= *var_r1);
     }
     *var_r1 = var_r0_3;
-    (((Rec_sub_08018054_arg0 *) arg0)->m68) = sub_08021324(var_r2, temp_r0);
-    (((Rec_sub_08018054_arg0 *) arg0)->m6C) = sub_08021324(var_r6_2, temp_r0);
-    (((Rec_sub_08018054_arg0 *) arg0)->m70) = sub_08021324(var_r5_2, temp_r0);
+    (((Rec_sub_08018054_arg0 *) arg0)->m68) = uDivide(var_r2, temp_r0);
+    (((Rec_sub_08018054_arg0 *) arg0)->m6C) = uDivide(var_r6_2, temp_r0);
+    (((Rec_sub_08018054_arg0 *) arg0)->m70) = uDivide(var_r5_2, temp_r0);
     (((Rec_sub_08018054_arg0 *) arg0)->mDE) = temp_r0;
     (((Rec_sub_08018054_arg0 *) arg0)->mDC) = (u8) (1 | (((Rec_sub_08018054_arg0 *) arg0)->mDC));
 }

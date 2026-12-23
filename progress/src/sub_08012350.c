@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08011F98;
+extern M2C_UNK actorCheckPhaseDone;
 
 void sub_08012350(void *arg0) {
     void *temp_r2;
@@ -31,5 +31,5 @@ void sub_08012350(void *arg0) {
     temp = -0x11 & M2C_FIELD(arg0, u8 *, 0);
     M2C_FIELD(arg0, u8 *, 0) = (u8) temp;
     M2C_FIELD(arg0, s8 *, 4) = 0x3C;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08011F98;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorCheckPhaseDone;
 }

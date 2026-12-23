@@ -1,4 +1,4 @@
-void sub_080043F0();
+void objDestroy();
 
 void sub_08008D44(s32 arg0) {
     s32 *p;
@@ -7,7 +7,7 @@ void sub_08008D44(s32 arg0) {
     p = (s32 *)(arg0 + 0xC);
     for (i = 0; i < 4; i++) {
         if (*p != 0) {
-            sub_080043F0();
+            objDestroy();
             *p = 0;
         }
         p++;

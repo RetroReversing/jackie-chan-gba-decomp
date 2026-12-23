@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
 extern M2C_UNK sub_08009A3C;
 extern M2C_UNK sub_08013A0C;
-extern M2C_UNK sub_08014AE0;
+extern M2C_UNK objFinishTimedAnim;
 
 typedef struct {
     char pad0[0x4];
@@ -82,7 +82,7 @@ typedef struct {
 static inline int repair_nonzero(int value) { return value != 0; }
 struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
 extern struct __at_D_03003E30_C gSpriteTable;
-extern s32 D_030053C0[][3];
+extern s32 gObjAnimTable[][3];
 
 void sub_080146FC(void *arg0_in) {
   void * arg0;
@@ -170,7 +170,7 @@ block_29:
     loop_goto_1:
     {
  if ((var_r2 == 0) || (temp_r0 = (((Rec_sub_080146FC_arg0 *) arg0)->m4) - 1, (((Rec_sub_080146FC_arg0 *) arg0)->m4) = temp_r0, ((temp_r0 << 0x18) == 0)) || (((((Rec_sub_080146FC_arg0 *) arg0)->m68) == 0) && ((((Rec_sub_080146FC_arg0 *) arg0)->m6C) == 0) && ((((Rec_sub_080146FC_arg0 *) arg0)->m70) == 0)) || (var_r9 != 0) || ((temp_r3_2 = (((Rec_sub_080146FC_arg0 *) arg0)->m5C), temp_r2_2 = (((Rec_sub_080146FC_var_r0 *) var_r0)->m5C), (temp_r3_2 < temp_r2_2)) && (1 & M2C_FIELD((((Rec_sub_080146FC_arg0 *) arg0)->m18), u8 *, 0xC))) || ((temp_r3_2 > temp_r2_2) && !(1 & M2C_FIELD((((Rec_sub_080146FC_arg0 *) arg0)->m18), u8 *, 0xC)))) {
-        temp_r2_3 = D_030053C0[((Rec_sub_080146FC_arg0 *) arg0)->m5][0];
+        temp_r2_3 = gObjAnimTable[((Rec_sub_080146FC_arg0 *) arg0)->m5][0];
         temp_r1_4 = (((Rec_sub_080146FC_arg0 *) arg0)->m18);
         if ((((Rec_sub_080146FC_temp_r1_4 *) temp_r1_4)->m8) != temp_r2_3) {
             (((Rec_sub_080146FC_temp_r1_4 *) temp_r1_4)->m8) = temp_r2_3;
@@ -191,7 +191,7 @@ block_29:
             temp_r1_7 = (((Rec_sub_080146FC_var_r6 *) var_r6)->m18);
             (((Rec_sub_080146FC_temp_r1_7 *) temp_r1_7)->m10) = (u8) (0xF7 & (((Rec_sub_080146FC_temp_r1_7 *) temp_r1_7)->m10));
         }
-        (((Rec_sub_080146FC_arg0 *) arg0)->m20) = &sub_08014AE0;
+        (((Rec_sub_080146FC_arg0 *) arg0)->m20) = &objFinishTimedAnim;
         return;
     }
     }

@@ -1,9 +1,9 @@
 typedef struct { u8 pad0[8]; u8 anim; u8 frame; u8 padA; u8 timer; u8 flags; u8 padD[3]; u8 m10; } Anim;
 typedef struct Obj { u8 pad0[5]; u8 m5; u8 pad6[0x12]; Anim *sprite; u8 pad1C[4]; void (*func)(struct Obj *);
  u8 pad24[4]; u8 b28_lo:3; u8 b28_3:1; u8 b28_hi:4; u8 pad29[0x33]; u32 m5C; u8 pad60[0x24]; u16 *child; } Obj;
-extern u32 D_03000000;
-extern u16 *D_03003E1C;
-extern u8 D_030053C0[][12];
+extern u32 gRelocBase;
+extern u16 *curActorPtr;
+extern u8 gObjAnimTable[][12];
 extern void sub_080146FC(Obj *);
 
 static inline void SetAnim(Obj *obj, s32 n)
@@ -31,8 +31,8 @@ void objStartPursuit(Obj *obj) {
     u8 *cursor;
 do { do {
 do {
-    cursor = (u8 *)&D_03003E1C;
-    dataBase = D_03000000;} while (0);} while (0);} while (0);
+    cursor = (u8 *)&curActorPtr;
+    dataBase = gRelocBase;} while (0);} while (0);} while (0);
     targetObj = *(u32 *)cursor;
     if (targetObj) {
         targetObj = *(u16 *)targetObj;
@@ -53,7 +53,7 @@ do { do { do { do { do {
         childObj += dataBase;}
 do {
 do { do { do { do {
-    { s32 animId; cursor = (u8 *)D_030053C0; animId = cursor[obj->m5 * 12]; do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { animId += 4; SetAnim(obj, animId);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);}} while (0);} while (0);} while (0);} while (0);} while (0);
+    { s32 animId; cursor = (u8 *)gObjAnimTable; animId = cursor[obj->m5 * 12]; do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { animId += 4; SetAnim(obj, animId);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);} while (0);}} while (0);} while (0);} while (0);} while (0);} while (0);
     if (*childSlot)
         SetAnim((Obj *)childObj, 1);
     SetBits(obj->sprite, 8, 0);

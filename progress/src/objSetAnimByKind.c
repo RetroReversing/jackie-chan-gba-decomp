@@ -28,7 +28,7 @@ void sub_080123E0(Obj *);
 void sub_080123E4(Obj *);
 void objHandleHit(Obj *);
 void sub_080123E8(Obj *);
-void sub_080123BC(Obj *);
+void objStartFall(Obj *);
 void sub_08011A68(Obj *);
 void sub_080122A8(Obj *);
 void sub_080122CC(Obj *);
@@ -55,7 +55,7 @@ void objSetAnimByKind(Obj *arg0) {
     arg0->f38 = sub_080123E4;
     arg0->f3C = objHandleHit;
     arg0->f40 = sub_080123E8;
-    arg0->f88 = sub_080123BC;
+    arg0->f88 = objStartFall;
     arg0->f8C = 0;
     arg0->f94 = sub_08011A68;
     D_03000C50 = 0;

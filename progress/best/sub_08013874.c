@@ -46,7 +46,7 @@ typedef struct {
     u32 m5C;
 } Rec_sub_08013874_var_r3;
 
-extern u16 D_03000000;
+extern u16 gRelocBase;
 
 void sub_08013874(void *arg0_in) {
   void * arg0;
@@ -62,7 +62,7 @@ void sub_08013874(void *arg0_in) {
     temp = temp2;
     
     if ((temp) != NULL) {
-        var_r3 = *(s8 *)var_r3 + D_03000000;
+        var_r3 = *(s8 *)var_r3 + gRelocBase;
     }
     temp_r1 = (((Rec_sub_08013874_arg0 *) arg0)->m18);
     (((Rec_sub_08013874_temp_r1 *) temp_r1)->m8) = (s8) (*(s32 *)(0x030053C0 + ((((Rec_sub_08013874_arg0 *) arg0_2)->m5) * 0xC)) + 7);

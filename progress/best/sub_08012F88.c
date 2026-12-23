@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-s32 sub_08009798(void *);                           /* extern */
-s32 sub_08009834(void *);                 /* extern */
+s32 objIsWithinBounds(void *);                           /* extern */
+s32 objActorOutOfRange(void *);                 /* extern */
 s32 sub_080098B0(void *);                 /* extern */
 s32 sub_08012D80(void *);                       /* extern */
 s32 sub_08014298(void *, s32 (*)(void *));      /* extern */
@@ -28,12 +28,12 @@ s32 sub_08014354(void *, s32 (*)(void *));      /* extern */
 s32 sub_08014580(void *);                       /* extern */
 s32 sub_08014B34(void *, s32 *);                /* extern */
 extern s32 sub_080129CC;
-extern s32 sub_08013AE4;
+extern s32 objEnterTimedAnim;
 extern s32 sub_08013B6C;
 extern s32 sub_08013C48;
 extern s32 sub_08014B08;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_03003C88;
 extern volatile u8 D_03005124;
 
@@ -50,7 +50,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
 extern u8 D_03003E3C[];
 
@@ -83,7 +83,7 @@ void sub_08012F88(void *arg0) {
     void *var_r0_6;
     void *var_r0_7;
 
-    var_r4 = resolve_entry((u16 **)&(D_03003E1C), (u32 *)&D_03000000);
+    var_r4 = resolve_entry((u16 **)&(curActorPtr), (u32 *)&gRelocBase);
     temp_r5 = randModulo(randNext(), 0xFF);
     if (((*(s32 *)((s8 *)var_r4 + 0x38)) != 0) && (temp_r5 < (s32) D_08022BE8[D_03003C88])) {
         (*(s32 **)((s8 *)arg0_2 + 0x20)) = &sub_08014B08;
@@ -95,7 +95,7 @@ void sub_08012F88(void *arg0) {
         } else {
             var_r8 = 0x18;
         }
-        if ((4 & sub_080098B0(arg0)) && (sub_08009798(arg0) != 0)) {
+        if ((4 & sub_080098B0(arg0)) && (objIsWithinBounds(arg0) != 0)) {
             sub_08014580(arg0);
             return;
         }
@@ -104,7 +104,7 @@ void sub_08012F88(void *arg0) {
         if ((u32) temp_r3 < (u32) *(s32 *)(0x080229A3 + temp_r2)) {
             if ((*(s32 *)((s8 *)arg0 + 0x84)) != 0) {
                 if (temp_r5 < (s32) (*(s32 *)(0x030053C7 + (s32) (temp_r2 + ((*(u8 *)((s8 *)arg0 + 5)) * 0xC))) + 6)) {
-                    (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_08013AE4; D_03005124 = temp_r3 + 1;
+                    (*(s32 **)((s8 *)arg0 + 0x20)) = &objEnterTimedAnim; D_03005124 = temp_r3 + 1;
                     return;
                 }
                 {
@@ -112,7 +112,7 @@ block_47:
         if (temp_r5 < (s32) (D_08022BE8[D_03003C88] + 0x15)) {
             (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_08013C48;
         }
-        if (sub_08009834(arg0) != 0) {
+        if (objActorOutOfRange(arg0) != 0) {
              var_r8_2 = 8; 
             temp_r1 = (*(u8 *)((s8 *)arg0 + 5));
             var_r0 = NULL;

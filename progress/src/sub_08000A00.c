@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 extern u16 *D_03000A38;
 typedef struct { u8 pad[0x20]; s32 unk20; } Rec;
@@ -31,7 +31,7 @@ static inline void *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 Rec *sub_08000A00(s32 arg0) {
-    Rec *p = resolve_entry(&D_03000A38, (u32 *)&D_03000000);
+    Rec *p = resolve_entry(&D_03000A38, (u32 *)&gRelocBase);
     if (p) p->unk20 = arg0;
     return p;
 }

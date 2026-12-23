@@ -22,7 +22,7 @@ M2C_UNK sub_08000A64(s32);                          /* extern */
 s32 sub_08000CB8();                                 /* extern */
 M2C_UNK sceneSelectTable();                             /* extern */
 M2C_UNK sub_08004258(s32);                          /* extern */
-M2C_UNK sub_0800446C();                             /* extern */
+M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_08004594();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
 M2C_UNK sub_08004980();                             /* extern */
@@ -89,7 +89,7 @@ __repair_addr = (char *)((void *)0x03004AE0);
         if ((0xC & (*(u16 *)0x03004FD0)) || (1 & (*(u16 *)0x03004FD0)) || (2 & (*(u16 *)0x03004FD0))) {
             var_r4 = 0;
         }
-        sub_0800446C();
+        objUpdateAll();
         sub_0801D60C(0x03003E30);
         if (sub_08000CB8() != 0) {
             var_r4 = 0;

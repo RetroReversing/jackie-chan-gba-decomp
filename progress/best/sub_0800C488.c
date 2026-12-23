@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_0800311C(u8);                           /* extern */
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_0800C390;
 
 void sub_0800C488(void *arg0) {
@@ -42,7 +42,7 @@ void sub_0800C488(void *arg0) {
     M2C_FIELD(__repair_hdr_arg0, s32 *, 0x68) = 0;
     M2C_FIELD(__repair_hdr_arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(__repair_hdr_arg0, s32 *, 0x70) = 0;
-    sub_08018F94(0x25);
+    objTryAllocSlot(0x25);
     if (var_r5 != NULL) {
         do { sub_0800522C(arg0, 0, 0); } while (0);
     }
@@ -56,6 +56,6 @@ void sub_0800C488(void *arg0) {
     M2C_FIELD(temp_r1_3, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1_3, u8 *, 0xC));
     *(s32 *)0x03000C20 = (s32) *(u16 *)0x08022678;
     M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x24) = &sub_0800C390;
-    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = sub_08009A10;
+    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = objRunAltCallback;
     sub_08020D3C(arg0);
 }

@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
-M2C_UNK sub_0800C188(void *);                       /* extern */
-M2C_UNK sub_0800C31C(void *);                       /* extern */
+M2C_UNK objInitFacingTarget(void *);                       /* extern */
+M2C_UNK objEnterAltState(void *);                       /* extern */
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 void sub_0800C524(void *arg0) {
     void *__repair_hdr_arg0 = arg0;
@@ -34,7 +34,7 @@ void sub_0800C524(void *arg0) {
     if (temp_r1 != NULL) {
         var_r2 = temp_r1;
         if (var_r2 != NULL) {
-            var_r2 = (D_03000000) + (*var_r2);
+            var_r2 = (gRelocBase) + (*var_r2);
         }
         M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     } else {
@@ -47,8 +47,8 @@ void sub_0800C524(void *arg0) {
         sub_0800522C(arg0, 0, 0);
     }
     if (randModulo(randNext(), 0xA) == 0) {
-        sub_0800C31C(arg0);
+        objEnterAltState(arg0);
         return;
     }
-    sub_0800C188(arg0);
+    objInitFacingTarget(arg0);
 }

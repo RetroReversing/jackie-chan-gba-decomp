@@ -3,7 +3,7 @@ typedef struct Obj Obj;
 struct Obj { u8 m0; u8 m1; u8 pad2[0x16]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); u8 pad24[4];
     u8 m28; u8 pad29[0x3F]; s32 m68; s32 m6C; s32 m70; u8 pad74[0x10]; u16 *m84; u8 pad88[0x50]; u8 mD8_lo:1; u8 mD8_bit1:1; u8 mD8_hi:6; };
 void sub_0800D804(Obj *);
-extern u32 D_03000000;
+extern u32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -46,13 +46,13 @@ static inline void face_left(Obj *e) {
  * Starts the actor's pose animation for its current situation, based on the type of its
  * linked partner entry (found through m84). Also sets which way the actor faces, zeroes
  * its timers and installs sub_0800D804 as its next update handler.
- * Called from sub_080051B8 when the actor is handed over.
+ * Called from actorHandOffPair when the actor is handed over.
  */
 void actorStartPairedAnim(Obj *actor) {
     Obj *partner;
 
     if (actor->m84) {
-        partner = (Obj *)resolve_entry(&actor->m84, &D_03000000);
+        partner = (Obj *)resolve_entry(&actor->m84, &gRelocBase);
     } else {
         partner = 0;
     }

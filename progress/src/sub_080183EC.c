@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08017FC0();                             /* extern */
+M2C_UNK actorShiftPosHistory();                             /* extern */
 
 typedef struct {
     char pad0[0xEC];
@@ -24,6 +24,6 @@ typedef struct {
 } Rec_sub_080183EC_arg0;
 
 void sub_080183EC(void *arg0) {
-    sub_08017FC0();
+    actorShiftPosHistory();
     (((Rec_sub_080183EC_arg0 *) arg0)->mEC) = (u8) (1 | (((Rec_sub_080183EC_arg0 *) arg0)->mEC));
 }

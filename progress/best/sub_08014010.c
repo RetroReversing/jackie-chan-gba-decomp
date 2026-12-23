@@ -110,11 +110,11 @@ typedef struct {
     u8 mC;
 } Rec_sub_08014010_temp_r1_9;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
-extern s32 D_030053C0[][3];
+extern s32 gObjAnimTable[][3];
 
 void sub_08014010(void *arg0) {
     M2C_UNK *var_r0;
@@ -138,11 +138,11 @@ s32 __repair_phase_temp_r1_6;
     void *temp_r2_4;
 
     var_r6 = (((Rec_sub_08014010_arg0 *) arg0)->m84);
-    temp_r1 = D_03000000;
+    temp_r1 = gRelocBase;
     if (var_r6 != NULL) {
         var_r6 = *var_r6 + temp_r1;
     }
-    var_r2 = D_03003E1C;
+    var_r2 = curActorPtr;
     if (var_r2 != NULL) {
         var_r2 = *var_r2 + temp_r1;
     }
@@ -163,7 +163,7 @@ s32 __repair_phase_temp_r1_6;
     }
     temp_r1_2 = (((Rec_sub_08014010_arg0 *) arg0)->m4); temp_r2 = sub_0800999C(arg0) & temp_r1_2;
     if (temp_r2 == 0) {
-        temp_r1_2 = D_030053C0[((Rec_sub_08014010_arg0 *) arg0)->m5][0];
+        temp_r1_2 = gObjAnimTable[((Rec_sub_08014010_arg0 *) arg0)->m5][0];
         temp_r1_3 = (((Rec_sub_08014010_arg0 *) arg0)->m18);
         if ((((Rec_sub_08014010_temp_r1_3 *) temp_r1_3)->m8) != temp_r1_2) {
             (((Rec_sub_08014010_temp_r1_3 *) temp_r1_3)->m8) = temp_r1_2;
@@ -228,7 +228,7 @@ block_29:
     (((Rec_sub_08014010_arg0 *) arg0)->m68) = 0;
 block_30:
     if (((((Rec_sub_08014010_arg0 *) arg0)->m68) != 0) || ((((Rec_sub_08014010_arg0 *) arg0)->m6C) != 0) || (temp_r2_2 = (((Rec_sub_08014010_arg0 *) arg0)->m70), (temp_r2_2 != 0))) {
-        var_r0_2_a = D_030053C0[((Rec_sub_08014010_arg0 *) arg0)->m5][0];
+        var_r0_2_a = gObjAnimTable[((Rec_sub_08014010_arg0 *) arg0)->m5][0];
         var_r0_2_a += 4;
         temp_r2_3 = (((Rec_sub_08014010_arg0 *) arg0)->m18);
         if ((((Rec_sub_08014010_temp_r2_3 *) temp_r2_3)->m8) != var_r0_2_a) {
@@ -247,7 +247,7 @@ block_30:
             }
         }
     } else {
-        do { temp_r1 = D_030053C0[((Rec_sub_08014010_arg0 *) arg0)->m5][0]; } while (0);
+        do { temp_r1 = gObjAnimTable[((Rec_sub_08014010_arg0 *) arg0)->m5][0]; } while (0);
         temp_r1_8 = (((Rec_sub_08014010_arg0 *) arg0)->m18);
         if ((((Rec_sub_08014010_temp_r1_8 *) temp_r1_8)->m8) != temp_r1) {
             (((Rec_sub_08014010_temp_r1_8 *) temp_r1_8)->m8) = temp_r1;

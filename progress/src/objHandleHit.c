@@ -26,7 +26,7 @@ struct Hit {
 };
 
 void sub_08004F10(struct Obj *, struct Obj *, struct Hit *, u8, s32);
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern s32 D_03000C50;
 
 /*
@@ -44,7 +44,7 @@ void objHandleHit(struct Obj *obj, struct Hit *hit) {
     s32 amount;
     u8 power;
 
-    { u16 **handleSlot = &obj->handle80; s32 *dataBasePtr = &D_03000000; other = (struct Obj *)*handleSlot; do { dataBase = *dataBasePtr; } while (0); }
+    { u16 **handleSlot = &obj->handle80; s32 *dataBasePtr = &gRelocBase; other = (struct Obj *)*handleSlot; do { dataBase = *dataBasePtr; } while (0); }
     if (other != 0) {
         other = (struct Obj *)(u32)*(u16 *)other;
         if ((u32)other & 0x10000) other = 0;

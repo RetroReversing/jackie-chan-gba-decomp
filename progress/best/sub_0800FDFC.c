@@ -18,25 +18,25 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-s32 sub_08009798(void *);                           /* extern */
-s32 sub_08009834(void *, s32, s32);                 /* extern */
+s32 objIsWithinBounds(void *);                           /* extern */
+s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
 M2C_UNK sub_0800FBD0(void *, u16, u16);             /* extern */
-M2C_UNK sub_08011AC8(void *);                       /* extern */
+M2C_UNK objInitWander(void *);                       /* extern */
 extern M2C_UNK sub_08010234;
-extern M2C_UNK sub_08010CAC;
+extern M2C_UNK objEnterLinkedState;
 extern M2C_UNK objPickBehavior;
 extern M2C_UNK sub_080116FC;
 extern M2C_UNK sub_08011924;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_03003C88;
 extern u8 D_03005124;
 
 typedef struct { unsigned char pad[132]; void * value; } __repair_field_84;
 extern u8 D_080229A3[];
 extern u8 D_08022B89[];
-extern u8 D_083C5260[];
+extern u8 gActorWanderAnims[];
 
 extern u8 D_03005377[];
 
@@ -68,7 +68,7 @@ u16 __repair_result___repair_result_var_r1;
     void *temp_r1_2;
     void *temp_r1_3;
 
-    temp_r0 = (s32)&D_03000000;
+    temp_r0 = (s32)&gRelocBase;
     var_r6 = *(u16 **)0x03003E1C;
     if (var_r6 != NULL)
     {
@@ -85,7 +85,7 @@ u16 __repair_result___repair_result_var_r1;
     M2C_FIELD(__repair_hdr_arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(__repair_hdr_arg0, s32 *, 0x70) = 0;
     
-    do { do { temp_r0_2 = D_083C5260[(u32) (((s32)0 - (s32)(((__repair_field_84 *)__repair_hdr_arg0)->value)) | (s32) (((__repair_field_84 *)__repair_hdr_arg0)->value)) >> 0x1F]; } while (0); } while (0);
+    do { do { temp_r0_2 = gActorWanderAnims[(u32) (((s32)0 - (s32)(((__repair_field_84 *)__repair_hdr_arg0)->value)) | (s32) (((__repair_field_84 *)__repair_hdr_arg0)->value)) >> 0x1F]; } while (0); } while (0);
     temp_r1_2 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
     if (M2C_FIELD(temp_r1_2, u8 *, 8) != temp_r0_2)
     {
@@ -183,9 +183,9 @@ block_32:
     {
         var_r1 = 0x20;
     }
-    if ((4 & sub_080098B0(arg0, var_r1, 3)) && (sub_08009798(arg0) != 0))
+    if ((4 & sub_080098B0(arg0, var_r1, 3)) && (objIsWithinBounds(arg0) != 0))
     {
-        sub_08011AC8(arg0);
+        objInitWander(arg0);
         return;
     }
     if (((u32) D_03005124 < (u32) D_080229A3[D_03003C88]) && (temp_r0 < (s32) (*(s32 *)(D_03005377 + (s32) (D_03003C88 + ((0x7F & M2C_FIELD(__repair_hdr_arg0, u8 *, 5)) * 0xC))) + 1)))
@@ -193,7 +193,7 @@ block_32:
         if (((__repair_field_84 *)__repair_hdr_arg0)->value != NULL)
         {
             D_03005124 = D_03005124 + 1;
-            var_r0_2 = &sub_08010CAC;
+            var_r0_2 = &objEnterLinkedState;
             goto block_60;
         }
         D_03005124 = D_03005124 + 1;
@@ -206,7 +206,7 @@ block_45:
     {
         M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_08010234;
     }
-    if (sub_08009834(arg0, 0x2D, 3) != 0)
+    if (objActorOutOfRange(arg0, 0x2D, 3) != 0)
     {
         __repair_result___repair_result_var_r1 = M2C_FIELD((void *)0x030053A8, u16 *, 0);
         temp_r6_3 = M2C_FIELD((void *)0x030053A8, u16 *, 2);

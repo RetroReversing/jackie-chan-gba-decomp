@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_0801E39C(s32);                          /* extern */
 M2C_UNK sub_0801E400();                             /* extern */
-M2C_UNK sub_0801E444(s16 *, s32, u32);              /* extern */
+M2C_UNK dma3Copy16(s16 *, s32, u32);              /* extern */
 
 s32 sub_0801E57C(s32 arg0, u16 *arg1) {
     
@@ -68,7 +68,7 @@ loop_4:
     }
     *var_r3 = 0;
     *((u16 *) ((s8 *) var_r3 - 2)) = 1;
-    sub_0801E444(&sp0[0], 0x0D000000, (u32) ((M2C_FIELD(*(s32 *)0x03005470, u8 *, 8) << 0x10) + 0x430000) >> 0x10);
+    dma3Copy16(&sp0[0], 0x0D000000, (u32) ((M2C_FIELD(*(s32 *)0x03005470, u8 *, 8) << 0x10) + 0x430000) >> 0x10);
     sub_0801E39C(0x083C0798);
     var_r4 = 0;
 loop_10:

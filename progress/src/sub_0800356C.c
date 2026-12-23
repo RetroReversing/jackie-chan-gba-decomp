@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080049E0();                             /* extern */
+M2C_UNK checkResetCombo();                             /* extern */
 M2C_UNK sub_0801C3AE(s32);                          /* extern */
 M2C_UNK sub_0801CA66(s32);                          /* extern */
 M2C_UNK sub_0801DB36(s32);                          /* extern */
@@ -25,6 +25,6 @@ void sub_0800356C(void) {
     sub_0801CA66(0x03004AE0);
     sub_0801C3AE(*(s32 *)0x03000B2C);
     sub_0801DB36(0x03003E30);
-    sub_080049E0();
+    checkResetCombo();
     *(u16 *)0x03007FF8 |= 1;
 }

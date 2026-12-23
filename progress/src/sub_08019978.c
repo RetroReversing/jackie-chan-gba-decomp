@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 
 void sub_08019978(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u8 *, 1) == 3) {
         if ((M2C_FIELD(arg0, s32 *, 0x44) == 0) && ((M2C_FIELD(arg1, u8 *, 0xD8) << 0x1F) == 0)) {
             sub_0800530C(arg1, arg0, M2C_FIELD(arg0, u8 *, 0x2B));
-            sub_08018F94(0x24);
+            objTryAllocSlot(0x24);
         }
         M2C_FIELD(arg0, s32 *, 0x44) = 2;
     }

@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08020D3C(u16 *);                        /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_0800D284;
 extern M2C_UNK sub_0800DC6C;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 void sub_0800D504(void *arg0, s32 arg1) {
     s32 opk0_;
@@ -41,7 +41,7 @@ char *__repair_addr;
     temp = M2C_FIELD(arg0, u16 **, 0x84);
     
     if ((temp) != NULL) {
-        var_r1 = *var_r1 + D_03000000;
+        var_r1 = *var_r1 + gRelocBase;
     }
     lit0_ = 0x14;
     M2C_FIELD(arg0, s32 *, 0xE0) = lit0_;
@@ -81,7 +81,7 @@ M2C_FIELD(arg0, s32 *, 0xF8) = (s32) (M2C_FIELD(arg0, s32 *, 0xF8) + 1);
             M2C_FIELD(temp_r1_4, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1_4, u8 *, 0xC));
         }
         M2C_FIELD(var_r1, s32 *, 0x24) = (s32) M2C_FIELD(var_r1, s32 *, 0x88);
-        M2C_FIELD(var_r1, M2C_UNK **, 0x20) = &sub_08009A10;
+        M2C_FIELD(var_r1, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(var_r1, M2C_UNK **, 0x20)))(var_r1);
         return;
     }

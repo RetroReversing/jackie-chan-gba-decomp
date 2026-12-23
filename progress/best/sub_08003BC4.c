@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 
 typedef struct {
     char pad0[0x4];
@@ -55,9 +55,9 @@ typedef struct {
     u8 mC;
 } Rec_sub_08003BC4_temp_r0;
 
-extern s32 D_03000000[];
+extern s32 gRelocBase[];
 extern u8 D_03000B38;
-extern u16 D_03004FD0;
+extern u16 gFlagSetMask;
 
 static inline u16 *resolve_entry(u16 *entry, u32 base) {
     return entry ? (u16 *)(*entry + base) : entry;
@@ -80,7 +80,7 @@ s32 sub_08003BC4(void) {
     void *temp_r1_6;
     u16 temp;
 
-    temp = D_03004FD0;
+    temp = gFlagSetMask;
     temp_r1 = temp;
     if (0x40 & temp_r1) {
         temp_r1_2 = D_03000B38;
@@ -105,7 +105,7 @@ s32 sub_08003BC4(void) {
         temp_r0 = temp2;
         do
         {
-          var_r0_3 = resolve_entry((u16 *)(((Rec_sub_08003BC4_temp_r1_4 *) temp_r0)->m8), D_03000000[0]);
+          var_r0_3 = resolve_entry((u16 *)(((Rec_sub_08003BC4_temp_r1_4 *) temp_r0)->m8), gRelocBase[0]);
         }
         while (0);
         { { temp_r1_5 = (((Rec_sub_08003BC4_var_r0_3 *) var_r0_3)->m18);
@@ -116,18 +116,18 @@ s32 sub_08003BC4(void) {
         D_03000B38 = temp_r1_2;
         temp2 = (((temp_r1_2 * 4) + D_03000B38) * 4); temp_r1_6 = temp2 + 0x03004B70;
         temp2 = (u16 *)(((Rec_sub_08003BC4_temp_r1_6 *) temp_r1_6)->m8);
-        do { temp2 = resolve_entry(temp2, D_03000000[0]); var_r0_4 = temp2; } while (0);
+        do { temp2 = resolve_entry(temp2, gRelocBase[0]); var_r0_4 = temp2; } while (0);
 }
         temp_r0 = (((Rec_sub_08003BC4_var_r0_4 *) var_r0_4)->m18); }
         (((Rec_sub_08003BC4_temp_r0 *) temp_r0)->m8) = (u8) (((Rec_sub_08003BC4_temp_r1_6 *) temp_r1_6)->m5);
         (((Rec_sub_08003BC4_temp_r0 *) temp_r0)->m9) = 0;
         (((Rec_sub_08003BC4_temp_r0 *) temp_r0)->mB) = 0;
         (((Rec_sub_08003BC4_temp_r0 *) temp_r0)->mC) = (u8) (0xF7 & (((Rec_sub_08003BC4_temp_r0 *) temp_r0)->mC));
-        sub_08018F94(0x32);
+        objTryAllocSlot(0x32);
         goto block_17;
     }
     if (opk1_ = 1, opk1_ &= temp_r1) {
-        sub_08018F94(0x31);
+        objTryAllocSlot(0x31);
         return 1;
     }
 block_17:

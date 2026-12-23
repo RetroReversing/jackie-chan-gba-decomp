@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 
 typedef struct {
     char pad0[0x5];
@@ -60,7 +60,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_08014298_temp_r1_4;
 
-extern u8 D_03000000;
+extern u8 gRelocBase;
 
 s32 sub_08014298(void *arg0, s32 arg1) {
     u8 __repair_narrow_0;
@@ -73,7 +73,7 @@ s32 sub_08014298(void *arg0, s32 arg1) {
 
     do { var_r7 = (((Rec_sub_08014298_arg0 *) arg0)->m84); } while (0);
     if (var_r7 != NULL) {
-        temp = *var_r7 + D_03000000;
+        temp = *var_r7 + gRelocBase;
         var_r7 = temp;
     }
     __repair_narrow_0 = (u8) (8 | (((Rec_sub_08014298_arg0 *) arg0)->m28));
@@ -100,7 +100,7 @@ s32 sub_08014298(void *arg0, s32 arg1) {
             } } while (0);
         }
         (((Rec_sub_08014298_arg0 *) arg0)->m24) = arg1;
-        (((Rec_sub_08014298_arg0 *) arg0)->m20) = &sub_08009A10;
+        (((Rec_sub_08014298_arg0 *) arg0)->m20) = &objRunAltCallback;
         do { do { ((void (*)()) ((((Rec_sub_08014298_arg0 *) arg0)->m20)))(arg0); } while (0); } while (0);
         return 1;
     } } while (0);

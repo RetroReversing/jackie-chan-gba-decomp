@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08020D3C();                             /* extern */
-extern M2C_UNK sub_08009A10;
-extern M2C_UNK sub_08010AAC;
+extern M2C_UNK objRunAltCallback;
+extern M2C_UNK actorInitDefaults;
 
 typedef struct { unsigned char pad_0[8]; signed char field_8; signed char field_9; unsigned char pad_A[1]; signed char field_B; unsigned char field_C; } __repair_record_temp_r2;
 void sub_08011750(void *arg0) {
@@ -34,7 +34,7 @@ void sub_08011750(void *arg0) {
     ((__repair_record_temp_r2*)temp_r2)->field_9 = 0;
     ((__repair_record_temp_r2*)temp_r2)->field_B = 0;
     ((__repair_record_temp_r2*)temp_r2)->field_C = (u8) (0xF7 & ((__repair_record_temp_r2*)temp_r2)->field_C);
-    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_08010AAC;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &actorInitDefaults;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
     ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
 }

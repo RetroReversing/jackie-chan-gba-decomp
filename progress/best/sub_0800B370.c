@@ -28,12 +28,12 @@ extern M2C_UNK sub_0800D100;
 extern M2C_UNK sub_0800D150;
 extern M2C_UNK sub_0800D19C;
 extern M2C_UNK sub_0800D1F0;
-extern M2C_UNK sub_0800D614;
-extern M2C_UNK sub_0800DA88;
+extern M2C_UNK scriptCursorInit;
+extern M2C_UNK objEnterTimedState;
 
-extern s32 D_03000000;
-extern u16 D_03004FD0;
-extern u16 D_03004FD4;
+extern s32 gRelocBase;
+extern u16 gFlagSetMask;
+extern u16 gFlagHoldMask;
 
 s32 sub_0800B370(void *arg0, s32 arg2) {
     void *__repair_hdr_arg0 = arg0;
@@ -58,14 +58,14 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
     shared_result = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
     if (shared_result != NULL) {
         if (shared_result != NULL) {
-            shared_result = *shared_result + D_03000000;
+            shared_result = *shared_result + gRelocBase;
         }
     } else {
         shared_result = NULL;
     }
     if (shared_result == NULL) {
         u16 temp_r3_2_arm;
-        if ((1 & (D_03004FD0)) && (2 & (D_03004FD0)) && (0x20 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
+        if ((1 & (gFlagSetMask)) && (2 & (gFlagSetMask)) && (0x20 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
             var_r7 = -1;
             var_r5 = &sub_0800D1F0;
             goto block_11;
@@ -73,14 +73,14 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
         if (arg2 != 0) {
             goto block_58;
         }
-        if (((0x42 & D_03004FD4) == 0x42) && (2 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
+        if (((0x42 & gFlagHoldMask) == 0x42) && (2 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
             var_r7 = -1;
             var_r5 = &sub_0800D19C;
             shared_result = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
             if (shared_result != NULL) {
                 
                 if ((shared_result) != NULL) {
-                    var_r2 = *var_r2 + D_03000000;
+                    var_r2 = *var_r2 + gRelocBase;
                 }
             } else {
                 var_r2 = NULL;
@@ -98,13 +98,13 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
         if (arg2 != 0) {
             goto block_58;
         }
-        if ((0x40 & (D_03004FD4)) && (1 & (D_03004FD4)) && (4 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
+        if ((0x40 & (gFlagHoldMask)) && (1 & (gFlagHoldMask)) && (4 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
             var_r7 = -1;
             var_r5 = &sub_0800C7CC;
             goto block_11;
         }
         if (arg2 == 0) {
-            temp_r3_2_arm = D_03004FD4;
+            temp_r3_2_arm = gFlagHoldMask;
             if ((opk0_ = 0x182, opk0_ &= temp_r3_2_arm) == 0x182) {
                 var_r7 = -1;
                 var_r5 = &sub_0800D150;
@@ -116,20 +116,20 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
             } else {
                 var_r0 = 0x10;
             }
-            if (((u16) (var_r0 & temp_r3_2_arm) != 0) && (1 & D_03004FD0)) {
+            if (((u16) (var_r0 & temp_r3_2_arm) != 0) && (1 & gFlagSetMask)) {
                 var_r7 = -1;
                 M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C77C;
             } else if (arg2 == 0) {
                 if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
-                    var_r0_2 = 0x20 & D_03004FD4;
+                    var_r0_2 = 0x20 & gFlagHoldMask;
                 } else {
-                    var_r0_2 = 0x10 & D_03004FD4;
+                    var_r0_2 = 0x10 & gFlagHoldMask;
                 }
-                if ((var_r0_2 != 0) && (2 & D_03004FD0)) {
+                if ((var_r0_2 != 0) && (2 & gFlagSetMask)) {
                     var_r7 = -1;
                     M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800D100;
                 } else {
-                    if ((arg2 == 0) && ((0x142 & D_03004FD4) == 0x142)) {
+                    if ((arg2 == 0) && ((0x142 & gFlagHoldMask) == 0x142)) {
                         if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
                             arg2 = 4;
                         } else {
@@ -137,7 +137,7 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
                         }
                         if ((M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & arg2) && (0x40 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
                             var_r7 = -1;
-                            var_r5 = &sub_0800DA88;
+                            var_r5 = &objEnterTimedState;
                             goto block_11;
                         }
                         goto block_58;
@@ -151,22 +151,22 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
 block_58:
             temp_r1_3 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
             if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
-                var_r0_4 = 0x10 & D_03004FD4;
+                var_r0_4 = 0x10 & gFlagHoldMask;
             } else {
-                var_r0_4 = 0x20 & D_03004FD4;
+                var_r0_4 = 0x20 & gFlagHoldMask;
             }
-            if ((var_r0_4 != 0) && (2 & D_03004FD4)) {
+            if ((var_r0_4 != 0) && (2 & gFlagHoldMask)) {
                 M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800D0AC;
             } else {
                 if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
-                    var_r0_5 = 0x10 & D_03004FD4;
+                    var_r0_5 = 0x10 & gFlagHoldMask;
                 } else {
-                    var_r0_5 = 0x20 & D_03004FD4;
+                    var_r0_5 = 0x20 & gFlagHoldMask;
                 }
-                if ((var_r0_5 != 0) && (1 & D_03004FD4)) {
+                if ((var_r0_5 != 0) && (1 & gFlagHoldMask)) {
                     M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C728;
                 } else {
-                    temp_r1_5 = D_03004FD0;
+                    temp_r1_5 = gFlagSetMask;
                     if (2 & ((u16) temp_r1_5)) {
                         var_r7 = -1;
                         var_r5 = &initTaskChainAlt;
@@ -187,7 +187,7 @@ block_11:
 var_r2 = shared_result;
 block_74:
                             if (var_r2 != NULL) {
-                                var_r2 = *var_r2 + D_03000000;
+                                var_r2 = *var_r2 + gRelocBase;
                             }
                         } else {
 block_77:
@@ -207,10 +207,10 @@ block_81:
             }
         }
     } else {
-        if (1 & (D_03004FD0)) {
+        if (1 & (gFlagSetMask)) {
             temp_r3_2 = 4;
             if (M2C_FIELD(shared_result, u8 *, 1) == temp_r3_2) {
-                M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800D614;
+                M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &scriptCursorInit;
             } else {
                 sub_0800D504(arg0, 0);
                 M2C_FIELD(__repair_hdr_arg0, s32 *, 0x68) = held0_;
@@ -218,7 +218,7 @@ block_81:
                 M2C_FIELD(__repair_hdr_arg0, s32 *, 0x70) = held0_;
             }
             var_r7 = -1;
-        } else if (2 & (D_03004FD0)) {
+        } else if (2 & (gFlagSetMask)) {
             var_r7 = -1;
             sub_0800D504(arg0, 0);
         }

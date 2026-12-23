@@ -6,10 +6,10 @@ struct Obj {
     u8 f0:1; u8 f1:2; u8 f3:1; u8 f4:1; u8 f5:1;
     u8 pad29[0x3F]; s32 m68; s32 m6C; s32 m70;
 };
-extern u16 *D_03003E1C;
-extern u32 D_03000000;
+extern u16 *curActorPtr;
+extern u32 gRelocBase;
 extern struct { u8 pad0[0xC]; Ent *t[1]; } gSpriteTable;
-extern u8 D_03003E80;
+extern u8 gSequenceStage;
 void sub_080031E8(u32);
 static inline s32 InRange(u16 v, u16 lo, u16 hi) {
     s32 r = 0;
@@ -29,8 +29,8 @@ void sub_08015090(Obj *);
  * target is on, and the facing and velocity fields are set to follow it.
  */
 void actorUpdateTrackTarget(Obj *actor) {
-    u16 **entrySlot = &D_03003E1C;
-    u32 *baseAnchor = &D_03000000;
+    u16 **entrySlot = &curActorPtr;
+    u32 *baseAnchor = &gRelocBase;
     u16 *target = *entrySlot;
     u32 base;
     Spr *sprite;
@@ -49,7 +49,7 @@ void actorUpdateTrackTarget(Obj *actor) {
     winHi = winLo + 0xD2;
     do {
     if (InRange(sprite->mE, winLo, winHi)) {
-        if (D_03003E80 == 1) {
+        if (gSequenceStage == 1) {
             sub_080031E8(0x1E);
             actor->m20 = sub_08015050;
         } else {

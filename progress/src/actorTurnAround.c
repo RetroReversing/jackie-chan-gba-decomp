@@ -2,16 +2,16 @@ typedef struct { u8 pad[0xC]; u8 mC; } Spr;
 typedef struct { u8 m28; } Flags;
 typedef struct Obj Obj;
 struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); u8 pad24[4]; union { u8 m28; struct { s8 a0 : 1; s8 a1 : 1; s8 a2 : 1; s8 b3 : 1; } f; } u; u8 pad2C[0x58]; u16 *m84; };
-void sub_0800B0E0(Obj *);
+void playerStartBackFlip(Obj *);
 void sub_0800C728(Obj *);
 void sub_0800D0AC(Obj *);
 void sub_0800BD7C(Obj *);
-extern u32 D_03000000;
-extern u16 D_03004FD0;
-extern u16 D_03004FD4;
+extern u32 gRelocBase;
+extern u16 gFlagSetMask;
+extern u16 gFlagHoldMask;
 
-static inline u16 facingKeys4(Obj *obj) { u16 keys; if (obj->m18->mC & 1) keys = D_03004FD4 & 0x10; else keys = D_03004FD4 & 0x20; return keys; }
-static inline u16 facingKeys0(Obj *obj) { u16 keys; if (obj->m18->mC & 1) keys = D_03004FD0 & 0x10; else keys = D_03004FD0 & 0x20; return keys; }
+static inline u16 facingKeys4(Obj *obj) { u16 keys; if (obj->m18->mC & 1) keys = gFlagHoldMask & 0x10; else keys = gFlagHoldMask & 0x20; return keys; }
+static inline u16 facingKeys0(Obj *obj) { u16 keys; if (obj->m18->mC & 1) keys = gFlagSetMask & 0x10; else keys = gFlagSetMask & 0x20; return keys; }
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -35,16 +35,16 @@ void actorTurnAround(Obj *arg) {
     Spr *sprite;
 
     if (obj->m84)
-        entry = resolve_entry(&obj->m84, &D_03000000);
+        entry = resolve_entry(&obj->m84, &gRelocBase);
     else
         entry = 0;
     if (entry == 0) {
-        if (facingKeys4(obj) && (D_03004FD4 & 2))
+        if (facingKeys4(obj) && (gFlagHoldMask & 2))
             obj->m20 = sub_0800D0AC;
-        else if (facingKeys4(obj) && (D_03004FD4 & 1))
+        else if (facingKeys4(obj) && (gFlagHoldMask & 1))
             obj->m20 = sub_0800C728;
         else if (facingKeys0(obj))
-            obj->m20 = sub_0800B0E0;
+            obj->m20 = playerStartBackFlip;
     }
     sprite = obj->m18;
     if (sprite->mC & 8) {

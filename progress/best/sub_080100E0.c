@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 extern M2C_UNK sub_08010234;
-extern M2C_UNK sub_08010EE0;
+extern M2C_UNK actorStartWander;
 extern M2C_UNK sub_080116FC;
 extern M2C_UNK sub_08011974;
 
 typedef struct { unsigned char pad[132]; void * value; } __repair_field_84;
-extern u16 D_03000000;
+extern u16 gRelocBase;
 
 void sub_080100E0(void *arg0) {
 char *__repair_addr;
@@ -47,7 +47,7 @@ char *__repair_addr;
     temp = ((__repair_field_84 *)arg0)->value;
     var_r5 = temp;
     if (var_r5 != NULL) {
-        temp_r1 = (void *) *(s8 *)var_r5; var_r5 = (u32) temp_r1 + D_03000000;
+        temp_r1 = (void *) *(s8 *)var_r5; var_r5 = (u32) temp_r1 + gRelocBase;
     }
     temp_r0 = randModulo(randNext(), 0xFF);
     if (temp_r0 <= 4) {
@@ -79,7 +79,7 @@ __repair_addr = (char *)((void *)0x030053A8);
         return;
     }
     if (temp_r0 <= 0x18) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08010EE0;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorStartWander;
         return;
     }
     if (temp_r0 <= 0x27) {

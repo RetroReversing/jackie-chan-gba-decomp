@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080167E4();                             /* extern */
+M2C_UNK objUpdateNotifyActorLinked();                             /* extern */
 
 void sub_08016EE4(void) {
-    sub_080167E4();
+    objUpdateNotifyActorLinked();
 }

@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_0800950C(s32, u16, u16, u16);              /* extern */
+u16 *spawnSpriteAt(s32, u16, u16, u16);              /* extern */
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 void sub_08017D68(s32 arg0, s32 var_r0_1_in, s32 arg2, s32 arg3, u16 arg4) {
   unsigned short var_r0_1;
@@ -45,14 +45,14 @@ void sub_08017D68(s32 arg0, s32 var_r0_1_in, s32 arg2, s32 arg3, u16 arg4) {
     if (temp_1) {
       
         var_r0_1 = ((u32) (*(u32 *)((s8 *)arg1 + 0x5C)) >> 8) - temp_r2;
-      do { var_r0_2 = sub_0800950C(arg0, var_r0_1, (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x60)) >> 8) + arg3), (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x64)) >> 8) + (u16) arg4)); } while (0);
+      do { var_r0_2 = spawnSpriteAt(arg0, var_r0_1, (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x60)) >> 8) + arg3), (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x64)) >> 8) + (u16) arg4)); } while (0);
     } else {
       
         var_r0_1 = ((u32) (*(u32 *)((s8 *)arg1 + 0x5C)) >> 8) + temp_r2;
-      do { do { do { var_r0_2 = sub_0800950C(arg0, var_r0_1, (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x60)) >> 8) + arg3), (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x64)) >> 8) + (u16) arg4)); } while (0); } while (0); } while (0);
+      do { do { do { var_r0_2 = spawnSpriteAt(arg0, var_r0_1, (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x60)) >> 8) + arg3), (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x64)) >> 8) + (u16) arg4)); } while (0); } while (0); } while (0);
     }
     
-    D_03000000_value = D_03000000;
+    D_03000000_value = gRelocBase;
     if (var_r0_2 != NULL) {
         do { do { do { var_r0_2 = *var_r0_2 + D_03000000_value; } while (0); } while (0); } while (0);
     }

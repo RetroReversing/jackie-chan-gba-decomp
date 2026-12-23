@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_080031E8(s32);                          /* extern */
-M2C_UNK sub_0800950C(s32, u16, s32, s32);           /* extern */
+M2C_UNK spawnSpriteAt(s32, u16, s32, s32);           /* extern */
 extern M2C_UNK sub_0801868C;
 
 void sub_08018640(void *arg0) {
-    sub_0800950C(0x7A, (u16) (((u32) M2C_FIELD(arg0, u32 *, 0x5C) >> 8) + 0x12C), 0xB4, 0x5A);
+    spawnSpriteAt(0x7A, (u16) (((u32) M2C_FIELD(arg0, u32 *, 0x5C) >> 8) + 0x12C), 0xB4, 0x5A);
     *(void **)0x03000C58 = arg0;
-    sub_0800950C(0x79, (u16) (((u32) M2C_FIELD(arg0, u32 *, 0x5C) >> 8) - 0x3C), 0xB4, 0x5A);
+    spawnSpriteAt(0x79, (u16) (((u32) M2C_FIELD(arg0, u32 *, 0x5C) >> 8) - 0x3C), 0xB4, 0x5A);
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801868C;
     sub_080031E8(0x2D);
 }

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08004550(s32, s32, u8);                     /* extern */
-u32 sub_08021324(u32, s32);                         /* extern */
+s32 spriteCreateAt(s32, s32, u8);                     /* extern */
+u32 uDivide(u32, s32);                         /* extern */
 
 void sub_0800E25C(u32 arg0, f32 unused_parameter, s32 arg1, u8 arg2) {
     u32 lit_3000C30;
@@ -37,7 +37,7 @@ void sub_0800E25C(u32 arg0, f32 unused_parameter, s32 arg1, u8 arg2) {
     var_r9 = 0;
     var_r4 = 0;
     for (;;) {
-        *(s32 *)(0x03000C38 + (var_r4 * 4)) = sub_08004550(0xB, 0, arg2);
+        *(s32 *)(0x03000C38 + (var_r4 * 4)) = spriteCreateAt(0xB, 0, arg2);
         var_r4 += 1;
 if (!((u32) var_r4 <= 5U)) {
 var_r6 = 0x186A0;
@@ -76,7 +76,7 @@ do {
             temp_r1_2 = M2C_FIELD(var_r2, M2C_UNK **, 0x18);
             M2C_FIELD(temp_r1_2, u8 *, 0xC) = (u8) (0x10 | M2C_FIELD(temp_r1_2, u8 *, 0xC));
         }
-        var_r6 = sub_08021324(var_r6, 0xA);
+        var_r6 = uDivide(var_r6, 0xA);
         var_r4_2 += 1;
     } while ((u32) var_r4_2 <= 5U);
 break;

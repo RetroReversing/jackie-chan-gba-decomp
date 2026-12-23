@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-u16 *sub_0800950C(s32, u32, u32, u32);              /* extern */
+u16 *spawnSpriteAt(s32, u32, u32, u32);              /* extern */
 M2C_UNK sub_0800F53C();                             /* extern */
 M2C_UNK objSpawnInRange(void *);                       /* extern */
 M2C_UNK sub_080116EC(void *, u16, u16);             /* extern */
@@ -26,7 +26,7 @@ s32 sub_0801BDEC(s32, s32);                         /* extern */
 M2C_UNK sub_0801BE48(s32, s32, u8);                 /* extern */
 extern M2C_UNK sub_080106C4;
 extern M2C_UNK sub_08011A68;
-extern M2C_UNK sub_08011BA0;
+extern M2C_UNK actorMaybeSpawnEffect;
 extern M2C_UNK sub_08011C2C;
 extern M2C_UNK sub_08011C30;
 extern M2C_UNK sub_08011C34;
@@ -70,7 +70,7 @@ typedef struct {
     s32 m80;
 } Rec_sub_0800F630_var_r0;
 
-extern u8 D_03000000;
+extern u8 gRelocBase;
 extern u8 D_03003C88;
 
 struct FixedRec_030053A8 { u16 m0; u16 m2; u16 m4; u16 m6; };
@@ -103,7 +103,7 @@ void sub_0800F630(void *arg0_in_in) {
   arg0_in = 0;
 
     sub_0800F53C(arg0_in_in);
-    (((Rec_sub_0800F630_arg0 *) arg0)->m34) = &sub_08011BA0;
+    (((Rec_sub_0800F630_arg0 *) arg0)->m34) = &actorMaybeSpawnEffect;
     (((Rec_sub_0800F630_arg0 *) arg0)->m38) = &sub_08011C2C;
     (((Rec_sub_0800F630_arg0 *) arg0)->m3C) = &sub_08011C30;
     (((Rec_sub_0800F630_arg0 *) arg0)->m40) = &sub_08011C34;
@@ -130,12 +130,12 @@ void sub_0800F630(void *arg0_in_in) {
                     (((Rec_sub_0800F630_arg0 *) arg0)->m5) = 3U;
                     do
                     {
-                      var_r0 = sub_0800950C(0x58, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m5C) << 8) >> 0x10, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m60) << 8) >> 0x10, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m64) << 8) >> 0x10);
+                      var_r0 = spawnSpriteAt(0x58, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m5C) << 8) >> 0x10, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m60) << 8) >> 0x10, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m64) << 8) >> 0x10);
                     }
                     while (0);
                     (((Rec_sub_0800F630_arg0 *) arg0)->m84) = var_r0;
                     if (var_r0 != NULL) {
-                        var_r0 = *var_r0 + D_03000000;
+                        var_r0 = *var_r0 + gRelocBase;
                     }
                     (((Rec_sub_0800F630_var_r0 *) var_r0)->m80) = (s32) (((Rec_sub_0800F630_arg0 *) arg0)->m10);
                     ((struct { u8 lo_:3; u8 f_:1; u8 hi_:4; } *) &(((Rec_sub_0800F630_arg0 *) arg0)->m29))->f_ = 0;

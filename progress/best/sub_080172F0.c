@@ -20,7 +20,7 @@ s32 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08018304(void *, u16 *, s32, s32);              /* extern */
 extern M2C_UNK sub_08017828;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -31,7 +31,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
 void sub_080172F0(void *arg0) {
     u16 *var_r1;
@@ -40,7 +40,7 @@ void sub_080172F0(void *arg0) {
     s32 var_r0;
     u16 *temp;
 
-    var_r4 = resolve_entry((u16 **)&(D_03003E1C), (u32 *)&D_03000000);
+    var_r4 = resolve_entry((u16 **)&(curActorPtr), (u32 *)&gRelocBase);
     if ((actorCompareTarget(arg0, var_r4, 0xA, 3, 0xA, 0) << 0x18) == 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08017828;
     }

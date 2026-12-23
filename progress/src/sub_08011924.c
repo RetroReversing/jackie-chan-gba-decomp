@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_080105F0;
 
 typedef struct {
@@ -55,6 +55,6 @@ void sub_08011924(void *arg0) {
     (((Rec_sub_08011924_arg0 *) arg0)->m4) = (s8) (randModulo(randNext(), 5) + 4);
     (((Rec_sub_08011924_arg0 *) arg0)->m29) = (u8) (4 | (((Rec_sub_08011924_arg0 *) arg0)->m29));
     (((Rec_sub_08011924_arg0 *) arg0)->m24) = &sub_080105F0;
-    (((Rec_sub_08011924_arg0 *) arg0)->m20) = &sub_08009A10;
+    (((Rec_sub_08011924_arg0 *) arg0)->m20) = &objRunAltCallback;
     ((void (*)()) ((((Rec_sub_08011924_arg0 *) arg0)->m20)))(arg0);
 }

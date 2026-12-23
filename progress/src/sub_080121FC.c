@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_080121C8;
 extern M2C_UNK sub_0801224C;
 
@@ -27,12 +27,12 @@ void sub_080121FC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     if (8 & M2C_FIELD(arg0, u8 *, 4)) {
         M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_080121C8;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x44) = 0x64;
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_0801224C;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
     ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
 }

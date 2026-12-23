@@ -4,13 +4,13 @@ struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24
     u8 m28; u8 pad29[3]; u8 m2C; u8 pad2D[0x2B]; s32 m58; u8 pad5C[0xC]; s32 m68; s32 m6C; s32 m70;
     u8 pad74[0x10]; u16 *m84; u8 pad88[0x50]; u8 mD8; u8 padD9[7]; s32 mE0; };
 void sub_0800BD7C(Obj *);
-void sub_08009A10(Obj *);
-void sub_0800C188(Obj *);
+void objRunAltCallback(Obj *);
+void objInitFacingTarget(Obj *);
 void sub_0800C488(Obj *);
 s32 randNext(void);
 u8 randModulo(s32, s32);
-void sub_08018F94(s32);
-extern u32 D_03000000;
+void objTryAllocSlot(s32);
+extern u32 gRelocBase;
 extern s32 D_03005230;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -36,7 +36,7 @@ void sub_0800C218(Obj *arg) {
     Spr *s;
 
     if (o->m84)
-        e = resolve_entry(&o->m84, &D_03000000);
+        e = resolve_entry(&o->m84, &gRelocBase);
     else
         e = 0;
     o->mE0 = 0;
@@ -49,13 +49,13 @@ void sub_0800C218(Obj *arg) {
     if (o->m2C == 0) {
         o->m20 = sub_0800C488;
     } else if (!(o->m58 & 1)) {
-        sub_0800C188(o);
+        objInitFacingTarget(o);
     } else {
         if (randModulo(randNext(), 2) == 1) {
-            sub_08018F94(0x22);
+            objTryAllocSlot(0x22);
             set_anim(o->m18, 0x13);
         } else {
-            sub_08018F94(0x22);
+            objTryAllocSlot(0x22);
             set_anim(o->m18, 0x14);
         }
         if (D_03005230) {
@@ -75,7 +75,7 @@ void sub_0800C218(Obj *arg) {
             }
         }
         arg->m24 = sub_0800BD7C;
-        arg->m20 = sub_08009A10;
+        arg->m20 = objRunAltCallback;
         arg->m20(arg);
     }
 }

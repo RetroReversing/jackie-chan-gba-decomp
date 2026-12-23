@@ -75,7 +75,7 @@ typedef struct {
 
 struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
 extern struct __at_D_03003E30_C gSpriteTable;
-extern u8 D_030053C0[][12];
+extern u8 gObjAnimTable[][12];
 
 void sub_08013C48(void *arg0) {
     s32 opk0_;
@@ -154,7 +154,7 @@ block_30:
         }
     }
     (((Rec_sub_08013C48_arg0 *) arg0)->m4) = (s8) (randModulo(randNext(var_r0_2, var_r1), 0xB4) + 0x3C);
-    temp_r2_3 = D_030053C0[((Rec_sub_08013C48_arg0 *) arg0)->m5][0] + 4;
+    temp_r2_3 = gObjAnimTable[((Rec_sub_08013C48_arg0 *) arg0)->m5][0] + 4;
     temp_r1_2 = (((Rec_sub_08013C48_arg0 *) arg0)->m18);
     if ((((Rec_sub_08013C48_temp_r1_2 *) temp_r1_2)->m8) != temp_r2_3) {
         (((Rec_sub_08013C48_temp_r1_2 *) temp_r1_2)->m8) = temp_r2_3;

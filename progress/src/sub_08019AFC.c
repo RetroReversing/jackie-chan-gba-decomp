@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
-extern M2C_UNK sub_080192CC;
-extern M2C_UNK sub_08019918;
+extern M2C_UNK objEnterHeldState;
+extern M2C_UNK objHeldStateTick;
 
 void sub_08019AFC(void *arg0, void *arg1) {
     M2C_UNK *temp_r2;
@@ -26,9 +26,9 @@ void sub_08019AFC(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u8 *, 1) == 3) {
         if ((M2C_FIELD(arg0, s32 *, 0x44) == 0) && ((M2C_FIELD(arg1, u8 *, 0xD8) << 0x1F) == 0)) {
             temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x20);
-            if ((temp_r2 != &sub_080192CC) && (temp_r2 != &sub_08019918)) {
+            if ((temp_r2 != &objEnterHeldState) && (temp_r2 != &objHeldStateTick)) {
                 sub_0800530C(arg1, arg0, M2C_FIELD(arg0, u8 *, 0x2B));
-                M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080192CC;
+                M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objEnterHeldState;
             }
         }
         M2C_FIELD(arg0, s32 *, 0x44) = 8;

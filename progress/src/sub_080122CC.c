@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08011F98;
+extern M2C_UNK actorCheckPhaseDone;
 
 typedef struct {
     u8 m0;
@@ -52,5 +52,5 @@ void sub_080122CC(void *arg0) {
     (((Rec_sub_080122CC_arg0 *) arg0)->m68) = 0x400;
     (((Rec_sub_080122CC_arg0 *) arg0)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_080122CC_arg0 *) arg0)->m0));
     (((Rec_sub_080122CC_arg0 *) arg0)->m4) = 0x3C;
-    (((Rec_sub_080122CC_arg0 *) arg0)->m20) = &sub_08011F98;
+    (((Rec_sub_080122CC_arg0 *) arg0)->m20) = &actorCheckPhaseDone;
 }

@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 extern M2C_UNK sub_080106C4;
 
 void sub_08011718(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x90) = &sub_080106C4;
     if (M2C_FIELD(arg0, u8 *, 0x2C) == 0) {
-        sub_08018F94(0x15);
+        objTryAllocSlot(0x15);
     }
 }

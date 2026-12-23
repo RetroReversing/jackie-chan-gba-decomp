@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[0xC]; u8 flags; } Obj;
 typedef struct { u8 pad0[0x18]; Obj *obj; } Rec;
-extern u32 D_03000000;
+extern u32 gRelocBase;
 extern u16 *D_03000A58;
 static inline u16 *res(u16 **slot, u32 *anchor) {
  u16 *e; u32 b;
@@ -11,6 +11,6 @@ static inline u16 *res(u16 **slot, u32 *anchor) {
 s32 sub_080031C0(void) {
     int m = 1;
     Rec *r = 0;
-    r = (Rec *)res(&D_03000A58, &D_03000000);
+    r = (Rec *)res(&D_03000A58, &gRelocBase);
     return m & ~(((volatile Rec *)r)->obj->flags >> 4);
 }

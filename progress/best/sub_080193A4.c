@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08009834(void *, s32, s32);                 /* extern */
+s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
 extern M2C_UNK sub_080199B4;
 
 typedef struct {
@@ -37,8 +37,8 @@ typedef struct {
     u32 m5C;
 } Rec_sub_080193A4_var_r5;
 
-extern s32 D_03000000;
-extern u16 *D_03003E1C;
+extern s32 gRelocBase;
+extern u16 *curActorPtr;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -57,14 +57,14 @@ void sub_080193A4(void *arg0) {
     s32 var_r1;
     u16 *var_r5;
 
-    var_r5 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
+    var_r5 = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
     temp_r0 = (((Rec_sub_080193A4_arg0 *) arg0)->m44);
     if (temp_r0 != 0) {
         (((Rec_sub_080193A4_arg0 *) arg0)->m44) = (s32) (temp_r0 - 1);
         (((Rec_sub_080193A4_arg0 *) arg0)->m20) = &sub_080199B4;
         return;
     }
-    temp_r0_2 = sub_08009834(arg0, 4, 4);
+    temp_r0_2 = objActorOutOfRange(arg0, 4, 4);
     if (temp_r0_2 != 0) {
         if (1 & temp_r0_2) {
             (((Rec_sub_080193A4_arg0 *) arg0)->m70) = 0x60;

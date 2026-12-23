@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800446C();                             /* extern */
+M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
 M2C_UNK sub_08004980();                             /* extern */
 M2C_UNK sub_0801AD20();                             /* extern */
@@ -24,7 +24,7 @@ M2C_UNK sub_0801ADC0(u8, u8, u8);                   /* extern */
 M2C_UNK sub_0801AE8C(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
-extern s32 D_03004BC0[];
+extern s32 gObjList[];
 
 void sub_0801B410(void) {
     s32 temp_r4;
@@ -45,7 +45,7 @@ void sub_0801B410(void) {
 loop_1:
     sub_080048A4(1);
     sub_08004980();
-    sub_0800446C();
+    objUpdateAll();
     sub_0801BE90(0x03003160, 0x03003E30);
     temp = *(u16 *)0x03004FD0;
     temp_r1 = temp;
@@ -91,7 +91,7 @@ block_10:
         goto loop_1;
     }
     if (1 & temp_r1) {
-        temp_r4 = D_03004BC0[var_r5];
+        temp_r4 = gObjList[var_r5];
         sub_0801AD20();
         sub_0801AE8C(temp_r4);
         goto block_15;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 sub_0800727C;
+extern s32 tickFadeTimer;
 extern s32 sub_080077B4;
 
 void sub_080077CC(void *arg0) {
@@ -29,5 +29,5 @@ void sub_080077CC(void *arg0) {
     __base_sub_080077B4 = &sub_080077B4;
     *(s32 *)0x03000B4C = lit0_;
     (*(s32 **)temp) = __base_sub_080077B4;
-    (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_0800727C;
+    (*(s32 **)((s8 *)arg0 + 0x20)) = &tickFadeTimer;
 }

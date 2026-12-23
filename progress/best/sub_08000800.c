@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08000AA8(s32, s32, s32);                /* extern */
-M2C_UNK sub_08000C28(s32 *, s32 *);                 /* extern */
+M2C_UNK clampPosToBounds(s32 *, s32 *);                 /* extern */
 
 void sub_08000800(void) {
     u32 lit_3000A28;
@@ -50,7 +50,7 @@ void sub_08000800(void) {
     } else if (0x80 & (*(u16 *)lit_3004FD4_entry)) {
         *(s32 *)lit_3000A28 = (s32) (*(s32 *)lit_3000A28 + var_r3);
     }
-    do { sub_08000C28((s32 *)0x03000A24, (s32 *)lit_3000A28); } while (0);
+    do { clampPosToBounds((s32 *)0x03000A24, (s32 *)lit_3000A28); } while (0);
     sub_08000AA8(*(s32 *)0x03000A24, *(s32 *)lit_3000A28, 4);
     *(s16 *)0x03004FD0 = 0;
     lit0_ = 0U;

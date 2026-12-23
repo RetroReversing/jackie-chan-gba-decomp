@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08018F94(s32);                          /* extern */
+s32 objTryAllocSlot(s32);                          /* extern */
 s32 sub_0801BE48(s32, void *, u8);              /* extern */
 s32 sub_08020D3C(void *);                       /* extern */
-extern s32 sub_08009A10;
-extern s32 sub_0801113C;
+extern s32 objRunAltCallback;
+extern s32 actorBeginRandomMove;
 
 extern s32 D_03005370[][3];
 
@@ -50,23 +50,23 @@ void sub_080110A8(void *arg0_in_in) {
     temp_r0 = (*(u32 *)((s8 *)__repair_hdr_arg0 + 0x14));
     if (0x6C == temp_r0) {
 
-        sub_08018F94(0x20);
-        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x24)) = &sub_0801113C;
-        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = &sub_08009A10;
+        objTryAllocSlot(0x20);
+        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x24)) = &actorBeginRandomMove;
+        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = &objRunAltCallback;
     } else {
         if (temp_r0 <= 0x6CU) {
             if (temp_r0 != 0x6B) {
                 goto block_8;
             }
-            sub_08018F94(0x1F);
+            objTryAllocSlot(0x1F);
         } else if (temp_r0 == 0x6D) {
-            sub_08018F94(0x20);
+            objTryAllocSlot(0x20);
         } else {
 block_8:
-            sub_08018F94(0x1F);
+            objTryAllocSlot(0x1F);
         }
-        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x24)) = &sub_0801113C;
-        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = &sub_08009A10;
+        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x24)) = &actorBeginRandomMove;
+        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = &objRunAltCallback;
     }
     ((void (*)()) ((*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20))))(arg0);
 __repair_hdr_arg0 = 0;

@@ -20,10 +20,10 @@ typedef struct {
     u8 pad0[0x18];
     Anim *anim;
 } Sub;
-extern u8 D_03000000;
-extern u8 D_083C5260[];
+extern u8 gRelocBase;
+extern u8 gActorWanderAnims[];
 void sub_08020D3C(void *);
-extern void sub_08009A10(void);
+extern void objRunAltCallback(void);
 
 static inline u16 *resolveEntry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -54,24 +54,24 @@ a->flags &= 0xF7;
 /*
  * Starts the linked animation of an object. Does nothing and returns 0 unless
  * the object's flag bit 0 is set. Otherwise it clears that bit, picks the
- * object's anim from D_083C5260 depending on whether it has a link, resets
+ * object's anim from gActorWanderAnims depending on whether it has a link, resets
  * the linked child's anim, stores arg1 as the step counter, runs the step
- * callback (sub_08009A10) and returns 1.
+ * callback (objRunAltCallback) and returns 1.
  */
 s32 objStartLinkedAnim(Obj *obj, s32 arg1) {
     Sub *linked;
     u16 **linkSlot = &obj->link;
-linked = (Sub *)resolveEntry(linkSlot, (u32 *)&D_03000000);
+linked = (Sub *)resolveEntry(linkSlot, (u32 *)&gRelocBase);
 do { do { do { { s32 m; *((u8 *)obj + 0x28) += 0; m = -9; m &= *((u8 *)obj + 0x28); *((u8 *)obj + 0x28) = m; } } while (0); } while (0); } while (0);
 if (obj->anim->flags & 1) {
 obj->anim->flags &= 0xFE;
-do { do { setAnimIfChanged(obj->anim, D_083C5260[*linkSlot ? 7 : 6]); } while (0); } while (0);
+do { do { setAnimIfChanged(obj->anim, gActorWanderAnims[*linkSlot ? 7 : 6]); } while (0); } while (0);
 do { do { do { do { if (!*linkSlot) goto skip; } while (0); } while (0); } while (0); } while (0);
 linked->anim->flags &= 0xFE;
 setAnimIfChangedPlain(linked->anim, 8);
  skip:
 obj->m24 = arg1;
-do { do { do { do { obj->cb = sub_08009A10;
+do { do { do { do { obj->cb = objRunAltCallback;
 obj->cb(obj); } while (0); } while (0); } while (0); } while (0);
 return 1;
 }

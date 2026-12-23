@@ -21,7 +21,7 @@ extern M2C_UNK sub_08011A68;
 extern M2C_UNK sub_08016738;
 extern M2C_UNK sub_08016784;
 extern M2C_UNK sub_080168AC;
-extern M2C_UNK sub_080168C0;
+extern M2C_UNK objLinkChildToActor;
 extern M2C_UNK sub_0801693C;
 extern M2C_UNK sub_08016948;
 extern M2C_UNK sub_08016954;
@@ -78,7 +78,7 @@ void sub_08016690(void *arg0) {
     void *temp_r1_3;
     void *temp;
 
-    (((Rec_sub_08016690_arg0 *) arg0)->m34) = &sub_080168C0;
+    (((Rec_sub_08016690_arg0 *) arg0)->m34) = &objLinkChildToActor;
     (((Rec_sub_08016690_arg0 *) arg0)->m38) = &sub_0801693C;
     (((Rec_sub_08016690_arg0 *) arg0)->m3C) = &sub_08016948;
     (((Rec_sub_08016690_arg0 *) arg0)->m40) = sub_08016954;

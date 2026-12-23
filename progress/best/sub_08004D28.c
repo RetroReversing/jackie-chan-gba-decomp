@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 sub_08021324(s32, u32);                         /* extern */
+s16 uDivide(s32, u32);                         /* extern */
 
 void sub_08004D28(void *arg0, void *arg1, s16 *arg2, s16 *arg3) {
     void *arg0_copy;
@@ -126,8 +126,8 @@ arg1_copy = 0;
         var_r5 += (&sp0[0])[var_r2];
         var_r4 += (&sp8[0])[var_r2];
     } } while (0);
-    temp_r5 = sub_08021324(var_r5, (u32) var_r7);
-    temp_r4 = sub_08021324(var_r4, (u32) var_r7);
+    temp_r5 = uDivide(var_r5, (u32) var_r7);
+    temp_r4 = uDivide(var_r4, (u32) var_r7);
     *sp10 = temp_r5;
     *sp14 = temp_r4;
 }

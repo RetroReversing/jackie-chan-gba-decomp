@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_03000000;
-extern u16 *D_03003E1C;
+extern s32 gRelocBase;
+extern u16 *curActorPtr;
 
 s32 sub_080098B0(void *arg0, s32 arg1, s32 arg2) {
     u32 key;
@@ -28,11 +28,11 @@ s32 sub_080098B0(void *arg0, s32 arg1, s32 arg2) {
     u16 *var_r2;
     u16 *temp;
 
-    temp = D_03003E1C;
+    temp = curActorPtr;
     
     if ((temp) != NULL) {
 do {
-        var_r2_2 = D_03000000; var_r2 = *var_r2 + var_r2_2;
+        var_r2_2 = gRelocBase; var_r2 = *var_r2 + var_r2_2;
 } while (0);
 }
     temp_r0 = (*(s32 *)((s8 *)var_r2 + 0x2E)) & 0xFFFFFF00;

@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0800F0F4;
+extern M2C_UNK objOnPickup;
 
 void sub_0800F19C(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u8 *, 1) == 3) {
         M2C_FIELD(arg0, u8 *, 0x28) = (u8) (0x7F & M2C_FIELD(arg0, u8 *, 0x28));
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800F0F4;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objOnPickup;
     }
 }

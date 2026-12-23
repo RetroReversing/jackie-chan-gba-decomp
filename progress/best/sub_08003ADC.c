@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_08003FAC();                                 /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 
 typedef struct {
     char pad0[0x4];
@@ -56,9 +56,9 @@ typedef struct {
     u8 mC;
 } Rec_sub_08003ADC_temp_r0;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_03000B38;
-extern u16 D_03004FD0;
+extern u16 gFlagSetMask;
 
 static inline u16 *resolve_entry(u16 *entry, u32 base) {
     return entry ? (u16 *)(*entry + base) : entry;
@@ -83,7 +83,7 @@ s32 sub_08003ADC(void) {
     u16 temp;
     int temp2;
 
-    temp = D_03004FD0;
+    temp = gFlagSetMask;
     temp_r1 = temp;
     if (0x40 & temp_r1) {
         s32 var_r0_2_a1;
@@ -107,7 +107,7 @@ s32 sub_08003ADC(void) {
         var_r0_2_a2 = (((D_03000B38 * 4) + D_03000B38) * 4); temp2 = var_r0_2_a2 + 0x03004B70;
 block_10:
         temp_r1_4 = temp2;
-        var_r0_3 = resolve_entry((u16 *)(((Rec_sub_08003ADC_temp_r1_4 *) temp_r1_4)->m8), D_03000000);
+        var_r0_3 = resolve_entry((u16 *)(((Rec_sub_08003ADC_temp_r1_4 *) temp_r1_4)->m8), gRelocBase);
         { temp_r1_5 = (((Rec_sub_08003ADC_var_r0_3 *) var_r0_3)->m18);
         (((Rec_sub_08003ADC_temp_r1_5 *) temp_r1_5)->m8) = (u8) (((Rec_sub_08003ADC_temp_r1_4 *) temp_r1_4)->m4);
         (((Rec_sub_08003ADC_temp_r1_5 *) temp_r1_5)->m9) = 0;
@@ -115,17 +115,17 @@ block_10:
         (((Rec_sub_08003ADC_temp_r1_5 *) temp_r1_5)->mC) = (u8) (0xF7 & (((Rec_sub_08003ADC_temp_r1_5 *) temp_r1_5)->mC));
         D_03000B38 = temp_r1_2;
         temp_r1_5 = (((temp_r1_2 * 4) + D_03000B38) * 4) + 0x03004B70;
-        var_r0_4 = resolve_entry2((u16 *)(((Rec_sub_08003ADC_temp_r1_6 *) temp_r1_5)->m8), D_03000000);
+        var_r0_4 = resolve_entry2((u16 *)(((Rec_sub_08003ADC_temp_r1_6 *) temp_r1_5)->m8), gRelocBase);
         do { do { temp_r0 = (((Rec_sub_08003ADC_var_r0_4 *) var_r0_4)->m18); } while (0); } while (0); }
         (((Rec_sub_08003ADC_temp_r0 *) temp_r0)->m8) = (u8) (((Rec_sub_08003ADC_temp_r1_6 *) temp_r1_5)->m5);
         (((Rec_sub_08003ADC_temp_r0 *) temp_r0)->m9) = 0;
         (((Rec_sub_08003ADC_temp_r0 *) temp_r0)->mB) = 0;
         (((Rec_sub_08003ADC_temp_r0 *) temp_r0)->mC) = (u8) (0xF7 & (((Rec_sub_08003ADC_temp_r0 *) temp_r0)->mC));
-        sub_08018F94(0x32);
+        objTryAllocSlot(0x32);
         goto block_18;
     }
     if (opk0_ = 1, opk0_ &= temp_r1) {
-        sub_08018F94(0x30);
+        objTryAllocSlot(0x30);
         if (sub_08003FAC() != 0) {
             return 2;
         }

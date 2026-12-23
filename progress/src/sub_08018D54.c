@@ -35,9 +35,9 @@ typedef struct {
     s32 mE8;
 } Rec_sub_08018D54_var_r1;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 static inline u16 *__resolve(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
@@ -64,7 +64,7 @@ void sub_08018D54(void *arg0) {
         temp_r2 = (((Rec_sub_08018D54_arg0 *) arg0)->m1C);
         if (temp_r2 != 0) {
             
-            var_r1 = __resolve((u16 **)&D_03003E1C, (u32 *)&D_03000000);
+            var_r1 = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
             (((Rec_sub_08018D54_var_r1 *) var_r1)->mE8) = (s32) ((((Rec_sub_08018D54_var_r1 *) var_r1)->mE8) + temp_r2);
             sub_08003110();
         }

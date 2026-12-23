@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08004F10(u16 *, u16 *, void *, s32, s32); /* extern */
 
-extern s32 D_03004BC0[];
+extern s32 gObjList[];
 typedef struct { unsigned char pad_0[1]; unsigned char field_1; unsigned char pad_2[18]; int field_14; unsigned char pad_18[20]; signed char field_2C; } __repair_record_temp_r2;
-extern s32 D_03000000;
-extern u16 *D_03003E1C;
-extern u16 D_03004BB0;
+extern s32 gRelocBase;
+extern u16 *curActorPtr;
+extern u16 gObjListCount;
 extern u16 *D_030050D4;
 
 void sub_0801812C(void) {
@@ -37,14 +37,14 @@ void sub_0801812C(void) {
     u16 *temp;
     u32 *temp2;
 
-    temp = D_03003E1C;
+    temp = curActorPtr;
     
     if ((temp) != NULL) {
-        temp_r0 = D_03000000; temp = *temp + temp_r0;
+        temp_r0 = gRelocBase; temp = *temp + temp_r0;
     }
     /*__repair_loop_weight*/do {do {do { var_r4 = 0; } while (0);} while (0);} while (0);
-    while (var_r4 < (u32) D_03004BB0) {
-        temp_r2 = D_03004BC0[var_r4];
+    while (var_r4 < (u32) gObjListCount) {
+        temp_r2 = gObjList[var_r4];
         if ((((__repair_record_temp_r2*)temp_r2)->field_1 == 1) && (((__repair_record_temp_r2*)temp_r2)->field_14 != 0x11)) {
             ((__repair_record_temp_r2*)temp_r2)->field_2C = 0;
             sub_08004F10(temp, temp, temp_r2, 0xFF, 0);
@@ -53,7 +53,7 @@ void sub_0801812C(void) {
     }
     var_r2 = D_030050D4;
     if (var_r2 != NULL) {
-        temp_r0 = D_03000000; var_r2 = *var_r2 + temp_r0;
+        temp_r0 = gRelocBase; var_r2 = *var_r2 + temp_r0;
     }
     var_r4 = 0;
     if ((u32) *M2C_FIELD(var_r2, u32 **, 0x3C) > 0U) {

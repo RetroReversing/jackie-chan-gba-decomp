@@ -110,7 +110,7 @@ typedef struct {
 } Rec_sub_08002D34_temp_r0_11;
 
 struct FixedRec_03000A68 { u16 *m0; u16 *m4; u16 *m8; u16 *mC; u16 *m10; u16 *m14; };
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_03000A48;
 extern u8 D_03000A49;
 extern u8 D_03000A4A;
@@ -163,7 +163,7 @@ void sub_08002D34(void) {
     u16 *temp2;
     s32 *__base_D_03000000;
 
-    __base_D_03000000 = &D_03000000;
+    __base_D_03000000 = &gRelocBase;
 
     do { do { temp2 = D_03000A54;
     temp_r0_10_1 = temp2; temp=(u16 *)temp_r0_10_1;

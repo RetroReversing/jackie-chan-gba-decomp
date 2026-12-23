@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800A564(s32, void *);                  /* extern */
+M2C_UNK queuePush(s32, void *);                  /* extern */
 
 void sub_08007C70(void *arg0, s32 arg1) {
-    sub_0800A564(arg1, arg0);
+    queuePush(arg1, arg0);
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }

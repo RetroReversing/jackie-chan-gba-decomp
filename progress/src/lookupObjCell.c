@@ -5,7 +5,7 @@ typedef struct Obj Obj;
 struct Obj { u8 m0; u8 m1; u8 pad2[0x16]; u32 m18; u8 pad1C[0x68]; u16 *m84; u8 pad88[0x10]; Cell cells[8]; u8 mD8; };
 s32 sub_080059B4(s32, s32, s32, s32);
 Tbl *sub_0801C2F8(void *, u32);
-extern u32 D_03000000;
+extern u32 gRelocBase;
 extern u8 D_03004B20;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -50,7 +50,7 @@ s32 lookupObjCell(Obj *obj, s32 x, s32 y, s32 z) {
         if ((s32)(obj->mD8 << 29) < 0)
             return sub_080059B4(x, y, z, y + 0x2700);
         if (obj->m84)
-            ent = (Obj *)resolve_entry(&obj->m84, &D_03000000);
+            ent = (Obj *)resolve_entry(&obj->m84, &gRelocBase);
         else
             ent = 0;
         if (ent && ent->m1 != 4)

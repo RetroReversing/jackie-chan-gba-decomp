@@ -22,11 +22,11 @@ extern M2C_UNK sub_080076EC;
 extern M2C_UNK sub_08007740;
 
 extern M2C_UNK *D_03000B40;
-extern M2C_UNK *D_03000B44;
+extern M2C_UNK *gObjPreHook;
 
 void sub_08007744(s32 arg0) {
     D_03000B40 = &sub_080076EC;
-    D_03000B44 = &sub_08007740;
+    gObjPreHook = &sub_08007740;
     sub_080031E8(0x11);
     sub_08007BC0(arg0);
 }

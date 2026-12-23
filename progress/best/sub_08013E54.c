@@ -20,7 +20,7 @@ extern s32 sub_08009A3C;
 extern s32 sub_080129CC;
 extern s32 sub_08013A0C;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 void sub_08013E54(void *arg0) {
     s32 opk0_;
@@ -44,7 +44,7 @@ void sub_08013E54(void *arg0) {
     __base_sub_080129CC = sub_080129CC;
     
     if ((temp) != NULL) {
-        var_r7 = *var_r7 + D_03000000;
+        var_r7 = *var_r7 + gRelocBase;
     }
     if (!((*(s32 *)((s8 *)arg0 + 0x58)) & 1)) {
         (*(s32 *)((s8 *)arg0 + 0x68)) = 0;

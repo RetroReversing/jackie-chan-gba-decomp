@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-extern M2C_UNK sub_08013410;
+extern M2C_UNK objTickTimedAnim;
 
 void sub_08014B08(void *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = (s8) (randModulo(randNext(), 5) + 4);
     M2C_FIELD(arg0, u8 *, 0x29) = (u8) (4 | M2C_FIELD(arg0, u8 *, 0x29));
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08013410;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objTickTimedAnim;
 }

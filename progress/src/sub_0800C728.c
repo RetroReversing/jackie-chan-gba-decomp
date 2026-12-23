@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 struct RV_03005240 { s8 m0; s8 m1; s8 m2; u8 p3[0x1]; s32 m4; s8 m8; u8 p9[0x7]; s32 m10; s32 m14; u8 p18[0xc]; s32 m24; M2C_UNK * m28; };
 
 M2C_UNK sub_0800CF04(void *);                       /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
-M2C_UNK sub_080214BC(s32, s32, s32);                /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
+M2C_UNK memFill(s32, s32, s32);                /* extern */
 extern M2C_UNK sub_0800BD7C;
 
 void sub_0800C728(void *arg0) {
@@ -29,7 +29,7 @@ void sub_0800C728(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    sub_080214BC(0x03005240, 0, 0x2C);
+    memFill(0x03005240, 0, 0x2C);
     ((struct RV_03005240 *)0x03005240)->m0 = 0x44;
 
     ((struct RV_03005240 *)0x03005240)->m1 = 0;
@@ -42,6 +42,6 @@ void sub_0800C728(void *arg0) {
     __base_sub_0800BD7C = &sub_0800BD7C;
     (((struct RV_03005240 *)0x03005240)->m28) = __base_sub_0800BD7C;
     *(M2C_UNK32 *)0x0300531C = 0x03005240;
-    sub_08018F94(0x2A);
+    objTryAllocSlot(0x2A);
     sub_0800CF04(arg0);
 }

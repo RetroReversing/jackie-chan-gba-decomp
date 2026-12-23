@@ -4,8 +4,8 @@ struct Obj { u8 pad0[0x14]; s32 m14; Spr *m18; u8 pad1C[0x68]; u16 *m84; };
 typedef struct { u16 *m0; u8 pad4[4]; } Slot;
 void sub_080007A8(void);
 void *sub_0802145C(void *, const void *, u32);
-void *sub_080214BC(void *, s32, u32);
-extern u32 D_03000000;
+void *memFill(void *, s32, u32);
+extern u32 gRelocBase;
 extern u8 D_03005128;
 extern Slot D_03005134[];
 
@@ -40,17 +40,17 @@ void sub_080092B0(void) {
     
     u8 v;
 
-    sub_080214BC(objs, 0, 0xC);
+    memFill(objs, 0, 0xC);
     sub_0802145C(buf, (void *)0x080229A0, 3);
     sub_080007A8();
     for (i = 0; i < D_03005128; i++) {
-        {  e = (Obj *)D_03005134[i].m0; b = D_03000000; if (e) e = (Obj *)(*(u16 *)e + b); }
+        {  e = (Obj *)D_03005134[i].m0; b = gRelocBase; if (e) e = (Obj *)(*(u16 *)e + b); }
         do { do { do { do { k = (u32)e->m18; ((Spr *)k)->m2 = i > 0xD ? 0xF : i + 2; } while (0); } while (0); } while (0); } while (0);
         if (e->m14 == 0x10) objs[1] = e;
         if (e->m14 == 0x11) objs[2] = e;
     }
     if (objs[1]->m84)
-        f = (Obj *)resolve_entry(&objs[1]->m84, &D_03000000);
+        f = (Obj *)resolve_entry(&objs[1]->m84, &gRelocBase);
     else
         f = 0;
     objs[0] = f;

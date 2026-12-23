@@ -34,7 +34,7 @@ typedef struct {
     void *update;
 } Obj;
 
-extern Entry D_030053C0[];
+extern Entry gObjAnimTable[];
 extern void sub_08013920(void);
 extern void sub_0801687C(void);
 
@@ -46,7 +46,7 @@ static inline void SetAnim(Obj *obj, u8 id) {
     ((u8 *)anim)[0xC] &= 0xF7;
 }
 void sub_08014C1C(Obj *obj) {
-    SetAnim(obj, D_030053C0[obj->kind].base + 7);
+    SetAnim(obj, gObjAnimTable[obj->kind].base + 7);
     obj->update = sub_08013920;
     obj->draw = sub_0801687C;
 }

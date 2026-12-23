@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_080031E8(u8);                           /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 
 typedef struct {
     u8 m0;
@@ -46,8 +46,8 @@ typedef struct {
     u16 mE4;
 } Rec_sub_0800F2B0_var_r1;
 
-extern s32 D_03000000;
-extern u16 *D_03003E1C;
+extern s32 gRelocBase;
+extern u16 *curActorPtr;
 
 extern u8 D_083C5258[];
 
@@ -61,13 +61,13 @@ void sub_0800F2B0(void *arg0) {
     M2C_UNK *__base_sub_08009A10;
 
 
-    __base_sub_08009A10 = &sub_08009A10;
+    __base_sub_08009A10 = &objRunAltCallback;
     
-    temp = D_03003E1C;
+    temp = curActorPtr;
     if ((temp) != NULL) {
-        var_r1 = *var_r1 + D_03000000;
+        var_r1 = *var_r1 + gRelocBase;
     }
-    sub_08018F94(0x3B);
+    objTryAllocSlot(0x3B);
     (((Rec_sub_0800F2B0_arg0 *) arg0)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_0800F2B0_arg0 *) arg0)->m0));
     do { temp_r1 = (((Rec_sub_0800F2B0_arg0 *) arg0)->m18); } while (0);
     lit0_ = 3;

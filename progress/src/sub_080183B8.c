@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08017FC0(void *);                       /* extern */
+M2C_UNK actorShiftPosHistory(void *);                       /* extern */
 M2C_UNK sub_08018440(void *);                       /* extern */
 M2C_UNK sub_08018468(void *);                       /* extern */
 
@@ -25,7 +25,7 @@ void sub_080183B8(void *arg0) {
         sub_08018440(arg0);
     }
     if ((M2C_FIELD(arg0, u8 *, 0xEC) << 0x1F) != 0) {
-        sub_08017FC0(arg0);
+        actorShiftPosHistory(arg0);
     }
     sub_08018468(arg0);
 }

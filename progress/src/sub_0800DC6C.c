@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 s32 sub_0800D3BC();                                 /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_0800BD7C;
 
 void sub_0800DC6C(void *arg0) {
     if (sub_0800D3BC() != 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_0800BD7C;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
     }
 }

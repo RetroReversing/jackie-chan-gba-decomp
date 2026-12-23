@@ -2,19 +2,19 @@ typedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; u8 padD; u16 mE;
 typedef struct Obj Obj;
 struct Obj { u8 pad0[0x18]; Spr *m18; };
 u16 *sub_08004258(s32);
-void sub_0800446C(void);
+void objUpdateAll(void);
 void sub_080048A4(s32);
 void sub_08004980(void);
 void sub_0800E80C(void);
-void sub_0800E9BC(void);
+void captureSaveSnapshot(void);
 void sub_0800ECC4(void);
-s32 sub_0800EEDC(void);
+s32 stageTimeExpired(void);
 void sub_0801BE90(void *, s32);
-extern u32 D_03000000;
+extern u32 gRelocBase;
 extern u8 D_03004B20;
-extern u16 D_03004FD0;
-extern u8 D_03003E80;
-extern s32 D_03004AD0;
+extern u16 gFlagSetMask;
+extern u8 gSequenceStage;
+extern s32 gSequenceJumpPending;
 
 static inline void set_anim(Spr *s, u8 v) {
     s->m8 = v;
@@ -26,12 +26,12 @@ static inline void set_anim(Spr *s, u8 v) {
 static inline void tick(void) {
     sub_080048A4(1);
     sub_08004980();
-    sub_0800446C();
+    objUpdateAll();
     sub_0801BE90(&D_03004B20, 0);
 }
 
 /**
- * Runs the two-option choice prompt: it plays a short intro animation when the prompt object is active, then lets the player move between the two options with Left/Right and confirm with A or Start. The chosen option decides whether the follow-up action (sub_0800E9BC) runs before the prompt closes.
+ * Runs the two-option choice prompt: it plays a short intro animation when the prompt object is active, then lets the player move between the two options with Left/Right and confirm with A or Start. The chosen option decides whether the follow-up action (captureSaveSnapshot) runs before the prompt closes.
  */
 void runChoicePrompt(void) {
     Obj *promptObj;
@@ -43,32 +43,32 @@ void runChoicePrompt(void) {
     s32 stillHeld;
 
     promptObj = (Obj *)sub_08004258(0xD);
-    { u32 *baseSlot; u16 *ref; u32 slotBase; if ((u16)(u32)promptObj & 0x10000) promptObj = 0; baseSlot = &D_03000000; ref = (u16 *)promptObj; do { slotBase = *baseSlot; } while (0); if (ref) { ref = (u16 *)(u32)*ref; if ((u16)(u32)ref & 0x10000) ref = 0; ref = (u16 *)((u32)ref + slotBase); } promptObj = (Obj *)ref; }
+    { u32 *baseSlot; u16 *ref; u32 slotBase; if ((u16)(u32)promptObj & 0x10000) promptObj = 0; baseSlot = &gRelocBase; ref = (u16 *)promptObj; do { slotBase = *baseSlot; } while (0); if (ref) { ref = (u16 *)(u32)*ref; if ((u16)(u32)ref & 0x10000) ref = 0; ref = (u16 *)((u32)ref + slotBase); } promptObj = (Obj *)ref; }
     promptObj->m18->mE = 0x28;
     promptObj->m18->m12 = 0x69;
     promptObj->m18->m9 = 0;
-    if (sub_0800EEDC() != 0) {
+    if (stageTimeExpired() != 0) {
         set_anim(promptObj->m18, 2);
         promptObj->m18->mC &= 0xEF;
         stillHeld = -1;
         do {
             tick();
-            if ((D_03004FD0 & 1) || (D_03004FD0 & 8))
+            if ((gFlagSetMask & 1) || (gFlagSetMask & 8))
                 stillHeld = 0;
         } while (stillHeld);
         set_anim(promptObj->m18, 0);
         sub_0800E80C();
         sub_0800ECC4();
     }
-    if (D_03003E80 == 0xD)
+    if (gSequenceStage == 0xD)
         return;
-    if (D_03003E80 == 0 && D_03004AD0 != 0)
+    if (gSequenceStage == 0 && gSequenceJumpPending != 0)
         return;
     choice = 0;
     confirmed = 0;
     optionA = (Obj *)sub_08004258(0xD);
     optionB = (Obj *)sub_08004258(0xD);
-    objBase = D_03000000;
+    objBase = gRelocBase;
     if (optionA) { optionA = (Obj *)(u32)*(u16 *)optionA; if ((u16)(u32)optionA & 0x10000) optionA = 0; optionA = (Obj *)((u32)optionA + objBase); }
     if (optionB) { optionB = (Obj *)(u32)*(u16 *)optionB; if ((u16)(u32)optionB & 0x10000) optionB = 0; optionB = (Obj *)((u32)optionB + objBase); }
     optionA->m18->mE = 0x1E;
@@ -85,28 +85,28 @@ void runChoicePrompt(void) {
     promptObj->m18->mC &= 0xEF;
     do {
         tick();
-        if (D_03004FD0 & 0x20) {
+        if (gFlagSetMask & 0x20) {
             choice = -1;
             set_anim(optionA->m18, 8);
             set_anim(optionB->m18, 0xB);
         }
-        if (D_03004FD0 & 0x10) {
+        if (gFlagSetMask & 0x10) {
             choice = 0;
             set_anim(optionA->m18, 9);
             set_anim(optionB->m18, 0xA);
         }
-        if ((D_03004FD0 & 1) || (D_03004FD0 & 8))
+        if ((gFlagSetMask & 1) || (gFlagSetMask & 8))
             confirmed = -1;
     } while (confirmed == 0);
     optionA->m18->mC |= 0x10;
     optionB->m18->mC |= 0x10;
     if (choice) {
-        sub_0800E9BC();
+        captureSaveSnapshot();
         set_anim(promptObj->m18, 3);
         stillHeld = -1;
         do {
             tick();
-            if ((D_03004FD0 & 1) || (D_03004FD0 & 8))
+            if ((gFlagSetMask & 1) || (gFlagSetMask & 8))
                 stillHeld = 0;
         } while (stillHeld);
     }

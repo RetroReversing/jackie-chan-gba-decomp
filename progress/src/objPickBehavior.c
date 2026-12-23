@@ -6,13 +6,13 @@ typedef struct { u16 m0; u16 m2; u16 m4; u16 m6; } Range;
 u32 randNext(void);
 u32 randModulo(u32, u32);
 void sub_0800FBD0(Obj *, u32, u32);
-void sub_08009A10(Obj *);
+void objRunAltCallback(Obj *);
 void sub_08011800(Obj *);
 void sub_08011B30(Obj *);
 extern Kind D_03005370[];
 extern u8 D_03003C88;
 extern u8 D_03005124;
-extern Range D_030053A8;
+extern Range wanderRange;
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
 
@@ -33,7 +33,7 @@ static inline void set_anim(Spr *s, u8 v) {
 
 static inline void start(Obj *o) {
     o->m24 = sub_08011B30;
-    o->m20 = sub_08009A10;
+    o->m20 = objRunAltCallback;
     o->m20(o);
 }
 
@@ -67,8 +67,8 @@ void objPickBehavior(Obj *o) {
         u32 x, y;
         if (D_03005124 != 0)
             D_03005124--;
-        x = RandRange(D_030053A8.m0, D_030053A8.m2);
-        y = RandRange(D_030053A8.m4, D_030053A8.m6);
+        x = RandRange(wanderRange.m0, wanderRange.m2);
+        y = RandRange(wanderRange.m4, wanderRange.m6);
         sub_0800FBD0(o, x, y);
     } else if (behaviorFlags & 1) {
         if (D_03005124 != 0)

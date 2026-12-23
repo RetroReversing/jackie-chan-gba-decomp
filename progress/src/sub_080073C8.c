@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08018F94(s32);                          /* extern */
-extern M2C_UNK sub_0800727C;
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
+extern M2C_UNK tickFadeTimer;
 extern M2C_UNK sub_080072AC;
 void sub_080073C8(void *arg0) {
     s32 n;
     void *f;
-    sub_08018F94(0x44);
+    objTryAllocSlot(0x44);
     n = 0x1E;
     f = &sub_080072AC;
     *(s32 *)0x03000B4C = n;
     M2C_FIELD(arg0, void **, 0x24) = f;
-    M2C_FIELD(arg0, void **, 0x20) = &sub_0800727C;
+    M2C_FIELD(arg0, void **, 0x20) = &tickFadeTimer;
 }

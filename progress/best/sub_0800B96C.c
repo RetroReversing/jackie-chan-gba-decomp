@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 void sub_0800B96C(void *arg0) {
 s32 __repair_operand;
@@ -29,7 +29,7 @@ s32 __repair_operand;
     if (temp_r1 != NULL) {
         var_r2 = temp_r1;
         if (var_r2 != NULL) {
-            __repair_operand = (s32)&D_03000000;
+            __repair_operand = (s32)&gRelocBase;
             var_r2 = *var_r2 + __repair_operand;
         }
     } else {

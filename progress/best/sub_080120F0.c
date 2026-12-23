@@ -37,7 +37,7 @@ typedef struct {
     u32 m5C;
 } Rec_sub_080120F0_var_r1;
 
-extern s16 D_03000000;
+extern s16 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -48,7 +48,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
 void sub_080120F0(void *arg0) {
     s8 *var_r1_2;
@@ -59,8 +59,8 @@ void sub_080120F0(void *arg0) {
     u16 *temp;
     u16 *temp2;
 
-    do { temp2 = D_03003E1C;
-    var_r1 = resolve_entry((u16 **)&temp2, (u32 *)&D_03000000);
+    do { temp2 = curActorPtr;
+    var_r1 = resolve_entry((u16 **)&temp2, (u32 *)&gRelocBase);
     if ((u32) (((Rec_sub_080120F0_arg0 *) arg0)->m5C) < (u32) (((Rec_sub_080120F0_var_r1 *) var_r1)->m5C)) {
         var_r1_2 = arg0 + 0x28;
         *var_r1_2 = 8 | (((Rec_sub_080120F0_arg0 *) arg0)->m28);

@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080070E0(u16 *, u8 *);                  /* extern */
+M2C_UNK objHandleMsg(u16 *, u8 *);                  /* extern */
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_03003E74;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -40,8 +40,8 @@ void sub_08007E88(u8 *arg0) {
     u16 *var_r1;
 
     if (D_03003E74 == 0) {
-        var_r1 = resolve_entry((u16 **)&(D_03005040), (u32 *)&D_03000000);
-        sub_080070E0(var_r1, arg0);
+        var_r1 = resolve_entry((u16 **)&(D_03005040), (u32 *)&gRelocBase);
+        objHandleMsg(var_r1, arg0);
         *arg0 |= 4;
     }
 }

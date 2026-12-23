@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_080035BC(s32);                          /* extern */
 M2C_UNK updateEntryFlags(M2C_UNK *, s32);               /* extern */
-M2C_UNK sub_08003DA4(M2C_UNK *);                    /* extern */
+M2C_UNK objClearUnkeptFlags(M2C_UNK *);                    /* extern */
 M2C_UNK sub_0801B410();                             /* extern */
 M2C_UNK sub_0801BB0C(s32, s32, s32, s32);           /* extern */
 M2C_UNK sub_0801BB7C(s32);                          /* extern */
@@ -37,5 +37,5 @@ void sub_0801B7D0(void) {
     sub_0801BB7C(0x03003160);
     sub_0801BF1A(0x03004B20, &sub_0801B6F0);
     sub_0801BBBA(0x03004B20);
-    sub_08003DA4((M2C_UNK *)sp0);
+    objClearUnkeptFlags((M2C_UNK *)sp0);
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08017784;
+extern M2C_UNK actorTrackWaitCb;
 
 typedef struct {
     char pad0[0x18];
@@ -44,5 +44,5 @@ void sub_0801775C(void *arg0) {
     (((Rec_sub_0801775C_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_0801775C_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_0801775C_temp_r2 *) temp_r2)->mC));
     *(s8 *)0x03000C54 = 0x14;
-    (((Rec_sub_0801775C_arg0 *) arg0)->m20) = &sub_08017784;
+    (((Rec_sub_0801775C_arg0 *) arg0)->m20) = &actorTrackWaitCb;
 }

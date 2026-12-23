@@ -55,7 +55,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_080026BC_temp_r0_3;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u32 D_03000A98;
 extern u8 D_03000AA0;
 extern s32 D_03003E78;
@@ -86,13 +86,13 @@ void sub_080026BC(void) {
                 temp = *(u16 **)0x03003E1C;
                 
                 if ((temp) != NULL) {
-                    temp_r0_3 = (void *) D_03000000; var_r0_2 = *var_r0_2 + (u32) temp_r0_3;
+                    temp_r0_3 = (void *) gRelocBase; var_r0_2 = *var_r0_2 + (u32) temp_r0_3;
                 }
                 temp_r0_3 = (((Rec_sub_080026BC_var_r0_2 *) var_r0_2)->m18);
                 (((Rec_sub_080026BC_temp_r1 *) temp_r0_3)->mC) = (u8) (0xEF & (((Rec_sub_080026BC_temp_r1 *) temp_r0_3)->mC));
                 var_r4 = *(u16 **)0x03000A58;
                 if (var_r4 != NULL) {
-                    var_r4 = *var_r4 + D_03000000;
+                    var_r4 = *var_r4 + gRelocBase;
                 }
                 temp_r1_2 = (((Rec_sub_080026BC_var_r4 *) var_r4)->m18);
                 (((Rec_sub_080026BC_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0xEF & (((Rec_sub_080026BC_temp_r1_2 *) temp_r1_2)->mC));

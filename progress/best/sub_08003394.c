@@ -1,9 +1,9 @@
 typedef struct { u8 pad[0xC]; u8 flags; } M18;
 typedef struct { u8 pad[0x18]; M18 *m18; } Rec;
 typedef struct { u16 *handle; u8 pad[4]; u16 value; } Obj;
-extern u32 D_03000000;
+extern u32 gRelocBase;
 static inline Rec *resolve(u16 **slot) {
-    u32 base = (u32)&D_03000000;
+    u32 base = (u32)&gRelocBase;
     u16 *h = *slot;
     do { base = *(u32 *)base; } while (0);
     if (h) h = (u16 *)(*h + base);

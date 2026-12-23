@@ -1,4 +1,4 @@
-extern u32 D_03000000;
+extern u32 gRelocBase;
 extern u16 *D_0300546C;
 extern u32 D_03000C5C;
 void sub_08018BB0(u16 *, u32);
@@ -22,7 +22,7 @@ void sub_08018CB8(void) {
     u32 v = *n;
 
     if (v != 0) {
-        sub_08018BB0(resolve_entry(&D_0300546C, &D_03000000), v);
+        sub_08018BB0(resolve_entry(&D_0300546C, &gRelocBase), v);
         *n = 0;
     }
 }

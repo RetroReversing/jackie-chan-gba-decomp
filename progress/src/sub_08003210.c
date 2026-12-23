@@ -15,18 +15,18 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
 }
 
 extern u16 *D_03000A58;
-extern u32 D_03000000;
+extern u32 gRelocBase;
 extern void *D_03000A98;
 extern u8 D_03000AA0;
-void sub_08003DA4(void *);
+void objClearUnkeptFlags(void *);
 void sub_0801CF30(void *);
 
 void sub_08003210(void) {
     Obj *obj;
 
-    obj = (Obj *)resolve_entry(&D_03000A58, &D_03000000);
+    obj = (Obj *)resolve_entry(&D_03000A58, &gRelocBase);
     do { if (D_03000A98) {
-        sub_08003DA4(D_03000A98);
+        objClearUnkeptFlags(D_03000A98);
         sub_0801CF30(D_03000A98);
         D_03000A98 = 0;
     }

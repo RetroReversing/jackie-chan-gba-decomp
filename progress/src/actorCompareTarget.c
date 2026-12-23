@@ -12,20 +12,26 @@ typedef struct {
     s32 y;
 } Obj;
 
-u8 actorCompareTarget(Obj *a, Obj *b, s32 arg2, s32 arg3, s32 arg4) {
+/**
+ * Compares an actor's position with a target's and returns a bitmask of where the target is. Bits 1
+ * and 2 mean the target is left of or right of the actor's horizontal window, and bits 4 and 8 mean it
+ * is below or above the vertical window. actorUpdateTrackTarget uses the result to steer the actor
+ * toward its target.
+ */
+u8 actorCompareTarget(Obj *a, Obj *b, s32 rangeX, s32 rangeY, s32 leadX) {
     u8 result = 0;
     s32 x;
     s32 lo, hi;
     s32 h;
 
     if (a->unk18->flags & 1) {
-        x = -(arg4 << 8) + a->x;
-        lo = x - (arg2 << 8);
-        hi = x + (arg2 << 8);
+        x = -(leadX << 8) + a->x;
+        lo = x - (rangeX << 8);
+        hi = x + (rangeX << 8);
     } else {
-        { s32 __add_a = (arg4 << 8); s32 __add_b = a->x; x = __add_b + __add_a; }
-        lo = x - (arg2 << 8);
-        hi = x + (arg2 << 8);
+        { s32 __add_a = (leadX << 8); s32 __add_b = a->x; x = __add_b + __add_a; }
+        lo = x - (rangeX << 8);
+        hi = x + (rangeX << 8);
     }
     if (lo < 0) {
         lo = 0;
@@ -38,7 +44,7 @@ u8 actorCompareTarget(Obj *a, Obj *b, s32 arg2, s32 arg3, s32 arg4) {
     } else if (hi < b->x) {
         result |= 2;
     }
-    h = arg3 << 8;
+    h = rangeY << 8;
     if (a->y - h > b->y) {
         result |= 8;
     } else if (a->y + h < b->y) {

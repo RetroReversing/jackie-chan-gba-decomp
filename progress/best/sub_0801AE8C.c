@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800446C();                             /* extern */
+M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
 M2C_UNK sub_08004980();                             /* extern */
 M2C_UNK sub_08004A74(u16, M2C_UNK *);               /* extern */
@@ -211,7 +211,7 @@ block_36:
     do {
         sub_080048A4(1);
         sub_08004980();
-        sub_0800446C();
+        objUpdateAll();
         sub_0801BE90(0x03003160, 0x03003E30);
     } while (!(2 & *(u16 *)0x03004FD0));
     sub_0801AD20(arg0);

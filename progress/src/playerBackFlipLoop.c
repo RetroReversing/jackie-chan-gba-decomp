@@ -6,7 +6,7 @@ void sub_0800D0AC(Obj *);
 void sub_0800C728(Obj *);
 void sub_0800BD7C(Obj *);
 void screenRunUntilBPressed(const void *);
-extern u16 D_03004FD0;
+extern u16 gFlagSetMask;
 extern s32 D_03000C18;
 extern s32 D_03000C1C;
 
@@ -25,9 +25,9 @@ void playerBackFlipLoop(Obj *obj) {
 
     if (!(obj->m58 & 1))
         obj->m20 = sub_0800AB5C;
-    if (D_03004FD0 & 2)
+    if (gFlagSetMask & 2)
         D_03000C18 = -1;
-    else if (D_03004FD0 & 1)
+    else if (gFlagSetMask & 1)
         D_03000C1C = -1;
     switch (obj->m18->m8) {
     case 0x20:

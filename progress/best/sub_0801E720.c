@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_0801E700(u16);                              /* extern */
-s32 sub_08021324(s32, s32);                         /* extern */
+s32 uDivide(s32, s32);                         /* extern */
 
 typedef struct { u8 pad[0x18]; struct { u8 b[0x2]; } r[1]; } sub_0801E720_view1;
 void sub_0801E720(void *arg0) {
@@ -177,13 +177,13 @@ loop_42:
         }
     }
     if (sp8 != 0) {
-        var_r7_2 = (s32) &(((sub_0801E720_view1 *) var_r7_2)->r[sub_08021324(sp8 * sp4, 0x3E8)]);
+        var_r7_2 = (s32) &(((sub_0801E720_view1 *) var_r7_2)->r[uDivide(sp8 * sp4, 0x3E8)]);
     }
     if ((M2C_FIELD(M2C_FIELD(M2C_FIELD(sp10, M2C_UNK **, 8), M2C_UNK **, 0x18), u8 *, 0x1B) != 0) || (0x20 & M2C_FIELD(&arg0, u16 *, 0x18))) {
         var_r7_3 = var_r7_2 + 0x130;
     } else {
         var_r7_3 = var_r7_2 + 0xDC;
     }
-    temp_r0_5 = sub_08021324((((sp14 - sp4) * 4) + sp4) * 8, 0xE94F) * 2;
+    temp_r0_5 = uDivide((((sp14 - sp4) * 4) + sp4) * 8, 0xE94F) * 2;
     M2C_FIELD(arg0, s32 *, 4) = (s32) (var_r7_3 + temp_r0_5 + temp_r0_5 + 0x20);
 }

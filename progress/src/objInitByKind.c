@@ -57,26 +57,26 @@ typedef struct {
 void sub_080123EC(void);
 s32 randNext(void);
 u32 randModulo(u32, u32);
-u16 *sub_0800950C(s32, int, u16, u16);
+u16 *spawnSpriteAt(s32, int, u16, u16);
 u16 *sub_0801BDEC(s32, s32);
 void objSetPosition(Obj *, s32, s32);
-void sub_08014B90(Obj *);
+void objUpdateNotifyActor(Obj *);
 void sub_08014C10(Obj *);
 void sub_08014C14(Obj *);
 void sub_08014C18(Obj *);
 void sub_08014C1C(Obj *);
-void sub_08014508(Obj *);
+void objCleanupSprite(Obj *);
 void sub_080134A0(Obj *);
 void sub_0801272C(Obj *);
 
-extern Rec D_030053C0[];
+extern Rec gObjAnimTable[];
 extern Range D_030053B0[];
 extern u8 D_03003C88;
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_083C5268[];
 
 static inline void *Resolve(u16 *h) {
-    s32 base = D_03000000;
+    s32 base = gRelocBase;
     s32 p = (s32)h;
     if (p != 0) {
         p = *(u16 *)p;
@@ -114,11 +114,11 @@ void objInitByKind(Obj *arg0) {
     s32 posY;
 
     sub_080123EC();
-    arg0->f34 = sub_08014B90;
+    arg0->f34 = objUpdateNotifyActor;
     arg0->f38 = sub_08014C10;
     arg0->f3C = sub_08014C14;
     arg0->f40 = sub_08014C18;
-    arg0->f94 = sub_08014508;
+    arg0->f94 = objCleanupSprite;
     arg0->f90 = sub_080134A0;
     arg0->b29_3 = 0;
     arg0->b29_0 = 0;
@@ -129,7 +129,7 @@ void objInitByKind(Obj *arg0) {
         anim = 0x6F;
         arg0->b5 = Rand(6);
         if (Rand(0xFF) < 0x64) {
-            h = sub_0800950C(D_083C5268[Rand(3)], (u16)(obj->f5C >> 8), obj->f60 >> 8, obj->f64 >> 8);
+            h = spawnSpriteAt(D_083C5268[Rand(3)], (u16)(obj->f5C >> 8), obj->f60 >> 8, obj->f64 >> 8);
             obj->f84 = h;
             { s32 *q = &((Sprite *)Resolve(h))->f80; v = arg0->f10; *q = v; }
         } else {
@@ -161,12 +161,12 @@ void objInitByKind(Obj *arg0) {
     }
     arg0->handle = sub_0801BDEC(anim, 0x03004B20);
     v = arg0->b5;
-    if (D_030053C0[v].fA & 4) {
+    if (gObjAnimTable[v].fA & 4) {
         obj->f8C = sub_0801272C;
         obj->f88 = sub_08014C1C;
     }
-    obj->b2C = D_030053C0[arg0->b5].f1[D_03003C88];
-    obj->b2B = D_030053C0[arg0->b5].f4[D_03003C88];
+    obj->b2C = gObjAnimTable[arg0->b5].f1[D_03003C88];
+    obj->b2B = gObjAnimTable[arg0->b5].f4[D_03003C88];
     posX = RandRange(D_030053B0[arg0->b5 > 5 ? 1 : 0].m0, D_030053B0[arg0->b5 > 5 ? 1 : 0].m0);
     posY = RandRange(D_030053B0[arg0->b5 > 5 ? 1 : 0].m4, D_030053B0[arg0->b5 > 5 ? 1 : 0].m6);
     objSetPosition(arg0, posX, posY);

@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08009834(void *, s32, s32);                  /* extern */
+s32 objActorOutOfRange(void *, s32, s32);                  /* extern */
 s32 sub_08009ADC(void *);                           /* extern */
 s32 sub_08014298(void *, void (*)(void *));         /* extern */
 s32 sub_08014354(void *, void (*)(void *));         /* extern */
 M2C_UNK sub_080149D8(void *);                       /* extern */
 extern M2C_UNK sub_08013C48;
-extern M2C_UNK sub_08014AE0;
+extern M2C_UNK objFinishTimedAnim;
 
 typedef struct {
     char pad0[0x5];
@@ -98,7 +98,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_08012B5C_temp_r1_5;
 
-extern s8 D_03000000;
+extern s8 gRelocBase;
 
 void sub_08012B5C(void *arg0) {
     M2C_UNK *var_r0;
@@ -120,7 +120,7 @@ void sub_08012B5C(void *arg0) {
     var_r1 = (((Rec_sub_08012B5C_arg0 *) arg0)->m84);
     if (var_r1 != NULL) {
 do {
-        var_r1 = (D_03000000) + (*var_r1);
+        var_r1 = (gRelocBase) + (*var_r1);
 } while (0);
 }
     if (!((((Rec_sub_08012B5C_arg0 *) arg0)->m58) & 1)) {
@@ -128,7 +128,7 @@ do {
         return;
     }
     (((Rec_sub_08012B5C_arg0 *) arg0)->m6C) = 0;
-    temp_r0 = sub_08009834(arg0, 0x2D, 3);
+    temp_r0 = objActorOutOfRange(arg0, 0x2D, 3);
     if (temp_r0 == 0) {
         temp_r0_2 = *(s32 *)(0x030053C0 + ((((Rec_sub_08012B5C_arg0 *) arg0)->m5) * 0xC));
         temp_r1 = (((Rec_sub_08012B5C_arg0 *) arg0)->m18);
@@ -147,7 +147,7 @@ do {
                 (((Rec_sub_08012B5C_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0xF7 & (((Rec_sub_08012B5C_temp_r1_2 *) temp_r1_2)->mC));
             }
         }
-        var_r0 = &sub_08014AE0;
+        var_r0 = &objFinishTimedAnim;
         goto block_46;
     }
     if ((temp_r0 & 1) && !((((Rec_sub_08012B5C_arg0 *) arg0)->m58) & 0x808)) {

@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
-extern M2C_UNK sub_080111DC;
+extern M2C_UNK objRunAltCallback;
+extern M2C_UNK actorStartLinkedSprite;
 
 void sub_080119C4(void *arg0) {
     void *temp_r1;
@@ -33,7 +33,7 @@ void sub_080119C4(void *arg0) {
         M2C_FIELD(temp_r1, s8 *, 0xB) = 0;
         M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1, u8 *, 0xC));
 }
-    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_080111DC;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+    M2C_FIELD(arg0, M2C_UNK **, 0x24) = &actorStartLinkedSprite;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
     ((void (*)(void *))M2C_FIELD(arg0, void **, 0x20))(arg0);
 }

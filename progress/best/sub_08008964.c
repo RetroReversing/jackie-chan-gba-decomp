@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 u16 *sub_08004258(s32);                             /* extern */
 s32 sub_08008C08(s32, s32);                         /* extern */
-u32 sub_08021324(u32, s32);                         /* extern */
-u32 sub_0802139C(s32, u32);                         /* extern */
+u32 uDivide(u32, s32);                         /* extern */
+u32 uModulo(s32, u32);                         /* extern */
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -78,7 +78,7 @@ void sub_08008964(u8 arg0, void *arg1, s32 arg3) {
     }
     temp_r0_2 = sub_08004258(0xF);
     D_03000BE0 = temp_r0_2;
-    var_r4 = resolve_entry((u16 **)&temp_r0_2, (u32 *)&D_03000000);
+    var_r4 = resolve_entry((u16 **)&temp_r0_2, (u32 *)&gRelocBase);
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_r4 + 0xC)) + 0xE)) = (u16) (*(u16 *)((s8 *)arg1 + 8));
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_r4 + 0x18)) + 0x12)) = (u16) (*(u16 *)((s8 *)arg1 + 0xA));
     temp_r1 = (*(s32 **)((s8 *)var_r4 + 0x18));
@@ -101,7 +101,7 @@ loop_5:
         sp14 = var_r3;
         temp_r0_3 = sub_08004258(0xE);
         (((struct __rows_sp18_4 *)sp18)->e[var_r5].m0) = temp_r0_3;
-        var_r4_2 = resolve_entry((u16 **)&temp_r0_3, (u32 *)&D_03000000);
+        var_r4_2 = resolve_entry((u16 **)&temp_r0_3, (u32 *)&gRelocBase);
         (*(s16 *)((s8 *)(*(s32 **)((s8 *)var_r4_2 + 0x18)) + 0xE)) = (s16) ((*(u16 *)((s8 *)arg1 + 0)) + (var_r5 * 9));
         (*(s16 *)((s8 *)(*(s32 **)((s8 *)var_r4_2 + 0x18)) + 0x12)) = (s16) ((*(u16 *)((s8 *)arg1 + 6)) + temp_r10);
         __repair_narrow_0 = (u8) *(s32 *)(0x03003C90 + (s32) (var_r5 + temp_r9 + sp4));
@@ -115,7 +115,7 @@ loop_5:
     } while ((u32) var_r5 <= 2U);
     temp_r0_4 = sub_08004258(0xE);
     *(s32 *)(0x03000B88 + sp10) = temp_r0_4;
-    var_r4_3 = resolve_entry((u16 **)&temp_r0_4, (u32 *)&D_03000000);
+    var_r4_3 = resolve_entry((u16 **)&temp_r0_4, (u32 *)&gRelocBase);
     temp_r0_5 = sub_08008C08(sp0, *(s32 *)(0x03003C94 + (s32) (sp4 + temp_r9))) << 0x18;
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_r4_3 + 0x18)) + 0xE)) = (u16) (*(u16 *)((s8 *)arg1 + 2));
     (*(s16 *)((s8 *)(*(s32 **)((s8 *)var_r4_3 + 0x18)) + 0x12)) = (s16) (((*(u16 *)((s8 *)arg1 + 6)) + temp_r10) - 0x10);
@@ -130,18 +130,18 @@ loop_5:
         var_r7 *= 0xA;
         var_r5_2 += 1;
     } while ((u32) var_r5_2 <= 5U);
-    var_r6 = sub_0802139C(*(s32 *)(0x03003C94 + (s32) (sp4 + temp_r9)), var_r7);
+    var_r6 = uModulo(*(s32 *)(0x03003C94 + (s32) (sp4 + temp_r9)), var_r7);
     var_r5 = 0;
     temp_r9 = spC + sp14;
 do {
   s32 var_r5_x4 = var_r5 * 4;
         temp_r0_6 = sub_08004258(0xE);
         *(s32 *)(0x03000B98 + (s32) ((var_r5_x4) + (temp_r9 * 8))) = temp_r0_6;
-        var_r4_4 = resolve_entry((u16 **)&temp_r0_6, (u32 *)&D_03000000);
+        var_r4_4 = resolve_entry((u16 **)&temp_r0_6, (u32 *)&gRelocBase);
         shared_base = *(s32 **)((s8 *)var_r4_4 + 0x18); (*(s16 *)((s8 *)(shared_base) + 0xE)) = (s16) ((*(u16 *)((s8 *)arg1 + 4)) + (var_r5 * 8));
         { u16 *m = var_r4_4;
         shared_base = *(s32 **)((s8 *)m + 0x18); (*(s16 *)((s8 *)(shared_base) + 0x12)) = (s16) ((*(u16 *)((s8 *)arg1 + 6)) + temp_r10);
-        var_r7 = sub_08021324(var_r7, 0xA);
+        var_r7 = uDivide(var_r7, 0xA);
         var_r0 = 0;
         if (var_r6 >= var_r7) {
             do {

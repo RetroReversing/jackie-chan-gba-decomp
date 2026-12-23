@@ -21,18 +21,18 @@ M2C_UNK sub_08000A24(u16 *);                        /* extern */
 M2C_UNK sub_08000A64(s32);                          /* extern */
 M2C_UNK sub_08001A3C(u8);                           /* extern */
 M2C_UNK sub_08002B78();                             /* extern */
-M2C_UNK sub_08003068(u8);                           /* extern */
+M2C_UNK setEaseTarget(u8);                           /* extern */
 M2C_UNK sub_08003110(s32);                          /* extern */
 M2C_UNK sub_0800311C(u8);                           /* extern */
 M2C_UNK sub_08004258(s32);                          /* extern */
 M2C_UNK sub_08007D54();                             /* extern */
-s32 sub_0800950C(s32, u16, u16, u16);               /* extern */
+s32 spawnSpriteAt(s32, u16, u16, u16);               /* extern */
 M2C_UNK sub_0801BBBA(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCBC(M2C_UNK);                      /* extern */
 M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
 extern M2C_UNK sub_08000800;
-extern M2C_UNK sub_080008A4;
+extern M2C_UNK updateTrackedObjPos;
 
 struct FixedRec_03004AE0 { u8 pad0[0x2]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u8 pad8[0x4]; u16 mC; u16 mE; s16 m10; u8 pad12[0x2]; s32 m14; s32 m18; };
 void sub_08001B50(void) {
@@ -67,7 +67,7 @@ sub_0801CCD6(0x03004AE0);
     if (var_r1 != NULL) {
         var_r1 = (*(s32 *)0x03000000) + (*var_r1);
     }
-    sub_08003068(M2C_FIELD(var_r1, u8 *, 0x2C));
+    setEaseTarget(M2C_FIELD(var_r1, u8 *, 0x2C));
     sub_0800311C(M2C_FIELD(var_r1, u8 *, 0xD9));
     sub_08003110(M2C_FIELD(var_r1, s32 *, 0xE8));
     temp = M2C_FIELD(((void *)0x03004AE0), s32 *, 0x2C);
@@ -89,12 +89,12 @@ sub_0801CCD6(0x03004AE0);
 } while (0);
     do {
 sub_0801CCD6(0x03004AE0);
-    *(s32 *)0x03003E58 = sub_0800950C(0x11, (u16) M2C_FIELD(var_r1, s32 *, 0x5C), (u16) M2C_FIELD(var_r1, s32 *, 0x60), (u16) M2C_FIELD(var_r1, s32 *, 0x64));
+    *(s32 *)0x03003E58 = spawnSpriteAt(0x11, (u16) M2C_FIELD(var_r1, s32 *, 0x5C), (u16) M2C_FIELD(var_r1, s32 *, 0x60), (u16) M2C_FIELD(var_r1, s32 *, 0x64));
     if (*(s32 *)0x03003E84 != 0) {
         sub_08000A00(&sub_08000800);
         sub_08000A64(1);
     } else {
-        sub_08000A00(&sub_080008A4);
+        sub_08000A00(&updateTrackedObjPos);
         sub_08000A24(*(u16 **)0x03003E1C);
     }
     *(s16 *)0x03004FD0 = *(s16 *)0x03004FD4 = 0;

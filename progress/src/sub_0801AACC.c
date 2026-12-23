@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 static inline u16 *__resolve(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
@@ -37,7 +37,7 @@ void sub_0801AACC(void *arg0) {
 
     
     
-    var_r1 = __resolve((u16 **)&D_03003E1C, (u32 *)&D_03000000);
+    var_r1 = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
     if (M2C_FIELD(var_r1, s32 *, 0xE0) == 0) {
         int temp2;
         temp2 = -5 & M2C_FIELD(arg0, u8 *, 0x29);

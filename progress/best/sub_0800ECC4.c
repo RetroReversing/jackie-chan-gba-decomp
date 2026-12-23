@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 s32 sub_08001E4C();                             /* extern */
 
 extern u32 D_03003E14;
-extern u8 D_03003E80;
+extern u8 gSequenceStage;
 
 typedef struct { s32 f0; u8 pad[20]; } Slot_03003CA4;
 extern Slot_03003CA4 D_03003CA4[];
 
-extern u8 D_03003C90[];
+extern u8 gSaveSnapshot[];
 
 void sub_0800ECC4(void) {
 u32 lit_3003C90;
@@ -47,10 +47,10 @@ char *__repair_addr;
     void *temp_r2;
     void *var_r2;
 
-    if (((u32) D_03003E80) <= 0xDU) {
+    if (((u32) gSequenceStage) <= 0xDU) {
         
         var_r1 = -1;
-        if ((u32) D_03003CA4[D_03003E80].f0 > (u32) D_03003E14) { var_r1=0; }
+        if ((u32) D_03003CA4[gSequenceStage].f0 > (u32) D_03003E14) { var_r1=0; }
         temp_r0 = var_r1;
     } else {
         temp_r0 = 0;
@@ -59,7 +59,7 @@ char *__repair_addr;
         s32 temp_r0_a1;
         var_r3 = 0;
         do {
-__repair_addr = (char *)(0x03003C94 + (s32) ((var_r3 * 8) + (D_03003E80 * 0x18)));
+__repair_addr = (char *)(0x03003C94 + (s32) ((var_r3 * 8) + (gSequenceStage * 0x18)));
 
             if ((u32) *(s32 *)(__repair_addr) <= (u32) D_03003E14) {
                 var_r6 = var_r3;
@@ -73,11 +73,11 @@ __repair_addr = (char *)(0x03003C94 + (s32) ((var_r3 * 8) + (D_03003E80 * 0x18))
             key = var_r6;
             temp_r0_copy = temp_r0_a1;
             do {
-                temp_r2 = (var_r3 * 8) + (D_03003E80 * 0x18);
+                temp_r2 = (var_r3 * 8) + (gSequenceStage * 0x18);
                 (void)&temp_r3;
                 temp_r3 = var_r3 - 1;
-                temp_r0_2 = ((D_03003E80 * 0x18)) + ((temp_r3 * 8));
-                *(s32 *)(D_03003C90 + (s32) temp_r2) = (s32) *(s32 *)(D_03003C90 + (s32) temp_r0_2);
+                temp_r0_2 = ((gSequenceStage * 0x18)) + ((temp_r3 * 8));
+                *(s32 *)(gSaveSnapshot + (s32) temp_r2) = (s32) *(s32 *)(gSaveSnapshot + (s32) temp_r0_2);
                 do { lit_3003C90 = 0x3003C90;
                 (*(s32 *)((s8 *)(temp_r2 + lit_3003C90) + 4)) = (s32) (*(s32 *)((s8 *)(temp_r0_2 + lit_3003C90) + 4));
                 var_r3 = temp_r3;
@@ -87,10 +87,10 @@ __repair_addr = (char *)(0x03003C94 + (s32) ((var_r3 * 8) + (D_03003E80 * 0x18))
                 dead_count_3++; } while (0);
             } while ((u32) var_r3 > (u32) key);
         }
-        *(s32 *)(0x03003C94 + (s32) ((D_03003E80 * 0x18) + temp_r0_copy)) = (u32) D_03003E14;
+        *(s32 *)(0x03003C94 + (s32) ((gSequenceStage * 0x18) + temp_r0_copy)) = (u32) D_03003E14;
         var_r2 = NULL;
         do { do {
-            *(s32 *)(D_03003C90 + (s32) (var_r2 + (temp_r0_a1 + (D_03003E80 * 0x18)))) = (u8) *(s32 *)(0x03003E18 + (s32) var_r2);
+            *(s32 *)(gSaveSnapshot + (s32) (var_r2 + (temp_r0_a1 + (gSequenceStage * 0x18)))) = (u8) *(s32 *)(0x03003E18 + (s32) var_r2);
             var_r2 = (void *) (u8) (var_r2 + 1);
         } while ((u32) var_r2 <= 2U); } while (0);
         sub_08001E4C();

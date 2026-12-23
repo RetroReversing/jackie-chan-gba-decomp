@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08004F10(u16 *, u16 *, void *, u8, s32); /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
-extern M2C_UNK sub_0801440C;
+extern M2C_UNK objRunAltCallback;
+extern M2C_UNK objEnterTimedWait;
 extern M2C_UNK sub_08014954;
 extern M2C_UNK sub_0801498C;
 
@@ -45,7 +45,7 @@ void sub_08013920(void *arg0) {
     M2C_FIELD(temp_r1, s8 *, 9) = 0;
     M2C_FIELD(temp_r1, s8 *, 0xB) = 0;
     M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1, u8 *, 0xC));
-    sub_08018F94(0x22);
+    objTryAllocSlot(0x22);
     if ((s32) (M2C_FIELD(arg0, u8 *, 0x29) << 0x1B) < 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0x90) = &sub_08014954;
         sub_08004F10(var_r6, var_r6, arg0, (((struct FixedRec_03004FF8 *)0x03004FF8)->m1), 6);
@@ -55,12 +55,12 @@ void sub_08013920(void *arg0) {
         int temp;
         temp = -9 & M2C_FIELD(arg0, u8 *, 0x29);
         M2C_FIELD(arg0, u8 *, 0x29) = (u8) temp;
-        M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_0801440C;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+        M2C_FIELD(arg0, M2C_UNK **, 0x24) = &objEnterTimedWait;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
         return;
     }
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_0801498C;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
     ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
 }

@@ -21,7 +21,7 @@ extern M2C_UNK sub_08009A3C;
 extern M2C_UNK sub_08010B24;
 extern M2C_UNK sub_080118E0;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 static inline int repair_nonzero(int value) { return value != 0; }
 void sub_0801134C(void *arg0_in, s32 arg1, s32 arg2, s32 arg3) {
@@ -57,7 +57,7 @@ void sub_0801134C(void *arg0_in, s32 arg1, s32 arg2, s32 arg3) {
 
     temp_r0_3 = *(u16 **)0x03003E1C; 
     var_r9 = 0;
-    temp_r2 = D_03000000;
+    temp_r2 = gRelocBase;
     var_r1=(u16 *)temp_r0_3;
     if (var_r1 != NULL) {
         var_r1 = *var_r1 + temp_r2;

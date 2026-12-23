@@ -1,8 +1,8 @@
 /* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
 s32 sub_08020D74(s32, s32);                         /* extern */
 s32 sub_08020E0C(s32, s32);                         /* extern */
-u8 sub_08021324(u8, s32);                           /* extern */
-u8 sub_0802139C(u8, s32);                           /* extern */
+u8 uDivide(u8, s32);                           /* extern */
+u8 uModulo(u8, s32);                           /* extern */
 
 typedef struct {
     u8 m0;
@@ -38,15 +38,15 @@ void sub_080087D8(void *arg0) {
         temp_r5 = (((Rec_sub_080087D8_temp_r4 *) temp_r4)->m8);
         temp_r6 = temp_r5 + 9;
         if (sub_08020D74(temp_r6, 3) == *(u8 *)0x03000BE8) {
-            if (sub_0802139C(temp_r5, 3) != 1) {
-                (((Rec_sub_080087D8_temp_r4 *) temp_r4)->m8) = (u8) ((sub_08021324(temp_r5, 3) * 3) + 1);
+            if (uModulo(temp_r5, 3) != 1) {
+                (((Rec_sub_080087D8_temp_r4 *) temp_r4)->m8) = (u8) ((uDivide(temp_r5, 3) * 3) + 1);
                 (((Rec_sub_080087D8_temp_r4 *) temp_r4)->m9) = temp_r7;
                 (((Rec_sub_080087D8_temp_r4 *) temp_r4)->mB) = temp_r7;
                 var_r0 = 0xF7 & (((Rec_sub_080087D8_temp_r4 *) temp_r4)->mC);
                 (((Rec_sub_080087D8_temp_r4 *) temp_r4)->mC) = var_r0;
             }
         } else if (sub_08020E0C(temp_r6, 3) == 1) {
-            (((Rec_sub_080087D8_temp_r4 *) temp_r4)->m8) = (u8) ((sub_08021324(temp_r5, 3) * 3) + 2);
+            (((Rec_sub_080087D8_temp_r4 *) temp_r4)->m8) = (u8) ((uDivide(temp_r5, 3) * 3) + 2);
             (((Rec_sub_080087D8_temp_r4 *) temp_r4)->m9) = temp_r7;
             (((Rec_sub_080087D8_temp_r4 *) temp_r4)->mB) = temp_r7;
             var_r0 = 0xF7 & (((Rec_sub_080087D8_temp_r4 *) temp_r4)->mC);

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08018304(u16 *, s32, s32);              /* extern */
-M2C_UNK sub_08019560(void *);                       /* extern */
-extern M2C_UNK sub_08019A50;
+M2C_UNK actorJumpStep(void *);                       /* extern */
+extern M2C_UNK actorJumpCooldownCb;
 
 typedef struct {
     char pad0[0x20];
@@ -51,7 +51,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_080196EC_temp_r1_2;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 void sub_080196EC(void *arg0) {
     u32 var_r1_2_1;
@@ -72,16 +72,16 @@ void sub_080196EC(void *arg0) {
     temp = temp2;
     var_r4 = temp;
     if (var_r4 != NULL) {
-        var_r4 = *var_r4 + D_03000000;
+        var_r4 = *var_r4 + gRelocBase;
     }
-    sub_08019560(arg0);
+    actorJumpStep(arg0);
     if ((((Rec_sub_080196EC_arg0 *) arg0)->m44) == 0) {
         (((Rec_sub_080196EC_arg0 *) arg0)->m44) = 1;
     }
     if ((actorCompareTarget(arg0, var_r4, 0xA, 0xA, 0xA, 0) << 0x18) == 0) {
         temp_r1 = (((Rec_sub_080196EC_var_r4 *) var_r4)->m6C);
         if (temp_r1 == 0) {
-            (((Rec_sub_080196EC_arg0 *) arg0)->m20) = &sub_08019A50;
+            (((Rec_sub_080196EC_arg0 *) arg0)->m20) = &actorJumpCooldownCb;
             (((Rec_sub_080196EC_var_r4 *) var_r4)->m68) = temp_r1;
             (((Rec_sub_080196EC_var_r4 *) var_r4)->m70) = temp_r1;
             temp_r1_2 = (((Rec_sub_080196EC_var_r4 *) var_r4)->m18);

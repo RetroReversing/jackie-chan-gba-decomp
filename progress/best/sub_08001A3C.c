@@ -40,14 +40,14 @@ typedef struct {
     s16 mE4;
 } Rec_sub_08001A3C_var_r1;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u16 D_03003DEC;
 extern u16 D_03003DF4;
 extern s32 D_03003E08;
 extern u16 D_03003E5C;
 extern u16 D_03003E64;
 extern s32 D_03003E84;
-extern s32 D_03004BB4;
+extern s32 gMotionLimit;
 extern u8 D_03004BB8;
 extern s32 D_03004FCC;
 
@@ -70,7 +70,7 @@ void sub_08001A3C(u8 arg0) {
     D_03003E5C = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m4);
     D_03003DEC = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m6);
     temp_r5 = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m8);
-    temp = (*sub_0801C9C6(D_03003E64) << 0xB); D_03004BB4 = temp + 0xFFFFFF00;
+    temp = (*sub_0801C9C6(D_03003E64) << 0xB); gMotionLimit = temp + 0xFFFFFF00;
     D_03004BB8 = temp_r5;
     do { do { D_03003E08 = sub_08009F78(temp_r4, 0x03003E30); } while (0); } while (0);
     sub_08018EB4();
@@ -87,7 +87,7 @@ void sub_08001A3C(u8 arg0) {
     if (D_03004FCC != 0) {
         var_r1 = *(u16 **)0x03003E1C;
         if (var_r1 != NULL) {
-             var_r1 = *(s8 *)var_r1 + ((s32)&D_03000000);
+             var_r1 = *(s8 *)var_r1 + ((s32)&gRelocBase);
         }
         (((Rec_sub_08001A3C_var_r1 *) var_r1)->mE4) = 0xFFFF;
     }

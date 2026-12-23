@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08000B80(s32, s32);                     /* extern */
+M2C_UNK setSpriteOffset(s32, s32);                     /* extern */
 s32 sub_0801BAAC();                                 /* extern */
 s32 sub_0801BAB8();                                 /* extern */
 
@@ -55,6 +55,6 @@ void sub_08000AA8(s32 arg0, s32 arg1, u8 arg2) {
         if ((var_r5 > 0x700) || (var_r0_2 = -0x700, (var_r5 < 0xFFFFF900))) {
             var_r5 = var_r0_2;
         }
-        sub_08000B80(var_r4, var_r5);
+        setSpriteOffset(var_r4, var_r5);
     }
 }

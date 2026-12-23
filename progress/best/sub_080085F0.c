@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_08004550(u16, u16, u16);                   /* extern */
+u16 *spriteCreateAt(u16, u16, u16);                   /* extern */
 
 void sub_080085F0(void *arg0) {
     u8 dead_count_0 = 0;
@@ -38,7 +38,7 @@ void sub_080085F0(void *arg0) {
         temp = M2C_FIELD(arg0, s32 *, 4) + (var_r7 * 12);
         temp_r3 = temp;
         if (M2C_FIELD(temp_r3, u16 *, 4) != 0xFFFF) {
-            var_r0 = sub_08004550(M2C_FIELD(temp_r3, u16 *, 4), (u16) (M2C_FIELD(var_r5, s32 *, 0) + M2C_FIELD(temp_r3, s8 *, 7)), (u16) (M2C_FIELD(var_r5, s32 *, 4) + (s8) M2C_FIELD(temp_r3, u8 *, 6)));
+            var_r0 = spriteCreateAt(M2C_FIELD(temp_r3, u16 *, 4), (u16) (M2C_FIELD(var_r5, s32 *, 0) + M2C_FIELD(temp_r3, s8 *, 7)), (u16) (M2C_FIELD(var_r5, s32 *, 4) + (s8) M2C_FIELD(temp_r3, u8 *, 6)));
             *(u8 *)(arg0 + 0xC + (var_r7 * 4)) = var_r0;
             if (var_r0 != NULL) {
                 temp = *(s32 *)0x03000000; var_r0 = *var_r0 + temp;

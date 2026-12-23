@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08020D3C();                             /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_0800BD7C;
 
 typedef struct {
@@ -56,7 +56,7 @@ void sub_0800BEC4(void *arg0) {
     D_03000C18 = 0;
     D_03000C1C = 0;
     (((Rec_sub_0800BEC4_arg0 *) arg0)->m24) = &sub_0800BD7C;
-    (((Rec_sub_0800BEC4_arg0 *) arg0)->m20) = &sub_08009A10;
+    (((Rec_sub_0800BEC4_arg0 *) arg0)->m20) = &objRunAltCallback;
     ((void (*)()) ((((Rec_sub_0800BEC4_arg0 *) arg0)->m20)))(arg0);
 }
 

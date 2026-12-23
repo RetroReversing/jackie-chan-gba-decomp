@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 M2C_UNK sub_0800C58C(u16 *);                        /* extern */
 extern M2C_UNK sub_0800C390;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 static inline u16 *__resolve(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
@@ -34,7 +34,7 @@ void sub_0800BF94(void) {
     u16 *var_r4;
 
     
-    var_r4 = __resolve((u16 **)&D_03003E1C, (u32 *)&D_03000000);
+    var_r4 = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
     sub_0800C58C(var_r4);
     M2C_FIELD(var_r4, M2C_UNK **, 0x20) = &sub_0800C390;
 }

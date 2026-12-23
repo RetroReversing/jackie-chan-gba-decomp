@@ -15,10 +15,10 @@ typedef struct {
 } Task;
 
 extern u8 D_083C5290[];
-extern u32 D_03000000;
+extern u32 gRelocBase;
 extern u8 D_03003C88;
-extern u16 *D_03003E1C;
-u8 sub_08004AC8(u16 *, u8);
+extern u16 *curActorPtr;
+u8 objApplyHit(u16 *, u8);
 void sub_08017554(void);
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -38,8 +38,8 @@ static inline void SetAnim(Spr *spr, s32 n) {
 }
 void sub_0801756C(Task *task) {
     u16 *p = (u16 *)task;
-    p = resolve_entry(&D_03003E1C, &D_03000000);
+    p = resolve_entry(&curActorPtr, &gRelocBase);
     SetAnim(task->spr, 5);
-    sub_08004AC8(p, D_083C5290[D_03003C88]);
+    objApplyHit(p, D_083C5290[D_03003C88]);
     task->callback = sub_08017554;
 }

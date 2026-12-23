@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_080031E8(s32);                          /* extern */
-s32 sub_0800950C(s32, s32, u32, u32);               /* extern */
+s32 spawnSpriteAt(s32, s32, u32, u32);               /* extern */
 extern s32 sub_080072C4;
 extern s32 sub_080075D0;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern s32 D_03005048;
 
 void sub_080075EC(void *arg0_in) {
@@ -35,9 +35,9 @@ void sub_080075EC(void *arg0_in) {
 
     __base_sub_080075D0 = sub_080075D0;
     if (var_r1 != NULL) {
-        var_r1 = *var_r1 + D_03000000;
+        var_r1 = *var_r1 + gRelocBase;
     }
-    D_03005048 = sub_0800950C(0x4F, (((u32) ((*(s32 *)((s8 *)var_r1 + 0x2E)) << 8) >> 0x10) + 0x50), (u32) ((*(s32 *)((s8 *)var_r1 + 0x60)) << 8) >> 0x10, (u32) ((*(s32 *)((s8 *)var_r1 + 0x64)) << 8) >> 0x10);
+    D_03005048 = spawnSpriteAt(0x4F, (((u32) ((*(s32 *)((s8 *)var_r1 + 0x2E)) << 8) >> 0x10) + 0x50), (u32) ((*(s32 *)((s8 *)var_r1 + 0x60)) << 8) >> 0x10, (u32) ((*(s32 *)((s8 *)var_r1 + 0x64)) << 8) >> 0x10);
     sub_080031E8(0xF);
     (*(s32 **)((s8 *)arg0 + 0x24)) = __base_sub_080075D0;
     (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_080072C4;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08009834(void *, s32, s32);                 /* extern */
+s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
 extern M2C_UNK sub_080193A4;
 extern M2C_UNK sub_080199B4;
 
@@ -62,7 +62,7 @@ void sub_08019450(void *arg0_in) {
         var_r0 = &sub_080199B4;
         goto block_11;
     }
-    temp_r0_2 = sub_08009834(arg0, 4, 4);
+    temp_r0_2 = objActorOutOfRange(arg0, 4, 4);
     if (temp_r0_2 != 0) {
         temp = 1 & temp_r0_2;
         if (temp) {

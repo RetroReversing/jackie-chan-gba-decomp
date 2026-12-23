@@ -1,4 +1,4 @@
-/* identical to sub_0800F188 (matched), with its names changed by decompdecomp */
+/* identical to objSetDoneState (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 m0;
     char pad1[0x1F];

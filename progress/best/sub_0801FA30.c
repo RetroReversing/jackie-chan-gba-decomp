@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 u8 _0801FFA4(void *, void *, s32, s32, s32, s32);   /* extern */
 s32 trackProcessRow(void *, void *);               /* extern */
-s32 sub_0801FF04(void *, void *);               /* extern */
+s32 trackUpdateMotion(void *, void *);               /* extern */
 s32 sub_08020D44(void *, s32, s32, s32);        /* extern */
 
 void *sub_0801FA30(void *arg0, s32 arg1, s32 arg2) {
@@ -64,7 +64,7 @@ block_9:
 block_14:
         (*(u8 *)((s8 *)arg0 + 0x1F)) = var_r0_2;
     }
-    sub_0801FF04(arg0, temp_r5);
+    trackUpdateMotion(arg0, temp_r5);
     temp_r1_2 = (*(u8 *)((s8 *)arg0 + 0xC));
     if (temp_r1_2 == 0) {
         var_r0 = _0801FFA4(arg0, temp_r5, arg1, arg2, (*(s32 *)((s8 *)(*(s32 **)((s8 *)temp_r5 + 0)) + 0x18)), (s32) temp_r1_2);

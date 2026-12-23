@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080051B8(void *);                       /* extern */
+M2C_UNK actorHandOffPair(void *);                       /* extern */
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 M2C_UNK sub_080055D4(u16 *);                        /* extern */
 s32 sub_08009EF0(void *, s32);                      /* extern */
@@ -24,7 +24,7 @@ s32 sub_0800B370(void *, s32, s32);                 /* extern */
 M2C_UNK sub_0800BD7C(void *);                       /* extern */
 extern M2C_UNK sub_0800AB5C;
 extern M2C_UNK sub_0800AE90;
-extern M2C_UNK sub_0800B268;
+extern M2C_UNK actorBeginTurn;
 extern M2C_UNK sub_0800B96C;
 extern M2C_UNK sub_0800BEC4;
 extern M2C_UNK sub_0800BF1C;
@@ -199,12 +199,12 @@ block_81:
             var_r0_4 = 0x20 & *(u16 *)0x03004FD4;
         }
         if (var_r0_4 != 0) {
-            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800B268;
+            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorBeginTurn;
         } else if (((opk1_ = 0x40, opk1_ &= *(u16 *)0x03004FD4) && !(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & 8)) || ((opk2_ = 0x80, opk2_ &= *(u16 *)0x03004FD4) && !(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & 0x10))) {
 block_90:
             M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800B96C;
         } else if (((0x300 & *(u16 *)0x03004FD0) == 0x300) && (M2C_FIELD(__repair_hdr_arg0, s32 *, 0x7C) != 0) && (var_r5 == NULL)) {
-            sub_080051B8(arg0);
+            actorHandOffPair(arg0);
         } else if ((0x100 & *(u16 *)0x03004FD0) && (var_r8 == 0)) {
             M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800AE90;
         } else if (((0x300 & *(u16 *)0x03004FD4) == 0x200) && (var_r5 == NULL)) {

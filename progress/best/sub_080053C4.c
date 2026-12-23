@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_080058F4(s32, s32, s32, s32);               /* extern */
-s32 sub_080069DC(s32, s32, u32, s32);               /* extern */
+s32 rangeTableLookup(s32, s32, u32, s32);               /* extern */
 s32 sub_0801C9C6();                              /* extern */
 
 typedef struct { unsigned char pad[96]; int value; } __repair_field_60;
@@ -59,14 +59,14 @@ do {
         var_r4 = M2C_FIELD(temp_r6, u8 *, 7) << 0xB;
         goto block_25;
     }
-    var_r4 = sub_080069DC(sub_0801C9C6(*(u16 *)0x03003E64), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
+    var_r4 = rangeTableLookup(sub_0801C9C6(*(u16 *)0x03003E64), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
     if (*(u16 *)0x03003DF4 != 0) {
-        temp_r0_3 = sub_080069DC(sub_0801C9C6(), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
+        temp_r0_3 = rangeTableLookup(sub_0801C9C6(), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
         if (temp_r0_3 > var_r4) {
             var_r4 = temp_r0_3;
         }
         if (*(u16 *)0x03003DEC != 0) {
-            temp_r0_4 = sub_080069DC(sub_0801C9C6(), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
+            temp_r0_4 = rangeTableLookup(sub_0801C9C6(), M2C_FIELD(var_r5, s32 *, 0x5C), ((__repair_field_60 *)var_r5)->value, M2C_FIELD(var_r5, s32 *, 0x64)) << 0xB;
             if (temp_r0_4 > var_r4) {
                 var_r4 = temp_r0_4;
             }

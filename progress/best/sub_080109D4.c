@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08004F10(u16 *, u16 *, void *, u8, s32); /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_08011718;
 extern M2C_UNK sub_08011750;
 extern M2C_UNK sub_080119C4;
@@ -48,7 +48,7 @@ char *__repair_addr;
     M2C_FIELD(temp_r1, s8 *, 9) = 0;
     M2C_FIELD(temp_r1, s8 *, 0xB) = 0;
     M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1, u8 *, 0xC));
-    sub_08018F94(0x22);
+    objTryAllocSlot(0x22);
     if ((s32) (M2C_FIELD(arg0, u8 *, 0x29) << 0x1B) < 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0x90) = &sub_08011718;
         do { do {
@@ -60,11 +60,11 @@ __repair_addr = (char *)((void *)0x03004FF8);
     if (M2C_FIELD(arg0, u8 *, 0x2C) == 0) {
         M2C_FIELD(arg0, u8 *, 0x29) = (u8) (opk0_ = -9, opk0_ &= M2C_FIELD(arg0, u8 *, 0x29));
         M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_080119C4;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
         return;
     }
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = sub_08011750;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
     ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
 }

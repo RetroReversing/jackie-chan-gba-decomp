@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 extern M2C_UNK sub_08018714;
 
 typedef struct {
@@ -44,6 +44,6 @@ void sub_080186E8(void *arg0) {
     (((Rec_sub_080186E8_temp_r1 *) temp_r1)->m9) = 0;
     (((Rec_sub_080186E8_temp_r1 *) temp_r1)->mB) = 0;
     (((Rec_sub_080186E8_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_080186E8_temp_r1 *) temp_r1)->mC));
-    sub_08018F94(0x2F);
+    objTryAllocSlot(0x2F);
     (((Rec_sub_080186E8_arg0 *) arg0)->m20) = &sub_08018714;
 }

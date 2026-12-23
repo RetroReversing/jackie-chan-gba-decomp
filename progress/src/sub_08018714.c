@@ -20,7 +20,7 @@ M2C_UNK sub_08017D68(s32, void *, s32, s32, s32);   /* extern */
 M2C_UNK actorUpdateFacing(void *, u16 *);                /* extern */
 extern M2C_UNK sub_08018764;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -31,7 +31,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
 void sub_08018714(void *arg0) {
     u16 *var_r1;
@@ -39,7 +39,7 @@ void sub_08018714(void *arg0) {
 
 
     var_r1 = 0;
-    var_r1 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
+    var_r1 = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
     actorUpdateFacing(arg0, var_r1);
     if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
         sub_08017D68(0x78, arg0, 0x25, 0x37, 0);

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_03000000;
+extern u8 gRelocBase;
 extern s32 D_03000A30;
 extern u8 D_03000A34;
 
@@ -39,7 +39,7 @@ void sub_08000A24(u16 *arg0) {
     u8 temp_r2;
 
     D_03000A2C = (var_r0 = arg0);
-    var_r0 = resolve_entry((u16 **)&var_r0, (u32 *)&D_03000000);
+    var_r0 = resolve_entry((u16 **)&var_r0, (u32 *)&gRelocBase);
     temp_r2 = M2C_FIELD(M2C_FIELD(var_r0, M2C_UNK **, 0x18), u8 *, 0x23);
     D_03000A30 = gSpriteTable.table[temp_r2];
     D_03000A34 = temp_r2;

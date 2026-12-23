@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08002088();                             /* extern */
+M2C_UNK easeCurrentTowardTarget();                             /* extern */
 M2C_UNK sub_08002174();                             /* extern */
 M2C_UNK sub_080026BC();                             /* extern */
 
 void sub_080032F8(void) {
     sub_08002174();
-    sub_08002088();
+    easeCurrentTowardTarget();
     sub_080026BC();
 }

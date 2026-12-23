@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_080182B4(u16 *, void *);                /* extern */
-extern M2C_UNK sub_08017184;
+extern M2C_UNK objUpdateLinkedChild;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
 void sub_080170F0(void *arg0) {
     s32 opk0_;
@@ -38,10 +38,10 @@ void sub_080170F0(void *arg0) {
     s32 temp2;
 
 
-    temp_r1 = D_03003E1C; temp=(u16 *)temp_r1;
+    temp_r1 = curActorPtr; temp=(u16 *)temp_r1;
     
     if ((temp) != NULL) {
-        var_r1 = *var_r1 + D_03000000;
+        var_r1 = *var_r1 + gRelocBase;
     }
     temp_r1 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
     M2C_FIELD(temp_r1, s8 *, 0xB) = 0;
@@ -62,7 +62,7 @@ void sub_080170F0(void *arg0) {
     M2C_FIELD(var_r1, s32 *, 0x64) = (s32) M2C_FIELD(arg0, s32 *, 0x64);
     M2C_FIELD(var_r1, u8 *, 0x28) = (u8) ((-0x11 & M2C_FIELD(var_r1, u8 *, 0x28)) | 0x80);
     M2C_FIELD(var_r1, u8 *, 0x29) = (u8) (1 | M2C_FIELD(var_r1, u8 *, 0x29));
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = (&sub_08017184);        
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = (&objUpdateLinkedChild);        
         dead_count_1++;
         dead_count_2++;
         dead_count_3++;

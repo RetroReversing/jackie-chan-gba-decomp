@@ -4,11 +4,11 @@ typedef struct { u8 pad[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; } Spr;
 typedef struct { u8 pad[0x2A]; u8 m2A; } Ent;
 struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24)(Obj *); u8 m28; u8 pad29[0x5B]; u16 *m84; };
 void sub_0800522C(Obj *, s32, s32);
-void sub_08009A10(Obj *);
+void objRunAltCallback(Obj *);
 void sub_0800CDD8(Obj *);
-void sub_0800CF18(Obj *);
+void actorTickScriptCounter(Obj *);
 extern Rec *scriptCursor;
-extern u32 D_03000000;
+extern u32 gRelocBase;
 extern s32 D_03000C28;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -40,7 +40,7 @@ void actorRunScriptStep(Obj *actor) {
     if (advance) {
         scriptCursor = scriptCursor->m24;
         do { actor->m24 = sub_0800CDD8;
-        actor->m20 = sub_08009A10;
+        actor->m20 = objRunAltCallback;
         actor->m20(actor); } while (0);
         return;
     }
@@ -52,14 +52,14 @@ void actorRunScriptStep(Obj *actor) {
             sprite->m9 = 0;
             sprite->mB = 0;
             sprite->mC &= 0xF7;
-            do { actor->m24 = sub_0800CF18;
-            actor->m20 = sub_08009A10;
+            do { actor->m24 = actorTickScriptCounter;
+            actor->m20 = objRunAltCallback;
             actor->m20(actor); } while (0);
         } else {
             actor->m20 = cursor->m28;
             if (D_03000C28 != 0 && cursor->m20 != 0) {
                 if (actor->m84)
-                    ent = (Ent *)resolve_entry(&actor->m84, &D_03000000);
+                    ent = (Ent *)resolve_entry(&actor->m84, &gRelocBase);
                 else
                     ent = 0;
                 ent->m2A++;

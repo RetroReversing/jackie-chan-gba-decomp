@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 *sub_08004258(s32);                             /* extern */
-M2C_UNK sub_0800446C();                             /* extern */
+M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
 M2C_UNK sub_08004980();                             /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
@@ -55,8 +55,8 @@ typedef struct {
     u8 mC;
 } Rec_sub_0800E80C_temp_r1_7;
 
-extern u8 D_03000000;
-extern u16 D_03004FD0;
+extern u8 gRelocBase;
+extern u16 gFlagSetMask;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -94,7 +94,7 @@ void sub_0800E80C(void) {
 
     var_r5 = sub_08004258(0xE);
     if (var_r5 != NULL) {
-        var_r5 = *var_r5 + D_03000000;
+        var_r5 = *var_r5 + gRelocBase;
     }
     M2C_FIELD((((Rec_sub_0800E80C_var_r5 *) var_r5)->m18), s16 *, 0xE) = 0x6E;
     M2C_FIELD((((Rec_sub_0800E80C_var_r5 *) var_r5)->m18), s16 *, 0x12) = 0x7A;
@@ -106,7 +106,7 @@ void sub_0800E80C(void) {
     var_r4 = 0;
     do {
         var_r0 = sub_08004258(0xE);
-        var_r0 = resolve_entry((u16 **)&var_r0, (u32 *)&D_03000000);
+        var_r0 = resolve_entry((u16 **)&var_r0, (u32 *)&gRelocBase);
         temp_r1_6 = &(&sp0[0])[var_r4];
         *temp_r1_6 = var_r0;
         M2C_FIELD((((Rec_sub_0800E80C_var_r0 *) var_r0)->m18), s16 *, 0xE) = (s16) ((0xD * var_r4) + 0x6E);
@@ -119,17 +119,17 @@ void sub_0800E80C(void) {
         M2C_FIELD((((Rec_sub_0800E80C_var_r5 *) var_r5)->m18), s16 *, 0xE) = (s16) ((0xD * var_r4_2) + 0x6E);
         sub_080048A4(1);
         sub_08004980();
-        sub_0800446C();
+        objUpdateAll();
         sub_0801BE90(0x03004B20, 0);
 
-        if (((1 & (D_03004FD0)) || (8 & (D_03004FD0))) && (var_r4_2 == 2)) {
+        if (((1 & (gFlagSetMask)) || (8 & (gFlagSetMask))) && (var_r4_2 == 2)) {
             temp_r0 = (((Rec_sub_0800E80C_var_r5 *) var_r5)->m18);
             (((Rec_sub_0800E80C_temp_r0 *) temp_r0)->mC) = (u8) (0x10 | (((Rec_sub_0800E80C_temp_r0 *) temp_r0)->mC));
             sub_080048A4(1);
-            sub_0800446C();
+            objUpdateAll();
             sub_0801BE90(0x03004B20, 0);
         } else {
-            temp_r1_3 = D_03004FD0;
+            temp_r1_3 = gFlagSetMask;
             if ((1 & temp_r1_3) || (8 & temp_r1_3)) {
                 if (var_r4_2 <= 1U) {
                     var_r0_2 = var_r4_2 + 1;

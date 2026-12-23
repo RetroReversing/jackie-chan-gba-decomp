@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08002104();                             /* extern */
+M2C_UNK setupEaseSprite();                             /* extern */
 M2C_UNK sub_080023F8();                             /* extern */
 M2C_UNK sub_08002778();                             /* extern */
-M2C_UNK sub_080027EC();                             /* extern */
+M2C_UNK spawnStaticSprite();                             /* extern */
 M2C_UNK sub_08002858();                             /* extern */
 M2C_UNK sub_080029E0();                             /* extern */
 extern M2C_UNK sub_080032F8;
@@ -30,11 +30,11 @@ extern s32 D_03000A9C;
 void sub_0800330C(void *arg0) {
     D_03000A50 = M2C_FIELD(arg0, s32 *, 0x10);
     D_03000A9C = -1;
-    sub_08002104();
+    setupEaseSprite();
     sub_08002778();
     sub_080029E0();
     sub_080023F8();
-    sub_080027EC();
+    spawnStaticSprite();
     sub_08002858();
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080032F8;
 }

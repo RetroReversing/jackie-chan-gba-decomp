@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { unsigned char pad_0[8]; signed char field_8; signed char field_9; unsigned char pad_A[1]; signed char field_B; unsigned char field_C; } __repair_record_temp_r1;
-extern u8 D_03000000;
+extern u8 gRelocBase;
 
 void sub_0800522C(void *arg0_in, u16 arg1, u16 arg2) {
     u8 __repair_narrow_0;
@@ -37,7 +37,7 @@ void sub_0800522C(void *arg0_in, u16 arg1, u16 arg2) {
     temp3 = temp;
     
     if (((temp = temp3)) != NULL) {
-        temp = *temp + D_03000000;
+        temp = *temp + gRelocBase;
     }
     (*(u8 *)((s8 *)temp + 0x28)) = (u8) (2 | (*(u8 *)((s8 *)temp + 0x28)));
     temp_r1 = (void *) (*(u8 *)((s8 *)temp + 0x29)); temp2 = (u32) temp_r1 & ~1;

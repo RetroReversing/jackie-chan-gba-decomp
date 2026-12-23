@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08002FFC();                             /* extern */
+M2C_UNK releaseStageObjRefs();                             /* extern */
 M2C_UNK sub_08004594();                             /* extern */
 M2C_UNK sub_08007D7C();                             /* extern */
 M2C_UNK sub_0800A4A0(s32);                          /* extern */
@@ -24,7 +24,7 @@ M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 M2C_UNK sub_0801D044(s32);                          /* extern */
 
 void sub_08001E88(void) {
-    sub_08002FFC();
+    releaseStageObjRefs();
     sub_08004594();
     sub_0801BE90(0x03004B20, 0x03003E30);
     sub_0801D044(0x03003E30);

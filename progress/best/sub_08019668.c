@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08019560(void *);                       /* extern */
+M2C_UNK actorJumpStep(void *);                       /* extern */
 extern M2C_UNK sub_0800C488;
 extern M2C_UNK sub_08019A28;
 
@@ -59,7 +59,7 @@ void sub_08019668(void *arg0) {
     if (var_r5 != NULL) {
         var_r5 = *var_r5 + *(s32 *)0x03000000;
     }
-    sub_08019560(arg0);
+    actorJumpStep(arg0);
     if ((((Rec_sub_08019668_arg0 *) arg0)->m44) == 0) {
         (((Rec_sub_08019668_arg0 *) arg0)->m44) = 1;
     }

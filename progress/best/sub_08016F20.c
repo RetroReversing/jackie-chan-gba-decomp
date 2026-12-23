@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 actorCompareTarget(void *, u16 *, s32, s32, s32, u32); /* extern */
-extern s32 sub_08017058;
+extern s32 objCheckAgainstLinked;
 extern s32 sub_080173F4;
 extern s32 sub_080175FC;
 
@@ -48,7 +48,7 @@ void sub_08016F20(void *arg0) {
         if (temp_r1 == 0) {
             if ((actorCompareTarget(arg0, var_r5, 0x3C, 0x10, 0x82, temp_r1) << 0x18) == 0) {
               s32 *var_r0_1;
-                var_r0_1 = &sub_08017058;
+                var_r0_1 = &objCheckAgainstLinked;
               (*(s32 **)((s8 *)arg0 + 0x20)) = var_r0_1;
             } else {
               s32 *var_r0_2;

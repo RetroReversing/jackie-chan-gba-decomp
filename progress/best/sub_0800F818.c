@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 u32 randModulo(s32, s32);                         /* extern */
-s32 sub_08009834(void *, s32, s32);                 /* extern */
+s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
 extern s32 sub_0800F904;
 extern s32 sub_08011924;
 
 extern u8 D_08022B89[];
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_03003C88;
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
 void sub_0800F818(void *arg0) {
     s32 *var_r0_2;
@@ -38,14 +38,14 @@ void sub_0800F818(void *arg0) {
     void *temp_r1_3;
     
 
-    temp_r1 = D_03000000;
+    temp_r1 = gRelocBase;
     do { var_r7 = (*(u16 **)((s8 *)arg0 + 0x84));
     do { do { do { if (var_r7 != NULL) {
 do {
         var_r7 = (void *)(*var_r7); var_r7 = (void *)((char *)var_r7 + (s32)(temp_r1));
 } while (0);
 } } while (0); } while (0); } while (0); } while (0);
-    temp_r1_3 = D_03003E1C; var_r0=(u16 *)temp_r1_3;
+    temp_r1_3 = curActorPtr; var_r0=(u16 *)temp_r1_3;
     if (var_r0 != NULL) {
         var_r0 = *var_r0 + temp_r1;
     }
@@ -64,7 +64,7 @@ do {
         }
         if ((*(u16 **)((s8 *)arg0 + 0x84)) == NULL) {
             if (randModulo(randNext(), 0xFF) <= 0x95U) {
-                if (((*(s32 *)((s8 *)var_r0 + 0x70)) != 0) && (randModulo(randNext(), 0xFF) < (u32) D_08022B89[D_03003C88]) && ((*(u16 **)((s8 *)arg0 + 0x84)) == NULL) && (sub_08009834(arg0, 0x2D, 3) == 0)) {
+                if (((*(s32 *)((s8 *)var_r0 + 0x70)) != 0) && (randModulo(randNext(), 0xFF) < (u32) D_08022B89[D_03003C88]) && ((*(u16 **)((s8 *)arg0 + 0x84)) == NULL) && (objActorOutOfRange(arg0, 0x2D, 3) == 0)) {
                     var_r0_2 = sub_08011924;
                     goto block_17;
                 }

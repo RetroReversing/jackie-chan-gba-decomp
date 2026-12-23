@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 u16 *sub_08004258(s32);                             /* extern */
 s8 sub_08008C08(u8, s32);                           /* extern */
 
-extern s32 D_03000000;
-extern u8 D_03003E80;
+extern s32 gRelocBase;
+extern u8 gSequenceStage;
 
 void sub_0800EF14(s32 arg0) {
     u16 *var_r4;
@@ -29,11 +29,11 @@ void sub_0800EF14(s32 arg0) {
 
     tmp = sub_08004258(7);
     var_r4 = tmp;
-    base = D_03000000;
+    base = gRelocBase;
     if (var_r4 != NULL) {
         var_r4 = (u16 *)(*tmp + base);
     }
-    M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0x18), s8 *, 9) = sub_08008C08(D_03003E80, arg0);
+    M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0x18), s8 *, 9) = sub_08008C08(gSequenceStage, arg0);
     M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0x18), s16 *, 0xE) = 0x90;
     M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0x18), s16 *, 0x12) = 0x55;
 }

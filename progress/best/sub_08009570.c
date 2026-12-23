@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_080095F0(void *);                       /* extern */
-M2C_UNK sub_0800A4AC(void *, s32);                  /* extern */
+M2C_UNK entityPlaceInGrid(void *, s32);                  /* extern */
 
 struct FixedRec_03005130 { u8 pad0[0x4]; s32 m4; };
 void sub_08009570(void *arg0) {
@@ -77,5 +77,5 @@ __repair_addr = (char *)((temp_r0 + lit_3005130));
     }
     *(u8 *)lit_3005128 -= 1;
     do { sub_080095F0(arg0); } while (0);
-    do { sub_0800A4AC(arg0, *(s32 *)0x03003E08); } while (0);
+    do { entityPlaceInGrid(arg0, *(s32 *)0x03003E08); } while (0);
 }

@@ -28,13 +28,13 @@ typedef struct {
 } Rec_sub_08009E4C_arg0;
 
 extern u8 D_03003E10;
-extern s32 D_03003E1C;
+extern s32 curActorPtr;
 
 void sub_08009E4C(void *arg0) {
     s32 opk0_;
     sub_08008FB4();
     (((Rec_sub_08009E4C_arg0 *) arg0)->mD9) = (u8) D_03003E10;
-    D_03003E1C = (((Rec_sub_08009E4C_arg0 *) arg0)->m10);
+    curActorPtr = (((Rec_sub_08009E4C_arg0 *) arg0)->m10);
     sub_08009ECC(arg0);
     (((Rec_sub_08009E4C_arg0 *) arg0)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_08009E4C_arg0 *) arg0)->m0));
 }

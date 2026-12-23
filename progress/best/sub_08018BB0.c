@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 *sub_08004258(s32);                             /* extern */
-M2C_UNK sub_080214BC(M2C_UNK *, s32, s32);          /* extern */
+M2C_UNK memFill(M2C_UNK *, s32, s32);          /* extern */
 
 void sub_08018BB0(void *arg0, u32 arg1) {
     s32 held0_;
@@ -37,7 +37,7 @@ void sub_08018BB0(void *arg0, u32 arg1) {
 
     var_r4 = arg1;
     var_r8 = -1U;
-    sub_080214BC(&sp0, 0, 4);
+    memFill(&sp0, 0, 4);
     var_r5 = 0;
     temp = M2C_FIELD(arg0, M2C_UNK **, 0x18);
     temp_r1 = temp;

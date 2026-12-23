@@ -7,12 +7,12 @@ struct Obj {
 };
 u32 randNext(void);
 u32 randModulo(u32, u32);
-u32 sub_08009834(Obj *, u32, u32);
-void sub_08015F64(Obj *, u32, u32);
-void sub_08016408(Obj *, void (*)(Obj *));
-void sub_08016444(Obj *, void (*)(Obj *));
+u32 objActorOutOfRange(Obj *, u32, u32);
+void actorStartGoal(Obj *, u32, u32);
+void actorSetPendingCallback(Obj *, void (*)(Obj *));
+void objEnterPausedState(Obj *, void (*)(Obj *));
 void sub_080164BC(Obj *);
-void sub_080160E8(Obj *);
+void actorChooseNextAction(Obj *);
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
 
@@ -29,11 +29,11 @@ void objUpdateWander(Obj *o) {
         sub_080164BC(o);
         return;
     }
-    actionFlags = sub_08009834(o, 0x5A, 0x10);
+    actionFlags = objActorOutOfRange(o, 0x5A, 0x10);
     if (actionFlags)
         actionFlags |= 0x80;
     else
-        actionFlags = sub_08009834(o, 0x2D, 3);
+        actionFlags = objActorOutOfRange(o, 0x2D, 3);
     if (actionFlags) {
         if ((actionFlags & 1) && !(a->m58 & 0x808)) {
             a->m70 = a->m48;
@@ -56,13 +56,13 @@ void objUpdateWander(Obj *o) {
             a->m68 = 0;
         }
         if (a->m68 != 0 || a->m6C != 0 || a->m70 != 0) {
-            sub_08016408(o, objUpdateWander);
+            actorSetPendingCallback(o, objUpdateWander);
         } else {
             u32 x = RandN(0xE0) + 0xD0;
             u32 y = RandN(0xAF) + 0x50;
-            sub_08015F64(o, x, y);
+            actorStartGoal(o, x, y);
         }
     } else {
-        sub_08016444(o, sub_080160E8);
+        objEnterPausedState(o, actorChooseNextAction);
     }
 }

@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0800446C();                             /* extern */
+s32 objUpdateAll();                             /* extern */
 s32 sub_080048A4(s32);                          /* extern */
 s32 sub_08004980();                             /* extern */
 s32 loadBgLayer(u16, u8, s32 *);           /* extern */
 s32 sub_080085F0(s32);                      /* extern */
-s32 sub_08008C60(s32 *);                    /* extern */
+s32 videoResetRegs(s32 *);                    /* extern */
 s32 sub_08008CF0(s32, s32);                     /* extern */
 s32 sub_08008D1C(s32);                      /* extern */
 s32 sub_08008D44(s32);                      /* extern */
@@ -54,7 +54,7 @@ s32 __repair_phase_arg0;
 
     lit_30050E0 = 0x30050E0;
     sub_08008CF0(lit_30050E0, __repair_phase_arg0);
-    sub_08008C60(&unksp0);
+    videoResetRegs(&unksp0);
     temp4 = *(s8 *)((s8 *)((void *)lit_30050E0) + 0);
     temp2 = temp4;
     temp = temp2;
@@ -91,7 +91,7 @@ s32 __repair_phase_arg0;
                 { do {
                     sub_080048A4(1);
                     sub_08004980();
-                    sub_0800446C();
+                    objUpdateAll();
                     sub_0801BE90(0x03004B20, 0);
                     if (((*(s32 *)((s8 *)(*(s32 **)((s8 *)((void *)lit_30050E0) + 4)) + 0x38)) != 0) && (sub_08020D3C(lit_30050E0) != (*(s8 *)((s8 *)((void *)lit_30050E0) + 0)))) {
                         sub_08008D1C(lit_30050E0);
@@ -102,7 +102,7 @@ s32 __repair_phase_arg0;
             *(u8 *)0x03000BE7 = 1;
             loop_2: { do {
                 sub_080048A4(1);
-                sub_0800446C();
+                objUpdateAll();
                 sub_0801BE90(0x03004B20, 0);
                 arg0_a1 = 1 & *(u8 *)0x03000BE7;
             } while (0); } if (arg0_a1 != 0) goto loop_2;

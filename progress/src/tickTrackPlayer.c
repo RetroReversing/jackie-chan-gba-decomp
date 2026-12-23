@@ -20,7 +20,7 @@ u8 sub_0801FFA4(void *, void *, s32, s32, s32, s32); /* extern */
 s32 sub_0801FCA4(void *, u8);                   /* extern */
 s32 sub_0801FCE8(void *, void *, u8, s32);      /* extern */
 s32 trackProcessRow(void *, void *);               /* extern */
-s32 sub_0801FF04(void *, void *);               /* extern */
+s32 trackUpdateMotion(void *, void *);               /* extern */
 
 /**
  * Per-frame tick for a track player. It starts a pending track when its request flags are set, counts
@@ -63,7 +63,7 @@ u8 tickTrackPlayer(void *player, s32 arg1, s32 arg2) {
     countdown = ((*(u8 *)((s8 *)player + 0x1F))) - 1;
     (*(u8 *)((s8 *)player + 0x1F)) = countdown;
   }
-  sub_0801FF04(player, track);
+  trackUpdateMotion(player, track);
   if ((*(u8 *)((s8 *)player + 0xC)) != 0)
   {
     return 0U;

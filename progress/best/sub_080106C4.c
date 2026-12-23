@@ -9,11 +9,11 @@ struct Obj {
 };
 u32 randNext(void);
 u32 randModulo(u32, u32);
-void sub_08009A10(Obj *);
+void objRunAltCallback(Obj *);
 void chooseWanderTarget(Obj *);
 void sub_08011738(Obj *);
-void sub_08018F94(u32);
-extern u32 D_03000000;
+void objTryAllocSlot(u32);
+extern u32 gRelocBase;
 extern u8 D_03005124;
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
@@ -32,7 +32,7 @@ static inline void set_anim(Spr *s, u8 v) {
 }
 
 static inline u32 resolve2(u16 **p) {
-    u32 *an = &D_03000000; u32 h = (u32)*p; u32 b = *an;
+    u32 *an = &gRelocBase; u32 h = (u32)*p; u32 b = *an;
     if (h) { h = *(u16 *)h; if (h & 0x10000) b = 0; h += b; }
     do { } while (0);
     return h;
@@ -62,25 +62,25 @@ void sub_080106C4(Obj *o) {
             o->f3 = 1;
         }
         if (a->m2C == 0) {
-            sub_08018F94(0x15);
+            objTryAllocSlot(0x15);
             o->m18->m10 &= 0xF7;
             sub_08011738(o);
         } else if (!(a->m2C & 7)) {
             a->m2C &= 0xF8;
-            sub_08018F94(0x1D);
+            objTryAllocSlot(0x1D);
             if (D_03005124 != 0)
                 D_03005124--;
             sub_08011738(o);
         } else {
             if ((s32)RandN(0xFF) <= 0x7E) {
-                sub_08018F94(0x1C);
+                objTryAllocSlot(0x1C);
                 start_anim(o->m18, 8);
             } else {
-                sub_08018F94(0x1B);
+                objTryAllocSlot(0x1B);
                 start_anim(o->m18, 7);
             }
             o->m24 = chooseWanderTarget;
-            o->m20 = sub_08009A10;
+            o->m20 = objRunAltCallback;
             o->m20(o);
         }
     }

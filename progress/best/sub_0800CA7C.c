@@ -20,22 +20,22 @@ M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 M2C_UNK sub_080055D4(void *, u16 *);                        /* extern */
 M2C_UNK sub_0800D504(void *, s32);                  /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_0800C7CC;
 extern M2C_UNK sub_0800C820;
 extern M2C_UNK actorRunScriptStep;
-extern M2C_UNK sub_0800CF18;
+extern M2C_UNK actorTickScriptCounter;
 extern M2C_UNK sub_0800D150;
 extern M2C_UNK sub_0800D19C;
 extern M2C_UNK sub_0800D1F0;
-extern M2C_UNK sub_0800DA88;
+extern M2C_UNK objEnterTimedState;
 extern M2C_UNK sub_0800DAF8;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_03000C24;
 extern s32 D_03000C28;
-extern u16 D_03004FD0;
-extern u16 D_03004FD4;
+extern u16 gFlagSetMask;
+extern u16 gFlagHoldMask;
 
 typedef struct {
     char pad0[0x18];
@@ -111,7 +111,7 @@ void sub_0800CA7C(void *arg0) {
         (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = &sub_0800C820;
         return;
     }
-    do { do { temp_r3 = D_03004FD0 & (((Rec_sub_0800CA7C_temp_r2 *) (temp_r2 = *(void **)0x0300531C))->m2); } while (0); } while (0);
+    do { do { temp_r3 = gFlagSetMask & (((Rec_sub_0800CA7C_temp_r2 *) (temp_r2 = *(void **)0x0300531C))->m2); } while (0); } while (0);
     if (temp_r3 != 0) {
         (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = &actorRunScriptStep;
         return;
@@ -126,8 +126,8 @@ void sub_0800CA7C(void *arg0) {
             (((Rec_sub_0800CA7C_temp_r1 *) temp_r1)->m8) = temp_r0;
             (((Rec_sub_0800CA7C_temp_r1 *) temp_r1)->mB) = temp_r3;
             (((Rec_sub_0800CA7C_temp_r1 *) temp_r1)->mC) = (u8) (opk0_ = 0xF7, opk0_ &= temp_r5);
-            (((Rec_sub_0800CA7C_arg0 *) arg0)->m24) = &sub_0800CF18;
-            (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = &sub_08009A10;
+            (((Rec_sub_0800CA7C_arg0 *) arg0)->m24) = &actorTickScriptCounter;
+            (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = &objRunAltCallback;
             ((void (*)()) ((((Rec_sub_0800CA7C_arg0 *) arg0)->m20)))(arg0);
             return;
         }
@@ -142,7 +142,7 @@ void sub_0800CA7C(void *arg0) {
         if (var_r1 != NULL) {
             temp_r1_3 = var_r1;
             if (var_r1 != NULL) {
-                var_r1 = *var_r1 + D_03000000;
+                var_r1 = *var_r1 + gRelocBase;
             }
             var_r0 = temp_r1_3;
             (((Rec_sub_0800CA7C_var_r0 *) var_r0)->m2A) = (u8) ((((Rec_sub_0800CA7C_var_r0 *) var_r0)->m2A) + 1);
@@ -157,15 +157,15 @@ void sub_0800CA7C(void *arg0) {
         return;
     }
     if ((((Rec_sub_0800CA7C_temp_r2 *) temp_r2)->mC) != 0) {
-        if (1 & (D_03004FD4)) {
-            if (2 & (D_03004FD4)) {
+        if (1 & (gFlagHoldMask)) {
+            if (2 & (gFlagHoldMask)) {
                 if (0x20 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4)) {
                     var_r5 = &sub_0800D1F0;
                     temp_r1_3 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
                     if (temp_r1_3 != NULL) {
                         var_r0 = temp_r1_3;
                         if (var_r0 != NULL) {
-                            var_r0 = D_03000000 + *(s8 *)var_r0;
+                            var_r0 = gRelocBase + *(s8 *)var_r0;
                         }
                     } else {
                         var_r0 = NULL;
@@ -184,14 +184,14 @@ void sub_0800CA7C(void *arg0) {
             goto block_53;
         }
 block_34:
-        if (2 & D_03004FD4) {
-            if ((0x40 & D_03004FD0) && (2 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
+        if (2 & gFlagHoldMask) {
+            if ((0x40 & gFlagSetMask) && (2 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
                 var_r5 = &sub_0800D19C;
                 temp_r1_4 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
                 if (temp_r1_4 != NULL) {
                     var_r0 = temp_r1_4;
                     if (var_r0 != NULL) {
-                        var_r0 = *var_r0 + D_03000000;
+                        var_r0 = *var_r0 + gRelocBase;
                     }
                 } else {
                     var_r0 = NULL;
@@ -205,7 +205,7 @@ block_34:
                 }
                 goto block_101;
             }
-            if ((2 & D_03004FD4) && ((0x140 & D_03004FD0) == 0x140)) {
+            if ((2 & gFlagHoldMask) && ((0x140 & gFlagSetMask) == 0x140)) {
                 var_r5 = &sub_0800D150;
                 temp_r1_4 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
 block_50:
@@ -213,7 +213,7 @@ block_50:
 var_r0 = temp_r1_4;
 block_94:
                     if (var_r0 != NULL) {
-                        var_r0 = *var_r0 + D_03000000;
+                        var_r0 = *var_r0 + gRelocBase;
                     }
                 } else {
 block_97:
@@ -228,7 +228,7 @@ block_98:
             goto block_53;
         }
 block_53:
-        if ((0x142 & D_03004FD4) != 0x142) {
+        if ((0x142 & gFlagHoldMask) != 0x142) {
             return;
         }
         if (1 & (((Rec_sub_0800CA7C_temp_r1 *) temp_r1)->mC)) {
@@ -242,12 +242,12 @@ block_53:
         if (!(0x40 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
             return;
         }
-        var_r5 = &sub_0800DA88;
+        var_r5 = &objEnterTimedState;
         temp_r1_5 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
         if (temp_r1_5 != NULL) {
             var_r0 = temp_r1_5;
             if (var_r0 != NULL) {
-                var_r0 = *var_r0 + D_03000000;
+                var_r0 = *var_r0 + gRelocBase;
             }
         } else {
             var_r0 = NULL;
@@ -272,28 +272,28 @@ block_101:
         if (var_r1_2 != NULL) {
             temp_r1_3 = var_r1_2;
             if (var_r1_2 != NULL) {
-                var_r1_2 = *var_r1_2 + D_03000000;
+                var_r1_2 = *var_r1_2 + gRelocBase;
             }
             var_r0_2 = temp_r1_3;
         } else {
             var_r0_2 = NULL;
         }
         if (var_r0_2 != NULL) {
-            if (2 & D_03004FD0) {
+            if (2 & gFlagSetMask) {
                 sub_0800D504(arg0, 0);
             }
-        } else if (1 & D_03004FD4) {
-            if ((0x40 & D_03004FD0) && (4 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
+        } else if (1 & gFlagHoldMask) {
+            if ((0x40 & gFlagSetMask) && (4 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
                 var_r5 = &sub_0800C7CC;
                 temp_r1_4 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);
                 goto block_50;
             }
-            if (1 & D_03004FD4) {
-                if ((0x100 & D_03004FD0) && (0x100 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
+            if (1 & gFlagHoldMask) {
+                if ((0x100 & gFlagSetMask) && (0x100 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
                     (((Rec_sub_0800CA7C_arg0 *) arg0)->m20) = &sub_0800DAF8;
                     return;
                 }
-                if ((1 & (D_03004FD4)) && (2 & (D_03004FD4))) {
+                if ((1 & (gFlagHoldMask)) && (2 & (gFlagHoldMask))) {
                     if ((0x20 & (((Rec_sub_0800CA7C_arg0 *) arg0)->mE4))) {
                         var_r5 = &sub_0800D1F0;
                         temp_r1_4 = (((Rec_sub_0800CA7C_arg0 *) arg0)->m84);

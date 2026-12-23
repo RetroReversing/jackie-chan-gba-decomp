@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080043F0(s32);                          /* extern */
+M2C_UNK objDestroy(s32);                          /* extern */
 M2C_UNK sub_08007BC0(s32);                          /* extern */
 M2C_UNK sub_0800BD7C(u16 *);                        /* extern */
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern s32 D_0300503C;
 extern s32 D_03005044;
 
@@ -33,7 +33,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
 void sub_080072EC(s32 arg0) {
     u16 *var_r1;
@@ -41,9 +41,9 @@ void sub_080072EC(s32 arg0) {
     u16 *temp;
 
 
-    var_r1 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
+    var_r1 = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
     sub_0800BD7C(var_r1);
-    { const s32 *D_0300503C_ptr = &D_0300503C; sub_080043F0(*D_0300503C_ptr); }
-    sub_080043F0(D_03005044);
+    { const s32 *D_0300503C_ptr = &D_0300503C; objDestroy(*D_0300503C_ptr); }
+    objDestroy(D_03005044);
     sub_08007BC0(arg0);
 }

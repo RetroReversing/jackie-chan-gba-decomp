@@ -1,4 +1,4 @@
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u16 *D_03000A2C;
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -15,6 +15,6 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
 u16 *sub_08000A8C(void) {
     u16 *var_r0;
 
-    var_r0 = resolve_entry((u16 **)&D_03000A2C, (u32 *)&D_03000000);
+    var_r0 = resolve_entry((u16 **)&D_03000A2C, (u32 *)&gRelocBase);
     return var_r0;
 }

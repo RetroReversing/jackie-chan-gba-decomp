@@ -1,17 +1,17 @@
-extern u8 D_03003E80;
+extern u8 gSequenceStage;
 extern u32 D_03003E00;
-extern s32 D_03004AD0;
+extern s32 gSequenceJumpPending;
 extern s32 D_03003E60;
 void sub_08018F84(s32);
 void sub_08018ED0(u32);
 
 /**
- * Picks the data table for the current game mode (stored in D_03003E80) and stores its address in
- * D_03003E00. Forces a special table when the flag at D_03004AD0 is set, then reloads the active table
+ * Picks the data table for the current game mode (stored in gSequenceStage) and stores its address in
+ * D_03003E00. Forces a special table when the flag at gSequenceJumpPending is set, then reloads the active table
  * if the one at D_03003E60 is on.
  */
 void sceneSelectTable(void) {
-    switch (D_03003E80) {
+    switch (gSequenceStage) {
     case 2:
         D_03003E00 = 0x08375B04;
         break;
@@ -51,7 +51,7 @@ void sceneSelectTable(void) {
         D_03003E00 = 0x08375324;
         break;
     }
-    if (D_03004AD0 != 0) {
+    if (gSequenceJumpPending != 0) {
         D_03003E00 = 0x083778F8;
     }
     if (D_03003E60 != 0) {

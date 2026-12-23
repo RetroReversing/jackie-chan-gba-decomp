@@ -7,7 +7,7 @@ u32 randModulo(u32, u32);
 void sub_0800FBD0(Obj *, u32, u32);
 void sub_080116FC(Obj *);
 extern Range D_030053A0;
-extern Range D_030053A8;
+extern Range wanderRange;
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
 
@@ -39,8 +39,8 @@ void chooseWanderTarget(Obj *o) {
     } else {
         set_anim(o->m18, 0xE);
         {
-        u32 x2 = RandRange(D_030053A8.m0, D_030053A8.m2);
-        u32 y2 = RandRange(D_030053A8.m4, D_030053A8.m6);
+        u32 x2 = RandRange(wanderRange.m0, wanderRange.m2);
+        u32 y2 = RandRange(wanderRange.m4, wanderRange.m6);
         o->m44 = x2;
         o->m48 = y2;
         o->m20 = sub_080116FC;

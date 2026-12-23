@@ -1,7 +1,7 @@
 extern void actorUpdateFacing(void *, u16 *);
 extern void sub_08015200(void);
-extern u16 *D_03003E1C;
-extern s32 D_03000000;
+extern u16 *curActorPtr;
+extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -24,7 +24,7 @@ void sub_0801513C(void *arg0_in) {
 
   arg0 = arg0_in;
   arg0_in = 0;
-    var_r2 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
+    var_r2 = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
     if (8 & *(u8 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0xC)) {
         p = (u8 *)arg0 + 0x28;
         *p = (u8)(0x80 | *p);

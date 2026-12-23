@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -43,7 +43,7 @@ void sub_0800311C(u8 arg0) {
         u16 *temp;
         temp = D_03000A80;
         { u16 *__fence_temp; __fence_temp = temp; var_r1 = __fence_temp; }
-        var_r1 = resolve_entry((u16 **)&var_r1, (u32 *)&D_03000000);
+        var_r1 = resolve_entry((u16 **)&var_r1, (u32 *)&gRelocBase);
         if (var_r1 != NULL) {
             key = (s8) (var_r2 - 1);
             __repair_narrow_0 = key;

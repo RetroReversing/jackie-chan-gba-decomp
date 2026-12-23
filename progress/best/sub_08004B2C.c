@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_08004550(s32, u16, u16);                   /* extern */
+u16 *spriteCreateAt(s32, u16, u16);                   /* extern */
 s32 sub_08004D28(s32 *, s32 *, u16 *, u16 *); /* extern */
 s32 sub_0800530C(void *, void *, u8);           /* extern */
 s32 sub_08005720(void *, u8 *, s32 *);      /* extern */
-s32 sub_08018F94(s32);                          /* extern */
+s32 objTryAllocSlot(s32);                          /* extern */
 s32 sub_0801BE48(s32, s32, s32);                /* extern */
 void *sub_0801C2F8(s32, void *);                    /* extern */
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -167,8 +167,8 @@ loop_34:
           do { sub_08005720((*(s32 **)((s8 *)arg0 + 0x18)), var_r1_4, spC); } while (0);
         }
         sub_08004D28(sp4, spC, &sp0, &sp2);
-        var_r4 = sub_08004550(0x17, sp0, sp2);
-        var_r3_2 = resolve_entry((u16 **)&var_r4, (u32 *)&D_03000000);
+        var_r4 = spriteCreateAt(0x17, sp0, sp2);
+        var_r3_2 = resolve_entry((u16 **)&var_r4, (u32 *)&gRelocBase);
         temp_r1_2 = (*(s32 **)((s8 *)var_r3_2 + 0x18));
         (*(s8 *)((s8 *)temp_r1_2 + 8)) = 3;
         (*(s8 *)((s8 *)temp_r1_2 + 9)) = 0;
@@ -177,9 +177,9 @@ loop_34:
         (*(s8 *)((s8 *)(*(s32 **)((s8 *)var_r3_2 + 0x18)) + 2)) = 0;
         (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r3_2 + 0x18)) + 0x15)) = (u8) (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg1 + 0x18)) + 0x15));
         (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r3_2 + 0x18)) + 0x23)) = (u8) (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg1 + 0x18)) + 0x23));
-        var_r4 = resolve_entry((u16 **)&var_r4, (u32 *)&D_03000000);
+        var_r4 = resolve_entry((u16 **)&var_r4, (u32 *)&gRelocBase);
         sub_0801BE48(lit_3004B20, (*(s32 *)((s8 *)var_r4 + 0x18)), 0x31);
-        sub_08018F94(0x21);
+        objTryAllocSlot(0x21);
     }
     (*(u8 *)((s8 *)arg1 + 0x2B)) = 0U;
 }

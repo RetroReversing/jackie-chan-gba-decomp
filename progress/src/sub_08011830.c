@@ -30,7 +30,7 @@ struct Obj {
     s32 m6C;
 };
 
-void sub_08009A10(struct Obj *);
+void objRunAltCallback(struct Obj *);
 void sub_0801187C(struct Obj *);
 
 static inline void SetAnim(struct Sprite *sprite, u8 id)
@@ -52,6 +52,6 @@ void sub_08011830(struct Obj *obj)
     obj->m68 = 0x200;
     obj->m6C = 0x280;
     obj->m24 = sub_0801187C;
-    obj->m20 = sub_08009A10;
+    obj->m20 = objRunAltCallback;
     obj->m20(obj);
 }

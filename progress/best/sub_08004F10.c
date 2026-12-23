@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 sub_08002960();                                  /* extern */
+u8 objSetAnimTier();                                  /* extern */
 M2C_UNK sub_08003074(u8);                           /* extern */
-u16 *sub_08004550(s32);                             /* extern */
+u16 *spriteCreateAt(s32);                             /* extern */
 M2C_UNK sub_08004D28(M2C_UNK *, M2C_UNK *, u16 *, u16 *); /* extern */
 M2C_UNK sub_08008F0C(void *, u32);                  /* extern */
 M2C_UNK sub_08018CA0(void *, u16);                  /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK screenRunUntilBPressed(s32);                          /* extern */
 void *sub_0801C2F8(s32, void *);                    /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
@@ -278,7 +278,7 @@ do
 loop_34:
         goto loop_34;
     }
-    var_r0_2 = sub_08004550(0x17);
+    var_r0_2 = spriteCreateAt(0x17);
     if (var_r0_2 != NULL)
     {
         temp_r2_2 = (void *) *(s32 *)0x03000000; var_r0_2 = *var_r0_2 + (u32) temp_r2_2;
@@ -293,10 +293,10 @@ loop_34:
     M2C_FIELD((((Rec_sub_08004F10_var_r0_2 *) var_r0_2)->m18), u8 *, 0x23) = (u8) M2C_FIELD((((Rec_sub_08004F10_sp14 *) arg0)->m18), u8 *, 0x23);
     if ((s32) (*sp24 << 0x1D) < 0)
     {
-        sub_08018F94(0x21);
+        objTryAllocSlot(0x21);
         return;
     }
-    sub_08018F94(0x22);
+    objTryAllocSlot(0x22);
     if ((sp1C != NULL) && (arg4 != 0))
     {
         temp_r3_3 = (arg4 * 4) + 0x03004FE0;
@@ -312,7 +312,7 @@ loop_34:
             temp_r4 = temp_r4 - var_r0_3;
             (((Rec_sub_08004F10_temp_r3_3 *) temp_r3_3)->m2) = temp_r4;
             (((Rec_sub_08004F10_sp1C *) sp1C)->mFC) = (s32) ((((Rec_sub_08004F10_sp1C *) sp1C)->mFC) + 1);
-            sub_08018CA0(arg2, (u16) (sub_08002960() * temp_r4));
+            sub_08018CA0(arg2, (u16) (objSetAnimTier() * temp_r4));
         }
         sub_08003074(*(s32 *)(0x03004FE0 + (arg4 * 4)));
     }

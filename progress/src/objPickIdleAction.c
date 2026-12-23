@@ -9,9 +9,9 @@ s32 sub_08009ADC(Obj *);
 s32 sub_08014B34(Obj *, void (*)(Obj *));
 void sub_080129CC(Obj *);
 void sub_08013C48(Obj *);
-extern u32 D_03000000;
+extern u32 gRelocBase;
 extern Range D_030053B0[];
-extern Kind D_030053C0[];
+extern Kind gObjAnimTable[];
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
 
@@ -32,11 +32,11 @@ static inline void set_anim(Spr *s, u8 v) {
 
 static inline u16 *resolve(u16 *h) {
     if (h)
-        h = (u16 *)(*h + D_03000000);
+        h = (u16 *)(*h + gRelocBase);
     return h;
 }
 static inline u32 resolve2(u16 **p) {
-    u32 *an = &D_03000000; u32 h = (u32)*p; u32 b = *an;
+    u32 *an = &gRelocBase; u32 h = (u32)*p; u32 b = *an;
     if (h) { h = *(u16 *)h; if (h & 0x10000) b = 0; h += b; }
     return h;
 }
@@ -69,7 +69,7 @@ void objPickIdleAction(Obj *o) {
     } else if (roll <= 0x1D) {
         o->m20 = sub_08013C48;
     } else {
-        set_anim(o->m18, D_030053C0[o->m5].m0);
+        set_anim(o->m18, gObjAnimTable[o->m5].m0);
         { u16 *h2; do { h2 = *slot; } while (0); if (h2)
             set_anim(((Obj *)c)->m18, 7); }
     }

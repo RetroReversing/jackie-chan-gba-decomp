@@ -1,13 +1,13 @@
 typedef struct { u8 p0[8]; u8 type; u8 p9[3]; u8 flags; } M18;
 typedef struct Obj { u8 p0[0x18]; M18 *m18; u8 p1[4]; void (*m20)(void); u8 p2[0x20]; struct Obj *m44; } Obj;
-extern u16 *D_03003E1C;
-extern u32 D_03000000;
+extern u16 *curActorPtr;
+extern u32 gRelocBase;
 extern void sub_080175DC(void);
 extern void sub_080174F4(void);
 void sub_08017494(Obj *o) {
     u32 h; u32 k; M18 *m; Obj *p = o;
-    h = (u32)&D_03003E1C;
-    k = (u32)&D_03000000;
+    h = (u32)&curActorPtr;
+    k = (u32)&gRelocBase;
     h = *(u32 *)h;
     k = *(u32 *)k;
     if (h) { h = *(u16 *)h; h += k; }

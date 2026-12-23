@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080043F0(s32);                          /* extern */
+M2C_UNK objDestroy(s32);                          /* extern */
 
 void sub_08004594(void) {
     if (*(u16 *)0x03004BB0 != 0) {
         do {
-            sub_080043F0(M2C_FIELD(*(void **)0x03004BC0, s32 *, 0x10));
+            objDestroy(M2C_FIELD(*(void **)0x03004BC0, s32 *, 0x10));
         } while (*(u16 *)0x03004BB0 != 0);
     }
 }

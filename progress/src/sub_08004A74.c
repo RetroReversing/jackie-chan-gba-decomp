@@ -1,4 +1,4 @@
-extern u32 sub_08021324(u32, u32);
+extern u32 uDivide(u32, u32);
 
 u16 sub_08004A74(u32 n, u8 *buf) {
     u32 d;
@@ -10,8 +10,8 @@ u16 sub_08004A74(u32 n, u8 *buf) {
     do {
         u8 q;
 
-        d = sub_08021324(d, 10);
-        q = sub_08021324(n, d);
+        d = uDivide(d, 10);
+        q = uDivide(n, d);
         buf[i++] = q + '0';
         n -= q * d;
     } while (d > 1);

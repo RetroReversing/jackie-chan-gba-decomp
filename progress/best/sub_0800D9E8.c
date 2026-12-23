@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_080051B8(void *);                       /* extern */
+s32 actorHandOffPair(void *);                       /* extern */
 s32 sub_0800BD7C(void *);                       /* extern */
 extern s32 sub_0800AB5C;
 
@@ -72,6 +72,6 @@ void sub_0800D9E8(void *arg0) {
         return;
     }
     if (((0x300 & temp_r3_2) == 0x300) && ((*(s32 *)((s8 *)__repair_hdr_arg0 + 0x7C)) != 0) && (var_r6 == NULL)) {
-        sub_080051B8(arg0);
+        actorHandOffPair(arg0);
     }
 }

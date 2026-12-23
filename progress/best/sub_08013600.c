@@ -65,7 +65,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_08013600_temp_r2_2;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -107,7 +107,7 @@ void sub_08013600(void *arg0) {
     void *var_r0_7;
     int temp;
 
-    var_r5 = resolve_entry((u16 **)&(((Rec_sub_08013600_arg0 *) arg0)->m84), (u32 *)&D_03000000);
+    var_r5 = resolve_entry((u16 **)&(((Rec_sub_08013600_arg0 *) arg0)->m84), (u32 *)&gRelocBase);
     if (randModulo(randNext(), 0xFF) > 0x31) {
         goto block_34;
     }

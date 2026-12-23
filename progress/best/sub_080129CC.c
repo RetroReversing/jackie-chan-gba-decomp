@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 u32 randModulo(s32, s32);                         /* extern */
-s32 sub_08009834(void *, s32, s32);                 /* extern */
+s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
 s32 sub_08009ADC(void *);                           /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_08012B5C;
 extern M2C_UNK sub_08014A9C;
 extern M2C_UNK sub_08014B08;
@@ -81,11 +81,11 @@ static inline u16 *resolve_entry(u16 *entry, u32 base) {
     return entry ? (u16 *)(*entry + base) : entry;
 }
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_03003C88;
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
-extern u8 D_030053C0[][12];
+extern u8 gObjAnimTable[][12];
 extern u8 D_08022BE8[];
 
 void sub_080129CC(void *arg0) {
@@ -103,9 +103,9 @@ void sub_080129CC(void *arg0) {
     void *temp_r2_4;
     __repair_hdr_arg0 = arg0;
 
-    var_r0 = resolve_entry((u16 *)(((Rec_sub_080129CC_arg0 *) arg0)->m84), D_03000000);
-    var_r7 = resolve_entry(D_03003E1C, D_03000000);
-    temp_r2 = D_030053C0[((Rec_sub_080129CC_arg0 *) arg0)->m5][0];
+    var_r0 = resolve_entry((u16 *)(((Rec_sub_080129CC_arg0 *) arg0)->m84), gRelocBase);
+    var_r7 = resolve_entry(curActorPtr, gRelocBase);
+    temp_r2 = gObjAnimTable[((Rec_sub_080129CC_arg0 *) arg0)->m5][0];
     temp_r1_2 = (((Rec_sub_080129CC_arg0 *) arg0)->m18);
     if ((((Rec_sub_080129CC_temp_r1_2 *) temp_r1_2)->m8) != temp_r2) {
         (((Rec_sub_080129CC_temp_r1_2 *) temp_r1_2)->m8) = temp_r2;
@@ -122,7 +122,7 @@ void sub_080129CC(void *arg0) {
             (((Rec_sub_080129CC_temp_r2_2 *) temp_r2_2)->mC) = (u8) (0xF7 & (((Rec_sub_080129CC_temp_r2_2 *) temp_r2_2)->mC));
         }
     } }
-    temp_r5 = sub_08009834(__repair_hdr_arg0, 0x2D, 3);
+    temp_r5 = objActorOutOfRange(__repair_hdr_arg0, 0x2D, 3);
     if ((sub_08009ADC(arg0) != 0) && (temp_r5 == 0)) {
         if ((((Rec_sub_080129CC_var_r7 *) var_r7)->mE0) != 0) {
             var_r0_2 = &sub_08014B08;
@@ -139,7 +139,7 @@ void sub_080129CC(void *arg0) {
                 goto block_28;
             }
         } else if (((s32) temp_r1_3 <= 9) && (randModulo(randNext(), 0xFF) <= 9U)) {
-            temp_r2_3 = D_030053C0[((Rec_sub_080129CC_arg0 *) arg0)->m5][0];
+            temp_r2_3 = gObjAnimTable[((Rec_sub_080129CC_arg0 *) arg0)->m5][0];
             temp_r2_3 += 0xD;
             temp_r1_4 = (((Rec_sub_080129CC_arg0 *) arg0)->m18);
             if ((((Rec_sub_080129CC_temp_r1_4 *) temp_r1_4)->m8) != temp_r2_3) {
@@ -158,7 +158,7 @@ void sub_080129CC(void *arg0) {
                 }
             }
             do { do { M2C_FIELD(__repair_hdr_arg0, void (**)(void *), 0x24) = sub_080129CC; } while (0); } while (0);
-            (((Rec_sub_080129CC_arg0 *) arg0)->m20) = &sub_08009A10;
+            (((Rec_sub_080129CC_arg0 *) arg0)->m20) = &objRunAltCallback;
             ((void (*)()) ((((Rec_sub_080129CC_arg0 *) arg0)->m20)))(arg0);
         }
     } else {

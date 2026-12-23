@@ -20,7 +20,7 @@ u8 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 s32 actorUpdateFacing(void *, u16 *);                /* extern */
 extern s32 sub_08017AA8;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -31,7 +31,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03003E1C;
+extern u16 *curActorPtr;
 
 void sub_080179AC(void *arg0) {
     
@@ -46,8 +46,8 @@ s8 *__repair_phase_var_r0_3_1;
     u16 *temp;
     u16 *temp2;
 
-    temp2 = D_03003E1C;
-    var_r5 = resolve_entry((u16 **)&temp2, (u32 *)&D_03000000);
+    temp2 = curActorPtr;
+    var_r5 = resolve_entry((u16 **)&temp2, (u32 *)&gRelocBase);
     (*(s32 *)((s8 *)arg0 + 0x68)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x70)) = 0;
     do { do { do { actorUpdateFacing(arg0, var_r5); } while (0); } while (0); } while (0);

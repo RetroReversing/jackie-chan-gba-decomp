@@ -1,5 +1,5 @@
 u16 *sub_0800A5C8(void *, s32);
-extern u32 D_03000000;
+extern u32 gRelocBase;
 typedef struct { u8 pad0[0x14]; u8 f14; } Item;
 typedef struct { u32 n; Item *items[1]; } List;
 typedef struct { u8 pad0[0x10]; s32 f10; u8 pad14[0x24]; u32 f38; List *list; u8 b40 : 1; u8 b41 : 1; } Obj;
@@ -18,7 +18,7 @@ body:
         do { it = *Slot(arg0->list, i);
         if (it != NULL && (it->f14 & 0x3F) <= arg0->f38) {
             e = (u32)sub_0800A5C8(it, 0x03003E30);
-            base = D_03000000;
+            base = gRelocBase;
             if (e != 0) {
                 e = *(u16 *)e;
                 e += base;

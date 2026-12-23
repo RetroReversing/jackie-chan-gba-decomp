@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08018F94(s32);                          /* extern */
-M2C_UNK sub_08019560(void *);                       /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
+M2C_UNK actorJumpStep(void *);                       /* extern */
 void *sub_0801BDEC(s32, s32);                       /* extern */
 extern M2C_UNK sub_08019AB4;
 
@@ -65,7 +65,7 @@ void sub_08019854(void *arg0_in) {
     (((Rec_sub_08019854_arg0 *) arg0)->m48) = 0;
     (((Rec_sub_08019854_arg0 *) arg0)->m4C) = 0;
     (((Rec_sub_08019854_arg0 *) arg0)->m50) = 0;
-    sub_08019560(arg0);
+    actorJumpStep(arg0);
     (((Rec_sub_08019854_arg0 *) arg0)->m20) = &sub_08019AB4;
-    sub_08018F94(0x4C);
+    objTryAllocSlot(0x4C);
 }

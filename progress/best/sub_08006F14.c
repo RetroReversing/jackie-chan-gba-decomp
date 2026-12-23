@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void *findObjById(void *, s32);                            /* extern */
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern s32 D_03000B58;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -49,7 +49,7 @@ void sub_08006F14(void *arg0) {
             if (temp_r3_a1 == 0) {
                 temp_r1 = *(u8 *)(arg0 + 0x28 + (M2C_FIELD(arg0, s32 *, 0x428) * 4));
                 if (*(s32 *)0x08022640 != temp_r1) {
-                    var_r2 = resolve_entry((u16 **)&temp_r1, (u32 *)&D_03000000);
+                    var_r2 = resolve_entry((u16 **)&temp_r1, (u32 *)&gRelocBase);
                     temp_r1_2 = M2C_FIELD(var_r2, s32 **, 0x3C);
                     D_03000B58 = (s32) *temp_r1_2;
                     *temp_r1_2 = temp_r3_a1;
@@ -59,7 +59,7 @@ void sub_08006F14(void *arg0) {
         } else {
             var_r1 = *(u8 *)(arg0 + 0x28 + (M2C_FIELD(arg0, s32 *, 0x428) * 4));
             if (*(s32 *)0x08022640 != var_r1) {
-                var_r1 = resolve_entry((u16 **)&var_r1, (u32 *)&D_03000000);
+                var_r1 = resolve_entry((u16 **)&var_r1, (u32 *)&gRelocBase);
                 temp_r1_3 = D_03000B58;
                 if (temp_r1_3 != 0) {
                     temp_r1_2 = M2C_FIELD(var_r1, s32 **, 0x3C);/*__repair_loop_weight*/do {

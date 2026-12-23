@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801E444(u16 *, u16 *, u32);            /* extern */
+M2C_UNK dma3Copy16(u16 *, u16 *, u32);            /* extern */
 
 s32 sub_0801E4C4(u16 arg0, s32 arg1) {
     u8 sp0[8];
@@ -49,8 +49,8 @@ s32 sub_0801E4C4(u16 arg0, s32 arg1) {
     }
     do { do {*var_r2 = 1;}while(0);
     *(var_r2 - 1) = 1;
-    sub_0801E444(&sp0[0], (u16 *)0x0D000000, (u32) ((M2C_FIELD(*(s32 *)0x03005470, u8 *, 8) << 0x10) + 0x30000) >> 0x10);
-    sub_0801E444((u16 *)0x0D000000, &sp0[0], 0x44U);
+    dma3Copy16(&sp0[0], (u16 *)0x0D000000, (u32) ((M2C_FIELD(*(s32 *)0x03005470, u8 *, 8) << 0x10) + 0x30000) >> 0x10);
+    dma3Copy16((u16 *)0x0D000000, &sp0[0], 0x44U);
     var_r2_2 = sp8; } while (0);
     var_r5 = arg1 + 6;
     var_r4 = 0;

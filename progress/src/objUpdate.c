@@ -6,9 +6,9 @@ void objApplyMotion(Obj *);
 void objSyncSprite(Obj *);
 void objTickFlagTimers(Obj *);
 void objWrapX(Obj *);
-extern u32 D_03000000;
-extern s32 D_030050D0;
-extern u8 D_03003E80;
+extern u32 gRelocBase;
+extern s32 gWindowEnabled;
+extern u8 gSequenceStage;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -52,7 +52,7 @@ s32 objUpdate(Obj *o) {
     }
     if ((s32)(o->mD8 << 30) < 0) {
         if (d->m84) {
-            e = (Obj *)resolve_entry(&d->m84, &D_03000000);
+            e = (Obj *)resolve_entry(&d->m84, &gRelocBase);
             e->m5C = d->m5C;
             { u32 v; if (e->m1 == 4) v = d->m60; else v = d->m60 + 0x4800; e->m60 = v; }
             e->m64 = d->m64;
@@ -66,9 +66,9 @@ s32 objUpdate(Obj *o) {
     if ((s32)(o->mD8 << 27) >= 0)
         objWrapX(o);
     objSyncSprite(d);
-    D_030050D0 = d->m58 & 1 ? -1 : 0;
-    if (D_03003E80 != 7)
-        D_030050D0 = -1;
+    gWindowEnabled = d->m58 & 1 ? -1 : 0;
+    if (gSequenceStage != 7)
+        gWindowEnabled = -1;
     objTickFlagTimers(o);
     return -1;
 }

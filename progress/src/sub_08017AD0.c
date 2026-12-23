@@ -1,5 +1,5 @@
-extern u8 *D_03000000;
-extern u16 *D_03003E1C;
+extern u8 *gRelocBase;
+extern u16 *curActorPtr;
 extern void *sub_08017D68(s32, void *, s32, s32, s32);
 extern void sub_080182DC(void *, u16 *);
 extern void sub_08017A8C(void);
@@ -14,8 +14,8 @@ void sub_08017AD0(struct Obj *arg0) {
     u32 p;
     u8 *base;
     struct New *t;
-    slot = &D_03003E1C;
-    bp = &D_03000000;
+    slot = &curActorPtr;
+    bp = &gRelocBase;
     p = (u32)*slot;
     do { base = *bp; } while (0);
     if (p != 0) {

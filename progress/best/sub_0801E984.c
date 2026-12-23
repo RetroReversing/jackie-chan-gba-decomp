@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08021324(s32, s32);                         /* extern */
+s32 uDivide(s32, s32);                         /* extern */
 
 s32 sub_0801E984(u32 *arg0, s32 arg1, s32 arg2, void **arg3, f32 unused_parameter, u32 *arg4) {
 int __repair_constant = 4;
@@ -209,7 +209,7 @@ block_36:
             temp_r0_8 = *(s32 *)0x03005474;
             temp_r4 = var_r6_2 * 8;
             temp_r5_2 = temp_r4 + M2C_FIELD(temp_r0_8, s32 *, 0x24);
-            M2C_FIELD(temp_r5_2, s32 *, 0) = (s32) (sub_08021324(M2C_FIELD((temp_r4 + M2C_FIELD(temp_r7_3, s32 *, 0x18)), s32 *, 4) * M2C_FIELD(M2C_FIELD(temp_r0_8, M2C_UNK **, 0x14), u16 *, 2), 0x3E8) * 2);
+            M2C_FIELD(temp_r5_2, s32 *, 0) = (s32) (uDivide(M2C_FIELD((temp_r4 + M2C_FIELD(temp_r7_3, s32 *, 0x18)), s32 *, 4) * M2C_FIELD(M2C_FIELD(temp_r0_8, M2C_UNK **, 0x14), u16 *, 2), 0x3E8) * 2);
             M2C_FIELD(temp_r5_2, s32 *, 4) = (s32) M2C_FIELD((temp_r4 + M2C_FIELD(temp_r7_3, s32 *, 0x18)), s32 *, 8);
             var_r6_2 += 1;
         } while (var_r6_2 <= 2);

@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800446C();                             /* extern */
+M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
-extern s8 D_03000000;
+extern s8 gRelocBase;
 extern u32 D_03003150;
 extern u8 D_03003158;
 
@@ -45,7 +45,7 @@ __repair_literal = 0U;
             {
                 var_r1 = D_03002C68[var_r2];
                 if (var_r1 != NULL) {
-                    var_r1 = *(s8 *)var_r1 + D_03000000;
+                    var_r1 = *(s8 *)var_r1 + gRelocBase;
                 }
                 *var_r1 = (u8) (*var_r1 | 4);
                 do { var_r2 += 1; } while (0);
@@ -70,6 +70,6 @@ __repair_literal = 0U;
       (*(&D_03003150)) = 0;
     }
     sub_080048A4(1);
-    sub_0800446C();
+    objUpdateAll();
     sub_0801BE90(0x03003160, 0x03003E30);
 }

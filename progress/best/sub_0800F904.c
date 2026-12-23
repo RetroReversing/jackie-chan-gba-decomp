@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-s32 sub_08009834(void *, s32, s32);                 /* extern */
+s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
 M2C_UNK sub_080117D0(void *);                       /* extern */
 extern M2C_UNK sub_08010234;
 extern M2C_UNK sub_080110A8;
@@ -104,7 +104,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_0800F904_temp_r1_9;
 
-extern u8 D_03000000;
+extern u8 gRelocBase;
 
 void sub_0800F904(void *arg0) {
     void *arg0_copy = arg0;
@@ -137,7 +137,7 @@ void sub_0800F904(void *arg0) {
     var_r7 = temp_r1_7;
     if (var_r7 != NULL)
     {
-        var_r7 = *var_r7 + D_03000000;
+        var_r7 = *var_r7 + gRelocBase;
     }
     if (!((((Rec_sub_0800F904_arg0 *) arg0)->m58) & 1))
     {
@@ -157,11 +157,11 @@ void sub_0800F904(void *arg0) {
     }
     if (temp_r1 != *(s32 *)(0x083C5260 + (s32) var_r0))
     {
-        var_r2 = sub_08009834(arg0, 0x5A, 0x10);
+        var_r2 = objActorOutOfRange(arg0, 0x5A, 0x10);
     }
     else
     {
-        var_r2 = sub_08009834(arg0, 0x3C, 8) | 0x80;
+        var_r2 = objActorOutOfRange(arg0, 0x3C, 8) | 0x80;
     }
     if (var_r2 != 0)
     {
@@ -169,7 +169,7 @@ void sub_0800F904(void *arg0) {
     }
     else
     {
-        var_r2 = sub_08009834(arg0_copy, 0x2D, 3);
+        var_r2 = objActorOutOfRange(arg0_copy, 0x2D, 3);
     }
     if (var_r2 == 0)
     {

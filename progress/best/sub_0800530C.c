@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08002960();                             /* extern */
-M2C_UNK sub_08004AC8(void *, u8);                   /* extern */
+M2C_UNK objSetAnimTier();                             /* extern */
+M2C_UNK objApplyHit(void *, u8);                   /* extern */
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 M2C_UNK sub_080055D4(u16 *);                        /* extern */
 extern M2C_UNK sub_0800C218;
 extern M2C_UNK sub_0800C524;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 void sub_0800530C(void *arg0, s32 arg1, u8 arg2) {
     void *__repair_hdr_arg0 = arg0;
@@ -40,12 +40,12 @@ void sub_0800530C(void *arg0, s32 arg1, u8 arg2) {
     if (temp_r3 != NULL) {
         var_r5 = temp_r3;
         if (var_r5 != NULL) {
-            var_r5 = (void *)(*var_r5); var_r5 = (void *)((char *)var_r5 + (s32)(D_03000000));
+            var_r5 = (void *)(*var_r5); var_r5 = (void *)((char *)var_r5 + (s32)(gRelocBase));
         }
-        sub_08004AC8(arg0, arg2);
+        objApplyHit(arg0, arg2);
     } else {
         var_r5 = NULL;
-        sub_08004AC8(arg0, arg2);
+        objApplyHit(arg0, arg2);
     }
     M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
     temp_r0 = M2C_FIELD(arg0, u8 *, 0x2C);
@@ -56,7 +56,7 @@ void sub_0800530C(void *arg0, s32 arg1, u8 arg2) {
         if (temp_r1 != NULL) {
             var_r2 = temp_r1;
             if (var_r2 != NULL) {
-                var_r2 = *var_r2 + D_03000000;
+                var_r2 = *var_r2 + gRelocBase;
             }
         } else {
             var_r2 = NULL;
@@ -72,5 +72,5 @@ void sub_0800530C(void *arg0, s32 arg1, u8 arg2) {
         }
     }
     M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-    sub_08002960();
+    objSetAnimTier();
 }

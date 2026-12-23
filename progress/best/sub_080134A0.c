@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08009A10(void *);                       /* extern */
+M2C_UNK objRunAltCallback(void *);                       /* extern */
 M2C_UNK sub_08014974(void *);                       /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK sub_08013600;
 
@@ -73,10 +73,10 @@ typedef struct {
     u8 mC;
 } Rec_sub_080134A0_temp_r1_6;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern u8 D_03005124;
 
-extern s32 D_030053C0[][3];
+extern s32 gObjAnimTable[][3];
 
 void sub_080134A0(void *arg0) {
 char *__repair_addr;
@@ -96,7 +96,7 @@ char *__repair_addr;
 
     do { var_r5 = (((Rec_sub_080134A0_arg0 *) arg0)->m84); } while (0);
     if (var_r5 != NULL) {
-        do { temp = *var_r5 + D_03000000; } while (0);
+        do { temp = *var_r5 + gRelocBase; } while (0);
         do { var_r5 = temp; } while (0);
     }
     temp_r1 = (((Rec_sub_080134A0_arg0 *) arg0)->m29);
@@ -130,7 +130,7 @@ __repair_addr = (char *)((((((Rec_sub_080134A0_arg0 *) arg0)->m5) * 0xC) + 0x030
     } } while (0);
     do { temp_r1_5 = (((Rec_sub_080134A0_arg0 *) arg0)->m2C);
     if (temp_r1_5 == 0) {
-        sub_08018F94(0x17);
+        objTryAllocSlot(0x17);
         M2C_FIELD(__repair_hdr_arg0, M2C_UNK (**)(void *), 0x20) = sub_08014974;
         return;
     }
@@ -140,17 +140,17 @@ __repair_addr = (char *)((((((Rec_sub_080134A0_arg0 *) arg0)->m5) * 0xC) + 0x030
         if (temp_r0 != 0) {
             D_03005124 = temp_r0 - 1;
         }
-        sub_08018F94(0x19);
+        objTryAllocSlot(0x19);
         do { sub_08014974(arg0); } while (0);
         return;
     }
     temp_r1_6 = (((Rec_sub_080134A0_arg0 *) arg0)->m18); } while (0);
-    (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->m8) = (s8) (D_030053C0[((Rec_sub_080134A0_arg0 *) arg0)->m5][0] + 3);
+    (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->m8) = (s8) (gObjAnimTable[((Rec_sub_080134A0_arg0 *) arg0)->m5][0] + 3);
     do { (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->m9) = 0;
     (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->mB) = 0;
     (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->mC) = (u8) (0xF7 & (((Rec_sub_080134A0_temp_r1_6 *) temp_r1_6)->mC));
-    sub_08018F94(0x1A);
+    objTryAllocSlot(0x1A);
     (((Rec_sub_080134A0_arg0 *) arg0)->m24) = &sub_08013600;
-    M2C_FIELD(__repair_hdr_arg0, M2C_UNK (**)(void *), 0x20) = sub_08009A10;
+    M2C_FIELD(__repair_hdr_arg0, M2C_UNK (**)(void *), 0x20) = objRunAltCallback;
     sub_08020D3C(arg0); } while (0);
 }

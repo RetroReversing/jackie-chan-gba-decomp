@@ -17,17 +17,17 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK sub_08006F14;
-extern M2C_UNK sub_0800727C;
+extern M2C_UNK tickFadeTimer;
 extern M2C_UNK sub_08007AE0;
 
 extern M2C_UNK *D_03000B40;
-extern s32 D_03000B4C;
+extern s32 gFadeTimer;
 extern s32 D_03000B58;
 
 void sub_08007AF8(void *arg0) {
     D_03000B40 = &sub_08006F14;
-    { s32 v = 2; M2C_UNK *cb = &sub_08007AE0; D_03000B4C = v;
+    { s32 v = 2; M2C_UNK *cb = &sub_08007AE0; gFadeTimer = v;
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = cb; }
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800727C;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &tickFadeTimer;
     D_03000B58 = 0;
 }

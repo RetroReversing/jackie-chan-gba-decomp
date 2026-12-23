@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_08004550(s32, u16, s32);                   /* extern */
+u16 *spriteCreateAt(s32, u16, s32);                   /* extern */
 
 typedef struct {
     char pad0[0x18];
@@ -158,7 +158,7 @@ void sub_080023F8(void) {
     int temp;
     int temp2;
 
-    temp_r0 = sub_08004550(0x1B, 0x78U, 0x12);
+    temp_r0 = spriteCreateAt(0x1B, 0x78U, 0x12);
     *(u16 **)0x03000A64 = temp_r0;
     var_r4 = temp_r0;
     if (var_r4 != NULL) {
@@ -177,7 +177,7 @@ void sub_080023F8(void) {
     (((Rec_sub_080023F8_var_r4 *) var_r4)->m20) = 0;
     do { var_r7 = 0x66; } while (0);
     do {
-        temp_r0_2 = sub_08004550(0x1B, var_r7, 0x12);
+        temp_r0_2 = spriteCreateAt(0x1B, var_r7, 0x12);
         *(s32 *)(0x03000A68 + (var_r6 * 4)) = temp_r0_2;
         do { do { var_r7 += 8; } while (0); } while (0);
         var_r4_2 = temp_r0_2;

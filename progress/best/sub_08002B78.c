@@ -129,7 +129,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_08002B78_temp_r0_14;
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern s32 D_03000A9C;
 
 void sub_08002B78(void) {
@@ -175,7 +175,7 @@ void *__repair_phase_temp_r0;
     temp = temp2;
     
     if ((temp) != NULL) {
-        __base_D_03000000 = &D_03000000;
+        __base_D_03000000 = &gRelocBase;
         __repair_phase_var_r0_10 = (void *) *(s8 *)var_r0; var_r0 = (u32) __repair_phase_var_r0_10 + (*__base_D_03000000);
     }
     if (var_r0 != NULL) {

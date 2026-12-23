@@ -1,8 +1,8 @@
 typedef struct { u8 pad[0xC]; u8 flags; } M18;
 typedef struct { u8 m0; u8 p1[0x17]; M18 *m18; u8 p2[4]; s32 m20; } Obj;
 typedef struct { u8 p0[0x18]; M18 *m18; u8 p1[0xC]; u8 m28; u8 p2[0x37]; s32 m60; u8 p3[4]; s32 m68; s32 m6C; } Rec;
-extern u16 *D_03003E1C;
-extern u32 D_03000000;
+extern u16 *curActorPtr;
+extern u32 gRelocBase;
 static inline Rec *resolve(u16 **slot, u32 *anchor) {
     u16 *h;
     u32 base;
@@ -16,7 +16,7 @@ static inline Rec *resolve(u16 **slot, u32 *anchor) {
     return (Rec *)h;
 }
 void sub_08017828(Obj *o) {
-    Rec *r = resolve(&D_03003E1C, &D_03000000);
+    Rec *r = resolve(&curActorPtr, &gRelocBase);
     u32 k; u32 p;
     r->m68 = 0;
     r->m6C = 0;

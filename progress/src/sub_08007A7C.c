@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08000A00(M2C_UNK *);                    /* extern */
-extern M2C_UNK sub_080008A4;
+extern M2C_UNK updateTrackedObjPos;
 extern M2C_UNK sub_08007A34;
 
 void sub_08007A7C(void *arg0) {
-    sub_08000A00(&sub_080008A4);
+    sub_08000A00(&updateTrackedObjPos);
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08007A34;
 }

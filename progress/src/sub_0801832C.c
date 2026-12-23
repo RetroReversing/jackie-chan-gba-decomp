@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void sub_08003180(void);
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 extern s32 D_03005468;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -40,7 +40,7 @@ struct Flags { u8 a : 1; };
 void sub_0801832C(void) {
     u16 *var_r4;
 
-    var_r4 = resolve_entry((u16 **)&(D_03005040), (u32 *)&D_03000000);
+    var_r4 = resolve_entry((u16 **)&(D_03005040), (u32 *)&gRelocBase);
     sub_08003180();
     D_03005468 = 0;
     ((struct Flags *)var_r4)->a = 0;

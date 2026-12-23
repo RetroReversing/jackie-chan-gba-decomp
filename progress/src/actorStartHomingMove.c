@@ -1,4 +1,4 @@
-extern u32 sub_08021324(u32, u32);
+extern u32 uDivide(u32, u32);
 extern void sub_080188EC(void);
 
 typedef struct Obj {
@@ -23,8 +23,8 @@ typedef struct Obj {
 } Obj;
 
 extern void sub_080182DC(Obj *, Obj *);
-extern u16 *D_03003E1C;
-extern u8 *D_03000000;
+extern u16 *curActorPtr;
+extern u8 *gRelocBase;
 
 /**
  * Starts a homing move toward the target sprite. It clears the actor's flags
@@ -34,8 +34,8 @@ extern u8 *D_03000000;
  * and switches the actor to sub_080188EC.
  */
 void actorStartHomingMove(Obj *actor) {
-    u32 *slotPtr = (u32 *)&D_03003E1C;
-    u32 *anchorPtr = (u32 *)&D_03000000;
+    u32 *slotPtr = (u32 *)&curActorPtr;
+    u32 *anchorPtr = (u32 *)&gRelocBase;
     u32 target = *slotPtr;
     u32 base;
     u32 dy, dx;
@@ -63,10 +63,10 @@ void actorStartHomingMove(Obj *actor) {
     if (actor->m5C > ((Obj *)target)->m5C)
         dx = actor->m5C - ((Obj *)target)->m5C;
     if (dx > dy) {
-        actor->m70 = sub_08021324(dy, sub_08021324(dx >> 8, 3));
+        actor->m70 = uDivide(dy, uDivide(dx >> 8, 3));
         actor->m68 = 0x300;
     } else {
-        actor->m68 = sub_08021324(dx, sub_08021324(dy >> 8, 3));
+        actor->m68 = uDivide(dx, uDivide(dy >> 8, 3));
         actor->m70 = 0x300;
     }
     actor->m44 = 0xA0;

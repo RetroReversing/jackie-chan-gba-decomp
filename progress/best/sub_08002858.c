@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 *sub_08004550(s32, s32, s32);                   /* extern */
+u16 *spriteCreateAt(s32, s32, s32);                   /* extern */
 
 typedef struct {
     char pad0[0x18];
@@ -52,7 +52,7 @@ void sub_08002858(void) {
     void *temp_r2_3;
     int temp;
 
-    do { var_r0 = sub_08004550(0x16, 0xD5, 0xC); } while (0);
+    do { var_r0 = spriteCreateAt(0x16, 0xD5, 0xC); } while (0);
     *(u16 **)0x03000A84 = var_r0;
     if (var_r0 != NULL) {
         temp = *var_r0 + *(s32 *)0x03000000;
@@ -63,7 +63,7 @@ void sub_08002858(void) {
     do { temp_r2_2 = (((Rec_sub_08002858_var_r0 *) var_r0)->m18); } while (0);
     (((Rec_sub_08002858_temp_r2_2 *) temp_r2_2)->mC) = (u8) ((((Rec_sub_08002858_temp_r2_2 *) temp_r2_2)->mC) | 0x10);
     do { M2C_FIELD((((Rec_sub_08002858_var_r0 *) var_r0)->m18), s8 *, 2) = 0; } while (0);
-    do { var_r0_2 = sub_08004550(0x13, 0xBD, 0xC); } while (0);
+    do { var_r0_2 = spriteCreateAt(0x13, 0xBD, 0xC); } while (0);
     *(u16 **)0x03000A88 = var_r0_2;
     if (var_r0_2 != NULL) {
         do { var_r0_2 = *var_r0_2 + *(s32 *)0x03000000; } while (0);

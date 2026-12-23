@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08014EFC;
+extern M2C_UNK objRunPhaseStep;
 
 void sub_080152B4(void *arg0) {
     s32 lit0_;
@@ -24,6 +24,6 @@ void sub_080152B4(void *arg0) {
         lit0_ = 1;
         *(s8 *)0x03003C80 = lit0_;
         M2C_FIELD(arg0, s16 *, 0x122) = 0x32;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08014EFC;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunPhaseStep;
     }
 }

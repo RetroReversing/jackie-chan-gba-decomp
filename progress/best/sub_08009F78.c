@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800A2D0(void *);                       /* extern */
+M2C_UNK spatialGridBuild(void *);                       /* extern */
 M2C_UNK sub_0800A3F0();                             /* extern */
 M2C_UNK sub_0800A680();                             /* extern */
 M2C_UNK levelSpawnObjects(void *, void *, void *);       /* extern */
@@ -80,7 +80,7 @@ void *sub_08009F78(u8 arg0, s32 arg1) {
             levelSpawnObjects(temp_r7, temp_r5, temp_r8);
         }
     }
-    sub_0800A2D0(temp_r5);
+    spatialGridBuild(temp_r5);
     temp_r1 = (0xC + (((__repair_record_temp_r5*)temp_r5)->field_8 * 4)) + (arg1);
     {
       __typeof__(((s16) ((u16) M2C_FIELD(*temp_r1, u16 *, 0x1A) >> 5)) + 0) callArg = (s16) ((u16) M2C_FIELD(*temp_r1, u16 *, 0x1A) >> 5);

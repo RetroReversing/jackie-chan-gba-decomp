@@ -21,7 +21,7 @@ M2C_UNK sub_08005EA0(u16 *, void *);                /* extern */
 M2C_UNK sub_0800BD7C(void *);                       /* extern */
 void *sub_0801C2F8(void *, s32, void *);                    /* extern */
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 void sub_0800D698(void *arg0) {
     void *arg0_2;
@@ -50,7 +50,7 @@ void sub_0800D698(void *arg0) {
     if (temp_r1 != NULL) {
         var_r4 = temp_r1;
         if (var_r4 != NULL) {
-            var_r4 = *var_r4 + D_03000000;
+            var_r4 = *var_r4 + gRelocBase;
         }
     } else {
         var_r4 = NULL;

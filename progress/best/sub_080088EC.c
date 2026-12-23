@@ -21,7 +21,7 @@ extern u8 D_03003DE0;
 extern u8 D_03003DE1;
 extern u8 D_03003DE2;
 extern u8 D_03003E10;
-extern u8 D_03003E80;
+extern u8 gSequenceStage;
 
 extern u8 D_03003DE3[];
 extern u8 D_03003E18[];
@@ -38,7 +38,7 @@ s32 sub_080088EC(void *arg0) {
     var_r6 = -1;
     if (repair_nonzero((temp_r1 = D_03003DE0))) {
         u8 temp;
-        D_03003E80 = temp_r1;
+        gSequenceStage = temp_r1;
         { u8 *pg_; do { pg_ = __base_D_03003C88; } while (0);
         D_03003E10 = D_03003DE1;
         *pg_ = (temp = D_03003DE2); }

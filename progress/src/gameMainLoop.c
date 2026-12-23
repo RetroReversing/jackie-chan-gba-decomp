@@ -17,15 +17,15 @@ extern u8 D_03004B20[];
 extern u8 D_03000B30;
 #define D_03000B32 (*(u16 *)0x03000B32)
 extern s32 D_03003E60;
-extern u8 D_03003E80;
-extern s32 D_03004AD0;
+extern u8 gSequenceStage;
+extern s32 gSequenceJumpPending;
 extern s32 D_03004FC0;
 extern Entry D_080223C0[];
 
 void sub_080047FC(void);
 void sub_08003928(void);
 void sub_08001E68(void);
-s32 sub_08018E50(void);
+s32 vcountIrqSetup(void);
 void screenRunUntilBPressed(void *);
 void sub_0801C9E8(S *);
 void sub_0801BB0C(s32, void *, S *, s32);
@@ -37,7 +37,7 @@ u16 sub_08008CE0(void);
 s32 sub_080045F8(void);
 s32 sub_080035D4(void);
 s32 sub_0800DD68(void);
-s32 sub_0800E528(void);
+s32 advanceSequenceStage(void);
 s32 sub_080015C4(void *, s32);
 s32 sub_0801A024(void);
 s32 sub_0801A320(void);
@@ -58,7 +58,7 @@ void gameMainLoop(void) {
     }
     sub_08003928();
     sub_08001E68();
-    if (sub_08018E50() == 0) {
+    if (vcountIrqSetup() == 0) {
         screenRunUntilBPressed(D_080223CC);
         for (;;) {
         }
@@ -78,11 +78,11 @@ void gameMainLoop(void) {
         sub_080044DC();
         switch (D_03000B32) {
         case 4:
-            D_03003E80 = 0;
+            gSequenceStage = 0;
             D_03000B32 = sub_08008CE0();
             break;
         case 1:
-            D_03004AD0 = 0;
+            gSequenceJumpPending = 0;
             D_03000B32 = sub_080045F8();
             break;
         case 3:
@@ -92,17 +92,17 @@ void gameMainLoop(void) {
             D_03000B32 = sub_0800DD68();
             break;
         case 6:
-            D_03000B32 = sub_0800E528();
+            D_03000B32 = advanceSequenceStage();
             break;
         case 2:
             D_03000B32 = sub_080015C4(0, 0);
             break;
         case 9:
-            savedValue = D_03003E80;
+            savedValue = gSequenceStage;
             entryData = sub_0801C9C6(D_080223C0[D_03000B30].id);
-            D_03003E80 = D_080223C0[D_03000B30].value;
+            gSequenceStage = D_080223C0[D_03000B30].value;
             sub_080015C4(entryData, 0);
-            D_03003E80 = savedValue;
+            gSequenceStage = savedValue;
             D_03000B32 = 1;
             D_03000B30++;
             if (D_03000B30 > 2) {
@@ -110,12 +110,12 @@ void gameMainLoop(void) {
             }
             break;
         case 7:
-            savedValue = D_03003E80;
+            savedValue = gSequenceStage;
             D_03004FC0 = -1;
-            D_03003E80 = 0xE;
+            gSequenceStage = 0xE;
             D_03000B32 = sub_080015C4(0, 0);
             D_03004FC0 = 0;
-            D_03003E80 = savedValue;
+            gSequenceStage = savedValue;
             break;
         case 8:
             D_03000B32 = sub_0801A024();

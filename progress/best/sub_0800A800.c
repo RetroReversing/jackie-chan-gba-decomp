@@ -20,9 +20,9 @@ M2C_UNK sub_0800C58C(u16 *);                        /* extern */
 M2C_UNK sub_0800D23C(void *);                       /* extern */
 s32 sub_0800D3BC(void *);                           /* extern */
 M2C_UNK sub_0800D504(void *, s32);                  /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_0800BD7C;
 extern M2C_UNK sub_0800C390;
 
@@ -268,7 +268,7 @@ block_50:
         } else {
             var_r4_2 = NULL;
         }
-        sub_08018F94(0x2D);
+        objTryAllocSlot(0x2D);
         temp_r0_4 = (((Rec_sub_0800A800_arg0 *) arg0)->m18);
         temp_r3 = 0xD;
         (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->m8) = temp_r3;
@@ -299,7 +299,7 @@ do {
         (((Rec_sub_0800A800_arg0 *) arg0)->m6C) = 0;
         (((Rec_sub_0800A800_arg0 *) arg0)->m70) = 0U;
         (((Rec_sub_0800A800_arg0 *) arg0)->m24) = &sub_0800BD7C;
-        (((Rec_sub_0800A800_arg0 *) arg0)->m20) = &sub_08009A10;
+        (((Rec_sub_0800A800_arg0 *) arg0)->m20) = &objRunAltCallback;
         sub_08020D3C(arg0);
         return;
     }

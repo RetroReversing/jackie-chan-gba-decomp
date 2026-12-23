@@ -1,5 +1,5 @@
-extern u32 D_03000000;
-extern u16 *D_03000A60;
+extern u32 gRelocBase;
+extern u16 *gCurObjRef;
 typedef struct { u8 pad0[0xC]; u8 flags; } Spr;
 typedef struct { u8 pad0[0x18]; Spr *m18; } Obj;
 static inline void *resolve_entry(u16 **slot, u32 *anchor) {
@@ -12,6 +12,6 @@ static inline void *resolve_entry(u16 **slot, u32 *anchor) {
 }
 void sub_080030E8(void) {
     Obj *o = 0;
-    o = resolve_entry(&D_03000A60, &D_03000000);
+    o = resolve_entry(&gCurObjRef, &gRelocBase);
     ((volatile Obj *)o)->m18->flags |= 0x10;
 }

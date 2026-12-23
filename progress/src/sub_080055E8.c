@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08001FA0();                             /* extern */
+M2C_UNK curActorCopyStageVars();                             /* extern */
 M2C_UNK sub_080056F4(void *, u8);                   /* extern */
 M2C_UNK sub_08009E9C(void *);                       /* extern */
 s32 sub_0801BDEC(s32, s32);                         /* extern */
@@ -33,6 +33,6 @@ void sub_080055E8(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x40) = &sub_080058C8;
     M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(0x38, 0x03004B20);
     sub_08009E9C(arg0);
-    sub_08001FA0();
+    curActorCopyStageVars();
     sub_080056F4(arg0, *(u8 *)0x03003E80);
 }

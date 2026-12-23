@@ -31,11 +31,11 @@ typedef struct {
 } SpriteRec;
 
 struct SharedScan { u8 pad0[0x5]; s8 m5; s16 m6; u8 pad8[0x1]; s8 m9; s16 mA; };
-extern u16 D_03004BB0;
+extern u16 gObjListCount;
 
 /**
  * Fills one flag byte per entry in the table at 0x03004BC0 (the first
- * D_03004BB0 entries). mode bit 0 or bit 1 (with m1 == 0) marks the sprite
+ * gObjListCount entries). mode bit 0 or bit 1 (with m1 == 0) marks the sprite
  * active; bit 3 also includes entries whose m14 is 0x96 and clears the
  * shared scan state at 0x03003E30.
  */
@@ -47,7 +47,7 @@ void updateEntryFlags(u8 *flags, s32 mode) {
     SpriteRec *ctl;
 
     i = 0;
-    if (i < D_03004BB0) {
+    if (i < gObjListCount) {
         forceAll = mode & 8;
         do {
             entry = (SlotEntry *)*(s32 *)(0x03004BC0 + (i * 4));
@@ -82,7 +82,7 @@ void updateEntryFlags(u8 *flags, s32 mode) {
                 }
             }
             i += 1;
-        } while (i < (s32) D_03004BB0);
+        } while (i < (s32) gObjListCount);
     }
     if (8 & mode) {
         ((struct SharedScan *)0x03003E30)->m6 = 0;

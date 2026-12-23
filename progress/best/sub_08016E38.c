@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 u8 sub_0801C34E(s32, void *);                       /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
-extern M2C_UNK sub_08009A10;
+extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_08016ED0;
 
 void sub_08016E38(void *arg0) {
@@ -49,8 +49,8 @@ void sub_08016E38(void *arg0) {
         temp_r1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
         M2C_FIELD(temp_r1_2, u8 *, 0x10) = (u8) (0xFD & M2C_FIELD(temp_r1_2, u8 *, 0x10));
         M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_08016ED0;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
-        sub_08018F94(8);
+        objTryAllocSlot(8);
     }
 }

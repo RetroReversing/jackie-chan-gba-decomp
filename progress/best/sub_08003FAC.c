@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080043F0(u16 *);                        /* extern */
-M2C_UNK sub_0800446C();                             /* extern */
-u16 *sub_08004550(s32, s32, s32);                   /* extern */
+M2C_UNK objDestroy(u16 *);                        /* extern */
+M2C_UNK objUpdateAll();                             /* extern */
+u16 *spriteCreateAt(s32, s32, s32);                   /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
 M2C_UNK sub_08004980();                             /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
 s32 sub_08003FAC(void) {
@@ -68,7 +68,7 @@ s32 sub_08003FAC(void) {
     }
     temp_r1_2 = M2C_FIELD(var_r0_2, M2C_UNK **, 0x18);
     M2C_FIELD(temp_r1_2, u8 *, 0xC) = (u8) (0x10 | M2C_FIELD(temp_r1_2, u8 *, 0xC));
-    temp_r0 = sub_08004550(0x19, 0x78, 0x14);
+    temp_r0 = spriteCreateAt(0x19, 0x78, 0x14);
     
     if ((temp_r0) != NULL) {
         temp_r1_6 = (void *) *(s32 *)0x03000000; temp_r7 = *temp_r7 + (u32) temp_r1_6;
@@ -81,37 +81,37 @@ s32 sub_08003FAC(void) {
     temp_r1_4 = M2C_FIELD(temp_r7, M2C_UNK **, 0x18);
     M2C_FIELD(temp_r1_4, u8 *, 0xC) = (u8) (0x20 | M2C_FIELD(temp_r1_4, u8 *, 0xC));
     *(s8 *)0x03004B60 = 0;
-    do { temp_r6 = sub_08004550(0xC, 0x78, 0x32);
+    do { temp_r6 = spriteCreateAt(0xC, 0x78, 0x32);
     *(s8 *)0x03004B60 = 1;
-    temp_r7 = sub_08004550(0xC, 0x78, 0x50);
+    temp_r7 = spriteCreateAt(0xC, 0x78, 0x50);
     var_r8 = -1;
     *(u8 *)0x03000B38 = 1U;
     do {
         sub_080048A4(1);
         sub_08004980();
         if (9 & *(u16 *)0x03004FD0) {
-            sub_08018F94(0x30);
+            objTryAllocSlot(0x30);
             var_r8 = 0;
         }
         if ((0x40 & *(u16 *)0x03004FD0) && (*(u8 *)0x03000B38 != 0)) {
-            sub_08018F94(0x32);
+            objTryAllocSlot(0x32);
             *(u8 *)0x03000B38 = (u8) (*(u8 *)0x03000B38 - 1);
         }
         if ((0x80 & *(u16 *)0x03004FD0) && (*(u8 *)0x03000B38 == 0)) {
-            sub_08018F94(0x32);
+            objTryAllocSlot(0x32);
             *(u8 *)0x03000B38 = (u8) (*(u8 *)0x03000B38 + 1);
         }
-        sub_0800446C();
+        objUpdateAll();
         sub_0801BE90(0x03004B20, 0x03003E30);
         if (2 & *(u16 *)0x03004FD0) {
-            sub_08018F94(0x31);
+            objTryAllocSlot(0x31);
             *(u8 *)0x03000B38 = 1U;
             var_r8 = 0;
         }
     } while (var_r8 != 0);
-    do { do { sub_080043F0(temp_r0);
-    sub_080043F0(temp_r6); } while (0); } while (0);
-    sub_080043F0(temp_r7);
+    do { do { objDestroy(temp_r0);
+    objDestroy(temp_r6); } while (0); } while (0);
+    objDestroy(temp_r7);
     do { var_r8 = 0; } while (0);
     var_r3_2 = (u16 **)0x03004B78; } while (0);
     for (;;) {

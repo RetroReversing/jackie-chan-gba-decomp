@@ -21,7 +21,7 @@ M2C_UNK sub_08002004();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
 M2C_UNK sub_08004980();                             /* extern */
 M2C_UNK sub_08004A58();                             /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 s32 sub_08019090(s32, u16, u16);                    /* extern */
 s32 sub_08019154();                                 /* extern */
 M2C_UNK sub_08019180(void);                          /* extern */
@@ -36,8 +36,8 @@ extern s32 D_03004FC0;
 extern s32 D_03004FC4;
 extern s32 D_03004FC8;
 extern s32 D_03004FCC;
-extern u16 D_03004FD0;
-extern u16 D_03004FD4;
+extern u16 gFlagSetMask;
+extern u16 gFlagHoldMask;
 
 s32 sub_080045F8(void) {
 char *__repair_addr;
@@ -86,36 +86,36 @@ char *__repair_addr;
     for (;;) {
         sub_080048A4(1);
         sub_08004980();
-        if (D_03004FD4 != 0) {
+        if (gFlagHoldMask != 0) {
             var_r8 = 0x258;
         }
         var_r8 -= 1;
         if (var_r8 == 0) {
             var_r7 = 9;
         }
-        temp_r0_3 = sub_08019090(temp_r0_2, D_03004FD0, D_03004FD4);
+        temp_r0_3 = sub_08019090(temp_r0_2, gFlagSetMask, gFlagHoldMask);
         if (temp_r0_3 == 0x083C51FC) {
             var_r7 = 5;
-            sub_08018F94(0x36);
+            objTryAllocSlot(0x36);
         } else if (temp_r0_3 == 0x083C5240) {
-            sub_08018F94(0x30);
+            objTryAllocSlot(0x30);
             var_r7 = 4;
         } else {
             if (temp_r0_3 == 0x083C520C) {
                 s32 *var_r0_a1;
-                sub_08018F94(0x39);
+                objTryAllocSlot(0x39);
                 var_r0_a1 = (s32 *)0x03004FC8;
                 *var_r0_a1 = -1; goto block_17;
             }
             if (temp_r0_3 == 0x083C521E) {
                 s32 *var_r0_a2;
-                sub_08018F94(0x38);
+                objTryAllocSlot(0x38);
                 var_r0_a2 = (s32 *)0x03004FC0;
                 *var_r0_a2 = -1; goto block_17;
             }
             if (temp_r0_3 == 0x083C522C) {
                 s32 *var_r0_a3;
-                sub_08018F94(0x37);
+                objTryAllocSlot(0x37);
                 var_r0_a3 = (s32 *)0x03004FC4;
 *var_r0_a3 = -1;
 block_17: ;

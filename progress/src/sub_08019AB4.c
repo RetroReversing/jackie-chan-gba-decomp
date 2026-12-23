@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08019560(void *);                       /* extern */
+M2C_UNK actorJumpStep(void *);                       /* extern */
 extern M2C_UNK sub_08019B48;
 
 void sub_08019AB4(void *arg0) {
@@ -25,7 +25,7 @@ void sub_08019AB4(void *arg0) {
     void *temp_r2;
 
     do { if (M2C_FIELD(__repair_hdr_arg0, s32 *, 0x44) != 0) {
-        sub_08019560(arg0);
+        actorJumpStep(arg0);
         return;
     } } while (0);
     temp_r2 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_0801CF30(s32);                          /* extern */
 
-extern s32 D_03000000;
+extern s32 gRelocBase;
 
 void sub_08000664(void) {
-    sub_0801CF30(D_03000000);
+    sub_0801CF30(gRelocBase);
 }

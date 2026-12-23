@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08002960(s32);                          /* extern */
-M2C_UNK sub_08003068(u8);                           /* extern */
+M2C_UNK objSetAnimTier(s32);                          /* extern */
+M2C_UNK setEaseTarget(u8);                           /* extern */
 M2C_UNK sub_0800311C(u8);                           /* extern */
 M2C_UNK updateObjZone(void *);                       /* extern */
 M2C_UNK sub_08009E9C(void *);                       /* extern */
@@ -39,7 +39,7 @@ void sub_0800C390(void *arg0) {
     *(s32 *)0x03000C20 = temp_r0;
     if (temp_r0 == 0) {
         M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-        sub_08002960(0);
+        objSetAnimTier(0);
         temp_r5 = M2C_FIELD(arg0, u8 *, 0xD9);
         if (temp_r5 == 0) {
             var_r6 = sub_0800E5B4();
@@ -65,7 +65,7 @@ do {
         }
         if (var_r6 != 0) {
             sub_08009E9C(arg0);
-            sub_08003068(M2C_FIELD(arg0, u8 *, 0x2C));
+            setEaseTarget(M2C_FIELD(arg0, u8 *, 0x2C));
             sub_0800311C(M2C_FIELD(arg0, u8 *, 0xD9));
             M2C_FIELD(arg0, s32 *, 0x5C) = (s32) M2C_FIELD(arg0, s32 *, 0x100);
             M2C_FIELD(arg0, s32 *, 0x60) = (s32) M2C_FIELD(arg0, s32 *, 0x104);

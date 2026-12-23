@@ -20,7 +20,7 @@ s32 sub_080098B0(void *, s32, s32);                 /* extern */
 s32 sub_080149D8(void *);                       /* extern */
 s32 sub_08014B34(void *, s32 *);            /* extern */
 extern s32 objPickIdleAction;
-extern s32 sub_08014AE0;
+extern s32 objFinishTimedAnim;
 
 typedef struct {
     char pad0[0x4];
@@ -84,7 +84,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_08012D80_temp_r2_3;
 
-extern u8 D_030053C0[][12];
+extern u8 gObjAnimTable[][12];
 
 extern s32 D_03003E3C[];
 
@@ -127,7 +127,7 @@ void sub_08012D80(void *arg0_in) {
         if (4 & var_r1_2) {
             (((Rec_sub_08012D80_arg0 *) arg0)->m68) = (u32) (((Rec_sub_08012D80_arg0 *) arg0)->m44);
         }
-        temp_r3 = D_030053C0[((Rec_sub_08012D80_arg0 *) arg0)->m5][0];
+        temp_r3 = gObjAnimTable[((Rec_sub_08012D80_arg0 *) arg0)->m5][0];
         temp_r3 += 4;
         temp_r2 = (((Rec_sub_08012D80_arg0 *) arg0)->m18);
         if ((((Rec_sub_08012D80_temp_r2 *) temp_r2)->m8) != temp_r3) {
@@ -178,7 +178,7 @@ block_29:
         (((Rec_sub_08012D80_arg0 *) arg0)->m4) = (((Rec_sub_08012D80_arg0 *) arg0)->m4) - 1;
         temp_r0_2 = (((Rec_sub_08012D80_arg0 *) arg0)->m4);
         if (((temp_r0_2 << 0x18) == 0) || (((((Rec_sub_08012D80_arg0 *) arg0)->m68) == 0) && ((((Rec_sub_08012D80_arg0 *) arg0)->m6C) == 0) && ((((Rec_sub_08012D80_arg0 *) arg0)->m70) == 0)) || (var_r6 != 0)) {
-            temp_r1_4 = D_030053C0[((Rec_sub_08012D80_arg0 *) arg0)->m5][0];
+            temp_r1_4 = gObjAnimTable[((Rec_sub_08012D80_arg0 *) arg0)->m5][0];
             if ((((Rec_sub_08012D80_temp_r2_2 *) temp_r2_2)->m8) != temp_r1_4) {
                 (((Rec_sub_08012D80_temp_r2_2 *) temp_r2_2)->m8) = temp_r1_4;
                 (((Rec_sub_08012D80_temp_r2_2 *) temp_r2_2)->m9) = 0;
@@ -194,7 +194,7 @@ block_29:
                     (((Rec_sub_08012D80_temp_r2_3 *) temp_r2_3)->mC) = (u8) (0xF7 & (((Rec_sub_08012D80_temp_r2_3 *) temp_r2_3)->mC));
                 }
             } } while (0);
-            (((Rec_sub_08012D80_arg0 *) arg0)->m20) = &sub_08014AE0;
+            (((Rec_sub_08012D80_arg0 *) arg0)->m20) = &objFinishTimedAnim;
             return;
         }
         goto repair_exit;

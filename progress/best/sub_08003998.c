@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_0800418C();                             /* extern */
 M2C_UNK sub_08018EB4();                             /* extern */
-M2C_UNK sub_08018F94(s32);                          /* extern */
+M2C_UNK objTryAllocSlot(s32);                          /* extern */
 
 typedef struct {
     char pad0[0x4];
@@ -141,7 +141,7 @@ s32 sub_08003998(void *arg0) {
         (((Rec_sub_08003998_temp_r0 *) temp_r0)->m8) = (u8) (((Rec_sub_08003998_temp_r1_6 *) temp_r1_6)->m5);
         (((Rec_sub_08003998_temp_r0 *) temp_r0)->mB) = 0;
         (((Rec_sub_08003998_temp_r0 *) temp_r0)->mC) = (u8) (0xF7 & (((Rec_sub_08003998_temp_r0 *) temp_r0)->mC));
-        sub_08018F94(0x32);
+        objTryAllocSlot(0x32);
     } else if (opk1_ = 1, opk1_ &= temp_r1) {
         
         do { do { (((Rec_sub_08003998_arg0 *) arg0)->m10) = (1 - (((Rec_sub_08003998_arg0 *) arg0)->m10));
@@ -166,7 +166,7 @@ s32 sub_08003998(void *arg0) {
         (((Rec_sub_08003998_temp_r1_8 *) temp_r1_8)->m9) = 0;
         (((Rec_sub_08003998_temp_r1_8 *) temp_r1_8)->mB) = 0; } while (0);
         (((Rec_sub_08003998_temp_r1_8 *) temp_r1_8)->mC) = (u8) (0xF7 & (((Rec_sub_08003998_temp_r1_8 *) temp_r1_8)->mC)); } while (0);
-        sub_08018F94(0x30);
+        objTryAllocSlot(0x30);
     }
     return 0;
 }

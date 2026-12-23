@@ -3,18 +3,18 @@ typedef struct Obj Obj;
 typedef struct Node Node;
 struct Node { u8 m0; u8 m1; u8 m2; u8 pad3[0x11]; s32 m14; s32 m18; s32 m1C; u8 m20; u8 pad21[3]; Node *m24; void (*m28)(Obj *); };
 struct Obj { u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24)(Obj *); u8 pad28[2]; u8 m2A; u8 pad2B[0x59]; u16 *m84; u8 pad88[0x70]; s32 mF8; };
-void sub_08009A10(Obj *);
+void objRunAltCallback(Obj *);
 void sub_0800CDD8(Obj *);
 void sub_0800CF84(Obj *);
 void sub_0800CFC4(Obj *);
-void sub_0800B268(Obj *);
+void actorBeginTurn(Obj *);
 void sub_0800522C(Obj *, s32, s32);
-extern u32 D_03000000;
+extern u32 gRelocBase;
 extern s32 D_03000C28;
 extern u8 D_03000C24;
 extern Node *scriptCursor;
-extern u16 D_03004FD0;
-extern u16 D_03004FD4;
+extern u16 gFlagSetMask;
+extern u16 gFlagHoldMask;
 extern u16 D_08022686;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -45,10 +45,10 @@ void sub_0800C820(Obj *o) {
             D_03000C24 = o->m18->m9;
         }
     }
-    if (D_03004FD0 & scriptCursor->m2) {
+    if (gFlagSetMask & scriptCursor->m2) {
         scriptCursor = scriptCursor->m24;
         o->m24 = sub_0800CDD8;
-        o->m20 = sub_08009A10;
+        o->m20 = objRunAltCallback;
         o->m20(o);
     } else if (a->m18->mC & 8) {
         set_anim(a->m18, scriptCursor->m1);
@@ -58,7 +58,7 @@ void sub_0800C820(Obj *o) {
             Obj *e;
             do { b = o; } while (0);
             if (o->m84)
-                e = (Obj *)resolve_entry(&o->m84, &D_03000000);
+                e = (Obj *)resolve_entry(&o->m84, &gRelocBase);
             else
                 e = 0;
             e->m2A++;
@@ -68,25 +68,25 @@ void sub_0800C820(Obj *o) {
     } else if (scriptCursor->m14 != 0) {
         u16 v;
         if (a->m18->mC & 1)
-            v = D_03004FD4 & 0x10;
+            v = gFlagHoldMask & 0x10;
         else
-            v = D_03004FD4 & 0x20;
-        if (v != 0 && (D_03004FD0 & 1)) {
-            sub_0800B268(o);
+            v = gFlagHoldMask & 0x20;
+        if (v != 0 && (gFlagSetMask & 1)) {
+            actorBeginTurn(o);
             o->m24 = sub_0800CF84;
-            o->m20 = sub_08009A10;
+            o->m20 = objRunAltCallback;
             o->m20(o);
         }
     } else if (scriptCursor->m18 != 0) {
         u16 v;
         if (a->m18->mC & 1)
-            v = D_03004FD4 & 0x10;
+            v = gFlagHoldMask & 0x10;
         else
-            v = D_03004FD4 & 0x20;
-        if (v != 0 && (D_03004FD0 & 2)) {
-            sub_0800B268(o);
+            v = gFlagHoldMask & 0x20;
+        if (v != 0 && (gFlagSetMask & 2)) {
+            actorBeginTurn(o);
             o->m24 = sub_0800CFC4;
-            o->m20 = sub_08009A10;
+            o->m20 = objRunAltCallback;
             o->m20(o);
         }
     }

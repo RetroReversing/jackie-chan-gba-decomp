@@ -22,7 +22,7 @@ s32 sub_0801E984(void *, s32, u16, M2C_UNK **, u32 *); /* extern */
 M2C_UNK sub_0801EBF8();                             /* extern */
 M2C_UNK sub_08020D3C(s32 **, s32);                  /* extern */
 s16 sub_08020D74(s32, s32);                         /* extern */
-s32 sub_08021324(s32, s32);                         /* extern */
+s32 uDivide(s32, s32);                         /* extern */
 
 extern s32 D_03005474;
 
@@ -235,7 +235,7 @@ s32 sub_0801EC54(void *arg0) {
         sp4 = temp_r3_4;
         temp_r4_4 = temp_r2_5 - 0x18;
         sp8 = temp_r4_4;
-        temp_r3_5 = sub_08021324(var_r8 * M2C_FIELD(temp_r2_2, u16 *, 2), 0x3E8) * 2;
+        temp_r3_5 = uDivide(var_r8 * M2C_FIELD(temp_r2_2, u16 *, 2), 0x3E8) * 2;
         if (temp_r4_4 < temp_r3_5) {
             return 0;
         }

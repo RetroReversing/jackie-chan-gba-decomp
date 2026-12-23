@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08003068(u8);                           /* extern */
+M2C_UNK setEaseTarget(u8);                           /* extern */
 
 void sub_08005644(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, u8 *, 0x2C) = arg1;
-    sub_08003068(M2C_FIELD(arg0, u8 *, 0x2C));
+    setEaseTarget(M2C_FIELD(arg0, u8 *, 0x2C));
 }

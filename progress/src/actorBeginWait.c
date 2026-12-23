@@ -10,8 +10,8 @@ typedef struct { u8 pad[0x5C]; u32 m5C; } Other;
 void sub_0801812C(void);
 void actorUpdateFacing(Obj *, Other *);
 void actorWaitForTimer(Obj *);
-extern u16 *D_03003E1C;
-extern u32 D_03000000;
+extern u16 *curActorPtr;
+extern u32 gRelocBase;
 extern u8 D_03003C80;
 
 static inline void set_anim(Spr *s, u8 v) {
@@ -35,7 +35,7 @@ static inline void *resolve(u16 **slot, u32 *bp) {
  * starts a new behaviour step.
  */
 void actorBeginWait(Obj *actor) {
-    Other *target = resolve(&D_03003E1C, &D_03000000);
+    Other *target = resolve(&curActorPtr, &gRelocBase);
     Obj *me = actor;
 
     actorUpdateFacing(actor, target);

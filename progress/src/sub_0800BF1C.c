@@ -4,7 +4,7 @@ extern u16 D_08022688[];
 extern s32 D_03000C18;
 extern s32 D_03000C1C;
 void sub_0800BD7C(void);
-void sub_08009A10(void);
+void objRunAltCallback(void);
 void sub_08020D3C(struct Obj *);
 
 void sub_0800BF1C(struct Obj *arg0) {
@@ -18,6 +18,6 @@ void sub_0800BF1C(struct Obj *arg0) {
     D_03000C18 = 0;
     D_03000C1C = 0;
     arg0->m24 = sub_0800BD7C;
-    arg0->m20 = sub_08009A10;
+    arg0->m20 = objRunAltCallback;
     sub_08020D3C(arg0);
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { s32 value; u8 pad_[8]; } Row_D_030053C0;
-extern Row_D_030053C0 D_030053C0[];
+extern Row_D_030053C0 gObjAnimTable[];
 
 void sub_0801272C(void *arg0) {
     s32 temp_r4;
@@ -32,7 +32,7 @@ void sub_0801272C(void *arg0) {
         if (temp_r0 != 0) {
             *(u8 *)0x03005124 = temp_r0 - 1;
         }
-        temp = (s8) (D_030053C0[M2C_FIELD(arg0, u8 *, 5)].value + 0xC);
+        temp = (s8) (gObjAnimTable[M2C_FIELD(arg0, u8 *, 5)].value + 0xC);
         temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
         M2C_FIELD(temp_r2, s8 *, 8) = temp;
         M2C_FIELD(temp_r2, s8 *, 9) = (s8) temp_r4;

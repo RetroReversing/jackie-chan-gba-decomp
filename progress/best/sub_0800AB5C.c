@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 extern M2C_UNK sub_0800A800;
 
-extern s8 D_03000000;
+extern s8 gRelocBase;
 
 void sub_0800AB5C(void *arg0) {
     s32 lit0_;
@@ -36,7 +36,7 @@ void sub_0800AB5C(void *arg0) {
     if (temp_r1 != NULL) {
         var_r2 = temp_r1;
         if (var_r2 != NULL) {
-            var_r2 = *var_r2 + D_03000000;
+            var_r2 = *var_r2 + gRelocBase;
         }
     } else {
         var_r2 = NULL;
