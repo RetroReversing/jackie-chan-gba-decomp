@@ -1954,14 +1954,6 @@
   "score_after": 1000
  },
  {
-  "function": "sub_0800DC94",
-  "text": "Profile probe: this saved C scores 1580 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796347259.081528,
-  "score_before": 1985,
-  "score_after": 1580
- },
- {
   "function": "sub_0801D88C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1385 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 1645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -8052,5 +8044,13 @@
   "created_at": 1798015194.920639,
   "score_before": 805,
   "score_after": 805
+ },
+ {
+  "function": "sub_0800DC94",
+  "text": "Profile probe: this saved C scores 1580 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796347259.081528,
+  "score_before": 1985,
+  "score_after": 1580
  }
 ]
