@@ -6287,5 +6287,23 @@
   "score_before": 570,
   "score_after": 350,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:cf44a3e3cd65628b3b6d69196bdb1621d77dbff23b2f701822a6c37406318fce"
+ },
+ {
+  "function": "sub_080203D8",
+  "text": "Saved best 40 is register-only: the target loads vib->speed into r0 and adds into r1 (phase + speed); ours loads it into r3. Spellings of the phase update tried: locals for speed/phase, +=, operand order, table access forms.",
+  "by": "manual-d0223434c6da4bd7",
+  "created_at": 1797196408.119579,
+  "score_before": 1065,
+  "score_after": 40,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:9efdbeed0dbebca1d8e8d8ede3d933d5a289d3df0d3faeda24717d179374c59b"
+ },
+ {
+  "function": "sub_080203D8",
+  "text": "Register-only at 40; see note",
+  "by": "manual-d0223434c6da4bd7",
+  "created_at": 1797196408.411649,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:9efdbeed0dbebca1d8e8d8ede3d933d5a289d3df0d3faeda24717d179374c59b"
  }
 ]
