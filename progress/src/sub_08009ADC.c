@@ -16,6 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
+extern struct __at_D_03003E30_C D_03003E30;
+
 s32 sub_08009ADC(void *arg0) {
     s32 var_r3;
     s32 temp_r0;
@@ -24,8 +27,7 @@ s32 sub_08009ADC(void *arg0) {
 
     do {
     var_r3 = 0;
-    temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-    temp_r0 = M2C_FIELD(*(s32 *)(0x03003E3C + (M2C_FIELD(temp_r2, u8 *, 0x23) * 4)), u16 *, 0x16);
+    temp_r0 = M2C_FIELD(D_03003E30.table[M2C_FIELD((temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x18)), u8 *, 0x23)], u16 *, 0x16);
     temp_r1 = M2C_FIELD(temp_r2, u16 *, 0xE);
     } while (0);
     if (((s32) temp_r1 < (s32) temp_r0) || ((s32) temp_r1 > (s32) (temp_r0 + 0xF0))) {
