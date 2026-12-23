@@ -3234,15 +3234,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f5d653286df26923562b995a92a00aecbf71dd1f19bf915c095335e11142850"
  },
  {
-  "function": "sub_0800CF18",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder), score 905 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383595.595267,
-  "score_before": 1410,
-  "score_after": 905,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e6a9a2c53162049f116059e05711a33fd8788570235573ae5236788bfb3f61a7"
- },
- {
   "function": "sub_08019450",
   "text": "Screening sweep: submitted a repair-family candidate (constant_operand_local), score 905 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8044,5 +8035,22 @@
   "score_before": 2465,
   "score_after": 720,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d59c1f4b25f510256785195114f26595517b7abd74bf9888340dca9742406d2"
+ },
+ {
+  "function": "sub_0800CF18",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder), score 905 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383595.595267,
+  "score_before": 1410,
+  "score_after": 905,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e6a9a2c53162049f116059e05711a33fd8788570235573ae5236788bfb3f61a7"
+ },
+ {
+  "function": "sub_0800CF18",
+  "text": "Saved best 805 declares D_03000000 as s8 (wrong: it is a 32-bit base). Typed handle-resolve rewrites (static inline, fenced base, ternary) all drop the inner cmp r1,#0/beq of the resolve; no matched function in this game keeps that shape (16 open share it, cf. learnings gba-handle-resolve-beq-to-b-unsolved). Best faithful typed form 965, prove_chain on it 845.",
+  "by": "manual-a717e555ab5349be",
+  "created_at": 1798015194.920639,
+  "score_before": 805,
+  "score_after": 805
  }
 ]
