@@ -6233,15 +6233,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0bb99aa8103e8d528d84c621f38a8795e468fd3e03e874b72712c4428b132075"
  },
  {
-  "function": "sub_08015A74",
-  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
-  "by": "manual-76f690a4f2104472",
-  "created_at": 1797191024.915343,
-  "score_before": 2305,
-  "score_after": 1605,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bbaf82af10e7533a09c5b1f618e41729cda46f4b7ffeb97b5478662ae0d9d909"
- },
- {
   "function": "sub_08016690",
   "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
   "by": "manual-76f690a4f2104472",
@@ -8715,5 +8706,14 @@
   "score_before": 830,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
+ },
+ {
+  "function": "sub_08015A74",
+  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
+  "by": "manual-76f690a4f2104472",
+  "created_at": 1797191024.915343,
+  "score_before": 2305,
+  "score_after": 1605,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bbaf82af10e7533a09c5b1f618e41729cda46f4b7ffeb97b5478662ae0d9d909"
  }
 ]
