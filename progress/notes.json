@@ -468,15 +468,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f8b2e26aa167006d3957128900812408b5d779946a66c9f5b093b2eab377630a"
  },
  {
-  "function": "sub_080120F0",
-  "text": "Profile probe: this saved C scores 2850 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 4600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338709.7578309,
-  "score_before": 4600,
-  "score_after": 2850,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
- },
- {
   "function": "actorJumpStep",
   "text": "Profile probe: this saved C scores 950 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1275 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4334,15 +4325,6 @@
   "score_before": 3060,
   "score_after": 2575,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1881e5a84b93b5254d9b3e64177ea20b84e30c14310ade1d5b2880f8d3f45a87"
- },
- {
-  "function": "sub_080120F0",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2605 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383638.714015,
-  "score_before": 3365,
-  "score_after": 2605,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
  },
  {
   "function": "sub_0800D3BC",
@@ -8785,24 +8767,6 @@
   "score_after": 10
  },
  {
-  "function": "sub_080120F0",
-  "text": "jc-ea: 215 (was 1755); body is exact with an inline resolve of *curActorPtr + gRelocBase, u8 flag bitfields b3 (if/else), b4, b0, b1, and `Obj *self = arg0;` for the m68..m6C writes. Only the resolve differs: target h in r1, base in r0 and a copy `adds r0, r1` after the join. Tried ~5000 resolve forms (inline/macro/ternary/nested/do-while/agbcc): the copy never appears.",
-  "by": "manual-e67353445f054746",
-  "created_at": 1798039291.291884,
-  "score_before": 230,
-  "score_after": 215,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
- },
- {
-  "function": "sub_080120F0",
-  "text": "jc-ea: stalled on one register copy; see note.",
-  "by": "manual-e67353445f054746",
-  "created_at": 1798039291.643971,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
- },
- {
   "function": "sub_08006A64",
   "text": "jc-dy (claim passed to another agent): saved best 100, registers only. Saved best before 1030 was also unfaithful on the first arm (the x-minimum left unset). Gains in order: lo and right loaded per arm; one variable for the flags copy and the x minimum (lo = temp = p[1]; arm 2 tests lo & 2), which gives score 160 pure registers; s32 pos/temp; do{}while(0) fences round the pos reads (r3). Left: target left in r1 (same variable as flags), x minimum r2, top r6, right r5, constant 2 in r0.",
   "by": "manual-1cbcd1edd30948d6",
@@ -8826,5 +8790,41 @@
   "created_at": 1798039760.6800041,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "sub_080120F0",
+  "text": "Profile probe: this saved C scores 2850 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 4600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338709.7578309,
+  "score_before": 4600,
+  "score_after": 2850,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
+ },
+ {
+  "function": "sub_080120F0",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2605 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383638.714015,
+  "score_before": 3365,
+  "score_after": 2605,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
+ },
+ {
+  "function": "sub_080120F0",
+  "text": "jc-ea: 215 (was 1755); body is exact with an inline resolve of *curActorPtr + gRelocBase, u8 flag bitfields b3 (if/else), b4, b0, b1, and `Obj *self = arg0;` for the m68..m6C writes. Only the resolve differs: target h in r1, base in r0 and a copy `adds r0, r1` after the join. Tried ~5000 resolve forms (inline/macro/ternary/nested/do-while/agbcc): the copy never appears.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798039291.291884,
+  "score_before": 230,
+  "score_after": 215,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
+ },
+ {
+  "function": "sub_080120F0",
+  "text": "jc-ea: stalled on one register copy; see note.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798039291.643971,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
  }
 ]
