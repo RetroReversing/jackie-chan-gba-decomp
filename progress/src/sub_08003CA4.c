@@ -16,6 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct { s32 b0:1; s32 b1:7; } BitsX;
 typedef struct {
     u8 m0;
     u8 m1;
@@ -33,17 +34,18 @@ typedef struct {
 } Rec_sub_08003CA4_temp_r2_2;
 
 struct FixedRec_03003E30 { u8 pad0[0x5]; s8 m5; s16 m6; u8 pad8[0x1]; s8 m9; s16 mA; };
+extern u16 D_03004BB0;
+
 void sub_08003CA4(u8 *arg0, s32 arg1) {
   s32 sp0;
   s32 var_r6;
   u8 *var_r1;
-  u8 temp_r2;
-  u8 temp_r2_3;
   void *temp_r2_2;
-  void *temp_r3;
+  void *temp_r3_1;
+    void *temp_r3_gc;
   void *temp_r4;
   var_r6 = 0;
-  if (var_r6 < *(u16 *)0x03004BB0)
+  if (var_r6 < D_03004BB0)
   {
     sp0 = arg1 & 8;
     do
@@ -52,16 +54,16 @@ void sub_08003CA4(u8 *arg0, s32 arg1) {
       *((u8 *) (arg0) + var_r6 * 1) = 0;
       if (((((Rec_sub_08003CA4_temp_r4 *) temp_r4)->m14) != 0x96) || (sp0 != 0))
       {
-        temp_r3 = (((Rec_sub_08003CA4_temp_r4 *) temp_r4)->m18);
-        if (temp_r3 != NULL)
+        temp_r3_1 = (((Rec_sub_08003CA4_temp_r4 *) temp_r4)->m18);
+        if (temp_r3_1 != NULL)
         {
-          (void)&temp_r2;
-          temp_r2 = (((Rec_sub_08003CA4_temp_r3 *) temp_r3)->mC);
-          if (!(0x10 & temp_r2))
+            temp_r3_gc = temp_r3_1;
+          if (!(0x10 & ((((Rec_sub_08003CA4_temp_r3 *) temp_r3_gc)->mC))))
           {
-            if ((arg1 & 1) || ((arg1 & 2) && ((((Rec_sub_08003CA4_temp_r4 *) temp_r4)->m1) == 0)))
-            {
-              (((Rec_sub_08003CA4_temp_r3 *) temp_r3)->mC) = (u8) (temp_r2 | 0x10);
+            if ((arg1 & 1)) {
+              (((Rec_sub_08003CA4_temp_r3 *) temp_r3_gc)->mC) = (u8) (((((Rec_sub_08003CA4_temp_r3 *) temp_r3_gc)->mC)) | 0x10);
+            } else if (((arg1 & 2) && ((((Rec_sub_08003CA4_temp_r4 *) temp_r4)->m1) == 0))) {
+              (((Rec_sub_08003CA4_temp_r3 *) temp_r3_gc)->mC) = (u8) (((((Rec_sub_08003CA4_temp_r3 *) temp_r3_gc)->mC)) | 0x10);
             }
           }
           else
@@ -81,10 +83,9 @@ void sub_08003CA4(u8 *arg0, s32 arg1) {
         {
           *((u8 *) (arg0) + var_r6 * 1) |= 4;
         } } while (0);
-        temp_r2_3 = (((Rec_sub_08003CA4_temp_r4 *) temp_r4)->m0);
-        if ((temp_r2_3 << 0x1F) == 0)
+        if (!((BitsX *) temp_r4)->b0)
         {
-          (((Rec_sub_08003CA4_temp_r4 *) temp_r4)->m0) = (u8) (1 | temp_r2_3);
+          ((BitsX *) temp_r4)->b0 = 1;
         }
         else
         {
@@ -93,7 +94,7 @@ void sub_08003CA4(u8 *arg0, s32 arg1) {
       }
       var_r6 += 1;
     }
-    while (var_r6 < (s32) *(u16 *)0x03004BB0);
+    while (var_r6 < (s32) D_03004BB0);
   }
   if (8 & arg1)
   {
@@ -103,4 +104,5 @@ void sub_08003CA4(u8 *arg0, s32 arg1) {
     (((struct FixedRec_03003E30 *)0x03003E30)->m9) = 0;
   }
 }
+
 

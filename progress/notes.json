@@ -5730,15 +5730,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
  },
  {
-  "function": "sub_08003CA4",
-  "text": "Submitted a fixed_address_record_view child (work-RAM accesses as record members at the base the target loads); not hand-worked further.",
-  "by": "manual-9e7e8e3f96214ace",
-  "created_at": 1796501912.1055841,
-  "score_before": 2492,
-  "score_after": 1037,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5e350a2db7a00bc9243b443d1c314bf27543d6c45d3dbd0d99a51252032c5ede"
- },
- {
   "function": "sub_0801BA28",
   "text": "Submitted a fixed_address_record_view child (work-RAM accesses as record members at the base the target loads); not hand-worked further.",
   "by": "manual-9e7e8e3f96214ace",
@@ -8028,5 +8019,14 @@
   "score_before": 1945,
   "score_after": 850,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:47c3bd2fd18c05b8707f21bb03a83c58e3ff1156fd4006c329d9e2dbe9d7a77a"
+ },
+ {
+  "function": "sub_08003CA4",
+  "text": "Submitted a fixed_address_record_view child (work-RAM accesses as record members at the base the target loads); not hand-worked further.",
+  "by": "manual-9e7e8e3f96214ace",
+  "created_at": 1796501912.1055841,
+  "score_before": 2492,
+  "score_after": 1037,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5e350a2db7a00bc9243b443d1c314bf27543d6c45d3dbd0d99a51252032c5ede"
  }
 ]
