@@ -4078,15 +4078,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
  },
  {
-  "function": "sub_080026BC",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2400 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383635.012291,
-  "score_before": 4400,
-  "score_after": 2400,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ee9620fd879086862041e2b6dc01cced571477b884ab55a321e167e5daeb1249"
- },
- {
   "function": "sub_080028D0",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2450 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8850,5 +8841,23 @@
   "created_at": 1797989293.029987,
   "score_before": 3205,
   "score_after": 1725
+ },
+ {
+  "function": "sub_080026BC",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2400 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383635.012291,
+  "score_before": 4400,
+  "score_after": 2400,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ee9620fd879086862041e2b6dc01cced571477b884ab55a321e167e5daeb1249"
+ },
+ {
+  "function": "sub_080026BC",
+  "text": "4400->510 (saved best). Left: a copy adds r6,r0 after the ldrb of the command byte, and the second resolve (target ldr r2,[r2]; ldrh r4,[r4]; adds r4,r4,r2). What worked: cmd s32 reused to hold 0x03000A98 (do{}while(0) around the assignment) so the address is loaded before the bl; one mask variable = 0xEF with the last clear as mask &= *p; setState-like block with flag=1, size=flag<<8; constant-address reads *(s32*)0x03003E8C etc.",
+  "by": "manual-81fc920b072d4580",
+  "created_at": 1798052108.730089,
+  "score_before": 775,
+  "score_after": 510,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ee9620fd879086862041e2b6dc01cced571477b884ab55a321e167e5daeb1249"
  }
 ]
