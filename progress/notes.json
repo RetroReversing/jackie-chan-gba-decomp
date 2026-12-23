@@ -2221,14 +2221,6 @@
   "score_after": 2440
  },
  {
-  "function": "sub_0800FBD0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3365 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 3845 under its own settings (the saved C: 3120); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796347563.964779,
-  "score_before": 3120,
-  "score_after": 3365
- },
- {
   "function": "sub_080129CC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6735 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 9990 under its own settings (the saved C: 5370); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5165,15 +5157,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:703700e2f903c9113bf07a5d9d3b9dc126d8145c8245e184257c1a79b5708056"
  },
  {
-  "function": "sub_0800FBD0",
-  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:2145,code_label_address:2090 from 2740; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495308.824429,
-  "score_before": 3345,
-  "score_after": 2090,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:191bb716fda27b270cf01555f6e4b2574edeeda3b1f2acc5325f9bbaf578d47d"
- },
- {
   "function": "actorStartPairedAnim",
   "text": "Library sweep (decomp-repair main): constant_operand_local:2365,ram_address_symbol_inline:2165 from 2455; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -5511,15 +5494,6 @@
   "score_before": 6540,
   "score_after": 5745,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3a3a7300c1acf51e4d5e654fa5142f51cd800dd6ea9d084d45e58e99c3650861"
- },
- {
-  "function": "sub_0800FBD0",
-  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
-  "by": "manual-76f690a4f2104472",
-  "created_at": 1797190992.196508,
-  "score_before": 2090,
-  "score_after": 1765,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:191bb716fda27b270cf01555f6e4b2574edeeda3b1f2acc5325f9bbaf578d47d"
  },
  {
   "function": "sub_0801134C",
@@ -6235,15 +6209,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:482a5e3003e985c5f6463d929c4e3c330ea94a30c90687d96087dcd57368a167"
  },
  {
-  "function": "sub_0800FBD0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3365 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 3845 under its own settings (the saved C: 1765); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284735.343447,
-  "score_before": 1765,
-  "score_after": 3365,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:191bb716fda27b270cf01555f6e4b2574edeeda3b1f2acc5325f9bbaf578d47d"
- },
- {
   "function": "sub_080129CC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6735 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 9990 under its own settings (the saved C: 4380); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6817,15 +6782,6 @@
   "created_at": 1797987872.3391669,
   "score_before": 230,
   "score_after": 30
- },
- {
-  "function": "sub_0800FBD0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3365 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 3845 under its own settings (the saved C: 1590); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797987875.365064,
-  "score_before": 1590,
-  "score_after": 3365,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:191bb716fda27b270cf01555f6e4b2574edeeda3b1f2acc5325f9bbaf578d47d"
  },
  {
   "function": "sub_08001CD0",
@@ -8876,5 +8832,49 @@
   "score_before": 4815,
   "score_after": 3050,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e0474f9c1ea5838c72f969877a28cfd58da994255830ff85a4ee303af6f8ecfb"
+ },
+ {
+  "function": "sub_0800FBD0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3365 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 3845 under its own settings (the saved C: 3120); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796347563.964779,
+  "score_before": 3120,
+  "score_after": 3365
+ },
+ {
+  "function": "sub_0800FBD0",
+  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:2145,code_label_address:2090 from 2740; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495308.824429,
+  "score_before": 3345,
+  "score_after": 2090,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:191bb716fda27b270cf01555f6e4b2574edeeda3b1f2acc5325f9bbaf578d47d"
+ },
+ {
+  "function": "sub_0800FBD0",
+  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
+  "by": "manual-76f690a4f2104472",
+  "created_at": 1797190992.196508,
+  "score_before": 2090,
+  "score_after": 1765,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:191bb716fda27b270cf01555f6e4b2574edeeda3b1f2acc5325f9bbaf578d47d"
+ },
+ {
+  "function": "sub_0800FBD0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3365 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 3845 under its own settings (the saved C: 1765); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284735.343447,
+  "score_before": 1765,
+  "score_after": 3365,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:191bb716fda27b270cf01555f6e4b2574edeeda3b1f2acc5325f9bbaf578d47d"
+ },
+ {
+  "function": "sub_0800FBD0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3365 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 3845 under its own settings (the saved C: 1590); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797987875.365064,
+  "score_before": 1590,
+  "score_after": 3365,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:191bb716fda27b270cf01555f6e4b2574edeeda3b1f2acc5325f9bbaf578d47d"
  }
 ]
