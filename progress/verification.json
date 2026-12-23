@@ -48440,6 +48440,78 @@
    "vram": 134219776,
    "unit": "rom",
    "mode": "rom"
+  },
+  "sub_08000E44": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "805a6c224db490650371cda132d57e5c7e4e5c707e8b4a1b1b6ce4adad64f246",
+   "recorded_at": 1798060427.034147,
+   "attempt_id": 17179881040,
+   "source_sha256": "e3e421c30795775faac91afcede2131fa3b0d54ab9acacef8475de49d5588cfb",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "999d33f29d3a55b6aa796bb4e1793554248620b34a3c4e47cf3a2c8b262cfc34",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 134221380,
+   "unit": "rom",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -49240,7 +49312,8 @@
   "e702440eca05ac4c8912442544482c0085cdd43122e5a7f31db37aaa39934429": "struct EEPROMConfig { u32 size; u16 count; u16 waitcnt; u8 width; };\nextern struct EEPROMConfig *D_03005470;\nextern void dma3Copy16(const void *src, void *dest, u16 count);\n\nu16 sub_0801E4C4(u16 address, u16 *data) {\n    u16 buffer[0x44];\n    u16 *ptr;\n    u8 i, j;\n    u16 value;\n\n    if (address >= D_03005470->count)\n        return 0x80FF;\n    { u8 w = D_03005470->width; ptr = (u16 *)(w * 2 + (u32)buffer) + 1; }\n    for (i = 0; i < D_03005470->width; i++) {\n        *ptr-- = address;\n        address >>= 1;\n    }\n    *ptr-- = 1;\n    *ptr = 1;\n    dma3Copy16(buffer, (u16 *)0x0D000000, D_03005470->width + 3);\n    dma3Copy16((u16 *)0x0D000000, buffer, 0x44);\n    ptr = buffer + 4;\n    data += 3;\n    for (i = 0; i < 4; i++) {\n        value = 0;\n        for (j = 0; j < 16; j++) {\n            value <<= 1;\n            value |= (*ptr++) & 1;\n        }\n        *data-- = value;\n    }\n    return 0;\n}\n",
   "6b6155fce91e3b269991642b5b8700b323ca9b7fcdbc3eaac8ba07d0c61a2785": "struct EEPROMConfig { u32 size; u16 count; u16 waitcnt; u8 width; };\nextern struct EEPROMConfig *D_03005470;\nextern void dma3Copy16(const void *src, void *dest, u16 count);\nextern void linkQueueWrite(u16 *packet);\nextern void linkQueueFinish(void);\n\nu16 sub_0801E57C(u16 address, u16 *data) {\n    u16 buffer[0x52];\n    u16 *ptr;\n    u8 i, j;\n    u16 value;\n    u16 result;\n\n    if (address >= D_03005470->count)\n        return 0x80FF;\n    { u8 w = D_03005470->width; ptr = (u16 *)(w * 2 + (u32)buffer) + 0x42; }\n    *ptr-- = 0;\n    for (i = 0; i < 4; i++) {\n        value = *data++;\n        for (j = 0; j < 16; j++) {\n            *ptr-- = value;\n            value >>= 1;\n        }\n    }\n    for (i = 0; i < D_03005470->width; i++) {\n        *ptr-- = address;\n        address >>= 1;\n    }\n    *ptr-- = 0;\n    *ptr = 1;\n    dma3Copy16(buffer, (u16 *)0x0D000000, D_03005470->width + 0x43);\n    linkQueueWrite((u16 *)0x083C0798);\n    result = 0;\n    { extern u8 D_0300385C;\n    while (!(*(volatile u16 *)0x0D000000 & 1)) {\n        if (D_0300385C) {\n            if (!(u8)(*(volatile u16 *)0x0D000000 & 1))\n                result = 0xC001;\n            break;\n        }\n    } }\n    linkQueueFinish();\n    return result;\n}\n",
   "42eb2abef4038659ff9de86cfbf09d3f2ed70d9a059535227a64450b4f5745b3": "typedef struct Sprite {\n    u8 pad0[0x15];\n    u8 b15;\n    u8 pad16[0xD];\n    u8 b23;\n} Sprite;\ntypedef struct Obj {\n    u8 flags;\n    u8 pad1;\n    u8 b2;\n    u8 pad3[5];\n    u16 slot;\n    u8 padA[6];\n    s32 handle;\n    u8 pad14[4];\n    Sprite *sprite;\n} Obj;\ntypedef struct Spawn {\n    u8 pad0[0xC];\n    u8 type;\n    u8 arg;\n} Spawn;\ntypedef struct TypeInfo {\n    s32 w0;\n    void (*draw)(Obj *);\n    s32 classId;\n} TypeInfo;\ntypedef struct ClassInfo {\n    u16 size;\n    u16 pad2;\n    void (*init)(Obj *, u8);\n    u8 pad8[8];\n    void (*setup)(Obj *, Spawn *);\n    u8 pad14[8];\n} ClassInfo;\n\nextern Obj *sub_080005F8(s32);\nextern s32 sub_080006DC(Obj *);\n\nextern TypeInfo D_083C46B8[];\n#define gTypeInfo D_083C46B8\nextern Obj *D_03004BC0[];\nextern u16 D_03004BB0;\nextern ClassInfo D_080229A8[];\n#define gClassInfo D_080229A8\n#define gObjects ((Obj **)0x03004BC0)\n#define gObjectCount (*(u16 *)0x03004BB0)\n\n#define dmaFill16(value, dst, count) \\\n{ \\\n    vu16 tmp = (value); \\\n    vu32 *dma = (vu32 *)0x040000D4; \\\n    dma[0] = (u32)&tmp; \\\n    dma[1] = (u32)(dst); \\\n    dma[2] = 0x81000000 | (count); \\\n    dma[2]; \\\n}\n\ns32 createObjRecord(Spawn *spawn) {\n    u8 type = spawn->type;\n    TypeInfo *info = &gTypeInfo[type];\n    s32 classId = gTypeInfo[type].classId;\n    Obj *obj = sub_080005F8(classId);\n\n    D_03004BC0[gObjectCount] = obj;\n    dmaFill16(0, obj, gClassInfo[classId].size >> 1);\n    obj->slot = gObjectCount;\n    gObjectCount = obj->slot + 1;\n    obj->handle = sub_080006DC(obj);\n    obj->flags |= 0x10;\n    obj->b2 = *(u8 *)0x08022A97;\n    gClassInfo[classId].init(obj, type);\n    if (gClassInfo[classId].setup)\n        gClassInfo[classId].setup(obj, spawn);\n    if (info->draw)\n        info->draw(obj);\n    { u8 v = spawn->arg; Sprite *p = obj->sprite; p->b15 = v; p->b23 = v; }\n    return obj->handle;\n}\n",
-  "1f0148a5815d7b7a09fe0ac8c2e57ca31e3e2e6629152d8f18007fabab5b1bc2": "void sub_08000AA8(s32, s32, s32);\nvoid clampPosToBounds(s32 *, s32 *);\nextern u16 D_03004FD4;\nextern u16 D_03004FD0;\nextern s32 D_03000A24;\nextern s32 D_03000A28;\n\nvoid sub_08000800(void) {\n    s32 step = 0x100;\n\n    if (D_03004FD4 & 1)\n        step <<= 2;\n    if (D_03004FD4 & 0x20)\n        D_03000A24 -= step;\n    else if (D_03004FD4 & 0x10)\n        D_03000A24 += step;\n    if (D_03004FD4 & 0x40)\n        D_03000A28 -= step;\n    else if (D_03004FD4 & 0x80)\n        D_03000A28 += step;\n    clampPosToBounds(&D_03000A24, &D_03000A28);\n    sub_08000AA8(D_03000A24, D_03000A28, 4);\n    D_03004FD0 = 0;\n    D_03004FD4 = 0;\n}\n"
+  "1f0148a5815d7b7a09fe0ac8c2e57ca31e3e2e6629152d8f18007fabab5b1bc2": "void sub_08000AA8(s32, s32, s32);\nvoid clampPosToBounds(s32 *, s32 *);\nextern u16 D_03004FD4;\nextern u16 D_03004FD0;\nextern s32 D_03000A24;\nextern s32 D_03000A28;\n\nvoid sub_08000800(void) {\n    s32 step = 0x100;\n\n    if (D_03004FD4 & 1)\n        step <<= 2;\n    if (D_03004FD4 & 0x20)\n        D_03000A24 -= step;\n    else if (D_03004FD4 & 0x10)\n        D_03000A24 += step;\n    if (D_03004FD4 & 0x40)\n        D_03000A28 -= step;\n    else if (D_03004FD4 & 0x80)\n        D_03000A28 += step;\n    clampPosToBounds(&D_03000A24, &D_03000A28);\n    sub_08000AA8(D_03000A24, D_03000A28, 4);\n    D_03004FD0 = 0;\n    D_03004FD4 = 0;\n}\n",
+  "e3e421c30795775faac91afcede2131fa3b0d54ab9acacef8475de49d5588cfb": "typedef struct { u8 bits; u8 len; u8 extra; u8 data[0x20]; } Packed;\n\ns32 sub_08000E44(Packed *src)\n{\n    u8 buf[0x20];\n    u8 total;\n    u8 i;\n    s32 hash;\n    s32 check;\n    s32 mask;\n    s32 result;\n\n    total = src->len + src->extra;\n    for (i = 0; i < total - 1; i++) {\n        u8 x = src->data[i] ^ src->data[total - 1];\n        buf[i] = x;\n    }\n    buf[total - 1] = src->data[total - 1];\n    mask = (1 << (src->extra * src->bits)) - 1;\n    hash = 0;\n    for (i = 0; i < src->len; i++) {\n        hash += (hash << 4) + (hash << 8) + (hash << 12);\n        hash = (buf[i] + hash) & mask;\n    }\n    check = 0;\n    for (i = src->extra - 1; i != 0xFF; i--)\n        check = (check << src->bits) | buf[src->len + i];\n    check += 0xAE76490F;\n    check &= mask;\n    result = 0;\n    if (hash == check)\n        result = -1;\n    return result;\n}\n"
  },
  "headers": {
   "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
