@@ -2539,15 +2539,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1b90920fece455d07108b3585c2ec6eeb6401c3799c2d4afcd9dcc1aa03b5858"
  },
  {
-  "function": "sub_08010630",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363665.135535,
-  "score_before": 2430,
-  "score_after": 1860,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
- },
- {
   "function": "sub_0800F2B0",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -3408,15 +3399,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1b90920fece455d07108b3585c2ec6eeb6401c3799c2d4afcd9dcc1aa03b5858"
  },
  {
-  "function": "sub_08010630",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1450 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383622.636822,
-  "score_before": 1860,
-  "score_after": 1450,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
- },
- {
   "function": "sub_0800AB5C",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1470 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4141,15 +4123,6 @@
   "score_before": 905,
   "score_after": 785,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:597f3de99aa3fbd754e5da7fb1c82a25f268416c3cf37e9e4e48995a151df6f3"
- },
- {
-  "function": "sub_08010630",
-  "text": "Library sweep (decomprepair 0.6.716): constant_store_local 990 -> 970; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796478396.5907269,
-  "score_before": 1450,
-  "score_after": 970,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
  },
  {
   "function": "sub_080074BC",
@@ -8084,5 +8057,32 @@
   "created_at": 1798021424.1238458,
   "score_before": 280,
   "score_after": 40
+ },
+ {
+  "function": "sub_08010630",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363665.135535,
+  "score_before": 2430,
+  "score_after": 1860,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
+ },
+ {
+  "function": "sub_08010630",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1450 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383622.636822,
+  "score_before": 1860,
+  "score_after": 1450,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
+ },
+ {
+  "function": "sub_08010630",
+  "text": "Library sweep (decomprepair 0.6.716): constant_store_local 990 -> 970; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796478396.5907269,
+  "score_before": 1450,
+  "score_after": 970,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
  }
 ]
