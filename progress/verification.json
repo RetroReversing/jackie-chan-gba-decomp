@@ -45989,6 +45989,78 @@
    "vram": 134286272,
    "unit": "rom",
    "mode": "rom"
+  },
+  "blendSlotStep": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "6a445f61271a58fed3a8f50b1dd916d4a84d8e9f78dda57ee7877bc72c63b45e",
+   "recorded_at": 1798046949.62974,
+   "attempt_id": 17179880946,
+   "source_sha256": "b35a0768312417fef967c7d7702b856e5e8fac6debb2639ec41499e740e36d5b",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "8fcf2480c8fab9be33387f545edd31962c7797bc0bf48cb9017a71d0b71b3b5b",
+   "relocations_sha256": "d5a1a1d758c85eaddbe35341f240a80c913957f97fff10a0b28e17375fc56f96",
+   "vram": 134228584,
+   "unit": "rom",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -46755,7 +46827,8 @@
   "211faeb8d942066bf2c6369400a1698e640760d8b43943ca2cba3f051d418432": "typedef struct { u8 pad[4]; u8 timer; u8 pad5[0x1B]; void (*m20)(void *); u8 pad24[4];\n    u8 f28; u8 pad29[0x1B]; s32 m44; s32 m48; u8 pad4C[0xC]; s32 m58; u8 pad5C[0xC]; s32 m68; s32 m6C; s32 m70; } Obj;\nvoid objEnterPausedState(Obj *, void (*)(void));\nvoid actorSetupWanderDefaults(Obj *);\ns32 sub_080098B0(Obj *, s32, s32);\nvoid actorSetFacingFromTarget(Obj *);\nvoid actorChooseNextAction(void);\nvoid objStartWander(void *);\n\nvoid sub_08015FEC(Obj *arg) {\n    Obj *o = arg;\n    s32 flags;\n    s32 r;\n\n    if ((arg->m58 & 0x404) && (s32)(arg->f28 << 28) < 0) {\n        arg->m68 = 0;\n    } else if (o->m58 & 0x202) {\n        u32 v = (u32)(o->f28 << 28) >> 31;\n        if (v == 0)\n            o->m68 = v;\n    }\n    r = o->m58;\n    flags = r;\n    {\n        u32 v;\n        if ((flags & 0x808) && (s32)(o->f28 << 26) < 0) {\n            v = 0;\n            goto store;\n        }\n        if (flags & 0x1010) {\n            v = (u32)(o->f28 << 26) >> 31;\n            if (v == 0) {\n            store:\n                o->m70 = v;\n            }\n        }\n    }\n    if (--arg->timer == 0 || (o->m68 == 0 && o->m6C == 0 && o->m70 == 0)) {\n        objEnterPausedState(arg, actorChooseNextAction);\n    } else if (!(o->m58 & 1)) {\n        actorSetupWanderDefaults(arg);\n    } else {\n        r = sub_080098B0(o, 0x32, 5);\n        if (r) {\n            if (r & 1)\n                o->m70 = o->m48;\n            if (r & 4)\n                o->m68 = o->m44;\n        } else {\n            actorSetFacingFromTarget(arg);\n            arg->m20 = objStartWander;\n        }\n    }\n}\n",
   "7623e6bfb98bf1c47786d670a8d331d9a3ee877c3ce5f33a345371a1c35e92f9": "typedef struct { u8 pad0[4]; u8 flags4; u8 pad5[0x7B]; s32 m80; } Other;\ntypedef struct {\n    u8 flags0; u8 pad1[0x1F]; s32 state; u8 pad24[5]; u8 flags29; u8 pad2A[0x5A]; u16 *handle;\n} Obj;\nextern u32 gRelocBase;\nextern u8 gLinkedStateCountdown;\n\nstatic inline u32 resolve_entry(u16 *h, u32 *anchor) {\n    u32 p;\n    u32 base;\n    p = (u32)h;\n    do { base = *anchor; } while (0);\n    if (p) { p = *(u16 *)p; if (p & 0x10000) base = 0; p += base; }\n    return p;\n}\n\nvoid sub_08011A68(Obj *obj) {\n    u16 **slot = &obj->handle;\n    u16 *h = *slot;\n    Other *o = (Other *)resolve_entry(h, &gRelocBase);\n    u8 f;\n    s32 zero;\n    if (h) {\n        o->flags4 |= 2;\n        o->m80 = 0;\n        *slot = 0;\n        obj->flags29 |= 8;\n    }\n    gLinkedStateCountdown = 0;\n    zero = 0;\n    f = 4;\n    f |= obj->flags0;\n    obj->state = zero;\n    f |= 8;\n    obj->flags0 = f;\n}\n",
   "149947b107099c8424c0cdde882788fef94bbebec1cf3479d66747f907c737d7": "u32 sub_08003964(void);\nu32 sub_0800397C(u32, u32);\nstatic inline u32 RandN(u32 n) { return sub_0800397C(sub_08003964(), n); }\nvoid sub_080116FC(void);\ntypedef struct { u8 pad0[0x20]; void (*state)(void); u8 pad24[4]; union { u8 f28; struct { u8 b0:1; u8 mid:6; u8 b7:1; } bit; } f; u8 pad29[0x18]; u32 x; u32 y; } Obj;\ntypedef struct { u16 a, b, c, d; } Range;\nextern Range D_030053A8;\nstatic inline u32 RandRange(u32 a, u32 b) {\n    if (a < b) return RandN(b - a) + a;\n    if (b < a) return RandN(a - b) + b;\n    return a;\n}\nvoid sub_08010B24(Obj *o) {\n    u32 x, y;\n    o->f.bit.b7 = 1;\n    o->f.bit.b0 = 0;\n    x = RandRange(D_030053A8.a, D_030053A8.b);\n    y = RandRange(D_030053A8.c, D_030053A8.d);\n    o->x = x;\n    o->y = y;\n    o->state = sub_080116FC;\n}\n",
-  "e8d4d52afb99be243b99c471f9547bd2131dfb30c788c42de57498694b740978": "typedef struct { u16 a; u16 b; u16 c; u16 d; } Range4;\ntypedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 padA; u8 mB; u8 mC; } Sub;\ntypedef struct { u8 pad0[0x18]; Sub *m18; u8 pad1C[4]; void *m20; u8 pad24[0x20]; s32 m44; s32 m48; u8 pad4C[0x38]; u16 *m84; } Obj;\ns32 randNext();\ns32 randModulo(s32, s32);\nextern u8 actorLinkedAnimGate[];\nextern u32 D_03000000;\n\nstatic inline s32 rand_between(u16 a, u16 b)\n{\n    if (a < b) {\n        s32 d = b - a;\n        return randModulo(randNext(), d) + a;\n    } else if (b < a) {\n        s32 d = a - b;\n        return randModulo(randNext(), d) + b;\n    } else\n        return a;\n}\n\nstatic inline void set_anim(Sub *p, u8 id)\n{\n    if (p->m8 != id) {\n        p->m8 = id;\n        p->m9 = 0;\n        p->mB = 0;\n        p->mC &= 0xF7;\n    }\n}\n\nvoid actorWanderPickTick(Obj *actor)\n{\n    Obj *self = actor;\n    u16 **slot = &self->m84;\n    u32 *anchor = &D_03000000;\n    u32 o, base;\n    Obj *partner; Sub *sp;\n    o = (u32)*slot;\n    base = *anchor;\n    if (o != 0) {\n        o = *(u16 *)o;\n        if (o & 0x10000) o = 0;\n        o += base;\n    }\n    partner = (Obj *)o;\n    sp = actor->m18; set_anim(sp, 0xE);\n    if (*slot)\n        { sp = partner->m18; set_anim(sp, 5); };\n    if (actor->m44 == 0) {\n        s32 x, y; u32 hi;\n        o = ((Range4 *)0x030053A8)->a; hi = ((Range4 *)0x030053A8)->b;\n        if (o < hi) { s32 d = hi - o; x = randModulo(randNext(), d) + o; }\n        else if (hi < o) { s32 d = o - hi; x = randModulo(randNext(), d) + hi; }\n        else { x = o; }\n        o = ((Range4 *)0x030053A8)->c; hi = ((Range4 *)0x030053A8)->d;\n        if (o < hi) { s32 d = hi - o; y = randModulo(randNext(), d) + o; }\n        else if (hi < o) { s32 d = o - hi; y = randModulo(randNext(), d) + hi; }\n        else { y = o; }\n        self->m44 = x;\n        self->m48 = y;\n        self->m20 = actorLinkedAnimGate;\n    } else {\n        actor->m44--;\n    }\n}\n"
+  "e8d4d52afb99be243b99c471f9547bd2131dfb30c788c42de57498694b740978": "typedef struct { u16 a; u16 b; u16 c; u16 d; } Range4;\ntypedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 padA; u8 mB; u8 mC; } Sub;\ntypedef struct { u8 pad0[0x18]; Sub *m18; u8 pad1C[4]; void *m20; u8 pad24[0x20]; s32 m44; s32 m48; u8 pad4C[0x38]; u16 *m84; } Obj;\ns32 randNext();\ns32 randModulo(s32, s32);\nextern u8 actorLinkedAnimGate[];\nextern u32 D_03000000;\n\nstatic inline s32 rand_between(u16 a, u16 b)\n{\n    if (a < b) {\n        s32 d = b - a;\n        return randModulo(randNext(), d) + a;\n    } else if (b < a) {\n        s32 d = a - b;\n        return randModulo(randNext(), d) + b;\n    } else\n        return a;\n}\n\nstatic inline void set_anim(Sub *p, u8 id)\n{\n    if (p->m8 != id) {\n        p->m8 = id;\n        p->m9 = 0;\n        p->mB = 0;\n        p->mC &= 0xF7;\n    }\n}\n\nvoid actorWanderPickTick(Obj *actor)\n{\n    Obj *self = actor;\n    u16 **slot = &self->m84;\n    u32 *anchor = &D_03000000;\n    u32 o, base;\n    Obj *partner; Sub *sp;\n    o = (u32)*slot;\n    base = *anchor;\n    if (o != 0) {\n        o = *(u16 *)o;\n        if (o & 0x10000) o = 0;\n        o += base;\n    }\n    partner = (Obj *)o;\n    sp = actor->m18; set_anim(sp, 0xE);\n    if (*slot)\n        { sp = partner->m18; set_anim(sp, 5); };\n    if (actor->m44 == 0) {\n        s32 x, y; u32 hi;\n        o = ((Range4 *)0x030053A8)->a; hi = ((Range4 *)0x030053A8)->b;\n        if (o < hi) { s32 d = hi - o; x = randModulo(randNext(), d) + o; }\n        else if (hi < o) { s32 d = o - hi; x = randModulo(randNext(), d) + hi; }\n        else { x = o; }\n        o = ((Range4 *)0x030053A8)->c; hi = ((Range4 *)0x030053A8)->d;\n        if (o < hi) { s32 d = hi - o; y = randModulo(randNext(), d) + o; }\n        else if (hi < o) { s32 d = o - hi; y = randModulo(randNext(), d) + hi; }\n        else { y = o; }\n        self->m44 = x;\n        self->m48 = y;\n        self->m20 = actorLinkedAnimGate;\n    } else {\n        actor->m44--;\n    }\n}\n",
+  "b35a0768312417fef967c7d7702b856e5e8fac6debb2639ec41499e740e36d5b": "typedef struct {\n    u8 pad0[0xC];\n    u8 flags;\n} Sprite;\ntypedef struct {\n    u8 pad0[0x18];\n    Sprite *sprite;\n    u8 pad1C[4];\n    void *state;\n} Obj;\ntypedef struct {\n    u16 *link;\n    s16 step;\n    u8 pad6[2];\n    u16 level;\n    u8 padA[2];\n    void *state;\n} Slot;\nextern u32 gRelocBase;\n\nstatic inline void *resolve(u16 **slot, u32 *anchor) {\n    u16 *entry = *slot;\n    u32 base;\n    do { base = *anchor; } while (0);\n    if (entry)\n        entry = (u16 *)((u32)*entry + base);\n    return entry;\n}\n\nstatic inline u16 *resolve_entry(u16 **slot, u32 *anchor) {\n    u16 *entry;\n    u32 base;\n    entry = *slot;\n    do { base = *anchor; } while (0);\n    if ((u16)(u32)entry & 0x10000) entry = 0;\n    if (entry) { entry = (u16 *)(u32)*entry; if ((u16)(u32)entry & 0x10000) entry = 0; entry = (u16 *)((u32)entry + base); }\n    return entry;\n}\n\ns32 blendSlotStep(Slot *s) {\n    u32 *anchor = &gRelocBase;\n    Obj *obj = (Obj *)s->link;\n    u32 base = *anchor;\n    s32 done;\n    u16 amount;\n    if (obj) {\n        obj = (Obj *)(u32)*(u16 *)obj;\n        if ((u16)(u32)obj & 0x10000) obj = 0;\n        obj = (Obj *)((u32)obj + base);\n    }\n\n    do { done = 0; } while (0);\n    if (s->step > 0) {\n        amount = (u16)s->step;\n        if (s->level != 0x1000) {\n            s->level = amount + s->level;\n            if (s->level > 0x1000)\n                s->level = 0x1000;\n        } else\n            do { do { do { done = -1; } while (0); } while (0); } while (0);\n    } else {\n        amount = (u16)-s->step;\n        if (s->level == 0)\n            do { do { do { done = -1; } while (0); } while (0); } while (0);\n        else if (s->level > amount)\n            { amount = s->level - amount;\n            s->level = amount; }\n        else\n            s->level = done;\n    }\n    *(volatile u16 *)0x04000052 = (s->level >> 8) | 0x900;\n    if (done) {\n        *(volatile u16 *)0x04000052 = 0x908;\n        obj->sprite->flags &= 0xBF;\n        obj->state = s->state;\n        s->link = 0;\n        return -1;\n    }\n    return 0;\n}\n"
  },
  "headers": {
   "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
