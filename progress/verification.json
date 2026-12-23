@@ -50477,6 +50477,78 @@
    "vram": 134231924,
    "unit": "rom",
    "mode": "rom"
+  },
+  "sub_08003DA4": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "534ab35b9c4d04eab137e14ae8328a26033af5b653f4775e0a1d6f33eb20a11e",
+   "recorded_at": 1798022695.660224,
+   "attempt_id": 17179879920,
+   "source_sha256": "e0f3d37e5a82a97e9b1c43ec0f5877a518373f4d1b86b7c570ecd4a35f305a56",
+   "header_sha256": "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a"
+   },
+   "target_sha256": "96fdee6d82a4864d9fd6f79932baabc459d97a9144c08ef936a65942a31f6069",
+   "relocations_sha256": "bcbe22df28b9d0d85a61c454dd054b80d7d89912f0dba1ca41915ea2ecd9eaa9",
+   "vram": 134233508,
+   "unit": "rom",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -51180,7 +51252,8 @@
   "9964f92d11caf2a85e1a798e680a5028b983d1c9d22d0e929103b379192b5fa6": "typedef struct { char pad0[0x24]; u8 m24; u8 m25; u8 pad26[0x26]; s32 m4C; } Obj;\ntypedef struct { char pad0[0xC]; s32 base; } Hdr;\ntypedef struct { Hdr *hdr; s32 pad4; Obj **objs; s32 padC; s32 pad10; u32 count; } Bank;\ntypedef struct { char pad0[8]; Bank **banks[2]; s32 cur; } G;\nextern G *D_03005474;\n\nstatic inline Bank *CurBank(void) { return *D_03005474->banks[D_03005474->cur]; }\nstatic inline Obj *GetObj(s32 i) { Bank *b = CurBank(); return b->objs[b->hdr->base + i]; }\n\ns32 sub_0801F4E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {\n    s32 found = -1;\n    s32 best = arg2;\n    s32 none = found;\n    u32 i;\n\n    if (arg1 == -1) {\n        for (i = 0; i < CurBank()->count; i++) {\n            if (GetObj(i)->m4C <= best) {\n                found = i;\n                best = GetObj(i)->m4C;\n            }\n        }\n    } else {\n        found = arg1;\n        if (found >= CurBank()->count) {\n            found = none;\n        }\n        if (found != none) {\n            if (arg2 < GetObj(found)->m4C) {\n                found = none;\n            }\n        }\n    }\n    if (found != 0x0FFFFFFF) {\n        GetObj(found)->m24 = arg3 == -1 ? 8 : (arg3 >> 5) + 2;\n        GetObj(found)->m25 = arg0;\n        GetObj(found)->m4C = arg2;\n    }\n    return found;\n}\n",
   "bee4bc8a46351e7f7348e6a7defddecef071e3e9ad490c125c4ef2f0b34befbb": "extern u8 D_03003E80;\nextern u32 D_03003E00;\nextern s32 D_03004AD0;\nextern s32 D_03003E60;\nvoid sub_08018F84(s32);\nvoid sub_08018ED0(u32);\n\nvoid sub_080018EC(void) {\n    switch (D_03003E80) {\n    case 2:\n        D_03003E00 = 0x08375B04;\n        break;\n    case 3:\n        D_03003E00 = 0x08375B04;\n        break;\n    case 4:\n        D_03003E00 = 0x083763F0;\n        break;\n    case 5:\n        D_03003E00 = 0x08376A48;\n        break;\n    case 6:\n        D_03003E00 = 0x08376A48;\n        break;\n    case 8:\n        D_03003E00 = 0x08375B04;\n        break;\n    case 9:\n        D_03003E00 = 0x083763F0;\n        break;\n    case 10:\n        D_03003E00 = 0x083763F0;\n        break;\n    case 11:\n        D_03003E00 = 0x08376A48;\n        break;\n    case 14:\n        D_03003E00 = 0x08375B04;\n        break;\n    case 15:\n        D_03003E00 = 0x083778F8;\n        break;\n    case 0:\n    case 1:\n    default:\n        D_03003E00 = 0x08375324;\n        break;\n    }\n    if (D_03004AD0 != 0) {\n        D_03003E00 = 0x083778F8;\n    }\n    if (D_03003E60 != 0) {\n        sub_08018F84(0xFF);\n        sub_08018ED0(D_03003E00);\n    }\n}\n",
   "900fc68624ab9e149f40ecda0a27652902c3ab59c6e424a18553fe774c1d3555": "struct Anim {\n    u8 pad0[8];\n    u8 m8;\n    u8 m9;\n    u8 padA;\n    u8 mB;\n    u8 mC;\n};\nstruct AnimBits {\n    u8 pad0[0xC];\n    u8 b0:1;\n};\nstruct Obj {\n    u8 pad0[0x18];\n    struct Anim *anim;\n    u8 pad1C[4];\n    void (*m20)(struct Obj *);\n    void (*m24)(struct Obj *);\n    u8 pad28[0x34];\n    u32 x;\n    u32 y;\n    u32 z;\n};\nstruct Bits { u8 a0:3; u8 a3:1; };\nstruct Rec {\n    u8 pad[0x28];\n    u8 a0:3;\n    u8 a3:1;\n};\nextern u32 D_03000000;\nstatic inline void *res(u16 **s, u32 *a) { u32 e; u32 base = *a; e = (u32)*s; if (e) { e = *(u16 *)e; if (e & 0x10000) base = 0; e += base; } return (void *)e; }\n\nu16 *sub_0800950C(s32, u16, u16, u16);\nextern void sub_08009A10(struct Obj *);\nextern void sub_080118FC(struct Obj *);\n\nstatic inline void *resolve(void *p) {\n    u32 base;\n\n    base = D_03000000;\n    if (p != 0) {\n        p = (void *)(base + *(u16 *)p);\n    }\n    return p;\n}\n\nstatic inline void SetAnim(struct Anim *a, u8 v) {\n    a->m8 = v;\n    a->m9 = 0;\n    a->mB = 0;\n    a->mC &= 0xF7;\n}\nvoid sub_08010630(struct Obj *obj) {\n    u16 x;\n    struct Anim *a;\n    u32 q;\n    struct Bits *p;\n    u32 bit;\n\n    struct Obj *o = obj;\n    if (obj->anim->mC & 1) {\n        x = (obj->x >> 8) - 0x16;\n    } else {\n        x = (obj->x >> 8) + 0x16;\n    }\n{ u16 *t = sub_0800950C(0x57, x, (o->y >> 8) + 0x2E, o->z >> 8); q = (u32)res(&t, &D_03000000); }\nbit = obj->anim->mC & 1;do { do { do { do { do { do { p = (struct Bits *)(q + 0x28); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);p->a3 = bit;\n    a = obj->anim;\n    SetAnim(a, 0x16);\n    obj->m24 = sub_080118FC;\n    obj->m20 = sub_08009A10;\n    obj->m20(obj);\n}\n",
-  "366b57e01867a87cfe7f21f87e5dbb11b174bde7986362ded40f0d173f244091": "typedef struct {\n    u8 b0;\n    u8 b1;\n    u8 pad2[0x12];\n    void *f14;\n    void *f18;\n    u8 pad1C[0x20];\n} S;\ntypedef struct {\n    u16 id;\n    u16 value;\n} Entry;\nextern u8 D_03003E18[];\nextern u8 D_080223CC[];\nextern S D_03004AE0;\nextern u8 D_03004B20[];\nextern u8 D_03000B30;\n#define D_03000B32 (*(u16 *)0x03000B32)\nextern s32 D_03003E60;\nextern u8 D_03003E80;\nextern s32 D_03004AD0;\nextern s32 D_03004FC0;\nextern Entry D_080223C0[];\n\nvoid sub_080047FC(void);\nvoid sub_08003928(void);\nvoid sub_08001E68(void);\ns32 sub_08018E50(void);\nvoid sub_0801B518(void *);\nvoid sub_0801C9E8(S *);\nvoid sub_0801BB0C(s32, void *, S *, s32);\nvoid sub_080035BC(void *);\nvoid sub_08009B34(void);\nvoid sub_080044DC(void);\nvoid sub_08004584(void);\nu16 sub_08008CE0(void);\ns32 sub_080045F8(void);\ns32 sub_080035D4(void);\ns32 sub_0800DD68(void);\ns32 sub_0800E528(void);\ns32 sub_080015C4(void *, s32);\ns32 sub_0801A024(void);\ns32 sub_0801A320(void);\nvoid *sub_0801C9C6(u16);\n\nvoid sub_08003774(void) {\n    u8 i;\n    u8 saved;\n    void *entry;\n\n    sub_080047FC();\n    for (i = 0; i < 3; i++) {\n        D_03003E18[i] = 0;\n    }\n    sub_08003928();\n    sub_08001E68();\n    if (sub_08018E50() == 0) {\n        sub_0801B518(D_080223CC);\n        for (;;) {\n        }\n    }\n    D_03004AE0.b0 = 0x10;\n    D_03004AE0.b1 = 0x10;\n    D_03004AE0.f14 = (void *)0x05000000;\n    D_03004AE0.f18 = (void *)0x05000200;\n    sub_0801C9E8(&D_03004AE0);\n    sub_0801BB0C(0x1C, D_03004B20, &D_03004AE0, 0);\n    sub_080035BC(D_03004B20);\n    sub_08009B34();\n    D_03000B30 = 0;\n    D_03000B32 = 3;\n    D_03003E60 = -1;\n    for (;;) {\n        sub_080044DC();\n        switch (D_03000B32) {\n        case 4:\n            D_03003E80 = 0;\n            D_03000B32 = sub_08008CE0();\n            break;\n        case 1:\n            D_03004AD0 = 0;\n            D_03000B32 = sub_080045F8();\n            break;\n        case 3:\n            D_03000B32 = sub_080035D4();\n            break;\n        case 5:\n            D_03000B32 = sub_0800DD68();\n            break;\n        case 6:\n            D_03000B32 = sub_0800E528();\n            break;\n        case 2:\n            D_03000B32 = sub_080015C4(0, 0);\n            break;\n        case 9:\n            saved = D_03003E80;\n            entry = sub_0801C9C6(D_080223C0[D_03000B30].id);\n            D_03003E80 = D_080223C0[D_03000B30].value;\n            sub_080015C4(entry, 0);\n            D_03003E80 = saved;\n            D_03000B32 = 1;\n            D_03000B30++;\n            if (D_03000B30 > 2) {\n                D_03000B30 = 0;\n            }\n            break;\n        case 7:\n            saved = D_03003E80;\n            D_03004FC0 = -1;\n            D_03003E80 = 0xE;\n            D_03000B32 = sub_080015C4(0, 0);\n            D_03004FC0 = 0;\n            D_03003E80 = saved;\n            break;\n        case 8:\n            D_03000B32 = sub_0801A024();\n            break;\n        case 10:\n            D_03000B32 = sub_0801A320();\n            break;\n        }\n        sub_08004584();\n    }\n}\n"
+  "366b57e01867a87cfe7f21f87e5dbb11b174bde7986362ded40f0d173f244091": "typedef struct {\n    u8 b0;\n    u8 b1;\n    u8 pad2[0x12];\n    void *f14;\n    void *f18;\n    u8 pad1C[0x20];\n} S;\ntypedef struct {\n    u16 id;\n    u16 value;\n} Entry;\nextern u8 D_03003E18[];\nextern u8 D_080223CC[];\nextern S D_03004AE0;\nextern u8 D_03004B20[];\nextern u8 D_03000B30;\n#define D_03000B32 (*(u16 *)0x03000B32)\nextern s32 D_03003E60;\nextern u8 D_03003E80;\nextern s32 D_03004AD0;\nextern s32 D_03004FC0;\nextern Entry D_080223C0[];\n\nvoid sub_080047FC(void);\nvoid sub_08003928(void);\nvoid sub_08001E68(void);\ns32 sub_08018E50(void);\nvoid sub_0801B518(void *);\nvoid sub_0801C9E8(S *);\nvoid sub_0801BB0C(s32, void *, S *, s32);\nvoid sub_080035BC(void *);\nvoid sub_08009B34(void);\nvoid sub_080044DC(void);\nvoid sub_08004584(void);\nu16 sub_08008CE0(void);\ns32 sub_080045F8(void);\ns32 sub_080035D4(void);\ns32 sub_0800DD68(void);\ns32 sub_0800E528(void);\ns32 sub_080015C4(void *, s32);\ns32 sub_0801A024(void);\ns32 sub_0801A320(void);\nvoid *sub_0801C9C6(u16);\n\nvoid sub_08003774(void) {\n    u8 i;\n    u8 saved;\n    void *entry;\n\n    sub_080047FC();\n    for (i = 0; i < 3; i++) {\n        D_03003E18[i] = 0;\n    }\n    sub_08003928();\n    sub_08001E68();\n    if (sub_08018E50() == 0) {\n        sub_0801B518(D_080223CC);\n        for (;;) {\n        }\n    }\n    D_03004AE0.b0 = 0x10;\n    D_03004AE0.b1 = 0x10;\n    D_03004AE0.f14 = (void *)0x05000000;\n    D_03004AE0.f18 = (void *)0x05000200;\n    sub_0801C9E8(&D_03004AE0);\n    sub_0801BB0C(0x1C, D_03004B20, &D_03004AE0, 0);\n    sub_080035BC(D_03004B20);\n    sub_08009B34();\n    D_03000B30 = 0;\n    D_03000B32 = 3;\n    D_03003E60 = -1;\n    for (;;) {\n        sub_080044DC();\n        switch (D_03000B32) {\n        case 4:\n            D_03003E80 = 0;\n            D_03000B32 = sub_08008CE0();\n            break;\n        case 1:\n            D_03004AD0 = 0;\n            D_03000B32 = sub_080045F8();\n            break;\n        case 3:\n            D_03000B32 = sub_080035D4();\n            break;\n        case 5:\n            D_03000B32 = sub_0800DD68();\n            break;\n        case 6:\n            D_03000B32 = sub_0800E528();\n            break;\n        case 2:\n            D_03000B32 = sub_080015C4(0, 0);\n            break;\n        case 9:\n            saved = D_03003E80;\n            entry = sub_0801C9C6(D_080223C0[D_03000B30].id);\n            D_03003E80 = D_080223C0[D_03000B30].value;\n            sub_080015C4(entry, 0);\n            D_03003E80 = saved;\n            D_03000B32 = 1;\n            D_03000B30++;\n            if (D_03000B30 > 2) {\n                D_03000B30 = 0;\n            }\n            break;\n        case 7:\n            saved = D_03003E80;\n            D_03004FC0 = -1;\n            D_03003E80 = 0xE;\n            D_03000B32 = sub_080015C4(0, 0);\n            D_03004FC0 = 0;\n            D_03003E80 = saved;\n            break;\n        case 8:\n            D_03000B32 = sub_0801A024();\n            break;\n        case 10:\n            D_03000B32 = sub_0801A320();\n            break;\n        }\n        sub_08004584();\n    }\n}\n",
+  "e0f3d37e5a82a97e9b1c43ec0f5877a518373f4d1b86b7c570ecd4a35f305a56": "typedef struct { u8 pad0[0xC]; u8 flags; } SubA;\ntypedef struct { u8 pad0[0x10]; u8 flags; } SubB;\ntypedef struct { s32 b0:1; u8 pad[0x14]; SubA *m18; } ObjX;\ntypedef struct { u8 b0:1; u8 pad1[0x17]; void *m18; } Obj;\nextern u16 D_03004BB0;\nextern Obj *D_03004BC0[];\n\nvoid sub_08003DA4(u8 *arg0) {\n    s32 i;\n\n    for (i = 0; i < D_03004BB0; i++) {\n        Obj *obj = D_03004BC0[i];\n        if (!(arg0[i] & 1)) {\n            u8 *p = obj->m18;\n            if (p != 0)\n                p[0xC] &= 0xEF;\n        }\n        if (!(arg0[i] & 2))\n            obj->b0 = 0;\n        if (!(arg0[i] & 4)) {\n            u8 *p = obj->m18;\n            if (p != 0)\n                p[0x10] &= 0xFD;\n        }\n    }\n}\n"
  },
  "headers": {
   "7b4e9cdfd86828834c9dc8afc557fcdf91ad0ae864e07caa9e9175c168a36d9a": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
