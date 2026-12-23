@@ -1971,14 +1971,6 @@
   "score_after": 1455
  },
  {
-  "function": "sub_080057F8",
-  "text": "Profile probe: this saved C scores 785 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-17179869351",
-  "created_at": 1796346994.2731268,
-  "score_before": 1030,
-  "score_after": 785
- },
- {
   "function": "sub_0800B0E0",
   "text": "Profile probe: this saved C scores 2185 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-17179869524",
@@ -6323,5 +6315,22 @@
   "score_before": 1050,
   "score_after": 700,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a0253bc24bebaf44341469f12de0ea4fd45ee820dc5a6c226ff5ceb2b68f2f64"
+ },
+ {
+  "function": "sub_080057F8",
+  "text": "Profile probe: this saved C scores 785 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796346994.2731268,
+  "score_before": 1030,
+  "score_after": 785
+ },
+ {
+  "function": "sub_080057F8",
+  "text": "Repair-family sweep saved an improvement (score 380); no hand work done.",
+  "by": "manual-3788e3ae76eb4390",
+  "created_at": 1797194344.429777,
+  "score_before": 1040,
+  "score_after": 380,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:061b44dffe11afd28c8ea82a3691aab9f88967993b9034e1ed7aacf853bc1c6c"
  }
 ]
