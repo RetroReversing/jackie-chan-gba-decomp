@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798039350.54753,
- "revision": 4635,
+ "saved_at": 1798039355.017407,
+ "revision": 4636,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -494,7 +494,8 @@
    "flags": [
     "-mthumb-interwork",
     "-O2"
-   ]
+   ],
+   "timeout": 20
   },
   "108936:134326664": {
    "function": "actorCheckHoldFlag",
@@ -1779,7 +1780,8 @@
   "local_source_17179870303": "common_local_source_17179870303.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h"
+  "local_source_17179870341": "common_local_source_17179870341.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_08000258": {
