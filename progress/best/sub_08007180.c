@@ -19,6 +19,21 @@ extern f32 m2c_fbits;
 s32 sub_08007D98(u16 *, s32, M2C_UNK);              /* extern */
 s32 sub_08007E1C(u16 *, s32, M2C_UNK);              /* extern */
 
+extern s32 D_03000000;
+
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) entry = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
+
 u16 *sub_08007180(void *arg0, s32 arg1, M2C_UNK arg2) {
     s32 sp0;
     u32 sp4;                                        /* compiler-managed */
@@ -32,30 +47,31 @@ u16 *sub_08007180(void *arg0, s32 arg1, M2C_UNK arg2) {
 
     do {
     sp4 = 0;
-    sp0 = arg1;
+    
     var_r7 = 0;
     temp2 = (u32) M2C_FIELD(arg0, u32 *, 0x430);
     temp = temp2;
     } while (0);
     if (sp4 < temp) {
         temp_r8 = *(u16 **)0x08022640;
-        do {
+        loop_1: { do {
             temp_r6 = arg0 + 0x28 + (var_r7 * 4);
             temp_r1 = *temp_r6;
             if (temp_r1 != temp_r8) {
-                var_r4 = temp_r1;
-                if (var_r4 != NULL) {
-                    var_r4 = (void *)(*var_r4); var_r4 = (void *)((char *)var_r4 + (s32)(*(s32 *)0x03000000));
+                do
+                {
+                  var_r4 = resolve_entry((u16 **)&temp_r1, (u32 *)&D_03000000);
                 }
-                if (sub_08007D98(var_r4, sp0, arg2) != 0) {
+                while (0);
+                if (sub_08007D98(var_r4, arg1, arg2) != 0) {
                     sp4 = var_r4;
-                } else if (sub_08007E1C(var_r4, sp0, arg2) != 0) {
+                } else if (sub_08007E1C(var_r4, arg1, arg2) != 0) {
                     *var_r4 = (u8) (4 | *var_r4);
                     *temp_r6 = temp_r8;
                 }
             }
             var_r7 += 1;
-        } while (var_r7 < (u32) M2C_FIELD(arg0, u32 *, 0x430));
+        } while (0); } if (var_r7 < (u32) M2C_FIELD(arg0, u32 *, 0x430)) goto loop_1;
     }
     return sp4;
 }

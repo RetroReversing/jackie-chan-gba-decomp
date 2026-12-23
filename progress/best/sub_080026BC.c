@@ -62,6 +62,8 @@ extern s32 D_03003E78;
 extern s32 D_03003E8C;
 
 void sub_080026BC(void) {
+    s32 lit0_;
+    s32 lit1_;
     s32 temp_r3;
     s32 var_r0;
     u16 *var_r0_2;
@@ -100,8 +102,10 @@ void sub_080026BC(void) {
                 (((Rec_sub_080026BC_temp_r1_3 *) temp_r1_3)->mB) = (s8) temp_r3;
                 (((Rec_sub_080026BC_temp_r1_3 *) temp_r1_3)->mC) = (u8) (0xF7 & (((Rec_sub_080026BC_temp_r1_3 *) temp_r1_3)->mC));
                 (((Rec_sub_080026BC_var_r4 *) var_r4)->m24) = &sub_080032A0;
+                lit0_ = 0xC2;
+                lit1_ = 1;
                 (((Rec_sub_080026BC_var_r4 *) var_r4)->m3) = 0xC2;
-                (((Rec_sub_080026BC_var_r4 *) var_r4)->m4) = 1;
+                (((Rec_sub_080026BC_var_r4 *) var_r4)->m4) = lit1_;
                 D_03000A98 = sub_0801CE9C(0x100);
                 sub_08003CA4(D_03000A98, 2);
                 (((Rec_sub_080026BC_var_r4 *) var_r4)->m0) = (u8) (-2 & (((Rec_sub_080026BC_var_r4 *) var_r4)->m0));

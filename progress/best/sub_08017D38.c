@@ -20,17 +20,19 @@ s32 sub_0801BDEC(s32, s32);                         /* extern */
 extern M2C_UNK sub_08017D20;
 
 void sub_08017D38(void *arg0) {
+    u32 lit_3004B20;
     s32 temp_r0;
     s32 var_r0;
 
     if (((temp_r0 = M2C_FIELD(arg0, s32 *, 0x14)) == 0x17) || (temp_r0 != 0x18)) {
       s32 var_r0_1;
         var_r0_1 = 0x30;
-      M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(var_r0_1, 0x03004B20);
+      lit_3004B20 = 0x3004B20;
+      M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(var_r0_1, lit_3004B20);
     } else {
       s32 var_r0_2;
         var_r0_2 = 0x68;
-      M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(var_r0_2, 0x03004B20);
+      M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(var_r0_2, lit_3004B20);
     }
     
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08017D20;

@@ -40,14 +40,14 @@ void sub_080008A4(void) {
         sp0 = (M2C_FIELD(temp_r3, u16 *, 0xE) << 8); temp_r2 = sp0 | M2C_FIELD(temp_r3, u8 *, 0xD);
         sp4 = ((M2C_FIELD(temp_r3, u16 *, 0x12) << 8) | M2C_FIELD(temp_r3, u8 *, 0x11)) + 0xFFFF8800;
         sp0 = temp_r2;
-        sp0 = temp_r2 + 0xFFFF8800;
-        sub_08000C28(&sp0, &sp4);
-        sub_08000AA8(sp0, sp4, 3);
+        temp_r2 += 0xFFFF8800;
+        sub_08000C28(&temp_r2, &sp4);
+        sub_08000AA8(temp_r2, sp4, 3);
         var_r1 = *(u16 **)0x03005040;
         if (var_r1 != NULL) {
             var_r1 = *var_r1 + *(s32 *)0x03000000;
         }
-        if (sub_08007180(var_r1, sp0, sp4) != 0) {
+        if (sub_08007180(var_r1, temp_r2, sp4) != 0) {
             sub_08007CAC();
         }
     }

@@ -21,6 +21,7 @@ void *sub_0801C2F8(s32, void *);                    /* extern */
 s32 sub_0801C9C6();                              /* extern */
 
 void sub_080068F0(void *arg0) {
+    void *arg0_2 = arg0;
     s32 temp_r5;
     u8 *var_r0;
     u8 *var_r1;
@@ -38,24 +39,35 @@ void sub_080068F0(void *arg0) {
     {
         var_r1 = temp_r0 + 0xC;
         var_r2 = 0;
-loop_4:
-        var_r0 = var_r1;
-        if (*var_r1 != 0)
+        for (;;)
         {
-            var_r2 += 1;
-            var_r1 += 5;
-            if ((u32) var_r2 >= (u32) temp_r3)
+            if (*var_r1 == 0)
             {
-                var_r0 = NULL;
+              var_r0 = var_r1;
             }
             else
             {
-                goto loop_4;
+                var_r2 += 1;
+                var_r1 += 5;
+                if ((u32) var_r2 >= (u32) temp_r3)
+                {
+                    var_r0 = NULL;
+                }
+                else
+                {
+                    continue;
+                }
             }
+            break;
         }
     }
     temp_r5 = (*(s32 *)((s8 *)arg0 + 0x60)) + (((*(u8 *)((s8 *)var_r0 + 4)) - 1) << 8);
-    if (sub_080058F4(sub_0801C9C6(*(u16 *)0x03003E64), (*(s32 *)((s8 *)arg0 + 0x5C)), (*(s32 *)((s8 *)arg0 + 0x60)), (*(s32 *)((s8 *)arg0 + 0x64)), temp_r5) == 0) {
+    if (sub_080058F4(sub_0801C9C6(*(u16 *)0x03003E64), (*(s32 *)((s8 *)arg0_2 + 0x5C)), (*(s32 *)((s8 *)arg0 + 0x60)), (*(s32 *)((s8 *)arg0 + 0x64)), temp_r5) != 0)
+    {
+        (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x18)) + 0x15)) = (*(u8 *)0x03004BB8 + 1);
+    }
+    else
+    {
 if ((*(u16 *)0x03003DF4 != 0) && (sub_080058F4(sub_0801C9C6(), (*(s32 *)((s8 *)arg0 + 0x5C)), (*(s32 *)((s8 *)arg0 + 0x60)), (*(s32 *)((s8 *)arg0 + 0x64)), temp_r5) != 0))
     {
         (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x18)) + 0x15)) = (*(u8 *)0x03004BB8);
@@ -68,7 +80,5 @@ if ((*(u16 *)0x03003DF4 != 0) && (sub_080058F4(sub_0801C9C6(), (*(s32 *)((s8 *)a
     {
         (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x18)) + 0x15)) = (*(u8 *)0x03004BB8 - 1);
     }
-} else {
-        (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x18)) + 0x15)) = (*(u8 *)0x03004BB8 + 1);
-    }
+}
 }

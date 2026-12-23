@@ -103,7 +103,10 @@ typedef struct {
     u8 mC;
 } Rec_sub_0800A800_temp_r2_3;
 
-void sub_0800A800(void *arg0) {
+void sub_0800A800(void *arg0_in) {
+    s32 lit0_;
+  u32 lit_3004FD4;
+  void * arg0;
     u8 *sp0;
     u8 *sp0_entry;
     s32 temp_r1;
@@ -124,12 +127,11 @@ void sub_0800A800(void *arg0) {
     u32 temp_r0_2;
     u32 temp_r0_3;
     u32 temp_r1_3;
-    u32 var_r0_3;
     u32 var_r0_4;
     u8 temp_r1_10;
     u8 temp_r1_9;
     s32 temp_r3 ;
-    u8 temp_r3_2;
+    s32 temp_r3_2 ;
     u8 temp_r4;
     u8 var_r0_6;
     u8 var_r0_7;
@@ -138,21 +140,24 @@ void sub_0800A800(void *arg0) {
     void *temp_r1_6;
     void *temp_r1_7;
     void *temp_r1_8;
-    void *temp_r2_3;
+    
 
-    var_r1 = (((Rec_sub_0800A800_arg0 *) arg0)->m84);
+    arg0 = arg0_in;
+  var_r1 = (((Rec_sub_0800A800_arg0 *) arg0_in)->m84);
     if (var_r1 != NULL) {
         if (var_r1 != NULL) {
             var_r1 = *var_r1 + *(s32 *)0x03000000;
         }
         var_r9 = var_r1;
+        (((Rec_sub_0800A800_arg0 *) arg0)->m30) = (u16) ((((Rec_sub_0800A800_arg0 *) arg0)->m30) + 1);
     } else {
         var_r9 = NULL;
+        (((Rec_sub_0800A800_arg0 *) arg0)->m30) = (u16) ((((Rec_sub_0800A800_arg0 *) arg0)->m30) + 1);
     }
-    (((Rec_sub_0800A800_arg0 *) arg0)->m30) = (u16) ((((Rec_sub_0800A800_arg0 *) arg0)->m30) + 1);
     sp0_entry = arg0 + 0xD8;
     if (((s32) ((((Rec_sub_0800A800_arg0 *) arg0)->mD8) << 0x1C) < 0) && ((s32) (((Rec_sub_0800A800_arg0 *) arg0)->m60) < 0)) {
-        var_r4 = *(u16 **)0x03003E1C;
+        void *temp_r0_4_a1;
+        temp_r0_4 = *(u16 **)0x03003E1C; temp_r0_4_a1=(void *)temp_r0_4; var_r4=(u16 *)temp_r0_4_a1;
         if (var_r4 != NULL) {
             var_r4 = *var_r4 + *(s32 *)0x03000000;
         }
@@ -177,9 +182,11 @@ void sub_0800A800(void *arg0) {
     }
     temp_r1_2 = (((Rec_sub_0800A800_arg0 *) arg0)->m18);
     if (1 & (((Rec_sub_0800A800_temp_r1_2 *) temp_r1_2)->mC)) {
-        var_r0 = 0x20 & *(u16 *)0x03004FD4;
+        (void)&lit_3004FD4;
+        lit_3004FD4 = 0x3004FD4;
+        var_r0 = 0x20 & *(u16 *)lit_3004FD4;
     } else {
-        var_r0 = 0x10 & *(u16 *)0x03004FD4;
+        var_r0 = 0x10 & *(u16 *)lit_3004FD4;
     }
     if (var_r0 != 0) {
         if (1 & (((Rec_sub_0800A800_temp_r1_2 *) temp_r1_2)->mC)) {
@@ -193,23 +200,26 @@ void sub_0800A800(void *arg0) {
             temp_r4 = (((Rec_sub_0800A800_arg0 *) arg0)->m28);
             temp_r1_3 = (u32) (temp_r4 << 0x1C) >> 0x1F;
             if (temp_r1_3 == (1 & (((Rec_sub_0800A800_temp_r1_2 *) temp_r1_2)->mC))) {
-                var_r0_3 = (((Rec_sub_0800A800_arg0 *) arg0)->m68) + temp_r2;
+                u32 var_r0_3_a1;
+                var_r0_3_a1 = (((Rec_sub_0800A800_arg0 *) arg0)->m68) + temp_r2;
+                (((Rec_sub_0800A800_arg0 *) arg0)->m68) = var_r0_3_a1;
             } else {
+                u32 var_r0_3_a2;
                 temp_r0_2 = (((Rec_sub_0800A800_arg0 *) arg0)->m68);
                 if (temp_r0_2 > (u32) temp_r2) {
-                    var_r0_3 = temp_r0_2 - temp_r2;
+                    var_r0_3_a2 = temp_r0_2 - temp_r2;
                 } else {
                     (((Rec_sub_0800A800_arg0 *) arg0)->m28) = (u8) ((-9 & temp_r4) | (((temp_r1_3 ^ 1) & 1) * 8));
-                    var_r0_3 = temp_r2 - (((Rec_sub_0800A800_arg0 *) arg0)->m68);
+                    var_r0_3_a2 = temp_r2 - (((Rec_sub_0800A800_arg0 *) arg0)->m68);
                 }
+                (((Rec_sub_0800A800_arg0 *) arg0)->m68) = var_r0_3_a2;
             }
-            (((Rec_sub_0800A800_arg0 *) arg0)->m68) = var_r0_3;
             if ((u32) (((Rec_sub_0800A800_arg0 *) arg0)->m68) > (u32) temp_r0) {
                 (((Rec_sub_0800A800_arg0 *) arg0)->m68) = (u32) temp_r0;
             }
         }
     }
-    if ((0x80 & *(u16 *)0x03004FD4) && !((((Rec_sub_0800A800_arg0 *) arg0)->m58) & 0x10)) {
+    if ((0x80 & *(u16 *)lit_3004FD4) && !((((Rec_sub_0800A800_arg0 *) arg0)->m58) & 0x10)) {
         u16 temp_r1_4_arm;
         temp_r1_4_arm = *(u16 *)0x08022664;
         temp_r3 = (((Rec_sub_0800A800_arg0 *) arg0)->m28);
@@ -224,7 +234,7 @@ void sub_0800A800(void *arg0) {
         var_r0_4 = (((Rec_sub_0800A800_arg0 *) arg0)->m70) + temp_r1_4_arm;
         goto block_50;
     }
-    if ((0x40 & *(u16 *)0x03004FD4) && !((((Rec_sub_0800A800_arg0 *) arg0)->m58) & 8)) {
+    if ((0x40 & *(u16 *)lit_3004FD4) && !((((Rec_sub_0800A800_arg0 *) arg0)->m58) & 8)) {
         temp_r1_4 = *(u16 *)0x08022664;
         temp_r2_2 = *(s32 *)0x08022668;
         temp_r3_2 = (((Rec_sub_0800A800_arg0 *) arg0)->m28);
@@ -259,7 +269,8 @@ block_50:
         }
         sub_08018F94(0x2D);
         temp_r0_4 = (((Rec_sub_0800A800_arg0 *) arg0)->m18);
-        (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->m8) = 0xD;
+        lit0_ = 0xD;
+        (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->m8) = lit0_;
         (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->m9) = 0;
         (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->mB) = 0;
         (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->mC) = (u8) (0xF7 & (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->mC));
@@ -293,9 +304,9 @@ do {
     }
     temp_r1_8 = (((Rec_sub_0800A800_arg0 *) arg0)->m18);
     if (1 & (((Rec_sub_0800A800_temp_r1_8 *) temp_r1_8)->mC)) {
-        var_r0_5 = 0x10 & *(u16 *)0x03004FD4;
+        var_r0_5 = 0x10 & *(u16 *)lit_3004FD4;
     } else {
-        var_r0_5 = 0x20 & *(u16 *)0x03004FD4;
+        var_r0_5 = 0x20 & *(u16 *)lit_3004FD4;
     }
     if (var_r0_5 != 0) {
         temp_r1_9 = (((Rec_sub_0800A800_temp_r1_8 *) temp_r1_8)->mC);
@@ -306,14 +317,15 @@ do {
         }
         (((Rec_sub_0800A800_temp_r1_8 *) temp_r1_8)->mC) = var_r0_6;
         if (var_r9 != NULL) {
-            temp_r2_3 = (((Rec_sub_0800A800_var_r9 *) var_r9)->m18);
-            temp_r1_10 = (((Rec_sub_0800A800_temp_r2_3 *) temp_r2_3)->mC);
+            void *arg0_a1;
+            arg0_a1 = (((Rec_sub_0800A800_var_r9 *) var_r9)->m18);
+            temp_r1_10 = (((Rec_sub_0800A800_temp_r2_3 *) arg0_a1)->mC);
             if (1 & temp_r1_10) {
                 var_r0_7 = 0xFE & temp_r1_10;
             } else {
                 var_r0_7 = 1 | temp_r1_10;
             }
-            (((Rec_sub_0800A800_temp_r2_3 *) temp_r2_3)->mC) = var_r0_7;
+            (((Rec_sub_0800A800_temp_r2_3 *) arg0_a1)->mC) = var_r0_7;
         }
     }
 }

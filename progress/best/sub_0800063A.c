@@ -23,6 +23,7 @@ extern s32 *_080006B8;
 extern s32 _080006BC;
 
 void sub_0800063A(void *arg0) {
+    u8 key;
     int named_sum;
     u8 *temp_r2;
     u8 temp_r1;
@@ -30,11 +31,11 @@ void sub_0800063A(void *arg0) {
     u8 temp_r3_2;
     s32 temp;
 
+    key = M2C_FIELD(arg0, u8 *, 1);
     temp_r3 = *_080006AC + 1;
     *_080006AC = temp_r3;
     temp_r3_2 = *(u8 *)(_080006B0 + (named_sum = temp_r3 - 1));
-    temp_r2 = _080006B4 + M2C_FIELD(arg0, u8 *, 1);/*__repair_loop_weight*/do {do {do {
-    temp_r1 = *temp_r2;} while (0);} while (0);} while (0);
+    temp_r2 = _080006B4 + key;/*__repair_loop_weight*/temp_r1 = *temp_r2;
     *temp_r2 = temp_r3_2;
     temp = (s32)(arg0 - *_080006B8);
     *(s32 *)(_080006BC + (temp_r3_2 * 4)) = (temp << (s32)8) | temp_r1;

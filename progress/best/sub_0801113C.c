@@ -40,24 +40,24 @@ typedef struct {
 
 struct FixedRec_030053A8 { u8 pad0[0x2]; u16 m2; u16 m4; u16 m6; };
 void sub_0801113C(void *arg0) {
+    s32 lit0_;
 
-    u16 carry;
     u16 temp_r5;
     u16 temp_r5_2;
     u16 temp_r6;
     u16 temp_r6_2;
-    u16 var_r0;
+    s32 var_r0;
     u16 var_r7;
     void *temp_r1;
 
     temp_r1 = (((Rec_sub_0801113C_arg0 *) arg0)->m18);
-    (((Rec_sub_0801113C_temp_r1 *) temp_r1)->m8) = 0xE;
+    lit0_ = 0xE;
+    (((Rec_sub_0801113C_temp_r1 *) temp_r1)->m8) = lit0_;
     (((Rec_sub_0801113C_temp_r1 *) temp_r1)->m9) = 0;
     (((Rec_sub_0801113C_temp_r1 *) temp_r1)->mB) = 0;
     (((Rec_sub_0801113C_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_0801113C_temp_r1 *) temp_r1)->mC));
-    carry = (void *)0x030053A8;
-    carry = M2C_FIELD(carry, u16 *, 0);
-    temp_r5 = carry;
+    do { do { temp_r5_2 = M2C_FIELD(((void *)0x030053A8), u16 *, 0); } while (0); } while (0);
+    temp_r5 = temp_r5_2;temp_r5_2=0;
 
     temp_r6 = (((struct FixedRec_030053A8 *)0x030053A8)->m2);
     if ((u32) temp_r5 < (u32) temp_r6) {

@@ -17,24 +17,38 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_08009834(void *, s32, s32);                 /* extern */
-s32 sub_0802139C(s32, s32);                         /* extern */
+s32 sub_0802139C(s32, s32, s32);                         /* extern */
 
 typedef struct { u8 pad[0x8022c84]; struct { u8 b[0x5]; } r[1]; } sub_08015B08_view1;
-s32 sub_08015B08(void *arg0) {
+extern s32 D_03000000;
+extern u16 *D_03003E1C;
+
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) entry = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
+
+s32 sub_08015B08(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
     u16 *var_r1;
     u8 var_r0;
 
-    var_r1 = *(u16 **)0x03003E1C;
-    if (var_r1 != NULL) {
-        var_r1 = (void *)(*var_r1); var_r1 = (void *)((char *)var_r1 + (s32)(*(s32 *)0x03000000));
-    }
+    var_r1 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_r0 != 0x37) {
         temp_r0_2 = 0x4C;
         if (temp_r0 != temp_r0_2) {
+            { long long phantom_wide = arg1; }
             goto block_12;
         }
         if (((u32) ((u32) M2C_FIELD(var_r1, u32 *, 0x5C) >> 8) < (u32) ((u32) M2C_FIELD(arg0, u32 *, 0x5C) >> 8)) && (sub_08009834(arg0, 0x78, 8) == 0)) {
@@ -66,7 +80,7 @@ return 0;
         s32 *temp;
         temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x48) + 1;
         M2C_FIELD(arg0, s32 *, 0x48) = temp_r0_2;
-        temp_r0_3 = sub_0802139C(temp_r0_2, 5);
+        temp_r0_3 = sub_0802139C(temp_r0_2, 5, arg2);
         M2C_FIELD(arg0, s32 *, 0x48) = temp_r0_3;
         temp = &(((sub_08015B08_view1 *) temp_r0_3)->r[M2C_FIELD(arg0, u8 *, 4)]);
         var_r0 = *temp;

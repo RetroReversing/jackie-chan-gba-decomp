@@ -40,8 +40,8 @@ void sub_0800A3F0(s32 arg0) {
     /*__repair_loop_weight*/do { var_r1 = 0; } while (0);
     if (*temp_r7 != 0) {
         do {
-            do { { u8 *__fence_temp_r6; do { do { __fence_temp_r6 = temp_r6; } while (0); } while (0); __repair_entry_temp_r6 = __fence_temp_r6; }
-            temp_r6 = ((u16 *)temp_r7)[var_r1] + temp_r7;
+            do { {  do { do { temp_r4 = temp_r6; } while (0); } while (0); __repair_entry_temp_r6 = temp_r4; }
+            temp_r6 = (void *) ((((u16 *)temp_r7)[var_r1]) + (s32) temp_r7);
             sp4 = 0xFF;
             do { var_r5 = 0; } while (0); } while (0);
             do

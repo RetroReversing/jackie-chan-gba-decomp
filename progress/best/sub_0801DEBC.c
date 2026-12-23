@@ -21,6 +21,7 @@ s32 sub_0801DB90(s32);                              /* extern */
 M2C_UNK sub_0801DB9E();                             /* extern */
 M2C_UNK sub_0801DBAC(s32);                          /* extern */
 
+static inline int repair_nonzero(int value) { return value != 0; }
 void sub_0801DEBC(void) {
     s32 saved_reg_r4;
     u8 sp[256];
@@ -38,13 +39,13 @@ void sub_0801DEBC(void) {
     u8 temp;
 
     temp = M2C_FIELD(saved_reg_r4, u8 *, 0);
-    var_r7 = temp;
+    do { var_r7 = temp; } while (0);
     temp_sp = sp + (0 - ((8 * var_r7) + 4));
     sp0 = 0;
     var_r4 = M2C_FIELD(saved_reg_r4, M2C_UNK **, 0x10);
     loop_0: {
-        var_r5 = M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0), s32 *, 4);
-        var_r5 = var_r5 + saved_reg_r8;
+        var_r5 = M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0), s32 *, 4);/*__repair_loop_weight*/do {do {do {
+        do { do { var_r5 = var_r5 + saved_reg_r8; } while (0); } while (0);} while (0);} while (0);} while (0);
         if (sub_0801DB90(var_r5) != 0) {
             var_r2 = &sp0 + 4;
             temp_r3 = sp0;
@@ -65,13 +66,13 @@ block_5:
                 sp0 += 1;
                 sub_0801DB9E();
                 temp_r5 = sub_0801CE9C();
-                sub_0801DBAC(var_r5);
+                do { sub_0801DBAC(var_r5); } while (0);
                 M2C_FIELD(unset_r2, s32 *, 4) = temp_r5;
             }
-            var_r5 = M2C_FIELD(var_r2, s32 *, 4);
+            do { do { var_r5 = M2C_FIELD(var_r2, s32 *, 4); } while (0); } while (0);
         }
         M2C_FIELD(var_r4, s32 *, 4) = var_r5;
         var_r4 += 8;
-        var_r7 -= 1;
-    } if (var_r7 != 0) { goto loop_0; }
+        do { do { var_r7 -= 1; } while (0); } while (0);
+    } if (repair_nonzero(var_r7)) { goto loop_0; }
 }

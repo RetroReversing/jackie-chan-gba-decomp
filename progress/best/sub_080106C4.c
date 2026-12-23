@@ -79,8 +79,12 @@ typedef struct {
 } Rec_sub_080106C4_temp_r0_2;
 
 void sub_080106C4(void *arg0) {
+    u8 dead_count_0 = 0;
+    u8 dead_count_1 = 0;
+    u8 dead_count_2 = 0;
+    u8 dead_count_3 = 0;
     u16 *var_r1;
-    u32 temp_r3;
+    signed char temp_r3;
     
     s32 temp_r1 ;
     u8 temp_r1_3;
@@ -104,7 +108,7 @@ void sub_080106C4(void *arg0) {
     (((Rec_sub_080106C4_arg0 *) arg0)->m6C) = temp_r3;
     (((Rec_sub_080106C4_arg0 *) arg0)->m70) = temp_r3;
     do { if ((((Rec_sub_080106C4_arg0 *) arg0)->m84) != NULL) {
-        temp_r1_2 = (((Rec_sub_080106C4_var_r1 *) var_r1)->m18);
+        do { temp_r1_2 = (((Rec_sub_080106C4_var_r1 *) var_r1)->m18);
         if ((((Rec_sub_080106C4_temp_r1_2 *) temp_r1_2)->m8) != 6) {
             (((Rec_sub_080106C4_temp_r1_2 *) temp_r1_2)->m8) = 6U;
             (((Rec_sub_080106C4_temp_r1_2 *) temp_r1_2)->m9) = (s8) temp_r3;
@@ -113,7 +117,7 @@ void sub_080106C4(void *arg0) {
         }
         (((Rec_sub_080106C4_var_r1 *) var_r1)->m4) = (u8) (2 | (((Rec_sub_080106C4_var_r1 *) var_r1)->m4));
         (((Rec_sub_080106C4_var_r1 *) var_r1)->m80) = temp_r3;
-        (((Rec_sub_080106C4_arg0 *) arg0)->m84) = (u16 *) temp_r3;
+        (((Rec_sub_080106C4_arg0 *) arg0)->m84) = (u16 *) temp_r3; } while (0);
         (((Rec_sub_080106C4_arg0 *) arg0)->m29) = (u8) (8 | (((Rec_sub_080106C4_arg0 *) arg0)->m29));
     } } while (0);
     do { do { temp_r1_3 = (((Rec_sub_080106C4_arg0 *) arg0)->m2C); } while (0); } while (0);
@@ -137,7 +141,11 @@ block_13:
     if (sub_0800397C(sub_08003964(), 0xFF) <= 0x7E) {
         do { sub_08018F94(0x1C);
         do { do { temp_r1_5 = (((Rec_sub_080106C4_arg0 *) arg0)->m18); } while (0); } while (0);
-        (((Rec_sub_080106C4_temp_r1_5 *) temp_r1_5)->m8) = 8; } while (0);
+        (((Rec_sub_080106C4_temp_r1_5 *) temp_r1_5)->m8) = 8;            dead_count_0++;
+            dead_count_1++;
+            dead_count_2++;
+            dead_count_3++;
+ } while (0);
         (((Rec_sub_080106C4_temp_r1_5 *) temp_r1_5)->m9) = 0;
         (((Rec_sub_080106C4_temp_r1_5 *) temp_r1_5)->mB) = 0;
         (((Rec_sub_080106C4_temp_r1_5 *) temp_r1_5)->mC) = (u8) (0xF7 & (((Rec_sub_080106C4_temp_r1_5 *) temp_r1_5)->mC));
@@ -150,6 +158,6 @@ block_13:
         (((Rec_sub_080106C4_temp_r0_2 *) temp_r0_2)->mC) = (u8) (0xF7 & (((Rec_sub_080106C4_temp_r0_2 *) temp_r0_2)->mC));
     }
     (((Rec_sub_080106C4_arg0 *) arg0)->m24) = sub_08010808;
-    (((Rec_sub_080106C4_arg0 *) arg0)->m20) = sub_08009A10;
-    do { do { do { sub_08020D3C(arg0); } while (0); } while (0); } while (0);
+    (((Rec_sub_080106C4_arg0 *) arg0)->m20) = &sub_08009A10;
+    do { do { do { ((void (*)()) ((((Rec_sub_080106C4_arg0 *) arg0)->m20)))(arg0); } while (0); } while (0); } while (0);
 }

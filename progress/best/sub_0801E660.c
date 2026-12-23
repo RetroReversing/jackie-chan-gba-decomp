@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_0801E4C4(u16, u16 *);                   /* extern */
 
 s32 sub_0801E660(s32 arg0, u16 *arg1) {
-    u16 sp0;
+    u8 sp0[8];
     s32 var_r5;
     u16 *var_r2;
     u16 *var_r4;
@@ -38,8 +38,8 @@ s32 sub_0801E660(s32 arg0, u16 *arg1) {
     if (temp >= (u32) M2C_FIELD(*(void **)0x03005470, u16 *, 4)) {
         return 0x80FF;
     }
-    sub_0801E4C4(temp_r1, &sp0);
-    var_r2 = &sp0;
+    sub_0801E4C4(temp_r1, sp0);
+    var_r2 = sp0;
     var_r3 = 0;
 loop_4:
     temp_r1_2 = *var_r4;

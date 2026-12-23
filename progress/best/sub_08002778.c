@@ -41,31 +41,38 @@ extern s32 D_03000000;
 extern s32 D_03000A98;
 extern s8 D_03000AA0;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
+extern u16 *D_03000A58;
+
 void sub_08002778(void) {
+    s32 held1_ = 0;
     s32 held0_ = 0xFF;
     u16 *var_r0;
     u16 *var_r5;
     void *temp_r1;
     
 
-    var_r0 = sub_08004550(0x12, 0, 8);
-    *(u16 **)0x03000A58 = var_r0;
-    if (var_r0 != NULL) {
-        var_r0 = *var_r0 + D_03000000;
-    }
+    do { var_r0 = sub_08004550(0x12, 0, 8);
+    D_03000A58 = var_r0;
+    var_r0 = resolve_entry((u16 **)&var_r0, (u32 *)&D_03000000);
     temp_r1 = (((Rec_sub_08002778_var_r0 *) var_r0)->m18);
     (((Rec_sub_08002778_temp_r2 *) temp_r1)->mC) = (u8) (0x20 | (((Rec_sub_08002778_temp_r2 *) temp_r1)->mC));
-    M2C_FIELD((((Rec_sub_08002778_var_r0 *) var_r0)->m18), s8 *, 2) = 0;
-    var_r5 = *(u16 **)0x03000A58;
-    if (var_r5 != NULL) {
-        var_r5 = *var_r5 + D_03000000;
-    }
-    do { do { if (D_03000A98 != 0) {
+    M2C_FIELD((((Rec_sub_08002778_var_r0 *) var_r0)->m18), s8 *, 2) = held1_;
+    var_r5 = resolve_entry((u16 **)&(D_03000A58), (u32 *)&D_03000000);
+    do { do { do { if (D_03000A98 != 0) {
         sub_08003DA4();
         sub_0801CF30(D_03000A98);
         D_03000A98 = 0;
     }
-    temp_r1 = (((Rec_sub_08002778_var_r5 *) var_r5)->m18);
-    (((Rec_sub_08002778_temp_r1 *) temp_r1)->mC) = (u8) (0x10 | (((Rec_sub_08002778_temp_r1 *) temp_r1)->mC)); } while (0); } while (0);
+    temp_r1 = (((Rec_sub_08002778_var_r5 *) var_r5)->m18); } while (0);
+    (((Rec_sub_08002778_temp_r1 *) temp_r1)->mC) = (u8) (0x10 | (((Rec_sub_08002778_temp_r1 *) temp_r1)->mC)); } while (0); } while (0); } while (0);
     (*(s8 *)((s8 *)&D_03000A98 + 0x8)) = held0_;
 }

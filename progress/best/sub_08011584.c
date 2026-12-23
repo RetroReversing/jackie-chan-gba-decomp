@@ -60,6 +60,15 @@ typedef struct {
 
 extern u8 D_03000000;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
 s32 sub_08011584(void *arg0, s32 arg1) {
     s8 temp_r3;
     u16 *var_r7;
@@ -71,11 +80,7 @@ s32 sub_08011584(void *arg0, s32 arg1) {
     void *temp_r1_4;
     void *var_r1;
 
-    var_r7 = (((Rec_sub_08011584_arg0 *) arg0)->m84);
-    if (var_r7 != NULL)
-    {
-        var_r7 = (void *)(*var_r7); var_r7 = (void *)((char *)var_r7 + (s32)(D_03000000));
-    }
+    var_r7 = resolve_entry((u16 **)&(((Rec_sub_08011584_arg0 *) arg0)->m84), (u32 *)&D_03000000);
     (((Rec_sub_08011584_arg0 *) arg0)->m28_bit3) = 1;
     temp_r1 = (((Rec_sub_08011584_arg0 *) arg0)->m18);
     temp_r0 = (((Rec_sub_08011584_temp_r1 *) temp_r1)->mC);

@@ -28,16 +28,18 @@ s32 __repair_phase_temp_r0_3;
     u32 temp;
     u32 temp2;
 
-    temp2 = M2C_FIELD(saved_reg_r5, u32 *, 0xC);
-    temp = temp2;
-    temp_r0 = temp;
-    temp_r3 = 0xFF & temp_r0;
+    do {
+  u32 temp3; temp3 = temp & 0xFF; temp2 = M2C_FIELD(saved_reg_r5, u32 *, 0xC);
+    __repair_phase_temp_r0_3 = temp2;
+    temp_r0 = __repair_phase_temp_r0_3;
+    temp_r3 = temp3;
+    temp3 = temp_r3;
     temp = (temp_r0 >> 8) + ((M2C_FIELD(saved_reg_r5, u16 *, 4) ^ ((s32)((s32) (temp_r3 << 0x1E) >> 0x1F))) - ((s32)((s32) (temp_r3 << 0x1E) >> 0x1F)));
     M2C_FIELD(saved_reg_r5, u8 *, 0xD) = temp;
     __repair_phase_temp_r0_3 = (s16)((s16) (temp >> 8));
-    M2C_FIELD(saved_reg_r5, s16 *, 0xE) = __repair_phase_temp_r0_3;
+    M2C_FIELD(saved_reg_r5, s16 *, 0xE) = __repair_phase_temp_r0_3; } while (0);
     temp_r2_2 = (s32) (temp_r3 << 0x1D) >> 0x1F;
-    temp = ((u32) M2C_FIELD(saved_reg_r5, u32 *, 0x10) >> 8) + ((M2C_FIELD(saved_reg_r5, u16 *, 6) ^ temp_r2_2) - temp_r2_2);
+    { s32 __add_a = ((u32) M2C_FIELD(saved_reg_r5, u32 *, 0x10) >> 8); s32 __add_b = ((M2C_FIELD(saved_reg_r5, u16 *, 6) ^ temp_r2_2) - temp_r2_2); temp = __add_b + __add_a; }
     M2C_FIELD(saved_reg_r5, u8 *, 0x11) = temp;
     M2C_FIELD(saved_reg_r5, s16 *, 0x12) = (s16) (temp >> 8);
 }

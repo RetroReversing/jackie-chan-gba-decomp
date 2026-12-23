@@ -47,6 +47,9 @@ typedef struct {
 } Rec_sub_08006DAC_arg0;
 
 struct FixedRec_03003E30 { u8 pad0[0x18]; M2C_UNK *m18; };
+extern M2C_UNK *D_03000B48;
+extern s32 D_03000B4C;
+
 void sub_08006DAC(void *arg0) {
     u8 __repair_narrow_0;
     s32 temp;
@@ -69,8 +72,8 @@ void sub_08006DAC(void *arg0) {
     (((Rec_sub_08006DAC_temp_r2_3 *) temp_r2_3)->m18) = (u8) ((((Rec_sub_08006DAC_temp_r2_3 *) temp_r2_3)->m18) | 2);
     M2C_FIELD((((struct FixedRec_03003E30 *)0x03003E30)->m18), s16 *, 0x1C) = 0x50;
     M2C_FIELD((((struct FixedRec_03003E30 *)0x03003E30)->m18), s16 *, 0x1E) = 0x40;
-    *(M2C_UNK **)0x03000B48 = &sub_080079E0;
-    *(s32 *)0x03000B4C = 2;
+    D_03000B48 = &sub_080079E0;
+    D_03000B4C = 2;
     (((Rec_sub_08006DAC_arg0 *) arg0)->m24) = &sub_080079C8;
     (((Rec_sub_08006DAC_arg0 *) arg0)->m20) = &sub_0800727C;
     } while (0);

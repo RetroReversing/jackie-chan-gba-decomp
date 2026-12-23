@@ -44,8 +44,8 @@ void sub_08018588(void *arg0) {
     }
     sub_080182DC(arg0, var_r4);
     temp = -3 & (*(u8 *)((s8 *)arg0 + 0x28));
-    /*__repair_chain_scope*/do { temp2 = (opk0_ = ~0x10, opk0_ &= temp);
-    do { temp2 &= ~1; } while (0); } while (0);
+    /*__repair_chain_scope*/{ temp2 = (opk0_ = ~0x10, opk0_ &= temp);
+    { temp2 &= ~1; } }
     /*__repair_chain_scope*/do { (*(u8 *)((s8 *)arg0 + 0x28)) = (u8) (temp2); } while (0);
     (*(s32 *)((s8 *)arg0 + 0x6C)) = held0_;
     temp_r1 = (*(u32 *)((s8 *)arg0 + 0x64));

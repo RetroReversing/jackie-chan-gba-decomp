@@ -39,14 +39,17 @@ typedef struct {
     s32 m54;
 } Rec_sub_08014B90_arg1;
 
+extern s32 D_03000000;
+extern u16 *D_03003E1C;
+
 void sub_08014B90(void *arg0, void *arg1) {
+    void *arg1_2 = arg1;
     u16 *var_r0;
 
-    var_r0 = *(u16 **)0x03003E1C;
-    if (var_r0 != NULL) {
-        var_r0 = *var_r0 + *(s32 *)0x03000000;
+    if ((var_r0 = D_03003E1C) != NULL) {
+        var_r0 = *var_r0 + D_03000000;
     }
-    if ((((((Rec_sub_08014B90_arg0 *) arg0)->m68) != 0) || ((((Rec_sub_08014B90_arg0 *) arg0)->m6C) != 0) || ((((Rec_sub_08014B90_arg0 *) arg0)->m70) != 0)) && (((((Rec_sub_08014B90_arg0 *) arg0)->m29) << 0x1F) != 0) && (arg1 != var_r0) && ((((Rec_sub_08014B90_var_r0 *) var_r0)->mF8) != (((Rec_sub_08014B90_arg1 *) arg1)->m54))) {
+    if ((((((Rec_sub_08014B90_arg0 *) arg0)->m68) != 0) || ((((Rec_sub_08014B90_arg0 *) arg0)->m6C) != 0) || ((((Rec_sub_08014B90_arg0 *) arg0)->m70) != 0)) && (((((Rec_sub_08014B90_arg0 *) arg0)->m29) << 0x1F) != 0) && (arg1_2 != var_r0) && ((((Rec_sub_08014B90_var_r0 *) var_r0)->mF8) != (((Rec_sub_08014B90_arg1 *) arg1)->m54))) {
         sub_08004F10(arg0, arg0, arg1, (((Rec_sub_08014B90_arg0 *) arg0)->m2B), 0x14);
         (((Rec_sub_08014B90_arg1 *) arg1)->m2E) = (u8) *(u8 *)0x08022985;
         (((Rec_sub_08014B90_arg1 *) arg1)->m54) = (s32) (((Rec_sub_08014B90_var_r0 *) var_r0)->mF8);

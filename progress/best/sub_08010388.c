@@ -19,34 +19,39 @@ extern f32 m2c_fbits;
 M2C_UNK sub_080117D0(void *);                       /* extern */
 extern M2C_UNK sub_080116FC;
 
+typedef struct { unsigned char pad[132]; void * value; } __repair_field_84;
 void sub_08010388(void *arg0) {
+    s32 held0_ = 0U;
     u8 __repair_narrow_0;
-    void *p;
+    void *p = arg0;
     void * p_own;
-    s32 temp_r1;
+    
     s32 temp_r1_2;
-    u16 *temp_r1_3;
     u16 *var_r6;
     u32 temp_r0;
     u32 var_r0;
     s32 temp_r0_2;
-    void *temp_r1_4;
+s32 __repair_result_temp_r0_2;
+    
     void *temp_r1_5;
     u16 *temp;
 
-    temp = M2C_FIELD(arg0, u16 **, 0x84);
+    temp = ((__repair_field_84 *)arg0)->value;
     
     if ((temp) != NULL) {
 do {
-        temp_r1 = *(s32 *)0x03000000; var_r6 = *var_r6 + temp_r1;
+        temp_r0_2 = *(s32 *)0x03000000; var_r6 = *var_r6 + temp_r0_2;
 } while (0);
 }
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x58);
-    if (!(1 & temp_r1)) {
+    __repair_result_temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x58);
+    if (!(1 & __repair_result_temp_r0_2)) {
         do { sub_080117D0(arg0); } while (0);
         return;
     }
-    if (!((temp_r1 & 0x404) && ((s32) (M2C_FIELD(arg0, u8 *, 0x28) << 0x1C) < 0))) {
+    if ((__repair_result_temp_r0_2 & 0x404) && ((s32) (M2C_FIELD(arg0, u8 *, 0x28) << 0x1C) < 0)) {
+        p = arg0;
+        M2C_FIELD(p, u32 *, 0x6C) = held0_;
+    } else {
         p_own = arg0;
         if (M2C_FIELD(p_own, s32 *, 0x58) & 0x202) {
         temp_r0 = (u32) (M2C_FIELD(p_own, u8 *, 0x28) << 0x1C) >> 0x1F;
@@ -54,9 +59,6 @@ do {
             M2C_FIELD(p_own, u32 *, 0x6C) = temp_r0;
         }
     }
-    } else {
-        p = arg0;
-        M2C_FIELD(p, u32 *, 0x6C) = 0U;
     }
     { void *m = p;
     temp_r1_2 = M2C_FIELD(m, s32 *, 0x58);
@@ -75,22 +77,21 @@ block_15:
     temp_r0_2 = M2C_FIELD(p, u8 *, 4) - 1;
     M2C_FIELD(p, u8 *, 4) = temp_r0_2;
     if (((temp_r0_2 << 0x18) == 0) || ((M2C_FIELD(p, s32 *, 0x68) == 0) && (M2C_FIELD(p, u32 *, 0x6C) == 0) && (M2C_FIELD(p, u32 *, 0x70) == 0))) {
-        M2C_FIELD(p, s32 *, 0x68) = 0;
-        M2C_FIELD(p, u32 *, 0x6C) = 0U;
-        M2C_FIELD(p, u32 *, 0x70) = 0U;
-        temp_r1_3 = M2C_FIELD(p, u16 **, 0x84);
-        temp_r1_4 = M2C_FIELD(p, M2C_UNK **, 0x18);
-        __repair_narrow_0 = (u8) *(s32 *)(0x083C5260 + ((u32) (((s32)0 - (s32)temp_r1_3) | (s32) temp_r1_3) >> 0x1F));
-        M2C_FIELD(temp_r1_4, u8 *, 8) = __repair_narrow_0;
-        M2C_FIELD(temp_r1_4, s8 *, 9) = 0;
-        M2C_FIELD(temp_r1_4, s8 *, 0xB) = 0;
-        M2C_FIELD(temp_r1_4, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1_4, u8 *, 0xC));
-        if (M2C_FIELD(p, u16 **, 0x84) != NULL) {
+        M2C_FIELD(p, s32 *, 0x68) = held0_;
+        M2C_FIELD(p, u32 *, 0x6C) = held0_;
+        M2C_FIELD(p, u32 *, 0x70) = held0_;
+        p_own = M2C_FIELD(p, M2C_UNK **, 0x18);
+        __repair_narrow_0 = (u8) *(s32 *)(0x083C5260 + ((u32) (((s32)0 - (s32)(((__repair_field_84 *)p)->value)) | (s32) (((__repair_field_84 *)p)->value)) >> 0x1F));
+        M2C_FIELD(p_own, u8 *, 8) = __repair_narrow_0;
+        M2C_FIELD(p_own, s8 *, 9) = held0_;
+        M2C_FIELD(p_own, s8 *, 0xB) = held0_;
+        M2C_FIELD(p_own, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(p_own, u8 *, 0xC));
+        if (((__repair_field_84 *)p)->value != NULL) {
             temp_r1_5 = M2C_FIELD(var_r6, M2C_UNK **, 0x18);
             if (M2C_FIELD(temp_r1_5, u8 *, 8) != 5) {
                 M2C_FIELD(temp_r1_5, u8 *, 8) = 5U;
-                M2C_FIELD(temp_r1_5, s8 *, 9) = 0;
-                M2C_FIELD(temp_r1_5, s8 *, 0xB) = 0;
+                M2C_FIELD(temp_r1_5, s8 *, 9) = held0_;
+                M2C_FIELD(temp_r1_5, s8 *, 0xB) = held0_;
                 M2C_FIELD(temp_r1_5, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1_5, u8 *, 0xC));
             }
         }

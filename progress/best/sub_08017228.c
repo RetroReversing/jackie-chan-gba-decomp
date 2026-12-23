@@ -24,7 +24,8 @@ typedef struct {
     u8 mC;
 } Rec_sub_08017228_temp_r0;
 
-void sub_08017228(void *arg0) {
+void sub_08017228(void *arg0_in) {
+  void * arg0;
     s16 lit0_;
     u16 *var_r0;
     u16 *var_r4;
@@ -36,6 +37,7 @@ void sub_08017228(void *arg0) {
     u16 *temp3;
 
     temp3 = *(u16 **)0x03003E1C;
+  arg0 = arg0_in;
     var_r4 = temp3;
     if (var_r4 != NULL) {
         var_r4 = (void *)(*var_r4); var_r4 = (void *)((char *)var_r4 + (s32)(*(s32 *)0x03000000));

@@ -25,23 +25,23 @@ void sub_0801D424(void) {
     u16 var_r2;
     u32 temp_r0;
 
+    s32 old;
     do {
     temp_r0 = (u16) M2C_FIELD(saved_reg_r4, u16 *, 0xA) >> 5;
     var_r0 = M2C_FIELD(saved_reg_r4, s32 *, 0x28);
     var_r2 = M2C_FIELD(saved_reg_r4, u16 *, 2);
     } while (0);
-    do {
+    loop_0: {
         s32 temp;
         var_r4 = 0x1E;
-loop_2:
+do {
         temp_r5 = *(u16 *)(var_r0 + var_r4);
         temp = *(s32 *)(saved_reg_r5 + 8 + (temp_r5 >> 0xC)) << 0xC;
-        *(s32 *)(var_r0 + var_r4) = (((u32) (temp_r5 << 0x14) >> 0x14) | temp) + (temp_r0 - ((temp_r0 >> 0xA) << 0xA));
+        do { do { do { *(s32 *)(var_r0 + var_r4) = (((u32) (temp_r5 << 0x14) >> 0x14) | temp) + (temp_r0 - ((temp_r0 >> 0xA) << 0xA)); } while (0); } while (0); } while (0);
         var_r4 -= 2;
-        if ((s64) var_r4 >= 0) {
-            goto loop_2;
-        }
+        } while ((s64) var_r4 >= 0);
+        do { old = var_r0; } while (0);
         var_r2 -= 1;
-        var_r0 += 0x20;
-    } while (var_r2 != 0);
+        var_r0 = old + 0x20;
+    } if (var_r2 != 0) { goto loop_0; }
 }

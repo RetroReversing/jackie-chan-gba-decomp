@@ -21,54 +21,65 @@ extern s32 sub_08009A10;
 
 extern u8 D_03000000;
 
-s32 sub_0801163C(void *arg0, s32 arg1) {
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
+s32 sub_0801163C(void *arg0_in_in, s32 arg1) {
+  void * arg0_in;
+    u8 *__base_D_03000000;
+  void * arg0;
     s32 opk0_;
-    u16 *var_r6;
     u8 temp_r0;
     u8 temp_r1;
     void *temp_r1_2;
     void *temp_r1_3;
     void *temp_r1_4;
     void *temp_r3;
-    void *var_r1;
+    
     u16 *temp;
     u16 *temp2;
+  arg0_in = arg0_in_in;
+  arg0_in_in = 0;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
-    temp2 = (*(u16 **)((s8 *)arg0 + 0x84));
-    temp = temp2;
     
-    if ((temp) != NULL)
-    {
-        var_r6 = (D_03000000) + (*var_r6);
-    }
+    __base_D_03000000 = &D_03000000;
+    temp = resolve_entry((u16 **)&(*(u16 **)((s8 *)arg0 + 0x84)), (u32 *)__base_D_03000000);
     (*(u8 *)((s8 *)arg0 + 0x28)) = (u8) (opk0_ = -9, opk0_ &= (*(u8 *)((s8 *)arg0 + 0x28)));
     temp_r3 = (*(s32 **)((s8 *)arg0 + 0x18));
     temp_r1 = (*(u8 *)((s8 *)temp_r3 + 0xC));
     if (1 & temp_r1)
     {
-        do { (*(u8 *)((s8 *)temp_r3 + 0xC)) = (u8) (0xFE & temp_r1); } while (0);
+        { (*(u8 *)((s8 *)temp_r3 + 0xC)) = (u8) (0xFE & temp_r1); }
         if ((*(u16 **)((s8 *)arg0 + 0x84)) != NULL)
         {
-            var_r1 = (void *)7;
+            temp_r1_2 = (void *)7;
         }
         else
         {
-          var_r1 = (void *)6;
+          temp_r1_2 = (void *)6;
         }
-        temp_r0 = *(s32 *)(0x083C5260 + (s32) var_r1);
+        temp_r0 = *(s32 *)(0x083C5260 + (s32) temp_r1_2);
         temp_r1_2 = (*(s32 **)((s8 *)arg0 + 0x18));
         if ((*(u8 *)((s8 *)temp_r1_2 + 8)) != temp_r0)
         {
             (*(u8 *)((s8 *)temp_r1_2 + 8)) = temp_r0;
+            (*(s8 *)((s8 *)temp_r1_2 + 9)) = 0;
             (*(s8 *)((s8 *)temp_r1_2 + 0xB)) = 0;
             (*(u8 *)((s8 *)temp_r1_2 + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)temp_r1_2 + 0xC)));
-            (*(s8 *)((s8 *)temp_r1_2 + 9)) = 0;
         }
         if ((*(u16 **)((s8 *)arg0 + 0x84)) != NULL)
         {
-            temp_r1_3 = (*(s32 **)((s8 *)var_r6 + 0x18));
+            temp_r1_3 = (*(s32 **)((s8 *)temp + 0x18));
             (*(u8 *)((s8 *)temp_r1_3 + 0xC)) = (u8) (0xFE & (*(u8 *)((s8 *)temp_r1_3 + 0xC)));
-            temp_r1_4 = (*(s32 **)((s8 *)var_r6 + 0x18));
+            temp_r1_4 = (*(s32 **)((s8 *)temp + 0x18));
             if ((*(u8 *)((s8 *)temp_r1_4 + 8)) != 8)
             {
                 (*(u8 *)((s8 *)temp_r1_4 + 8)) = 8U;
@@ -79,7 +90,7 @@ s32 sub_0801163C(void *arg0, s32 arg1) {
         }
         (*(s32 *)((s8 *)arg0 + 0x24)) = arg1;
         (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_08009A10;
-        sub_08020D3C(arg0);
+        ((void (*)()) ((*(s32 **)((s8 *)arg0 + 0x20))))(arg0);
         return 1;
     }
     return 0;

@@ -16,18 +16,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08009ECC(s32 arg0) {
+s32 sub_08009ECC(s32 arg0_in) {
+  s32 arg0;
+u32 lit_40000D4;
 char *__repair_addr;
 
     s32 sp0;
     s32 temp;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
+    { long long phantom_wide = arg0; }
     sp0 = 0;
-    M2C_FIELD((void *)0x040000D4, s16 **, 0) = &sp0;
+    lit_40000D4 = 0x40000D4;
+    M2C_FIELD((void *)lit_40000D4, s16 **, 0) = &sp0;
     temp = (s32) (arg0 + 0xEC);
-__repair_addr = (char *)((void *)0x040000D4);
+__repair_addr = (char *)((void *)lit_40000D4);
 
     M2C_FIELD(__repair_addr, s32 *, 4) = temp;
-    M2C_FIELD((void *)0x040000D4, s32 *, 8) = 0x81000006;
-    return M2C_FIELD((void *)0x040000D4, s32 *, 8);
+    M2C_FIELD((void *)lit_40000D4, s32 *, 8) = 0x81000006;
+    return M2C_FIELD((void *)lit_40000D4, s32 *, 8);
 }

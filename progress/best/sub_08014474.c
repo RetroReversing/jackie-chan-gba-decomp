@@ -42,6 +42,8 @@ typedef struct {
     u8 mC;
 } Rec_sub_08014474_temp_r1_2;
 
+extern u8 D_08022BEB[];
+
 void sub_08014474(void *arg0_in) {
   void * arg0;
     s32 temp_r1;
@@ -51,23 +53,27 @@ void sub_08014474(void *arg0_in) {
   arg0 = arg0_in;
 
     if ((((Rec_sub_08014474_arg0 *) arg0)->m44) != 0) {
-loop_1:
-        temp_r1 = (((Rec_sub_08014474_arg0 *) arg0)->m44);
+for (;;)
+{
+        temp_r1 = (((Rec_sub_08014474_arg0 *) arg0_in)->m44);
         if (2 & temp_r1) {
             temp_r0 = (((Rec_sub_08014474_arg0 *) arg0_in)->m18);
             (((Rec_sub_08014474_temp_r0 *) temp_r0)->mC) = (u8) (0x10 | (((Rec_sub_08014474_temp_r0 *) temp_r0)->mC));
         } else if (temp_r1 & 1) {
-            temp_r1_2 = (((Rec_sub_08014474_arg0 *) arg0)->m18);
+            temp_r1_2 = (((Rec_sub_08014474_arg0 *) arg0_in)->m18);
             (((Rec_sub_08014474_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0xEF & (((Rec_sub_08014474_temp_r1_2 *) temp_r1_2)->mC));
         }
-        temp_r1 = (((Rec_sub_08014474_arg0 *) arg0)->m44); temp_r1_3 = temp_r1 - 1;
-        (((Rec_sub_08014474_arg0 *) arg0)->m44) = temp_r1_3;
+        temp_r1 = (((Rec_sub_08014474_arg0 *) arg0_in)->m44); temp_r1_3 = temp_r1 - 1;
+        (((Rec_sub_08014474_arg0 *) arg0_in)->m44) = temp_r1_3;
         if (temp_r1_3 == -1) {
-            goto loop_1;
+            { long long phantom_wide = temp_r1; }
+            continue;
         }
+break;
+}
     } else {
-        if (sub_0800397C(sub_08003964(), 0xFF) < (u32) *(s32 *)(0x08022BEB + *(u8 *)0x03003C88)) {
-            sub_0800950C(0x2A, (u32) ((((Rec_sub_08014474_arg0 *) arg0)->m5C) << 8) >> 0x10, (u32) ((((Rec_sub_08014474_arg0 *) arg0)->m60) << 8) >> 0x10, (u32) ((((Rec_sub_08014474_arg0 *) arg0)->m64) << 8) >> 0x10);
+        if (sub_0800397C(sub_08003964(), 0xFF) < (u32) *(s32 *)(D_08022BEB + *(u8 *)0x03003C88)) {
+            sub_0800950C(0x2A, (u32) ((((Rec_sub_08014474_arg0 *) arg0_in)->m5C) << 8) >> 0x10, (u32) ((((Rec_sub_08014474_arg0 *) arg0_in)->m60) << 8) >> 0x10, (u32) ((((Rec_sub_08014474_arg0 *) arg0_in)->m64) << 8) >> 0x10);
         }
         (((Rec_sub_08014474_arg0 *) arg0)->m20) = 0;
         (((Rec_sub_08014474_arg0 *) arg0)->m0) = (u8) (4 | (((Rec_sub_08014474_arg0 *) arg0)->m0) | 8);

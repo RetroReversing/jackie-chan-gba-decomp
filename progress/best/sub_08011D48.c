@@ -24,15 +24,15 @@ extern s32 D_03000C50;
 void sub_08011D48(void *arg0_in, void *arg1) {
   void * arg0;
     s32 var_r3;
-    u16 *var_r4;
     u16 *var_r5;
+    u16 *var_r4;
     u8 var_r12;
-    u16 *temp;
+    
 
-    temp = (*(u16 **)((s8 *)arg0_in + 0x80));
+    do { var_r5 = (*(u16 **)((s8 *)arg0_in + 0x80)); } while (0);
   do { arg0 = arg0_in; } while (0);
     
-    if ((temp) != NULL) {
+    if ((var_r5) != NULL) {
         var_r4 = *var_r4 + D_03000000;
     }
     if (1 & (*(u8 *)((s8 *)arg0 + 4))) {

@@ -81,18 +81,19 @@ void sub_08016958(void *arg0) {
     temp_r1_2 += 4;
     (((Rec_sub_08016958_temp_r1_3 *) temp_r1_2)->m4) = &sub_08011A68;
     temp_r0 = (((Rec_sub_08016958_arg0 *) arg0)->m14);
-    if (temp_r0 != 0x3F) {
-        if (temp_r0 == 0x43) {
+    switch (temp_r0) {
+        case 0x43:
             var_r2 = 0x2B;
             var_r1 = (temp_r1_2 + 4) - 0x6B;
-        } else {
+            break;
+        case 0x3f:
+            var_r2 = 0x79;
+            var_r1 = arg0 + 0x29;
+            break;
+        default:
             var_r2 = 0;
-            goto block_5;
-        }
-    } else {
-        var_r2 = 0x79;
-block_5:
-        var_r1 = arg0 + 0x29;
+            var_r1 = arg0 + 0x29;
+            break;
     }
     { s32 andMask = -9; andMask &= *var_r1; *var_r1 = andMask; }
     temp_r0_2 = sub_0801BDEC(var_r2, 0x03004B20);

@@ -22,16 +22,23 @@ M2C_UNK sub_0801D38C();                             /* extern */
 M2C_UNK sub_0801D3D4();                             /* extern */
 M2C_UNK sub_0801D424();                             /* extern */
 
-void sub_0801D15A(s32 arg0, s32 arg1, s32 arg2) {
+typedef struct {
+    char pad0[0x8];
+    u8 m8;
+} Rec_sub_0801D15A_saved_reg_r5;
+
+void sub_0801D15A(s32 arg0_in, s32 arg1, s32 arg2) {
+  s32 arg0;
     s32 saved_reg_r5;
-    s32 saved_reg_r4;
+    
     s32 var_r7;
 
     var_r7 = *(u8 *)saved_reg_r5;
-    M2C_FIELD(saved_reg_r4, u8 *, 8) = var_r7;
+    (((Rec_sub_0801D15A_saved_reg_r5 *) saved_reg_r5)->m8) = var_r7;
+  arg0 = arg0_in;
     sub_0801D1BE(arg0, arg1, arg2);
     do {
-        sub_0801D346();
+        sub_0801D346(arg0);
         sub_0801D38C();
         sub_0801D3D4();
         sub_0801D424();

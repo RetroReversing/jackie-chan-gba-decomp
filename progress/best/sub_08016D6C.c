@@ -78,8 +78,8 @@ void sub_08016D6C(void *arg0) {
     (((Rec_sub_08016D6C_arg0 *) arg0)->m3C) = &sub_08016EFC;
     (((Rec_sub_08016D6C_arg0 *) arg0)->m40) = &sub_08016F08;
     (((Rec_sub_08016D6C_arg0 *) arg0)->m88) = &sub_08016F0C;
-    (((Rec_sub_08016D6C_temp_r1 *) (arg0 + 0x88))->m4) = 0;
-    (((Rec_sub_08016D6C_temp_r1_2 *) ((arg0 + 0x88) + 4))->m4) = &sub_08016E38;
+    (*((s32 *) (((char *) (arg0 + 0x88)) + 0x4))) = 0;
+    (*((void * *) (((char *) ((arg0 + 0x88) + 4)) + 0x4))) = &sub_08016E38;
     M2C_FIELD((((arg0 + 0x88) + 4) + 4), M2C_UNK **, 4) = &sub_08011A68;
     if ((((Rec_sub_08016D6C_arg0 *) arg0)->m14) != 0x21) {
         if ((((Rec_sub_08016D6C_arg0 *) arg0)->m14) > 0x21U) {

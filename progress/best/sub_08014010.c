@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_08003964();                                 /* extern */
-u32 sub_0800397C(s32, s32);                         /* extern */
+u32 sub_0800397C(void *, s32, s32);                         /* extern */
 s32 sub_0800999C(void *);                           /* extern */
 s32 sub_08009ADC(void *);                           /* extern */
 s32 sub_08014298(void *, M2C_UNK *);                /* extern */
@@ -114,6 +114,8 @@ extern s32 D_03000000;
 
 extern u16 *D_03003E1C;
 
+extern s32 D_030053C0[][3];
+
 void sub_08014010(void *arg0) {
     M2C_UNK *var_r0;
     s32 temp_r1;
@@ -135,8 +137,8 @@ void sub_08014010(void *arg0) {
     void *temp_r2_3;
     void *temp_r2_4;
 
-    temp_r1 = D_03000000;
     var_r6 = (((Rec_sub_08014010_arg0 *) arg0)->m84);
+    temp_r1 = D_03000000;
     if (var_r6 != NULL) {
         var_r6 = *var_r6 + temp_r1;
     }
@@ -155,13 +157,13 @@ void sub_08014010(void *arg0) {
         (((Rec_sub_08014010_arg0 *) arg0)->m50) = 0xA0;
         return;
     }
-    if (((((Rec_sub_08014010_var_r2 *) var_r2)->mE0) != 0) && (sub_08009ADC(arg0) != 0) && (sub_0800397C(sub_08003964(), 0xFF) <= 0x31U)) {
+    if (((((Rec_sub_08014010_var_r2 *) var_r2)->mE0) != 0) && (sub_08009ADC(arg0) != 0) && (sub_0800397C(arg0, sub_08003964(), 0xFF) <= 0x31U)) {
         var_r0 = &sub_08014B08;
         goto block_50;
     }
     temp_r2 = sub_0800999C(arg0) & (((Rec_sub_08014010_arg0 *) arg0)->m4);
     if (temp_r2 == 0) {
-        temp_r0 = *(s32 *)(0x030053C0 + ((((Rec_sub_08014010_arg0 *) arg0)->m5) * 0xC));
+        temp_r0 = D_030053C0[((Rec_sub_08014010_arg0 *) arg0)->m5][0];
         temp_r1_3 = (((Rec_sub_08014010_arg0 *) arg0)->m18);
         if ((((Rec_sub_08014010_temp_r1_3 *) temp_r1_3)->m8) != temp_r0) {
             (((Rec_sub_08014010_temp_r1_3 *) temp_r1_3)->m8) = temp_r0;
@@ -205,6 +207,7 @@ void sub_08014010(void *arg0) {
                 return;
             }
             var_r0_2_arm = (((Rec_sub_08014010_arg0 *) arg0)->m44);
+            var_r0_2 = 0;
             (((Rec_sub_08014010_arg0 *) arg0)->m68) = var_r0_2;
             goto block_30;
         }
@@ -222,12 +225,11 @@ void sub_08014010(void *arg0) {
             goto block_30;
         }
     }
-    var_r0_2 = 0;
 block_29:
     (((Rec_sub_08014010_arg0 *) arg0)->m68) = var_r0_2;
 block_30:
     if (((((Rec_sub_08014010_arg0 *) arg0)->m68) != 0) || ((((Rec_sub_08014010_arg0 *) arg0)->m6C) != 0) || (temp_r2_2 = (((Rec_sub_08014010_arg0 *) arg0)->m70), (temp_r2_2 != 0))) {
-        var_r0_2_a = *(s32 *)(0x030053C0 + ((((Rec_sub_08014010_arg0 *) arg0)->m5) * 0xC));
+        var_r0_2_a = D_030053C0[((Rec_sub_08014010_arg0 *) arg0)->m5][0];
         var_r0_2_a += 4;
         temp_r2_3 = (((Rec_sub_08014010_arg0 *) arg0)->m18);
         if ((((Rec_sub_08014010_temp_r2_3 *) temp_r2_3)->m8) != var_r0_2_a) {
@@ -246,7 +248,7 @@ block_30:
             }
         }
     } else {
-        var_r0_2_b = *(s32 *)(0x030053C0 + ((((Rec_sub_08014010_arg0 *) arg0)->m5) * 0xC));
+        do { var_r0_2_b = D_030053C0[((Rec_sub_08014010_arg0 *) arg0)->m5][0]; } while (0);
         temp_r1_8 = (((Rec_sub_08014010_arg0 *) arg0)->m18);
         if ((((Rec_sub_08014010_temp_r1_8 *) temp_r1_8)->m8) != var_r0_2_b) {
             (((Rec_sub_08014010_temp_r1_8 *) temp_r1_8)->m8) = var_r0_2_b;

@@ -18,7 +18,8 @@ extern f32 m2c_fbits;
 
 extern s32 D_03000000;
 
-s32 sub_08009834(void *arg0_in, s32 arg1, s32 arg2) {
+s32 sub_08009834(void *arg0_in_in, s32 arg1, s32 arg2) {
+  void * arg0_in;
   void * arg0;
     s32 temp_r0;
     s32 temp_r0_2;
@@ -33,7 +34,8 @@ s32 sub_08009834(void *arg0_in, s32 arg1, s32 arg2) {
     u16 *temp;
 
     temp = *(u16 **)0x03003E1C;
-  arg0 = arg0_in;
+  arg0_in = arg0_in_in;
+  do { arg0 = arg0_in; } while (0);
   arg0_in = 0;
     var_r7 = temp;
     if (var_r7 != NULL) {

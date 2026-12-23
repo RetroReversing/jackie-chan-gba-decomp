@@ -27,6 +27,8 @@ M2C_UNK sub_0801CBDA();                             /* extern */
 
 struct FixedRec_03004AE0 { u8 pad0[0x2]; s8 m2; u8 pad3[0x3]; u16 m6; u8 pad8[0x8]; s16 m10; };
 void sub_0800C390(void *arg0) {
+    u16 __repair_narrow_0;
+    s32 opk0_;
 
     s32 temp_r0;
     s32 var_r6;
@@ -53,8 +55,9 @@ do {
                 temp = *(u16 *)0x0802267A;
                 (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = (s8) temp;
                 *(s32 *)0x03000C20 = (s32) *(u16 *)0x0802267A;
-                (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = (u16) (3 | (((struct FixedRec_03004AE0 *)0x03004AE0)->m6));
-                sub_0801CBDA();
+                __repair_narrow_0 = (u16) (opk0_ = 3, opk0_ |= (((struct FixedRec_03004AE0 *)0x03004AE0)->m6));
+                (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = __repair_narrow_0;
+                sub_0801CBDA(arg0);
                 M2C_FIELD(arg0, s32 *, 0x20) = 0x0800C639;
             }
         } else {

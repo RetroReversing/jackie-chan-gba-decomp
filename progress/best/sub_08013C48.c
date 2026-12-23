@@ -73,7 +73,8 @@ typedef struct {
     u8 mC;
 } Rec_sub_08013C48_temp_r1_3;
 
-extern s32 D_03003E3C[];
+struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
+extern struct __at_D_03003E30_C D_03003E30;
 extern u8 D_030053C0[][12];
 
 void sub_08013C48(void *arg0) {
@@ -83,7 +84,6 @@ void sub_08013C48(void *arg0) {
     s32 var_r7;
     s32 var_r8;
     u16 *var_r6;
-    u32 temp_r1;
     s32 temp_r2_3 ;
     s32 var_r0_2 ;
     void *temp_r1_2;
@@ -104,11 +104,11 @@ void sub_08013C48(void *arg0) {
         var_r0 = &sub_08014A9C;
         goto block_37;
     }
-    temp_r2 = M2C_FIELD(D_03003E3C[M2C_FIELD((((Rec_sub_08013C48_arg0 *) arg0)->m18), u8 *, 0x23)], u16 *, 0x16) << 8;
-    temp_r1 = (((Rec_sub_08013C48_arg0 *) arg0)->m5C);
-    if (temp_r1 > (u32) (temp_r2 + 0xD000)) {
+    (void)&temp_r2;
+    temp_r2 = M2C_FIELD(D_03003E30.table[M2C_FIELD((((Rec_sub_08013C48_arg0 *) arg0)->m18), u8 *, 0x23)], u16 *, 0x16) << 8;
+    if (((((Rec_sub_08013C48_arg0 *) arg0)->m5C)) > (u32) (temp_r2 + 0xD000)) {
         var_r7 = 1;
-    } else if (temp_r1 < (u32) (temp_r2 + 0x2000)) {
+    } else if (((((Rec_sub_08013C48_arg0 *) arg0)->m5C)) < (u32) (temp_r2 + 0x2000)) {
         var_r7 = 2;
     }
     if (!((((Rec_sub_08013C48_arg0 *) arg0)->m58) & 0x808) && (sub_0800397C(sub_08003964(), 0xFF) <= 0x7EU)) {
@@ -131,11 +131,10 @@ void sub_08013C48(void *arg0) {
         (((Rec_sub_08013C48_arg0 *) arg0)->m70) = 0U;
         return;
     }
-    temp_r2_2 = (((Rec_sub_08013C48_arg0 *) arg0)->m18);
-    if (((u32) ((((Rec_sub_08013C48_arg0 *) arg0)->m28) << 0x1C) >> 0x1F) != (1 & (((Rec_sub_08013C48_temp_r2_2 *) temp_r2_2)->mC))) {
+    if (((u32) ((((Rec_sub_08013C48_arg0 *) arg0)->m28) << 0x1C) >> 0x1F) != (1 & (((Rec_sub_08013C48_temp_r2_2 *) (temp_r2_2 = (((Rec_sub_08013C48_arg0 *) arg0)->m18)))->mC))) {
         var_r1 = NULL;
-        var_r0_2 = (((Rec_sub_08013C48_temp_r2_2 *) temp_r2_2)->m10) | 8;
-        (((Rec_sub_08013C48_temp_r2_2 *) temp_r2_2)->m10) = var_r0_2;
+        (((Rec_sub_08013C48_temp_r2_2 *) temp_r2_2)->m10) = (((Rec_sub_08013C48_temp_r2_2 *) temp_r2_2)->m10) | 8;
+        var_r0_2 = (((Rec_sub_08013C48_temp_r2_2 *) temp_r2_2)->m10);
         if (var_r6 != NULL) {
             var_r1 = (((Rec_sub_08013C48_var_r6 *) var_r6)->m18);
             var_r0_2 = (((Rec_sub_08013C48_var_r1 *) var_r1)->m10) | 8;

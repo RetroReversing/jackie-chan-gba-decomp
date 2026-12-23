@@ -17,29 +17,32 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0802145C(M2C_UNK *, s32 *, s32);        /* extern */
-extern void **_080206A0;
+extern void **D_080206A0;
 
 void sub_08020654(void *arg0, s32 arg1) {
-    M2C_UNK sp0;
-    s32 sp14;
-    s32 sp18;
-    s32 sp1C;
-    s32 sp20;
-    s32 sp24;
+    struct {
+        s32 f14;
+        s32 f18;
+        s32 f1C;
+        s32 f20;
+        s32 f24;
+    } __repair_frame;
+    u8 sp0[0x14];
     M2C_UNK *sp28;
     void **temp_r4;
     void *temp_r0;
     void *temp_r2;
+    int temp;
 
-    temp_r0 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    temp_r4 = _080206A0;
+    do { temp_r0 = M2C_FIELD(arg0, M2C_UNK **, 4); } while (0);
+    temp = M2C_FIELD(temp_r0, u8 *, 1) * M2C_FIELD(temp_r0, u16 *, 4) * 2;
+    do { do { do { do { temp_r4 = D_080206A0; } while (0); } while (0); } while (0);
     temp_r2 = *temp_r4;
-    sp14 = M2C_FIELD(temp_r0, u8 *, 1) * M2C_FIELD(temp_r0, u16 *, 4) * 2;
-    sp18 = arg1;
-    sp1C = M2C_FIELD(temp_r2, s32 *, 0x20);
-    sp20 = M2C_FIELD(temp_r2, s32 *, 0x28);
-    sp24 = M2C_FIELD(temp_r2, s32 *, 0x24);
-    sub_0802145C(&sp0, &sp14, 0x14);
-    sp28 = &sp0;
-    ((M2C_UNK (*)())(*temp_r4 + 0x9C))(&sp0);
+    __repair_frame.f1C = M2C_FIELD(temp_r2, s32 *, 0x20);
+    __repair_frame.f18 = arg1; __repair_frame.f14 = temp;
+    __repair_frame.f20 = M2C_FIELD(temp_r2, s32 *, 0x28);
+    __repair_frame.f24 = M2C_FIELD(temp_r2, s32 *, 0x24);
+    sub_0802145C(sp0, &__repair_frame, 0x14);
+    sp28 = sp0;
+    ((M2C_UNK (*)())(*temp_r4 + 0x9C))(sp0); } while (0);
 }

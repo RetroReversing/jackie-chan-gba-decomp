@@ -37,10 +37,11 @@ typedef struct {
 } Rec_sub_0801CF30_temp_r3_2;
 
 s32 sub_0801CF30(s32 arg0) {
+    s32 opk0_;
 char *__repair_addr;
 
     s32 temp_r2;
-    u8 temp_r1;
+    s32 temp_r1;
     u8 temp_r1_2;
     u8 temp_r4;
     void *temp_r0;
@@ -51,10 +52,10 @@ char *__repair_addr;
 __repair_addr = (char *)((void *)0x0801CFC0);
 
     if ((((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m0) == (temp_r2 = M2C_FIELD(__repair_addr, s32 *, 8))) {
-        temp_r1 = (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m2) & 0x80;
+        temp_r1 = (opk0_ = 0x80, opk0_ &= (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m2));
         (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m2) = temp_r1;
         if (temp_r1 != 0x80) {
-            temp_r3 = (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m4) + 0xC + temp_r0;
+            temp_r3 = (void *)((((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m4)); temp_r3 = (void *)((char *)temp_r3 + (s32)(0xC + temp_r0));
             if ((((Rec_sub_0801CF30_temp_r3 *) temp_r3)->m0) == temp_r2) {
                 temp_r4 = (((Rec_sub_0801CF30_temp_r3 *) temp_r3)->m2);
                 if (!(1 & temp_r4)) {
@@ -68,21 +69,30 @@ __repair_addr = (char *)((void *)0x0801CFC0);
                 goto block_6;
             }
             /* Duplicate return node #12. Try simplifying control flow for better match */
-            return 0;
+            __shared_return_0:
+    return 1;
         }
 block_6:
         temp_r3_2 = (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m8);
         if (temp_r3_2 != NULL) {
             if ((((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m0) == temp_r2) {
-                goto repair_exit;
+                if (!(1 & (((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m2))) {
+                    temp_r1_2 = (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m2);
+                    (((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m2) = temp_r1_2;
+                    (((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m4) = (s32) ((((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m4) + 0xC + (((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m4));
+                    if (!(0x80 & temp_r1_2)) {
+                        M2C_FIELD(((((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m4) + 0xC + temp_r0), M2C_UNK **, 8) = temp_r3_2;
+                    }
+                }
+                /* Duplicate return node #11. Try simplifying control flow for better match */
+                return 1;
             }
             /* Duplicate return node #12. Try simplifying control flow for better match */
-            return 0;
+            goto __shared_return_0;
         }
         return 1;
     }
-    return 0;
-repair_exit:
+    goto __shared_return_0;
     if (!(1 & (((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m2))) {
                     temp_r1_2 = (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m2);
                     (((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m2) = temp_r1_2;

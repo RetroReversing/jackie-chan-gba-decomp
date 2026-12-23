@@ -40,9 +40,7 @@ typedef struct {
 
 void sub_080178E8(void *arg0) {
     void *temp;
-    (((Rec_sub_080178E8_arg0 *) arg0)->m3C) = &sub_080178AC;
-    (((Rec_sub_080178E8_arg0 *) arg0)->m38) = &sub_080178A8;
-    (((Rec_sub_080178E8_arg0 *) arg0)->m40) = &sub_080178E4;
+    (((Rec_sub_080178E8_arg0 *) arg0)->m40) = &sub_080178E4; (((Rec_sub_080178E8_arg0 *) arg0)->m38) = &sub_080178A8; (((Rec_sub_080178E8_arg0 *) arg0)->m3C) = &sub_080178AC;
     (((Rec_sub_080178E8_arg0 *) arg0)->m34) = sub_08017878;
     sub_08017F1C(arg0, 0x083C5298);
     (((Rec_sub_080178E8_arg0 *) arg0)->m0) = (u8) (-0x11 & (((Rec_sub_080178E8_arg0 *) arg0)->m0));

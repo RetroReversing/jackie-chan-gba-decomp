@@ -26,21 +26,27 @@ extern u8 D_03000000;
 extern s32 D_0300503C;
 extern s32 D_03005044;
 
+typedef struct { unsigned char pad_0[92]; int field_5C; int field_60; int field_64; } __repair_record_var_r1;
 void sub_08007334(void *arg0) {
     u16 *var_r1;
     u32 temp_r4;
+    u32 temp_r4_old;
     u32 temp_r5;
     u32 temp_r6;
+    u32 temp;
 
     var_r1 = *(u16 **)0x03003E1C;
     if (var_r1 != NULL) {
         var_r1 = *(s8 *)(D_03000000 * 1 + (int)var_r1);
     }
-    temp_r4 = (u32) (M2C_FIELD(var_r1, s32 *, 0x5C) << 8) >> 0x10;
-    temp_r6 = (u32) (M2C_FIELD(var_r1, s32 *, 0x60) << 8) >> 0x10;
-    temp_r5 = (u32) (M2C_FIELD(var_r1, s32 *, 0x64) << 8) >> 0x10;
-    D_0300503C = sub_0800950C(0x48, (u16) (temp_r4 - 0x28), temp_r6, temp_r5);
-    D_03005044 = sub_0800950C(0x44, (u16) (temp_r4 + 0x28), temp_r6, temp_r5);
+    temp_r4 = (u32) (((__repair_record_var_r1*)var_r1)->field_5C << 8) >> 0x10;
+    temp_r6 = (u32) (((__repair_record_var_r1*)var_r1)->field_60 << 8) >> 0x10;
+    temp_r5 = (u32) (((__repair_record_var_r1*)var_r1)->field_64 << 8) >> 0x10;
+    temp_r4_old = temp_r4;
+    temp_r4 = temp_r4 + 0x28;
+    temp = temp_r4;
+    D_0300503C = sub_0800950C(0x48, (u16) (temp_r4_old - 0x28), temp_r6, temp_r5);
+    D_03005044 = sub_0800950C(0x44, (u16) temp, temp_r6, temp_r5);
     sub_0800BF74(var_r1);
     sub_080031E8(0);
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = sub_080072EC;

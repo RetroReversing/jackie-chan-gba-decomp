@@ -19,10 +19,12 @@ extern f32 m2c_fbits;
 s32 sub_08004550(s32, s32, u8);                     /* extern */
 u32 sub_08021324(u32, s32);                         /* extern */
 
-void sub_0800E25C(u32 arg0, s32 arg1, u8 arg2) {
+void sub_0800E25C(u32 arg0, f32 unused_parameter, s32 arg1, u8 arg2) {
+    u8 __repair_narrow_0;
+    u8 __repair_narrow_1;
     s32 var_r9;
     u16 *var_r2;
-    u32 var_r5;
+    
     u32 var_r6;
     u8 temp_r0;
     u8 var_r4;
@@ -30,8 +32,6 @@ void sub_0800E25C(u32 arg0, s32 arg1, u8 arg2) {
     u8 var_r7;
     void *temp_r1;
     void *temp_r1_2;
-
-    var_r5 = arg0;
     var_r7 = arg1;
     var_r9 = 0;
     var_r4 = 0;
@@ -39,8 +39,8 @@ void sub_0800E25C(u32 arg0, s32 arg1, u8 arg2) {
         *(s32 *)(0x03000C38 + (var_r4 * 4)) = sub_08004550(0xB, 0, arg2);
         var_r4 += 1;
 if (!((u32) var_r4 <= 5U)) {
-var_r6 = 0x186A0;
-    var_r4_2 = 0;
+var_r4_2 = 0;
+    var_r6 = 0x186A0;
     do {
         if (var_r4_2 == 5) {
             var_r9 = -1;
@@ -51,20 +51,22 @@ var_r6 = 0x186A0;
         }
         M2C_FIELD(M2C_FIELD(var_r2, M2C_UNK **, 0x18), s16 *, 0xE) = (s16) var_r7;
         *(u8 *)0x03000C30 = 0;
-        if (var_r5 >= var_r6) {
+        if (arg0 >= var_r6) {
             var_r4 = *(u8 *)0x03000C30;
             do {
-                var_r5 -= var_r6;
+                arg0 -= var_r6;
                 temp_r0 = var_r4 + 1;
                 var_r4 = temp_r0;
-            } while (var_r5 >= var_r6);
+            } while (arg0 >= var_r6);
             *(u8 *)0x03000C30 = temp_r0;
         }
         if ((*(u8 *)0x03000C30 != 0) || (var_r9 != 0)) {
 do {
             temp_r1 = M2C_FIELD(var_r2, M2C_UNK **, 0x18);
-            M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xEF & M2C_FIELD(temp_r1, u8 *, 0xC));
-            M2C_FIELD(M2C_FIELD(var_r2, M2C_UNK **, 0x18), u8 *, 9) = (u8) *(u8 *)0x03000C30;
+            __repair_narrow_0 = (u8) (0xEF & M2C_FIELD(temp_r1, u8 *, 0xC));
+            M2C_FIELD(temp_r1, u8 *, 0xC) = __repair_narrow_0;
+            __repair_narrow_1 = (u8) *(u8 *)0x03000C30;
+            M2C_FIELD(M2C_FIELD(var_r2, M2C_UNK **, 0x18), u8 *, 9) = __repair_narrow_1;
             var_r9 = -1;
             var_r7 += 0xA;
 } while (0);

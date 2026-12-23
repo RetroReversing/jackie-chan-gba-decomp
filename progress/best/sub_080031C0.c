@@ -18,12 +18,24 @@ extern f32 m2c_fbits;
 
 extern s32 D_03000000;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) entry = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
+
+extern u16 *D_03000A58;
+
 s32 sub_080031C0(void) {
     u16 *var_r1;
 
-    var_r1 = *(u16 **)0x03000A58;
-    if (var_r1 != NULL) {
-        var_r1 = *var_r1 + D_03000000;
-    }
+    var_r1 = resolve_entry((u16 **)&(D_03000A58), (u32 *)&D_03000000);
     return 1 & ~((u8) M2C_FIELD(M2C_FIELD(var_r1, M2C_UNK **, 0x18), u8 *, 0xC) >> 4);
 }

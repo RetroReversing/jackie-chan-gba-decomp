@@ -20,35 +20,41 @@ s32 sub_0801CE9C(s32);                              /* extern */
 extern s32 _0801CD80;
 extern u8 *_0801CD84;
 
+typedef struct { unsigned char pad[28]; int value; } __repair_field_1C;
 void sub_0801C9E8(void *arg0) {
+    
+    u32 lit_40000B0;
     s32 carry;
     s32 temp_r0_2;
     s32 temp_r0_6;
     s32 temp_r5;
     s32 temp_r5_2;
     u8 temp_r0;
+u8 __repair_result_temp_r0;
     u8 temp_r0_5;
     s32 temp;
 
-    do { temp_r0 = M2C_FIELD(arg0, u8 *, 0); } while (0);
-    temp_r5 = temp_r0 << 5;
-    carry = temp_r0 * 0xC0;
+    do { do { __repair_result_temp_r0 = M2C_FIELD(arg0, u8 *, 0); } while (0);
+    temp_r5 = __repair_result_temp_r0 << 5;
+    carry = __repair_result_temp_r0 * 0xC0;
     carry = sub_0801CE9C(carry);
-    temp_r0_2 = carry;
-    M2C_FIELD(arg0, s32 *, 0x1C) = temp_r0_2;
+    temp_r0_2 = carry;carry=0;
+    ((__repair_field_1C *)arg0)->value = temp_r0_2;
     temp_r0_2 += temp_r5;
     M2C_FIELD(arg0, s32 *, 0x24) = temp_r0_2;
     temp_r0_2 += temp_r5;
     M2C_FIELD(arg0, s32 *, 0x2C) = temp_r0_2;
     M2C_FIELD(arg0, s32 *, 0x34) = (s32) (temp_r0_2 + temp_r5);
-    M2C_FIELD((void *)0x040000B0, s32 *, 0x28) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
-    M2C_FIELD((void *)0x040000B0, s32 *, 0x24) = (s32) M2C_FIELD(arg0, s32 *, 0x14);
-    temp = (s32) (_0801CD80 | (temp_r0 * 8));
-    M2C_FIELD((void *)0x040000B0, s32 *, 0x2C) = temp;
-    M2C_FIELD(arg0, s16 *, 8) = -1;
-    temp_r0_5 = M2C_FIELD(arg0, u8 *, 1);
-    temp_r5_2 = temp_r0_5 << 5;
-    temp_r0_6 = sub_0801CE9C(temp_r0_5 * 0xC0);
+    lit_40000B0 = 0x40000B0;
+    M2C_FIELD((void *)lit_40000B0, s32 *, 0x28) = (s32) ((__repair_field_1C *)arg0)->value;
+    M2C_FIELD((void *)lit_40000B0, s32 *, 0x24) = (s32) M2C_FIELD(arg0, s32 *, 0x14);
+    temp = (s32) (_0801CD80 | (__repair_result_temp_r0 * 8));
+    M2C_FIELD((void *)lit_40000B0, s32 *, 0x2C) = temp;
+    temp = -1;
+    M2C_FIELD(arg0, s16 *, 8) = temp;
+    temp_r0 = M2C_FIELD(arg0, u8 *, 1);
+    temp_r5_2 = temp_r0 << 5;
+    temp_r0_6 = sub_0801CE9C(temp_r0 * 0xC0);
     M2C_FIELD(arg0, s32 *, 0x20) = temp_r0_6;
     temp_r0_6 += temp_r5_2;
     M2C_FIELD(arg0, s32 *, 0x28) = temp_r0_6;
@@ -56,9 +62,9 @@ void sub_0801C9E8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = temp_r0_6;
     temp_r0_6 += temp_r5_2;
     M2C_FIELD(arg0, s32 *, 0x38) = temp_r0_6;
-    M2C_FIELD((void *)0x040000B0, s32 *, 0x28) = temp_r0_6;
-    M2C_FIELD((void *)0x040000B0, s32 *, 0x24) = (s32) M2C_FIELD(arg0, s32 *, 0x18);
-    M2C_FIELD((void *)0x040000B0, s32 *, 0x2C) = (s32) (_0801CD80 | (temp_r0_5 * 8));
-    M2C_FIELD(arg0, s16 *, 0xA) = -1;
+    M2C_FIELD((void *)lit_40000B0, s32 *, 0x28) = temp_r0_6;
+    M2C_FIELD((void *)lit_40000B0, s32 *, 0x24) = (s32) M2C_FIELD(arg0, s32 *, 0x18);
+    M2C_FIELD((void *)lit_40000B0, s32 *, 0x2C) = (s32) (_0801CD80 | (temp_r0 * 8));
+    M2C_FIELD(arg0, s16 *, 0xA) = -1; } while (0);
     *_0801CD84 |= 1;
 }

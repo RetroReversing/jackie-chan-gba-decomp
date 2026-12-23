@@ -6,25 +6,27 @@ void sub_08009DB8(s32 arg0) {
     u32 temp_r0;
     u32 var_r4;
     u8 *var_r3;
+    u8 *var_r3_entry;
     s32 temp_r1;
     
     u8 temp_r2_2;
 
     var_r4 = 0;
-    var_r3 = arg0 + 0xEC;
+    var_r3_entry = arg0 + 0xEC;
     do {
         temp_r2 = 1 << var_r4;
         if (*(u16 *)0x03004FD0 & temp_r2) {
             *var_r3 = ((opk1_ = 2, opk1_ |= *var_r3) & 3) | 0x30;
         }
-        temp_r1 = *var_r3;
-        if (((s32) (((u8) temp_r1) << 0x1E) < 0) && !(temp_r2 & *(u16 *)0x03004FD4)) {
-            *var_r3 = (opk0_ = ~2, opk0_ &= (1 | ((u8) temp_r1)));
+        temp_r0 = *var_r3;
+        if (((s32) (((u8) temp_r0) << 0x1E) < 0) && !(temp_r2 & *(u16 *)0x03004FD4)) {
+            *var_r3 = (opk0_ = ~2, opk0_ &= (1 | ((u8) temp_r0)));
         }
         temp_r2_2 = *var_r3;
         temp_r0 = temp_r2_2 >> 2;
         if ((s32) temp_r0 > 0) {
-            temp_r1 = (3 & temp_r2_2) | ((temp_r0 - 1) * 4);
+            s32 temp_r2_a1;
+            temp_r2_a1 = ((temp_r0 - 1) * 4); temp_r1 = (3 & temp_r2_2) | temp_r2_a1;
             *var_r3 = ((u8) temp_r1);
             if (((u32) (((u8) temp_r1) << 0x18) >> 0x1A) == 0) {
                 *var_r3 = ((u8) temp_r1) & ~1 & ~2;

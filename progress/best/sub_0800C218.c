@@ -79,10 +79,10 @@ void sub_0800C218(void *arg0) {
         do { temp_r2_2 = M2C_FIELD(arg0, u8 *, 0x28); } while (0);
         if ((s32) (temp_r2_2 << 0x1C) < 0) {
             var_r0_3 = -9 & temp_r2_2;
-    M2C_FIELD(arg0, u8 *, 0x28) = var_r0_3;
+    do { M2C_FIELD(arg0, u8 *, 0x28) = var_r0_3; } while (0);
     } else {
             var_r0_3 = 8 | temp_r2_2;
-    do { M2C_FIELD(arg0, u8 *, 0x28) = var_r0_3; } while (0);
+    do { do { M2C_FIELD(arg0, u8 *, 0x28) = var_r0_3; } while (0); } while (0);
     }
     }
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_0800BD7C;

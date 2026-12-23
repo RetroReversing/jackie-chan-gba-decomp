@@ -22,7 +22,7 @@ void sub_0801E444(s32 arg0, s32 arg1, u16 arg2) {
 
     temp_r6 = *(u16 *)0x04000208;
     *(u16 *)0x04000208 = 0;
-    *(u16 *)0x04000204 = (*(u16 *)0x04000204 & 0xF8FF) | M2C_FIELD(*(void **)0x03005470, u16 *, 6);
+    *(volatile u16 *)0x04000204 = (*(volatile u16 *)0x04000204 & 0xF8FF) | M2C_FIELD(*(void **)0x03005470, u16 *, 6);
     *(s32 *)0x040000D4 = arg0;
     *(s32 *)0x040000D8 = arg1;
     M2C_FIELD((void *)0x040000DC, s32 *, 0) = (s32) (arg2 | 0x80000000);

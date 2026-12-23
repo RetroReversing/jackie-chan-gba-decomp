@@ -61,10 +61,9 @@ void sub_08001A3C(u8 arg0) {
     void *temp_r1;
     int temp;
 
-    temp_r4 = arg0;
+    do { do { temp_r4 = arg0; } while (0); } while (0);
     sub_0802145C(sp0, 0x080220D4, 0xF0);
-    temp = temp_r4 * 0x10;
-    temp_r7 = temp;
+    temp_r7 = (temp_r4 * 0x10);
     do { do { temp_r1 = sp0 + temp_r7; } while (0); } while (0);
     D_03003E64 = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m0);
     D_03003DF4 = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m2);
@@ -73,9 +72,9 @@ void sub_08001A3C(u8 arg0) {
     temp_r5 = (((Rec_sub_08001A3C_temp_r1 *) temp_r1)->m8);
     temp = (*sub_0801C9C6(D_03003E64) << 0xB); D_03004BB4 = temp + 0xFFFFFF00;
     D_03004BB8 = temp_r5;
-    D_03003E08 = sub_08009F78(temp_r4, 0x03003E30);
+    do { do { D_03003E08 = sub_08009F78(temp_r4, 0x03003E30); } while (0); } while (0);
     sub_08018EB4();
-    sub_0801CFE0(0x03003E30, 0x03004AE0, 0x1B, temp_r4);
+    do { sub_0801CFE0(0x03003E30, 0x03004AE0, 0x1B, temp_r4); } while (0);
     if (D_03003E84 == 0) {
         sub_08004258(*(&spC + temp_r7));
     }
@@ -88,7 +87,7 @@ void sub_08001A3C(u8 arg0) {
     if (D_03004FCC != 0) {
         var_r1 = *(u16 **)0x03003E1C;
         if (var_r1 != NULL) {
-            temp_r7 = (s32)&D_03000000; var_r1 = *(s8 *)var_r1 + temp_r7;
+             var_r1 = *(s8 *)var_r1 + ((s32)&D_03000000);
         }
         (((Rec_sub_08001A3C_var_r1 *) var_r1)->mE4) = 0xFFFF;
     }

@@ -19,10 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08000A00(s32);                          /* extern */
 M2C_UNK sub_080028D0(u8, u8);                       /* extern */
 M2C_UNK sub_080183EC(void *);                       /* extern */
-s32 sub_0801BDEC(u8, s32);                          /* extern */
+s32 sub_0801BDEC(void *, void *, u8, s32);                          /* extern */
 s8 sub_08021324(u8, s32);                           /* extern */
 
 void sub_08017F1C(void *arg0, void *arg1) {
+    s8 __repair_narrow_0;
+    u8 key;
     s8 temp_r0;
     u16 *var_r7;
     u8 temp_r3;
@@ -30,18 +32,19 @@ void sub_08017F1C(void *arg0, void *arg1) {
     u8 temp_copy;
     u32 temp;
 
-    var_r7 = *(u16 **)0x03005040;
-    if (var_r7 != NULL) {
+    if (*(u16 **)0x03005040 != NULL) {
+        var_r7 = *(u16 **)0x03005040;
         var_r7 = (*(s32 *)0x03000000) + (*var_r7);
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(M2C_FIELD(arg1, u8 *, 4), 0x03004B20);
+    M2C_FIELD(arg0, s32 *, 0x18) = sub_0801BDEC(arg0, arg1, M2C_FIELD(arg1, u8 *, 4), 0x03004B20);
     temp_r3 = M2C_FIELD(arg1, u8 *, 0);
     {
         u32 __repair_shifted_0 = temp_r3 << 0x1D;
         u32 __repair_shifted_1 = temp_r3 << 0x1C;
-        __repair_shifted_0 >>= 0x1F;
         __repair_shifted_1 >>= 0x1F;
-        temp = (((-2 & M2C_FIELD(arg0, u8 *, 0x28)) | (__repair_shifted_0)) & 0x7F) | ((__repair_shifted_1) << 7);
+        key = M2C_FIELD(arg0, u8 *, 0x28);
+        __repair_shifted_0 >>= 0x1F;
+        temp = ((__repair_shifted_1) << 7) | (((-2 & key) | (__repair_shifted_0)) & 0x7F);
     }
     temp_copy = (u8) M2C_FIELD(arg1, u8 *, 8);
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) temp;
@@ -50,9 +53,9 @@ void sub_08017F1C(void *arg0, void *arg1) {
         sub_080183EC(arg0);
     }
     sub_080028D0(M2C_FIELD(arg1, u8 *, 9), M2C_FIELD(arg0, u8 *, 0x2C));
-    temp_r0 = sub_08021324(M2C_FIELD(arg0, u8 *, 0x2C), 3);
-    M2C_FIELD(arg0, s8 *, 0xD8) = temp_r0;
-    M2C_FIELD((arg0 + 0xD8), s8 *, 1) = (s8) (temp_r0 * 2);
+    M2C_FIELD(arg0, s8 *, 0xD8) = (temp_r0 = sub_08021324(M2C_FIELD(arg0, u8 *, 0x2C), 3));
+    __repair_narrow_0 = (s8) (temp_r0 * 2);
+    M2C_FIELD((arg0 + 0xD8), s8 *, 1) = __repair_narrow_0;
     if (M2C_FIELD(arg1, s32 *, 0xC) != 0) {
         *var_r7 = (u8) (1 | *var_r7);
         sub_08000A00(M2C_FIELD(arg1, s32 *, 0xC));

@@ -44,7 +44,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_08007BD4_temp_r1;
 
-extern s32 D_03000000;
+extern u8 D_03000000;
 
 extern s32 D_03005050[];
 

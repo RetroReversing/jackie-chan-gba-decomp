@@ -21,6 +21,19 @@ u8 sub_08009B20(u8);                                /* extern */
 
 extern s32 D_03000000;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) entry = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
+
 void sub_0800E34C(u8 arg0, u8 arg1) {
     u16 *var_r4;
     u8 temp_r1;
@@ -32,9 +45,7 @@ void sub_0800E34C(u8 arg0, u8 arg1) {
     var_r5 = 0;
     do {
         var_r4 = sub_08004550(0xA, 0, temp_r6);
-        if (var_r4 != NULL) {
-            var_r4 = *var_r4 + D_03000000;
-        }
+        var_r4 = resolve_entry((u16 **)&var_r4, (u32 *)&D_03000000);
         M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0x18), s16 *, 0xE) = (s16) (arg0 + (var_r5 * 0xA));
         M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0x18), s16 *, 0x12) = (s16) temp_r6;
         temp_r1 = sub_08009B20(var_r5);

@@ -79,6 +79,9 @@ typedef struct {
     u8 mC;
 } Rec_sub_0800912C_temp_r1_4;
 
+extern s32 D_03000000;
+extern f32 D_03004BB4;
+
 void sub_0800912C(void *arg0) {
     s32 temp_r0;
     s32 temp_r2;
@@ -97,7 +100,7 @@ void sub_0800912C(void *arg0) {
     temp_r3 = (((Rec_sub_0800912C_arg0 *) arg0)->m18);
     (((Rec_sub_0800912C_temp_r3 *) temp_r3)->mE) = (s16) ((u32) (((Rec_sub_0800912C_arg0 *) arg0)->m5C) >> 8);
     (((Rec_sub_0800912C_temp_r3 *) temp_r3)->mD) = (s8) (((Rec_sub_0800912C_arg0 *) arg0)->m5C);
-    temp_r2 = *(s32 *)0x03004BB4;
+    temp_r2 = D_03004BB4;
     (((Rec_sub_0800912C_temp_r3 *) temp_r3)->m12) = (s16) ((u32) ((temp_r2 - (((Rec_sub_0800912C_arg0 *) arg0)->m64)) - (((Rec_sub_0800912C_arg0 *) arg0)->m60)) >> 8);
     (((Rec_sub_0800912C_temp_r3 *) temp_r3)->m11) = (s8) ((temp_r2 - (((Rec_sub_0800912C_arg0 *) arg0)->m64)) - (((Rec_sub_0800912C_arg0 *) arg0)->m60));
     ((struct { u8 lo_:2; u8 f_:1; u8 hi_:5; } *) &(((Rec_sub_0800912C_arg0 *) arg0)->m28))->f_ = 0;
@@ -105,7 +108,7 @@ void sub_0800912C(void *arg0) {
     if (temp_r1 != NULL) {
         var_r2 = temp_r1;
         if (var_r2 != NULL) {
-            var_r2 = *var_r2 + *(s32 *)0x03000000;
+            temp_r2 = *(s8 *)var_r2; var_r2 = (temp_r2) + (D_03000000);
         }
         if ((var_r2 != NULL) && ((((Rec_sub_0800912C_var_r2 *) var_r2)->m1) == 4)) {
             (((Rec_sub_0800912C_var_r2 *) var_r2)->m5C) = (u32) (((Rec_sub_0800912C_arg0 *) arg0)->m5C);

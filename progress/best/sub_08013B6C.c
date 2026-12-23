@@ -51,21 +51,24 @@ typedef struct {
 } Rec_sub_08013B6C_temp_r2_2;
 
 void sub_08013B6C(void *arg0) {
-    s32 held0_ = 0;
+    u8 __repair_narrow_0;
+    s32 held0_;
     s32 temp;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r1;
-    s32 temp_r5 ;
-    s32 var_r1 ;
+    s32 temp_r5;
+    s32 var_r1;
     void *temp_r2;
     void *temp_r2_2;
+    held0_ = 0;
 
     temp_r0 = (((Rec_sub_08013B6C_arg0 *) arg0)->m5) * 0xC;
     temp = (temp_r0 + 0x030053C0);
     temp = M2C_FIELD(temp, u8 *, 0xA);
     temp_r5 = temp;
-    (((Rec_sub_08013B6C_arg0 *) arg0)->m2B) = (u8) *(s32 *)(0x030053C4 + (s32) (*(u8 *)0x03003C88 + temp_r0));
+    __repair_narrow_0 = (u8) *(s32 *)(0x030053C4 + (s32) (*(u8 *)0x03003C88 + temp_r0));
+    (((Rec_sub_08013B6C_arg0 *) arg0)->m2B) = __repair_narrow_0;
     temp_r0_2 = sub_0800397C(sub_08003964(), 0x96);
     if (temp_r0_2 <= 0x27) {
         var_r1 = *(s32 *)(0x030053C0 + ((((Rec_sub_08013B6C_arg0 *) arg0)->m5) * 0xC));
@@ -83,7 +86,7 @@ void sub_08013B6C(void *arg0) {
         return; }
     }
     if (temp_r0_2 <= 0x59) {
-        var_r1 = *(s32 *)(0x030053C0 + ((((Rec_sub_08013B6C_arg0 *) arg0)->m5) * 0xC)) + 1;
+        var_r1 = *(s32 *)(0x030053C0 + ((((Rec_sub_08013B6C_arg0 *) arg0)->m5) * 0xC));/*__repair_loop_weight*/do { var_r1 += 1;} while (0);
         temp_r2 = (((Rec_sub_08013B6C_arg0 *) arg0)->m18);
         if ((((Rec_sub_08013B6C_temp_r2 *) temp_r2)->m8) != var_r1) {
             (((Rec_sub_08013B6C_temp_r2 *) temp_r2)->m8) = var_r1;
@@ -97,7 +100,7 @@ void sub_08013B6C(void *arg0) {
         return;
     }
     if ((temp_r0_2 <= 0x95) && (temp_r5 & 1)) {
-        temp_r1 = *(s32 *)(0x030053C0 + ((((Rec_sub_08013B6C_arg0 *) arg0)->m5) * 0xC)) + 0xE;
+        temp_r1 = *(s32 *)(0x030053C0 + ((((Rec_sub_08013B6C_arg0 *) arg0)->m5) * 0xC)); do { temp_r1 += 0xE; } while (0);
         temp_r2_2 = (((Rec_sub_08013B6C_arg0 *) arg0)->m18);
         if ((((Rec_sub_08013B6C_temp_r2_2 *) temp_r2_2)->m8) != temp_r1) {
             (((Rec_sub_08013B6C_temp_r2_2 *) temp_r2_2)->m8) = temp_r1;

@@ -18,27 +18,39 @@ extern f32 m2c_fbits;
 
 extern s32 D_03000000;
 
-void sub_08007080(void *arg0, u16 *arg1, u8 arg2) {
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) entry = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
+
+void sub_08007080(void *arg0, u16 *arg1, f32 unused_parameter, u8 arg2) {
     u16 *var_r3;
     u32 temp_r2_2;
     u32 temp_r2_3;
     void *temp_r0;
     
-    int temp2;
+    
+int __repair_phase_temp2;
 
-    var_r3 = arg1;
-    if (var_r3 != NULL) {
-        var_r3 = (D_03000000) + (*var_r3);
-    }
-    do { temp2 = arg2 * 4;
+    var_r3 = 0;
+    var_r3 = resolve_entry((u16 **)&arg1, (u32 *)&D_03000000);
+    do { __repair_phase_temp2 = arg2 * 4;
     temp_r0 = arg0 + 0x28;
-    *(u8 *)(temp_r0 + temp2) = arg1;
+    *(u8 *)(temp_r0 + __repair_phase_temp2) = arg1;
     temp_r2_2 = arg2 + 1;
     if (temp_r2_2 > (u32) M2C_FIELD(arg0, u32 *, 0x430)) {
         M2C_FIELD(arg0, u32 *, 0x430) = temp_r2_2;
     } } while (0);
     temp_r0 = M2C_FIELD(var_r3, M2C_UNK **, 0x18);
-    temp_r2_3 = (M2C_FIELD(temp_r0, u16 *, 0xE) << 8) | M2C_FIELD(temp_r0, u8 *, 0xD);
+    __repair_phase_temp2 = (M2C_FIELD(temp_r0, u16 *, 0xE) << 8); temp_r2_3 = __repair_phase_temp2 | M2C_FIELD(temp_r0, u8 *, 0xD);
     if (temp_r2_3 > (u32) M2C_FIELD(arg0, u32 *, 0x434)) {
 do {
         M2C_FIELD(arg0, u32 *, 0x434) = temp_r2_3;

@@ -16,54 +16,52 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct { void * field_0; unsigned short field_4; unsigned char pad_6[2]; unsigned short field_8; unsigned char pad_A[2]; int field_C; } __repair_record_arg0;
 s32 sub_08002A68(void *arg0) {
     s32 ret;
     u16 ret_own;
     s32 var_r4;
     u16 *var_r5;
-    u16 temp_r0;
     u16 temp_r0_2;
     u16 temp_r2;
     void *temp_r1;
 
-    var_r5 = M2C_FIELD(arg0, u16 **, 0);
+    var_r5 = ((__repair_record_arg0*)arg0)->field_0;
     if (var_r5 != NULL) {
         var_r5 = *var_r5 + *(s32 *)0x03000000;
     }
-    var_r4 = 0;
-    if ((s32) (s16) M2C_FIELD(arg0, u16 *, 4) > 0) {
-        temp_r2 = M2C_FIELD(arg0, u16 *, 8);
+    do { var_r4 = 0;
+    if ((s32) (s16) ((__repair_record_arg0*)arg0)->field_4 > 0) {
+        temp_r2 = ((__repair_record_arg0*)arg0)->field_8;
         ret_own = 0x1000;
         if (temp_r2 != ret_own) {
-            temp_r0 = M2C_FIELD(arg0, u16 *, 4) + temp_r2;
-            M2C_FIELD(arg0, u16 *, 8) = temp_r0;
-            if ((u32) temp_r0 > 0x1000U) {
-                M2C_FIELD(arg0, u16 *, 8) = 0x1000U;
+            ((__repair_record_arg0*)arg0)->field_8 = ((__repair_record_arg0*)arg0)->field_4 + temp_r2;
+            if ((u32) ((__repair_record_arg0*)arg0)->field_8 > 0x1000U) {
+                ((__repair_record_arg0*)arg0)->field_8 = 0x1000U;
             }
         } else {
-            goto block_7;
+            var_r4 = -1;
         }
     } else {
-        temp_r0_2 = 0 - M2C_FIELD(arg0, u16 *, 4);
-        ret_own = M2C_FIELD(arg0, u16 *, 8);
+        do { do { temp_r0_2 = 0 - ((__repair_record_arg0*)arg0)->field_4; } while (0); } while (0);
+        ret_own = ((__repair_record_arg0*)arg0)->field_8;
         if (ret_own == 0) {
-block_7:
             var_r4 = -1;
         } else if ((u32) ret_own > (u32) temp_r0_2) {
-            M2C_FIELD(arg0, u16 *, 8) = (u16) (ret_own - temp_r0_2);
+            ((__repair_record_arg0*)arg0)->field_8 = (u16) (ret_own - temp_r0_2);
         } else {
-            M2C_FIELD(arg0, u16 *, 8) = 0U;
+            ((__repair_record_arg0*)arg0)->field_8 = 0U;
         }
     }
-    *(s16 *)0x04000052 = ((u16) M2C_FIELD(arg0, u16 *, 8) >> 8) | 0x900;
+    *(s16 *)0x04000052 = ((u16) ((__repair_record_arg0*)arg0)->field_8 >> 8) | 0x900; } while (0);
     if (var_r4 == 0) {
         ret = 0;
     } else {
         *(s16 *)0x04000052 = 0x908;
         temp_r1 = M2C_FIELD(var_r5, M2C_UNK **, 0x18);
         M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xBF & M2C_FIELD(temp_r1, u8 *, 0xC));
-        M2C_FIELD(var_r5, s32 *, 0x20) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
-        M2C_FIELD(arg0, u16 **, 0) = NULL;
+        M2C_FIELD(var_r5, s32 *, 0x20) = (s32) ((__repair_record_arg0*)arg0)->field_C;
+        ((__repair_record_arg0*)arg0)->field_0 = NULL;
         ret = -1;
     }
     return ret;

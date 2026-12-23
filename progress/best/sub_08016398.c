@@ -61,7 +61,7 @@ void sub_08016398(void *arg0_in_in) {
     (((Rec_sub_08016398_temp_r0 *) temp_r0)->m8) = 0;
     (((Rec_sub_08016398_temp_r0 *) temp_r0)->m9) = 0;
     (((Rec_sub_08016398_temp_r0 *) temp_r0)->mB) = 0;
-    (((Rec_sub_08016398_temp_r0 *) temp_r0)->mC) = (u8) (0xF7 & (((Rec_sub_08016398_temp_r0 *) ((((Rec_sub_08016398_arg0 *) arg0)->m18)))->mC));
+    (((Rec_sub_08016398_temp_r0 *) ((((Rec_sub_08016398_arg0 *) arg0)->m18)))->mC) = (u8) (0xF7 & (((Rec_sub_08016398_temp_r0 *) ((((Rec_sub_08016398_arg0 *) arg0)->m18)))->mC));
     (((Rec_sub_08016398_arg0 *) arg0)->m29) = (u8) (-5 & (((Rec_sub_08016398_arg0 *) arg0)->m29));
     M2C_FIELD((arg0 + 0x29), s8 *, 3) = 0x50;
     temp_r4 = sub_0800397C(sub_08003964(), 0xE0) + 0xD0;

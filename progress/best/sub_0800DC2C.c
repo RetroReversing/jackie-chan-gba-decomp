@@ -30,10 +30,12 @@ typedef struct {
 
 void sub_0800DC2C(void *arg0) {
 char *__repair_addr;
+    s16 arg_load;
 
     (((Rec_sub_0800DC2C_arg0 *) arg0)->m68) = 0;
     (((Rec_sub_0800DC2C_arg0 *) arg0)->m70) = 0;
-    sub_08005654(arg0, *(s16 *)0x08022648, *(s16 *)0x0802264A);
+    arg_load = *(s16 *)0x0802264A;
+    sub_08005654(arg0, *(s16 *)0x08022648, arg_load);
 __repair_addr = (char *)((void *)0x03005030);
 
     (((Rec_sub_0800DC2C_arg0 *) arg0)->m2B) = (u8) M2C_FIELD(__repair_addr, u8 *, 1);

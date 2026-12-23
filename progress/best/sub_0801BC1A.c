@@ -19,14 +19,15 @@ extern f32 m2c_fbits;
 void *sub_0801CE9C(s32);                            /* extern */
 
 void sub_0801BC1A(void) {
+u32 lit_40000B0;
 char *__repair_addr;
 
     s32 saved_reg_r4;
     s32 saved_reg_r5;
     s32 unksp0;
-    s8 temp_r1;
-    s8 temp_r1_2;
-    s8 var_r0;
+    s32 temp_r1;
+    s32 temp_r1_2;
+    s32 var_r0;
     u32 temp_r0_2;
     void *temp_r0;
     void *temp_r0_3;
@@ -35,18 +36,20 @@ char *__repair_addr;
     s32 temp;
 
     temp = (s32) saved_reg_r5;
-    M2C_FIELD(saved_reg_r4, s32 *, 0x34) = temp;
-    temp_r0 = M2C_FIELD(saved_reg_r4, M2C_UNK **, 4);
+    M2C_FIELD(temp_r1, s32 *, 0x34) = temp;
+    temp_r0 = M2C_FIELD(temp_r1, M2C_UNK **, 4);
     (void)&temp_r0_2;
     temp_r0_2 = ((u32) (*(u32 *)(M2C_FIELD(temp_r0, u16 *, 6) + temp_r0) + 1) >> 1) * 2;
     temp_r0_3 = sub_0801CE9C(temp_r0_2 + 0x32);
-    M2C_FIELD(saved_reg_r4, M2C_UNK **, 0x20) = temp_r0_3;
+    M2C_FIELD(temp_r1, M2C_UNK **, 0x20) = temp_r0_3;
     var_r0 = 0;
     M2C_FIELD(temp_r0_3, s8 *, 0) = 0;
     temp_r2 = temp_r0_3 + 2;
     do { do {
+        u8 *temp2;
+        temp2 = (u8 *)(temp_r2 + var_r0);
         temp_r1 = var_r0 + 1;
-        *(u8 *)(temp_r2 + var_r0) = temp_r1;
+        *temp2 = temp_r1;
         var_r0 = temp_r1;
     } while (var_r0 != 0xF); } while (0);
     *(u8 *)(temp_r2 + var_r0) = 0xFF;
@@ -57,9 +60,10 @@ char *__repair_addr;
         var_r0 = (var_r0 - 1);
     } while (var_r0 != 0);
     *(u8 *)(temp_r2_2 + var_r0) = 0xFF;
-    M2C_FIELD((void *)0x040000B0, M2C_UNK **, 0x24) = &unksp0;
-    M2C_FIELD((void *)0x040000B0, M2C_UNK **, 0x28) = (void *) (temp_r0_3 + 0x22);
-__repair_addr = (char *)((void *)0x040000B0);
+    lit_40000B0 = 0x40000B0;
+    M2C_FIELD((void *)lit_40000B0, M2C_UNK **, 0x24) = &unksp0;
+    M2C_FIELD((void *)lit_40000B0, M2C_UNK **, 0x28) = (void *) (temp_r0_3 + 0x22);
+__repair_addr = (char *)((void *)lit_40000B0);
 
     M2C_FIELD(__repair_addr, s32 *, 0x2C) = (s32) (0x81000000 | ((temp_r0_2 >> 1) + 8));
 }

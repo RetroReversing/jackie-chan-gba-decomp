@@ -21,6 +21,7 @@ s32 sub_0801BAAC();                                 /* extern */
 s32 sub_0801BAB8();                                 /* extern */
 
 void sub_08000AA8(s32 arg0, s32 arg1, u8 arg2) {
+    s32 opk0_;
     s32 key;
     
     s32 var_r0_2;
@@ -33,14 +34,16 @@ void sub_08000AA8(s32 arg0, s32 arg1, u8 arg2) {
     temp_r2 = arg2;
     temp_r3 = *(void **)0x03000A30;
     if (temp_r3 != NULL) {
-  u8 temp;
-        key = (s32) (arg0 - ((M2C_FIELD(temp_r3, u16 *, 0x16) << 8) | M2C_FIELD(temp_r3, u8 *, 0x15)));
-        temp = *(u8 *)0x03000A3C;
-        var_r5 = (s32) (arg1 - ((M2C_FIELD(temp_r3, u16 *, 0x1A) << 8) | M2C_FIELD(temp_r3, u8 *, 0x19))) >> temp_r2;
+  int temp2;
+  int temp;
+        temp = (M2C_FIELD(temp_r3, u16 *, 0x16) << 8) | M2C_FIELD(temp_r3, u8 *, 0x15);
+        temp2 = (M2C_FIELD(temp_r3, u16 *, 0x1A) << 8) | M2C_FIELD(temp_r3, u8 *, 0x19);
+        key = (s32) (arg0 - temp);
+        var_r5 = (s32) (arg1 - temp2) >> temp_r2;
         var_r4 = key >> temp_r2;
-        temp_r0 = temp + 1;
+        temp_r0 = *(u8 *)0x03000A3C + 1;
         *(u8 *)0x03000A3C = temp_r0;
-        if (!(temp_r0 & 4)) {
+        if (!(opk0_ = 4, opk0_ &= temp_r0)) {
             var_r4 += sub_0801BAAC() << 7;
             var_r5 += sub_0801BAB8() << 7;
         }

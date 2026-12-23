@@ -17,7 +17,10 @@ typedef struct {
     s32 m30;
 } Rec_sub_0801CCBC_arg0;
 
-void sub_0801CCBC(const void *arg0) {
+void sub_0801CCBC(const void *arg0_in) {
+  const void * arg0;
+  arg0_in = 0;
+  arg0 = arg0_in;
     do { (((Rec_sub_0801CCBC__0801CDAC *) _0801CDAC)->m24) = (s32) (((Rec_sub_0801CCBC_arg0 *) arg0)->m20);
     (((Rec_sub_0801CCBC__0801CDAC *) _0801CDAC)->m28) = (s32) (((Rec_sub_0801CCBC_arg0 *) arg0)->m30); } while (0);
     (((Rec_sub_0801CCBC__0801CDAC *) _0801CDAC)->m2C) = (s32) (_0801CD80 | ((((Rec_sub_0801CCBC_arg0 *) arg0)->m1) * 8));

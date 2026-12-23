@@ -22,6 +22,9 @@ M2C_UNK sub_080214BC(u16 **, s32, s32);             /* extern */
 
 extern u8 D_03005134[];
 
+extern s32 D_03000000;
+extern u8 D_03005128;
+
 void sub_080092B0(void) {
     u16 *sp0;
     u16 *sp8;
@@ -40,20 +43,20 @@ void sub_080092B0(void) {
     u32 var_r4;
     
     u8 *var_r1_3;
-    u8 temp_r2_2;
     s32 temp;
 
     sub_080214BC(&sp0, 0, 0xC);
     sub_0802145C(&spC, 0x080229A0, 3);
     sub_080007A8();
     var_r1 = 0;
-    temp = (s32) *(u8 *)0x03005128;
+    temp = (s32) D_03005128;
     if (temp > 0) {
+        { long long phantom_wide = var_r3_2; }
         __repair_rows_: {
             temp_r2 = var_r1;
             var_r3 = *(s32 *)(D_03005134 + (temp_r2 * 8));
             if (var_r3 != NULL) {
-                var_r3 = *var_r3 + *(s32 *)0x03000000;
+                var_r3 = *var_r3 + D_03000000;
             }
             if ((s32) temp_r2 <= 0xD) {
               s8 var_r0_1;
@@ -74,12 +77,12 @@ void sub_080092B0(void) {
             temp_r0 = (var_r1 << 0x18) + 0x01000000;
             var_r1 = (s8) (temp_r0 >> 0x18);
         }
-if ((s32) ((s32) temp_r0 >> 0x18) < (s32) *(u8 *)0x03005128) goto __repair_rows_;
+if ((s32) ((s32) temp_r0 >> 0x18) < (s32) D_03005128) goto __repair_rows_;
     }
     var_r1_2 = M2C_FIELD(sp0, u16 **, 0x84);
     if (var_r1_2 != NULL) {
         if (var_r1_2 != NULL) {
-            var_r1_2 = *var_r1_2 + *(s32 *)0x03000000;
+            var_r1_2 = *var_r1_2 + D_03000000;
         }
         var_r0_2 = var_r1_2;
     } else {
@@ -88,12 +91,12 @@ if ((s32) ((s32) temp_r0 >> 0x18) < (s32) *(u8 *)0x03005128) goto __repair_rows_
     sp0 = var_r0_2;
     /*__repair_loop_weight*/do { var_r4 = 0; } while (0);
     var_r5 = &sp0;
-    do {
+    loop_0: {
         temp_r0_2 = *var_r5;
         if (temp_r0_2 != NULL) {
-            temp_r2_2 = M2C_FIELD(M2C_FIELD(temp_r0_2, M2C_UNK **, 0x18), u8 *, 2);
+            temp = M2C_FIELD(M2C_FIELD(temp_r0_2, M2C_UNK **, 0x18), u8 *, 2);
             do { var_r3_2 = 2; } while (0);
-            if ((u32) temp_r2_2 < (u32) M2C_FIELD(&sp0, u8 *, 0xD)) {
+            if ((u32) temp < (u32) M2C_FIELD(&sp0, u8 *, 0xD)) {
                 var_r1_3 = &spC;
                 var_r1_3 += 1;
 loop_21:
@@ -101,16 +104,16 @@ loop_21:
                 do { var_r1_3 -= 1; } while (0);
                 do { var_r3_2 -= 1; } while (0);
                 if (var_r3_2 != 0) {
-                    if ((u32) temp_r2_2 < (u32) *var_r1_3) {
+                    if ((u32) temp < (u32) *var_r1_3) {
                         goto loop_21;
                     }
                 }
             }
-            *(&spC + var_r3_2) = temp_r2_2;
+            *(&spC + var_r3_2) = temp;
         }
         do { var_r5 += 4; } while (0);
         do { var_r4 += 1; } while (0);
-    } while (var_r4 <= 2U);
+    } if (var_r4 <= 2U) { goto loop_0; }
     do { var_r4 = 0; } while (0);
     var_r5 = &sp0;
     __repair_rows: {

@@ -16,34 +16,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+extern s32 D_03000000;
+extern u16 *D_03003E1C;
+
 s32 sub_080098B0(void *arg0, s32 arg1, s32 arg2) {
+    u32 key;
     s32 temp_r0;
     s32 var_r0;
     s32 var_r2_2;
-    s32 var_r4;
+    
     u16 *var_r2;
     u16 *temp;
 
-    temp = *(u16 **)0x03003E1C;
+    temp = D_03003E1C;
     
     if ((temp) != NULL) {
-        temp_r0 = *(s32 *)0x03000000; var_r2 = *var_r2 + temp_r0;
-    }
+do {
+        var_r2_2 = D_03000000; var_r2 = *var_r2 + var_r2_2;
+} while (0);
+}
     temp_r0 = (*(s32 *)((s8 *)var_r2 + 0x2E)) & 0xFFFFFF00;
     
-    if ((temp_r0 - (arg1 << 8)) <= 4) {
+    key = (u32) (temp_r0 + (arg1 << 8));
+    do { if ((temp_r0 - (arg1 << 8)) <= 4) {
         var_r2_2 = 5;
     }
     var_r0 = ((*(s32 *)((s8 *)var_r2 + 0x64)) & 0xFFFFFF00) - (arg2 << 8);
     if (var_r0 <= 4) {
         var_r0 = 5;
     }
-    var_r4 = 0;
+    temp_r0 = 0;
     if ((((*(s32 *)((s8 *)arg0 + 0x64)) & 0xFFFFFF00) < (u32) (((*(s32 *)((s8 *)var_r2 + 0x64)) & 0xFFFFFF00) + (arg2 << 8))) && (((*(s32 *)((s8 *)arg0 + 0x64)) & 0xFFFFFF00) > (u32) var_r0)) {
-        var_r4 = 1;
+        temp_r0 = 1;
     }
-    if ((((*(s32 *)((s8 *)arg0 + 0x5C)) & 0xFFFFFF00) > (u32) var_r2_2) && (((*(s32 *)((s8 *)arg0 + 0x5C)) & 0xFFFFFF00) < (u32) (temp_r0 + (arg1 << 8)))) {
-        var_r4 += 4;
-    }
-    return var_r4;
+    if ((((*(s32 *)((s8 *)arg0 + 0x5C)) & 0xFFFFFF00) > (u32) var_r2_2) && (((*(s32 *)((s8 *)arg0 + 0x5C)) & 0xFFFFFF00) < key)) {
+        /*__repair_update_run*/temp_r0 += 4;
+    } } while (0);
+    return temp_r0;
 }

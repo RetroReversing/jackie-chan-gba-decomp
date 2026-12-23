@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
 extern u32 m2c_bits;
@@ -17,6 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_08000BE4(s32 *arg0, s32 *arg1) {
+    u32 lit_3003E30;
     u8 carry;
 char *__repair_addr;
 
@@ -25,27 +26,28 @@ char *__repair_addr;
     s32 temp_r2;
     int temp;
     u8 temp2;
-__repair_addr = (char *)((void *)0x03003E30);
+lit_3003E30 = 0x3003E30;
+__repair_addr = (char *)((void *)lit_3003E30);
 
 
 
 
-    carry = M2C_FIELD((carry = (void *)0x03003E30), u8 *, 5);
+    carry = M2C_FIELD((carry = (void *)lit_3003E30), u8 *, 5);
 
 
     temp2 = carry;
     temp = (M2C_FIELD(__repair_addr, u16 *, 6) << 8) | temp2;
     temp_r2 = temp;
-    if ((M2C_FIELD((void *)0x03003E30, u8 *, 4) << 0x1F) == 0) {
-        *arg0 = temp_r2;
-    } else {
+    if ((M2C_FIELD((void *)lit_3003E30, u8 *, 4) << 0x1F) != 0) {
         *arg0 = 0 - temp_r2;
+    } else {
+        *arg0 = temp_r2;
     }
+    temp_r1 = (M2C_FIELD((void *)lit_3003E30, u16 *, 0xA) << 8) | M2C_FIELD((void *)lit_3003E30, u8 *, 9);
     key = temp_r1;
-    temp_r1 = (M2C_FIELD((void *)0x03003E30, u16 *, 0xA) << 8) | M2C_FIELD((void *)0x03003E30, u8 *, 9);
-    do { if ((s32) (M2C_FIELD((void *)0x03003E30, u8 *, 4) << 0x1E) < 0) {
+    { if ((s32) (M2C_FIELD((void *)lit_3003E30, u8 *, 4) << 0x1E) < 0) {
         *arg1 = 0 - key;
         return;
-    } } while (0);
+    } }
     *arg1 = key;
 }

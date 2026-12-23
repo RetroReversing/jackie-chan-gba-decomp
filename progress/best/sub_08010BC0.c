@@ -61,7 +61,7 @@ char *__repair_addr;
     u16 temp_r5_2;
     u16 temp_r6;
     u16 temp_r6_2;
-    u16 var_r0;
+    s32 var_r0;
     u16 var_r7;
     void *temp_r2;
     void *temp_r2_2;
@@ -106,14 +106,16 @@ __repair_addr = (char *)((void *)0x030053A8);
         temp_r6_2 = temp;
         if ((u32) temp_r5_2 < (u32) temp_r6_2) {
             var_r0 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_2) + temp_r5_2;
+            do { (((Rec_sub_08010BC0_arg0 *) arg0)->m44) = (s32) (var_r7); } while (0);
         } else if ((u32) temp_r6_2 < (u32) temp_r5_2) {
             temp2 = temp_r5_2 - temp_r6_2;
-            var_r0 = sub_0800397C(sub_08003964(), temp2) + temp_r6_2;
+            var_r0 = sub_0800397C(sub_08003964(arg0), temp2) + temp_r6_2;
+            do { (((Rec_sub_08010BC0_arg0 *) arg0)->m44) = (s32) (var_r7); } while (0);
         } else {
             var_r0 = temp_r5_2;
+            do { (((Rec_sub_08010BC0_arg0 *) arg0)->m44) = (s32) (var_r7); } while (0);
         }
         (((Rec_sub_08010BC0_arg0 *) arg0)->m48) = (s32) (var_r0);
-        (((Rec_sub_08010BC0_arg0 *) arg0)->m44) = (s32) (var_r7);
         (((Rec_sub_08010BC0_arg0 *) arg0)->m20) = &sub_080116FC;
         return;
     }

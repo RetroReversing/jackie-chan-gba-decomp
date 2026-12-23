@@ -52,33 +52,40 @@ typedef struct {
     u8 mC;
 } Rec_sub_08010CAC_temp_r2_2;
 
+extern s32 D_03000000;
+
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
 void sub_08010CAC(void *arg0_in) {
   void * arg0;
     u16 *var_r4;
     void *temp_r2;
-    void *temp_r2_2;
   arg0 = arg0_in;
 
-    var_r4 = (((Rec_sub_08010CAC_arg0 *) arg0)->m84);
-    if (var_r4 != NULL) {
-        var_r4 = *var_r4 + *(s32 *)0x03000000;
-    }
+    var_r4 = resolve_entry((u16 **)&(((Rec_sub_08010CAC_arg0 *) arg0)->m84), (u32 *)&D_03000000);
     temp_r2 = (((Rec_sub_08010CAC_arg0 *) arg0)->m18);
     if ((((Rec_sub_08010CAC_temp_r2 *) temp_r2)->m8) != 0x23) {
-        (((Rec_sub_08010CAC_temp_r2 *) temp_r2)->m8) = 0x23U;
-        (((Rec_sub_08010CAC_temp_r2 *) temp_r2)->m9) = 0;
         (((Rec_sub_08010CAC_temp_r2 *) temp_r2)->mB) = 0;
+        (((Rec_sub_08010CAC_temp_r2 *) temp_r2)->m9) = 0;
+        (((Rec_sub_08010CAC_temp_r2 *) temp_r2)->m8) = 0x23U;
         (((Rec_sub_08010CAC_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_08010CAC_temp_r2 *) temp_r2)->mC));
     }
-    temp_r2_2 = (((Rec_sub_08010CAC_var_r4 *) var_r4)->m18);
-    if ((((Rec_sub_08010CAC_temp_r2_2 *) temp_r2_2)->m8) != 4) {
-        (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2_2)->m8) = 4U;
-        (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2_2)->m9) = 0;
-        (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2_2)->mB) = 0;
-        (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2_2)->mC) = (u8) (0xF7 & (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2_2)->mC));
+    temp_r2 = (((Rec_sub_08010CAC_var_r4 *) var_r4)->m18);
+    if ((((Rec_sub_08010CAC_temp_r2_2 *) temp_r2)->m8) != 4) {
+        (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2)->m8) = 4U;
+        (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2)->m9) = 0;
+        (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2)->mB) = 0;
+        (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_08010CAC_temp_r2_2 *) temp_r2)->mC));
     }
     (((Rec_sub_08010CAC_var_r4 *) var_r4)->m4) = (u8) (4 | (((Rec_sub_08010CAC_var_r4 *) var_r4)->m4));
-    (((Rec_sub_08010CAC_arg0 *) arg0)->m24) = sub_08011B30;
+    do { (((Rec_sub_08010CAC_arg0 *) arg0)->m24) = sub_08011B30;
     (((Rec_sub_08010CAC_arg0 *) arg0)->m20) = &sub_08009A10;
-    do { do { ((void (*)()) ((((Rec_sub_08010CAC_arg0 *) arg0)->m20)))(arg0); } while (0); } while (0);
+    do { do { ((void (*)()) ((((Rec_sub_08010CAC_arg0 *) arg0)->m20)))(arg0); } while (0); } while (0); } while (0);
 }

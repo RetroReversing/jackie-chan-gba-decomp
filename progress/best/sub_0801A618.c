@@ -54,6 +54,21 @@ typedef struct {
 extern s32 D_03000000;
 extern s8 D_03003C80;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) {
+        entry = (u16 *)(u32)*entry;
+        if ((u32)entry & 0x10000) entry = 0;
+        entry = (u16 *)((u32)entry + base);
+    }
+    return entry;
+}
+
+extern u16 *D_03003E1C;
+
 void sub_0801A618(void *arg0) {
     u16 *var_r4;
     u8 *var_r1;
@@ -61,14 +76,10 @@ void sub_0801A618(void *arg0) {
     void *temp_r1;
     u16 *temp;
 
-    temp = *(u16 **)0x03003E1C;
-    var_r4 = temp;
-    if (var_r4 != NULL) {
-        var_r4 = (void *)(*var_r4); var_r4 = (void *)((char *)var_r4 + (s32)(D_03000000));
-    }
+    var_r4 = resolve_entry((u16 **)&(D_03003E1C), (u32 *)&D_03000000);
     sub_0801826C(arg0, var_r4);
-    (((Rec_sub_0801A618_arg0 *) arg0)->m68) = 0x100;
     (((Rec_sub_0801A618_arg0 *) arg0)->m70) = 0;
+    (((Rec_sub_0801A618_arg0 *) arg0)->m68) = 0x100;
     if ((u32) (((Rec_sub_0801A618_var_r4 *) var_r4)->m5C) > (u32) (((Rec_sub_0801A618_arg0 *) arg0)->m5C)) {
       s32 var_r0_1 ;
         var_r1 = arg0 + 0x28;

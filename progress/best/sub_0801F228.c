@@ -17,23 +17,25 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_0801F228(void) {
+    s32 lit0_;
     void *temp_r3;
     void *temp_r3_2;
 
     temp_r3 = *(void **)0x03005474;
     if ((M2C_FIELD(temp_r3, s32 *, 0) == 0x47415832) && (M2C_FIELD(temp_r3, s32 *, 0x30) != 0)) {
         if (M2C_FIELD(temp_r3, s32 *, 0x30) == 1) {
-            M2C_FIELD((void *)0x04000084, s16 *, 0) = 0x80;
+            M2C_FIELD((void *)0x04000084, volatile s16 *, 0) = 0x80;
             M2C_FIELD(temp_r3, s32 *, 0x30) = 2;
-            M2C_FIELD((void *)0x04000084, s16 *, 0x7E) = 0;
-            *(s32 *)0x04000100 = (0x10000 - M2C_FIELD(temp_r3, s32 *, 0x34)) | 0xC00000;
+            M2C_FIELD((void *)0x04000084, volatile s16 *, 0x7E) = 0;
+            lit0_ = (0x10000 - M2C_FIELD(temp_r3, s32 *, 0x34)); *(volatile s32 *)0x04000100 = lit0_ | 0xC00000;
         }
         temp_r3_2 = *(void **)0x03005474;
         if (M2C_FIELD(temp_r3_2, s32 *, 0x2C) == 1) {
-            *(s16 *)0x040000C6 = 0x8640;
-            *(s16 *)0x040000C6 = 0x640;
-            *(s32 *)0x040000BC = M2C_FIELD(temp_r3_2, s32 *, 0x18);
-            *(s16 *)0x040000C6 = 0xB660;
+            do { lit0_ = 0x8640;
+            *(volatile s16 *)0x040000C6 = lit0_;
+            *(volatile s16 *)0x040000C6 = 0x640;
+            *(volatile s32 *)0x040000BC = M2C_FIELD(temp_r3_2, s32 *, 0x18); } while (0);
+            *(volatile s16 *)0x040000C6 = 0xB660;
         }
     }
 }

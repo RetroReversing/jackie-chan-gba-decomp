@@ -30,7 +30,7 @@ char *__repair_addr;
 
     {
     var_r8 = 0x28;
-    temp_r7 = arg1;
+    
     lit0_ = 3;
     *(s8 *)0x03003198 = lit0_;
     }
@@ -41,7 +41,7 @@ char *__repair_addr;
         *(u8 *)0x03003158 = upd1;
     }
     var_r4 = arg0;
-    if ((u32) var_r4 < (u32) temp_r7) {
+    if ((u32) var_r4 < (u32) arg1) {
         do {
             if (var_r4 == arg2) {
                 var_r0 = 2;
@@ -58,6 +58,6 @@ __repair_addr = (char *)(*(s32 *)(0x03004BC0 + (var_r4 * 4)));
             }
             var_r8 += 0x10;
             var_r4 += 1;
-        } while ((u32) var_r4 < (u32) temp_r7);
+        } while ((u32) var_r4 < (u32) arg1);
     }
 }

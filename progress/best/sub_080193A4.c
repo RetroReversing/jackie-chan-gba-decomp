@@ -40,17 +40,24 @@ typedef struct {
 extern s32 D_03000000;
 extern u16 *D_03003E1C;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
 void sub_080193A4(void *arg0) {
+    s32 __p_tail = arg0;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
     s32 var_r1;
     u16 *var_r5;
 
-    var_r5 = D_03003E1C;
-    if (var_r5 != NULL) {
-        var_r5 = (void *)(*var_r5); var_r5 = (void *)((char *)var_r5 + (s32)(D_03000000));
-    }
+    var_r5 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
     temp_r0 = (((Rec_sub_080193A4_arg0 *) arg0)->m44);
     if (temp_r0 != 0) {
         (((Rec_sub_080193A4_arg0 *) arg0)->m44) = (s32) (temp_r0 - 1);
@@ -66,7 +73,7 @@ void sub_080193A4(void *arg0) {
             temp_r0_3 = 2 & temp_r0_2;
             if (temp_r0_3 != 0) {
                 (((Rec_sub_080193A4_arg0 *) arg0)->m70) = 0x60;
-                (((Rec_sub_080193A4_arg0 *) arg0)->m28) = (u8) (-0x21 & (((Rec_sub_080193A4_arg0 *) arg0)->m28));
+                ((struct { u8 lo_:5; u8 f_:1; u8 hi_:2; } *) &(((Rec_sub_080193A4_arg0 *) arg0)->m28))->f_ = 0;
             } else {
                 (((Rec_sub_080193A4_arg0 *) arg0)->m70) = temp_r0_3;
             }
@@ -77,7 +84,7 @@ void sub_080193A4(void *arg0) {
         var_r1 = 0 - var_r1;
     }
     if (var_r1 > 0x12F) {
-        (((Rec_sub_080193A4_arg0 *) arg0)->m20) = NULL;
-        (((Rec_sub_080193A4_arg0 *) arg0)->m0) = (u8) (4 | (((Rec_sub_080193A4_arg0 *) arg0)->m0) | 8);
+        (((Rec_sub_080193A4_arg0 *) __p_tail)->m20) = NULL;
+        (((Rec_sub_080193A4_arg0 *) __p_tail)->m0) = (u8) (4 | (((Rec_sub_080193A4_arg0 *) __p_tail)->m0) | 8);
     }
 }

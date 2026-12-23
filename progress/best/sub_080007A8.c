@@ -19,39 +19,46 @@ extern f32 m2c_fbits;
 void *sub_08000710(s32);                            /* extern */
 
 void sub_080007A8(void) {
+  u32 __repair_entry_temp_r0_2;
+unsigned int __repair_literal;
+
     u32 temp_r0_2;
     u32 temp_r2;
     u32 var_r4;
-    u32 var_r6;
     u8 temp_r0;
     void *var_r5;
     void *var_r7;
 
+    void *old;
     temp_r0 = *(u8 *)0x03005128;
-    if ((u32) temp_r0 >= 2U) {
+__repair_literal = 2U;
+
+    if ((u32) temp_r0 >= __repair_literal) {
         
         var_r5 = (void *)0x03005130;
         do {
             temp_r0_2 = M2C_FIELD(sub_08000710(M2C_FIELD(var_r5, s32 *, 4)), u32 *, 0x64);
             M2C_FIELD(var_r5, u32 *, 0) = temp_r0_2;
             if (var_r4 * 1 != 0) {
-                var_r6 = var_r4 * 1;
+                __repair_entry_temp_r0_2 = temp_r0_2;
                 var_r7 = var_r5 - 8;
 loop_4:
                 temp_r2 = M2C_FIELD(var_r7, u32 *, 0);
-                if (temp_r0_2 < temp_r2) {
+                if (__repair_entry_temp_r0_2 < temp_r2) {
                     M2C_FIELD(var_r7, u32 *, 8) = temp_r2;
                     M2C_FIELD(var_r7, s32 *, 0xC) = (s32) M2C_FIELD(var_r7, s32 *, 4);
-                    M2C_FIELD(var_r7, u32 *, 0) = temp_r0_2;
+                    M2C_FIELD(var_r7, u32 *, 0) = __repair_entry_temp_r0_2;
                     M2C_FIELD(var_r7, s32 *, 4) = (s32) M2C_FIELD(var_r5, s32 *, 4);
                     var_r7 -= 8;
-                    var_r6 -= 1;
-                    if (var_r6 != 0) {
+                    __repair_entry_temp_r0_2 = var_r4 * 1;
+                    __repair_entry_temp_r0_2 -= 1;
+                    if (__repair_entry_temp_r0_2 != 0) {
                         goto loop_4;
                     }
                 }
             }
-            var_r5 += 8;
+            do { old = var_r5; } while (0);
+            var_r5 = old + 8;
             
         } while (var_r4 < (u32) temp_r0);
     }

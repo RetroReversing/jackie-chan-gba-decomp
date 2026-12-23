@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 sub_08003964();                                 /* extern */
 s32 sub_0800397C(s32, s32);                         /* extern */
-s32 sub_08009834(void *, s32, s32);                 /* extern */
+s32 sub_08009834(void *);                 /* extern */
 M2C_UNK sub_08011990(void *);                       /* extern */
 
 typedef struct {
@@ -54,61 +54,64 @@ typedef struct {
     u8 mC;
 } Rec_sub_080104A8_temp_r2_2;
 
-void sub_080104A8(void *arg0) {
-char *__repair_addr;
+struct FixedRec_030053A8 { u8 pad0[0x4]; u16 m4; u16 m6; };
+void sub_080104A8(void *arg0_in) {
+  void * arg0;
 
     s32 temp_r0;
     s8 *var_r1_2;
     s32 var_r0_2;
     u16 *var_r1;
     s32 temp_r5;
-    u16 temp_r5_2;
-    u16 temp_r6;
+    s32 temp_r5_2;
+s32 __repair_result_temp_r5_2;
+    s32 temp_r6;
     u16 temp_r6_2;
-    u16 var_r0;
+    s32 var_r0;
     u16 var_r0_3;
     void *temp_r2;
     void *temp_r2_2;
 
-    var_r1 = (((Rec_sub_080104A8_arg0 *) arg0)->m84);
+    var_r1 = (((Rec_sub_080104A8_arg0 *) arg0_in)->m84);
+  arg0 = arg0_in;
     if (var_r1 != NULL) {
         var_r1 = *var_r1 + *(s32 *)0x03000000;
     }
-    temp_r0 = sub_08009834(arg0, 0x50, 4);
+    temp_r0 = sub_08009834(arg0);
     if (!(3 & temp_r0)) {
         sub_08011990(arg0);
     } else {
         if ((1 & temp_r0) && !((((Rec_sub_080104A8_arg0 *) arg0)->m58) & 0x808)) {
-__repair_addr = (char *)((void *)0x030053A8);
+            s32 temp_r5_a1;
 
-            temp_r5 = M2C_FIELD(__repair_addr, u16 *, 4);
-            temp_r6 = M2C_FIELD((void *)0x030053A8, u16 *, 6);
-            if ((u32) temp_r5 < (u32) temp_r6) {
-                var_r0 = sub_0800397C(sub_08003964(), temp_r6 - temp_r5) + temp_r5;
-            } else if ((u32) temp_r6 < (u32) temp_r5) {
+            temp_r5_a1 = (((struct FixedRec_030053A8 *)0x030053A8)->m4);
+            temp_r6 = (((struct FixedRec_030053A8 *)0x030053A8)->m6);
+            if ((u32) temp_r5_a1 < (u32) temp_r6) {
+                var_r0 = sub_0800397C(sub_08003964(), temp_r6 - temp_r5_a1) + temp_r5_a1;
+            } else if ((u32) temp_r6 < (u32) temp_r5_a1) {
                 s32 temp;
-                temp = temp_r5 - temp_r6;
+                temp = temp_r5_a1 - temp_r6;
                 var_r0 = sub_0800397C(sub_08003964(), temp) + temp_r6;
             } else {
-                var_r0 = temp_r5;
+                var_r0 = temp_r5_a1;
             }
-            (((Rec_sub_080104A8_arg0 *) arg0)->m70) = (s32) var_r0;
             var_r1_2 = arg0 + 0x28;
+            (((Rec_sub_080104A8_arg0 *) arg0)->m70) = (s32) var_r0;
             var_r0_2 = 0x20 | (((Rec_sub_080104A8_arg0 *) arg0)->m28);
             goto block_20;
         }
         if ((2 & temp_r0) && !((((Rec_sub_080104A8_arg0 *) arg0)->m58) & 0x1010)) {
-            temp_r5_2 = M2C_FIELD((void *)0x030053A8, u16 *, 4);
-            temp_r6_2 = M2C_FIELD((void *)0x030053A8, u16 *, 6);
-            if ((u32) temp_r5_2 < (u32) temp_r6_2) {
-                var_r0_3 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_2) + temp_r5_2;
-            } else if ((u32) temp_r6_2 < (u32) temp_r5_2) {
-                var_r0_3 = sub_0800397C(sub_08003964(), temp_r5_2 - temp_r6_2) + temp_r6_2;
+            temp_r5 = (((struct FixedRec_030053A8 *)0x030053A8)->m4);
+            temp_r6_2 = (((struct FixedRec_030053A8 *)0x030053A8)->m6);
+            if ((u32) ((((struct FixedRec_030053A8 *)0x030053A8)->m4)) < (u32) temp_r6_2) {
+                var_r0_3 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5) + temp_r5;
+            } else if ((u32) temp_r6_2 < (u32) temp_r5) {
+                var_r0_3 = sub_0800397C(sub_08003964(), temp_r5 - temp_r6_2) + temp_r6_2;
             } else {
-                var_r0_3 = temp_r5_2;temp_r5_2=0;
+                var_r0_3 = temp_r5;temp_r5_2=0;
             }
-            (((Rec_sub_080104A8_arg0 *) arg0)->m70) = (s32) var_r0_3;
             var_r1_2 = arg0 + 0x28;
+            (((Rec_sub_080104A8_arg0 *) arg0)->m70) = (s32) var_r0_3;
             var_r0_2 = -0x21 & (((Rec_sub_080104A8_arg0 *) arg0)->m28);
 block_20:
             *var_r1_2 = var_r0_2;

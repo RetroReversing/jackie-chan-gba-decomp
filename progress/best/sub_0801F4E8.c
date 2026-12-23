@@ -36,17 +36,25 @@ s32 __repair_operand;
     void *temp_r1_3;
     void *temp_r1_4;
     void *temp_r1_5;
+    int temp;
 
     var_r5 = -1U;
     var_r4 = arg2;
     if (arg1 == -1U) {
         var_r3 = 0;
         temp_r0 = *(void **)0x03005474;
-        temp_r1 = *(s32 *)*(u8 *)(temp_r0 + 8 + (M2C_FIELD(temp_r0, s32 *, 0x10) * 4));
-        temp_r0_2 = M2C_FIELD(temp_r1, u32 *, 0x14);
+        __repair_operand = (M2C_FIELD(temp_r0, s32 *, 0x10) * 4); temp = 8 + __repair_operand;
+        temp_r1 = *(s32 *)*(u8 *)(temp_r0 + temp);
+        do
+        {
+          temp_r0_2 = M2C_FIELD(temp_r1, u32 *, 0x14);
+        }
+        while (0);
         if (temp_r0_2 > 0U) {
+            s32 temp2;
+            temp2 = M2C_FIELD(M2C_FIELD(temp_r1, M2C_UNK **, 0), s32 *, 0xC);
             __repair_operand = M2C_FIELD(temp_r1, s32 *, 8);
-            var_r1 = (M2C_FIELD(M2C_FIELD(temp_r1, M2C_UNK **, 0), s32 *, 0xC) * 4) + __repair_operand;
+            var_r1 = (temp2 * 4) + __repair_operand;
             do {
                 temp_r0_3 = M2C_FIELD(*var_r1, s32 *, 0x4C);
                 if (temp_r0_3 <= var_r4) {

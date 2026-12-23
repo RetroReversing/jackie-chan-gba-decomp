@@ -17,37 +17,41 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_0800049E(void *arg0, s32 arg1) {
-    u8 dead_count_0 = 0;
-    u8 dead_count_1 = 0;
-    u8 dead_count_2 = 0;
-    u8 dead_count_3 = 0;
+    u8 dead_count_0;
+    u8 dead_count_1;
+    u8 dead_count_2;
+    u8 dead_count_3;
     s16 *var_r6;
     s32 var_r1;
     s32 var_r3;
     s32 var_r4;
     u16 temp_r5;
     s16 *temp2;
+    dead_count_0 = 0;
+    dead_count_1 = 0;
+    dead_count_2 = 0;
+    dead_count_3 = 0;
 
     /*__repair_loop_weight*/do {do {do { var_r4 = 0; } while (0);} while (0);} while (0);
     var_r1 = arg1;
-    do { do { do { temp2 = M2C_FIELD(arg0, s16 **, 0x14); } while (0); } while (0);        dead_count_0++;
+    do { do { do { do { temp2 = M2C_FIELD(arg0, s16 **, 0x14); } while (0); } while (0); } while (0);        dead_count_0++;
         dead_count_1++;
         dead_count_2++;
         dead_count_3++;
  } while (0);
-    var_r6 = temp2;
+    { s16 *__fence_temp2; do { do { __fence_temp2 = temp2; } while (0); } while (0); var_r6 = __fence_temp2; }
 loop_1:
     if (var_r4 < (s32) M2C_FIELD(arg0, u16 *, 0xA)) {
         u16 temp;
         var_r3 = 0;
-        do { temp = M2C_FIELD(arg0, u16 *, 8); } while (0);
+        do { do { do { do { temp = M2C_FIELD(arg0, u16 *, 8); } while (0); } while (0); } while (0); } while (0);
 loop_3:
         temp_r5 = temp;
         if (var_r3 < (s32) temp_r5) {
             *var_r6 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u8 *, 6) | var_r1;
             var_r1 += 1;
             (s8 *)var_r6 += 2;
-            do { do { var_r3 += 1; } while (0); } while (0);
+            do { do { do { var_r3 += 1; } while (0); } while (0); } while (0);
             goto loop_3;
         }
         (s8 *)var_r6 += (((u16) M2C_FIELD(arg0, u16 *, 0x1C) >> 3) - temp_r5) * 2;

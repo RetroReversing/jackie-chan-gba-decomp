@@ -16,10 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 sub_08001048(u32);                               /* extern */
+s32 sub_08001048(u32);                               /* extern */
 
 void sub_08000F04(void *arg0, s32 arg1) {
-    s32 sp0;
+    u8 key;
+    u8 sp0[0x20];
     s32 temp_r1;
     s32 temp_r2;
     s32 temp_r5_2;
@@ -38,22 +39,22 @@ void sub_08000F04(void *arg0, s32 arg1) {
     temp_r5 = (((*(u8 *)((s8 *)arg0 + 1)) + (*(u8 *)((s8 *)arg0 + 2))));
     /*__repair_loop_weight*/do { var_r4 = 0; } while (0);
     temp_r2 = temp_r5 - 1;
-    if (temp_r2 > 0) {
-        temp_r3 = arg0 + 3;
+    temp_r3 = arg0 + 3; temp_r1 = temp_r5 - 1;
+ if (temp_r2 > 0) {
         do {
-            *(u8 *)(&sp0 + var_r4) = *(u8 *)(temp_r3 + temp_r2) ^ *(u8 *)(temp_r3 + var_r4);
+            temp_r1 = *(u8 *)(temp_r3 + temp_r2); temp_r5_2 = *(u8 *)(temp_r3 + var_r4); *(u8 *)(sp0 + var_r4) = temp_r1 ^ temp_r5_2;
             do { var_r4 += 1; } while (0);
-        } while ((s32) var_r4 < temp_r2);
+        } while ((s32) var_r4 < (temp_r1 = temp_r2));
     }
-    temp_r1 = temp_r5 - 1;
-    *(u8 *)(&sp0 + temp_r1) = *(u8 *)(arg0 + 3 + temp_r1);
+    *(u8 *)(sp0 + temp_r1) = *(u8 *)(arg0 + 3 + temp_r1);
     do { var_r2 = 0x17; } while (0);
     do { var_r4 = 0; } while (0);
     temp_r0 = (*(u8 *)((s8 *)arg0 + 1));
     if ((u32) temp_r0 > 0U) {
+        key = (u8) ((1 << (*(u8 *)((s8 *)arg0 + 0))) - 1);
         do {
-            temp_r1_2 = &sp0 + var_r4;
-            *temp_r1_2 = (*temp_r1_2 - var_r2) & (u8) ((1 << (*(u8 *)((s8 *)arg0 + 0))) - 1);
+            temp_r1_2 = sp0 + var_r4;
+            *temp_r1_2 = (*temp_r1_2 - var_r2) & key;
             do { var_r2 += 0x11; } while (0);
             do { var_r4 += 1; } while (0);
         } while ((u32) var_r4 < (u32) temp_r0);
@@ -65,7 +66,7 @@ void sub_08000F04(void *arg0, s32 arg1) {
     if ((temp_r0 << 0x18) != 0) {
         do {
             var_r6 += (*(u8 *)((s8 *)arg0 + 0));
-            temp_r5_2 = var_r5 | (*(&sp0 + var_r4) << (0x10 - var_r6));
+            temp_r5_2 = var_r5 | (*(sp0 + var_r4) << (0x10 - var_r6));
             temp_r0_2 = temp_r5_2 << 0x10;
             var_r5 = temp_r5_2;
             if ((u32) var_r6 > 7U) {

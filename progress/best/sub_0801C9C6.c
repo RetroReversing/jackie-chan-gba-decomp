@@ -17,10 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_0801C9C6(s32 arg0) {
+    u32 lit_8022D44;
     s32 carry;
   s32 temp;
-    carry = ((arg0 * 0x10) + 0x08022D44);
-    carry = M2C_FIELD(carry, s32 *, 4) + 0x08022D44;
+    lit_8022D44 = 0x8022D44;
+    carry = ((arg0 * 0x10) + lit_8022D44);
+    carry = M2C_FIELD(carry, s32 *, 4) + lit_8022D44;
     temp = carry;
     return temp;
 }

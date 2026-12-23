@@ -29,9 +29,11 @@ s32 sub_0800A340(void *arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
     s32 var_r6 ;
     void *temp_r4;
     u8 *temp;
+    u8 temp2;
 
+    temp2 = (u8) (arg1 ^ arg2);
     var_r10 = 0;
-    temp_r1 = (u8) (arg1 ^ arg2) + 0x50C + arg0;
+    temp_r1 = temp2 + 0x50C + arg0;
     var_r8 = temp_r1;
     var_r6 = *temp_r1;
     if (var_r6 != 0xFF) {

@@ -28,13 +28,12 @@ int __repair_constant = 4;
     s32 sp10;
     s32 sp14;
     u32 sp18;
-    void *sp1C;
     s32 sp20;
     void **sp24;
     s32 *temp_r1_2;
     s32 temp_r0;
     s32 temp_r3;
-    s32 temp_r3_3;
+    
     s32 temp_r4;
     s32 temp_r7_2;
     s32 var_r0;
@@ -81,6 +80,7 @@ int __repair_constant = 4;
     }
     var_r6 = 0;
     if (var_r9 > 0U) {
+      void *sp1C;
         temp_r1 = M2C_FIELD(sp0, u32 *, 0);
         sp10 = (s32) temp_r1;
         sp20 = 0;
@@ -130,7 +130,7 @@ block_15:
     var_r6_2 = 0;
     if (var_r9 > 0U) {
         sp14 = (s32) M2C_FIELD(sp0, u32 *, 0);
-        do {
+        do { { do {
             temp_r0_4 = *(s32 *)0x03005474;
             if (var_r6_2 < sp14) {
                 var_r0_2 = M2C_FIELD(&sp0[var_r6_2], M2C_UNK **, 4);
@@ -165,7 +165,7 @@ loop_26:
                 }
             }
             var_r6_2 = (s32) sp18;
-        } while ((u32) var_r6_2 < var_r9);
+        } while (0); } } while ((u32) var_r6_2 < var_r9);
     }
     if (M2C_FIELD(*(s32 *)0x03005474, s32 *, 0x10) == 1) {
         if (sp4 != 0) {
@@ -188,12 +188,12 @@ block_36:
                 do {
                     temp_r1_4 = *(s32 *)0x03005474;
                     temp_r2_3 = *(u8 *)(temp_r1_4 + 8 + (M2C_FIELD(temp_r1_4, s32 *, 0x10) * 4));
-                    temp_r3_3 = (M2C_FIELD(sp0, u32 *, 0) + var_r6_2) * 4;
-                    *M2C_FIELD(*(s32 *)(temp_r3_3 + temp_r2_3), s32 **, 8) = M2C_FIELD(temp_r2_3, s32 *, 4);
+                    sp4 = (M2C_FIELD(sp0, u32 *, 0) + var_r6_2) * 4;
+                    *M2C_FIELD(*(s32 *)(sp4 + temp_r2_3), s32 **, 8) = M2C_FIELD(temp_r2_3, s32 *, 4);
                     temp_r0_7 = *(s32 *)0x03005474;
                     temp_r2_4 = *(u8 *)(temp_r0_7 + 8 + (M2C_FIELD(temp_r0_7, s32 *, 0x10) * 4));
                     temp_r1_5 = *temp_r2_4;
-                    *(s32 *)(((M2C_FIELD(M2C_FIELD(temp_r1_5, M2C_UNK **, 0), s32 *, 0xC) + var_r6_2) * 4) + M2C_FIELD(temp_r1_5, s32 *, 8)) = *(s32 *)(temp_r3_3 + temp_r2_4);
+                    *(s32 *)(((M2C_FIELD(M2C_FIELD(temp_r1_5, M2C_UNK **, 0), s32 *, 0xC) + var_r6_2) * 4) + M2C_FIELD(temp_r1_5, s32 *, 8)) = *(s32 *)(sp4 + temp_r2_4);
                     var_r6_2 += 1;
                 } while (var_r6_2 < sp8);
             }

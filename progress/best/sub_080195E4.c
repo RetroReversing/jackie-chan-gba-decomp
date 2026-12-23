@@ -23,6 +23,7 @@ extern M2C_UNK sub_0800C108;
 extern s32 D_03000000;
 
 void sub_080195E4(void *arg0) {
+    s32 opk2_;
     s32 opk1_;
     s32 opk0_;
     void *__repair_hdr_arg0 = arg0;
@@ -40,7 +41,7 @@ void sub_080195E4(void *arg0) {
     temp_r3 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
     temp_r1 = M2C_FIELD(temp_r3, u8 *, 0xC);
     if (8 & temp_r1) {
-        M2C_FIELD(temp_r3, u8 *, 0xC) = (u8) (0x10 | temp_r1);
+        M2C_FIELD(temp_r3, u8 *, 0xC) = (u8) (opk2_ = 0x10, opk2_ |= temp_r1);
     }
     if (!(M2C_FIELD(var_r2, s32 *, 0x58) & 1)) {
         sub_08018304(var_r2 + 0x34, 0x20, 0x500);

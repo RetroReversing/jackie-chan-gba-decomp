@@ -17,6 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_0801D678(void) {
+    s16 __repair_narrow_0;
+char *__repair_addr;
+
     s32 saved_reg_r4;
     s32 temp_r2;
     s32 temp_r2_2;
@@ -32,7 +35,9 @@ void sub_0801D678(void) {
     var_r7 = M2C_FIELD(saved_reg_r4, u8 *, 8) - 1;
     __repair_rows: {
         s16 temp;
-        temp_r6 = *(s32 *)(saved_reg_r4 + 0xC + (var_r7 * 4));
+__repair_addr = (char *)(saved_reg_r4 + 0xC + (var_r7 * 4));
+
+        temp_r6 = *(s32 *)(__repair_addr);
         temp_r1 = M2C_FIELD(temp_r6, u32 *, 0x14);
         temp_r2 = (s32) (temp_r1 << 0x1E) >> 0x1F;
         temp_r1 = temp_r1 >> 8;
@@ -43,11 +48,12 @@ void sub_0801D678(void) {
         M2C_FIELD(temp_r6, s16 *, 0x16) = temp;
         temp_r1_4 = M2C_FIELD(temp_r6, u32 *, 0x18);
         temp_r2_2 = (s32) (temp_r1_4 << 0x1E) >> 0x1F;
-        temp_r1_5 = temp_r1_4 >> 8;
-        M2C_FIELD(temp_r6, s16 *, 0x22) = (s16) (temp_r1_5 >> 8);
-        temp_r1_6 = temp_r1_5 + ((M2C_FIELD(temp_r6, u16 *, 0x1E) ^ temp_r2_2) - temp_r2_2);
+        temp_r1_4 = temp_r1_4 >> 8;
+        M2C_FIELD(temp_r6, s16 *, 0x22) = (s16) (temp_r1_4 >> 8);
+        temp_r1_6 = temp_r1_4 + ((M2C_FIELD(temp_r6, u16 *, 0x1E) ^ temp_r2_2) - temp_r2_2);
         M2C_FIELD(temp_r6, u8 *, 0x19) = temp_r1_6;
-        M2C_FIELD(temp_r6, s16 *, 0x1A) = (s16) (temp_r1_6 >> 8);
+        __repair_narrow_0 = (s16) (temp_r1_6 >> 8);
+        M2C_FIELD(temp_r6, s16 *, 0x1A) = __repair_narrow_0;
         var_r7 -= 1;
     }
 if ((s64) var_r7 >= 0) goto __repair_rows;

@@ -20,7 +20,15 @@ M2C_UNK sub_0800446C();                             /* extern */
 M2C_UNK sub_080048A4(s32);                          /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
+extern s8 D_03000000;
+extern u32 D_03003150;
+extern u8 D_03003158;
+
+extern s32 D_03002C68[];
 void sub_0801AD20(void) {
+unsigned int __repair_literal;
+
+    u32 *__base_D_03003150;
     u16 *var_r1;
     u32 var_r2_2;
     u8 var_r2;
@@ -29,21 +37,25 @@ void sub_0801AD20(void) {
     u32 temp;
 
     /*__repair_loop_weight*/do { var_r2 = 0; } while (0);
-    temp = (u32) *(u8 *)0x03003158;
-    if (temp > 0U) {
-        __repair_rows: {
-            var_r1 = *(s32 *)(0x03002C68 + (var_r2 * 4));
-            if (var_r1 != NULL) {
-                var_r1 = *(s8 *)var_r1 + *(s32 *)0x03000000;
+    temp = (u32) D_03003158;
+__repair_literal = 0U;
+
+    if (__repair_literal < temp) {
+        do {
+            {
+                var_r1 = D_03002C68[var_r2];
+                if (var_r1 != NULL) {
+                    var_r1 = *(s8 *)var_r1 + D_03000000;
+                }
+                *var_r1 = (u8) (*var_r1 | 4);
+                do { var_r2 += 1; } while (0);
             }
-            *var_r1 = (u8) (*var_r1 | 4);
-            do { var_r2 += 1; } while (0);
-        }
-if ((u32) var_r2 < (u32) *(u8 *)0x03003158) goto __repair_rows;
+        } while ((u32) var_r2 < (u32) D_03003158);
     }
-    *(u8 *)0x03003158 = 0;
-    if ((u32) *(u32 *)0x03003150 <= 0U) {
-      *(u32 *)0x03003150 = 0;
+    D_03003158 = 0;
+    __base_D_03003150 = &D_03003150;
+    if ((u32) (*__base_D_03003150) <= 0U) {
+      (*__base_D_03003150) = 0;
     } else {
         do { var_r2_2 = 0; } while (0);
         var_r3 = (void **)0x03002D68;
@@ -54,8 +66,8 @@ if ((u32) var_r2 < (u32) *(u8 *)0x03003158) goto __repair_rows;
                 M2C_FIELD(temp_r0, u8 *, 0xC) = (u8) (M2C_FIELD(temp_r0, u8 *, 0xC) | 0x80);
             } while (0);
             do { var_r2_2 += 1; } while (0);
-        } while (var_r2_2 < (u32) *(u32 *)0x03003150);
-      *(u32 *)0x03003150 = 0;
+        } while (var_r2_2 < (u32) (*__base_D_03003150));
+      (*(&D_03003150)) = 0;
     }
     sub_080048A4(1);
     sub_0800446C();

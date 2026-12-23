@@ -44,9 +44,9 @@ void sub_0800C488(void *arg0) {
     M2C_FIELD(__repair_hdr_arg0, s32 *, 0x70) = 0;
     sub_08018F94(0x25);
     if (var_r5 != NULL) {
-        sub_0800522C(arg0, 0, 0);
+        do { sub_0800522C(arg0, 0, 0); } while (0);
     }
-    M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD8) = (u8) (1 | M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD8));
+    do { M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD8) = (u8) (1 | M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD8)); } while (0);
     M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD9) = (u8) (M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD9) - 1);
     sub_0800311C(M2C_FIELD(__repair_hdr_arg0, u8 *, 0xD9));
     temp_r1_3 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);

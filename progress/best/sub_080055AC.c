@@ -18,8 +18,10 @@ extern f32 m2c_fbits;
 
 s32 sub_080055AC(void *arg0, s32 arg1) {
     u32 temp;
+    u32 temp2;
 
-    if ((*(s32 *)(0x08022712 + temp) & (*(u16 *)((s8 *)arg0 + 0xE4))) == *(u16 *)(0x08022712 + ((u32) (arg1 << 0x18) >> 0x17))) {
+    temp2 = (u32) (arg1 << 0x18);
+    if ((*(s32 *)(0x08022712 + temp) & (*(u16 *)((s8 *)arg0 + 0xE4))) == *(u16 *)(0x08022712 + (temp2 >> 0x17))) {
     return -1;
     return 0;
     }

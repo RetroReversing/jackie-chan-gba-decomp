@@ -2,6 +2,7 @@
 extern u8 D_03003C94[];
 
 void sub_0800F0AC(void) {
+    s32 sum;
     s32 var_r1_2;
     s8 *var_r0;
     u8 var_r1;
@@ -10,23 +11,23 @@ void sub_0800F0AC(void) {
 
     /*__repair_loop_weight*/{ var_r1 = 0; }
     do {
-        { var_r2 = 0; }
-loop_2:
-        temp_r0 = (var_r2 * 8) + (var_r1 * 0x18);
-        *(s32 *)(D_03003C94 + (s32) temp_r0) = 0;
-        var_r1_2 = 2;
-        var_r0 = temp_r0 + 0x03003C90 + 2;
+        { do { var_r2 = 0; } while (0); }
+var_r1_2 = (var_r1 * 0x18);         do {
+            temp_r0 = (var_r2 * 8) + var_r1_2;
+            *(s32 *)(D_03003C94 + (s32) temp_r0) = 0;
+            var_r1_2 = 2;
+            do { sum = temp_r0 + 0x03003C90; } while (0);
+            do {
+var_r0 = sum + 2;
 loop_3:
-        *var_r0 = 0;
-        { var_r0 -= 1; }
-        var_r1_2 -= 1;
-        if (var_r1_2 >= 0) {
-            goto loop_3;
-        }
-        { var_r2 += 1; }
-        if ((u32) var_r2 <= 2U) {
-            goto loop_2;
-        }
+            *var_r0 = 0;
+            { do { var_r0 -= 1; } while (0); }
+            if ((var_r1_2 - 1) >= 0) {
+                goto loop_3;
+            }
+} while (0);
+            { do { var_r2 += 1; } while (0); }
+        } while ((u32) var_r2 <= 2U);
         { var_r1 += 1; }
     } while ((u32) var_r1 <= 0xDU);
 }

@@ -16,21 +16,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+struct __table_C_s32 { char pad[0xC]; s32 a[1]; };
 s32 sub_0800A7A4(void *arg0, s32 arg1) {
 char *__repair_addr;
 
     u16 temp_r1;
-    s16 temp_r1_2;
+    u16 temp_r1_2;
     s32 var_r4;
     u16 temp_r2;
     u16 temp_r3;
     void *temp_r0;
 
     var_r4 = -1;
-__repair_addr = (char *)(arg1 + 0xC + ((*(u8 *)((s8 *)arg0 + 0xD)) * 4));
-
-    temp_r0 = *(s32 *)(__repair_addr);
-    { if (((*(s32 *)((s8 *)arg0 + 4)) != 0) || ((*(s32 *)((s8 *)arg0 + 0)) != 0) || (temp_r3 = (*(u16 *)((s8 *)arg0 + 0x10)), temp_r1 = (s16) (*(u16 *)((s8 *)temp_r0 + 0x16)), ((s32) temp_r3 <= (s32) (temp_r1 - 0x40))) || ((s32) temp_r3 >= (s32) (temp_r1 + 0x130)) || (temp_r2 = (*(u16 *)((s8 *)arg0 + 0x12)), temp_r1_2 = (s16) (*(u16 *)((s8 *)temp_r0 + 0x1A)), ((s32) temp_r2 <= (s32) (temp_r1_2 - 0x40))) || ((s32) temp_r2 >= (s32) (temp_r1_2 + 0xE0))) {
+temp_r0 = ((struct __table_C_s32 *)(arg1))->a[*(u8 *)((s8 *)arg0 + 0xD)];
+    { if (((*(s32 *)((s8 *)arg0 + 4)) != 0)) {
+        var_r4 = 0;
+    } else if (((*(s32 *)((s8 *)arg0 + 0)) != 0)) {
+        var_r4 = 0;
+    } else if ((temp_r3 = (*(u16 *)((s8 *)arg0 + 0x10)), temp_r1 = (s16) (*(u16 *)((s8 *)temp_r0 + 0x16)), ((s32) temp_r3 <= (s32) (temp_r1 - 0x40)))) {
+        var_r4 = 0;
+    } else if (((s32) temp_r3 >= (s32) (temp_r1 + 0x130))) {
+        var_r4 = 0;
+    } else if ((temp_r2 = (*(u16 *)((s8 *)arg0 + 0x12)), temp_r1_2 = (s16) (*(u16 *)((s8 *)temp_r0 + 0x1A)), ((s32) temp_r2 <= (s32) (temp_r1_2 - 0x40)))) {
+        var_r4 = 0;
+    } else if (((s32) temp_r2 >= (s32) (temp_r1_2 + 0xE0))) {
         var_r4 = 0;
     } }
     return var_r4;

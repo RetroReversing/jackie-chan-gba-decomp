@@ -28,7 +28,9 @@ M2C_UNK sub_0801DBAC(u32 *, void *);                /* extern */
 
 struct __rows_temp_r0_2_4 { char pad[0xc]; struct { s32 m0; } e[1]; };
 struct __rows_temp_r0_4_4 { char pad[0xc]; struct { s32 m0; } e[1]; };
+typedef struct { short field_0; short field_2; unsigned char pad_4[4]; int field_8; } __repair_record_temp_r5;
 void *sub_08009F78(u8 arg0, s32 arg1) {
+    u32 lit_40000D4;
     s32 temp_r0_2;
     s32 temp_r0_3;
     s32 temp_r0_4;
@@ -42,7 +44,11 @@ void *sub_08009F78(u8 arg0, s32 arg1) {
     void *temp_r8;
 
     temp_r0 = arg0;
-    temp_r5 = sub_0801CE9C(0x2214);
+    do
+    {
+      temp_r5 = sub_0801CE9C(0x2214);
+    }
+    while (0);
     sub_0800A680();
     temp_r7 = sub_0801CE9C(0xA00);
     temp_r8 = sub_0801CE9C(0x100);
@@ -50,33 +56,38 @@ void *sub_08009F78(u8 arg0, s32 arg1) {
     temp_r0_2 = sub_0801C9C6(0x1B);
     temp_r0_3 = M2C_FIELD((temp_r0_2 + (((struct __rows_temp_r0_2_4 *)temp_r0_2)->e[temp_r0].m0)), s32 *, 0x14);
     if (temp_r0_3 != 0) {
-        temp_r4 = temp_r0_2 + temp_r0_3;
+        temp_r4 = temp_r0_2;
+        temp_r4 += temp_r0_3;
         if (temp_r4 != NULL) {
             temp_r6 = temp_r7 + 0x200;
             if ((sub_0801DB90(temp_r4) << 0x18) != 0) {
                 sub_0801DBAC(temp_r4, temp_r6);
             } else {
-                M2C_FIELD((void *)0x040000D4, u32 **, 0) = (u32 *) (temp_r4 + 4);
-                M2C_FIELD((void *)0x040000D4, M2C_UNK **, 4) = temp_r6;
-                M2C_FIELD((void *)0x040000D4, s32 *, 8) = (s32) (((u32) *temp_r4 >> 2) | 0x84000000);
+                lit_40000D4 = 0x40000D4;
+                M2C_FIELD((void *)lit_40000D4, u32 **, 0) = (u32 *) (temp_r4 + 1);
+                M2C_FIELD((void *)lit_40000D4, M2C_UNK **, 4) = temp_r6;
+                M2C_FIELD((void *)lit_40000D4, s32 *, 8) = (s32) (((u32) *temp_r4 >> 2) | 0x84000000);
             }
             temp_r0_4 = sub_0801C9C6(0x1B);
             temp_r4_2 = temp_r0_4 + M2C_FIELD((temp_r0_4 + (((struct __rows_temp_r0_4_4 *)temp_r0_4)->e[temp_r0].m0)), s32 *, 0x10);
             if ((sub_0801DB90(temp_r4_2) << 0x18) != 0) {
                 sub_0801DBAC(temp_r4_2, temp_r7);
             } else {
-                M2C_FIELD((void *)0x040000D4, u32 **, 0) = (u32 *) (temp_r4_2 + 4);
-                M2C_FIELD((void *)0x040000D4, M2C_UNK **, 4) = temp_r7;
-                M2C_FIELD((void *)0x040000D4, s32 *, 8) = (s32) (((u32) *temp_r4_2 >> 2) | 0x84000000);
+                M2C_FIELD((void *)lit_40000D4, u32 **, 0) = (u32 *) (temp_r4_2 + 1);
+                M2C_FIELD((void *)lit_40000D4, M2C_UNK **, 4) = temp_r7;
+                M2C_FIELD((void *)lit_40000D4, s32 *, 8) = (s32) (((u32) *temp_r4_2 >> 2) | 0x84000000);
             }
             sub_0800A6D8(temp_r7, temp_r5, temp_r8);
         }
     }
     sub_0800A2D0(temp_r5);
-    temp_r1 = arg1 + 0xC + (M2C_FIELD(temp_r5, s32 *, 8) * 4);
-    M2C_FIELD(temp_r5, s16 *, 0) = (s16) ((u16) M2C_FIELD(*temp_r1, u16 *, 0x16) >> 5);
-    M2C_FIELD(temp_r5, s16 *, 2) = (s16) ((u16) M2C_FIELD(*temp_r1, u16 *, 0x1A) >> 5);
-    sub_0801CF30(temp_r8);
-    sub_0801CF30(temp_r7);
+    temp_r1 = (0xC + (((__repair_record_temp_r5*)temp_r5)->field_8 * 4)) + (arg1);
+    {
+      __typeof__(((s16) ((u16) M2C_FIELD(*temp_r1, u16 *, 0x1A) >> 5)) + 0) callArg = (s16) ((u16) M2C_FIELD(*temp_r1, u16 *, 0x1A) >> 5);
+      ((__repair_record_temp_r5*)temp_r5)->field_0 = (s16) ((u16) M2C_FIELD(*temp_r1, u16 *, 0x16) >> 5);
+      ((__repair_record_temp_r5*)temp_r5)->field_2 = callArg;
+    }
+    { sub_0801CF30(temp_r8);
+    sub_0801CF30(temp_r7); }
     return temp_r5;
 }

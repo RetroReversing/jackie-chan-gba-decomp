@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 M2C_UNK sub_08005EA0(u16 *, void *);                /* extern */
 M2C_UNK sub_0800BD7C(void *);                       /* extern */
-void *sub_0801C2F8(s32, void *);                    /* extern */
+void *sub_0801C2F8(void *, s32, void *);                    /* extern */
 
 extern s32 D_03000000;
 
@@ -38,7 +38,6 @@ void sub_0800D698(void *arg0) {
     u16 *var_r4;
     u8 *var_r1;
     u8 var_r0;
-    u8 var_r0_3;
     u8 var_r0_4;
     u8 var_r0_5;
     void *temp_r0;
@@ -54,14 +53,14 @@ void sub_0800D698(void *arg0) {
         var_r4 = NULL;
     }
     var_r8 = M2C_FIELD(arg0, s32 *, 0x5C);
-    var_r5 = M2C_FIELD(arg0, s32 *, 0x60);
     var_r7 = M2C_FIELD(arg0, s32 *, 0x64);
+    var_r5 = M2C_FIELD(arg0, s32 *, 0x60);
     if (var_r4 == NULL) {
         sub_0800BD7C(arg0);
         return;
     }
     M2C_FIELD(var_r4, s32 *, 0x58) = held0_;
-    temp_r0 = sub_0801C2F8(0x03004B20, M2C_FIELD(arg0, M2C_UNK **, 0x18));
+    temp_r0 = sub_0801C2F8(arg0, 0x03004B20, M2C_FIELD(arg0, M2C_UNK **, 0x18));
     if (M2C_FIELD(temp_r0, u8 *, 3) != 0) {
         temp_r2 = M2C_FIELD(temp_r0, u8 *, 4) + temp_r0;
         if (!(1 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC))) {
@@ -86,14 +85,13 @@ void sub_0800D698(void *arg0) {
         M2C_FIELD(var_r4, s32 *, 0x64) = var_r0_2;
         if (var_r0_2 >= var_r7) {
             M2C_FIELD(var_r4, s32 *, 0x70) = (s32) (var_r0_2 - var_r7);
-            var_r1 = var_r4 + 0x28;
-            var_r0_3 = 0x20 | M2C_FIELD(var_r4, u8 *, 0x28);
+            var_r1 = (void *) ((0x28) + (s32) var_r4);
+            *var_r1 = 0x20 | M2C_FIELD(var_r4, u8 *, 0x28);
         } else {
             M2C_FIELD(var_r4, s32 *, 0x70) = (s32) (var_r7 - var_r0_2);
-            var_r1 = var_r4 + 0x28;
-            var_r0_3 = (opk0_ = -0x21, opk0_ &= M2C_FIELD(var_r4, u8 *, 0x28));
+            var_r1 = (void *) ((0x28) + (s32) var_r4);
+            *var_r1 = (opk0_ = -0x21, opk0_ &= M2C_FIELD(var_r4, u8 *, 0x28));
         }
-        *var_r1 = var_r0_3;
         temp_r0_3 = M2C_FIELD(var_r4, s32 *, 0x60);
         if (temp_r0_3 >= var_r5) {
             M2C_FIELD(var_r4, s32 *, 0x6C) = (s32) (temp_r0_3 * 0);
@@ -112,7 +110,7 @@ void sub_0800D698(void *arg0) {
             var_r0_5 = 8 | *var_r1;
         }
         *var_r1 = var_r0_5;
-        sub_08005EA0(var_r4, var_r4 + 0x58);
+        sub_08005EA0(var_r4, var_r4 + 0x2C);
         M2C_FIELD(var_r4, s32 *, 0x70) = held0_;
         M2C_FIELD(var_r4, s32 *, 0x6C) = held0_;
         M2C_FIELD(var_r4, s32 *, 0x68) = held0_;

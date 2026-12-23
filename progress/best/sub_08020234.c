@@ -45,14 +45,10 @@ s32 sub_08020234(s32 arg6, u32 arg9, s32 arg18, s32 arg1A) {
     s32 saved_reg_r10;
     s32 temp_r2_2;
     s32 temp_r3;
-    s32 var_r0;
-    s32 var_r1;
     u16 temp_r2;
     u8 temp_r4;
 
-    temp = (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m4);
-
-    temp = M2C_FIELD(temp, u16 *, 4);
+    temp = M2C_FIELD(((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m4)), u16 *, 4);
 
     temp_r2 = temp;
     if (arg9 != temp_r2) {
@@ -61,21 +57,20 @@ s32 sub_08020234(s32 arg6, u32 arg9, s32 arg18, s32 arg1A) {
             temp_r2_2 = (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m10) * 0x1C;
             if (M2C_FIELD((temp_r3 + temp_r2_2), u8 *, 0xD) != 0) {
                 if ((s32) (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m11) > 0) {
-                    var_r0 = arg6 - (saved_reg_r10 * 2);
+                    arg6 = arg6 - (saved_reg_r10 * 2);
                 } else {
-                    var_r0 = arg6 + (saved_reg_r10 * 2);
+                    arg6 = arg6 + (saved_reg_r10 * 2);
                 }
-                arg6 = var_r0;
                 (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m11) = (s8) ~(u8) (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m11);
             } else {
-                var_r1 = *(s32 *)(temp_r3 + 0x18 + temp_r2_2) - *(s32 *)(temp_r3 + 0x14 + temp_r2_2);
+                s32 var_r1 = *(s32 *)(temp_r3 + 0x18 + temp_r2_2) - *(s32 *)(temp_r3 + 0x14 + temp_r2_2);
                 goto block_10;
             }
             goto block_14;
         }
         temp_r4 = (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m12);
         if (temp_r4 != 0) {
-            var_r1 = *(s32 *)((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m3C) + 0x1C + ((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m10) * 0x1C));
+            s32 var_r1 = *(s32 *)((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m3C) + 0x1C + ((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m10) * 0x1C));
 block_10:
             arg6 -= var_r1 << 0xB;
 block_14:
@@ -84,7 +79,8 @@ block_14:
             }
             /* Duplicate return node #16. Try simplifying control flow for better match */
             (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m44) = arg6;
-            return 1;
+            __shared_return_1:
+    return 1;
         }
         if ((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->mD) != 0) {
             sub_0801E6B8(arg18 + (arg9 * 2), ((temp_r2 - arg9) + 1) * 2);
@@ -94,8 +90,8 @@ block_14:
         (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m4C) = 0x80000000;
         /* Duplicate return node #16. Try simplifying control flow for better match */
         (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m44) = arg6;
-        return 1;
+        goto __shared_return_1;
     }
     (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m44) = arg6;
-    return 1;
+    goto __shared_return_1;
 }

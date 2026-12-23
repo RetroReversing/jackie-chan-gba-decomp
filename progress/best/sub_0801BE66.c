@@ -21,25 +21,26 @@ void sub_0801BE66(void) {
     s32 saved_reg_r5;
     u16 *temp_r2;
     u16 *temp_r2_b1;
-    u16 *temp_r3;
     u16 *temp_r3_b1;
     u16 temp_r0;
-    u16 temp_r1;
+    s32 temp_r1;
     u16 temp_r1_2;
     u32 temp_r2_2;
     u16 *temp;
+    u32 temp2;
 
     temp_r2_2 = (*(s32 *)((s8 *)saved_reg_r4 + 0xC));
+    temp2 = saved_reg_r5 - temp_r2_2;
     temp = (*(u16 **)((s8 *)saved_reg_r4 + 0x10));
     temp_r2 = temp;
-    temp_r1 = *temp_r2 + 2;
-    *temp_r2_b1 = temp_r1; *(temp_r2_b1 + temp_r1) = saved_reg_r5 - temp_r2_2;
-    temp_r3 = (*(u16 **)((s8 *)saved_reg_r4 + 0x14));
+    *temp_r2_b1 = (*temp_r2 + 2);
+    *(temp_r2_b1 + temp_r1) = temp2; temp_r1 = *temp_r2 + 2;
+    temp_r2_b1 = (*(u16 **)((s8 *)saved_reg_r4 + 0x14));
     temp_r2_2 = (*(u8 *)((s8 *)saved_reg_r5 + 1));
     temp_r2_2 = temp_r2_2 * 2;
-    temp_r1_2 = *temp_r3;
+    temp_r1_2 = *temp_r2_b1;
     *temp_r3_b1 = temp_r1_2 - 1;
-    temp_r0 = *(temp_r3_b1 + (temp_r1_2 * 2));
-    *(temp_r3_b1 + temp_r2_2) = temp_r0;
+    *(temp_r3_b1 + temp_r2_2) = *(temp_r3_b1 + (temp_r1_2 * 2));
+    temp_r0 = *(volatile __typeof__ (*(temp_r3_b1 + temp_r2_2)) *) &(*(temp_r3_b1 + temp_r2_2));
     (*(s8 *)((s8 *)((*(s32 *)((s8 *)saved_reg_r4 + 0xC)) + temp_r0) + 1)) = (s8) (temp_r2_2 >> 1);
 }

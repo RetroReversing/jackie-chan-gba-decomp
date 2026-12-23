@@ -24,6 +24,8 @@ extern M2C_UNK sub_08015090;
 extern s32 D_03000000;
 extern u8 D_03003E80;
 
+extern s32 D_03003E3C[];
+
 void sub_08014C88(void *arg0) {
     M2C_UNK *var_r0;
     s32 var_r3;
@@ -45,7 +47,7 @@ void sub_08014C88(void *arg0) {
         var_r5 = *var_r5 + D_03000000;
     }
     temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-    temp_r0 = M2C_FIELD(*(s32 *)(0x03003E3C + (M2C_FIELD(temp_r2, u8 *, 0x23) * 4)), u16 *, 0x16) + 0xF;
+    temp_r0 = M2C_FIELD(D_03003E3C[M2C_FIELD(temp_r2, u8 *, 0x23)], u16 *, 0x16) + 0xF;
     temp_r2_2 = M2C_FIELD(temp_r2, u16 *, 0xE);
     var_r3 = 0;
     if (((u32) temp_r2_2 > (u32) temp_r0) && ((u32) temp_r2_2 < (u32) ((u32) ((temp_r0 << 0x10) + 0xD20000) >> 0x10))) {

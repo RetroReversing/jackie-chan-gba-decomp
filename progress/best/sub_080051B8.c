@@ -24,10 +24,11 @@ void sub_080051B8(void *arg0, void *arg1) {
     void *temp_r1;
     s32 temp;
     int temp2;
+    int temp3;
 
     temp = (s32) (M2C_FIELD(arg1, u8 *, 0x29) << 0x1C);
-    key_copy = key;
     key = M2C_FIELD(arg1, s32 *, 0x10);
+    key_copy = key;
     do { if (temp < 0) {
         M2C_FIELD(arg1, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
         M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 0x18), u8 *, 0x23) = (u8) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0x23);
@@ -38,7 +39,8 @@ void sub_080051B8(void *arg0, void *arg1) {
         M2C_FIELD(arg0, s32 *, 0x84) = (s32) key_copy;
         M2C_FIELD(arg1, u8 *, 0x28) = (u8) (0x7F & M2C_FIELD(arg1, u8 *, 0x28));
         M2C_FIELD(arg1, s32 *, 0x80) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
-        M2C_FIELD(arg1, u8 *, 0x28) = (u8) (-2 & M2C_FIELD(arg1, u8 *, 0x28) & ~2);
+        temp3 = -2 & M2C_FIELD(arg1, u8 *, 0x28) & ~2;
+        M2C_FIELD(arg1, u8 *, 0x28) = (u8) temp3;
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800D8D4;
     } } while (0);
 }

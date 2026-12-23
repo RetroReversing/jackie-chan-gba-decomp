@@ -24,12 +24,15 @@ extern s32 sub_0801113C;
 
 extern s32 D_03005370[][3];
 
-void sub_080110A8(void *arg0_in) {
+void sub_080110A8(void *arg0_in_in) {
+  void * arg0_in;
   void * arg0;
-    void *__repair_hdr_arg0 = arg0_in;
+    void *__repair_hdr_arg0 = arg0_in_in;
     u32 temp_r0;
     void *temp_r1;
     void *temp_r1_2;
+  arg0_in = arg0_in_in;
+  arg0_in_in = 0;
 
     arg0 = arg0_in;
   (*(s32 *)((s8 *)__repair_hdr_arg0 + 0x68)) = 0;
@@ -45,23 +48,26 @@ void sub_080110A8(void *arg0_in) {
     temp_r1_2 = (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x18));
     (*(u8 *)((s8 *)temp_r1_2 + 0xC)) = (u8) (0xBF & (*(u8 *)((s8 *)temp_r1_2 + 0xC)));
     temp_r0 = (*(u32 *)((s8 *)__repair_hdr_arg0 + 0x14));
-    if (temp_r0 != 0x6C) {
+    if (0x6C == temp_r0) {
+
+        sub_08018F94(0x20);
+        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x24)) = &sub_0801113C;
+        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = &sub_08009A10;
+    } else {
         if (temp_r0 <= 0x6CU) {
             if (temp_r0 != 0x6B) {
                 goto block_8;
             }
             sub_08018F94(0x1F);
-        } else if (temp_r0 != 0x6D) {
+        } else if (temp_r0 == 0x6D) {
+            sub_08018F94(0x20);
+        } else {
 block_8:
             sub_08018F94(0x1F);
-        } else {
-            sub_08018F94(0x20);
         }
-    } else {
-
-        sub_08018F94(0x20);
+        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x24)) = &sub_0801113C;
+        (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = &sub_08009A10;
     }
-    (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x24)) = sub_0801113C;
-    (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = sub_08009A10;
-    sub_08020D3C(arg0);
+    ((void (*)()) ((*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20))))(arg0);
+__repair_hdr_arg0 = 0;
 }

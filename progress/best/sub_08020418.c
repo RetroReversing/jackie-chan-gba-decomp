@@ -16,7 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct { unsigned char pad_0[16]; unsigned char field_10; unsigned char pad_11[1]; unsigned char field_12; unsigned char field_13; unsigned char field_14; unsigned char pad_15[39]; int field_3C; unsigned char pad_40[4]; int field_44; int field_48; } __repair_record_arg0;
 void sub_08020418(void *arg0) {
+char *__repair_addr;
+
     s32 temp_r0_2;
     s32 temp_r1_2;
     s32 temp_r3_2;
@@ -30,43 +33,47 @@ void sub_08020418(void *arg0) {
     s32 var_r0_2;
     u8 temp;
     s32 sum;
+    s32 *temp2;
 
-    temp = (*(u8 *)((s8 *)arg0 + 0x12));
+    temp = (((__repair_record_arg0*)arg0)->field_12);
     if (temp != 0) {
-        temp_r0 = (*(u8 *)((s8 *)arg0 + 0x14)) - 1;
-        (*(u8 *)((s8 *)arg0 + 0x14)) = temp_r0;
+        temp_r0 = (((__repair_record_arg0*)arg0)->field_14) - 1;
+        (((__repair_record_arg0*)arg0)->field_14) = temp_r0;
         if ((temp_r0 << 0x18) == 0) {
-            temp_r6 = (*(s32 *)((s8 *)arg0 + 0x48));
-            temp_r0_2 = (*(s32 *)((s8 *)arg0 + 0x3C));
+            temp_r6 = (((__repair_record_arg0*)arg0)->field_48);
+            temp_r0_2 = (((__repair_record_arg0*)arg0)->field_3C);
             
-            (*(u8 *)((s8 *)arg0 + 0x14)) = (u8) (*(u16 *)((s8 *)((((*(u8 *)((s8 *)arg0 + 0x10))) * 0x1C) + temp_r0_2) + 0x24));
-            if ((s32) (s8) (*(u8 *)((s8 *)arg0 + 0x13)) > 0) {
+            (((__repair_record_arg0*)arg0)->field_14) = (u8) (*(u16 *)((s8 *)((((((__repair_record_arg0*)arg0)->field_10)) * 0x1C) + temp_r0_2) + 0x24));
+            if ((s32) (s8) (((__repair_record_arg0*)arg0)->field_13) > 0) {
                 temp_r5 = temp_r0_2 + 0x20;
-                temp_r4 = temp_r6 + *(s32 *)(temp_r5 + (((*(u8 *)((s8 *)arg0 + 0x10))) * 0x1C));
-                (*(s32 *)((s8 *)arg0 + 0x48)) = temp_r4;
-                var_r0_2 = ((*(u8 *)((s8 *)arg0 + 0x10))) * 0x1C;
+                do { do {
+__repair_addr = (char *)(temp_r5 + (((((__repair_record_arg0*)arg0)->field_10)) * 0x1C));
+ temp_r4 = temp_r6 + *(s32 *)(__repair_addr); } while (0); } while (0);
+                (((__repair_record_arg0*)arg0)->field_48) = temp_r4;
+                var_r0_2 = ((((__repair_record_arg0*)arg0)->field_10)) * 0x1C;
                 if ((s32) (temp_r4 + *(s32 *)(temp_r0_2 + 0x1C + var_r0_2)) > (s32) *(s32 *)(temp_r0_2 + 0x18 + var_r0_2)) {
-                    (*(s32 *)((s8 *)arg0 + 0x48)) = (s32) (temp_r4 - (*(s32 *)(temp_r5 + var_r0_2) * 2));
-                    var_r0 = 0xFF | (*(u8 *)((s8 *)arg0 + 0x13));
+                    (((__repair_record_arg0*)arg0)->field_48) = (s32) (temp_r4 - (*(s32 *)(temp_r5 + var_r0_2) * 2));
+                    var_r0 = 0xFF | (((__repair_record_arg0*)arg0)->field_13);
                     goto block_7;
                 }
             } else {
                 temp_r4_2 = temp_r0_2 + 0x20;
-                sum = temp_r4_2 + (((*(u8 *)((s8 *)arg0 + 0x10))) * 0x1C);
+                sum = temp_r4_2 + (((((__repair_record_arg0*)arg0)->field_10)) * 0x1C);
                 temp_r3_2 = temp_r6 - *(s32 *)sum;
-                (*(s32 *)((s8 *)arg0 + 0x48)) = temp_r3_2;
-                temp_r1_2 = (*(u8 *)((s8 *)arg0 + 0x10)) * 0x1C;
-                if (temp_r3_2 < (s32) *(s32 *)(temp_r0_2 + 0x14 + temp_r1_2)) {
+                (((__repair_record_arg0*)arg0)->field_48) = temp_r3_2;
+                temp_r1_2 = (((__repair_record_arg0*)arg0)->field_10) * 0x1C;
+                temp2 = (s32 *)(temp_r0_2 + 0x14 + temp_r1_2);
+                if (temp_r3_2 < (s32) *temp2) {
 do {
                     sum = temp_r4_2 + temp_r1_2;
-                    (*(s32 *)((s8 *)arg0 + 0x48)) = (s32) (temp_r3_2 + (*(s32 *)sum * 2));
+                    (((__repair_record_arg0*)arg0)->field_48) = (s32) (temp_r3_2 + (*(s32 *)sum * 2));
                     var_r0_2 = 1;
 block_7:
-                    (*(u8 *)((s8 *)arg0 + 0x13)) = var_r0_2;
+                    (((__repair_record_arg0*)arg0)->field_13) = var_r0_2;
 } while (0);
 }
             }
-            (*(s32 *)((s8 *)arg0 + 0x44)) = (s32) (((*(s32 *)((s8 *)arg0 + 0x44)) - (temp_r6 <<= 0xB)) + ((*(s32 *)((s8 *)arg0 + 0x48)) << 0xB));
+            (((__repair_record_arg0*)arg0)->field_44) = (s32) (((((__repair_record_arg0*)arg0)->field_44) - (temp_r6 <<= 0xB)) + ((((__repair_record_arg0*)arg0)->field_48) << 0xB));
         }
     }
 }

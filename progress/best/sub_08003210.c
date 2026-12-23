@@ -32,24 +32,32 @@ extern s32 D_03000000;
 extern s32 D_03000A98;
 extern s8 D_03000AA0;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
+extern u16 *D_03000A58;
+
 void sub_08003210(void) {
+    s32 D_03000000_value;
     __typeof__(D_03000A98) mode;
-    u16 *var_r5;
     void *temp_r1;
     u16 *temp;
 
-    temp = *(u16 **)0x03000A58;
     
-    if ((temp) != NULL) {
-        var_r5 = *var_r5 + D_03000000;
-    }
+    temp = resolve_entry((u16 **)&(D_03000A58), (u32 *)&D_03000000);
     do { do { mode = D_03000A98; } while (0); } while (0);
     if (mode != 0) {
         sub_08003DA4();
         sub_0801CF30();
         D_03000A98 = 0;
     }
-    temp_r1 = (((Rec_sub_08003210_var_r5 *) var_r5)->m18);
+    temp_r1 = (((Rec_sub_08003210_var_r5 *) temp)->m18);
     (((Rec_sub_08003210_temp_r1 *) temp_r1)->mC) = (u8) (0x10 | (((Rec_sub_08003210_temp_r1 *) temp_r1)->mC));
     D_03000AA0 = 0xFF;
 }

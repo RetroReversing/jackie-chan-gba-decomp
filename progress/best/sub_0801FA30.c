@@ -32,7 +32,7 @@ void *sub_0801FA30(void *arg0, s32 arg1, s32 arg2) {
     void *temp_r5;
 
     temp_r5 = *(*(void ***)((s8 *)arg0 + 8));
-    sub_08020D44(temp_r5, arg1, arg2, (*(s32 *)((s8 *)(*(s32 **)((s8 *)temp_r5 + 0)) + 8)));
+    sub_08020D44(arg0, arg1, temp_r5, (*(s32 *)((s8 *)(*(s32 **)((s8 *)temp_r5 + 0)) + 8)));
     if ((*(u8 *)((s8 *)temp_r5 + 0x1B)) != 0) {
         (*(s32 *)((s8 *)arg0 + 0x3C)) = 0;
     }

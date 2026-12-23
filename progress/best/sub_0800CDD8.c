@@ -73,6 +73,10 @@ typedef struct {
 } Rec_sub_0800CDD8_var_r0;
 
 void sub_0800CDD8(void *arg0) {
+char *__repair_addr;
+
+    s32 __p_tail = arg0;
+    u8 __repair_narrow_0;
     s32 temp_r1_4;
     u16 *temp_r1;
     u16 *var_r0;
@@ -83,53 +87,69 @@ void sub_0800CDD8(void *arg0) {
     void *temp_r2;
 
     temp_r1 = (((Rec_sub_0800CDD8_arg0 *) arg0)->m84);
-    if (temp_r1 != NULL) {
+    var_r0 = NULL;
+    if (temp_r1 != NULL)
+    {
         var_r0 = temp_r1;
-        if (var_r0 != NULL) {
+        if (var_r0 != NULL)
+        {
             var_r0 = (void *)(*var_r0); var_r0 = (void *)((char *)var_r0 + (s32)(*(s32 *)0x03000000));
         }
-    } else {
-        var_r0 = NULL;
     }
-    if ((var_r0 != NULL) && ((((Rec_sub_0800CDD8_var_r3 *) var_r0)->m1) == 4)) {
+    if ((var_r0 != NULL) && ((((Rec_sub_0800CDD8_var_r3 *) var_r0)->m1) == 4))
+    {
+        s32 call_r = M2C_FIELD(*(void **)0x0300531C, u8 *, 0x20);
         temp_r1_2 = (((Rec_sub_0800CDD8_var_r3 *) var_r0)->m18);
-        (((Rec_sub_0800CDD8_temp_r1_2 *) temp_r1_2)->m8) = (u8) M2C_FIELD(*(void **)0x0300531C, u8 *, 0x20);
+        __repair_narrow_0 = (u8) call_r;
         (((Rec_sub_0800CDD8_temp_r1_2 *) temp_r1_2)->m9) = 0;
+        (((Rec_sub_0800CDD8_temp_r1_2 *) temp_r1_2)->m8) = __repair_narrow_0;
         (((Rec_sub_0800CDD8_temp_r1_2 *) temp_r1_2)->mB) = 0;
         (((Rec_sub_0800CDD8_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0xF7 & (((Rec_sub_0800CDD8_temp_r1_2 *) temp_r1_2)->mC));
         (((Rec_sub_0800CDD8_var_r3 *) var_r0)->m29) = (u8) (1 | (((Rec_sub_0800CDD8_var_r3 *) var_r0)->m29));
     }
     temp_r2 = *(void **)0x0300531C;
-    if (((((Rec_sub_0800CDD8_temp_r2 *) temp_r2)->m8) == 0) || (((s32) (((Rec_sub_0800CDD8_arg0 *) arg0)->mE4) >> (((Rec_sub_0800CDD8_temp_r2 *) temp_r2)->m8)) & 1)) {
+    if (((((Rec_sub_0800CDD8_temp_r2 *) temp_r2)->m8) == 0) || (((s32) (((Rec_sub_0800CDD8_arg0 *) arg0)->mE4) >> (((Rec_sub_0800CDD8_temp_r2 *) temp_r2)->m8)) & 1))
+    {
+        u8 __rise;
+        __rise = (u8) (((Rec_sub_0800CDD8_temp_r2 *) temp_r2)->m0);
         temp_r1_3 = (((Rec_sub_0800CDD8_arg0 *) arg0)->m18);
-        (((Rec_sub_0800CDD8_temp_r1_3 *) temp_r1_3)->m8) = (u8) (((Rec_sub_0800CDD8_temp_r2 *) temp_r2)->m0);
+        (((Rec_sub_0800CDD8_temp_r1_3 *) temp_r1_3)->m8) = __rise;
         (((Rec_sub_0800CDD8_temp_r1_3 *) temp_r1_3)->m9) = 0;
         (((Rec_sub_0800CDD8_temp_r1_3 *) temp_r1_3)->mB) = 0;
         (((Rec_sub_0800CDD8_temp_r1_3 *) temp_r1_3)->mC) = (u8) (0xF7 & (((Rec_sub_0800CDD8_temp_r1_3 *) temp_r1_3)->mC));
         temp_r1_4 = M2C_FIELD(*(void **)0x0300531C, s32 *, 4);
         (((Rec_sub_0800CDD8_arg0 *) arg0)->mE0) = temp_r1_4;
-        if (temp_r1_4 != 0) {
+        if (temp_r1_4 != 0)
+        {
             (((Rec_sub_0800CDD8_arg0 *) arg0)->mF8) = (s32) ((((Rec_sub_0800CDD8_arg0 *) arg0)->mF8) + 1);
         }
-        (((Rec_sub_0800CDD8_arg0 *) arg0)->m2B) = (u8) M2C_FIELD(((M2C_FIELD(*(void **)0x0300531C, s32 *, 4) * 4) + 0x03004FE0), u8 *, 1);
+__repair_addr = (char *)(((M2C_FIELD(*(void **)0x0300531C, s32 *, 4) * 4) + 0x03004FE0));
+
+        (((Rec_sub_0800CDD8_arg0 *) arg0)->m2B) = (u8) M2C_FIELD(__repair_addr, u8 *, 1);
         (((Rec_sub_0800CDD8_arg0 *) arg0)->m20) = &sub_0800CA7C;
         return;
     }
     (((Rec_sub_0800CDD8_arg0 *) arg0)->m20) = (M2C_UNK *) (((Rec_sub_0800CDD8_temp_r2 *) temp_r2)->m28);
-    if ((*(s32 *)0x03000C28 != 0) && ((((Rec_sub_0800CDD8_temp_r2 *) temp_r2)->m20) != 0)) {
+    if ((*(s32 *)0x03000C28 != 0) && ((((Rec_sub_0800CDD8_temp_r2 *) temp_r2)->m20) != 0))
+    {
         var_r1 = (((Rec_sub_0800CDD8_arg0 *) arg0)->m84);
-        if (var_r1 != NULL) {
+        if (var_r1 != NULL)
+        {
             temp_r1 = var_r1;
-            if (var_r1 != NULL) {
+            if (var_r1 != NULL)
+            {
                 var_r1 = (void *)(*var_r1); var_r1 = (void *)((char *)var_r1 + (s32)(*(s32 *)0x03000000));
             }
             var_r0 = temp_r1;
-        } else {
+        }
+        else
+        {
             var_r0 = NULL;
         }
         (((Rec_sub_0800CDD8_var_r0 *) var_r0)->m2A) = (u8) ((((Rec_sub_0800CDD8_var_r0 *) var_r0)->m2A) + 1);
-        if ((u32) (((Rec_sub_0800CDD8_var_r0 *) var_r0)->m2A) >= (u32) *(u16 *)0x08022686) {
-            sub_0800522C(arg0, 0, 0);
+        if ((u32) (((Rec_sub_0800CDD8_var_r0 *) var_r0)->m2A) >= (u32) *(u16 *)0x08022686)
+        {
+            sub_0800522C(__p_tail, 0, 0);
         }
     }
 }

@@ -68,15 +68,18 @@ typedef struct {
     u8 mC;
 } Rec_sub_0800FBD0_temp_r2_2;
 
-void sub_0800FBD0(void *arg0, s32 arg1, s32 arg2) {
+void sub_0800FBD0(void *arg0_in, s32 arg1, s32 arg2) {
+  void * arg0;
+    void *arg0_copy = arg0_in;
     s32 var_r6;
     u16 *var_r7;
-    u8 temp_r2;
+    s32 temp_r2 ;
     void *temp_r1;
     void *temp_r1_2;
     void *temp_r1_3;
     void *temp_r2_2;
     void *var_r1;
+  arg0 = arg0_in;
 
     var_r7 = (((Rec_sub_0800FBD0_arg0 *) arg0)->m84);
     if (var_r7 != NULL)
@@ -99,7 +102,7 @@ void sub_0800FBD0(void *arg0, s32 arg1, s32 arg2) {
     if (!((((Rec_sub_0800FBD0_arg0 *) arg0)->m58) & 0x404) && (sub_0800397C(sub_08003964(), 0xFF) <= 0x7EU))
     {
         ((struct { u8 lo_:3; u8 f_:1; u8 hi_:4; } *) &(((Rec_sub_0800FBD0_arg0 *) arg0)->m28))->f_ = 1;
-        temp_r1 = (((Rec_sub_0800FBD0_arg0 *) arg0)->m18);
+        temp_r1 = (((Rec_sub_0800FBD0_arg0 *) arg0_copy)->m18);
         (((Rec_sub_0800FBD0_temp_r1 *) temp_r1)->mC) = (u8) (1 | (((Rec_sub_0800FBD0_temp_r1 *) temp_r1)->mC));
     }
     else if (!((((Rec_sub_0800FBD0_arg0 *) arg0)->m58) & 0x202))
@@ -147,9 +150,9 @@ void sub_0800FBD0(void *arg0, s32 arg1, s32 arg2) {
             (((Rec_sub_0800FBD0_temp_r2_2 *) temp_r2_2)->mC) = (u8) (0xF7 & (((Rec_sub_0800FBD0_temp_r2_2 *) temp_r2_2)->mC));
         }
     }
-    (((Rec_sub_0800FBD0_arg0 *) arg0)->m70) = arg2;
     (((Rec_sub_0800FBD0_arg0 *) arg0)->m68) = arg1;
+    (((Rec_sub_0800FBD0_arg0 *) arg0)->m70) = arg2;
     (((Rec_sub_0800FBD0_arg0 *) arg0)->m4) = 0x78;
     (((Rec_sub_0800FBD0_arg0 *) arg0)->m20) = &sub_0800FD2C;
-    sub_08020D3C(arg0);
+    ((void (*)()) ((((Rec_sub_0800FBD0_arg0 *) arg0)->m20)))(arg0);
 }

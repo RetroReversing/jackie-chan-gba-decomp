@@ -21,7 +21,8 @@ s32 sub_0801163C(void *, s32);                      /* extern */
 
 extern s32 D_03000000;
 
-s32 sub_08011B4C(void *arg0_in, s32 arg1) {
+s32 sub_08011B4C(void *arg0_in, s32 arg1_in) {
+  s32 arg1;
   void * arg0;
     s32 var_r0;
     s32 var_r3;
@@ -30,6 +31,8 @@ s32 sub_08011B4C(void *arg0_in, s32 arg1) {
 
     var_r3 = 0;
   arg0 = arg0_in;
+  arg1 = arg1_in;
+  arg1_in = 0;
   arg0_in = 0;
     temp = *(u16 **)0x03003E1C;
     

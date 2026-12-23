@@ -21,15 +21,14 @@ char *__repair_addr;
 
     s32 size;
     do {
-    do { size = 0x030042D0; } while (0);
     M2C_FIELD((void *)0x040000D4, s32 *, 0) = 0x080000FC;
 __repair_addr = (char *)((void *)0x040000D4);
 
+    M2C_FIELD((void *)0x040000D4, s32 *, 4) = (0x030042D0);
     M2C_FIELD(__repair_addr, s32 *, 8) = 0x80000400;
-    M2C_FIELD((void *)0x040000D4, s32 *, 4) = size;
     M2C_FIELD((void *)0x040000D4, s32 *, 0) = 0x08022388;
     M2C_FIELD((void *)0x040000D4, s32 *, 4) = 0x03003E90;
     M2C_FIELD((void *)0x040000D4, s32 *, 8) = 0x8000001C;
-    *(s32 *)0x03007FFC = size;
+    *(s32 *)0x03007FFC = (0x030042D0);
     } while (0);
 }

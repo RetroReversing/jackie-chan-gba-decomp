@@ -16,15 +16,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08006A64(u8 *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 sub_08006A64(u8 *arg0_in, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+  s32 arg1_copy;
+  u32 arg2_copy;
+  s32 arg3_copy;
+  s32 arg4_copy;
+  s32 arg5_copy;
+  u8 * arg0;
     s32 var_r2;
+    s32 var_r2_own;
     
     u8 temp_r1;
     u8 temp_r1_2;
     u8 temp_r1_3;
     u8 temp_r6;
     u8 var_r3;
-    var_r3 = *arg0;
+  arg0 = arg0_in;
+  arg1_copy = arg1;
+  arg2_copy = arg2;
+  arg3_copy = arg3;
+  arg5_copy = arg5;
+  var_r3 = *arg0;
+    arg4_copy = arg4;
     if (var_r3 != 255) {
         u8 temp;
 for (;;)
@@ -32,11 +45,11 @@ for (;;)
         temp = M2C_FIELD(arg0, u8 *, 1);
         temp = temp;
         if (1 & temp) {
-            if ((s32) var_r3 <= arg5) {
+            if ((s32) var_r3 <= arg5_copy) {
                 if (temp & 2) {
                     temp_r6 = M2C_FIELD(arg0, u8 *, 4);
                     temp_r1_2 = M2C_FIELD(arg0, u8 *, 2);
-                    if ((arg4 <= (s32) temp_r6) && (arg2 >= (u32) temp_r1_2) && (arg1 <= (s32) ((temp_r6 - temp_r1_2) - 1))) {
+                    if ((arg4_copy <= (s32) temp_r6) && (arg2_copy >= (u32) temp_r1_2) && (arg1_copy <= (s32) ((temp_r6 - temp_r1_2) - 1))) {
                         var_r2 = var_r3 - temp_r1_2;
                         goto block_14;
                     }
@@ -45,13 +58,13 @@ for (;;)
             }
             goto block_18;
         }
-        if ((s32) var_r3 <= (s32) (arg5 + 1)) {
+        if ((s32) var_r3 <= (s32) (arg5_copy + 1)) {
             if (temp & 2) {
                 temp_r1_2 = M2C_FIELD(arg0, u8 *, 2);
-                var_r2 = (var_r3 - temp_r1_2) - 1;
-                if ((arg4 <= (s32) M2C_FIELD(arg0, u8 *, 4)) && (arg2 >= (u32) temp_r1_2) && (arg1 <= var_r2)) {
+                var_r2 = (var_r3 - temp_r1_2); var_r2_own = var_r2 - 1;
+                if ((arg4_copy <= (s32) M2C_FIELD(arg0, u8 *, 4)) && (arg2_copy >= (u32) temp_r1_2) && (arg1_copy <= var_r2_own)) {
 block_14:
-                    if ((arg3 >= var_r2) && (arg2 <= (u32) M2C_FIELD(arg0, u8 *, 3))) {
+                    if ((arg3_copy >= var_r2_own) && (arg2_copy <= (u32) M2C_FIELD(arg0, u8 *, 3))) {
                         return -1;
                     }
                     goto block_17;

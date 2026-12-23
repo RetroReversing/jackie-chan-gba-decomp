@@ -22,22 +22,26 @@ M2C_UNK sub_0801DB9E(u32 *);                        /* extern */
 M2C_UNK sub_0801DBAC(u32 *, s32);                   /* extern */
 
 void sub_0801DF52(void) {
+u32 lit_40000B0;
 char *__repair_addr;
 
     s32 saved_reg_r5;
     s32 saved_reg_r8;
     s32 saved_reg_r4;
     s32 temp_r0;
+  s32 key;
     s32 temp_r0_2;
     u32 *temp_r6;
 
     temp_r6 = M2C_FIELD(saved_reg_r5, s32 *, 8) + saved_reg_r8;
     if (sub_0801DB90(temp_r6) != 1) {
+        do { key = temp_r0; } while (0);
         temp_r0 = sub_0801CE9C(*temp_r6);
-        do { do { do { M2C_FIELD(saved_reg_r4, s32 *, 0xC) = temp_r0; } while (0); } while (0); } while (0);
-        M2C_FIELD((void *)0x040000B0, u32 **, 0x24) = (u32 *) (temp_r6 + 4);
-        M2C_FIELD((void *)0x040000B0, s32 *, 0x28) = temp_r0;
-__repair_addr = (char *)((void *)0x040000B0);
+        do { do { do { do { do { M2C_FIELD(saved_reg_r4, s32 *, 0xC) = key; } while (0); } while (0); } while (0); } while (0); } while (0);
+        do { lit_40000B0 = 0x40000B0; } while (0);
+        M2C_FIELD((void *)lit_40000B0, u32 **, 0x24) = (u32 *) (temp_r6 + 4);
+        do { do { do { M2C_FIELD((void *)lit_40000B0, s32 *, 0x28) = key; } while (0); } while (0); } while (0);
+__repair_addr = (char *)((void *)lit_40000B0);
 
         M2C_FIELD(__repair_addr, s32 *, 0x2C) = (s32) (0x80000000 | ((u32) *temp_r6 >> 1));
         return;

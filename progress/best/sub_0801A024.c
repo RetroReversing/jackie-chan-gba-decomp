@@ -33,7 +33,12 @@ M2C_UNK sub_0801D044(s32);                          /* extern */
 M2C_UNK sub_0801D60C(s32);                          /* extern */
 extern M2C_UNK sub_080009B0;
 
+struct FixedRec_03003E30 { s16 m0; s16 m2; };
+struct FixedRec_03004AE0 { u8 pad0[0x2]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u8 pad8[0x4]; u16 mC; u16 mE; s16 m10; u8 pad12[0x2]; s32 m14; };
 s32 sub_0801A024(void) {
+    s32 opk0_;
+char *__repair_addr;
+
     s32 held1_ = 0x1F;
     s32 held0_;
     s32 carry;
@@ -49,8 +54,8 @@ s32 sub_0801A024(void) {
     temp2 = *(u8 *)0x03003E80;
     temp_r5 = temp2;
     *(u8 *)0x03003E80 = 0xF;
-    M2C_FIELD((void *)0x03003E30, s16 *, 0) = 0;
-    M2C_FIELD((void *)0x03003E30, s16 *, 2) = 0;
+    (((struct FixedRec_03003E30 *)0x03003E30)->m0) = 0;
+    (((struct FixedRec_03003E30 *)0x03003E30)->m2) = 0;
     sub_0801CFE0(0x03003E30, 0x03004AE0, 0x1B, 0xF);
     sub_080018EC();
     sub_08004258(0x96);
@@ -58,25 +63,26 @@ s32 sub_0801A024(void) {
     sub_08000A00(&sub_080009B0);
     held0_ = 0xFFFFU;
     sub_08000A64(0);
-    temp = (void *)0x03004AE0;
-    temp = M2C_FIELD(temp, s32 *, 0x2C);
+    temp = M2C_FIELD(((void *)0x03004AE0), s32 *, 0x2C);
     temp_r0 = temp;
     carry = (void *)0x03004AE0;
     carry = M2C_FIELD(carry, s32 *, 0x30);
     temp_r1 = carry;
     if (temp_r0 != 0) {
-        M2C_FIELD((void *)0x03004AE0, s32 *, 0x14) = temp_r0;
-        M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) = held0_;
+        (((struct FixedRec_03004AE0 *)0x03004AE0)->m14) = temp_r0;
+        (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = held0_;
     }
     if (temp_r1 != 0) {
-        M2C_FIELD((void *)0x03004AE0, s32 *, 0x18) = temp_r1;
-        M2C_FIELD((void *)0x03004AE0, u16 *, 0xE) = held0_;
+__repair_addr = (char *)((void *)0x03004AE0);
+
+        M2C_FIELD(__repair_addr, s32 *, 0x18) = temp_r1;
+        (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = held0_;
     }
-    M2C_FIELD((void *)0x03004AE0, s8 *, 2) = held1_;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 3) = held1_;
-    M2C_FIELD((void *)0x03004AE0, s16 *, 6) = 1;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held1_;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = held1_;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
-    do {
+    loop_0: {
         sub_080048A4(1);
         sub_08004980();
         
@@ -88,15 +94,15 @@ s32 sub_0801A024(void) {
         if (sub_08000CB8() != 0) {
             var_r4 = 0;
         }
-    } while (var_r4 != 0);
+    } if (var_r4 != 0) { goto loop_0; }
     sub_08018F64(7, 0);
-    M2C_FIELD((void *)0x03004AE0, s8 *, 2) = held1_;
-    M2C_FIELD((void *)0x03004AE0, s16 *, 0x10) = 0;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 3) = held1_;
-    temp3 = (u16) (M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) | 0xFFFF);
-    M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) = temp3;
-    M2C_FIELD((void *)0x03004AE0, u16 *, 0xE) = (u16) (0xFFFF | M2C_FIELD((void *)0x03004AE0, u16 *, 0xE));
-    M2C_FIELD((void *)0x03004AE0, s16 *, 6) = 9;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = held1_;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held1_;
+    temp3 = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = temp3;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = (u16) (opk0_ = 0xFFFF, opk0_ |= (((struct FixedRec_03004AE0 *)0x03004AE0)->mE));
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
     sub_0801CCD6();
     sub_08004594();
     sub_0801D044(0x03003E30);

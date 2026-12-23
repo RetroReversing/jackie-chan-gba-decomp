@@ -44,7 +44,7 @@ typedef struct {
 } Rec_sub_0801AC04_temp_r0;
 
 u16 *sub_0801AC04(s32 arg0, u16 arg1, u16 arg2, u8 *arg3) {
-    s32 sp0;
+    short sp0;
     u16 *sp4;
     u32 sp8;
     s32 temp_r1;
@@ -57,7 +57,8 @@ u16 *sub_0801AC04(s32 arg0, u16 arg1, u16 arg2, u8 *arg3) {
     u8 var_r6;
     void *temp_r0;
 
-    var_r8 = arg1;
+    sp0 = 0;
+    do { var_r8 = arg1; } while (0);
     sp0 = (s32) arg2;
     sp8 = (u32) sub_08021510(arg3);
     *(u8 *)0x03003199 = 0;

@@ -17,29 +17,38 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_08000B80(s32 arg0, s32 arg1) {
+    s32 opk1_;
+    s32 opk2_;
+    
+    u8 opk0_;
+    u8 __repair_narrow_0;
+    u32 lit_3003E30;
     s32 var_r2;
     s32 var_r3;
     int temp;
 
     var_r2 = arg0;
-    var_r3 = arg1;
+    do { var_r3 = arg1; } while (0);
     if (var_r2 < 0) {
-        M2C_FIELD((void *)0x03003E30, u8 *, 4) = (u8) (1 | M2C_FIELD((void *)0x03003E30, u8 *, 4));
-        var_r2 = 0 - var_r2;
+        lit_3003E30 = 0x3003E30;
+        __repair_narrow_0 = (u8) (opk0_ = 1, opk0_ |= M2C_FIELD((void *)lit_3003E30, u8 *, 4));
+        M2C_FIELD((void *)lit_3003E30, u8 *, 4) = __repair_narrow_0;
+        do { var_r2 = 0 - var_r2; } while (0);
     } else {
-        temp = -2 & M2C_FIELD((void *)0x03003E30, u8 *, 4);
-        M2C_FIELD((void *)0x03003E30, u8 *, 4) = (u8) temp;
+        temp = (opk1_ = -2, opk1_ &= M2C_FIELD((void *)lit_3003E30, u8 *, 4));
+        M2C_FIELD((void *)lit_3003E30, u8 *, 4) = (u8) temp;
     }
-    M2C_FIELD((void *)0x03003E30, s8 *, 5) = 0;
-    M2C_FIELD((void *)0x03003E30, s16 *, 6) = (s16) ((s32) (var_r2 + 0x7F) >> 8);
+    M2C_FIELD((void *)lit_3003E30, s8 *, 5) = 0;
+    M2C_FIELD((void *)lit_3003E30, s16 *, 6) = (s16) ((s32) (var_r2 + 0x7F) >> 8);
     if (var_r3 < 0) {
-        var_r3 = 0 - var_r3;
-        M2C_FIELD((void *)0x03003E30, u8 *, 4) = (u8) (2 | M2C_FIELD((void *)0x03003E30, u8 *, 4));
+        M2C_FIELD((void *)lit_3003E30, u8 *, 4) = (u8) (var_r2 = 2, var_r2 |= M2C_FIELD((void *)lit_3003E30, u8 *, 4));
+        do { do { do { var_r3 = 0 - var_r3; } while (0); } while (0); } while (0);
     } else {
-        int temp2;
-        temp2 = -3 & M2C_FIELD((void *)0x03003E30, u8 *, 4);
-        M2C_FIELD((void *)0x03003E30, u8 *, 4) = (u8) temp2;
+        s32 var_r2_a1;
+        
+        var_r2_a1 = (opk2_ = -3, opk2_ &= M2C_FIELD((void *)lit_3003E30, u8 *, 4));
+        M2C_FIELD((void *)lit_3003E30, u8 *, 4) = (u8) var_r2_a1;
     }
-    M2C_FIELD((void *)0x03003E30, s8 *, 9) = 0;
-    M2C_FIELD((void *)0x03003E30, s16 *, 0xA) = (s16) ((s32) (var_r3 + 0x7F) >> 8);
+    M2C_FIELD((void *)lit_3003E30, s8 *, 9) = 0;
+    M2C_FIELD((void *)lit_3003E30, s16 *, 0xA) = (s16) ((s32) (var_r3 + 0x7F) >> 8);
 }

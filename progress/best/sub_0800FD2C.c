@@ -33,30 +33,30 @@ void sub_0800FD2C(void *arg0) {
         temp_r0 = M2C_FIELD(__repair_hdr_arg0, u8 *, 4) - 1;
         M2C_FIELD(__repair_hdr_arg0, u8 *, 4) = temp_r0;
         if ((temp_r0 << 0x18) == 0) {
-            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = sub_080118E0;
+            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_080118E0;
             return;
         }
-        temp_r1 = M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58);
-        if ((0x404 & temp_r1) && ((s32) (M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28) << 0x1C) < 0)) {
+        temp_r1 = M2C_FIELD(arg0, s32 *, 0x58);
+        if ((0x404 & temp_r1) && ((s32) (M2C_FIELD(arg0, u8 *, 0x28) << 0x1C) < 0)) {
             var_r0 = 0;
             goto block_12;
         }
         if (0x202 & temp_r1) {
-            var_r0 = (u32) (M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28) << 0x1C) >> 0x1F;
+            var_r0 = (u32) (M2C_FIELD(arg0, u8 *, 0x28) << 0x1C) >> 0x1F;
             if (var_r0 == 0) {
 block_12:
-                M2C_FIELD(__repair_hdr_arg0, u32 *, 0x68) = var_r0;
+                M2C_FIELD(arg0, u32 *, 0x68) = var_r0;
             }
         }
-        if ((0x808 & temp_r1) && ((s32) (M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28) << 0x1A) < 0)) {
+        if ((0x808 & temp_r1) && ((s32) (M2C_FIELD(arg0, u8 *, 0x28) << 0x1A) < 0)) {
             var_r0_2 = 0;
             goto block_18;
         }
         if (0x1010 & temp_r1) {
-            var_r0_2 = (u32) (M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28) << 0x1A) >> 0x1F;
+            var_r0_2 = (u32) (M2C_FIELD(arg0, u8 *, 0x28) << 0x1A) >> 0x1F;
             if (var_r0_2 == 0) {
 block_18:
-                M2C_FIELD(__repair_hdr_arg0, u32 *, 0x70) = var_r0_2;
+                M2C_FIELD(arg0, u32 *, 0x70) = var_r0_2;
             }
         }
         if (!(opk0_ = 1, opk0_ &= temp_r1)) {

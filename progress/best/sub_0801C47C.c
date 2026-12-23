@@ -17,14 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_0801C47C(void) {
+u32 lit_40000B0;
 char *__repair_addr;
 
     s32 saved_reg_r4;
     M2C_UNK sp0;
 
-    M2C_FIELD((void *)0x040000B0, M2C_UNK **, 0x24) = &sp0;
-__repair_addr = (char *)((void *)0x040000B0);
+    lit_40000B0 = 0x40000B0;
+    do { M2C_FIELD((void *)lit_40000B0, M2C_UNK **, 0x24) = &sp0; } while (0);
+__repair_addr = (char *)((void *)lit_40000B0);
 
-    M2C_FIELD(__repair_addr, s32 *, 0x28) = (s32) (saved_reg_r4 + 0x4BC);
-    M2C_FIELD((void *)0x040000B0, s32 *, 0x2C) = 0x85000200;
+    do { M2C_FIELD(__repair_addr, s32 *, 0x28) = (s32) (saved_reg_r4 + 0x4BC); } while (0);
+    do { do { do { M2C_FIELD((void *)lit_40000B0, s32 *, 0x2C) = 0x85000200; } while (0); } while (0); } while (0);
 }

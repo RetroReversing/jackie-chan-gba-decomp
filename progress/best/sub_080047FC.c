@@ -20,6 +20,7 @@ M2C_UNK sub_08003524(s32);                          /* extern */
 M2C_UNK sub_0801CDC0();                             /* extern */
 
 void sub_080047FC(void) {
+    s32 lit0_;
 char *__repair_addr;
 
     s32 sp0;
@@ -29,7 +30,8 @@ char *__repair_addr;
     sp0 = 0;
     M2C_FIELD((void *)0x040000D4, s32 *, 4) = 0x03000000;
     M2C_FIELD((void *)0x040000D4, s32 **, 0) = &sp0;
-    M2C_FIELD((void *)0x040000D4, s32 *, 8) = 0x85001F28;
+    lit0_ = 0x85001F28;
+    M2C_FIELD((void *)0x040000D4, s32 *, 8) = lit0_;
     sp0 = 0;
     M2C_FIELD((void *)0x040000D4, s32 **, 0) = &sp0;
 __repair_addr = (char *)((void *)0x040000D4);

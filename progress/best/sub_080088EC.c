@@ -26,19 +26,22 @@ extern u8 D_03003E80;
 extern u8 D_03003DE3[];
 extern u8 D_03003E18[];
 
+static inline int repair_nonzero(int value) { return value != 0; }
 s32 sub_080088EC(void *arg0) {
     s32 var_r6;
     u8 temp_r1;
     void *var_r2;
+    u8 *__base_D_03003C88;
 
-    temp_r1 = D_03003DE0;
+    __base_D_03003C88 = &D_03003C88;
+
     var_r6 = -1;
-    if (temp_r1 != 0) {
+    if (repair_nonzero((temp_r1 = D_03003DE0))) {
         u8 temp;
         D_03003E80 = temp_r1;
+        { u8 *pg_; do { pg_ = __base_D_03003C88; } while (0);
         D_03003E10 = D_03003DE1;
-        temp = D_03003DE2;
-        D_03003C88 = temp;
+        *pg_ = (temp = D_03003DE2); }
         var_r2 = NULL;
         do {
             s32 temp2;

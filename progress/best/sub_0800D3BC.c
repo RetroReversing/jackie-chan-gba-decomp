@@ -20,9 +20,10 @@ M2C_UNK sub_08005654(void *, s16, s16);             /* extern */
 M2C_UNK sub_08005EA0(u16 *, void *);                /* extern */
 void *sub_0801C2F8(s32, void *);                    /* extern */
 
-extern s32 D_03000000;
+extern s8 D_03000000;
 
 s32 sub_0800D3BC(void *arg0) {
+    void *arg0_2 = arg0;
     s32 ret;
     u32 sp0;
     u16 *temp_r1;
@@ -42,6 +43,7 @@ s32 sub_0800D3BC(void *arg0) {
     void *temp_r1_2;
     void *temp_r2;
     u16 *temp;
+        s16 arg_load;
 
     temp = M2C_FIELD(arg0, u16 **, 0x84);
     temp_r1 = temp;
@@ -53,16 +55,16 @@ s32 sub_0800D3BC(void *arg0) {
     } else {
         var_r4 = NULL;
     }
-    temp_r0 = sub_0801C2F8(0x03004B20, M2C_FIELD(arg0, M2C_UNK **, 0x18));
+    temp_r0 = sub_0801C2F8(0x03004B20, M2C_FIELD(arg0_2, M2C_UNK **, 0x18));
     if (M2C_FIELD(temp_r0, u8 *, 3) != 0) {
         temp_r2 = M2C_FIELD(temp_r0, u8 *, 4) + temp_r0;
         if (!(1 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC))) {
             ret = M2C_FIELD(temp_r2, u8 *, 1);
         
         temp_r6 = M2C_FIELD(var_r4, u32 *, 0x5C);} else {
-            temp_r6 = M2C_FIELD(var_r4, u32 *, 0x5C);
+            ret = 0 - M2C_FIELD(temp_r2, u8 *, 1);
         
-        ret = 0 - M2C_FIELD(temp_r2, u8 *, 1);}
+        temp_r6 = M2C_FIELD(var_r4, u32 *, 0x5C);}
         temp_r3 = M2C_FIELD(var_r4, u32 *, 0x64);
         temp_r7 = M2C_FIELD(var_r4, u32 *, 0x60);
         M2C_FIELD(var_r4, u32 *, 0x5C) = (u32) (M2C_FIELD(arg0, s32 *, 0x5C) + (s16) (ret << 8));
@@ -111,7 +113,8 @@ s32 sub_0800D3BC(void *arg0) {
             M2C_FIELD(var_r4, u32 *, 0x60) = temp_r7;
             M2C_FIELD(var_r4, u32 *, 0x64) = temp_r3;
         }
-        sub_08005654(arg0, *(s16 *)0x0802264C, *(s16 *)0x0802264E);
+        do { do { arg_load = *(s16 *)0x0802264E; } while (0); } while (0);
+        sub_08005654(arg0, *(s16 *)0x0802264C, arg_load);
         temp_r1_2 = arg0 + 0x2B;
         { u8 __byte_first = M2C_FIELD(arg0, u8 *, 0x2B); M2C_FIELD(arg0, u8 *, 0x2B) = (u8) __byte_first; }
         ((struct { u8 lo_:1; u8 f_:1; u8 hi_:6; } *) &M2C_FIELD(temp_r1_2, u8 *, 0xAD))->f_ = 0;

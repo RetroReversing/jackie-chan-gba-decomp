@@ -1,5 +1,5 @@
 /* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-extern void *_0801CFCC;
+extern void *D_0801CFCC;
 
 typedef struct {
     void *m0;
@@ -17,9 +17,9 @@ typedef struct {
 void sub_0801CDC0(void) {
     void *temp_r0;
 
-    temp_r0 = (((Rec_sub_0801CDC0__0801CFCC *) _0801CFCC)->m0);
-    (((Rec_sub_0801CDC0_temp_r0 *) temp_r0)->m0) = (s16) (((Rec_sub_0801CDC0__0801CFCC *) _0801CFCC)->m8);
-    (((Rec_sub_0801CDC0_temp_r0 *) temp_r0)->m4) = (s32) (((Rec_sub_0801CDC0__0801CFCC *) _0801CFCC)->m4);
-    (((Rec_sub_0801CDC0_temp_r0 *) temp_r0)->m2) = 0x80;
+    do { temp_r0 = (((Rec_sub_0801CDC0__0801CFCC *) D_0801CFCC)->m0);
+    (((Rec_sub_0801CDC0_temp_r0 *) temp_r0)->m0) = (s16) (((Rec_sub_0801CDC0__0801CFCC *) D_0801CFCC)->m8);
+    (((Rec_sub_0801CDC0_temp_r0 *) temp_r0)->m4) = (s32) (((Rec_sub_0801CDC0__0801CFCC *) D_0801CFCC)->m4);
+    (((Rec_sub_0801CDC0_temp_r0 *) temp_r0)->m2) = 0x80; } while (0);
     (((Rec_sub_0801CDC0_temp_r0 *) temp_r0)->m8) = 0;
 }

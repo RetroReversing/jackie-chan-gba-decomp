@@ -22,7 +22,11 @@ M2C_UNK sub_08018ED0(s32);                          /* extern */
 M2C_UNK sub_08018F64(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
 
+struct FixedRec_03004AE0 { u8 m0; u8 pad1[0x1]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u16 m8; u8 padA[0x2]; u16 mC; s16 mE; s16 m10; u8 pad12[0x2]; s32 m14; u8 pad18[0x4]; s32 m1C; u8 pad20[0xC]; s32 m2C; };
 s32 sub_080035D4(void) {
+u32 lit_40000D4;
+char *__repair_addr;
+
     u16 __repair_narrow_0;
     s32 sp8;
     s32 temp_r0;
@@ -31,84 +35,84 @@ s32 sub_080035D4(void) {
     s32 temp2;
 
     sp8 = 0;
-    do {
-M2C_FIELD((void *)0x040000D4, s32 **, 0) = &sp8;
-    temp2 = (s32) M2C_FIELD((void *)0x03004AE0, s32 *, 0x1C);
-    M2C_FIELD((void *)0x040000D4, s32 *, 4) = temp2;
-    M2C_FIELD((void *)0x040000D4, s32 *, 8) = (s32) ((M2C_FIELD((void *)0x03004AE0, u8 *, 0) * 2) | 0x85000000);
-    __repair_narrow_0 = (u16) (M2C_FIELD((void *)0x03004AE0, u16 *, 8) | 0xFFFF);
-    M2C_FIELD((void *)0x03004AE0, u16 *, 8) = __repair_narrow_0;
+    {
+lit_40000D4 = 0x40000D4;
+M2C_FIELD((void *)lit_40000D4, s32 **, 0) = &sp8;
+__repair_addr = (char *)((void *)lit_40000D4);
+
+    M2C_FIELD(__repair_addr, s32 *, 4) = (s32) (((struct FixedRec_03004AE0 *)0x03004AE0)->m1C);
+    M2C_FIELD((void *)lit_40000D4, s32 *, 8) = (s32) (((((struct FixedRec_03004AE0 *)0x03004AE0)->m0) * 2) | 0x85000000);
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m8) = (u16) ((u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->m8) | 0xFFFF));
     *(s16 *)0x04000008 = 0x1D00;
     *(s16 *)0x04000000 = 0x100;
     if (*(s32 *)0x03003E60 != 0) {
         sub_08018ED0(0x08377D18);
     }
-    sub_08001088(0xD, 0, 8, 0, 0, M2C_FIELD((void *)0x03004AE0, s32 *, 0x2C));
+    sub_08001088(0xD, 0, 8, 0, 0, (((struct FixedRec_03004AE0 *)0x03004AE0)->m2C));
     sp8 = (void *)0x03004AE0;
     sp8 = M2C_FIELD(sp8, s32 *, 0x2C);
     temp_r0 = sp8;
     if (temp_r0 != 0) {
         u16 temp;
-        M2C_FIELD((void *)0x03004AE0, s32 *, 0x14) = temp_r0;
-        temp = (u16) (M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) | 0xFFFF);
-        M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) = temp;
+        (((struct FixedRec_03004AE0 *)0x03004AE0)->m14) = temp_r0;
+        (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = (u16) ((u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF));
     }
-    M2C_FIELD((void *)0x03004AE0, s8 *, 2) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 3) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s16 *, 6) = 1;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
     sub_08004900(3);
-    M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) = (u16) (M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) | 0xFFFF);
-    M2C_FIELD((void *)0x03004AE0, s16 *, 0x10) = 0;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 2) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 3) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s16 *, 0xE) = 0;
-    M2C_FIELD((void *)0x03004AE0, s16 *, 6) = 9;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = 0;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
     sub_0801CCD6(0x03004AE0);
-    sub_08001088(0xF, 0, 8, 0, 0, M2C_FIELD((void *)0x03004AE0, s32 *, 0x2C));
-    temp_r0_2 = M2C_FIELD((void *)0x03004AE0, s32 *, 0x2C);
+    sub_08001088(0xF, 0, 8, 0, 0, (((struct FixedRec_03004AE0 *)0x03004AE0)->m2C));
+    temp_r0_2 = (((struct FixedRec_03004AE0 *)0x03004AE0)->m2C);
     if (temp_r0_2 != 0) {
-        M2C_FIELD((void *)0x03004AE0, s32 *, 0x14) = temp_r0_2;
-        M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) = (u16) (M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) | 0xFFFF);
+        (((struct FixedRec_03004AE0 *)0x03004AE0)->m14) = temp_r0_2;
+        (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
     }
-    M2C_FIELD((void *)0x03004AE0, s8 *, 2) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 3) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s16 *, 6) = 1;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
     sub_08004900(3);
-    M2C_FIELD((void *)0x03004AE0, s16 *, 0x10) = 0;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 2) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 3) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) = (u16) (M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) | 0xFFFF);
-    M2C_FIELD((void *)0x03004AE0, s16 *, 0xE) = 0;
-    M2C_FIELD((void *)0x03004AE0, s16 *, 6) = 9;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = 0;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
     sub_0801CCD6(0x03004AE0);
-    sub_08001088(0xE, 0, 8, 0, 0, M2C_FIELD((void *)0x03004AE0, s32 *, 0x2C));
-    temp_r0_3 = M2C_FIELD((void *)0x03004AE0, s32 *, 0x2C);
+    sub_08001088(0xE, 0, 8, 0, 0, (((struct FixedRec_03004AE0 *)0x03004AE0)->m2C));
+    temp_r0_3 = (((struct FixedRec_03004AE0 *)0x03004AE0)->m2C);
     if (temp_r0_3 != 0) {
-        M2C_FIELD((void *)0x03004AE0, s32 *, 0x14) = temp_r0_3;
-        M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) = (u16) (M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) | 0xFFFF);
+        (((struct FixedRec_03004AE0 *)0x03004AE0)->m14) = temp_r0_3;
+        (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
     }
-    M2C_FIELD((void *)0x03004AE0, s8 *, 2) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 3) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s16 *, 6) = 1;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
     sub_08004900(3);
     sub_08018F64(7, 0);
-    M2C_FIELD((void *)0x03004AE0, s16 *, 0x10) = 0;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 2) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, s8 *, 3) = 0x1F;
-    M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) = (u16) (M2C_FIELD((void *)0x03004AE0, u16 *, 0xC) | 0xFFFF);
-    M2C_FIELD((void *)0x03004AE0, s16 *, 0xE) = 0;
-    M2C_FIELD((void *)0x03004AE0, s16 *, 6) = 9;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = 0;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
     sub_0801CCD6(0x03004AE0);
     sp8 = 0;
-} while (0);
+}
     do {
-M2C_FIELD((void *)0x040000D4, s32 **, 0) = &sp8;
-    M2C_FIELD((void *)0x040000D4, s32 *, 4) = (s32) M2C_FIELD((void *)0x03004AE0, s32 *, 0x1C);
-    M2C_FIELD((void *)0x040000D4, s32 *, 8) = (s32) ((M2C_FIELD((void *)0x03004AE0, u8 *, 0) * 2) | 0x85000000);
-    M2C_FIELD((void *)0x03004AE0, u16 *, 8) = (u16) (M2C_FIELD((void *)0x03004AE0, u16 *, 8) | 0xFFFF);
+M2C_FIELD((void *)lit_40000D4, s32 **, 0) = &sp8;
+    M2C_FIELD((void *)lit_40000D4, s32 *, 4) = (s32) (((struct FixedRec_03004AE0 *)0x03004AE0)->m1C);
+    M2C_FIELD((void *)lit_40000D4, s32 *, 8) = (s32) (((((struct FixedRec_03004AE0 *)0x03004AE0)->m0) * 2) | 0x85000000);
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m8) = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->m8) | 0xFFFF);
     return 1;
 } while (0);
 }

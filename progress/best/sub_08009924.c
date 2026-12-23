@@ -18,6 +18,9 @@ extern f32 m2c_fbits;
 
 extern s32 D_03000000;
 
+struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
+extern struct __at_D_03003E30_C D_03003E30;
+
 void sub_08009924(void *arg0) {
     s32 temp_r6;
     s32 var_r0;
@@ -29,7 +32,7 @@ void sub_08009924(void *arg0) {
     if (var_r3 != NULL) {
         var_r0 = D_03000000; do { var_r3 = *var_r3 + var_r0; } while (0);
     }
-    temp_r6 = M2C_FIELD(*(s32 *)(0x03003E3C + (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0x23) * 4)), u16 *, 0x16) << 8;
+    temp_r6 = M2C_FIELD(D_03003E30.table[M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0x23)], u16 *, 0x16) << 8;
     var_r4 = ((M2C_FIELD(var_r3, s32 *, 0x5C) & 0xFFFFFF00) * 2) - (M2C_FIELD(arg0, s32 *, 0x5C) & 0xFFFFFF00);
     var_r1 = ((M2C_FIELD(var_r3, s32 *, 0x64) & 0xFFFFFF00) * 2) - (M2C_FIELD(arg0, s32 *, 0x64) & 0xFFFFFF00);
     var_r0 = temp_r6 + 0x2000;

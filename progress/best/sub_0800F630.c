@@ -73,7 +73,18 @@ typedef struct {
 extern s32 D_03000000;
 extern u8 D_03003C88;
 
-void sub_0800F630(void *arg0) {
+struct FixedRec_030053A8 { u16 m0; u16 m2; u16 m4; u16 m6; };
+extern u8 D_03005370[];
+extern u8 D_03005371[];
+extern u8 D_03005374[];
+
+void sub_0800F630(void *arg0_in_in) {
+    u8 __repair_narrow_0;
+    u8 *__base_D_03005374;
+    u8 *__base_D_03005371;
+    u8 *__base_D_03005370;
+  void * arg0_in;
+  void * arg0;
     s32 opk0_;
     M2C_UNK **temp_r1;
     u16 *var_r0;
@@ -87,8 +98,12 @@ void sub_0800F630(void *arg0) {
     u32 temp_r0;
     u8 var_r0_2;
     void *temp_r1_2;
+  arg0_in = arg0_in_in;
+  arg0_in_in = 0;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
-    sub_0800F53C();
+    sub_0800F53C(arg0_in_in);
     (((Rec_sub_0800F630_arg0 *) arg0)->m34) = &sub_08011BA0;
     (((Rec_sub_0800F630_arg0 *) arg0)->m38) = &sub_08011C2C;
     (((Rec_sub_0800F630_arg0 *) arg0)->m3C) = &sub_08011C30;
@@ -114,7 +129,11 @@ void sub_0800F630(void *arg0) {
                     (((Rec_sub_0800F630_arg0 *) arg0)->m5) = var_r0_2_arm;
                 } else {
                     (((Rec_sub_0800F630_arg0 *) arg0)->m5) = 3U;
-                    var_r0 = sub_0800950C(0x58, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m5C) << 8) >> 0x10, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m60) << 8) >> 0x10, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m64) << 8) >> 0x10);
+                    do
+                    {
+                      var_r0 = sub_0800950C(0x58, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m5C) << 8) >> 0x10, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m60) << 8) >> 0x10, (u32) ((((Rec_sub_0800F630_arg0 *) arg0)->m64) << 8) >> 0x10);
+                    }
+                    while (0);
                     (((Rec_sub_0800F630_arg0 *) arg0)->m84) = var_r0;
                     if (var_r0 != NULL) {
                         var_r0 = *var_r0 + D_03000000;
@@ -136,17 +155,21 @@ void sub_0800F630(void *arg0) {
         var_r0_2 = 1;
         (((Rec_sub_0800F630_arg0 *) arg0)->m5) = var_r0_2;
     }
-    (((Rec_sub_0800F630_arg0 *) arg0)->m2C) = (u8) *(s32 *)(0x03005371 + (s32) (D_03003C88 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
-    (((Rec_sub_0800F630_arg0 *) arg0)->m2B) = (u8) *(s32 *)(0x03005374 + (s32) (D_03003C88 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
+    __base_D_03005371 = D_03005371;
+    __repair_narrow_0 = (u8) *(s32 *)(__base_D_03005371 + (s32) (D_03003C88 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
+    (((Rec_sub_0800F630_arg0 *) arg0)->m2C) = __repair_narrow_0;
+    __base_D_03005374 = D_03005374;
+    (((Rec_sub_0800F630_arg0 *) arg0)->m2B) = (u8) *(s32 *)(__base_D_03005374 + (s32) (D_03003C88 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
     ((struct { u8 lo_:4; u8 f_:1; u8 hi_:3; } *) &(((Rec_sub_0800F630_arg0 *) arg0)->m0))->f_ = 0;
     ((struct { u8 lo_:1; u8 f_:1; u8 hi_:6; } *) &(((Rec_sub_0800F630_arg0 *) arg0)->m29))->f_ = 1;
     if ((((Rec_sub_0800F630_arg0 *) arg0)->m84) == NULL) {
         sub_08010FFC(arg0);
         return;
     }
-    sub_0801BE48(0x03004B20, (((Rec_sub_0800F630_arg0 *) arg0)->m18), *(s32 *)(0x03005370 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
-    __repair_temp_r5_1 = M2C_FIELD((void *)0x030053A8, u16 *, 0);
-    temp_r6 = M2C_FIELD((void *)0x030053A8, u16 *, 2);
+    __base_D_03005370 = D_03005370;
+    sub_0801BE48(0x03004B20, (((Rec_sub_0800F630_arg0 *) arg0)->m18), *(s32 *)(__base_D_03005370 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
+    __repair_temp_r5_1 = (((struct FixedRec_030053A8 *)0x030053A8)->m0);
+    temp_r6 = (((struct FixedRec_030053A8 *)0x030053A8)->m2);
     if ((u32) __repair_temp_r5_1 < (u32) temp_r6) {
         var_r8 = sub_0800397C(sub_08003964(), temp_r6 - __repair_temp_r5_1) + __repair_temp_r5_1;
     } else if ((u32) temp_r6 < (u32) __repair_temp_r5_1) {
@@ -156,8 +179,8 @@ void sub_0800F630(void *arg0) {
     } else {
         var_r8 = __repair_temp_r5_1;
     }
-    temp_r5 = M2C_FIELD((void *)0x030053A8, u16 *, 4);
-    temp_r6_2 = M2C_FIELD((void *)0x030053A8, u16 *, 6);
+    temp_r5 = (((struct FixedRec_030053A8 *)0x030053A8)->m4);
+    temp_r6_2 = (((struct FixedRec_030053A8 *)0x030053A8)->m6);
     if ((u32) temp_r5 < (u32) temp_r6_2) {
         u16 var_r2;
         var_r2 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5) + temp_r5;

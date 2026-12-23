@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *sub_080005F8(s32);                            /* extern */
+void *sub_080005F8(s32, s32);                            /* extern */
 s32 sub_080006DC(void *);                           /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 M2C_UNK sub_08020D40(void *, s32, s32);             /* extern */
@@ -32,29 +32,33 @@ typedef struct {
 } Rec_sub_08004258_temp_r0;
 
 s32 sub_08004258(s32 arg0) {
+    u32 lit_40000D4;
     s32 sp0;
     s32 temp_r5;
     u16 temp_r0_3;
     void *temp_r0;
     s32 temp;
+    s32 __repair_temp_1;
+    sp0 = arg0;
 
-    temp_r5 = *(s32 *)(0x083C46C0 + ((s32) (arg0 * 0xC)));
-    temp_r0 = sub_080005F8(temp_r5);
-    sp0 = 0;
+    temp_r5 = *(s32 *)(0x083C46C0 + ((s32) (sp0 * 0xC)));
+    temp_r0 = sub_080005F8(sp0, temp_r5);
     *(s32 *)(0x03004BC0 + (*(u16 *)0x03004BB0 * 4)) = temp_r0;
-    M2C_FIELD((void *)0x040000D4, s16 **, 0) = &sp0;
-    M2C_FIELD((void *)0x040000D4, M2C_UNK **, 4) = temp_r0;
-    M2C_FIELD((void *)0x040000D4, s32 *, 8) = (s32) (((u16) *(s32 *)(0x080229A8 + ((s32) (temp_r5 * 0x1C))) >> 1) | 0x81000000);
+    sp0 = 0;
+    lit_40000D4 = 0x40000D4;
+    M2C_FIELD((void *)lit_40000D4, s16 **, 0) = &sp0;
+    M2C_FIELD((void *)lit_40000D4, M2C_UNK **, 4) = temp_r0;
+    do { M2C_FIELD((void *)lit_40000D4, s32 *, 8) = (s32) (((u16) *(s32 *)(0x080229A8 + ((s32) (temp_r5 * 0x1C))) >> 1) | 0x81000000); } while (0);
     temp = (u16)(*(u16 *)0x03004BB0);
     (((Rec_sub_08004258_temp_r0 *) temp_r0)->m8) = temp;
     *(u16 *)0x03004BB0 = temp + 1;
     (((Rec_sub_08004258_temp_r0 *) temp_r0)->m10) = sub_080006DC(temp_r0);
-    (((Rec_sub_08004258_temp_r0 *) temp_r0)->m2) = (u8) *(u8 *)0x08022A97;
     (((Rec_sub_08004258_temp_r0 *) temp_r0)->m0) = (u8) (0x10 | (((Rec_sub_08004258_temp_r0 *) temp_r0)->m0));
-    temp = ((s32) (arg0 * 0xC)) + 0x083C46B8;
-    sub_08020D40(temp_r0, arg0, *(s32 *)(0x080229AC + ((s32) (temp_r5 * 0x1C))));
-    if (M2C_FIELD(temp, s32 *, 4) != 0) {
-        sub_08020D3C(temp_r0);
+    (((Rec_sub_08004258_temp_r0 *) temp_r0)->m2) = (u8) *(u8 *)0x08022A97;
+    __repair_temp_1 = ((s32) (arg0 * 0xC)) + 0x083C46B8;
+    do { sub_08020D40(temp_r0, arg0, *(s32 *)(0x080229AC + ((s32) (temp_r5 * 0x1C)))); } while (0);
+    if (M2C_FIELD(__repair_temp_1, s32 *, 4) != 0) {
+        ((void (*)()) (M2C_FIELD(__repair_temp_1, s32 *, 4)))(temp_r0);
     }
     return (((Rec_sub_08004258_temp_r0 *) temp_r0)->m10);
 }

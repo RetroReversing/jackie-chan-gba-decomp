@@ -1,3 +1,5 @@
+/* Draft from identical target sub_0801224C, retargeted and judged independently. */
+/* Draft from identical target sub_08016510, retargeted and judged independently. */
 /* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
 typedef struct {
     u8 m0;
@@ -18,30 +20,35 @@ typedef struct {
 } Rec_sub_08016510_temp_r1_2;
 
 void sub_08016510(void *arg0) {
+    void *arg0_2 = arg0;
     s32 temp_r1;
     
     void *temp_r0;
     void *temp_r1_2;
-    int temp;
+    
 
     { u32 compared;
- compared = ((Rec_sub_08016510_arg0 *) arg0)->m44; if (compared != 0) {
-loop_1:
-        temp_r1 = compared;
-        temp = 2 & temp_r1;
-        if (temp) {
-            temp_r0 = (((Rec_sub_08016510_arg0 *) arg0)->m18);
+ if (((Rec_sub_08016510_arg0 *) arg0)->m44 != 0) {
+   for (;;)
+   {
+        temp_r1 = (compared = ((Rec_sub_08016510_arg0 *) arg0)->m44);
+        compared = temp_r1 & 2;
+        if (compared) {
+            temp_r0 = (((Rec_sub_08016510_arg0 *) arg0_2)->m18);
             (((Rec_sub_08016510_temp_r0 *) temp_r0)->mC) = (u8) (0x10 | (((Rec_sub_08016510_temp_r0 *) temp_r0)->mC));
         } else if (temp_r1 & 1) {
             temp_r1_2 = (((Rec_sub_08016510_arg0 *) arg0)->m18);
             (((Rec_sub_08016510_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0xEF & (((Rec_sub_08016510_temp_r1_2 *) temp_r1_2)->mC));
         }
-        temp = (((Rec_sub_08016510_arg0 *) arg0)->m44);
-        temp -= 1;
-        (((Rec_sub_08016510_arg0 *) arg0)->m44) = temp;
-        if (temp == -1) {
-            goto loop_1;
+        compared = (((Rec_sub_08016510_arg0 *) arg0)->m44);
+        compared -= 1;
+        (((Rec_sub_08016510_arg0 *) arg0)->m44) = compared;
+        if (compared == -1) {
+            { long long phantom_wide = temp_r1; }
+            continue;
         }
+   break;
+   }
     } else {
         (((Rec_sub_08016510_arg0 *) arg0)->m20) = 0;
         (((Rec_sub_08016510_arg0 *) arg0)->m0) = (u8) (4 | (((Rec_sub_08016510_arg0 *) arg0)->m0) | 8);

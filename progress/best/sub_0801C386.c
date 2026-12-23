@@ -20,7 +20,7 @@ void *sub_0801C386(void *arg0, void *arg1, s32 arg2) {
     void *temp_r0;
     s32 *temp;
 
-    temp = (s32 *)(M2C_FIELD(arg1, s32 *, 0x1C) + arg2);
+    temp = (s32 *)(arg2 + M2C_FIELD(arg1, s32 *, 0x1C));
     temp_r0 = M2C_FIELD(arg0, M2C_UNK **, 4);
     return temp_r0 + M2C_FIELD(temp_r0, u16 *, 6) + (*temp << 5);
 }

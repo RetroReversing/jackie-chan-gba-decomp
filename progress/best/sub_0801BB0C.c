@@ -29,8 +29,8 @@ M2C_UNK sub_0801BFAE();                             /* extern */
 M2C_UNK sub_0801C4A8();                             /* extern */
 M2C_UNK sub_0801C654();                             /* extern */
 
-void sub_0801BB0C(void *arg1, s32 arg2, s32 arg3) {
-    sub_0801BCD8();
+void sub_0801BB0C(void *arg1, f32 unused_parameter, s32 arg2, s32 arg3) {
+    do { sub_0801BCD8(arg1, arg2, arg3); } while (0);
     sub_0801BD32();
     sub_0801BD8C();
     sub_0801BC9C();

@@ -39,27 +39,27 @@ typedef struct {
 void sub_0800578C(void *arg0_in, u8 arg1, u16 arg2, u16 arg3) {
   void * arg0;
     u16 *var_r4;
-    u8 temp_r5;
+    
     void *temp_r2;
-  arg0 = arg0_in;
+  do { arg0 = arg0_in; } while (0);
   arg0_in = 0;
-
-    temp_r5 = arg1;
-    if ((u32) temp_r5 > 3U) {
+    if ((u32) arg1 > 3U) {
         sub_0801B518(0x080226E8);
-loop_2:
-        goto loop_2;
+        for (;;) {
+            continue;
+            break;
+        }
     }
     var_r4 = sub_08004550(0x17);
     if (var_r4 != NULL) {
         temp_r2 = (void *) *(s32 *)0x03000000; var_r4 = *var_r4 + (u32) temp_r2;
     }
     temp_r2 = (((Rec_sub_0800578C_var_r4 *) var_r4)->m18);
-    (((Rec_sub_0800578C_temp_r2 *) temp_r2)->m8) = temp_r5;
+    (((Rec_sub_0800578C_temp_r2 *) temp_r2)->m8) = arg1;
     (((Rec_sub_0800578C_temp_r2 *) temp_r2)->m9) = 0;
     (((Rec_sub_0800578C_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_0800578C_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_0800578C_temp_r2 *) temp_r2)->mC));
     M2C_FIELD((((Rec_sub_0800578C_var_r4 *) var_r4)->m18), s8 *, 2) = 0;
-    do { M2C_FIELD((((Rec_sub_0800578C_var_r4 *) var_r4)->m18), u8 *, 0x15) = (u8) M2C_FIELD((((Rec_sub_0800578C_arg0 *) arg0)->m18), u8 *, 0x15); } while (0);
+    { M2C_FIELD((((Rec_sub_0800578C_var_r4 *) var_r4)->m18), u8 *, 0x15) = (u8) M2C_FIELD((((Rec_sub_0800578C_arg0 *) arg0)->m18), u8 *, 0x15); }
     M2C_FIELD((((Rec_sub_0800578C_var_r4 *) var_r4)->m18), u8 *, 0x23) = (u8) M2C_FIELD((((Rec_sub_0800578C_arg0 *) arg0)->m18), u8 *, 0x23);
 }

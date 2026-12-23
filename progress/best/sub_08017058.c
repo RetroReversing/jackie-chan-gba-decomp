@@ -45,14 +45,17 @@ typedef struct {
 } Rec_sub_08017058_temp_r1;
 
 void sub_08017058(void *arg0) {
+    s32 lit0_;
     M2C_UNK *var_r0;
     u16 *var_r2;
     void *temp_r1;
     M2C_UNK *__base_sub_08017494;
+    u16 *temp;
 
+    temp = *(u16 **)0x03003E1C;
     __base_sub_08017494 = &sub_08017494;
 
-    var_r2 = *(u16 **)0x03003E1C;
+    var_r2 = temp;
     if (var_r2 != NULL) {
         var_r2 = (*(s32 *)0x03000000) + (*var_r2);
     }
@@ -63,7 +66,8 @@ void sub_08017058(void *arg0) {
     } else {
         (((Rec_sub_08017058_arg0 *) arg0)->m44) = sub_08017D68(0x74, arg0, 0x41, 0x4B, -1);
         temp_r1 = (((Rec_sub_08017058_arg0 *) arg0)->m18);
-        (((Rec_sub_08017058_temp_r1 *) temp_r1)->m8) = 2;
+        lit0_ = 2;
+        (((Rec_sub_08017058_temp_r1 *) temp_r1)->m8) = lit0_;
         (((Rec_sub_08017058_temp_r1 *) temp_r1)->m9) = 0;
         (((Rec_sub_08017058_temp_r1 *) temp_r1)->mB) = 0;
         (((Rec_sub_08017058_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08017058_temp_r1 *) temp_r1)->mC));

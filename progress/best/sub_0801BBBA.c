@@ -16,17 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sub_0801BBBA(void *arg0) {
+void sub_0801BBBA(void *arg0_in) {
+  void * arg0;
+    void *arg0_2 = arg0;
     s32 var_r3;
     void *temp_r1;
+  arg0 = arg0_in;
 
     
     var_r3 = *(s32 *)(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 4)), u16 *, 6) + (M2C_FIELD(arg0, M2C_UNK **, 4)));
     var_r3 += 0xF;
     loop_0: {
         s32 *temp;
-        temp = (s32 *)(M2C_FIELD(arg0, s32 *, 0x20) + 0x22 + var_r3);
-        *temp = 0xFF;
+        s32 *temp_entry;
+        temp_entry = (s32 *)(M2C_FIELD(arg0_2, s32 *, 0x20) + 0x22 + var_r3);
+        do {*temp = 0xFF;}while(0);
         var_r3 -= 1;
     } if (var_r3 >= 0) { goto loop_0; }
 }

@@ -21,8 +21,10 @@ M2C_UNK sub_0801B518(s32);                          /* extern */
 
 struct __rows_arg0_8 { char pad[0x98]; struct { s16 m0; char p2[0x6]; } e[1]; };
 void sub_08008FB4(void *arg0) {
-    u32 var_r2;
+    
     u8 temp_r0;
+    u32 temp;
+u32 __repair_phase_temp;
 
     sub_080044F4();
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
@@ -36,12 +38,13 @@ void sub_08008FB4(void *arg0) {
         *(s32 *)(0x03005134 + (*(u8 *)0x03005128 * 8)) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
         *(u8 *)0x03005128 += 1;
         M2C_FIELD(arg0, s32 *, 0x78) = (s32) *(s32 *)0x08022640;
-        M2C_FIELD(arg0, u8 *, 0x28) = (u8) (0x80 | M2C_FIELD(arg0, u8 *, 0x28) | 2);
-        var_r2 = 0;
+        temp = M2C_FIELD(arg0, u8 *, 0x28) | 2;
+        M2C_FIELD(arg0, u8 *, 0x28) = (u8) (0x80 | temp);
+        __repair_phase_temp = 0;
         loop_0: {
-            (((struct __rows_arg0_8 *)arg0)->e[var_r2].m0) = 0xFF;
-            var_r2 += 1;
-        } if (var_r2 <= 7U) { goto loop_0; }
+            (((struct __rows_arg0_8 *)arg0)->e[__repair_phase_temp].m0) = 0xFF;
+            __repair_phase_temp += 1;
+        } if (__repair_phase_temp <= 7U) { goto loop_0; }
         M2C_FIELD(arg0, s8 *, 0x2F) = 4;
         return;
     }

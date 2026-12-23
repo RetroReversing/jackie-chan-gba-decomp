@@ -1,6 +1,6 @@
-void sub_0801C654(void) {
+s32 sub_0801C654(void) {
     vu32 *dma = (vu32 *)0x040000B0;
+    return dma[0x2C / 4] = 0x840000D3;
     dma[0x24 / 4] = 0x0801C664;
     dma[0x28 / 4] = 0x03003254;
-    dma[0x2C / 4] = 0x840000D3;
 }

@@ -67,8 +67,18 @@ typedef struct {
 
 extern s32 D_03000000;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
 void sub_08013600(void *arg0) {
     s32 var_r0_10_a1;
+s32 __repair_phase_var_r0_10_a1;
     s32 temp_r5_5;
     s32 var_r0_11;
     s32 var_r0_3;
@@ -81,7 +91,7 @@ void sub_08013600(void *arg0) {
     u16 var_r0_5;
     u16 var_r4;
     u16 var_r8;
-    u16 var_r8_2;
+    
     s32 temp_r1_2 ;
     u8 temp_r1_4;
     u8 temp_r2;
@@ -92,10 +102,7 @@ void sub_08013600(void *arg0) {
     void *var_r0_6;
     void *var_r0_7;
 
-    var_r5 = (((Rec_sub_08013600_arg0 *) arg0)->m84);
-    if (var_r5 != NULL) {
-        var_r5 = *var_r5 + D_03000000;
-    }
+    var_r5 = resolve_entry((u16 **)&(((Rec_sub_08013600_arg0 *) arg0)->m84), (u32 *)&D_03000000);
     if (sub_0800397C(sub_08003964(), 0xFF) > 0x31) {
         goto block_34;
     }
@@ -138,7 +145,8 @@ block_34:
         }
         
         if ((u32) ((((Rec_sub_08013600_arg0 *) arg0)->m5)) > 5U) {
-            s32 var_r0_3 = 8;
+            s32 var_r0_3;
+            shared_tail_1: var_r0_3 = 8;
             {
             s32 span = var_r0_3 + 0x030053B0;
             var_r0_5 = (*(u16 *)((s8 *)span + 4));
@@ -166,31 +174,7 @@ block_34:
         return;
         } else {
             s32 var_r0_3 = 0;
-            {
-            s32 span = var_r0_3 + 0x030053B0;
-            var_r0_5 = (*(u16 *)((s8 *)span + 4));
-        }
-        var_r0_4 = 0;
-        if ((u32) ((((Rec_sub_08013600_arg0 *) arg0)->m5)) > 5U) {
-            var_r0_4 = 8;
-        }
-        {
-            s32 span = var_r0_4 + 0x030053B0;
-            var_r0_5 = (*(u16 *)((s8 *)span + 6));
-        }
-        if ((u32) var_r0_5 < (u32) var_r0_5) {
-            var_r0_5 = sub_0800397C(sub_08003964(), var_r0_5 - var_r0_5) + var_r0_5;
-        } else if ((u32) var_r0_5 < (u32) var_r0_5) {
-            var_r0_5 = sub_0800397C(sub_08003964(), var_r0_5 - var_r0_5) + var_r0_5;
-        } else {
-            var_r0_5 = var_r0_5;
-        }
-        (((Rec_sub_08013600_arg0 *) arg0)->m44) = (s32) var_r8;
-        (((Rec_sub_08013600_arg0 *) arg0)->m48) = (s32) var_r0_5;
-        if (sub_08014B34(arg0, &sub_080129CC) == 0) {
-            (((Rec_sub_08013600_arg0 *) arg0)->m20) = &sub_080129CC;
-        }
-        return;
+            goto shared_tail_1;
         }
     }
     temp_r1_4 = (((Rec_sub_08013600_arg0 *) arg0)->m5);
@@ -198,18 +182,18 @@ block_34:
     if ((u32) temp_r1_4 > 5U) {
         var_r0_6 = (void *)8;
     }
-    var_r8_2 = *(s32 *)(0x030053B0 + (s32) var_r0_6);
+    var_r8 = *(s32 *)(0x030053B0 + (s32) var_r0_6);
     var_r0_7 = NULL;
     if ((u32) temp_r1_4 > 5U) {
         var_r0_7 = (void *)8;
     }
     var_r4 = *(s32 *)(0x030053B0 + (s32) var_r0_7);
-    if ((u32) var_r8_2 < (u32) var_r4) {
-        var_r8_2 = sub_0800397C(sub_08003964(), var_r4 - var_r8_2) + var_r8_2;
-    } else if ((u32) var_r4 < (u32) var_r8_2) {
-        var_r8_2 = sub_0800397C(sub_08003964(), var_r8_2 - var_r4) + var_r4;
+    if ((u32) var_r8 < (u32) var_r4) {
+        var_r0_5 = sub_0800397C(sub_08003964(), var_r4 - var_r0_5) + var_r0_5;
+    } else if ((u32) var_r4 < (u32) var_r0_5) {
+        var_r0_5 = sub_0800397C(sub_08003964(), var_r0_5 - var_r4) + var_r4;
     } else {
-        var_r8_2 = var_r8_2;
+        var_r8 = var_r8;
     }
     var_r0_8 = 0;
     if ((u32) ((((Rec_sub_08013600_arg0 *) arg0)->m5)) > 5U) {
@@ -234,8 +218,8 @@ block_34:
     } else {
         var_r4 = var_r4;
     }
-    temp_r5_5 = (*(u16 *)((s8 *)(*(s32 *)(0x03003E3C + ((*(u8 *)((s8 *)(((Rec_sub_08013600_arg0 *) arg0)->m18) + 0x23)) * 4))) + 0x16)) << 8;
-    (((Rec_sub_08013600_arg0 *) arg0)->m44) = (s32) var_r8_2;
+    var_r0_10_a1 = (*(u16 *)((s8 *)(*(s32 *)(0x03003E3C + ((*(u8 *)((s8 *)(((Rec_sub_08013600_arg0 *) arg0)->m18) + 0x23)) * 4))) + 0x16)); temp_r5_5 = var_r0_10_a1 << 8;
+    (((Rec_sub_08013600_arg0 *) arg0)->m44) = (s32) var_r8;
     (((Rec_sub_08013600_arg0 *) arg0)->m48) = (s32) var_r4;
     (((Rec_sub_08013600_arg0 *) arg0)->m4) = 0x78;
     if ((u32) sub_0800397C(sub_08003964(), 0xFF) <= 0x7EU) {
@@ -247,9 +231,9 @@ block_34:
     } else {
         s8 *var_r1_a2;
         
-        var_r0_10_a1 = -0x21 & (((Rec_sub_08013600_arg0 *) arg0)->m28);
+        __repair_phase_var_r0_10_a1 = -0x21 & (((Rec_sub_08013600_arg0 *) arg0)->m28);
         var_r1_a2 = arg0 + 0x28;
-        *var_r1_a2 = var_r0_10_a1;
+        *var_r1_a2 = __repair_phase_var_r0_10_a1;
     }
     if (((u32) sub_0800397C(sub_08003964(), 0xFF) <= 0x7EU) || ((u32) (((Rec_sub_08013600_arg0 *) arg0)->m5C) > (u32) (temp_r5_5 + 0xD000))) {
         var_r0_11 = sub_08014298(arg0, sub_08012D80);

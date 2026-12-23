@@ -17,15 +17,21 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_0801C3CA(void) {
+    s32 lit0_;
+    s32 lit1_;
+u32 lit_40000B0;
 s32 __rise;
 char *__repair_addr;
 
     s32 saved_reg_r4;
+lit_40000B0 = 0x40000B0;
 saved_reg_r4 = (s32) ((*(s32 *)((s8 *)saved_reg_r4 + 0x24)) + 4);
-do { __repair_addr = (char *)((void *)0x040000B0);
+do { __repair_addr = (char *)((void *)lit_40000B0);
 
     (*(s32 *)((s8 *)__repair_addr + 0x24)) = saved_reg_r4;
-    (*(s32 *)((s8 *)((void *)0x040000B0) + 0x28)) = 0x07000000;
-    (*(s32 *)((s8 *)((void *)0x040000B0) + 0x2C)) = 0x84000100; } while (0);
+    lit0_ = 0x07000000;
+    lit1_ = 0x84000100;
+    (*(s32 *)((s8 *)((void *)lit_40000B0) + 0x28)) = lit0_;
+    (*(s32 *)((s8 *)((void *)lit_40000B0) + 0x2C)) = lit1_; } while (0);
     *(u8 *)0x030031F8 &= ~2;
 }

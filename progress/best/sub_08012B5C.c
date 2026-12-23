@@ -98,6 +98,8 @@ typedef struct {
     u8 mC;
 } Rec_sub_08012B5C_temp_r1_5;
 
+extern s8 D_03000000;
+
 void sub_08012B5C(void *arg0) {
     M2C_UNK *var_r0;
     s32 temp_r2;
@@ -118,7 +120,7 @@ void sub_08012B5C(void *arg0) {
     var_r1 = (((Rec_sub_08012B5C_arg0 *) arg0)->m84);
     if (var_r1 != NULL) {
 do {
-        var_r1 = (*(s32 *)0x03000000) + (*var_r1);
+        var_r1 = (D_03000000) + (*var_r1);
 } while (0);
 }
     if (!((((Rec_sub_08012B5C_arg0 *) arg0)->m58) & 1)) {
@@ -153,7 +155,7 @@ do {
         (((Rec_sub_08012B5C_arg0 *) arg0)->m28) = (u8) (0x20 | (((Rec_sub_08012B5C_arg0 *) arg0)->m28));
     } else if ((2 & temp_r0) && !((((Rec_sub_08012B5C_arg0 *) arg0)->m58) & 0x1010)) {
         (((Rec_sub_08012B5C_arg0 *) arg0)->m70) = (s32) (((Rec_sub_08012B5C_arg0 *) arg0)->m48);
-        (((Rec_sub_08012B5C_arg0 *) arg0)->m28) = (u8) (-0x21 & (((Rec_sub_08012B5C_arg0 *) arg0)->m28));
+        ((struct { u8 lo_:5; u8 f_:1; u8 hi_:2; } *) &(((Rec_sub_08012B5C_arg0 *) arg0)->m28))->f_ = 0;
     } else {
         (((Rec_sub_08012B5C_arg0 *) arg0)->m70) = 0;
     }

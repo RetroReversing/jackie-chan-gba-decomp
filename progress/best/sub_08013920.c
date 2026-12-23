@@ -57,10 +57,10 @@ void sub_08013920(void *arg0) {
         M2C_FIELD(arg0, u8 *, 0x29) = (u8) temp;
         M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_0801440C;
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
-        sub_08020D3C(arg0);
+        ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
         return;
     }
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_0801498C;
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A10;
-    sub_08020D3C(arg0);
+    ((void (*)()) (M2C_FIELD(arg0, M2C_UNK **, 0x20)))(arg0);
 }

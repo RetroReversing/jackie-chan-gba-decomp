@@ -20,28 +20,22 @@ void *sub_08000440();                               /* extern */
 M2C_UNK sub_0800046A(void *, s32, s32, s32);        /* extern */
 
 void sub_08000418(void *arg0, s32 arg1, s32 arg2) {
-    s32 unset_r2;
     
     s32 var_r1;
-    s32 var_r2;
     s32 var_r3;
     void *temp_ret;
-    void *var_r0;
 
-    var_r0 = arg0;
     var_r1 = arg1;
-    var_r2 = arg2;
     var_r3 = 0;
 loop_1:
-    if (var_r3 < (s32) (M2C_FIELD(var_r0, u16 *, 0xC) - 1)) {
+    if (var_r3 >= (s32) (M2C_FIELD(arg0, u16 *, 0xC) - 1)) {
+    sub_0800046A(arg0, var_r1, arg2, *M2C_FIELD(arg0, u16 **, 0) & 7);
+}
+    else {
         s32 temp;
         temp_ret = sub_08000440();
-        unset_r2 = unset_r2 + 0x20;
-        var_r0 = temp_ret;
+        var_r3 = var_r3 + 0x20;
         var_r1 = SECOND_REG(temp_ret) + 4;
-        var_r2 = unset_r2;
         var_r3 = var_r3 + 1;
         goto loop_1;
-    }
-    sub_0800046A(var_r0, var_r1, var_r2, *M2C_FIELD(var_r0, u16 **, 0) & 7);
-}
+    }}

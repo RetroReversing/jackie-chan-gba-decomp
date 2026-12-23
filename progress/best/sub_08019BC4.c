@@ -19,6 +19,8 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08017D68(s32, void *, s16, s16, s32);   /* extern */
 
 void sub_08019BC4(void *arg0, s32 arg1) {
+  s32 sentinel_const1 = 1;
+  s32 sentinel_const0 = 1;
     M2C_UNK * __repair_hoisted;
 
     s16 var_r8;
@@ -31,14 +33,14 @@ void sub_08019BC4(void *arg0, s32 arg1) {
     u16 temp;
 
     var_r7 = 0x30;
+    var_r2 = 0;
     var_r8 = -0xA;
     var_r3 = 0;
-    var_r2 = 0;
     temp = *(u16 *)0x03004BB0;
-    temp_r0 = temp;
+    do { temp_r0 = temp;
     if ((u32) temp_r0 > 0U) {
         do {
-            if (M2C_FIELD(*(s32 *)(0x03004BC0 + (var_r2 * 4)), u8 *, 1) == 1) {
+            if (M2C_FIELD(*(s32 *)(0x03004BC0 + (var_r2 * 4)), u8 *, 1) == sentinel_const1) {
                 var_r3 += 1;
             }
             var_r2 += 1;
@@ -46,7 +48,7 @@ void sub_08019BC4(void *arg0, s32 arg1) {
     }
     M2C_FIELD(arg0, u32 *, 0x48) = (u32) var_r3;
     __repair_hoisted = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-    if (arg1 != 1) {
+    if (arg1 != sentinel_const0) {
         if (arg1 <= 1) {
             if (arg1 != 0) {
                 var_r1 = 0x83;
@@ -80,5 +82,5 @@ void sub_08019BC4(void *arg0, s32 arg1) {
     if ((u32) M2C_FIELD(arg0, u32 *, 0x48) <= 4U) {
         sub_08017D68(var_r1, arg0, 0, 0x38, -8);
         sub_08017D68(var_r4, arg0, (s16) var_r7, (s16) (0 >> 0x10), (s32) var_r8);
-    }
+    } } while (0);
 }

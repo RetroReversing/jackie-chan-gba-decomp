@@ -51,7 +51,7 @@ void sub_080043F0(u16 *arg0) {
         var_r4 = (*(s32 *)0x03000000) + (*var_r4);
     }
     if (*(s32 *)(0x080229B4 + ((((Rec_sub_080043F0_var_r4 *) var_r4)->m1) * 0x1C)) != 0) {
-        sub_08020D3C(var_r4);
+        ((void (*)()) (*(s32 *)(0x080229B4 + ((((Rec_sub_080043F0_var_r4 *) var_r4)->m1) * 0x1C))))(var_r4);
     }
     sub_080006FC(temp_r5);
     *(u16 *)0x03004BB0 -= 1;

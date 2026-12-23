@@ -19,20 +19,22 @@ extern f32 m2c_fbits;
 s32 sub_0801CE9C(s32);                              /* extern */
 
 void sub_08015440(void) {
+u32 lit_40000D4;
 char *__repair_addr;
 
     struct {
-        s16 f0;
+        u16 f0;
     } __repair_frame;
 
     s32 temp_r0;
 
     temp_r0 = sub_0801CE9C(0x10);
-    M2C_FIELD((void *)0x040000D4, s16 **, 0) = &__repair_frame;
+    lit_40000D4 = 0x40000D4;
+    M2C_FIELD((void *)lit_40000D4, s16 **, 0) = &__repair_frame;
     __repair_frame.f0 = 0;
 
-    M2C_FIELD(((char *)((void *)0x040000D4)), s32 *, 4) = temp_r0;
-__repair_addr = (char *)((void *)0x040000D4);
+    M2C_FIELD(((char *)((void *)lit_40000D4)), s32 *, 4) = temp_r0;
+__repair_addr = (char *)((void *)lit_40000D4);
 
-    M2C_FIELD(__repair_addr, s32 *, 8) = 0x81000008;
+    do { do { do { M2C_FIELD(__repair_addr, s32 *, 8) = 0x81000008; } while (0); } while (0); } while (0);
 }

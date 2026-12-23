@@ -19,20 +19,24 @@ extern f32 m2c_fbits;
 s32 sub_08003964();                                 /* extern */
 u32 sub_0800397C(s32, s32);                         /* extern */
 
+extern s32 D_03003E3C[];
+
 void sub_080096F0(void *arg0) {
     s32 temp_r4;
     s32 temp_r5;
     s32 var_r0;
     s32 var_r4;
     u16 *var_r2;
+    s32 temp;
 
     var_r2 = *(u16 **)0x03003E1C;
     if (var_r2 != NULL) {
         var_r2 = *var_r2 + *(s32 *)0x03000000;
     }
-    temp_r4 = M2C_FIELD(*(s32 *)(0x03003E3C + (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0x23) * 4)), u16 *, 0x16) << 8;
+    do { temp_r4 = M2C_FIELD(D_03003E3C[M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0x23)], u16 *, 0x16) << 8; } while (0);
+    temp = (s32) (M2C_FIELD(arg0, s32 *, 0x5C) & 0xFFFFFF00);
     temp_r5 = M2C_FIELD(var_r2, s32 *, 0x64) & 0xFFFFFF00;
-    if ((s32) (M2C_FIELD(arg0, s32 *, 0x5C) & 0xFFFFFF00) < temp_r4) {
+    if (temp < temp_r4) {
         var_r4 = temp_r4 + ((0xD0 - sub_0800397C(sub_08003964(), 0x50)) << 8);
     } else {
         var_r4 = temp_r4 + ((sub_0800397C(sub_08003964(), 0x50) + 0x20) << 8);

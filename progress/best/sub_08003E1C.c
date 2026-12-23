@@ -90,7 +90,7 @@ typedef struct {
 } Rec_sub_08003E1C_temp_r1_5;
 
 s32 sub_08003E1C(void) {
-    M2C_UNK sp0;
+    u8 sp0[0x100];
     s32 temp_r0_4;
     s32 var_r0;
     s32 var_r5_2;
@@ -113,7 +113,7 @@ s32 sub_08003E1C(void) {
 
     *(u8 *)0x03000B38 = 0;
     sub_08018F64(7, &sub_0800418C);
-    sub_08003CA4(&sp0, 9);
+    sub_08003CA4(sp0, 9);
     sub_0802145C(0x03004B70, 0x08022400, 0x3C);
     temp_r0 = sub_08004550(0x19, 0x78U, 0x14U);
     var_r2 = temp_r0;
@@ -144,9 +144,12 @@ s32 sub_08003E1C(void) {
         if (var_r3 != NULL) {
             var_r3 = *var_r3 + *(s32 *)0x03000000;
         }
-        temp_r1_3 = (((Rec_sub_08003E1C_var_r3 *) var_r3)->m18);
-        (((Rec_sub_08003E1C_temp_r1_3 *) temp_r1_3)->m9) = 0;
-        (((Rec_sub_08003E1C_temp_r1_3 *) temp_r1_3)->m8) = (u8) (((Rec_sub_08003E1C_temp_r4 *) temp_r4)->m4);
+        {
+          __typeof__(((u8) (((Rec_sub_08003E1C_temp_r4 *) temp_r4)->m4)) + 0) callArg = (u8) (((Rec_sub_08003E1C_temp_r4 *) temp_r4)->m4);
+          temp_r1_3 = (((Rec_sub_08003E1C_var_r3 *) var_r3)->m18);
+          (((Rec_sub_08003E1C_temp_r1_3 *) temp_r1_3)->m8) = callArg;
+          (((Rec_sub_08003E1C_temp_r1_3 *) temp_r1_3)->m9) = 0;
+        }
         (((Rec_sub_08003E1C_temp_r1_3 *) temp_r1_3)->mB) = 0;
         (((Rec_sub_08003E1C_temp_r1_3 *) temp_r1_3)->mC) = (u8) (0xF7 & (((Rec_sub_08003E1C_temp_r1_3 *) temp_r1_3)->mC));
         temp_r1_4 = (((Rec_sub_08003E1C_var_r3 *) var_r3)->m18);
@@ -179,7 +182,7 @@ s32 sub_08003E1C(void) {
         var_r4 += 0x14;
         var_r5_2 -= 1;
     } while (var_r5_2 >= 0);
-    sub_08003DA4(&sp0);
+    sub_08003DA4(sp0);
     sub_0801BE90(0x03004B20, 0x03003E30);
     var_r0 = 0;
     if (temp_r6 != 2) {

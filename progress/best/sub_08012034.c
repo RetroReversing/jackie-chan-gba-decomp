@@ -44,6 +44,7 @@ typedef struct {
 } Rec_sub_08012034_var_r1;
 
 void sub_08012034(void *arg0) {
+    s32 opk0_;
     s8 *var_r1_2;
     s8 var_r0;
     u16 *var_r1;
@@ -72,16 +73,16 @@ void sub_08012034(void *arg0) {
         }
         
         (((Rec_sub_08012034_arg0 *) arg0)->m68) = 0x80;
+        (((Rec_sub_08012034_arg0 *) arg0)->m24) = &sub_08012170;
         (((Rec_sub_08012034_arg0 *) arg0)->m28) = (u8) (0x10 | (((Rec_sub_08012034_arg0 *) arg0)->m28));
         (((Rec_sub_08012034_arg0 *) arg0)->m6C) = 0x300;
         (((Rec_sub_08012034_arg0 *) arg0)->m28) = (u8) (1 | (((Rec_sub_08012034_arg0 *) arg0)->m28) | 2);
-        (((Rec_sub_08012034_arg0 *) arg0)->m24) = &sub_08012170;
         (((Rec_sub_08012034_arg0 *) arg0)->m20) = &sub_08009A3C;
         (((Rec_sub_08012034_arg0 *) arg0)->m50) = 0xA0;
         return;
     }
     if (4 & temp_r1) {
-        (((Rec_sub_08012034_arg0 *) arg0)->m4) = (u8) (0xFB & temp_r1);
+        (((Rec_sub_08012034_arg0 *) arg0)->m4) = (u8) (opk0_ = 0xFB, opk0_ &= temp_r1);
         (((Rec_sub_08012034_arg0 *) arg0)->m2B) = (u8) (((Rec_sub_08012034_arg0 *) arg0)->m5);
         if (1 & (((Rec_sub_08012034_arg0 *) arg0)->m4)) {
             (((Rec_sub_08012034_arg0 *) arg0)->m20) = (M2C_UNK *) temp_r2;

@@ -20,6 +20,7 @@ s32 sub_0801DB90();                                 /* extern */
 M2C_UNK sub_0801DBAC();                             /* extern */
 
 void sub_0801D186(void) {
+u32 lit_40000B0;
 char *__repair_addr;
 
     s32 saved_reg_r5;
@@ -28,13 +29,17 @@ char *__repair_addr;
     u32 *temp_r6;
 
     temp_r6 = M2C_FIELD(saved_reg_r5, s32 *, 0x24) + saved_reg_r8;
+    (void)&lit_40000B0;
+    lit_40000B0 = 0x40000B0;
     if (sub_0801DB90() != 0) {
         sub_0801DBAC();
         return;
     }
-    M2C_FIELD((void *)0x040000B0, M2C_UNK **, 0x24) = (void *) (temp_r6 + 1);
-__repair_addr = (char *)((void *)0x040000B0);
-
-    M2C_FIELD(__repair_addr, s32 *, 0x28) = (s32) M2C_FIELD(saved_reg_r7, s32 *, 0x2C);
-    M2C_FIELD((void *)0x040000B0, s32 *, 0x2C) = (s32) (((u32) *temp_r6 >> 1) | 0x80000000);
+    {
+      __typeof__(((s32) M2C_FIELD(saved_reg_r7, s32 *, 0x2C)) + 0) callArg = (s32) M2C_FIELD(saved_reg_r7, s32 *, 0x2C);
+      M2C_FIELD((void *)lit_40000B0, M2C_UNK **, 0x24) = (void *) (temp_r6 + 1);
+      __repair_addr = (char *)((void *)lit_40000B0);
+      M2C_FIELD(__repair_addr, s32 *, 0x28) = callArg;
+    }
+    M2C_FIELD((void *)lit_40000B0, s32 *, 0x2C) = (s32) (((u32) *temp_r6 >> 1) | 0x80000000);
 }

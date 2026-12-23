@@ -56,20 +56,25 @@ extern s32 D_03000000;
 
 extern s32 D_030053C0[][3];
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
 void sub_08013410(void *arg0) {
     u16 *var_r5;
     s32 temp_r0;
-    u8 temp_r2;
+    s32 temp_r2 ;
     void *temp_r1;
     void *temp_r2_2;
 
-    var_r5 = (((Rec_sub_08013410_arg0 *) arg0)->m84);
-    if (var_r5 != NULL) {
-        var_r5 = *var_r5 + D_03000000;
-    }
-    temp_r2 = D_030053C0[((Rec_sub_08013410_arg0 *) arg0)->m5][0];
-    temp_r2 += 9;
-    temp_r1 = (((Rec_sub_08013410_arg0 *) arg0)->m18);
+    do { var_r5 = resolve_entry((u16 **)&(((Rec_sub_08013410_arg0 *) arg0)->m84), (u32 *)&D_03000000); } while (0);
+    do { temp_r2 = (D_030053C0[((Rec_sub_08013410_arg0 *) arg0)->m5][0]) + 9; } while (0);
+    do { do { do { temp_r1 = (((Rec_sub_08013410_arg0 *) arg0)->m18); } while (0); } while (0); } while (0);
     if ((((Rec_sub_08013410_temp_r1 *) temp_r1)->m8) != temp_r2) {
         (((Rec_sub_08013410_temp_r1 *) temp_r1)->m8) = temp_r2;
         (((Rec_sub_08013410_temp_r1 *) temp_r1)->m9) = 0;
@@ -85,7 +90,7 @@ void sub_08013410(void *arg0) {
             (((Rec_sub_08013410_temp_r2_2 *) temp_r2_2)->mC) = (u8) (0xF7 & (((Rec_sub_08013410_temp_r2_2 *) temp_r2_2)->mC));
         }
     }
-    temp_r0 = (((Rec_sub_08013410_arg0 *) arg0)->m4) - 1;
+    do { do { do { temp_r0 = (((Rec_sub_08013410_arg0 *) arg0)->m4) - 1; } while (0); } while (0); } while (0);
     (((Rec_sub_08013410_arg0 *) arg0)->m4) = temp_r0;
     if ((temp_r0 << 0x18) == 0) {
         (((Rec_sub_08013410_arg0 *) arg0)->m29_bit2) = 0;

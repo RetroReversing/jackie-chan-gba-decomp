@@ -20,7 +20,9 @@ u16 *sub_0800A5C8(void *, s32);                     /* extern */
 
 extern u8 D_03000000;
 
+typedef struct { unsigned char pad_0[16]; int field_10; unsigned char pad_14[36]; unsigned int field_38; void * field_3C; unsigned char field_40; } __repair_record_arg0;
 void sub_08007E20(void *arg0) {
+    u8 D_03000000_value;
     s32 temp_r5;
     u16 *var_r0;
     u32 *temp_r1;
@@ -31,23 +33,24 @@ void sub_08007E20(void *arg0) {
 
     var_r6 = 0;
     for (;;) {
-        temp_r1 = M2C_FIELD(arg0, u32 **, 0x3C);
+        temp_r1 = ((__repair_record_arg0*)arg0)->field_3C;
         if (var_r6 >= (u32) *temp_r1) {
             break;
         }
-        temp_r5 = var_r6 * 4;
+        do { temp_r5 = var_r6 * 4; } while (0);
         temp_r2 = *(temp_r1 + 4 + temp_r5);
-        if ((temp_r2 != NULL) && ((u32) (0x3F & M2C_FIELD(temp_r2, u8 *, 0x14)) <= (u32) M2C_FIELD(arg0, u32 *, 0x38))) {
+        if ((temp_r2 != NULL) && ((u32) (0x3F & M2C_FIELD(temp_r2, u8 *, 0x14)) <= (u32) ((__repair_record_arg0*)arg0)->field_38)) {
             var_r0 = sub_0800A5C8(temp_r2, 0x03003E30);
+            D_03000000_value = D_03000000;
             if (var_r0 != NULL) {
-                var_r0 = *var_r0 + D_03000000;
+                var_r0 = *var_r0 + D_03000000_value;
             }
-            M2C_FIELD(var_r0, s32 *, 0x78) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
-            temp2 = M2C_FIELD(arg0, u32 **, 0x3C) + temp_r5;
+            M2C_FIELD(var_r0, s32 *, 0x78) = (s32) ((__repair_record_arg0*)arg0)->field_10;
+            do { do { temp2 = ((__repair_record_arg0*)arg0)->field_3C + temp_r5; } while (0); } while (0);
             *(temp2 + 4) = 0;
         }
         var_r6 += 1;
     }
-    temp = -3 & M2C_FIELD(arg0, u8 *, 0x40);
-    M2C_FIELD(arg0, u8 *, 0x40) = (u8) temp;
+    temp = -3 & ((__repair_record_arg0*)arg0)->field_40;
+    ((__repair_record_arg0*)arg0)->field_40 = (u8) temp;
 }

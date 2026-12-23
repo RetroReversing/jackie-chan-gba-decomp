@@ -55,26 +55,31 @@ typedef struct {
     u8 m8;
 } Rec_sub_0802030C_temp_r1;
 
-u8 sub_0802030C(void *arg0, void *arg1, u16 *arg2) {
+u8 sub_0802030C(void *arg0_in, void *arg1, u16 *arg2) {
+int __repair_literal;
+
+  void * arg0;
     s32 temp_r2;
     s32 var_r1;
     u16 temp_r0_2;
     u16 temp_r4;
-    u8 temp_r0_4;
-    u8 temp_r0_5;
-    u8 temp_r1_2;
-    u8 temp_r1_2_b1;
+    s32 temp_r0_4 ;
+    s32 temp_r0_5 ;
+    s32 temp_r1_2 ;
+    s32 temp_r1_2_b1 ;
     void *temp_r0;
     void *temp_r0_3;
     void *temp_r1;
     void *var_r2;
+  arg0 = arg0_in;
 
     do {
-    temp_r0_2 = *arg2;
-    *arg2 = temp_r0_2 + 1;
-    temp_r4 = temp_r0_2;
+    *arg2 = (*arg2) + 1;
+    temp_r4 = (*arg2);
     } while (0);
-    if (((((Rec_sub_0802030C_arg1 *) arg1)->m1) != 0xFF) && ((((Rec_sub_0802030C_arg0 *) arg0)->m22) == 0) && (temp_r4 == M2C_FIELD((arg1 + ((((Rec_sub_0802030C_arg1 *) arg1)->m1) * 8)), u16 *, 4))) {
+__repair_literal = 8;
+
+    if (((((Rec_sub_0802030C_arg1 *) arg1)->m1) != 0xFF) && ((((Rec_sub_0802030C_arg0 *) arg0)->m22) == 0) && (temp_r4 == M2C_FIELD((arg1 + ((((Rec_sub_0802030C_arg1 *) arg1)->m1) * __repair_literal)), u16 *, 4))) {
         *arg2 = temp_r4;
     }
     temp_r2 = (((Rec_sub_0802030C_arg1 *) arg1)->m0) - 1;
@@ -90,7 +95,7 @@ u8 sub_0802030C(void *arg0, void *arg1, u16 *arg2) {
     }
     if (((((Rec_sub_0802030C_arg0 *) arg0)->m22) == 0) && ((((Rec_sub_0802030C_arg1 *) arg1)->m2) != 0xFF)) {
         temp_r1_2_b1 = (((Rec_sub_0802030C_arg1 *) arg1)->m3);
-        if ((temp_r1_2_b1 != 0xFF) && (temp_r4 == M2C_FIELD((arg1 + (temp_r1_2_b1 * 8)), u16 *, 4))) {
+        if ((temp_r1_2_b1 != 0xFF) && (temp_r4 == M2C_FIELD((arg1 + ((temp_r1_2_b1 *= 8))), u16 *, 4))) {
             *arg2 = M2C_FIELD((arg1 + ((((Rec_sub_0802030C_arg1 *) arg1)->m2) * 8)), u16 *, 4);
         }
     }

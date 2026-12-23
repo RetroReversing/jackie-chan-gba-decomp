@@ -53,6 +53,7 @@ typedef struct {
 } Rec_sub_08015A74_temp_r1;
 
 void sub_08015A74(void *arg0) {
+    void *arg0_copy = arg0;
     M2C_UNK *var_r6;
     s32 var_r1;
     void *temp_r1;
@@ -67,11 +68,11 @@ void sub_08015A74(void *arg0) {
     (((Rec_sub_08015A74_arg0 *) arg0)->m40) = &sub_08015D2C;
     var_r1 = (((Rec_sub_08015A74_arg0 *) arg0)->m14);
     if (var_r1 != 0x37) {
-        if (var_r1 == 0x4C) {
+        if (var_r1 != 0x4C) {
+            var_r6 = NULL;
+        } else {
             var_r1 = 0x41;
             var_r6 = &sub_08015C34;
-        } else {
-            var_r6 = NULL;
         }
     } else {
         var_r1 = 0x71;
@@ -79,7 +80,7 @@ void sub_08015A74(void *arg0) {
     }
     (((Rec_sub_08015A74_arg0 *) arg0)->m18) = sub_0801BDEC(var_r1, 0x03004B20);
     (((Rec_sub_08015A74_arg0 *) arg0)->m4) = sub_0800397C(sub_08003964(), 3);
-    (((Rec_sub_08015A74_arg0 *) arg0)->m44) = 0;
+    (((Rec_sub_08015A74_arg0 *) arg0_copy)->m44) = 0;
     (((Rec_sub_08015A74_arg0 *) arg0)->m48) = (s32) sub_0800397C(sub_08003964(), 5);
     (((Rec_sub_08015A74_arg0 *) arg0)->m0) = (u8) (0x10 | (((Rec_sub_08015A74_arg0 *) arg0)->m0));
     temp_r1 = (((Rec_sub_08015A74_arg0 *) arg0)->m18);

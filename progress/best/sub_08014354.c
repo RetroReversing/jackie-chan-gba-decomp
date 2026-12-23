@@ -78,10 +78,9 @@ s32 sub_08014354(void *arg0, s32 arg1) {
     }
     (((Rec_sub_08014354_arg0 *) arg0)->m28_bit3) = 0;
     do { temp_r3 = (((Rec_sub_08014354_arg0 *) arg0)->m18); } while (0);
-    temp_r1 = (((Rec_sub_08014354_temp_r3 *) temp_r3)->mC);
     do { } while (0);
-    if (1 & temp_r1) {
-        (((Rec_sub_08014354_temp_r3 *) temp_r3)->mC) = (u8) (0xFE & temp_r1);
+    if (1 & ((((Rec_sub_08014354_temp_r3 *) temp_r3)->mC))) {
+        (((Rec_sub_08014354_temp_r3 *) temp_r3)->mC) = (u8) (0xFE & ((((Rec_sub_08014354_temp_r3 *) temp_r3)->mC)));
         temp_r1_2 = (((Rec_sub_08014354_arg0 *) arg0)->m18);
         (((Rec_sub_08014354_temp_r1_2 *) temp_r1_2)->m8) = (s8) (*(s32 *)(0x030053C0 + ((((Rec_sub_08014354_arg0 *) arg0)->m5) * 0xC)) + 0xA);
         (((Rec_sub_08014354_temp_r1_2 *) temp_r1_2)->m9) = 0;

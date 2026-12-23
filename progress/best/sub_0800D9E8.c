@@ -41,7 +41,7 @@ void sub_0800D9E8(void *arg0) {
     } else {
         var_r6 = NULL;
     }
-    if (!((*(s32 *)((s8 *)__repair_hdr_arg0 + 0x58)) & 1)) {
+    if (!((*(s32 *)((s8 *)arg0 + 0x58)) & 1)) {
         (*(s32 **)((s8 *)__repair_hdr_arg0 + 0x20)) = &sub_0800AB5C;
     }
     do { temp_r3 = *(u16 *)0x08022672; } while (0);
@@ -68,7 +68,7 @@ void sub_0800D9E8(void *arg0) {
     }
     temp_r3_2 = *(u16 *)0x03004FD4;
     if (!(0x200 & temp_r3_2)) {
-        sub_0800BD7C(arg0);
+        do { sub_0800BD7C(__repair_hdr_arg0); } while (0);
         return;
     }
     if (((0x300 & temp_r3_2) == 0x300) && ((*(s32 *)((s8 *)__repair_hdr_arg0 + 0x7C)) != 0) && (var_r6 == NULL)) {

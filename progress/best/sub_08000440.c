@@ -16,10 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sub_08000440(void *arg0, u32 *arg1, void *arg2) {
+void sub_08000440(void *arg0, u32 temp_r1, void *arg2) {
     s32 temp_r4;
-    u32 temp_r1;
+    u32 *arg1;
 
+    arg1 = (u32 *)(u32)temp_r1;
     temp_r1 = *arg1;
     temp_r4 = M2C_FIELD(arg0, u8 *, 0x18) * 4;
     do { do { do { M2C_FIELD(arg2, s32 *, 0) = (s32) (M2C_FIELD(arg2, s32 *, 0) | (temp_r1 << temp_r4)); } while (0); } while (0); } while (0);

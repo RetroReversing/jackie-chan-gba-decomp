@@ -27,8 +27,7 @@ void sub_0800A284(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     __repair_narrow_0 = (s16) ((*(u8 *)((s8 *)arg1 + 2)) + ((*(u8 *)((s8 *)arg1 + 0)) << 5));
     (*(s16 *)((s8 *)arg0 + 0x12)) = __repair_narrow_0;
     
-    __repair_narrow_1 = (s16) (((u32) ((arg2 ^ (*(u8 *)((s8 *)arg1 + 0))) << 0x18) >> 0x13) + (0x1F & ((*(u8 *)((s8 *)arg1 + 1)))));
-    (*(s16 *)((s8 *)arg0 + 0x10)) = __repair_narrow_1;
+    (*(s16 *)((s8 *)arg0 + 0x10)) = (__repair_narrow_1 = (s16) (((u32) ((arg2 ^ (*(u8 *)((s8 *)arg1 + 0))) << 0x18) >> 0x13) + (0x1F & ((*(u8 *)((s8 *)arg1 + 1))))));
     __repair_narrow_2 = (s8) ((((*(u8 *)((s8 *)arg1 + 1))) << 0x18) >> 0x1E);
     (*(s8 *)((s8 *)arg0 + 0xD)) = __repair_narrow_2;
     __repair_narrow_3 = (u8) *(s32 *)((*(u8 *)((s8 *)arg1 + 3)) + arg3);

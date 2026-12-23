@@ -30,8 +30,7 @@ void sub_08003180(void) {
     temp_r1_1 = *(u16 **)0x03000A84; temp=(u16 *)temp_r1_1;
     
     if ((temp) != NULL) {
-        __base_D_03000000 = &D_03000000;
-        temp = *temp + (*__base_D_03000000);
+        var_r0_2 = (void *) (*(__base_D_03000000 = &D_03000000)); temp = *temp + (u32) var_r0_2;
     }
     temp_r1_2_ = (((Rec_sub_08003180_var_r0 *) temp)->m18);
     __repair_narrow_0 = (u8) ((((Rec_sub_08003180_temp_r1 *) temp_r1_2_)->mC) | 0x10);

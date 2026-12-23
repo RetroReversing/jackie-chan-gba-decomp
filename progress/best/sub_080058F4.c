@@ -39,18 +39,19 @@ u8 temp ;
 for ( ;
 ;
 ) {
-temp = ( * ( u8 * ) ( ( s8 * ) var_r6 + 1 ) ) ;
-temp_r1 = temp ;
+temp_r1 = (( * ( u8 * ) ( ( s8 * ) var_r6 + 1 ) )) ;
 if ( 1 & temp_r1 ) {
 if ( ( s32 ) ( * var_r6 ) <= temp_r5 ) {
 if ( temp_r1 & 2 ) {
 if ( ( temp_r2 <= ( s32 ) ( ( * ( u8 * ) ( ( s8 * ) var_r6 + 4 ) ) ) ) && ( temp_r7 >= ( s32 ) ( ( * ( s8 * ) ( ( s8 * ) var_r6 + 2 ) ) ) ) ) {
-if ( temp_r0 >= ( s32 ) ( ( ( * ( u8 * ) ( ( s8 * ) var_r6 + 4 ) ) ) - ( ( * ( s8 * ) ( ( s8 * ) var_r6 + 2 ) ) ) ) ) {
-goto block_15 ;
+if ( (( s32 ) ( arg2 << 5 ) >> 0x10) >= ( s32 ) ( ( ( * ( u8 * ) ( ( s8 * ) var_r6 + 4 ) ) ) - ( ( * ( s8 * ) ( ( s8 * ) var_r6 + 2 ) ) ) ) ) {
+{var_r12 = ( * ( s8 * ) ( ( s8 * ) var_r6 + 3 ) ) ;
+goto block_16 ;}
 }
 goto block_14 ;
 }
-goto block_15 ;
+{var_r12 = ( * ( s8 * ) ( ( s8 * ) var_r6 + 3 ) ) ;
+goto block_16 ;}
 }
 goto block_16 ;
 }
@@ -65,8 +66,8 @@ block_14 : return - 1 ;
 block_15 : var_r12 = ( * ( s8 * ) ( ( s8 * ) var_r6 + 3 ) ) ;
 goto block_16 ;
 }
-block_16 : var_r6 += 4 ;
-var_r4 = * var_r6 ;
+block_16 : var_r6 += 4 ;/*__repair_loop_weight*/do {
+var_r4 = * var_r6 ;} while (0);
 if ( var_r4 == 0xFF ) {
 goto block_17 ;
 }

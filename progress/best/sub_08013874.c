@@ -50,7 +50,6 @@ extern u16 D_03000000;
 
 void sub_08013874(void *arg0) {
     void *p;
-    s8 var_r0;
     u16 *var_r3;
     void *temp_r1;
     u16 *temp;
@@ -64,21 +63,31 @@ void sub_08013874(void *arg0) {
     }
     temp_r1 = (((Rec_sub_08013874_arg0 *) arg0)->m18);
     (((Rec_sub_08013874_temp_r1 *) temp_r1)->m8) = (s8) (*(s32 *)(0x030053C0 + ((((Rec_sub_08013874_arg0 *) arg0)->m5) * 0xC)) + 7);
-    do { (((Rec_sub_08013874_temp_r1 *) temp_r1)->m9) = 0;
+    loop_goto_1:
+    {
+ (((Rec_sub_08013874_temp_r1 *) temp_r1)->m9) = 0;
     (((Rec_sub_08013874_temp_r1 *) temp_r1)->mB) = 0;
     (((Rec_sub_08013874_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08013874_temp_r1 *) temp_r1)->mC));
     if ((u32) (((Rec_sub_08013874_arg0 *) arg0)->m5C) < (u32) (((Rec_sub_08013874_var_r3 *) var_r3)->m5C)) {
-        do { p = arg0; } while (0);
+         s8 var_r0_a1;
+         p = arg0; 
         (((Rec_sub_08013874_arg0 *) p)->m28) = (u8) (8 | (((Rec_sub_08013874_arg0 *) p)->m28));
-        temp_r1 = (void *) (*(u8 *)((s8 *)(((Rec_sub_08013874_arg0 *) p)->m18) + 0xC)); { void *__fence_temp_r1; do { __fence_temp_r1 = temp_r1; } while (0); var_r0 = 0xFE & (u32) __fence_temp_r1; }
+        temp_r1 = (void *) (*(u8 *)((s8 *)(((Rec_sub_08013874_arg0 *) p)->m18) + 0xC)); { void *__fence_temp_r1; do { __fence_temp_r1 = temp_r1; } while (0); var_r0_a1 = 0xFE & (u32) __fence_temp_r1; }
+        (*(s8 *)((s8 *)(((Rec_sub_08013874_arg0 *) p)->m18) + 0xC)) = var_r0_a1;
     } else {
+        s8 var_r0_a2;
         p = arg0;
-        (((Rec_sub_08013874_arg0 *) p)->m28) = (u8) (-9 & (((Rec_sub_08013874_arg0 *) p)->m28));
-        var_r0 = 1 | (*(u8 *)((s8 *)(((Rec_sub_08013874_arg0 *) p)->m18) + 0xC));
+        ((struct { u8 lo_:3; u8 f_:1; u8 hi_:4; } *) &(((Rec_sub_08013874_arg0 *) p)->m28))->f_ = 0;
+        var_r0_a2 = 1 | (*(u8 *)((s8 *)(((Rec_sub_08013874_arg0 *) p)->m18) + 0xC));
+        (*(s8 *)((s8 *)(((Rec_sub_08013874_arg0 *) p)->m18) + 0xC)) = var_r0_a2;
     }
-    (*(s8 *)((s8 *)(((Rec_sub_08013874_arg0 *) p)->m18) + 0xC)) = var_r0;
     (((Rec_sub_08013874_arg0 *) p)->m28) = (u8) ((0x7F & (((Rec_sub_08013874_arg0 *) p)->m28)) | 1 | 0x10);
     (((Rec_sub_08013874_arg0 *) p)->m24) = &sub_08013920;
     (((Rec_sub_08013874_arg0 *) p)->m20) = &sub_08009A3C;
-    (((Rec_sub_08013874_arg0 *) p)->m50) = 0xA0; } while (0);
+    (((Rec_sub_08013874_arg0 *) p)->m50) = 0xA0;
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
 }

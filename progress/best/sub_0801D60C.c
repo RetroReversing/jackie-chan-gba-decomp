@@ -22,8 +22,8 @@ M2C_UNK sub_0801D6BE();                             /* extern */
 M2C_UNK sub_0801D754();                             /* extern */
 M2C_UNK sub_0801D7EA();                             /* extern */
 
-void sub_0801D60C(s32 arg0) {
-    sub_0801D626();
+void sub_0801D60C(s32 arg0, f32 unused_parameter, s32 arg1) {
+    sub_0801D626(arg0, arg1);
     sub_0801D678();
     sub_0801D6BE();
     sub_0801D754();

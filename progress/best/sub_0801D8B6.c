@@ -16,41 +16,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-typedef struct {
-    s16 m0;
-    char pad2[0x3E];
-    s16 m40;
-    char pad42[0x3E];
-    s16 m80;
-    char pad82[0x3E];
-    s16 mC0;
-} Rec_sub_0801D8B6_arg0;
-typedef struct {
-    u16 m0;
-    char pad2[0x6];
-    u16 m8;
-    char padA[0x6];
-    u16 m10;
-    char pad12[0x6];
-    u16 m18;
-} Rec_sub_0801D8B6_temp_r4;
-
+typedef struct { short field_0; unsigned char pad_2[62]; short field_40; unsigned char pad_42[62]; short field_80; unsigned char pad_82[62]; short field_C0; } __repair_record_arg0;
 void sub_0801D8B6(s32 arg0_in) {
-  s32 __repair_entry_arg0;
+    s16 __repair_narrow_0;
+    s16 __repair_narrow_1;
+    s16 __repair_narrow_2;
+    s16 __repair_narrow_3;
   s32 arg0;
     void *temp_r4;
-    s32 temp;
-    temp = arg0_in;
 
     do {
-  __repair_entry_arg0 = arg0;
-  arg0 = temp;
-  temp = 0;
-    temp = arg0_in + arg0;
-    temp_r4 = temp;
-    do { (((Rec_sub_0801D8B6_arg0 *) __repair_entry_arg0)->m0) = (s16) ((((Rec_sub_0801D8B6_temp_r4 *) temp_r4)->m18) ^ 0x800); } while (0);
-    (((Rec_sub_0801D8B6_arg0 *) arg0)->m40) = (s16) ((((Rec_sub_0801D8B6_temp_r4 *) temp_r4)->m10) ^ 0x800);
-    (((Rec_sub_0801D8B6_arg0 *) arg0)->m80) = (s16) ((((Rec_sub_0801D8B6_temp_r4 *) temp_r4)->m8) ^ 0x800);
-    (((Rec_sub_0801D8B6_arg0 *) arg0)->mC0) = (s16) ((((Rec_sub_0801D8B6_temp_r4 *) temp_r4)->m0) ^ 0x800);
+  arg0 = arg0_in;
+  arg0_in = 0;
+    temp_r4 = arg0_in + arg0;
+    __repair_narrow_0 = (s16) (M2C_FIELD(temp_r4, u16 *, 0x18) ^ 0x800);
+    ((__repair_record_arg0*)arg0)->field_0 = __repair_narrow_0;
+    __repair_narrow_1 = (s16) (M2C_FIELD(temp_r4, u16 *, 0x10) ^ 0x800);
+    ((__repair_record_arg0*)arg0)->field_40 = __repair_narrow_1;
+    __repair_narrow_2 = (s16) (M2C_FIELD(temp_r4, u16 *, 8) ^ 0x800);
+    ((__repair_record_arg0*)arg0)->field_80 = __repair_narrow_2;
+    __repair_narrow_3 = (s16) (M2C_FIELD(temp_r4, u16 *, 0) ^ 0x800);
+    ((__repair_record_arg0*)arg0)->field_C0 = __repair_narrow_3;
     } while (0);
 }

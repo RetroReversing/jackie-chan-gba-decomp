@@ -69,7 +69,7 @@ do {
                 (((Rec_sub_0801F8C8_arg0 *) arg0)->m18) = (s16) ((temp_r2 >> 8) | ((0xFF & temp_r2) << 8));
             }
             (((Rec_sub_0801F8C8_arg0 *) arg0)->m1C) = (u8) ((((Rec_sub_0801F8C8_arg0 *) arg0)->m18) - 1);
-            if ((s32) (s16) (((Rec_sub_0801F8C8_arg0 *) arg0)->m16) >= (s32) M2C_FIELD((((Rec_sub_0801F8C8_temp_r2_2 *) (((Rec_sub_0801F8C8_arg0 *) arg0)->m0))->m18), u16 *, 2)) {
+            do { if ((s32) (s16) (((Rec_sub_0801F8C8_arg0 *) arg0)->m16) >= (s32) M2C_FIELD((((Rec_sub_0801F8C8_temp_r2_2 *) (((Rec_sub_0801F8C8_arg0 *) arg0)->m0))->m18), u16 *, 2)) {
                 (((Rec_sub_0801F8C8_arg0 *) arg0)->m16) = 0U;
                 (((Rec_sub_0801F8C8_arg0 *) arg0)->m24) = 0;
                 (((Rec_sub_0801F8C8_arg0 *) arg0)->m1E) = 1;
@@ -86,7 +86,7 @@ do {
                 }
             } else {
                 (((Rec_sub_0801F8C8_arg0 *) arg0)->m1E) = 0;
-            }
+            } } while (0);
             (((Rec_sub_0801F8C8_arg0 *) arg0)->m1D) = 1;
         } else {
             (((Rec_sub_0801F8C8_arg0 *) arg0)->m1C) = (u8) (temp_r1 - 1);

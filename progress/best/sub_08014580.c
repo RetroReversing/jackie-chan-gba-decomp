@@ -25,6 +25,7 @@ extern M2C_UNK sub_08014634;
 void sub_08014580(void *arg0) {
     int temp2;
     M2C_UNK *__base_sub_08014634;
+M2C_UNK *__repair_phase___base_sub_08014634;
     
     u16 *var_r1;
     u16 temp_r5;
@@ -48,9 +49,10 @@ void sub_08014580(void *arg0) {
     }
     temp_r5 = *(s32 *)(0x030053B0 + (s32) var_r0_2);
     if ((u32) temp_r6 < (u32) temp_r5) {
+        int temp2_a1;
         
-        temp2 = temp_r5 - temp_r6;
-        var_r0_3 = sub_0800397C(sub_08003964(), temp2) + temp_r6;
+        temp2_a1 = temp_r5 - temp_r6;
+        var_r0_3 = sub_0800397C(sub_08003964(), temp2_a1) + temp_r6;
     } else if ((u32) temp_r5 < (u32) temp_r6) {
         int temp3;
         temp3 = temp_r6 - temp_r5;
@@ -72,6 +74,7 @@ void sub_08014580(void *arg0) {
         temp2 = sub_08014298(arg0, __base_sub_08014634);
     }
     if (temp2 == 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = __base_sub_08014634;
+        __repair_phase___base_sub_08014634 = &sub_08014634;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = __repair_phase___base_sub_08014634;
     }
 }

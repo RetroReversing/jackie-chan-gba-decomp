@@ -29,14 +29,14 @@ s32 sub_0801E4C4(u16 arg0, s32 arg1) {
     u8 temp_r1;
     u8 var_r3_2;
     u8 var_r4;
-    u8 var_r4_2;
+    
 
     var_r3 = arg0;
     if ((u32) var_r3 >= (u32) M2C_FIELD(*(void **)0x03005470, u16 *, 4)) {
         return 0x80FF;
     }
     temp_r1 = M2C_FIELD(*(s32 *)0x03005470, u8 *, 8);
-    var_r2 = &(&sp0[0])[temp_r1] + 2;
+    var_r2 = (void *)((char *)((void *)(&(&sp0[0])[temp_r1])) + (s32)(2));
     var_r4 = 0;
     if ((u32) temp_r1 > 0U) {
         do {
@@ -47,27 +47,25 @@ s32 sub_0801E4C4(u16 arg0, s32 arg1) {
         } while ((u32) var_r4 < (u32) M2C_FIELD(*(s32 *)0x03005470, u8 *, 8));
     }
     do {*var_r2 = 1;}while(0);
-    *(var_r2 - 2) = 1;
+    *(var_r2 - 1) = 1;
     sub_0801E444(&sp0[0], (u16 *)0x0D000000, (u32) ((M2C_FIELD(*(s32 *)0x03005470, u8 *, 8) << 0x10) + 0x30000) >> 0x10);
     sub_0801E444((u16 *)0x0D000000, &sp0[0], 0x44U);
     var_r2_2 = &sp8;
     var_r5 = arg1 + 6;
-    var_r4_2 = 0;
+    var_r4 = 0;
     do {
         u16 temp;
         var_r1 = 0;
         var_r3_2 = 0;
-loop_6:
-        temp = (u16) (var_r1 * 2);
-        var_r1 = temp | (*var_r2_2 & 1);
-        var_r2_2 += 2;
-        var_r3_2 += 1;
-        if ((u32) var_r3_2 <= 0xFU) {
-            goto loop_6;
-        }
+        do {
+            temp = (u16) (var_r1 * 2);
+            var_r1 = temp | (*var_r2_2 & 1);
+            var_r2_2 += 2;
+            var_r3_2 += 1;
+        } while ((u32) var_r3_2 <= 0xFU);
         *var_r5 = var_r1;
         var_r5 -= 2;
-        var_r4_2 += 1;
-    } while ((u32) var_r4_2 <= 3U);
+        var_r4 += 1;
+    } while ((u32) var_r4 <= 3U);
     return 0;
 }

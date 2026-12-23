@@ -16,16 +16,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08007D14(u16 *);                        /* extern */
+M2C_UNK sub_08007D14(void *, void *, u16 *);                        /* extern */
 
-void sub_080095F0(void *arg0) {
+typedef struct {
+    char pad0[0x78];
+    void *m78;
+} Rec_sub_080095F0_arg0;
+
+extern u8 D_03000000;
+
+void sub_080095F0(void *arg0_in) {
+  void * arg0;
     u16 *var_r2;
+  arg0 = arg0_in;
 
-    var_r2 = M2C_FIELD(arg0, u16 **, 0x78);
+    var_r2 = (((Rec_sub_080095F0_arg0 *) arg0)->m78);
     if (var_r2 != *(s32 *)0x08022640) {
         if (var_r2 != NULL) {
-            var_r2 = (*(s32 *)0x03000000) + (*var_r2);
+            var_r2 = (D_03000000) + (*var_r2);
         }
-        sub_08007D14(var_r2);
+        sub_08007D14(arg0_in, arg0, var_r2);
     }
 }

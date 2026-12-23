@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_0801C30A();                             /* extern */
 
-u8 sub_0801C378(s32 arg0, s32 arg1) {
-    sub_0801C30A();
+u8 sub_0801C378(s32 arg0, f32 unused_parameter, s32 arg1) {
+    sub_0801C30A(arg0, arg1);
     return M2C_FIELD(arg0, u8 *, 2);
 }

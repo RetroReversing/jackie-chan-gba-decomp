@@ -46,22 +46,30 @@ typedef struct {
 
 extern u8 D_03000000;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
 void sub_080029E0(void) {
+    u8 __repair_narrow_0;
     u16 *var_r0_1;
     u16 *var_r0_2_;
     u16 *var_r0_2;
-    u16 *var_r0_3;
+    
     void *temp_r1;
     void *temp_r1_2;
     void *temp_r2;
 
-    var_r0_1 = sub_08004550(0x14, 0x78, 0x93);
-    *(u16 **)0x03000A5C = var_r0_1;
-    if (var_r0_1 != NULL) {
-        var_r0_1 = *var_r0_1 + D_03000000;
-    }
+    *(u16 **)0x03000A5C = (var_r0_1 = sub_08004550(0x14, 0x78, 0x93));
+    var_r0_1 = resolve_entry((u16 **)&var_r0_1, (u32 *)&D_03000000);
     temp_r2 = (((Rec_sub_080029E0_var_r0 *) var_r0_1)->m18);
-    (((Rec_sub_080029E0_temp_r2 *) temp_r2)->mC) = (u8) ((((Rec_sub_080029E0_temp_r2 *) temp_r2)->mC) | 0x20);
+    __repair_narrow_0 = (u8) ((((Rec_sub_080029E0_temp_r2 *) temp_r2)->mC) | 0x20);
+    (((Rec_sub_080029E0_temp_r2 *) temp_r2)->mC) = __repair_narrow_0;
     M2C_FIELD((((Rec_sub_080029E0_var_r0 *) var_r0_1)->m18), s8 *, 2) = 0;
     var_r0_2_ = sub_08004550(0x14, 0x78, 0x9D);
     *(u16 **)0x03000A60 = var_r0_2_;
@@ -71,11 +79,8 @@ void sub_080029E0(void) {
     temp_r1 = (((Rec_sub_080029E0_var_r0_2 *) var_r0_2)->m18);
     (((Rec_sub_080029E0_temp_r1 *) temp_r1)->mC) = (u8) (0x20 | (((Rec_sub_080029E0_temp_r1 *) temp_r1)->mC));
     M2C_FIELD((((Rec_sub_080029E0_var_r0_2 *) var_r0_2)->m18), s8 *, 2) = 0;
-    var_r0_3 = *(u16 **)0x03000A5C;
-    if (var_r0_3 != NULL) {
-        var_r0_3 = *var_r0_3 + D_03000000;
-    }
-    temp_r1_2 = (((Rec_sub_080029E0_var_r0_3 *) var_r0_3)->m18);
+    var_r0_2_ = resolve_entry((u16 **)&(*(u16 **)0x03000A5C), (u32 *)&D_03000000);
+    temp_r1_2 = (((Rec_sub_080029E0_var_r0_3 *) var_r0_2_)->m18);
     (((Rec_sub_080029E0_temp_r1_2 *) temp_r1_2)->mC) = (u8) (0x10 | (((Rec_sub_080029E0_temp_r1_2 *) temp_r1_2)->mC));
     sub_080030E8();
 }

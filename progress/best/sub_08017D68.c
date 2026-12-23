@@ -20,9 +20,11 @@ u16 *sub_0800950C(s32, u16, u16, u16);              /* extern */
 
 extern s32 D_03000000;
 
-void sub_08017D68(s32 arg0, void *arg1, s32 arg2, u16 arg3, s32 arg4) {
+void sub_08017D68(s32 arg0, s32 var_r0_1_in, s32 arg2, s32 arg3, u16 arg4) {
+  unsigned short var_r0_1;
+    s32 D_03000000_value;
     s32 key ;
-    u16 var_r0_1;
+    void *arg1;
     u16 *var_r0_2;
     u16 temp_r2;
     u16 var_r0;
@@ -32,35 +34,39 @@ void sub_08017D68(s32 arg0, void *arg1, s32 arg2, u16 arg3, s32 arg4) {
     void *temp_r3;
     int temp_1;
     int temp_2;
-int __repair_phase_temp_2;
-    int temp2;
 
+    int temp2;
+  var_r0_1 = var_r0_1_in;
+
+    arg1 = (void *)(u16)var_r0_1;
     temp_r2 = arg2;
     temp2 = 1 & (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg1 + 0x18)) + 0xC));
     temp_1 = temp2;
     if (temp_1) {
       
         var_r0_1 = ((u32) (*(u32 *)((s8 *)arg1 + 0x5C)) >> 8) - temp_r2;
-      var_r0_2 = sub_0800950C(arg0, var_r0_1, (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x60)) >> 8) + arg3), (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x64)) >> 8) + (u16) arg4));
+      do { var_r0_2 = sub_0800950C(arg0, var_r0_1, (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x60)) >> 8) + arg3), (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x64)) >> 8) + (u16) arg4)); } while (0);
     } else {
       
         var_r0_1 = ((u32) (*(u32 *)((s8 *)arg1 + 0x5C)) >> 8) + temp_r2;
-      var_r0_2 = sub_0800950C(arg0, var_r0_1, (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x60)) >> 8) + arg3), (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x64)) >> 8) + (u16) arg4));
+      do { do { do { var_r0_2 = sub_0800950C(arg0, var_r0_1, (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x60)) >> 8) + arg3), (u16) (((u32) (*(u32 *)((s8 *)arg1 + 0x64)) >> 8) + (u16) arg4)); } while (0); } while (0); } while (0);
     }
     
+    D_03000000_value = D_03000000;
     if (var_r0_2 != NULL) {
-        var_r0_2 = *var_r0_2 + D_03000000;
+        do { do { do { var_r0_2 = *var_r0_2 + D_03000000_value; } while (0); } while (0); } while (0);
     }
     (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r0_2 + 0x18)) + 0x15)) = (u8) (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg1 + 0x18)) + 0x15));
     /*__repair_chain_scope*/do { key = (*(u8 *)((s8 *)arg1 + 0x28));
+    (void)&temp_r2_2;
     temp_r2_2 = (-9 & (*(u8 *)((s8 *)var_r0_2 + 0x28))) | (8 & key); } while (0);
     (*(u8 *)((s8 *)var_r0_2 + 0x28)) = temp_r2_2;
     /*__repair_chain_scope*/do { temp_2 = (u8)((-0x11 & temp_r2_2) | (0x10 & (*(u8 *)((s8 *)arg1 + 0x28)))); } while (0);
     (*(u8 *)((s8 *)var_r0_2 + 0x28)) = temp_2;
-    { s32 andMask = ~0x20; andMask &= temp_2; __repair_phase_temp_2 = andMask; }
-    (*(u8 *)((s8 *)var_r0_2 + 0x28)) = (u8) ((__repair_phase_temp_2) | (0x20 & (*(u8 *)((s8 *)arg1 + 0x28))));
-    temp_r2_3 = (*(s32 **)((s8 *)var_r0_2 + 0x18));
+    { s32 andMask = ~0x20; do { andMask &= temp_2; } while (0); do { do { do { temp_2 = andMask; } while (0); } while (0); } while (0); }
+    (*(u8 *)((s8 *)var_r0_2 + 0x28)) = (u8) ((temp_2) | (0x20 & (*(u8 *)((s8 *)arg1 + 0x28))));
+    do { do { do { temp_r2_3 = (*(s32 **)((s8 *)var_r0_2 + 0x18)); } while (0); } while (0); } while (0);
     (*(u8 *)((s8 *)temp_r2_3 + 0xC)) = (u8) (0xFE & (*(u8 *)((s8 *)temp_r2_3 + 0xC)));
-    temp_r3 = (*(s32 **)((s8 *)var_r0_2 + 0x18));
+    do { do { do { do { temp_r3 = (*(s32 **)((s8 *)var_r0_2 + 0x18)); } while (0); } while (0); } while (0); } while (0);
     (*(u8 *)((s8 *)temp_r3 + 0xC)) = (u8) ((1 & (*(u8 *)((s8 *)(*(s32 **)((s8 *)arg1 + 0x18)) + 0xC))) | (*(u8 *)((s8 *)temp_r3 + 0xC)));
 }

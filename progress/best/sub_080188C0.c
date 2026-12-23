@@ -30,7 +30,7 @@ void sub_080188C0(void *arg0) {
     if (8 & M2C_FIELD((((Rec_sub_080188C0_arg0 *) arg0)->m18), u8 *, 0xC)) {
         lit0_ = 1;
         *(s8 *)0x03003C80 = lit0_;
-        __repair_narrow_0 = (u8) (4 | (((Rec_sub_080188C0_arg0 *) arg0)->m0) | 8);
+        do { do { __repair_narrow_0 = (u8) (4 | (((Rec_sub_080188C0_arg0 *) arg0)->m0) | 8); } while (0); } while (0);
         (((Rec_sub_080188C0_arg0 *) arg0)->m20) = 0;
         (((Rec_sub_080188C0_arg0 *) arg0)->m0) = __repair_narrow_0;
     }

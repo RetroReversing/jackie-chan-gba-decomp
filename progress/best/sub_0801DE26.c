@@ -19,6 +19,9 @@ extern f32 m2c_fbits;
 extern s32 _0801DFA8;
 
 void sub_0801DE26(void) {
+u32 lit_40000B0;
+char *__repair_addr;
+
     s32 saved_reg_r6;
     s32 saved_reg_r5;
     s32 saved_reg_r4;
@@ -39,12 +42,15 @@ void sub_0801DE26(void) {
         temp_r0_2 = M2C_FIELD(saved_reg_r5, u8 *, 0);
         if ((s32) (temp_r0_2 - *temp_r2) < 0) {
             temp_r2_2 = *(temp_r2 + ((temp_r0_2 * 2) + 2)) + temp_r3;
-            var_r7 = *temp_r2_2;
-            var_r2 = temp_r2_2 + 1; if (var_r7 != 0) {
+            var_r2 = temp_r2_2 + 1;
+            var_r7 = *temp_r2_2; if (var_r7 != 0) {
                 loop_0: {
-                    M2C_FIELD((void *)0x040000B0, s32 *, 0x24) = (s32) (M2C_FIELD(var_r2, u16 *, 0) + M2C_FIELD(saved_reg_r6, s32 *, 4));
-                    M2C_FIELD((void *)0x040000B0, s32 *, 0x28) = (s32) ((M2C_FIELD(var_r2, u16 *, 2) << 5) + (*(s32 *)(saved_reg_r4 + ((M2C_FIELD(saved_reg_r5, u8 *, 5) * 2) + 2)) + 0x06000000));
-                    M2C_FIELD((void *)0x040000B0, s32 *, 0x2C) = (s32) _0801DFA8;
+lit_40000B0 = 0x40000B0;
+__repair_addr = (char *)((void *)lit_40000B0);
+
+                    M2C_FIELD(__repair_addr, s32 *, 0x24) = (s32) (M2C_FIELD(var_r2, u16 *, 0) + M2C_FIELD(saved_reg_r6, s32 *, 4));
+                    M2C_FIELD((void *)lit_40000B0, s32 *, 0x28) = (s32) ((M2C_FIELD(var_r2, u16 *, 2) << 5) + (*(s32 *)(saved_reg_r4 + ((M2C_FIELD(saved_reg_r5, u8 *, 5) * 2) + 2)) + 0x06000000));
+                    M2C_FIELD((void *)lit_40000B0, s32 *, 0x2C) = (s32) &_0801DFA8;
                     var_r2 += 4;
                     var_r7 -= 1;
                 } if (var_r7 != 0) { goto loop_0; }

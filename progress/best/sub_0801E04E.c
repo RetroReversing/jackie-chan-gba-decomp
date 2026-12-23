@@ -22,6 +22,7 @@ M2C_UNK sub_0801DB9E(u32 *);                        /* extern */
 M2C_UNK sub_0801DBAC(u32 *, s32);                   /* extern */
 
 void sub_0801E04E(void) {
+u32 lit_40000B0;
 char *__repair_addr;
 
     s32 saved_reg_r5;
@@ -35,9 +36,10 @@ char *__repair_addr;
     if (sub_0801DB90(temp_r6) != 1) {
         temp_r0 = sub_0801CE9C(*temp_r6);
         M2C_FIELD(saved_reg_r4, s32 *, 8) = temp_r0;
-        M2C_FIELD((void *)0x040000B0, s32 *, 0x28) = temp_r0;
-        M2C_FIELD((void *)0x040000B0, u32 **, 0x24) = (u32 *) (temp_r6 + 4);
-__repair_addr = (char *)((void *)0x040000B0);
+        lit_40000B0 = 0x40000B0;
+        M2C_FIELD((void *)lit_40000B0, s32 *, 0x28) = temp_r0;
+        M2C_FIELD((void *)lit_40000B0, u32 **, 0x24) = (u32 *) (temp_r6 + 4);
+__repair_addr = (char *)((void *)lit_40000B0);
 
         M2C_FIELD(__repair_addr, s32 *, 0x2C) = (s32) (((u32) *temp_r6 >> 1) | 0x80000000);
         return;

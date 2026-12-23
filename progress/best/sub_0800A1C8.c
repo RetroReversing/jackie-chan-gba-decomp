@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 s32 sub_0800A340(void *, u32, u32, s32);            /* extern */
 
 struct __rows_temp_r2_4 { struct { s32 m0; } e[1]; };
-s32 sub_0800A1C8(void *arg0, s32 arg1) {
+s32 sub_0800A1C8(void *arg0_in, s32 arg1) {
+  void * arg0;
     s32 sp4;
     s32 temp_r0;
     s32 temp_r2;
     s32 temp_r3;
     s32 temp_r4;
-    s32 temp_r4_2;
     s32 var_r0;
     s32 var_r4;
     s32 var_r5;
@@ -35,6 +35,7 @@ s32 sub_0800A1C8(void *arg0, s32 arg1) {
     u8 temp_r0_3;
     void *temp_r1;
     void *temp_r1_2;
+  arg0 = arg0_in;
 
     sp4 = 0;
     temp_r0 = ((u16) M2C_FIELD(*(s32 *)(arg1 + 0xC + (M2C_FIELD(arg0, s32 *, 8) * 4)), u16 *, 0x16) >> 5) - 1;
@@ -44,7 +45,7 @@ s32 sub_0800A1C8(void *arg0, s32 arg1) {
         temp_r3 = M2C_FIELD(arg0, s32 *, 8);
         temp_r1 = (((struct __rows_temp_r2_4 *)temp_r2)->e[temp_r3].m0);
     } else {
-        /*__repair_loop_weight*/do { var_r5 = 0; } while (0);
+        /*__repair_loop_weight*/{ var_r5 = 0; }
         temp_r3 = M2C_FIELD(arg0, s32 *, 8);
         temp_r2 = arg1 + 0xC;
         temp_r1 = (((struct __rows_temp_r2_4 *)temp_r2)->e[temp_r3].m0);
@@ -61,25 +62,29 @@ s32 sub_0800A1C8(void *arg0, s32 arg1) {
         var_r0 = 0;
     }
     temp_r1_2 = (((struct __rows_temp_r2_4 *)temp_r2)->e[temp_r3].m0);
-    temp_r4_2 = ((s32) (M2C_FIELD(temp_r1_2, u16 *, 0x1A) + 0xA0) >> 5) + 1;
+    temp_r3 = ((s32) (M2C_FIELD(temp_r1_2, u16 *, 0x1A) + 0xA0) >> 5) + 1;
     temp_r0_3 = M2C_FIELD(temp_r1_2, u8 *, 1);
-    if (temp_r4_2 < (s32) temp_r0_3) {
-        var_r6 = temp_r4_2;
+    if (temp_r3 < (s32) temp_r0_3) {
+        var_r6 = temp_r3;
+        temp_r3 = var_r6;
     } else {
         var_r6 = (s32) temp_r0_3;
     }
-loop_14:
-    if ((u32) var_r5 > (u32) var_r9) {
-    return sp4;
-}
-    else {
-        var_r4 = var_r0;
-        if ((u32) var_r4 <= (u32) var_r6) {
-            do {
-                sp4 += sub_0800A340(arg0, (u32) var_r5, (u32) var_r4, arg1);
-                do { var_r4 += 1; } while (0);
-            } while ((u32) var_r4 <= (u32) var_r6);
+    for (;;) {
+        if ((u32) var_r5 > (u32) var_r9) {
+            return sp4;
         }
-        do { var_r5 += 1; } while (0);
-        goto loop_14;
-    }}
+            else {
+                var_r4 = var_r0;
+                if ((u32) var_r4 <= (u32) var_r6) {
+                    loop_0: {
+                        sp4 += sub_0800A340(arg0, (u32) var_r5, (u32) var_r4, arg1);
+                        do { var_r4 += 1; } while (0);
+                    } if ((u32) var_r4 <= (u32) var_r6) { goto loop_0; }
+                }
+                do { var_r5 += 1; } while (0);
+                continue;
+            }
+        break;
+    }
+}

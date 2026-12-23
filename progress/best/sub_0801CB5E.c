@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 u32 sub_0801CB5E(void) {
     s32 saved_reg_r5;
     s32 saved_reg_r6;
-    u16 temp_r0_2;
+    int temp_r0_2;
     u16 temp_r1;
     u32 temp_r0;
     u32 temp_r2;
@@ -28,19 +28,19 @@ u32 sub_0801CB5E(void) {
     u32 var_r4;
     void *var_r7;
 
-    var_r4 = 0;
-    __repair_rows: {
+    /*__repair_loop_weight*/do { var_r4 = 0; } while (0);
+    loop_0: { {
         temp_r0_2 = *(u16 *)(saved_reg_r5 + var_r4);
         temp_r1 = *(u16 *)(saved_reg_r6 + var_r4);
-        temp_r8 = (((u32) (temp_r0_2 << 0x1B) >> 0x16) | ((u32) (temp_r1 << 0x1B) >> 0x1B)) + M2C_FIELD(var_r7, s16 *, 0);
+        temp_r2 = (((u32) (temp_r0_2 << 0x1B) >> 0x16) | ((u32) (temp_r1 << 0x1B) >> 0x1B)); temp_r8 = temp_r2 + M2C_FIELD(var_r7, s16 *, 0);
         temp_r9 = ((((u32) (temp_r0_2 << 0x16) >> 0x1B) << 5) | ((u32) (temp_r1 << 0x16) >> 0x1B)) + M2C_FIELD(var_r7, s16 *, 2);
-        temp_r2 = ((((u32) (temp_r0_2 <<= 0x11) >> 0x1B) << 5) | ((u32) (temp_r1 << 0x11) >> 0x1B)) + M2C_FIELD(var_r7, s16 *, 4);
-        var_r7 += 6;
+        temp_r2 = ((((u32) (temp_r0_2 <<= 0x11) >> 0x1B) << 5) | ((u32) (temp_r1 <<= 0x11) >> 0x1B)) + M2C_FIELD(var_r7, s16 *, 4);
+        do { var_r7 += 6; } while (0);
         *(s32 *)(saved_reg_r5 + var_r4) = ((((temp_r2 >> 5) << 5) + (temp_r9 >> 5)) << 5) + (temp_r8 >> 5);
-        *(s32 *)(saved_reg_r6 + var_r4) = ((((temp_r2 & 0x1F) << 5) + (temp_r9 & 0x1F)) << 5) + (temp_r8 & 0x1F);
-        var_r4 += 2;
+        saved_reg_r5 = ((((temp_r2 & 0x1F) << 5) + (temp_r9 & 0x1F)) << 5); *(s32 *)(saved_reg_r6 + var_r4) = saved_reg_r5 + (temp_r8 & 0x1F);
+        do { var_r4 += 2; } while (0);
         temp_r0 = var_r4 >> 9;
     }
-if (temp_r0 == 0) goto __repair_rows;
+} if (temp_r0 == 0) { goto loop_0; }
     return temp_r0;
 }

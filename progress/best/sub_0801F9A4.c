@@ -64,9 +64,9 @@ void sub_0801F9A4(void *arg0) {
 
     (((Rec_sub_0801F9A4_arg0 *) arg0)->m44) = 0;
     (((Rec_sub_0801F9A4_arg0 *) arg0)->m11) = 1;
-    (((Rec_sub_0801F9A4_arg0 *) arg0)->m10) = 0;
     (((Rec_sub_0801F9A4_arg0 *) arg0)->m3C) = 0;
     (((Rec_sub_0801F9A4_arg0 *) arg0)->m2A) = 0x8AD0;
+    (((Rec_sub_0801F9A4_arg0 *) arg0)->m10) = 0;
     (((Rec_sub_0801F9A4_arg0 *) arg0)->m15) = 0xFF;
     lit0_ = -1;
     (((Rec_sub_0801F9A4_arg0 *) arg0)->m18) = lit0_;

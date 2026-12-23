@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
+M2C_UNK sub_0800530C(void *, void *, void *, u8);           /* extern */
 
 typedef struct {
     char pad0[0x1];
@@ -30,12 +30,19 @@ typedef struct {
     s32 m20;
 } Rec_sub_08017C80_arg0;
 
-extern u8 D_083C52B8[];
+extern s8 D_083C52B8[];
 
-void sub_08017C80(void *arg0, void *arg1) {
+extern u8 D_03003C88;
+
+void sub_08017C80(void *arg0_in, f32 unused_parameter, void *arg1) {
+    s8 *__base_D_083C52B8;
+  void * arg0;
+    void *arg0_2 = arg0_in;
+  arg0 = arg0_in;
     if (((((Rec_sub_08017C80_arg1 *) arg1)->m1) == 3) && (((((Rec_sub_08017C80_arg1 *) arg1)->mD8) << 0x1F) == 0)) {
-        sub_0800530C(arg1, arg0, *(s32 *)(D_083C52B8 + *(u8 *)0x03003C88));
+        __base_D_083C52B8 = D_083C52B8;
+        sub_0800530C(arg0_in, arg1, arg0, *(s32 *)(__base_D_083C52B8 + D_03003C88));
     }
-    (((Rec_sub_08017C80_arg0 *) arg0)->m20) = 0;
+    (((Rec_sub_08017C80_arg0 *) arg0_2)->m20) = 0;
     (((Rec_sub_08017C80_arg0 *) arg0)->m0) = (u8) (4 | (((Rec_sub_08017C80_arg0 *) arg0)->m0) | 8);
 }

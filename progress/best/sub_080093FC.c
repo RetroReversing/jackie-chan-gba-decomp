@@ -42,7 +42,8 @@ void sub_080093FC(void *arg0) {
         or_else_0:
             var_r0 = -1;
         }
-        do { or_once_0 = 0; } while (0);
+        __repair_rows: { or_once_0 = 0; }
+if (0) goto __repair_rows;
         if (or_once_0) goto or_test_0;
     } else {
         goto or_else_0;

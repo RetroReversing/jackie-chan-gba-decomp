@@ -27,7 +27,7 @@ void sub_0800AFC4(void *arg0) {
     s32 var_r1_2;
     s8 *var_r1_3;
     s8 var_r0_2;
-    u8 temp_r0;
+    s32 temp_r0 ;
     
     void *temp_r2;
 
@@ -54,7 +54,7 @@ void sub_0800AFC4(void *arg0) {
                 goto block_30;
             }
             if (8 & (*(u8 *)((s8 *)temp_r2 + 0xC))) {
-                u8 temp_r0_a1;
+                s32 temp_r0_a1 ;
                 temp_r0_a1 = 0x21;
                 var_r1_2_arm = 0;
                 (*(u8 *)((s8 *)temp_r2 + 8)) = temp_r0_a1; goto block_24;
@@ -79,7 +79,7 @@ loop_31:
                 sub_0800BD7C(arg0);
             }
         } else if (8 & (*(u8 *)((s8 *)temp_r2 + 0xC))) {
-            u8 temp_r0_a2;
+            s32 temp_r0_a2 ;
             if (*(s32 *)0x03000C18 != 0) {
                 (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_0800D0AC;
                 return;
@@ -93,7 +93,7 @@ loop_31:
             (*(u8 *)((s8 *)temp_r2 + 8)) = temp_r0_a2; goto block_24;
         }
     } else if (8 & (*(u8 *)((s8 *)temp_r2 + 0xC))) {
-        u8 temp_r0_a3;
+        s32 temp_r0_a3 ;
         temp_r0_a3 = 0x22;
         var_r1_2 = 0;
 (*(u8 *)((s8 *)temp_r2 + 8)) = temp_r0_a3;

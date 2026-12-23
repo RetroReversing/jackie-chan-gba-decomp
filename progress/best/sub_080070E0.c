@@ -37,7 +37,7 @@ void sub_080070E0(void *arg0, void *arg1) {
             M2C_FIELD(arg0, u8 *, 0x43C) = (u8) (1 | M2C_FIELD(arg0, u8 *, 0x43C));
         }
     } else {
-        sub_08007270();
+        sub_08007270(arg0);
     } } while (0);
     temp = -2 & M2C_FIELD(arg1, u8 *, 0x40);
     M2C_FIELD(arg1, u8 *, 0x40) = (u8) temp;

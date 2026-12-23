@@ -48,6 +48,7 @@ typedef struct {
 extern u16 D_03000000;
 
 void sub_08010630(void *arg0) {
+    u16 D_03000000_value;
     s32 lit0_;
 char *__repair_addr;
 
@@ -62,8 +63,9 @@ char *__repair_addr;
         var_r0 = ((u32) (((Rec_sub_08010630_arg0 *) arg0)->m5C) >> 8) + 0x16;
     }
     var_r0_2 = sub_0800950C(0x57, var_r0, (u16) (((u32) (((Rec_sub_08010630_arg0 *) arg0)->m60) >> 8) + 0x2E), (u32) ((((Rec_sub_08010630_arg0 *) arg0)->m64) << 8) >> 0x10);
+    D_03000000_value = D_03000000;
     if (var_r0_2 != NULL) {
-        var_r0_2 = *var_r0_2 + D_03000000;
+        { u16 b = D_03000000_value; var_r0_2 = *var_r0_2 + b; }
     }
 __repair_addr = (char *)((((Rec_sub_08010630_arg0 *) arg0)->m18));
 

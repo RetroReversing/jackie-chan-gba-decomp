@@ -24,6 +24,7 @@ extern M2C_UNK sub_080129CC;
 extern u8 D_030053B0[];
 
 void sub_08013A0C(void *arg0) {
+    s32 opk0_;
 int __repair_constant = 8;
 
 char *__repair_addr;
@@ -33,7 +34,7 @@ char *__repair_addr;
     u16 temp_r5;
     u16 temp_r5_2;
     u16 temp_r6;
-    u16 temp_r6_2;
+    s32 temp_r6_2;
     u16 var_r0_5;
     u16 var_r8;
     u8 temp_r1;
@@ -43,9 +44,9 @@ char *__repair_addr;
     u8 temp;
     int temp2;
 
-    temp2 = (0x80 | M2C_FIELD(arg0, u8 *, 0x28)) & ~1;
-    var_r0_3 = (u8) temp2;
-    temp = var_r0_3;
+    var_r0_3 = (opk0_ = 0x80, opk0_ |= M2C_FIELD(arg0, u8 *, 0x28)); temp2 = (opk0_ = ~1, opk0_ &= var_r0_3);
+    var_r0_4 = (u8) temp2;
+    temp = var_r0_4;
     M2C_FIELD(arg0, u8 *, 0x28) = temp;
     temp_r1 = M2C_FIELD(arg0, u8 *, 5);
     var_r0 = NULL;
@@ -93,7 +94,7 @@ __repair_addr = (char *)((var_r0_3 + 0x030053B0));
     }
     else if ((u32) temp_r5_2 < (u32) temp_r6_2)
     {
-        var_r0_5 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_2) + temp_r5_2;
+        var_r0_5 = sub_0800397C(sub_08003964(arg0), temp_r6_2 - temp_r5_2) + temp_r5_2;
     }
     else
     {

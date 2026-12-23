@@ -55,10 +55,13 @@ typedef struct {
     u8 mC;
 } Rec_sub_0800E80C_temp_r1_7;
 
-extern s32 D_03000000;
+extern u8 D_03000000;
 extern u16 D_03004FD0;
 
 void sub_0800E80C(void) {
+    s32 opk0_;
+    u8 __repair_narrow_0;
+    u8 __repair_narrow_1;
     s32 sp0[16];
     u16 **temp_r1_6;
     
@@ -71,7 +74,7 @@ void sub_0800E80C(void) {
     u16 temp_r3;
     u32 var_r4_2;
     s32 temp_r0_2;
-    u8 temp_r0_3;
+    s32 temp_r0_3;
     u8 var_r0_2;
     u8 var_r4;
     void *temp_r0;
@@ -140,12 +143,12 @@ void sub_0800E80C(void) {
                     if (((u8) temp_r0_2) == 0x1A) {
                         M2C_FIELD(M2C_FIELD(*temp_r2_2, M2C_UNK **, 0x18), s8 *, 9) = (s8) temp_r3;
                     }
-                } else if (0x80 & temp_r1_3) {
+                } else if (opk0_ = 0x80, opk0_ &= temp_r1_3) {
                     temp_r2_3 = &(&sp0[0])[var_r4_2];
                     temp_r1_5 = M2C_FIELD(*temp_r2_3, M2C_UNK **, 0x18);
                     temp_r0_3 = (((Rec_sub_0800E80C_temp_r1_5 *) temp_r1_5)->m9) - 1;
-                    (((Rec_sub_0800E80C_temp_r1_5 *) temp_r1_5)->m9) = temp_r0_3;
-                    if (temp_r0_3 == 0xFF) {
+                    (((Rec_sub_0800E80C_temp_r1_5 *) temp_r1_5)->m9) = ((u8) temp_r0_3);
+                    if (((u8) temp_r0_3) == 0xFF) {
                         M2C_FIELD(M2C_FIELD(*temp_r2_3, M2C_UNK **, 0x18), s8 *, 9) = 0x19;
                     }
                 }
@@ -160,8 +163,10 @@ void sub_0800E80C(void) {
     do {
         temp_r1_6 = &(&sp0[0])[var_r4];
         temp_r1_7 = M2C_FIELD(*temp_r1_6, M2C_UNK **, 0x18);
-        *(s32 *)(0x03003E18 + var_r4) = (u8) M2C_FIELD(M2C_FIELD(*temp_r1_6, M2C_UNK **, 0x18), u8 *, 9);
-        (((Rec_sub_0800E80C_temp_r1_7 *) temp_r1_7)->mC) = (u8) ((((Rec_sub_0800E80C_temp_r1_7 *) temp_r1_7)->mC) | 0x10);
+        __repair_narrow_0 = (u8) M2C_FIELD(M2C_FIELD(*temp_r1_6, M2C_UNK **, 0x18), u8 *, 9);
+        *(s32 *)(0x03003E18 + var_r4) = __repair_narrow_0;
+        __repair_narrow_1 = (u8) ((((Rec_sub_0800E80C_temp_r1_7 *) temp_r1_7)->mC) | 0x10);
+        (((Rec_sub_0800E80C_temp_r1_7 *) temp_r1_7)->mC) = __repair_narrow_1;
         var_r4 += 1;
     } while ((u32) var_r4 <= 2U);
 }

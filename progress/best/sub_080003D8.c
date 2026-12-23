@@ -45,9 +45,9 @@ loop_1:
         temp_ret = sub_08000418(var_r0, var_r1, var_r2);
         var_r0 = temp_ret;
         var_r1_1 = SECOND_REG(temp_ret);
-        var_r1 = var_r1_1 + (M2C_FIELD(var_r0, u16 *, 0xC) * 4);
-        var_r3 = unset_r3 + 1;
-        if (!(7 & var_r3)) {
+        var_r2 = (M2C_FIELD(var_r0, u16 *, 0xC) * 4); var_r1 = var_r1_1 + var_r2;
+        unset_r3 += 1;
+        if (!(7 & unset_r3)) {
             var_r1 = (M2C_FIELD(var_r0, u16 *, 0x1A) << 5); var_r2_1 = (var_r2_1 & 0xFFFFFFE0) + var_r1;
         } else {
             var_r2_2 = var_r2_1 + 4;

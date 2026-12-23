@@ -36,6 +36,7 @@ extern u16 D_03004FD0;
 extern u16 D_03004FD4;
 
 s32 sub_0800B370(void *arg0, s32 arg2) {
+    void *__repair_hdr_arg0 = arg0;
     s32 opk0_;
     s32 held0_ = 0;
     M2C_UNK *var_r5;
@@ -43,7 +44,7 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
     
     s32 var_r7;
     u16 *shared_result;
-    u16 *var_r1;
+    
     u16 *var_r2;
     u16 temp_r1_5;
     u16 temp_r3_2;
@@ -52,20 +53,19 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
     u16 var_r0_5;
     void *temp_r0;
     void *temp_r1_3;
-    void *temp_r1_4;
 
-    var_r1 = M2C_FIELD(arg0, u16 **, 0x84);
-    if (var_r1 != NULL) {
-        if (var_r1 != NULL) {
-            var_r1 = *var_r1 + D_03000000;
+    var_r7 = 0;
+    shared_result = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
+    if (shared_result != NULL) {
+        if (shared_result != NULL) {
+            shared_result = *shared_result + D_03000000;
         }
     } else {
-        var_r1 = NULL;
+        shared_result = NULL;
     }
-    var_r7 = 0;
-    if (var_r1 == NULL) {
+    if (shared_result == NULL) {
         u16 temp_r3_2_arm;
-        if ((1 & (D_03004FD0)) && (2 & (D_03004FD0)) && (0x20 & M2C_FIELD(arg0, u16 *, 0xE4))) {
+        if ((1 & (D_03004FD0)) && (2 & (D_03004FD0)) && (0x20 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
             var_r7 = -1;
             var_r5 = &sub_0800D1F0;
             goto block_11;
@@ -73,10 +73,10 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
         if (arg2 != 0) {
             goto block_58;
         }
-        if (((0x42 & D_03004FD4) == 0x42) && (2 & M2C_FIELD(arg0, u16 *, 0xE4))) {
+        if (((0x42 & D_03004FD4) == 0x42) && (2 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
             var_r7 = -1;
             var_r5 = &sub_0800D19C;
-            shared_result = M2C_FIELD(arg0, u16 **, 0x84);
+            shared_result = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
             if (shared_result != NULL) {
                 
                 if ((shared_result) != NULL) {
@@ -97,7 +97,7 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
         if (arg2 != 0) {
             goto block_58;
         }
-        if ((0x40 & (D_03004FD4)) && (1 & (D_03004FD4)) && (4 & M2C_FIELD(arg0, u16 *, 0xE4))) {
+        if ((0x40 & (D_03004FD4)) && (1 & (D_03004FD4)) && (4 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
             var_r7 = -1;
             var_r5 = &sub_0800C7CC;
             goto block_11;
@@ -109,7 +109,7 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
                 var_r5 = &sub_0800D150;
                 goto block_11;
             }
-            temp_r1_3 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
+            temp_r1_3 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
             if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
                 var_r0 = 0x20;
             } else {
@@ -117,7 +117,7 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
             }
             if (((u16) (var_r0 & temp_r3_2_arm) != 0) && (1 & D_03004FD0)) {
                 var_r7 = -1;
-                M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800C77C;
+                M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C77C;
             } else if (arg2 == 0) {
                 if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
                     var_r0_2 = 0x20 & D_03004FD4;
@@ -126,7 +126,7 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
                 }
                 if ((var_r0_2 != 0) && (2 & D_03004FD0)) {
                     var_r7 = -1;
-                    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800D100;
+                    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800D100;
                 } else {
                     if ((arg2 == 0) && ((0x142 & D_03004FD4) == 0x142)) {
                         if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
@@ -134,7 +134,7 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
                         } else {
                             arg2 = 2;
                         }
-                        if ((M2C_FIELD(arg0, s32 *, 0x58) & arg2) && (0x40 & M2C_FIELD(arg0, u16 *, 0xE4))) {
+                        if ((M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & arg2) && (0x40 & M2C_FIELD(__repair_hdr_arg0, u16 *, 0xE4))) {
                             var_r7 = -1;
                             var_r5 = &sub_0800DA88;
                             goto block_11;
@@ -148,31 +148,32 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
             }
         } else {
 block_58:
-            temp_r1_4 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-            if (1 & M2C_FIELD(temp_r1_4, u8 *, 0xC)) {
+            temp_r1_3 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
+            if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
                 var_r0_4 = 0x10 & D_03004FD4;
             } else {
                 var_r0_4 = 0x20 & D_03004FD4;
             }
             if ((var_r0_4 != 0) && (2 & D_03004FD4)) {
-                M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800D0AC;
+                M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800D0AC;
             } else {
-                if (1 & M2C_FIELD(temp_r1_4, u8 *, 0xC)) {
+                if (1 & M2C_FIELD(temp_r1_3, u8 *, 0xC)) {
                     var_r0_5 = 0x10 & D_03004FD4;
                 } else {
                     var_r0_5 = 0x20 & D_03004FD4;
                 }
                 if ((var_r0_5 != 0) && (1 & D_03004FD4)) {
-                    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800C728;
+                    M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C728;
                 } else {
                     temp_r1_5 = D_03004FD0;
                     if (2 & temp_r1_5) {
                         var_r7 = -1;
                         var_r5 = &sub_0800D004;
 block_11:
-                        shared_result = M2C_FIELD(arg0, u16 **, 0x84);
+                        shared_result = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
                         if (shared_result != NULL) {
-                            var_r2 = shared_result; goto block_74;
+                            { u16 *__fence_shared_result; do { __fence_shared_result = shared_result; } while (0); var_r2 = __fence_shared_result; }
+                            shared_result = var_r2; goto block_74;
                         }
                         goto block_77;
                         goto block_78;
@@ -180,7 +181,7 @@ block_11:
                     if (1 & temp_r1_5) {
                         var_r7 = -1;
                         var_r5 = &sub_0800C680;
-                        shared_result = M2C_FIELD(arg0, u16 **, 0x84);
+                        shared_result = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
                         if (shared_result != NULL) {
 var_r2 = shared_result;
 block_74:
@@ -199,7 +200,7 @@ block_80:
                             sub_080055D4(var_r2);
                         }
 block_81:
-                        M2C_FIELD(arg0, M2C_UNK **, 0x20) = var_r5;
+                        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = var_r5;
                     }
                 }
             }
@@ -207,13 +208,13 @@ block_81:
     } else {
         if (1 & (D_03004FD0)) {
             temp_r3_2 = 4;
-            if (M2C_FIELD(var_r1, u8 *, 1) == temp_r3_2) {
-                M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800D614;
+            if (M2C_FIELD(shared_result, u8 *, 1) == temp_r3_2) {
+                M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800D614;
             } else {
                 sub_0800D504(arg0, 0);
-                M2C_FIELD(arg0, s32 *, 0x68) = held0_;
-                M2C_FIELD(arg0, s32 *, 0x6C) = held0_;
-                M2C_FIELD(arg0, s32 *, 0x70) = held0_;
+                M2C_FIELD(__repair_hdr_arg0, s32 *, 0x68) = held0_;
+                M2C_FIELD(__repair_hdr_arg0, s32 *, 0x6C) = held0_;
+                M2C_FIELD(__repair_hdr_arg0, s32 *, 0x70) = held0_;
             }
             var_r7 = -1;
         } else if (2 & (D_03004FD0)) {

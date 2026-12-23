@@ -67,6 +67,7 @@ typedef struct {
 } Rec_sub_08016690_temp_r0_2;
 
 void sub_08016690(void *arg0) {
+    void *arg0_copy = arg0;
     u8 __repair_narrow_0;
     u8 __repair_narrow_1;
     s32 temp_r0;
@@ -104,7 +105,7 @@ void sub_08016690(void *arg0) {
         u8 *var_r1_a2;
         var_r2 = 0x58;
 block_5:
-        var_r1_a2 = arg0 + 0x29;
+        var_r1_a2 = arg0_copy + 0x29;
         { s32 andMask = -9; andMask &= *var_r1_a2; *var_r1_a2 = andMask; }
     }
     temp_r0_2 = sub_0801BDEC(var_r2, 0x03004B20);

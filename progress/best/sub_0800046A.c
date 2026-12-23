@@ -21,7 +21,8 @@ void sub_0800046A(void *arg0, u32 *arg1, f32 unused_parameter, void *arg2, s32 a
     u32 temp_r1;
 
     temp_r1 = *arg1;
-    do { M2C_FIELD(arg2, s32 *, 0) = (s32) ((temp_r1 << (M2C_FIELD(arg0, u8 *, 0x18) * 4)) | M2C_FIELD(arg2, s32 *, 0)); } while (0);
+    {
+  s32 temp2; temp2 = M2C_FIELD(arg2, s32 *, 0); M2C_FIELD(arg2, s32 *, 0) = (s32) ((temp_r1 << (M2C_FIELD(arg0, u8 *, 0x18) * 4)) | temp2); }
     temp_r4 = M2C_FIELD(arg0, u8 *, 0x18) + arg3;
     if (temp_r4 > 8) {
         s32 temp;

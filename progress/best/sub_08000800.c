@@ -20,6 +20,9 @@ M2C_UNK sub_08000AA8(s32, s32, s32);                /* extern */
 M2C_UNK sub_08000C28(s32 *, s32 *);                 /* extern */
 
 void sub_08000800(void) {
+    u32 lit_3000A28;
+    
+    u32 lit_3004FD4_entry;
     s32 opk1_;
     s32 opk0_;
     s32 lit0_;
@@ -29,26 +32,27 @@ void sub_08000800(void) {
     s32 upd1;
 
     var_r3 = 0x100;
-    upd1 = (u16)(*(u16 *)0x03004FD4);
+    do { do { upd1 = (u16)(*(u16 *)(lit_3004FD4_entry = 0x3004FD4)); } while (0); } while (0);
     temp_r2 = upd1;
     if (1 & temp_r2) {
         var_r3 = 0x400;
     }
     if (opk1_ = 0x20, opk1_ &= temp_r2) {
-        upd1 = *(s32 *)0x03000A24;
-        upd1 -= var_r3;
+        do { do { upd1 = *(s32 *)0x03000A24; } while (0); } while (0);
+        do { upd1 -= var_r3; } while (0);
         *(s32 *)0x03000A24 = upd1;
     } else if (opk0_ = 0x10, opk0_ &= temp_r2) {
         *(s32 *)0x03000A24 = (s32) (*(s32 *)0x03000A24 + var_r3);
     }
-    if (0x40 & (*(u16 *)0x03004FD4)) {
-        *(s32 *)0x03000A28 -= var_r3;
-    } else if (0x80 & (*(u16 *)0x03004FD4)) {
-        *(s32 *)0x03000A28 = (s32) (*(s32 *)0x03000A28 + var_r3);
+    if (0x40 & (*(u16 *)lit_3004FD4_entry)) {
+        lit_3000A28 = 0x3000A28;
+        *(s32 *)lit_3000A28 -= var_r3;
+    } else if (0x80 & (*(u16 *)lit_3004FD4_entry)) {
+        *(s32 *)lit_3000A28 = (s32) (*(s32 *)lit_3000A28 + var_r3);
     }
-    sub_08000C28((s32 *)0x03000A24, (s32 *)0x03000A28);
-    sub_08000AA8(*(s32 *)0x03000A24, *(s32 *)0x03000A28, 4);
-    lit0_ = 0U;
-    *(u16 *)0x03004FD4 = lit0_;
+    do { sub_08000C28((s32 *)0x03000A24, (s32 *)lit_3000A28); } while (0);
+    sub_08000AA8(*(s32 *)0x03000A24, *(s32 *)lit_3000A28, 4);
     *(s16 *)0x03004FD0 = 0;
+    lit0_ = 0U;
+    *(u16 *)lit_3000A28 = lit0_;
 }

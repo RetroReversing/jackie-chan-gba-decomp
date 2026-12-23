@@ -9,28 +9,30 @@ extern s8 *_08000684;
 
 void sub_080005C0(void) {
     s32 var_r1;
+    s32 __repair_var_r1_1;
     
     s8 *var_r2;
+    s8 *var_r2_0;
     s8 *var_r2_entry;
     s32 var_r0;
 
     *_08000674 = sub_0801CE9C();
     *_08000678 = 0;
-    var_r0 = 1;
+    /*__repair_loop_weight*/do {do {do { var_r0 = 1; } while (0);} while (0);} while (0);
     var_r1 = 0xFF;
     var_r2_entry = _0800067C;
-    do {
+    var_r2_0 = _08000684;
+    loop_0: {
         *var_r2 = var_r0;
         var_r2 += 1;
         var_r0 += 1;
         var_r1 -= 1;
-    } while (var_r1 != 0);
-    var_r1 = 8;
-    *_08000680 = 0;
-    var_r2 = _08000684;
+    } if (var_r1 != 0) { goto loop_0; *_08000680 = 0;
+    }
+    __repair_var_r1_1 = 8;
     do {
         *var_r2 = 0;
         var_r2 += 1;
-        var_r1 -= 1;
-    } while (var_r1 != 0);
+        __repair_var_r1_1 -= 1;
+    } while (__repair_var_r1_1 != 0);
 }

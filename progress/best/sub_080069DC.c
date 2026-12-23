@@ -45,7 +45,7 @@ u8 __repair_result_temp_r1_2;
             temp_r1 = M2C_FIELD(var_r4, u8 *, 1);
             if (1 & temp_r1) {
                 if ((s32) var_r3 <= temp_r7) {
-                    if (temp_r1 & 2) {
+                    do { if (temp_r1 & 2) {
                         __repair_result_temp_r1_2 = M2C_FIELD(var_r4, u8 *, 2);
                         if ((temp_r5 >= (s32) __repair_result_temp_r1_2) && (temp_r5 <= (s32) M2C_FIELD(var_r4, u8 *, 3))) {
 do {
@@ -53,7 +53,7 @@ do {
                             arg2 = arg2 - __repair_result_temp_r1_2;
 } while (0);
 }
-                    }
+                    } } while (0);
                     goto block_13;
                 }
             } else if ((s32) var_r3 <= (s32) (temp_r7 + 1)) {

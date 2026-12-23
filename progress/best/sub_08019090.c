@@ -17,6 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_08019090(void *arg0, u16 arg1, u16 arg2) {
+int __repair_literal;
+
     void *sp4;
     void *sp8;
     s32 temp_r2_3;
@@ -36,8 +38,10 @@ s32 sub_08019090(void *arg0, u16 arg1, u16 arg2) {
     temp_r3 = arg1;
     var_r10 = 0;
     if (temp_r3 != 0) {
+        u32 temp;
+        temp = M2C_FIELD(arg0, u32 *, 0xC4) * 2;
         temp_r2 = arg0 + 0xC8;
-        *(u8 *)(temp_r2 + (M2C_FIELD(arg0, u32 *, 0xC4) * 2)) = temp_r3;
+        *(u8 *)(temp_r2 + temp) = temp_r3;
         M2C_FIELD(arg0, u32 *, 0xC4) = (M2C_FIELD(arg0, u32 *, 0xC4) + 1);
         sp4 = temp_r2;
         if ((M2C_FIELD(arg0, u32 *, 0xC4) + 1) > 0x1FU) {
@@ -65,12 +69,15 @@ s32 sub_08019090(void *arg0, u16 arg1, u16 arg2) {
                         } else {
                             var_r1 = 0x1F;
                         }
-                        if (*var_r3 != *(u8 *)(sp8 + (var_r1 * 2))) {
+__repair_literal = 2;
+
+                        if (*var_r3 != *(u8 *)(sp8 + (var_r1 * __repair_literal))) {
                             var_r7 = 0;
                         }
                     } while (var_r4 != 0);
                     if (var_r7 != 0) {
-                        var_r10 = temp_r2_3 - 2;
+                        var_r10 = temp_r2_3;
+                        var_r10 -= 2;
                     }
                 }
                 var_r5 = var_r6;

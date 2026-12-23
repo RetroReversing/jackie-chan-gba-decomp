@@ -70,6 +70,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_08010D20_temp_r2_3;
 
+struct FixedRec_030053A8 { u16 m0; u16 m2; u16 m4; u16 m6; };
 void sub_08010D20(void *arg0) {
     u8 __repair_narrow_0;
 char *__repair_addr;
@@ -81,6 +82,7 @@ u16 __repair_result_temp_r5;
     u16 temp_r5_2;
     u16 temp_r6;
 u16 __repair_result_temp_r6;
+  u16 __repair_result_temp_r6_b1;
     u16 temp_r6_2;
     u16 var_r2;
     u16 var_r2_1;
@@ -167,24 +169,26 @@ return;
         if (temp_r0_3 != 0) {
             *(u8 *)0x03005124 = temp_r0_3 - 1;
         }
-        __repair_result_temp_r5 = M2C_FIELD((void *)0x030053A8, u16 *, 0);
-        __repair_result_temp_r6 = M2C_FIELD((void *)0x030053A8, u16 *, 2);
+        do { do { __repair_result_temp_r5 = (((struct FixedRec_030053A8 *)0x030053A8)->m0); } while (0); } while (0);
+        __repair_result_temp_r6 = (((struct FixedRec_030053A8 *)0x030053A8)->m2);
         if ((u32) __repair_result_temp_r5 < (u32) __repair_result_temp_r6) {
-            var_r8 = sub_0800397C(sub_08003964(), __repair_result_temp_r6 - __repair_result_temp_r5) + __repair_result_temp_r5;
+            int temp2;
+            temp2 = __repair_result_temp_r6 - __repair_result_temp_r5;
+            var_r8 = sub_0800397C(sub_08003964(), temp2) + __repair_result_temp_r5;
         } else if ((u32) __repair_result_temp_r6 < (u32) __repair_result_temp_r5) {
             var_r8 = sub_0800397C(sub_08003964(), __repair_result_temp_r5 - __repair_result_temp_r6) + __repair_result_temp_r6;
         } else {
             var_r8 = __repair_result_temp_r5;
         }
-        __repair_result_temp_r6 = M2C_FIELD((void *)0x030053A8, u16 *, 4);
-        temp_r6 = M2C_FIELD((void *)0x030053A8, u16 *, 6);
-        if ((u32) __repair_result_temp_r6 < (u32) temp_r6) {
-            var_r2 = sub_0800397C(sub_08003964(), temp_r6 - __repair_result_temp_r6) + __repair_result_temp_r6;
-        } else if ((u32) temp_r6 < (u32) __repair_result_temp_r6) {
-            var_r2_1 = sub_0800397C(sub_08003964(), __repair_result_temp_r6 - temp_r6) + temp_r6;
+        __repair_result_temp_r6_b1 = (((struct FixedRec_030053A8 *)0x030053A8)->m4);
+        temp_r6 = (((struct FixedRec_030053A8 *)0x030053A8)->m6);
+        if ((u32) __repair_result_temp_r6_b1 < (u32) temp_r6) {
+            var_r2 = sub_0800397C(sub_08003964(), temp_r6 - __repair_result_temp_r6_b1) + __repair_result_temp_r6_b1;
+        } else if ((u32) temp_r6 < (u32) __repair_result_temp_r6_b1) {
+            do { do { var_r2_1 = sub_0800397C(sub_08003964(), __repair_result_temp_r6_b1 - temp_r6) + temp_r6; } while (0); } while (0);
         
         sub_0800FBD0(arg0, var_r8, var_r2_1);} else {
-            var_r2 = __repair_result_temp_r6;
+            var_r2 = __repair_result_temp_r6_b1;
         
         sub_0800FBD0(arg0, var_r8, var_r2);}
         return;

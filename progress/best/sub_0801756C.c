@@ -34,21 +34,30 @@ typedef struct {
     u8 mC;
 } Rec_sub_0801756C_temp_r2;
 
+extern u8 D_083C5290[];
+
+extern s32 D_03000000;
+extern u8 D_03003C88;
+extern u16 *D_03003E1C;
+
 void sub_0801756C(void *arg0) {
     u16 *var_r1;
     void *temp_r2;
     u16 *temp;
+    M2C_UNK *__base_sub_08017554;
 
-    temp = *(u16 **)0x03003E1C;
+    __base_sub_08017554 = &sub_08017554;
+
+    temp = D_03003E1C;
     
     if ((temp) != NULL) {
-        var_r1 = *var_r1 + *(s32 *)0x03000000;
+        var_r1 = *var_r1 + D_03000000;
     }
     temp_r2 = (((Rec_sub_0801756C_arg0 *) arg0)->m18);
     (((Rec_sub_0801756C_temp_r2 *) temp_r2)->m8) = 5;
     do { (((Rec_sub_0801756C_temp_r2 *) temp_r2)->m9) = 0; } while (0);
     (((Rec_sub_0801756C_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_0801756C_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_0801756C_temp_r2 *) temp_r2)->mC));
-    sub_08004AC8(var_r1, *(s32 *)(0x083C5290 + *(u8 *)0x03003C88));
-    (((Rec_sub_0801756C_arg0 *) arg0)->m20) = sub_08017554;
+    sub_08004AC8(var_r1, (*(u8 *)(D_03003C88 + (u8 *)D_083C5290)));
+    (((Rec_sub_0801756C_arg0 *) arg0)->m20) = __base_sub_08017554;
 }

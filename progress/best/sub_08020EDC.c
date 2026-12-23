@@ -5,16 +5,18 @@ s32 sub_08020EDC(u32 arg0, s32 arg1, u32 arg2, s32 arg3) {
     u32 sp8;
     s32 spC;
     u32 temp_r2;
-    u32 temp_r4;
+    
+    u32 temp;
 
-    sp0 = arg0;
     sp4 = arg1;
     sp8 = arg2;
+    temp = (sp0 >> 0x10) * (u16) sp8;
     spC = arg3;
-    temp_r2 = (sp0 >> 0x10) * (u16) sp8;
-    temp_r4 = ((((u16) sp0 * (u16) sp8) >> 0x10) + temp_r2) + (((u16) sp0 * (sp8 >> 0x10)));
-    if (temp_r4 < temp_r2) {
+    sp0 = arg0;
+    temp_r2 = temp;
+    temp = ((((u16) sp0 * (u16) sp8) >> 0x10) + temp_r2) + (((u16) sp0 * (sp8 >> 0x10)));
+    if (temp < temp_r2) {
 
     }
-    return ((u16) temp_r4 << 0x10) | ((u16) sp0 * (u16) sp8);
+    return ((u16) temp << 0x10) | ((u16) sp0 * (u16) sp8);
 }

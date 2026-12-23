@@ -18,6 +18,7 @@ extern f32 m2c_fbits;
 
 struct FixedRec_03003E30 { u8 pad0[0xC]; s32 *mC; s32 *m10; u8 pad14[0x4]; s32 *m18; };
 void sub_08006E14(void) {
+    u32 lit_3000B54;
     u16 temp_r1;
     u16 temp_r1_2;
     int temp_r2;
@@ -28,22 +29,21 @@ void sub_08006E14(void) {
     temp = *(u8 *)0x03000B50;
     if (temp == 3) {
         int temp2;
-        temp_r1 = *(u16 *)0x03000B54;
+        lit_3000B54 = 0x3000B54;
+        do { do { temp_r1 = *(u16 *)lit_3000B54; } while (0); } while (0);
         temp2 = temp_r1 >> 7;
         temp_r2 = *(u16 *)0x03000B52 - ((u16) *(u16 *)0x03000B52 >> 7);
-        *(u16 *)0x03000B52 = temp_r2;
-        *(u16 *)0x03000B54 = (temp_r1 - temp2);
+        *(u16 *)0x03000B52 = (*(u16 *)0x03000B52 - ((u16) *(u16 *)0x03000B52 >> 7));
+        *(u16 *)lit_3000B54 = (temp_r1 - temp2);
         (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->mC)) + 0x1C)) = temp_r2;
         (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = (temp_r1 - (temp_r1 >> 7));
     }
     temp_r2_2 = ((((struct FixedRec_03003E30 *)0x03003E30)->m10));
     if (2 & (*(u8 *)((s8 *)temp_r2_2 + 0x14))) {
       u16 var_r0_1;
-        var_r0_1 = *(u16 *)0x03000B54;
-      (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = var_r0_1;
+        (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = (u16) (*(u16 *)lit_3000B54);
     } else {
       u16 var_r0_2;
-        var_r0_2 = ((*(u16 *)0x03000B54)) + (((*(u16 *)((s8 *)temp_r2_2 + 0x1C))));
-      (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = var_r0_2;
+        (*(u16 *)((s8 *)((((struct FixedRec_03003E30 *)0x03003E30)->m18)) + 0x1C)) = (u16) (((*(u16 *)lit_3000B54)) + (((*(u16 *)((s8 *)temp_r2_2 + 0x1C)))));
     }
 }

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK (*_0801C3E8)();
+extern M2C_UNK (*sub_0801C3E8)();
 
 void sub_0801C290(s32 arg0, s32 arg1) {
-    _0801C3E8();
+    sub_0801C3E8();
 }

@@ -23,9 +23,9 @@ M2C_UNK sub_08009F24(void *);                       /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 
 s32 sub_08009C10(void *arg0) {
+    void *arg0_copy = arg0;
     s32 temp_r0_2;
     s32 var_r0_2;
-    s32 var_r1_2;
     u16 *var_r1;
     s32 temp_r0;
     u8 *temp_r1_2;
@@ -49,18 +49,18 @@ s32 sub_08009C10(void *arg0) {
             temp_r1_2 = (arg0 + 0xE6) - 0xE;
             { s32 andMask = -2; andMask &= *temp_r1_2; *temp_r1_2 = andMask; }
             temp_r1_3 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-            M2C_FIELD(temp_r1_3, u8 *, 0xC) = (u8) (0xEF & M2C_FIELD(temp_r1_3, u8 *, 0xC));
+            ((struct { u8 lo_:4; u8 f_:1; u8 hi_:3; } *) &M2C_FIELD(temp_r1_3, u8 *, 0xC))->f_ = 0;
         }
     }
     sub_0800903C(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x58) & 1) {
+    if (M2C_FIELD(arg0_copy, s32 *, 0x58) & 1) {
         M2C_FIELD(arg0, s32 *, 0x100) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
         M2C_FIELD(arg0, s32 *, 0x104) = (s32) M2C_FIELD(arg0, s32 *, 0x60);
         M2C_FIELD(arg0, s32 *, 0x108) = (s32) M2C_FIELD(arg0, s32 *, 0x64);
     }
     if ((s32) (M2C_FIELD(arg0, u8 *, 0xD8) << 0x1E) < 0) {
-        var_r1 = M2C_FIELD(arg0, u16 **, 0x84);
-        if (var_r1 != NULL) {
+        if (M2C_FIELD(arg0, u16 **, 0x84) != NULL) {
+            var_r1 = M2C_FIELD(arg0, u16 **, 0x84);
             if (var_r1 != NULL) {
                 var_r1 = *var_r1 + *(s32 *)0x03000000;
             }
@@ -80,17 +80,14 @@ s32 sub_08009C10(void *arg0) {
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-        sub_08020D3C(arg0);
+        ((void (*)()) (M2C_FIELD(arg0, s32 *, 0x20)))(arg0);
     }
     if ((s32) (M2C_FIELD(arg0, u8 *, 0xD8) << 0x1B) >= 0) {
         sub_08009F24(arg0);
     }
     sub_0800912C(arg0);
     
-    if (M2C_FIELD(arg0, s32 *, 0x58) & 1) {
-        var_r1_2 = -1;
-    } else { var_r1_2=0; }
-    *(s32 *)0x030050D0 = var_r1_2;
+    *(s32 *)0x030050D0 = (M2C_FIELD(arg0, s32 *, 0x58) & 1) ? (s32) (-1) : (s32) (0);
     if (*(u8 *)0x03003E80 != 7) {
         *(s32 *)0x030050D0 = -1;
     }

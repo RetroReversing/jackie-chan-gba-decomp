@@ -20,17 +20,19 @@ M2C_UNK sub_0802145C(M2C_UNK *, s32 *, s32);        /* extern */
 extern void **_080206FC;
 
 void sub_080206A4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 call_r;
     s32 sp0[15];
     void **temp_r6;
     void *temp_r0;
     void *temp_r4;
     int temp;
 
+    do { temp_r0 = M2C_FIELD(arg0, M2C_UNK **, 4); } while (0);
     temp_r6 = _080206FC;
-    temp_r0 = M2C_FIELD(arg0, M2C_UNK **, 4);
     temp_r4 = *temp_r6;
+    call_r = M2C_FIELD(temp_r0, u8 *, 1);
     sp0[7] = arg1;
-    temp = M2C_FIELD(temp_r0, u8 *, 1) * 2;
+    temp = call_r * 2;
     sp0[10] = arg3;
     sp0[8] = temp * M2C_FIELD(temp_r0, u16 *, 4);
     sp0[9] = 0x55 - arg2;

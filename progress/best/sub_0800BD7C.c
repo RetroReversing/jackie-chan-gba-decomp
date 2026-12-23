@@ -32,7 +32,7 @@ typedef struct {
     char pad74[0x10];
     void *m84;
     char pad88[0x50];
-    u8 mD8;
+    u8 mD8_lo:2; u8 mD8_bit2:1; u8 mD8_hi:5;
     char padD9[0x7];
     s32 mE0;
 } Rec_sub_0800BD7C_arg0;
@@ -83,6 +83,7 @@ typedef struct {
 } Rec_sub_0800BD7C_temp_r1_5;
 
 void sub_0800BD7C(void *arg0) {
+    s32 lit0_;
     s8 *var_r1_2;
     s32 var_r0_2;
     u16 *temp_r1;
@@ -110,11 +111,11 @@ void sub_0800BD7C(void *arg0) {
     (((Rec_sub_0800BD7C_arg0 *) arg0)->m30) = 0;
     *(s32 *)0x03000C14 = 0;
     *(s32 *)0x03005230 = 0;
-    (((Rec_sub_0800BD7C_arg0 *) arg0)->mD8) = (u8) (-5 & (((Rec_sub_0800BD7C_arg0 *) arg0)->mD8));
+    (((Rec_sub_0800BD7C_arg0 *) arg0)->mD8_bit2) = 0;
     (((Rec_sub_0800BD7C_arg0 *) arg0)->m68) = 0;
     (((Rec_sub_0800BD7C_arg0 *) arg0)->m6C) = 0;
     (((Rec_sub_0800BD7C_arg0 *) arg0)->m70) = 0;
-    temp_r2 = (arg0 + 0xD8) - 0xB0;
+    do { temp_r2 = (arg0 + 0xD8) - 0xB0; } while (0);
     temp_r3 = *temp_r2;
     temp_r5 = (u32) (temp_r3 << 0x1C) >> 0x1F;
     if (temp_r5 != (1 & M2C_FIELD((((Rec_sub_0800BD7C_arg0 *) arg0)->m18), u8 *, 0xC))) {
@@ -126,7 +127,8 @@ void sub_0800BD7C(void *arg0) {
         *temp_r2 = var_r0;
     }
     *temp_r2 = 1 | *temp_r2 | 0x10;
-    (((Rec_sub_0800BD7C_arg0 *) arg0)->mE0) = 0;
+    lit0_ = 0;
+    (((Rec_sub_0800BD7C_arg0 *) arg0)->mE0) = lit0_;
     *(u8 *)((arg0 + 0xE0) - 0xB5) = 0;
     if (var_r4 == NULL) {
         var_r1 = (((Rec_sub_0800BD7C_arg0 *) arg0)->m18);
@@ -156,7 +158,7 @@ block_15:
     }
     if (var_r4 != NULL) {
         temp_r1_3 = (((Rec_sub_0800BD7C_var_r4 *) var_r4)->m18);
-        (((Rec_sub_0800BD7C_temp_r1_3 *) temp_r1_3)->mC) = (u8) (0xEF & (((Rec_sub_0800BD7C_temp_r1_3 *) temp_r1_3)->mC));
+        (*((u8 *) (((char *) temp_r1_3) + 0xC))) = (u8) (0xEF & (*((u8 *) (((char *) temp_r1_3) + 0xC))));
         if (1 & M2C_FIELD((((Rec_sub_0800BD7C_arg0 *) arg0)->m18), u8 *, 0xC)) {
             temp_r1_4 = (((Rec_sub_0800BD7C_var_r4 *) var_r4)->m18);
             (((Rec_sub_0800BD7C_temp_r1_4 *) temp_r1_4)->mC) = (u8) (1 | (((Rec_sub_0800BD7C_temp_r1_4 *) temp_r1_4)->mC));

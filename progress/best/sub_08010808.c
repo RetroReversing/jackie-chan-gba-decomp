@@ -55,31 +55,35 @@ char *__repair_addr;
     u16 var_r0;
     u16 var_r2;
     u16 var_r7;
-    u16 var_r7_2;
     void *temp_r2;
+    int temp;
 
     if ((sub_0800397C(sub_08003964(), 0xFF) <= 0x31) && ((u32) (((Rec_sub_08010808_arg0 *) arg0)->m2C) <= 9U)) {
+        u16 temp_r6_2_a1;
         temp_r6 = M2C_FIELD((void *)0x030053A0, u16 *, 2);
         temp_r5 = M2C_FIELD((void *)0x030053A0, u16 *, 0);
         if ((u32) temp_r5 < (u32) temp_r6) {
             var_r7 = sub_0800397C(sub_08003964(), temp_r6 - temp_r5) + temp_r5;
         } else if ((u32) temp_r6 < (u32) temp_r5) {
-            var_r7 = sub_0800397C(sub_08003964(), temp_r5 - temp_r6) + temp_r6;
+            temp = temp_r5 - temp_r6;
+            var_r7 = sub_0800397C(sub_08003964(), temp) + temp_r6;
         } else {
             var_r7 = temp_r5;
         }
 __repair_addr = (char *)((void *)0x030053A0);
 
         temp_r5_2 = M2C_FIELD(__repair_addr, u16 *, 4);
-        temp_r6_2 = M2C_FIELD((void *)0x030053A0, u16 *, 6);
-        if ((u32) temp_r5_2 < (u32) temp_r6_2) {
-            var_r2 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_2) + temp_r5_2;
-        } else if ((u32) temp_r6_2 < (u32) temp_r5_2) {
-            var_r2 = sub_0800397C(sub_08003964(), temp_r5_2 - temp_r6_2) + temp_r6_2;
+        temp_r6_2_a1 = M2C_FIELD((void *)0x030053A0, u16 *, 6);
+        if ((u32) temp_r5_2 < (u32) temp_r6_2_a1) {
+            var_r2 = sub_0800397C(sub_08003964(), temp_r6_2_a1 - temp_r5_2) + temp_r5_2;
+          sub_0800FBD0(arg0, var_r7, var_r2);
+        } else if ((u32) temp_r6_2_a1 < (u32) temp_r5_2) {
+            var_r2 = sub_0800397C(sub_08003964(), temp_r5_2 - temp_r6_2_a1) + temp_r6_2_a1;
+          sub_0800FBD0(arg0, var_r7, var_r2);
         } else {
             var_r2 = temp_r5_2;
+          sub_0800FBD0(arg0, var_r7, var_r2);
         }
-        sub_0800FBD0(arg0, var_r7, var_r2);
         return;
     }
     temp_r2 = (((Rec_sub_08010808_arg0 *) arg0)->m18);
@@ -92,11 +96,11 @@ __repair_addr = (char *)((void *)0x030053A0);
     temp_r5_3 = M2C_FIELD((void *)0x030053A8, u16 *, 0);
     temp_r6_2 = M2C_FIELD((void *)0x030053A8, u16 *, 2);
     if ((u32) temp_r5_3 < (u32) temp_r6_2) {
-        var_r7_2 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_3) + temp_r5_3;
+        var_r2 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_3) + temp_r5_3;
     } else if ((u32) temp_r6_2 < (u32) temp_r5_3) {
-        var_r7_2 = sub_0800397C(sub_08003964(), temp_r5_3 - temp_r6_2) + temp_r6_2;
+        var_r2 = sub_0800397C(sub_08003964(), temp_r5_3 - temp_r6_2) + temp_r6_2;
     } else {
-        var_r7_2 = temp_r5_3;
+        var_r2 = temp_r5_3;
     }
     temp_r5_4 = M2C_FIELD((void *)0x030053A8, u16 *, 4);
     temp_r5_3 = M2C_FIELD((void *)0x030053A8, u16 *, 6);
@@ -107,7 +111,7 @@ __repair_addr = (char *)((void *)0x030053A0);
     } else {
         var_r0 = temp_r5_4;
     }
-    (((Rec_sub_08010808_arg0 *) arg0)->m44) = (s32) var_r7_2;
+    (((Rec_sub_08010808_arg0 *) arg0)->m44) = (s32) var_r2;
     (((Rec_sub_08010808_arg0 *) arg0)->m48) = (s32) var_r0;
     (((Rec_sub_08010808_arg0 *) arg0)->m20) = &sub_080116FC;
 }

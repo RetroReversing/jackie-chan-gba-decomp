@@ -18,26 +18,25 @@ extern f32 m2c_fbits;
 
 u8 sub_08021324(s32);                               /* extern */
 
+typedef struct { signed char field_0; unsigned char field_1; signed char field_2; } __repair_record___repair_hdr_arg0;
 void sub_08001008(void *arg0, s32 arg1, s32 arg2, s32 arg3_in) {
   s32 arg3;
     void *__repair_hdr_arg0 = arg0;
     
     u8 *temp_r0_2;
-    u8 temp_r0;
     void *temp;
   arg3 = arg3_in;
 
-    M2C_FIELD(__repair_hdr_arg0, s8 *, 0) = arg2;
-    temp_r0 = sub_08021324((arg1 + arg2) - 1);
-    M2C_FIELD(__repair_hdr_arg0, u8 *, 1) = temp_r0;
-    M2C_FIELD(__repair_hdr_arg0, s8 *, 2) = arg3;
+    ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_0 = arg2;
+    ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_1 = sub_08021324((arg1 + arg2) - 1);
+    ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_2 = arg3;
     arg2 = 0;
-    if ((u32) (temp_r0 + arg3) > 0U) {
+    if ((u32) (((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_1 + arg3) > 0U) {
         do {
             temp = arg0 + arg2;
             temp_r0_2 = temp + 3;
             *temp_r0_2 |= 0xFF;
             arg2 += 1;
-        } while (arg2 < (u32) (M2C_FIELD(__repair_hdr_arg0, u8 *, 1) + arg3));
+        } while (arg2 < (u32) (((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_1 + arg3));
     }
 }
