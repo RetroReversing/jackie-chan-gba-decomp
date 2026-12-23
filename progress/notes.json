@@ -2584,15 +2584,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4b2457f00a0862cab3b33b6fe6c7954807e7f3d119666c0b62ebdf1eb06ef9c"
  },
  {
-  "function": "sub_0800F0F4",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363673.580745,
-  "score_before": 1485,
-  "score_after": 1270,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f5d653286df26923562b995a92a00aecbf71dd1f19bf915c095335e11142850"
- },
- {
   "function": "sub_080196EC",
   "text": "Profile probe: this saved C scores 3075 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -3163,15 +3154,6 @@
   "score_before": 1390,
   "score_after": 830,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
- },
- {
-  "function": "sub_0800F0F4",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 850 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383593.6857011,
-  "score_before": 1270,
-  "score_after": 850,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f5d653286df26923562b995a92a00aecbf71dd1f19bf915c095335e11142850"
  },
  {
   "function": "sub_08019450",
@@ -8084,5 +8066,23 @@
   "score_before": 1680,
   "score_after": 1215,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:408c77400ea9ee638525cc4db27f15b3ee80f569fc64f09338c74302cede635f"
+ },
+ {
+  "function": "sub_0800F0F4",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363673.580745,
+  "score_before": 1485,
+  "score_after": 1270,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f5d653286df26923562b995a92a00aecbf71dd1f19bf915c095335e11142850"
+ },
+ {
+  "function": "sub_0800F0F4",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 850 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383593.6857011,
+  "score_before": 1270,
+  "score_after": 850,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f5d653286df26923562b995a92a00aecbf71dd1f19bf915c095335e11142850"
  }
 ]
