@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK sub_080056CC;
 extern M2C_UNK sub_0800BD7C;
-extern M2C_UNK sub_0800C680;
-extern M2C_UNK sub_0800D004;
+extern M2C_UNK initTaskChain;
+extern M2C_UNK initTaskChainAlt;
 
 void sub_0800BFE8(void *arg0) {
     s32 temp_r2;
@@ -29,11 +29,11 @@ void sub_0800BFE8(void *arg0) {
 
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     if (*(s32 *)0x03000C18 != 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800D004;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &initTaskChainAlt;
     } else {
         temp_r2 = *(s32 *)0x03000C1C;
         if (temp_r2 != 0) {
-            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800C680;
+            M2C_FIELD(arg0, M2C_UNK **, 0x20) = &initTaskChain;
         } else {
             temp_r1 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
             M2C_FIELD(temp_r1, s8 *, 8) = 0x1B;

@@ -19,6 +19,7 @@ extern f32 m2c_fbits;
 s32 sub_0801E700(u16);                              /* extern */
 s32 sub_08021324(s32, s32);                         /* extern */
 
+typedef struct { u8 pad[0x18]; struct { u8 b[0x2]; } r[1]; } sub_0801E720_view1;
 void sub_0801E720(void *arg0) {
     s32 i;
     void *sp0;
@@ -50,7 +51,6 @@ void sub_0801E720(void *arg0) {
     u32 var_r4_2;
     u32 var_r4_3;
     u32 var_r4_4;
-    u32 var_r4_5;
     u8 var_r0;
     u8 var_r8;
     void *temp_r2;
@@ -97,7 +97,7 @@ void sub_0801E720(void *arg0) {
         do {
             temp_r2 = M2C_FIELD(&var_r2_2[var_r4], M2C_UNK **, 4);
             if (var_r4 != 2) {
-                var_r7_2 = var_r7_2 + 0xC + M2C_FIELD(temp_r2, s32 *, 0x14) + (M2C_FIELD(temp_r2, s32 *, 0xC) * 4);
+                var_r7_2 = var_r7_2  + M2C_FIELD(temp_r2, s32 *, 0x14) + 0xC + (M2C_FIELD(temp_r2, s32 *, 0xC) * 4);
                 if (var_r4 == 0) {
                     var_r7_2 += var_r8 * 4;
                 }
@@ -133,7 +133,8 @@ s32 __block_var_r1;
                   spC = __block_var_r1;
               }
             }
-            var_r7_2 += spC;
+            var_r5 = spC;
+            var_r7_2 += var_r5;
         }
     }
     for (i = 0; i < (u32) var_r8; i += 1) {
@@ -158,15 +159,15 @@ s32 __block_var_r1;
             if (var_r1_3 < i) {
                 do {
                     var_r1_4 = M2C_FIELD(M2C_FIELD(M2C_FIELD(((var_r1_3 * 4) + (s8 *)m), M2C_UNK **, 4), M2C_UNK **, 4), M2C_UNK **, 0x18);
-                    var_r4_5 = 0;
+                    var_r4_4 = 0;
 loop_42:
                     temp_r0_4 = M2C_FIELD(var_r1_4, u32 *, 4);
                     if (temp_r0_4 > sp8) {
                         sp8 = temp_r0_4;
                     }
                     var_r1_4 += 8;
-                    var_r4_5 += 1;
-                    if (var_r4_5 <= 2U) {
+                    var_r4_4 += 1;
+                    if (var_r4_4 <= 2U) {
                         goto loop_42;
                     }
                     var_r1_3 += 1;
@@ -176,7 +177,7 @@ loop_42:
         }
     }
     if (sp8 != 0) {
-        var_r7_2 = var_r7_2 + (sub_08021324(sp8 * sp4, 0x3E8) * 2) + 0x18;
+        var_r7_2 = (s32) &(((sub_0801E720_view1 *) var_r7_2)->r[sub_08021324(sp8 * sp4, 0x3E8)]);
     }
     if ((M2C_FIELD(M2C_FIELD(M2C_FIELD(sp10, M2C_UNK **, 8), M2C_UNK **, 0x18), u8 *, 0x1B) != 0) || (0x20 & M2C_FIELD(&arg0, u16 *, 0x18))) {
         var_r7_3 = var_r7_2 + 0x130;

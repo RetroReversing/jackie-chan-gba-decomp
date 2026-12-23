@@ -31,7 +31,7 @@ s32 sub_080153D8(s32);                              /* extern */
 s32 sub_08015440();                                 /* extern */
 M2C_UNK sub_0801546C(s32, s32);                     /* extern */
 s32 sub_08015484(s32);                              /* extern */
-M2C_UNK sub_080154E8(s32);                          /* extern */
+void sub_080154E8(s32);
 M2C_UNK sub_08015500();                             /* extern */
 s32 sub_08015524(s32);                              /* extern */
 M2C_UNK sub_08018CB8();                             /* extern */
@@ -49,8 +49,8 @@ extern M2C_UNK sub_08001EC0;
 
 struct FixedRec_03004AE0 { u8 pad0[0x2]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u8 pad8[0x4]; u16 mC; u16 mE; s16 m10; };
 struct FixedRec_03004B20 { s8 m0; u8 m1; };
-extern s32 D_03000000;
-extern volatile u16 D_03000A40;
+extern u8 D_03000000;
+extern u16 D_03000A40;
 extern u8 D_03003C80;
 extern u8 D_03003C84;
 extern s8 D_03003DF8;
@@ -68,17 +68,38 @@ extern s32 D_03004AD0;
 extern u16 D_03004FD0;
 extern u16 D_03004FD4;
 extern u16 *D_03005040;
+extern u16 *D_03003E1C;
+struct R4AE0 { u8 pad0[2]; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u8 pad8[4]; u16 mC; u16 mE; u16 m10; };
+extern struct R4AE0 D_03004AE0;
 
-static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+static inline u16 *res0(u16 **slot, u32 *anchor) {
+    u16 *entry; u32 base;
+    entry = *slot; do { base = *anchor; } while (0);
+    if (entry) { entry = (u16 *)(u32)*entry; entry = (u16 *)((u32)entry + base); }
+    return entry;
+}
+
+static inline u16 *res1(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
     entry = *slot;
     do { base = *anchor; } while (0);
-    if (entry) entry = (u16 *)(*entry + base);
+    if (entry) { entry = (u16 *)(u32)*entry; if ((u16)(u32)entry & 0x10000) entry = 0; entry = (u16 *)((u32)entry + base); }
+    return entry;
+}
+
+static inline u16 *res2(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) { entry = (u16 *)(u32)*entry; if ((u16)(u32)entry & 0x10000) entry = 0; entry = (u16 *)((u32)entry + base); }
     return entry;
 }
 
 s32 sub_080015C4(s32 arg0, s32 arg1) {
+    s32 held1_ = 0;
+    u16 __repair_narrow_0;
     s32 held0_ = 0x1F;
     s32 lit0_;
 char *__repair_addr;
@@ -93,8 +114,7 @@ char *__repair_addr;
     u16 *var_r0;
     u16 *var_r0_2;
     u16 *var_r2;
-    u16 temp_r0_2;
-    u16 temp_r0_3;
+    
     u16 temp_r1_2;
     int temp;
 
@@ -155,7 +175,7 @@ char *__repair_addr;
             if (sub_08003E1C() == 0) {
                 sub_08018F64(7, NULL);
                 var_r5 = 0;
-                var_r9 = 1;
+                do { var_r9 = 1; } while (0);
             } else {
                 sub_08018F64(7, &sub_08001EC0);
                 D_03000A40 = D_03004FD4;
@@ -163,16 +183,17 @@ char *__repair_addr;
         } else if (8 & (D_03004FD0)) {
             sub_0801B7D0();
         }
-        temp_r0_2 = D_03000A40;
-        if (temp_r0_2 != 0) {
-            temp_r1_2 = D_03004FD4;
-            temp_r0_3 = temp_r0_2 & temp_r1_2;
-            if (temp_r0_3 != 0) {
-                D_03000A40 = temp_r1_2;
-                D_03004FD4 = 0U;
-                D_03004FD0 = 0U;
-            } else {
-                D_03000A40 = temp_r0_3;
+        {
+            u16 k = D_03000A40;
+            if (k != 0) {
+                k &= D_03004FD4;
+                if (k != 0) {
+                    D_03000A40 = D_03004FD4;
+                    D_03004FD4 = 0U;
+                    D_03004FD0 = 0U;
+                } else {
+                    D_03000A40 = k;
+                }
             }
         }
         sub_0800A098(D_03003E08, 0x03003E30);
@@ -187,17 +208,14 @@ __repair_addr = (char *)((void *)0x03003E30);
         sub_0801DDC0(M2C_FIELD(__repair_addr, s32 *, 0x20));
         (((struct FixedRec_03004B20 *)0x03004B20)->m0) = (s8) ((((struct FixedRec_03004B20 *)0x03004B20)->m1) + 1);
         sub_0801BE90(0x03004B20, 0x03003E30);
-        var_r0 = resolve_entry((u16 **)&D_03005040, (u32 *)&D_03000000);
+        var_r0 = res0((u16 **)&D_03005040, (u32 *)&D_03000000);
         temp_r0_4 = sub_08007168(var_r0);
         if (temp_r0_4 != 0) {
             D_03003E04 = -1;
         } else {
-            var_r0_2 = *(u16 **)0x03003E1C;
-            if (var_r0_2 != NULL) {
-                var_r0_2 = *(s8 *)(D_03000000 * 1 + (int)var_r0_2);
-            }
-            if ((s32) (*var_r0_2 << 0x1C) < 0) {
-                D_03003E04 = temp_r0_4;
+            var_r0_2 = res1(&D_03003E1C, (u32 *)&D_03000000);
+            if ((s32) (*(u8 *)var_r0_2 << 0x1C) < 0) {
+                do { do { D_03003E04 = temp_r0_4; } while (0); } while (0);
                 var_r5 = 0;
                 var_r9 = 0xA;
             }
@@ -213,8 +231,10 @@ __repair_addr = (char *)((void *)0x03003E30);
     if (arg1 != 0) {
         D_03003E0C = sub_08015524(sp0);
     }
-    if (D_03003E6C == 0) {
-        var_r2 = resolve_entry((u16 **)&(*(s32 *)0x03003E1C), (u32 *)&D_03000000);
+    {
+    s32 *flagp = &D_03003E6C;
+    if (*flagp == 0) {
+        var_r2 = res2(&D_03003E1C, (u32 *)&D_03000000);
         D_03003E14 = M2C_FIELD(var_r2, s32 *, 0xE8);
         D_03003E10 = M2C_FIELD(var_r2, u8 *, 0xD9);
         D_03003C84 = M2C_FIELD(var_r2, u8 *, 0x2C);
@@ -222,18 +242,21 @@ __repair_addr = (char *)((void *)0x03003E30);
     }
     sub_08018F64(7, NULL);
     sub_0801BAA0();
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = held0_;
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held0_;
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = (u16) (0xFFFF | (((struct FixedRec_03004AE0 *)0x03004AE0)->mE));
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
+    { struct R4AE0 *f = &D_03004AE0; u8 lv = 0x1F; u16 z = 0;
+    do { f->m10 = z;
+    f->m2 = lv;
+    f->m3 = lv; } while (0);
+    f->mC |= 0xFFFF;
+    f->mE |= 0xFFFF;
+    f->m6 = 9; }
     sub_0801CCD6();
     sub_08001E88();
-    if (D_03003E6C != 0) {
+    if (*flagp != 0) {
         var_r9 = 2;
         D_03003E10 = 3U;
         D_03003C84 = 0x64U;
     }
+    }
     return var_r9;
 }
+

@@ -81,7 +81,7 @@ typedef struct {
 
 static inline int repair_nonzero(int value) { return value != 0; }
 struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
-extern struct __at_D_03003E30_C D_03003E30;
+extern struct __at_D_03003E30_C gSpriteTable;
 extern s32 D_030053C0[][3];
 
 void sub_080146FC(void *arg0_in) {
@@ -96,7 +96,6 @@ void sub_080146FC(void *arg0_in) {
     u16 *temp_r2;
     u16 *var_r0;
     u16 *var_r6;
-    u32 temp_r1_2;
     u32 temp_r1_8;
     u32 temp_r2_2;
     u32 temp_r3_2;
@@ -139,14 +138,13 @@ void sub_080146FC(void *arg0_in) {
         }
     }
     (void)&temp_r3;
-    temp_r3 = M2C_FIELD(D_03003E30.table[M2C_FIELD((((Rec_sub_080146FC_arg0 *) arg0_copy)->m18), u8 *, 0x23)], u16 *, 0x16) << 8;
-    temp_r1_2 = (((Rec_sub_080146FC_arg0 *) arg0)->m5C);
-    if ((temp_r1_2 > (u32) (temp_r3 + 0xD000)) && ((s32) ((((Rec_sub_080146FC_arg0 *) arg0)->m28) << 0x1C) >= 0)) {
+    temp_r3 = M2C_FIELD(gSpriteTable.table[M2C_FIELD((((Rec_sub_080146FC_arg0 *) arg0_copy)->m18), u8 *, 0x23)], u16 *, 0x16) << 8;
+    if ((((((Rec_sub_080146FC_arg0 *) arg0)->m5C)) > (u32) (temp_r3 + 0xD000)) && ((s32) ((((Rec_sub_080146FC_arg0 *) arg0)->m28) << 0x1C) >= 0)) {
         var_r9 = -1;
-    } else if ((temp_r1_2 < (u32) (temp_r3 + 0x2000)) && ((s32) ((((Rec_sub_080146FC_arg0 *) arg0)->m28) << 0x1C) < 0)) {
+    } else if ((((((Rec_sub_080146FC_arg0 *) arg0)->m5C)) < (u32) (temp_r3 + 0x2000)) && ((s32) ((((Rec_sub_080146FC_arg0 *) arg0)->m28) << 0x1C) < 0)) {
         var_r9 = -1;
     }
-    temp_r1_3 = (((Rec_sub_080146FC_arg0 *) arg0)->m58);
+    { void *__fence_arg0; do { __fence_arg0 = arg0; } while (0); temp_r1_3 = (((Rec_sub_080146FC_arg0 *) __fence_arg0)->m58); }
     if ((0x404 & temp_r1_3) && ((s32) ((((Rec_sub_080146FC_arg0 *) arg0)->m28) << 0x1C) < 0)) {
         var_r0_2 = 0;
         goto block_23;
@@ -169,7 +167,9 @@ block_29:
             (((Rec_sub_080146FC_arg0 *) arg0)->m70) = var_r0_3;
         }
     }
-    do { if ((var_r2 == 0) || (temp_r0 = (((Rec_sub_080146FC_arg0 *) arg0)->m4) - 1, (((Rec_sub_080146FC_arg0 *) arg0)->m4) = temp_r0, ((temp_r0 << 0x18) == 0)) || (((((Rec_sub_080146FC_arg0 *) arg0)->m68) == 0) && ((((Rec_sub_080146FC_arg0 *) arg0)->m6C) == 0) && ((((Rec_sub_080146FC_arg0 *) arg0)->m70) == 0)) || (var_r9 != 0) || ((temp_r3_2 = (((Rec_sub_080146FC_arg0 *) arg0)->m5C), temp_r2_2 = (((Rec_sub_080146FC_var_r0 *) var_r0)->m5C), (temp_r3_2 < temp_r2_2)) && (1 & M2C_FIELD((((Rec_sub_080146FC_arg0 *) arg0)->m18), u8 *, 0xC))) || ((temp_r3_2 > temp_r2_2) && !(1 & M2C_FIELD((((Rec_sub_080146FC_arg0 *) arg0)->m18), u8 *, 0xC)))) {
+    loop_goto_1:
+    {
+ if ((var_r2 == 0) || (temp_r0 = (((Rec_sub_080146FC_arg0 *) arg0)->m4) - 1, (((Rec_sub_080146FC_arg0 *) arg0)->m4) = temp_r0, ((temp_r0 << 0x18) == 0)) || (((((Rec_sub_080146FC_arg0 *) arg0)->m68) == 0) && ((((Rec_sub_080146FC_arg0 *) arg0)->m6C) == 0) && ((((Rec_sub_080146FC_arg0 *) arg0)->m70) == 0)) || (var_r9 != 0) || ((temp_r3_2 = (((Rec_sub_080146FC_arg0 *) arg0)->m5C), temp_r2_2 = (((Rec_sub_080146FC_var_r0 *) var_r0)->m5C), (temp_r3_2 < temp_r2_2)) && (1 & M2C_FIELD((((Rec_sub_080146FC_arg0 *) arg0)->m18), u8 *, 0xC))) || ((temp_r3_2 > temp_r2_2) && !(1 & M2C_FIELD((((Rec_sub_080146FC_arg0 *) arg0)->m18), u8 *, 0xC)))) {
         temp_r2_3 = D_030053C0[((Rec_sub_080146FC_arg0 *) arg0)->m5][0];
         temp_r1_4 = (((Rec_sub_080146FC_arg0 *) arg0)->m18);
         if ((((Rec_sub_080146FC_temp_r1_4 *) temp_r1_4)->m8) != temp_r2_3) {
@@ -193,13 +193,18 @@ block_29:
         }
         (((Rec_sub_080146FC_arg0 *) arg0)->m20) = &sub_08014AE0;
         return;
-    } } while (0);
+    }
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
     temp_r1_8 = (((Rec_sub_080146FC_arg0 *) arg0)->m58) & 1;
     if (temp_r1_8 == 0) {
         (((Rec_sub_080146FC_arg0 *) arg0)->m68) = temp_r1_8;
         (((Rec_sub_080146FC_arg0 *) arg0)->m6C) = temp_r1_8;
-        (((Rec_sub_080146FC_arg0 *) arg0)->m28) = (u8) ((0x7F & (((Rec_sub_080146FC_arg0 *) arg0)->m28)) | 1);
         (((Rec_sub_080146FC_arg0 *) arg0)->m70) = temp_r1_8;
+        (((Rec_sub_080146FC_arg0 *) arg0)->m28) = (u8) ((0x7F & (((Rec_sub_080146FC_arg0 *) arg0)->m28)) | 1);
         (((Rec_sub_080146FC_arg0 *) arg0)->m24) = &sub_08013A0C;
         (((Rec_sub_080146FC_arg0 *) arg0)->m20) = &sub_08009A3C;
         (((Rec_sub_080146FC_arg0 *) arg0)->m50) = 0xA0;

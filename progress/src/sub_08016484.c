@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08020D3C();                             /* extern */
 extern M2C_UNK sub_08009A10;
-extern M2C_UNK sub_08015DD4;
+extern M2C_UNK objUpdateWander;
 
 typedef struct {
     char pad0[0x18];
@@ -47,7 +47,7 @@ void sub_08016484(void *arg0) {
     (((Rec_sub_08016484_temp_r2 *) temp_r2)->m9) = 0;
     (((Rec_sub_08016484_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_08016484_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_08016484_temp_r2 *) temp_r2)->mC));
-    (((Rec_sub_08016484_arg0 *) arg0)->m24) = &sub_08015DD4;
+    (((Rec_sub_08016484_arg0 *) arg0)->m24) = &objUpdateWander;
     (((Rec_sub_08016484_arg0 *) arg0)->m20) = &sub_08009A10;
     sub_08020D3C();
 }

@@ -13,17 +13,17 @@ struct Obj {
 };
 struct G { u8 pad0[0x18]; struct Obj *m18; };
 struct Arg { u8 pad0[0x20]; void *m20; void *m24; };
-extern struct G D_03003E30;
+extern struct G gSpriteTable;
 extern void *D_03000B48;
 extern s32 D_03000B4C;
 
 void sub_08006DAC(struct Arg *arg0) {
-    D_03003E30.m18->m14 |= 4;
-    D_03003E30.m18->m18 |= 4;
-    D_03003E30.m18->m14 |= 2;
-    D_03003E30.m18->m18 |= 2;
-    D_03003E30.m18->m1C = 0x50;
-    D_03003E30.m18->m1E = 0x40;
+    gSpriteTable.m18->m14 |= 4;
+    gSpriteTable.m18->m18 |= 4;
+    gSpriteTable.m18->m14 |= 2;
+    gSpriteTable.m18->m18 |= 2;
+    gSpriteTable.m18->m1C = 0x50;
+    gSpriteTable.m18->m1E = 0x40;
     D_03000B48 = sub_080079E0;
     {
     s32 st = 2;

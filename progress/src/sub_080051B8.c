@@ -15,7 +15,7 @@ struct Obj {
     u8 pad88[0x50];
     u8 d0:1; u8 d1:1; u8 d2:6;
 };
-extern void sub_0800D8D4(void);
+extern void actorStartPairedAnim(void);
 void sub_080051B8(struct Obj *a, struct Obj *b) {
     if (b->c3 < 0) {
         b->m24 = b->m20;
@@ -27,6 +27,6 @@ void sub_080051B8(struct Obj *a, struct Obj *b) {
         b->m80 = a->m10;
         b->a0 = 0;
         b->a1 = 0;
-        a->m20 = sub_0800D8D4;
+        a->m20 = actorStartPairedAnim;
     }
 }

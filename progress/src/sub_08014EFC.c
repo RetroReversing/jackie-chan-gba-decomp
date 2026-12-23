@@ -5,7 +5,7 @@ typedef struct Obj {
 } Obj;
 void sub_080031E8(s8);
 void sub_08018F64(s8, s32);
-void sub_080018EC(void);
+void sceneSelectTable(void);
 
 void sub_08014EFC(Obj *obj)
 {
@@ -23,6 +23,6 @@ void sub_08014EFC(Obj *obj)
         self->m0_b2 = 1;
         self->m20 = 0;
         self->m0_b3 = 1;
-        sub_08018F64(7, (s32)sub_080018EC);
+        sub_08018F64(7, (s32)sceneSelectTable);
     }
 }

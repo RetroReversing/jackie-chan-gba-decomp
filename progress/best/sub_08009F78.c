@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_0800A2D0(void *);                       /* extern */
 M2C_UNK sub_0800A3F0();                             /* extern */
 M2C_UNK sub_0800A680();                             /* extern */
-M2C_UNK sub_0800A6D8(void *, void *, void *);       /* extern */
+M2C_UNK levelSpawnObjects(void *, void *, void *);       /* extern */
 s32 sub_0801C9C6(s32);                              /* extern */
 void *sub_0801CE9C(s32);                            /* extern */
 M2C_UNK sub_0801CF30(void *);                       /* extern */
@@ -77,7 +77,7 @@ void *sub_08009F78(u8 arg0, s32 arg1) {
                 M2C_FIELD((void *)lit_40000D4, M2C_UNK **, 4) = temp_r7;
                 M2C_FIELD((void *)lit_40000D4, s32 *, 8) = (s32) (((u32) *temp_r4_2 >> 2) | 0x84000000);
             }
-            sub_0800A6D8(temp_r7, temp_r5, temp_r8);
+            levelSpawnObjects(temp_r7, temp_r5, temp_r8);
         }
     }
     sub_0800A2D0(temp_r5);

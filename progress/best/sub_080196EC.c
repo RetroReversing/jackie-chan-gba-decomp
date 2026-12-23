@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_080181F4(void *, u16 *, s32, s32, s32, s32); /* extern */
+s32 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08018304(u16 *, s32, s32);              /* extern */
 M2C_UNK sub_08019560(void *);                       /* extern */
 extern M2C_UNK sub_08019A50;
@@ -78,7 +78,7 @@ void sub_080196EC(void *arg0) {
     if ((((Rec_sub_080196EC_arg0 *) arg0)->m44) == 0) {
         (((Rec_sub_080196EC_arg0 *) arg0)->m44) = 1;
     }
-    if ((sub_080181F4(arg0, var_r4, 0xA, 0xA, 0xA, 0) << 0x18) == 0) {
+    if ((actorCompareTarget(arg0, var_r4, 0xA, 0xA, 0xA, 0) << 0x18) == 0) {
         temp_r1 = (((Rec_sub_080196EC_var_r4 *) var_r4)->m6C);
         if (temp_r1 == 0) {
             (((Rec_sub_080196EC_arg0 *) arg0)->m20) = &sub_08019A50;

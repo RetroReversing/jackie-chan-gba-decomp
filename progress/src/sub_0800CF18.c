@@ -3,7 +3,7 @@ typedef struct Rec { u8 pad0[0x20]; u8 m20; u8 pad21[7]; void (*m28)(Obj *); } R
 typedef struct { u8 pad[0x2A]; u8 m2A; } Ent;
 struct Obj { u8 pad[0x20]; void (*m20)(Obj *); u8 pad24[0x60]; u16 *m84; };
 void sub_0800522C(Obj *, s32, s32);
-extern Rec *D_0300531C;
+extern Rec *scriptCursor;
 extern u32 D_03000000;
 extern s32 D_03000C28;
 
@@ -21,7 +21,7 @@ void sub_0800CF18(Obj *o) {
     Ent *e;
     Rec *g;
 
-    g = D_0300531C;
+    g = scriptCursor;
     o->m20 = g->m28;
     if (D_03000C28 != 0 && g->m20 != 0) {
         if (o->m84)

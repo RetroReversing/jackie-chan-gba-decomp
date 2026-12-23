@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 s32 sub_08014298(void *, M2C_UNK *);                /* extern */
 s32 sub_08014354(void *, M2C_UNK *);                /* extern */
-extern M2C_UNK sub_08014634;
+extern M2C_UNK objStartPursuit;
 
 void sub_08014580(void *arg0) {
     int temp2;
@@ -52,11 +52,11 @@ M2C_UNK *__repair_phase___base_sub_08014634;
         int temp2_a1;
         
         temp2_a1 = temp_r5 - temp_r6;
-        var_r0_3 = sub_0800397C(sub_08003964(), temp2_a1) + temp_r6;
+        var_r0_3 = randModulo(randNext(), temp2_a1) + temp_r6;
     } else if ((u32) temp_r5 < (u32) temp_r6) {
         int temp3;
         temp3 = temp_r6 - temp_r5;
-        var_r0_3 = sub_0800397C(sub_08003964(), temp3) + temp_r5;
+        var_r0_3 = randModulo(randNext(), temp3) + temp_r5;
     } else {
         var_r0_3 = temp_r6;
     }
@@ -68,13 +68,13 @@ M2C_UNK *__repair_phase___base_sub_08014634;
         var_r1 = *var_r1 + *(s32 *)0x03000000;
     }
     if ((u32) M2C_FIELD(arg0, u32 *, 0x5C) < (u32) M2C_FIELD(var_r1, u32 *, 0x5C)) {
-        __base_sub_08014634 = &sub_08014634;
+        __base_sub_08014634 = &objStartPursuit;
         temp2 = sub_08014354(arg0, __base_sub_08014634);
     } else {
         temp2 = sub_08014298(arg0, __base_sub_08014634);
     }
     if (temp2 == 0) {
-        __repair_phase___base_sub_08014634 = &sub_08014634;
+        __repair_phase___base_sub_08014634 = &objStartPursuit;
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = __repair_phase___base_sub_08014634;
     }
 }

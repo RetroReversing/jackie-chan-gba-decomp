@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
-u8 sub_080181F4(void *, u16 *, s32, s32, s32, s32); /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
+u8 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 extern M2C_UNK sub_0801A55C;
 extern M2C_UNK sub_0801A79C;
 extern M2C_UNK sub_0801A7DC;
@@ -56,17 +56,17 @@ void sub_0801A400(void *arg0) {
     }
     if (M2C_FIELD(var_r5, s32 *, 0xE0) != 0) {
         s32 temp_r0_a1;
-        temp_r0_a1 = sub_0800397C(sub_08003964(arg0), 4);
-        if ((temp_r0_a1 == 0) && ((sub_080181F4(arg0, var_r5, 0x46, 5, temp_r0_a1, temp_r0_a1) << 0x18) == 0)) {
+        temp_r0_a1 = randModulo(randNext(arg0), 4);
+        if ((temp_r0_a1 == 0) && ((actorCompareTarget(arg0, var_r5, 0x46, 5, temp_r0_a1, temp_r0_a1) << 0x18) == 0)) {
             M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801AAA0;
             return;
         }
     }
-    if ((M2C_FIELD(arg0, s32 *, 0x44) != 0) && ((sub_080181F4(arg0, var_r5, 2, 4, 0x3C, 0) << 0x18) == 0)) {
+    if ((M2C_FIELD(arg0, s32 *, 0x44) != 0) && ((actorCompareTarget(arg0, var_r5, 2, 4, 0x3C, 0) << 0x18) == 0)) {
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801A55C;
         return;
     }
-    temp_r2 = sub_080181F4(arg0, var_r5, 0x1E, 4, 0, 0);
+    temp_r2 = actorCompareTarget(arg0, var_r5, 0x1E, 4, 0, 0);
     if (temp_r2 == 0) {
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801A7DC;
         return;

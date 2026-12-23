@@ -31,6 +31,7 @@ extern M2C_UNK sub_0800BF1C;
 extern M2C_UNK sub_0800DB80;
 
 void sub_0800B9D0(void *arg0) {
+    s32 opk2_;
     s32 opk1_;
     s32 opk0_;
     u8 __repair_narrow_0;
@@ -199,7 +200,7 @@ block_81:
         }
         if (var_r0_4 != 0) {
             M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800B268;
-        } else if (((opk1_ = 0x40, opk1_ &= *(u16 *)0x03004FD4) && !(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & 8)) || ((0x80 & *(u16 *)0x03004FD4) && !(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & 0x10))) {
+        } else if (((opk1_ = 0x40, opk1_ &= *(u16 *)0x03004FD4) && !(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & 8)) || ((opk2_ = 0x80, opk2_ &= *(u16 *)0x03004FD4) && !(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & 0x10))) {
 block_90:
             M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800B96C;
         } else if (((0x300 & *(u16 *)0x03004FD0) == 0x300) && (M2C_FIELD(__repair_hdr_arg0, s32 *, 0x7C) != 0) && (var_r5 == NULL)) {

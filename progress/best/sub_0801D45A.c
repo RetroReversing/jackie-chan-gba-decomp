@@ -18,11 +18,14 @@ extern f32 m2c_fbits;
 
 /* Warning: missing "bx $lr" in last block of sub_0801D45A (_0801D486). */
 
-extern s32 D_0801D514[];
+extern u8 D_0801D514;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x0, 0x4, 0x8, 0xc, 0x18, 0x1c, 0x20, 0x24, 0x28], gap at: 0x10. */
+typedef struct { unsigned char field_0; unsigned char pad_1[25]; unsigned short field_1A; unsigned char pad_1C[8]; int field_24; } __repair_record_arg3;
 void sub_0801D45A(u32 arg1, void *arg3_in) {
+char *__repair_addr;
+
     s32 opk0_;
   void * arg3;
     s32 var_r1;
@@ -31,17 +34,19 @@ void sub_0801D45A(u32 arg1, void *arg3_in) {
     u8 temp_r2;
   arg3 = arg3_in;
 
-    temp_r2 = M2C_FIELD(arg3, u8 *, 0);
+    do { temp_r2 = ((__repair_record_arg3*)arg3)->field_0; } while (0);
     arg1 >>= 3;
     var_r10 = arg1;
     var_r0 = arg1 >> 2;
     if (var_r0 >= (u32) temp_r2) {
         var_r0 -= temp_r2;
-        var_r10 += 0 - (temp_r2 * 4);
+        do { do { var_r10 += 0 - (temp_r2 * 4); } while (0); } while (0);
     }
-    var_r1 = M2C_FIELD(arg3, u16 *, 0x1A) - 8;
+    var_r1 = ((__repair_record_arg3*)arg3)->field_1A - 8;
     if ((s64) var_r1 < 0) {
         var_r1 = 0;
     }
-    ((s32 (*)()) *(s32 *)(D_0801D514[0] + (((u16) *(s32 *)(M2C_FIELD(arg3, s32 *, 0x24) + (((((u32) ((u32) var_r1 >> 3) >> 2) * M2C_FIELD(arg3, u8 *, 0)) + var_r0) * 2)) >> 0xE) * 4)))((opk0_ = 3, opk0_ &= var_r10) * 2, (((u16) *(s32 *)(M2C_FIELD(arg3, s32 *, 0x24) + (((((u32) ((u32) var_r1 >> 3) >> 2) * M2C_FIELD(arg3, u8 *, 0)) + var_r0) * 2)) >> 0xE) * 4), 7);
+__repair_addr = (char *)(((__repair_record_arg3*)arg3)->field_24 + (((((u32) ((u32) var_r1 >> 3) >> 2) * ((__repair_record_arg3*)arg3)->field_0) + var_r0) * 2));
+
+    ((s32 (*)()) *(s32 *)(D_0801D514 + (((u16) *(s32 *)(__repair_addr) >> 0xE) * 4)))((opk0_ = 3, opk0_ &= var_r10) * 2, (((u16) *(s32 *)(((__repair_record_arg3*)arg3)->field_24 + (((((u32) ((u32) var_r1 >> 3) >> 2) * ((__repair_record_arg3*)arg3)->field_0) + var_r0) * 2)) >> 0xE) * 4), 7);
 }

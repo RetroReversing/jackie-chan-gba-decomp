@@ -25,6 +25,7 @@ extern s32 D_03000000;
 
 static inline int repair_nonzero(int value) { return value != 0; }
 void sub_0801134C(void *arg0_in, s32 arg1, s32 arg2, s32 arg3) {
+    s32 opk0_;
   void * arg0;
     s32 __p_tail = arg0_in;
         s32 held_zero;
@@ -76,7 +77,7 @@ void sub_0801134C(void *arg0_in, s32 arg1, s32 arg2, s32 arg3) {
     }
     if (repair_nonzero(var_r2)) {
         if (1 & var_r2) {
-            M2C_FIELD(arg0, u32 *, 0x70) = (u32) M2C_FIELD(arg0, u32 *, 0x48);
+            do { M2C_FIELD(arg0, u32 *, 0x70) = (u32) M2C_FIELD(arg0, u32 *, 0x48); } while (0);
             var_r2 &= ~1;
         }
         if (4 & var_r2) {
@@ -104,7 +105,7 @@ block_23:
         var_r0_2 = 0;
         goto block_29;
     }
-    if (0x1010 & temp_r1_2) {
+    if (opk0_ = 0x1010, opk0_ &= temp_r1_2) {
         var_r0_2 = (u32) (M2C_FIELD(arg0, u8 *, 0x28) << 0x1A) >> 0x1F;
         if (var_r0_2 == 0) {
 block_29:
@@ -123,7 +124,7 @@ block_29:
             M2C_FIELD(temp_r1_4, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1_4, u8 *, 0xC));
         }
         temp_r0_3_1 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-        M2C_FIELD(temp_r0_3_1, u8 *, 0x10) = (u8) (0xF7 & M2C_FIELD(temp_r0_3_1, u8 *, 0x10));
+        do { M2C_FIELD(temp_r0_3_1, u8 *, 0x10) = (u8) (0xF7 & M2C_FIELD(temp_r0_3_1, u8 *, 0x10)); } while (0);
         if (M2C_FIELD(arg0, u16 **, 0x84) != NULL) {
             temp_r1_5 = M2C_FIELD(var_r6, M2C_UNK **, 0x18);
             if (M2C_FIELD(temp_r1_5, u8 *, 8) != 5) {

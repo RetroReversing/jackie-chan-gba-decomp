@@ -7,7 +7,7 @@ typedef struct {
     void (*m20)(void *);
 } R;
 extern Sub *sub_0801BDEC(s32, s32);
-extern void sub_080086F4(void *);
+extern void actorUpdateAnimPhase(void *);
 void sub_08008E20(R *arg0) {
     s32 c;
     switch (arg0->m14) {
@@ -29,5 +29,5 @@ void sub_08008E20(R *arg0) {
     }
     arg0->m18 = sub_0801BDEC(c, 0x03004B20);
     arg0->m18->m15 = 1;
-    arg0->m20 = sub_080086F4;
+    arg0->m20 = actorUpdateAnimPhase;
 }

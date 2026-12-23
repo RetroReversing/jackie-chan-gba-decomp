@@ -1,5 +1,5 @@
 /* identical to sub_0800CF84 (matched), with its names changed by decompdecomp */
-extern void sub_0800D004(void);
+extern void initTaskChainAlt(void);
 
 void sub_0800CFC4(void *arg0) {
     u8 t;
@@ -22,5 +22,5 @@ void sub_0800CFC4(void *arg0) {
         w = 8 | u;
     }
     ((u8 *)arg0)[0x28] = w;
-    *(void **)((u8 *)arg0 + 0x20) = sub_0800D004;
+    *(void **)((u8 *)arg0 + 0x20) = initTaskChainAlt;
 }

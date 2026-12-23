@@ -27,7 +27,6 @@ s32 sub_0800A1C8(void *arg0_in, s32 arg1) {
     s32 temp_r3;
     s32 temp_r4;
     s32 var_r0;
-    s32 var_r4;
     s32 var_r5;
     s32 var_r6;
     s32 var_r9;
@@ -53,11 +52,14 @@ s32 sub_0800A1C8(void *arg0_in, s32 arg1) {
     temp_r4 = ((s32) (M2C_FIELD(temp_r1, u16 *, 0x16) + 0xF0) >> 5) + 1;
     temp_r0_2 = M2C_FIELD(temp_r1, u8 *, 0);
     if (temp_r4 < (s32) temp_r0_2) {
-        var_r9 = temp_r4;
-    } else {
+do {
+        var_r9 = temp_r4;temp_r4=0;
+        var_r0 = ((u16) M2C_FIELD((((struct __rows_temp_r2_4 *)temp_r2)->e[temp_r3].m0), u16 *, 0x1A) >> 5) - 1;
+} while (0);
+} else {
         var_r9 = (s32) temp_r0_2;
+        var_r0 = ((u16) M2C_FIELD((((struct __rows_temp_r2_4 *)temp_r2)->e[temp_r3].m0), u16 *, 0x1A) >> 5) - 1;
     }
-    var_r0 = ((u16) M2C_FIELD((((struct __rows_temp_r2_4 *)temp_r2)->e[temp_r3].m0), u16 *, 0x1A) >> 5) - 1;
     if (var_r0 <= 0) {
         var_r0 = 0;
     }
@@ -75,12 +77,12 @@ s32 sub_0800A1C8(void *arg0_in, s32 arg1) {
             return sp4;
         }
             else {
-                var_r4 = var_r0;
-                if ((u32) var_r4 <= (u32) var_r6) {
+                temp_r4 = var_r0;
+                if ((u32) temp_r4 <= (u32) var_r6) {
                     loop_0: {
-                        sp4 += sub_0800A340(arg0, (u32) var_r5, (u32) var_r4, arg1);
-                        do { var_r4 += 1; } while (0);
-                    } if ((u32) var_r4 <= (u32) var_r6) { goto loop_0; }
+                        sp4 += sub_0800A340(arg0, (u32) var_r5, (u32) temp_r4, arg1);
+                        do { temp_r4 += 1; } while (0);
+                    } if ((u32) temp_r4 <= (u32) var_r6) { goto loop_0; }
                 }
                 do { var_r5 += 1; } while (0);
                 continue;

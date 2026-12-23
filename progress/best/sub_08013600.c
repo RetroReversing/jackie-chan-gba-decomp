@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 s32 sub_08012D80(void *);                       /* extern */
 s32 sub_08014298(void *, s32 (*)(void *));      /* extern */
 s32 sub_08014354(void *, s32 (*)(void *));      /* extern */
@@ -76,9 +76,13 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
+struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
+extern struct __at_D_03003E30_C gSpriteTable;
+
 void sub_08013600(void *arg0) {
-    s32 var_r0_10_a1;
-s32 __repair_phase_var_r0_10_a1;
+    void *arg0_2 = arg0;
+    s32 var_r0_10_a1_1;
+    s32 var_r0_10_a1_2;
     s32 temp_r5_5;
     s32 var_r0_11;
     s32 var_r0_3;
@@ -101,9 +105,10 @@ s32 __repair_phase_var_r0_10_a1;
     void *var_r0_2;
     void *var_r0_6;
     void *var_r0_7;
+    int temp;
 
     var_r5 = resolve_entry((u16 **)&(((Rec_sub_08013600_arg0 *) arg0)->m84), (u32 *)&D_03000000);
-    if (sub_0800397C(sub_08003964(), 0xFF) > 0x31) {
+    if (randModulo(randNext(), 0xFF) > 0x31) {
         goto block_34;
     }
     if ((u32) (((Rec_sub_08013600_arg0 *) arg0)->m2C) > 9U) {
@@ -125,7 +130,7 @@ block_34:
                 (((Rec_sub_08013600_temp_r2_2 *) temp_r2_2)->mC) = (u8) (0xF7 & (((Rec_sub_08013600_temp_r2_2 *) temp_r2_2)->mC));
             }
         }
-        temp_r1_2 = (((Rec_sub_08013600_arg0 *) arg0)->m5);
+        temp_r1_2 = (((Rec_sub_08013600_arg0 *) arg0_2)->m5);
         var_r0 = NULL;
         if ((u32) temp_r1_2 > 5U) {
             var_r0 = (void *)8;
@@ -137,9 +142,10 @@ block_34:
         }
         var_r0_5 = *(s32 *)(0x030053B0 + (s32) var_r0_2);
         if ((u32) var_r8 < (u32) var_r0_5) {
-            var_r8 = sub_0800397C(sub_08003964(), var_r0_5 - var_r8) + var_r8;
+            var_r8 = randModulo(randNext(), var_r0_5 - var_r8) + var_r8;
         } else if ((u32) var_r0_5 < (u32) var_r8) {
-            var_r8 = sub_0800397C(sub_08003964(), var_r8 - var_r0_5) + var_r0_5;
+            temp = var_r8 - var_r0_5;
+            var_r8 = randModulo(randNext(arg0), temp) + var_r0_5;
         } else {
             var_r8 = var_r8;
         }
@@ -160,9 +166,9 @@ block_34:
             var_r0_5 = (*(u16 *)((s8 *)span + 6));
         }
         if ((u32) var_r0_5 < (u32) var_r0_5) {
-            var_r0_5 = sub_0800397C(sub_08003964(), var_r0_5 - var_r0_5) + var_r0_5;
+            var_r0_5 = randModulo(randNext(), var_r0_5 - var_r0_5) + var_r0_5;
         } else if ((u32) var_r0_5 < (u32) var_r0_5) {
-            var_r0_5 = sub_0800397C(sub_08003964(), var_r0_5 - var_r0_5) + var_r0_5;
+            var_r0_5 = randModulo(randNext(), var_r0_5 - var_r0_5) + var_r0_5;
         } else {
             var_r0_5 = var_r0_5;
         }
@@ -189,9 +195,9 @@ block_34:
     }
     var_r4 = *(s32 *)(0x030053B0 + (s32) var_r0_7);
     if ((u32) var_r8 < (u32) var_r4) {
-        var_r0_5 = sub_0800397C(sub_08003964(), var_r4 - var_r0_5) + var_r0_5;
+        var_r0_5 = randModulo(randNext(), var_r4 - var_r0_5) + var_r0_5;
     } else if ((u32) var_r4 < (u32) var_r0_5) {
-        var_r0_5 = sub_0800397C(sub_08003964(), var_r0_5 - var_r4) + var_r4;
+        var_r0_5 = randModulo(randNext(), var_r0_5 - var_r4) + var_r4;
     } else {
         var_r8 = var_r8;
     }
@@ -212,30 +218,30 @@ block_34:
         var_r4 = (*(u16 *)((s8 *)span + 6));
     }
     if ((u32) var_r4 < (u32) var_r4) {
-        var_r4 = sub_0800397C(sub_08003964(), var_r4 - var_r4) + var_r4;
+        var_r4 = randModulo(randNext(), var_r4 - var_r4) + var_r4;
     } else if ((u32) var_r4 < (u32) var_r4) {
-        var_r4 = sub_0800397C(sub_08003964(), var_r4 - var_r4) + var_r4;
+        var_r4 = randModulo(randNext(), var_r4 - var_r4) + var_r4;
     } else {
         var_r4 = var_r4;
     }
-    var_r0_10_a1 = (*(u16 *)((s8 *)(*(s32 *)(0x03003E3C + ((*(u8 *)((s8 *)(((Rec_sub_08013600_arg0 *) arg0)->m18) + 0x23)) * 4))) + 0x16)); temp_r5_5 = var_r0_10_a1 << 8;
+    var_r0_10_a1_1 = (*(u16 *)((s8 *)(gSpriteTable.table[*(u8 *)((s8 *)(((Rec_sub_08013600_arg0 *) arg0)->m18) + 0x23)]) + 0x16)); temp_r5_5 = var_r0_10_a1_1 << 8;
     (((Rec_sub_08013600_arg0 *) arg0)->m44) = (s32) var_r8;
     (((Rec_sub_08013600_arg0 *) arg0)->m48) = (s32) var_r4;
     (((Rec_sub_08013600_arg0 *) arg0)->m4) = 0x78;
-    if ((u32) sub_0800397C(sub_08003964(), 0xFF) <= 0x7EU) {
+    if ((u32) randModulo(randNext(), 0xFF) <= 0x7EU) {
         s8 *var_r1_a1;
         
-        var_r0_10_a1 = 0x20 | (((Rec_sub_08013600_arg0 *) arg0)->m28);
+        var_r0_10_a1_2 = 0x20 | (((Rec_sub_08013600_arg0 *) arg0)->m28);
         var_r1_a1 = arg0 + 0x28;
-        *var_r1_a1 = var_r0_10_a1;
+        *var_r1_a1 = var_r0_10_a1_2;
     } else {
         s8 *var_r1_a2;
         
-        __repair_phase_var_r0_10_a1 = -0x21 & (((Rec_sub_08013600_arg0 *) arg0)->m28);
+        var_r0_10_a1_2 = -0x21 & (((Rec_sub_08013600_arg0 *) arg0)->m28);
         var_r1_a2 = arg0 + 0x28;
-        *var_r1_a2 = __repair_phase_var_r0_10_a1;
+        *var_r1_a2 = var_r0_10_a1_2;
     }
-    if (((u32) sub_0800397C(sub_08003964(), 0xFF) <= 0x7EU) || ((u32) (((Rec_sub_08013600_arg0 *) arg0)->m5C) > (u32) (temp_r5_5 + 0xD000))) {
+    if (((u32) randModulo(randNext(), 0xFF) <= 0x7EU) || ((u32) (((Rec_sub_08013600_arg0 *) arg0)->m5C) > (u32) (temp_r5_5 + 0xD000))) {
         var_r0_11 = sub_08014298(arg0, sub_08012D80);
     } else {
         var_r0_11 = sub_08014354(arg0, sub_08012D80);

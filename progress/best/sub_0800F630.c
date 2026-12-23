@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 u16 *sub_0800950C(s32, u32, u32, u32);              /* extern */
 M2C_UNK sub_0800F53C();                             /* extern */
-M2C_UNK sub_08010FFC(void *);                       /* extern */
+M2C_UNK objSpawnInRange(void *);                       /* extern */
 M2C_UNK sub_080116EC(void *, u16, u16);             /* extern */
 s32 sub_0801BDEC(s32, s32);                         /* extern */
 M2C_UNK sub_0801BE48(s32, s32, u8);                 /* extern */
@@ -70,7 +70,7 @@ typedef struct {
     s32 m80;
 } Rec_sub_0800F630_var_r0;
 
-extern s32 D_03000000;
+extern u8 D_03000000;
 extern u8 D_03003C88;
 
 struct FixedRec_030053A8 { u16 m0; u16 m2; u16 m4; u16 m6; };
@@ -80,7 +80,6 @@ extern u8 D_03005374[];
 
 void sub_0800F630(void *arg0_in_in) {
     u8 __repair_narrow_0;
-    u8 *__base_D_03005374;
     u8 *__base_D_03005371;
     u8 *__base_D_03005370;
   void * arg0_in;
@@ -158,24 +157,25 @@ void sub_0800F630(void *arg0_in_in) {
     __base_D_03005371 = D_03005371;
     __repair_narrow_0 = (u8) *(s32 *)(__base_D_03005371 + (s32) (D_03003C88 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
     (((Rec_sub_0800F630_arg0 *) arg0)->m2C) = __repair_narrow_0;
-    __base_D_03005374 = D_03005374;
-    (((Rec_sub_0800F630_arg0 *) arg0)->m2B) = (u8) *(s32 *)(__base_D_03005374 + (s32) (D_03003C88 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
+    __base_D_03005371 = D_03005374;
+    (((Rec_sub_0800F630_arg0 *) arg0)->m2B) = (u8) *(s32 *)(__base_D_03005371 + (s32) (D_03003C88 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
     ((struct { u8 lo_:4; u8 f_:1; u8 hi_:3; } *) &(((Rec_sub_0800F630_arg0 *) arg0)->m0))->f_ = 0;
     ((struct { u8 lo_:1; u8 f_:1; u8 hi_:6; } *) &(((Rec_sub_0800F630_arg0 *) arg0)->m29))->f_ = 1;
     if ((((Rec_sub_0800F630_arg0 *) arg0)->m84) == NULL) {
-        sub_08010FFC(arg0);
+        objSpawnInRange(arg0);
         return;
     }
-    __base_D_03005370 = D_03005370;
-    sub_0801BE48(0x03004B20, (((Rec_sub_0800F630_arg0 *) arg0)->m18), *(s32 *)(__base_D_03005370 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
+    sub_0801BE48(0x03004B20, (((Rec_sub_0800F630_arg0 *) arg0)->m18), *(s32 *)(D_03005370 + ((0x7F & (((Rec_sub_0800F630_arg0 *) arg0)->m5)) * 0xC)));
     __repair_temp_r5_1 = (((struct FixedRec_030053A8 *)0x030053A8)->m0);
     temp_r6 = (((struct FixedRec_030053A8 *)0x030053A8)->m2);
     if ((u32) __repair_temp_r5_1 < (u32) temp_r6) {
-        var_r8 = sub_0800397C(sub_08003964(), temp_r6 - __repair_temp_r5_1) + __repair_temp_r5_1;
+        int temp2;
+        temp2 = temp_r6 - __repair_temp_r5_1;
+        var_r8 = randModulo(randNext(), temp2) + __repair_temp_r5_1;
     } else if ((u32) temp_r6 < (u32) __repair_temp_r5_1) {
         int temp;
         temp = __repair_temp_r5_1 - temp_r6;
-        var_r8 = sub_0800397C(sub_08003964(), temp) + temp_r6;
+        var_r8 = randModulo(randNext(), temp) + temp_r6;
     } else {
         var_r8 = __repair_temp_r5_1;
     }
@@ -183,11 +183,11 @@ void sub_0800F630(void *arg0_in_in) {
     temp_r6_2 = (((struct FixedRec_030053A8 *)0x030053A8)->m6);
     if ((u32) temp_r5 < (u32) temp_r6_2) {
         u16 var_r2;
-        var_r2 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5) + temp_r5;
+        var_r2 = randModulo(randNext(), temp_r6_2 - temp_r5) + temp_r5;
       sub_080116EC(arg0, var_r8, var_r2);
     } else if ((u32) temp_r6_2 < (u32) temp_r5) {
         u16 var_r2;
-        var_r2 = sub_0800397C(sub_08003964(), temp_r5 - temp_r6_2) + temp_r6_2;
+        var_r2 = randModulo(randNext(), temp_r5 - temp_r6_2) + temp_r6_2;
       sub_080116EC(arg0, var_r8, var_r2);
     } else {
         u16 var_r2;

@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 extern M2C_UNK sub_0801A8F4;
 extern M2C_UNK sub_0801A914;
 
 void sub_0801A8B8(void *arg0) {
     void *__repair_hdr_arg0 = arg0;
     if (8 & M2C_FIELD(M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        if (sub_0800397C(sub_08003964(), 3) != 0) {
+        if (randModulo(randNext(), 3) != 0) {
             M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0801A914;
             return;
         }

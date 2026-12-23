@@ -1,5 +1,5 @@
-extern u32 sub_08003964(void);
-extern u32 sub_0800397C(u32, u32);
+extern u32 randNext(void);
+extern u32 randModulo(u32, u32);
 extern void sub_080116FC(void);
 
 struct Range { u16 minX; u16 maxX; u16 minY; u16 maxY; };
@@ -19,7 +19,7 @@ struct Obj {
 
 static inline u32 RandN(u32 n)
 {
-    return sub_0800397C(sub_08003964(), n);
+    return randModulo(randNext(), n);
 }
 
 static inline u32 RandRange(u32 a, u32 b)

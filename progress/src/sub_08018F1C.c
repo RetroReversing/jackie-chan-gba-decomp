@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08018DA8();                             /* extern */
+M2C_UNK seqTickCounter();                             /* extern */
 M2C_UNK sub_0801F228();                             /* extern */
 
 void sub_08018F1C(void) {
     if (*(s32 *)0x03002C50 != 0) {
         sub_0801F228();
-        sub_08018DA8();
+        seqTickCounter();
     }
 }

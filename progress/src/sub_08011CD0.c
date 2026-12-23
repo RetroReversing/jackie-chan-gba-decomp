@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_080165A0();                                 /* extern */
+s32 tickObjStateTimer();                                 /* extern */
 extern M2C_UNK sub_080123A0;
 
 void sub_08011CD0(void *arg0) {
@@ -25,7 +25,7 @@ void sub_08011CD0(void *arg0) {
     void *temp_r1;
     void *temp_r1_2;
 
-    if (sub_080165A0() != 0) {
+    if (tickObjStateTimer() != 0) {
         temp_r1 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
         lit0_ = 0xC;
         M2C_FIELD(temp_r1, s8 *, 8) = lit0_;

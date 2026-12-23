@@ -81,7 +81,7 @@ s32 sub_08003FAC(void) {
     temp_r1_4 = M2C_FIELD(temp_r7, M2C_UNK **, 0x18);
     M2C_FIELD(temp_r1_4, u8 *, 0xC) = (u8) (0x20 | M2C_FIELD(temp_r1_4, u8 *, 0xC));
     *(s8 *)0x03004B60 = 0;
-    temp_r6 = sub_08004550(0xC, 0x78, 0x32);
+    do { temp_r6 = sub_08004550(0xC, 0x78, 0x32);
     *(s8 *)0x03004B60 = 1;
     temp_r7 = sub_08004550(0xC, 0x78, 0x50);
     var_r8 = -1;
@@ -113,7 +113,7 @@ s32 sub_08003FAC(void) {
     sub_080043F0(temp_r6); } while (0); } while (0);
     sub_080043F0(temp_r7);
     do { var_r8 = 0; } while (0);
-    var_r3_2 = (u16 **)0x03004B78;
+    var_r3_2 = (u16 **)0x03004B78; } while (0);
     for (;;) {
         var_r0_3 = *var_r3_2;
         if (var_r0_3 != NULL) {

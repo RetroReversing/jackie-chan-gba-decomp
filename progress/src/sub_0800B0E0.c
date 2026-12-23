@@ -19,7 +19,7 @@ struct Obj {
     u8 padE4[0x14];
     s32 fF8;
 };
-void sub_0800AFC4(Obj *);
+void playerBackFlipLoop(Obj *);
 extern u8 D_03005024[];
 extern u16 D_08022654;
 extern s32 D_03000C18;
@@ -44,7 +44,7 @@ void sub_0800B0E0(Obj *obj) {
     SetState(obj, 0x11);
     obj->fF8++;
     obj->b2B = p[1];
-    obj->f20 = sub_0800AFC4;
+    obj->f20 = playerBackFlipLoop;
     obj->f68 = D_08022654;
     {
         u8 *q = (u8 *)obj + 0x28;

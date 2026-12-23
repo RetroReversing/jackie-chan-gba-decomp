@@ -27,7 +27,6 @@ s32 sub_08000E44(void *arg0) {
     u8 temp_r2_2;
     u8 temp_r3_2;
     u8 temp_r5;
-u8 __repair_result_temp_r5;
     u8 var_r4;
     u8 var_r4_2;
     u8 var_r4_3;
@@ -35,7 +34,7 @@ u8 __repair_result_temp_r5;
     void *temp;
     void *temp3;
 
-    { temp_r5 = M2C_FIELD(arg0, u8 *, 1) + M2C_FIELD(arg0, u8 *, 2); }
+    { do { temp_r5 = M2C_FIELD(arg0, u8 *, 1) + M2C_FIELD(arg0, u8 *, 2); } while (0); }
     var_r4 = 0;
     temp_r2 = temp_r5 - 1;
     if (temp_r2 > 0) {
@@ -50,25 +49,24 @@ if ((s32) var_r4 < temp_r2) goto __repair_rows;
     }
     temp_r1 = temp_r5 - 1;
     
-    temp3 = arg0 + 3;
-    *(u8 *)(sp0 + temp_r1) = *(u8 *)(temp3 + temp_r1);
+    *(u8 *)(sp0 + temp_r1) = *(u8 *)((temp3 = arg0 + 3) + temp_r1);
     temp_r2_2 = M2C_FIELD(arg0, u8 *, 2);
-    __repair_result_temp_r5 = M2C_FIELD(arg0, u8 *, 0);
-    temp_r7 = (1 << (temp_r2_2 * __repair_result_temp_r5)) - 1;
+    temp_r5 = M2C_FIELD(arg0, u8 *, 0);
+    temp_r7 = (1 << (temp_r2_2 * temp_r5)) - 1;
     var_r5 = 0;
     var_r4_2 = 0;
     temp_r2_2 = M2C_FIELD(arg0, u8 *, 1);
-    if ((u32) temp_r2_2 > 0U) {
+    do { if ((u32) temp_r2_2 > 0U) {
         do {
             var_r5 = (*(sp0 + var_r4_2) + (var_r5 * 0x1111)) & temp_r7;
             var_r4_2 += 1;
         } while ((u32) var_r4_2 < (u32) temp_r2_2);
-    }
+    } } while (0);
     var_r1 = 0;
     temp_r2_2 = temp_r2_2 - 1;
     if (temp_r2_2 != 0xFF) {
         do {
-            var_r1 = (var_r1 << __repair_result_temp_r5) | *(M2C_FIELD(arg0, u8 *, 1) + temp_r2_2 + &sp);
+            var_r1 = (var_r1 << temp_r5) | *(M2C_FIELD(arg0, u8 *, 1) + temp_r2_2 + &sp);
             temp_r2_2 -= 1;
         } while (temp_r2_2 != 0xFF);
     }

@@ -44,9 +44,9 @@ void sub_080170F0(void *arg0) {
         var_r1 = *var_r1 + D_03000000;
     }
     temp_r1 = M2C_FIELD(arg0, M2C_UNK **, 0x18);
-    M2C_FIELD(temp_r1, s8 *, 8) = 4;
-    M2C_FIELD(temp_r1, s8 *, 9) = 0;
     M2C_FIELD(temp_r1, s8 *, 0xB) = 0;
+    M2C_FIELD(temp_r1, s8 *, 9) = 0;
+    M2C_FIELD(temp_r1, s8 *, 8) = 4;
     M2C_FIELD(temp_r1, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1, u8 *, 0xC));
     sub_080182B4(var_r1, arg0);
     temp_r1_2 = M2C_FIELD(var_r1, M2C_UNK **, 0x18);

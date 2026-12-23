@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-u32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+u32 randModulo(s32, s32);                         /* extern */
 s32 sub_08009834(void *, s32, s32);                 /* extern */
 s32 sub_08009ADC(void *);                           /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
@@ -131,14 +131,14 @@ void sub_080129CC(void *arg0) {
         }
         goto block_28;
     }
-    if (sub_0800397C(sub_08003964(), 0xFF) < (u32) (0xFA >> D_03003C88)) {
-        temp_r1_3 = sub_0800397C(sub_08003964(), 0xFF);
+    if (randModulo(randNext(), 0xFF) < (u32) (0xFA >> D_03003C88)) {
+        temp_r1_3 = randModulo(randNext(), 0xFF);
         if (temp_r5 == 0) {
             if (((((Rec_sub_080129CC_var_r7 *) var_r7)->mE0) != 0) && ((s32) temp_r1_3 < (s32) D_08022BE8[D_03003C88])) {
                 var_r0_2 = &sub_08014B08;
                 goto block_28;
             }
-        } else if (((s32) temp_r1_3 <= 9) && (sub_0800397C(sub_08003964(), 0xFF) <= 9U)) {
+        } else if (((s32) temp_r1_3 <= 9) && (randModulo(randNext(), 0xFF) <= 9U)) {
             temp_r2_3 = D_030053C0[((Rec_sub_080129CC_arg0 *) arg0)->m5][0];
             temp_r2_3 += 0xD;
             temp_r1_4 = (((Rec_sub_080129CC_arg0 *) arg0)->m18);

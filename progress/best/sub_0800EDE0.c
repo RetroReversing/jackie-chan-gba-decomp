@@ -32,7 +32,7 @@ struct FixedRec_03004AE0 { u8 pad0[0x2]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u8 
 static inline int repair_nonzero(int value) { return value != 0; }
 void sub_0800EDE0(void) {
     u16 size;
-    u16 __repair_narrow_0;
+    
     s32 temp;
     s32 var_r4;
     u16 temp_r1_2;
@@ -41,10 +41,10 @@ void sub_0800EDE0(void) {
     do { sub_08001088(0x1A, 1, 4, 1, 0, (((struct FixedRec_03004AE0 *)0x03004AE0)->m2C)); } while (0);
     sub_0801BBBA(0x03004B20);
     sub_08008964(*(u8 *)0x03003E80, 0x08022B74);
-    do {
+    {
 s32 temp2;
 sub_0801BE90(0x03004B20, 0);
-sub_0801CCBC(0x03004AE0);
+do { sub_0801CCBC(0x03004AE0); } while (0);
     size = 0x1F;
     temp2 = ((struct FixedRec_03004AE0 *)0x03004AE0)->m2C;
     temp = (void *)0x03004AE0;
@@ -75,14 +75,14 @@ sub_0801CCBC(0x03004AE0);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = size;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = size;
-    __repair_narrow_0 = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = __repair_narrow_0;
+    size = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = size;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = ((u16) (0xFFFF | (((struct FixedRec_03004AE0 *)0x03004AE0)->mE)));
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
     sub_0801CCD6();
     sub_08008B78();
     sub_08004594();
-} while (0);
+}
     do {
 sub_0801BE90(0x03004B20, 0);
 } while (0);

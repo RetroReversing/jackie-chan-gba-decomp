@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 extern M2C_UNK sub_08013410;
 
 void sub_08014B08(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 4) = (s8) (sub_0800397C(sub_08003964(), 5) + 4);
+    M2C_FIELD(arg0, s8 *, 4) = (s8) (randModulo(randNext(), 5) + 4);
     M2C_FIELD(arg0, u8 *, 0x29) = (u8) (4 | M2C_FIELD(arg0, u8 *, 0x29));
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08013410;
 }

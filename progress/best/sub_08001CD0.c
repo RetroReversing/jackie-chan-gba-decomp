@@ -58,45 +58,62 @@ s32 sub_08001CD0(s32 arg0) {
     upd1 &= 0xFFC7;
     *(volatile u16 *)0x04000004 = upd1;
     var_r1 = 0;
-    for (;;) {
+    for (;;)
+    {
         var_r0_2 = 0;
-        if (var_r4 == 0) {
+        if (var_r4 == 0)
+        {
             var_r0_2 = 1;
         }
         var_r4 = var_r0_2;
         var_r1 += 1;
-if (!(var_r1 <= 0x1387FU)) {
-if (3 != 0) {
-        do {
+if (!(var_r1 <= 0x1387FU))
+{
+if (3 != 0)
+{
+        do
+        {
             var_r7 = (M2C_UNK *)0x03003C90;
             var_r6 = 0;
             var_r4_2 = 0x15C;
             var_r5 = 0;
-            if (arg0 != 0) {
+            if (arg0 != 0)
+            {
                 *(s32 *)0x03003DE8 = 0xABCD1234;
-            } else {
+            }
+            else
+            {
                 *(s32 *)0x03003DE8 = 0;
             }
 loop_19:
-            if (var_r5 == 0) {
-                if (var_r4_2 == 0) {
-                    if (var_r5 != 0) {
+            if (var_r5 == 0)
+            {
+                if (var_r4_2 == 0)
+                {
+                    if (var_r5 != 0)
+                    {
                         goto block_22;
                     }
                     var_r0_3 = 0;
-                } else {
-                    if (arg0 != 0) {
+                }
+                else
+                {
+                    if (arg0 != 0)
+                    {
                         do { sub_080214BC(sp0, 0, 8);
                         sub_0802145C(sp0, var_r7, var_r4_2 > 8U ? 8 : var_r4_2);
                         temp_r5 = sub_0801E57C(var_r6, sp0);
                         var_r5 = temp_r5; } while (0);
                         var_r5 += sub_0801E660(var_r6, sp0);
-                    } else {
+                    }
+                    else
+                    {
                         temp_r5_2 = sub_0801E4C4(var_r6, sp0);
                         var_r5 = temp_r5_2;
                         var_r5 += sub_0801E660(var_r6, sp0);
                         var_r2_2 = var_r4_2;
-                        if (var_r4_2 > 8U) {
+                        if (var_r4_2 > 8U)
+                        {
                             var_r2_2 = 8;
                         }
                         sub_0802145C(var_r7, sp0, var_r2_2);
@@ -104,29 +121,31 @@ loop_19:
                     var_r6 += 1;
                     (s8 *)var_r7 += 8;
                     var_r0_4 = var_r4_2;
-                    if (var_r4_2 > 8U) {
+                    if (var_r4_2 > 8U)
+                    {
                         var_r0_4 = 8;
                     }
                     var_r4_2 -= var_r0_4;
                     goto loop_19;
                 }
-            } else {
+            }
+            else
+            {
 block_22:
                 var_r0_3 = var_r9 - 1;
             }
             var_r9 = var_r0_3;
         } while (var_r0_3 != 0);
     }
-    var_r2_3 = 1;
-    if (*(s32 *)0x03003DE8 == 0xABCD1234) {
-        var_r2_3 = var_r5;
-    }
-    if ((arg0 == 0) && (var_r2_3 != 0)) {
+    var_r2_3 = (*(s32 *)0x03003DE8 == 0xABCD1234) ? var_r5 : 1;
+    if ((arg0 == 0) && (var_r2_3 != 0))
+    {
         sub_08001ED8();
     }
     *(volatile u16 *)0x04000004 = (u16) (sp8 | *(volatile u16 *)0x04000004);
     var_r0 = 0;
-    if (var_r2_3 == 0) {
+    if (var_r2_3 == 0)
+    {
         var_r0 = -1;
     }
 break;

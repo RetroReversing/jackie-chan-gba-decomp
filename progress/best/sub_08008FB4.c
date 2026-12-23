@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_080044F4();                             /* extern */
-M2C_UNK sub_0801B518(s32);                          /* extern */
+M2C_UNK screenRunUntilBPressed(s32);                          /* extern */
 
 struct __rows_arg0_8 { char pad[0x98]; struct { s16 m0; char p2[0x6]; } e[1]; };
 void sub_08008FB4(void *arg0) {
@@ -48,7 +48,7 @@ u32 __repair_phase_temp;
         M2C_FIELD(arg0, s8 *, 0x2F) = 4;
         return;
     }
-    sub_0801B518(0x08022988);
+    screenRunUntilBPressed(0x08022988);
 loop_3:
     goto loop_3;
 }

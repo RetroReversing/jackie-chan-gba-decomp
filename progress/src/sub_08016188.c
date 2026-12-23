@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 M2C_UNK sub_08016444(void *, void (*)(void *));     /* extern */
 M2C_UNK sub_080164BC(void *);                       /* extern */
-extern M2C_UNK sub_08015DD4;
+extern M2C_UNK objUpdateWander;
 
 void sub_08016188(void *arg0) {
     s32 temp_r0;
@@ -33,12 +33,12 @@ void sub_08016188(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    if (sub_0800397C(sub_08003964(), 0xFF) <= 4) {
-        temp_r4 = sub_0800397C(sub_08003964(), 0xE0) + 0xD0;
-        temp_r0 = sub_0800397C(sub_08003964(), 0xAF) + 0x50;
+    if (randModulo(randNext(), 0xFF) <= 4) {
+        temp_r4 = randModulo(randNext(), 0xE0) + 0xD0;
+        temp_r0 = randModulo(randNext(), 0xAF) + 0x50;
         M2C_FIELD(arg0, s32 *, 0x44) = temp_r4;
         M2C_FIELD(arg0, s32 *, 0x48) = temp_r0;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08015DD4;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objUpdateWander;
         return;
     }
     sub_08016444(arg0, sub_08016188);

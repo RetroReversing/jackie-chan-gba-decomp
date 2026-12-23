@@ -37,12 +37,14 @@ s32 __repair_phase_temp_r0;
 
     do { temp_r3 = M2C_FIELD(arg0, s32 *, 0x10); } while (0);
     var_r2 = 0;
-    do { do { lit_3005128 = 0x3005128; } while (0); } while (0);
+    lit_3005128 = 0x3005128;
     temp_r1 = __repair_inline(*(u8 *)lit_3005128);
     if ((u32) temp_r1 > 0U) {
         lit_3005130 = 0x3005130;
         if ((((struct FixedRec_03005130 *)lit_3005130)->m4) != temp_r3) {
-            while (1) {
+            loop_goto_1:
+            if (1)
+            {
                 var_r2 += 1;
                 if ((u32) var_r2 < (u32) temp_r1) {
                     temp_r0 = (var_r2 * 8); temp = (void *)(temp_r0); temp = (void *)((char *)temp + (s32)((void *)lit_3005130));
@@ -50,9 +52,11 @@ s32 __repair_phase_temp_r0;
                         goto block_5;
                     }
                 } else {
-                    break;
+                    goto loop_goto_end_1;
                 }
+                goto loop_goto_1;
             }
+            loop_goto_end_1:;
         } else {
 block_5:
             if ((u32) var_r2 < (u32) *(u8 *)lit_3005128) {

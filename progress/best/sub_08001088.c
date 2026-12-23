@@ -108,15 +108,13 @@ loop_21:
             }
                 else {
                     var_r0_2 = 0;
-loop_19:
-                    if (var_r0_2 < (u32) M2C_FIELD(temp_r0_2, u16 *, 2)) {
+                    while (var_r0_2 < (u32) M2C_FIELD(temp_r0_2, u16 *, 2)) {
                         *var_r2 = *var_r3;
-                        var_r2 += 2;
-                        var_r3 += 2;
+                        (s8 *)var_r2 += 2;
+                        (s8 *)var_r3 += 2;
                         var_r0_2 = (u32) (u16) (var_r0_2 + 1);
-                        goto loop_19;
                     }
-                    var_r2 += (0x20 - var_r0_2) * 2;
+                    (s8 *)var_r2 += (0x20 - var_r0_2) * 2;
                     var_r0_2 = (u32) (u16) (var_r0_2 + 1);
                     goto loop_21;
                 }} else {

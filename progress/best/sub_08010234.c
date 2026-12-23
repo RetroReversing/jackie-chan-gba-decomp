@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-u32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+u32 randModulo(s32, s32);                         /* extern */
 extern M2C_UNK sub_08010388;
 
 typedef struct {
@@ -73,10 +73,10 @@ void sub_08010234(void *arg0) {
         var_r6 = *(s32 *)0x03000000; var_r7 = *var_r7 + var_r6;
     }
     var_r6 = 0;
-    (((Rec_sub_08010234_arg0 *) arg0)->m68) = (s32) (sub_0800397C(sub_08003964(), 0xFF) + 0x100);
-    (((Rec_sub_08010234_arg0 *) arg0)->m70) = sub_0800397C(sub_08003964(), 0xFF);
+    (((Rec_sub_08010234_arg0 *) arg0)->m68) = (s32) (randModulo(randNext(), 0xFF) + 0x100);
+    (((Rec_sub_08010234_arg0 *) arg0)->m70) = randModulo(randNext(), 0xFF);
     do { (((Rec_sub_08010234_arg0 *) arg0)->m4) = 0x78;
-    if (!((((Rec_sub_08010234_arg0 *) arg0)->m58) & 0x808) && (sub_0800397C(sub_08003964(), 0xFF) <= 0x7EU))
+    if (!((((Rec_sub_08010234_arg0 *) arg0)->m58) & 0x808) && (randModulo(randNext(), 0xFF) <= 0x7EU))
     {
         (((Rec_sub_08010234_arg0 *) arg0)->m28) = (u8) (0x20 | (((Rec_sub_08010234_arg0 *) arg0)->m28));
     }
@@ -88,7 +88,7 @@ void sub_08010234(void *arg0) {
     {
         var_r6 = 1;
     }
-    if (!((((Rec_sub_08010234_arg0 *) arg0)->m58) & 0x404) && (sub_0800397C(sub_08003964(arg0), 0xFF) <= 0x7EU))
+    if (!((((Rec_sub_08010234_arg0 *) arg0)->m58) & 0x404) && (randModulo(randNext(arg0), 0xFF) <= 0x7EU))
     {
         ((struct { u8 lo_:3; u8 f_:1; u8 hi_:4; } *) &(((Rec_sub_08010234_arg0 *) arg0)->m28))->f_ = 1;
     }
@@ -107,7 +107,7 @@ void sub_08010234(void *arg0) {
         (((Rec_sub_08010234_arg0 *) arg0)->m70) = 0U;
         return;
     }
-    (((Rec_sub_08010234_arg0 *) arg0)->m4) = (s8) (sub_0800397C(sub_08003964(), 0x1E) + 0xA);
+    (((Rec_sub_08010234_arg0 *) arg0)->m4) = (s8) (randModulo(randNext(), 0x1E) + 0xA);
     if ((((Rec_sub_08010234_arg0 *) arg0)->m84) != NULL)
     {
         var_r2 = (void *)3;

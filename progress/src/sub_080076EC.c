@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_080031E8(s32);                          /* extern */
-void *sub_080045C0(s32);                            /* extern */
+void *findObjById(s32);                            /* extern */
 
 void sub_080076EC(void *arg0) {
     void *temp_r0;
@@ -26,15 +26,15 @@ void sub_080076EC(void *arg0) {
 
     if (M2C_FIELD(arg0, s32 *, 0x428) == 8) {
         sub_080031E8(0x2B);
-        temp_r0 = sub_080045C0(0x72);
+        temp_r0 = findObjById(0x72);
         if (temp_r0 != NULL) {
             M2C_FIELD(temp_r0, u8 *, 0x2C) = (u8) (M2C_FIELD(temp_r0, u8 *, 0x2C) * 2);
         }
-        temp_r0_2 = sub_080045C0(0x71);
+        temp_r0_2 = findObjById(0x71);
         if (temp_r0_2 != NULL) {
             M2C_FIELD(temp_r0_2, u8 *, 0x2C) = (u8) (M2C_FIELD(temp_r0_2, u8 *, 0x2C) * 2);
         }
-        temp_r0_3 = sub_080045C0(0x70);
+        temp_r0_3 = findObjById(0x70);
         if (temp_r0_3 != NULL) {
             M2C_FIELD(temp_r0_3, u8 *, 0x2C) = (u8) (M2C_FIELD(temp_r0_3, u8 *, 0x2C) * 2);
         }

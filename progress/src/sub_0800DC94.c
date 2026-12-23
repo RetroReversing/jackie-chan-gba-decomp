@@ -1,4 +1,4 @@
-void sub_0801B518(const void *);
+void screenRunUntilBPressed(const void *);
 extern u8 D_08022B20[];
 void sub_0800D9E8(void);
 typedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 padA; u8 mB; u8 mC; } Anim;
@@ -23,7 +23,7 @@ void sub_0800DC94(Obj *o) {
         n = 0x38;
         break;
     default:
-        sub_0801B518(D_08022B20);
+        screenRunUntilBPressed(D_08022B20);
         for (;;) {
         }
     }

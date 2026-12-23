@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_080165A0(void *);                           /* extern */
+s32 tickObjStateTimer(void *);                           /* extern */
 extern M2C_UNK sub_08016860;
 
 void sub_0801687C(void *arg0) {
     void *__repair_hdr_arg0 = arg0;
     M2C_FIELD(__repair_hdr_arg0, s32 *, 0x4C) = 1;
     M2C_FIELD(__repair_hdr_arg0, s32 *, 0x50) = 0xA0;
-    if (sub_080165A0(arg0) != 0) {
+    if (tickObjStateTimer(arg0) != 0) {
         M2C_FIELD(__repair_hdr_arg0, s32 *, 0x80) = 0;
     }
     M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_08016860;

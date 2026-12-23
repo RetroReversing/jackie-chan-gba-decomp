@@ -39,7 +39,7 @@ s32 sub_0801A320(void) {
     s32 temp2;
     u16 temp3;
 
-    { { sp8 = 0; }
+    { { do { do { sp8 = 0; } while (0); } while (0); }
     lit_40000D4 = 0x40000D4;
     M2C_FIELD((void *)lit_40000D4, s32 **, 0) = &sp8;
 
@@ -79,10 +79,10 @@ do {
     (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = (u16) ((u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF));
     (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mE) | 0xFFFF);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
-    sub_0801CCD6(0x03004AE0);        dead_count_1++;
-        dead_count_2++;
+    sub_0801CCD6(0x03004AE0);        dead_count_2++;
         dead_count_3++;
         dead_count_4++;
+        dead_count_1++;
  }
     return 1;
 }

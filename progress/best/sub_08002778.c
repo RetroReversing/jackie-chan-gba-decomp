@@ -1,78 +1,29 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK sub_08003DA4();                             /* extern */
-u16 *sub_08004550(s32, s32, s32);                   /* extern */
-M2C_UNK sub_0801CF30(s32);                          /* extern */
-
-typedef struct {
-    char pad0[0x18];
-    void *m18;
-} Rec_sub_08002778_var_r0;
-typedef struct {
-    char pad0[0xC];
-    u8 mC;
-} Rec_sub_08002778_temp_r2;
-typedef struct {
-    char pad0[0x18];
-    void *m18;
-} Rec_sub_08002778_var_r5;
-typedef struct {
-    char pad0[0xC];
-    u8 mC;
-} Rec_sub_08002778_temp_r1;
-
-extern s32 D_03000000;
-extern s32 D_03000A98;
-extern s8 D_03000AA0;
-
-static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
-    u16 *entry;
-    u32 base;
-    entry = *slot;
-    do { base = *anchor; } while (0);
-    if (entry) entry = (u16 *)(*entry + base);
-    return entry;
-}
-
+typedef struct { u8 pad0[2]; u8 m2; u8 pad3[9]; u8 mC; } Sub;
+typedef struct { u8 pad0[0x18]; Sub *m18; } Obj;
+typedef struct { u8 lo:4; u8 b4:1; u8 b5:1; u8 hi:2; } Bits;
 extern u16 *D_03000A58;
-
+extern u32 D_03000000;
+extern void *D_03000A98;
+extern u8 D_03000AA0;
+u16 *sub_08004550(s32, s32, s32);
+void sub_08003DA4(void *);
+void sub_0801CF30(void *);
+static inline u16 *r1(u16 **s, u32 *a) { u32 base = *a; u16 *h = *s; if (h) { u32 o = *h; h = (u16 *)(o + base); } return h; }
+static inline u16 *r2(u16 **s, u32 *a) { u16 *h = *s; u32 base = *a; if (h) h = (u16 *)(*h + base); return h; }
 void sub_08002778(void) {
-    s32 held1_ = 0;
-    s32 held0_ = 0xFF;
-    u16 *var_r0;
-    u16 *var_r5;
-    void *temp_r1;
-    
+    Obj *obj;
+    Obj *first;
 
-    do { var_r0 = sub_08004550(0x12, 0, 8);
-    D_03000A58 = var_r0;
-    var_r0 = resolve_entry((u16 **)&var_r0, (u32 *)&D_03000000);
-    temp_r1 = (((Rec_sub_08002778_var_r0 *) var_r0)->m18);
-    (((Rec_sub_08002778_temp_r2 *) temp_r1)->mC) = (u8) (0x20 | (((Rec_sub_08002778_temp_r2 *) temp_r1)->mC));
-    M2C_FIELD((((Rec_sub_08002778_var_r0 *) var_r0)->m18), s8 *, 2) = held1_;
-    var_r5 = resolve_entry((u16 **)&(D_03000A58), (u32 *)&D_03000000);
-    do { do { do { if (D_03000A98 != 0) {
-        sub_08003DA4();
+    D_03000A58 = sub_08004550(0x12, 0, 8);
+    first = (Obj *)r1(&D_03000A58, &D_03000000);
+    ((Bits *)&first->m18->mC)->b5 = 1;
+    first->m18->m2 = 0;
+    obj = (Obj *)r2(&D_03000A58, &D_03000000);
+    { do { do { do { do { do { do { if (!(D_03000A98)) goto guard_skip; } while (0); } while (0); } while (0); } while (0); } while (0); {
+        sub_08003DA4(D_03000A98);
         sub_0801CF30(D_03000A98);
         D_03000A98 = 0;
-    }
-    temp_r1 = (((Rec_sub_08002778_var_r5 *) var_r5)->m18); } while (0);
-    (((Rec_sub_08002778_temp_r1 *) temp_r1)->mC) = (u8) (0x10 | (((Rec_sub_08002778_temp_r1 *) temp_r1)->mC)); } while (0); } while (0); } while (0);
-    (*(s8 *)((s8 *)&D_03000A98 + 0x8)) = held0_;
+    } guard_skip:; } while (0); }
+    obj->m18->mC |= 0x10;
+    { u8 v = 0xFF; D_03000AA0 = v; }
 }

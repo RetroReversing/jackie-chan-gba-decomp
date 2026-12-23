@@ -20,16 +20,16 @@ s32 *sub_0801CE9C(s32);                         /* extern */
 
 void sub_0801BD8C(void) {
     
-    s32 saved_reg_r4;
     s32 unksp0;
+    s32 saved_reg_r4;
     s32 *temp_r0_b1;
     s32 *temp_r1;
 
-    temp_r0_b1 = sub_0801CE9C(0x404);
+    do { temp_r0_b1 = sub_0801CE9C(0x404);
+    saved_reg_r4 = 0x40000B0;
     (*(s32 **)((s8 *)saved_reg_r4 + 0x24)) = temp_r0_b1;
     temp_r1 = (void *)(temp_r0_b1); temp_r1 = (void *)((char *)temp_r1 + (s32)(4));
-    *temp_r0_b1 = temp_r1;
-    saved_reg_r4 = 0x40000B0;
+    *temp_r0_b1 = temp_r1; } while (0);
     (*(s32 **)((s8 *)((void *)saved_reg_r4) + 0x24)) = &unksp0;
     (*(s32 **)((s8 *)((void *)saved_reg_r4) + 0x28)) = temp_r1;
     (*(s32 *)((s8 *)((void *)saved_reg_r4) + 0x2C)) = 0x85000100;

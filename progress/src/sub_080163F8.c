@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08015DD4;
+extern M2C_UNK objUpdateWander;
 
 void sub_080163F8(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x44) = arg1;
     M2C_FIELD(arg0, s32 *, 0x48) = arg2;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08015DD4;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objUpdateWander;
 }

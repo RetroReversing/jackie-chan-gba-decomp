@@ -48,12 +48,15 @@ typedef struct {
 
 extern u16 D_03000000;
 
-void sub_08013874(void *arg0) {
-    void *p;
+void sub_08013874(void *arg0_in) {
+  void * arg0;
+    void *arg0_2 = arg0;
     u16 *var_r3;
     void *temp_r1;
     u16 *temp;
     u16 *temp2;
+    void *p;
+  arg0 = arg0_in;
 
     temp2 = *(u16 **)0x03003E1C;
     temp = temp2;
@@ -62,12 +65,12 @@ void sub_08013874(void *arg0) {
         var_r3 = *(s8 *)var_r3 + D_03000000;
     }
     temp_r1 = (((Rec_sub_08013874_arg0 *) arg0)->m18);
-    (((Rec_sub_08013874_temp_r1 *) temp_r1)->m8) = (s8) (*(s32 *)(0x030053C0 + ((((Rec_sub_08013874_arg0 *) arg0)->m5) * 0xC)) + 7);
+    (((Rec_sub_08013874_temp_r1 *) temp_r1)->m8) = (s8) (*(s32 *)(0x030053C0 + ((((Rec_sub_08013874_arg0 *) arg0_2)->m5) * 0xC)) + 7);
     loop_goto_1:
     {
  (((Rec_sub_08013874_temp_r1 *) temp_r1)->m9) = 0;
-    (((Rec_sub_08013874_temp_r1 *) temp_r1)->mB) = 0;
-    (((Rec_sub_08013874_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08013874_temp_r1 *) temp_r1)->mC));
+    do { (((Rec_sub_08013874_temp_r1 *) temp_r1)->mB) = 0;
+    (((Rec_sub_08013874_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08013874_temp_r1 *) temp_r1)->mC)); } while (0);
     if ((u32) (((Rec_sub_08013874_arg0 *) arg0)->m5C) < (u32) (((Rec_sub_08013874_var_r3 *) var_r3)->m5C)) {
          s8 var_r0_a1;
          p = arg0; 

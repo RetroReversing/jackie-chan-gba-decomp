@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 s32 sub_08009834(void *, s32, s32);                 /* extern */
 M2C_UNK sub_080117D0(void *);                       /* extern */
 extern M2C_UNK sub_08010234;
@@ -104,7 +104,7 @@ typedef struct {
     u8 mC;
 } Rec_sub_0800F904_temp_r1_9;
 
-extern s32 D_03000000;
+extern u8 D_03000000;
 
 void sub_0800F904(void *arg0) {
     void *arg0_copy = arg0;
@@ -175,7 +175,11 @@ void sub_0800F904(void *arg0) {
     {
         if (var_r6 != 0)
         {
-            goto block_59;
+            {
+block_59:
+        (((Rec_sub_0800F904_arg0 *) arg0)->m20) = &sub_080110A8;
+        return;
+            }
         }
         var_r0_2 = &sub_080118E0;
         goto block_61;
@@ -188,7 +192,7 @@ void sub_0800F904(void *arg0) {
     else if ((2 & var_r2) && !((((Rec_sub_0800F904_arg0 *) arg0)->m58) & 0x1010))
     {
         (((Rec_sub_0800F904_arg0 *) arg0)->m70) = (s32) (((Rec_sub_0800F904_arg0 *) arg0)->m48);
-        (((Rec_sub_0800F904_arg0 *) arg0)->m28) = (u8) (-0x21 & (((Rec_sub_0800F904_arg0 *) arg0)->m28));
+        ((struct { u8 lo_:5; u8 f_:1; u8 hi_:2; } *) &(((Rec_sub_0800F904_arg0 *) arg0)->m28))->f_ = 0;
     }
     else
     {
@@ -214,13 +218,11 @@ void sub_0800F904(void *arg0) {
     }
     if (var_r6 != 0)
     {
-        if (sub_0800397C(sub_08003964(), 0xFF) != 0)
+        if (randModulo(randNext(arg0), 0xFF) != 0)
         {
             return;
         }
-block_59:
-        (((Rec_sub_0800F904_arg0 *) arg0)->m20) = &sub_080110A8;
-        return;
+goto block_59;
     }
     if (((((Rec_sub_0800F904_arg0 *) arg0)->m68) != 0) || ((((Rec_sub_0800F904_arg0 *) arg0)->m6C) != 0) || ((((Rec_sub_0800F904_arg0 *) arg0)->m70) != 0))
     {

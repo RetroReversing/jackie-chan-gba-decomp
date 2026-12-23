@@ -37,8 +37,7 @@ void *sub_0801CE9C(s32 arg0) {
     var_r3 = -1;
 for (;;)
 {
-    temp_r7 = M2C_FIELD(temp_r3, u8 *, 2);
-    if (!(opk0_ = -0x81, opk0_ &= temp_r7)) {
+    if (!(opk0_ = -0x81, opk0_ &= (temp_r7 = M2C_FIELD(temp_r3, u8 *, 2)))) {
         if (M2C_FIELD(temp_r3, u16 *, 0) == M2C_FIELD(__repair_hdr_D_0801CFD4, s32 *, 8)) {
             temp_r5 = M2C_FIELD(temp_r3, s32 *, 4);
             if ((temp_r5 >= temp_r2) && (temp_r5 >= var_r3)) {
@@ -59,20 +58,22 @@ break;
     if (var_r3 != -1) {
         if ((s32) (M2C_FIELD(var_r0, s32 *, 4) - 0x18) > temp_r2) {
             temp_r3 = var_r0 + temp_r2;
-            temp_r3_2 = temp_r3 + 0xC;
             M2C_FIELD(temp_r3, s16 *, 0xC) = (s16) M2C_FIELD(D_0801CFD8, s32 *, 8);
-            M2C_FIELD(temp_r3_2, s8 *, 2) = (s8) (opk0_ = 0x80, opk0_ &= M2C_FIELD(var_r0, u8 *, 2));
+            temp_r3 += 0xC;
+            M2C_FIELD(temp_r3, s8 *, 2) = (s8) (opk0_ = 0x80, opk0_ &= M2C_FIELD(var_r0, u8 *, 2));
             {
                 s32 span = M2C_FIELD(var_r0, s32 *, 4) - 0xC;
-                M2C_FIELD(temp_r3_2, s32 *, 4) = (s32) (span - temp_r2);
+                M2C_FIELD(temp_r3, s32 *, 4) = (s32) (span - temp_r2);
             }
-            M2C_FIELD(temp_r3_2, M2C_UNK **, 8) = var_r0;
+            M2C_FIELD(temp_r3, M2C_UNK **, 8) = var_r0;
             M2C_FIELD(var_r0, u8 *, 2) = 1U;
             M2C_FIELD(var_r0, s32 *, 4) = temp_r2;
             return var_r0 + 0xC;
         }
-        M2C_FIELD(var_r0, u8 *, 2) = (u8) (opk0_ = 1, opk0_ |= M2C_FIELD(var_r0, u8 *, 2));
-        return var_r0 + 0xC;
+        goto repair_exit;
     }
     return NULL;
+repair_exit:
+    M2C_FIELD(var_r0, u8 *, 2) = (u8) (opk0_ = 1, opk0_ |= M2C_FIELD(var_r0, u8 *, 2));
+        return var_r0 + 0xC;
 }

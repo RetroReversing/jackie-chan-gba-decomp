@@ -41,13 +41,15 @@ void sub_08017F1C(void *arg0, void *arg1) {
     {
         u32 __repair_shifted_0 = temp_r3 << 0x1D;
         u32 __repair_shifted_1 = temp_r3 << 0x1C;
-        __repair_shifted_1 >>= 0x1F;
+        u32 temp2;
         key = M2C_FIELD(arg0, u8 *, 0x28);
         __repair_shifted_0 >>= 0x1F;
-        temp = ((__repair_shifted_1) << 7) | (((-2 & key) | (__repair_shifted_0)) & 0x7F);
+        temp2 = (-2 & key) | (__repair_shifted_0);
+        __repair_shifted_1 >>= 0x1F;
+        temp = ((__repair_shifted_1) << 7) | (temp2 & 0x7F);
     }
-    temp_copy = (u8) M2C_FIELD(arg1, u8 *, 8);
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) temp;
+    temp_copy = (u8) M2C_FIELD(arg1, u8 *, 8);
     M2C_FIELD(arg0, u8 *, 0x2C) = temp_copy;
     if ((temp_r3 << 0x1F) != 0) {
         sub_080183EC(arg0);

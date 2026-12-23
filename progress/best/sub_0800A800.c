@@ -104,7 +104,7 @@ typedef struct {
 } Rec_sub_0800A800_temp_r2_3;
 
 void sub_0800A800(void *arg0_in) {
-    s32 lit0_;
+    u8 __repair_narrow_0;
   u32 lit_3004FD4;
   void * arg0;
     u8 *sp0;
@@ -124,7 +124,6 @@ void sub_0800A800(void *arg0_in) {
     
     u16 var_r0;
     u16 var_r0_5;
-    u32 temp_r0_2;
     u32 temp_r0_3;
     u32 temp_r1_3;
     u32 var_r0_4;
@@ -196,23 +195,25 @@ void sub_0800A800(void *arg0_in) {
         }
         if (!(var_r0_2 & (((Rec_sub_0800A800_arg0 *) arg0)->m58))) {
             temp_r0 = *(u16 *)0x08022666;
-            temp_r2 = *(u16 *)0x08022662;
-            temp_r4 = (((Rec_sub_0800A800_arg0 *) arg0)->m28);
+            do { temp_r2 = *(u16 *)0x08022662; } while (0);
+            { void *m = arg0;
+            temp_r4 = (((Rec_sub_0800A800_arg0 *) m)->m28);
             temp_r1_3 = (u32) (temp_r4 << 0x1C) >> 0x1F;
             if (temp_r1_3 == (1 & (((Rec_sub_0800A800_temp_r1_2 *) temp_r1_2)->mC))) {
                 u32 var_r0_3_a1;
-                var_r0_3_a1 = (((Rec_sub_0800A800_arg0 *) arg0)->m68) + temp_r2;
-                (((Rec_sub_0800A800_arg0 *) arg0)->m68) = var_r0_3_a1;
+                do { do { var_r0_3_a1 = (((Rec_sub_0800A800_arg0 *) m)->m68) + temp_r2; } while (0); } while (0);
+                (((Rec_sub_0800A800_arg0 *) m)->m68) = var_r0_3_a1;
             } else {
-                u32 var_r0_3_a2;
-                temp_r0_2 = (((Rec_sub_0800A800_arg0 *) arg0)->m68);
-                if (temp_r0_2 > (u32) temp_r2) {
-                    var_r0_3_a2 = temp_r0_2 - temp_r2;
+                var_r0_4 = (((Rec_sub_0800A800_arg0 *) m)->m68);
+                if (var_r0_4 > (u32) temp_r2) {
+                    temp_r1 = var_r0_4 - temp_r2;
                 } else {
-                    (((Rec_sub_0800A800_arg0 *) arg0)->m28) = (u8) ((-9 & temp_r4) | (((temp_r1_3 ^ 1) & 1) * 8));
-                    var_r0_3_a2 = temp_r2 - (((Rec_sub_0800A800_arg0 *) arg0)->m68);
+                    __repair_narrow_0 = (u8) ((-9 & temp_r4) | (((temp_r1_3 ^ 1) & 1) * 8));
+                    (((Rec_sub_0800A800_arg0 *) m)->m28) = __repair_narrow_0;
+                    temp_r1 = temp_r2 - (((Rec_sub_0800A800_arg0 *) m)->m68);
                 }
-                (((Rec_sub_0800A800_arg0 *) arg0)->m68) = var_r0_3_a2;
+                (((Rec_sub_0800A800_arg0 *) m)->m68) = temp_r1;
+            }
             }
             if ((u32) (((Rec_sub_0800A800_arg0 *) arg0)->m68) > (u32) temp_r0) {
                 (((Rec_sub_0800A800_arg0 *) arg0)->m68) = (u32) temp_r0;
@@ -226,7 +227,7 @@ void sub_0800A800(void *arg0_in) {
         if ((s32) (temp_r3 << 0x1A) < 0) {
             if ((u32) (((Rec_sub_0800A800_arg0 *) arg0)->m70) <= (u32) temp_r1_4_arm) {
                 (((Rec_sub_0800A800_arg0 *) arg0)->m28) = (u8) (-0x21 & temp_r3);
-                var_r0_4 = temp_r1_4_arm - (((Rec_sub_0800A800_arg0 *) arg0)->m70);
+                temp_r1 = (((Rec_sub_0800A800_arg0 *) arg0)->m70); var_r0_4 = temp_r1_4_arm - temp_r1;
                 goto block_50;
             }
             goto block_48;
@@ -235,8 +236,8 @@ void sub_0800A800(void *arg0_in) {
         goto block_50;
     }
     if ((0x40 & *(u16 *)lit_3004FD4) && !((((Rec_sub_0800A800_arg0 *) arg0)->m58) & 8)) {
-        temp_r1_4 = *(u16 *)0x08022664;
         temp_r2_2 = *(s32 *)0x08022668;
+        temp_r1_4 = *(u16 *)0x08022664;
         temp_r3_2 = (((Rec_sub_0800A800_arg0 *) arg0)->m28);
         if ((s32) (temp_r3_2 << 0x1A) < 0) {
             temp_r0_3 = (((Rec_sub_0800A800_arg0 *) arg0)->m70) + temp_r1_4;
@@ -269,8 +270,8 @@ block_50:
         }
         sub_08018F94(0x2D);
         temp_r0_4 = (((Rec_sub_0800A800_arg0 *) arg0)->m18);
-        lit0_ = 0xD;
-        (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->m8) = lit0_;
+        temp_r3 = 0xD;
+        (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->m8) = temp_r3;
         (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->m9) = 0;
         (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->mB) = 0;
         (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->mC) = (u8) (0xF7 & (((Rec_sub_0800A800_temp_r0_4 *) temp_r0_4)->mC));

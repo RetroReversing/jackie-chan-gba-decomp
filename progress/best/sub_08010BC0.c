@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 extern M2C_UNK sub_080116FC;
 
 typedef struct {
@@ -92,10 +92,10 @@ char *__repair_addr;
     if (temp_r0 == 0) {
         temp_r5 = M2C_FIELD((void *)0x030053A8, u16 *, 0);
         temp_r6 = M2C_FIELD((void *)0x030053A8, u16 *, 2);
-        if ((u32) temp_r5 < (u32) temp_r6) {
-            var_r7 = sub_0800397C(sub_08003964(), temp_r6 - temp_r5) + temp_r5;
+        do { if ((u32) temp_r5 < (u32) temp_r6) {
+            var_r7 = randModulo(randNext(), temp_r6 - temp_r5) + temp_r5;
         } else if ((u32) temp_r6 < (u32) temp_r5) {
-            var_r7 = sub_0800397C(sub_08003964(), temp_r5 - temp_r6) + temp_r6;
+            var_r7 = randModulo(randNext(), temp_r5 - temp_r6) + temp_r6;
         } else {
             var_r7 = temp_r5;
         }
@@ -105,18 +105,18 @@ __repair_addr = (char *)((void *)0x030053A8);
         temp = M2C_FIELD((void *)0x030053A8, u16 *, 6);
         temp_r6_2 = temp;
         if ((u32) temp_r5_2 < (u32) temp_r6_2) {
-            var_r0 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5_2) + temp_r5_2;
+            var_r0 = randModulo(randNext(), temp_r6_2 - temp_r5_2) + temp_r5_2;
             do { (((Rec_sub_08010BC0_arg0 *) arg0)->m44) = (s32) (var_r7); } while (0);
         } else if ((u32) temp_r6_2 < (u32) temp_r5_2) {
             temp2 = temp_r5_2 - temp_r6_2;
-            var_r0 = sub_0800397C(sub_08003964(arg0), temp2) + temp_r6_2;
+            var_r0 = randModulo(randNext(arg0), temp2) + temp_r6_2;
             do { (((Rec_sub_08010BC0_arg0 *) arg0)->m44) = (s32) (var_r7); } while (0);
         } else {
             var_r0 = temp_r5_2;
             do { (((Rec_sub_08010BC0_arg0 *) arg0)->m44) = (s32) (var_r7); } while (0);
         }
         (((Rec_sub_08010BC0_arg0 *) arg0)->m48) = (s32) (var_r0);
-        (((Rec_sub_08010BC0_arg0 *) arg0)->m20) = &sub_080116FC;
+        (((Rec_sub_08010BC0_arg0 *) arg0)->m20) = &sub_080116FC; } while (0);
         return;
     }
     (((Rec_sub_08010BC0_arg0 *) arg0)->m44) = (s32) (temp_r0 - 1);

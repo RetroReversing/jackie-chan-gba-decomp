@@ -1,4 +1,4 @@
-extern void sub_0800C680(void);
+extern void initTaskChain(void);
 
 void sub_0800CF84(void *arg0) {
     u8 t;
@@ -21,5 +21,5 @@ void sub_0800CF84(void *arg0) {
         w = 8 | u;
     }
     ((u8 *)arg0)[0x28] = w;
-    *(void **)((u8 *)arg0 + 0x20) = sub_0800C680;
+    *(void **)((u8 *)arg0 + 0x20) = initTaskChain;
 }

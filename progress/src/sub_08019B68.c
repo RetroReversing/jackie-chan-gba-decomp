@@ -9,7 +9,7 @@ struct Obj {
     u16 timer;
 };
 extern u8 D_03003C80;
-extern void sub_080018EC(void);
+extern void sceneSelectTable(void);
 extern void sub_08018F64(s8 kind, s32 cb);
 
 void sub_08019B68(struct Obj *obj) {
@@ -25,6 +25,6 @@ void sub_08019B68(struct Obj *obj) {
         obj->flags |= 4;
  obj->unk20 = 0;
  obj->flags |= 8;
-        sub_08018F64(7, (s32)sub_080018EC);
+        sub_08018F64(7, (s32)sceneSelectTable);
     }
 }

@@ -111,6 +111,7 @@ s32 sub_08003998(void *arg0) {
         goto block_10;
     }
     if (opk0_ = 0x80, opk0_ &= temp_r1) {
+        int temp;
         temp_r1_7 = *(u8 *)0x03000B38;
         if (temp_r1_7 == 2) {
             temp_r1_2 = 0;
@@ -118,7 +119,8 @@ s32 sub_08003998(void *arg0) {
             temp_r1_2 = temp_r1_7 + 1;
         }
         block_10:
-        temp_r1_4 = (((*(u8 *)0x03000B38 * 4) + *(u8 *)0x03000B38) * 4) + 0x03004B70;
+        temp = (((*(u8 *)0x03000B38 * 4) + *(u8 *)0x03000B38) * 4) + 0x03004B70;
+        temp_r1_4 = temp;
         var_r0_3 = (((Rec_sub_08003998_temp_r1_4 *) temp_r1_4)->m8);
         if (var_r0_3 != NULL) {
             var_r0_3 = *var_r0_3 + *(s32 *)0x03000000;
@@ -129,14 +131,14 @@ s32 sub_08003998(void *arg0) {
         (((Rec_sub_08003998_temp_r1_5 *) temp_r1_5)->mB) = 0;
         (((Rec_sub_08003998_temp_r1_5 *) temp_r1_5)->mC) = (u8) (0xF7 & (((Rec_sub_08003998_temp_r1_5 *) temp_r1_5)->mC));
         *(u8 *)0x03000B38 = temp_r1_2;
-        do { do { temp_r1_6 = (((temp_r1_2 * 4) + *(u8 *)0x03000B38) * 4) + 0x03004B70; } while (0); } while (0);
+        do { do { do { do { do { temp_r1_6 = (((temp_r1_2 * 4) + *(u8 *)0x03000B38) * 4) + 0x03004B70; } while (0); } while (0); } while (0); } while (0); } while (0);
         var_r0_3 = (((Rec_sub_08003998_temp_r1_6 *) temp_r1_6)->m8);
         if (var_r0_3 != NULL) {
-            { var_r0_3 = *var_r0_3 + *(s32 *)0x03000000; }
+            { temp_r1_5 = (void *) *(s32 *)0x03000000; var_r0_3 = *var_r0_3 + (u32) temp_r1_5; }
         }
         do { temp_r0 = (((Rec_sub_08003998_var_r0_4 *) var_r0_3)->m18); } while (0);
-        (((Rec_sub_08003998_temp_r0 *) temp_r0)->m8) = (u8) (((Rec_sub_08003998_temp_r1_6 *) temp_r1_6)->m5);
         (((Rec_sub_08003998_temp_r0 *) temp_r0)->m9) = 0;
+        (((Rec_sub_08003998_temp_r0 *) temp_r0)->m8) = (u8) (((Rec_sub_08003998_temp_r1_6 *) temp_r1_6)->m5);
         (((Rec_sub_08003998_temp_r0 *) temp_r0)->mB) = 0;
         (((Rec_sub_08003998_temp_r0 *) temp_r0)->mC) = (u8) (0xF7 & (((Rec_sub_08003998_temp_r0 *) temp_r0)->mC));
         sub_08018F94(0x32);

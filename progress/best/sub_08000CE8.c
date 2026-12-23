@@ -41,7 +41,7 @@ char *__repair_addr;
     u8 var_r7_3;
     u8 var_r8;
     void *temp_r4_3;
-    void *temp_r5;
+    
     u32 temp;
     void *temp2;
 
@@ -49,15 +49,16 @@ char *__repair_addr;
     var_r8 = 0;
     var_r7 = 0;
     for (;;) {
+        { long long phantom_wide = arg1; }
         temp = (u32) M2C_FIELD(arg0, u8 *, 1);
         if (var_r7 >= temp) {
             break;
         }
-        temp_r5 = arg1 + var_r8;
+        temp_r4_3 = arg1 + var_r8;
                 sp0 = var_r2;
-                temp_r4 = sub_08001048(M2C_FIELD(temp_r5, u8 *, 0));
+                temp_r4 = sub_08001048(M2C_FIELD(temp_r4_3, u8 *, 0));
                 temp2 = arg0 + (var_r7 + 3);
-                *(u8 *)temp2 = (s8) ((s32) (u16) (((u32) (((u32) (sub_08001048(M2C_FIELD(temp_r5, u8 *, 1)) << 0x18) >> 8) | (temp_r4 << 0x18)) >> 0x10) << var_r2) >> (0x10 - M2C_FIELD(arg0, u8 *, 0)));
+                *(u8 *)temp2 = (s8) ((s32) (u16) (((u32) (((u32) (sub_08001048(M2C_FIELD(temp_r4_3, u8 *, 1)) << 0x18) >> 8) | (temp_r4 << 0x18)) >> 0x10) << var_r2) >> (0x10 - M2C_FIELD(arg0, u8 *, 0)));
                 var_r2 = (u32) (u8) (M2C_FIELD(arg0, u8 *, 0) + var_r2);
                 if (var_r2 > 7U) {
         var_r2 = (u32) (u8) (var_r2 - 8);
@@ -76,12 +77,11 @@ char *__repair_addr;
     }
     temp_r2 = M2C_FIELD(arg0, u8 *, 2);
     temp_r4_2 = (1 << (M2C_FIELD(arg0, u8 *, 0) * temp_r2)) - 1;
-    var_r3 = 0;
-    var_r7_3 = 0;
+    var_r3 = var_r7_3 = 0;
     temp_r0 = M2C_FIELD(arg0, u8 *, 1);
     if ((u32) temp_r0 > 0U) {
         loop_1: { do {
-__repair_addr = (char *)(arg0 + 3 + var_r7_3);
+__repair_addr = (char *)(3 + var_r7_3 + (s32) arg0);
 
             var_r3 = (*(s32 *)(__repair_addr) + (var_r3 * 0x1111)) & temp_r4_2;
             var_r7_3 += 1;

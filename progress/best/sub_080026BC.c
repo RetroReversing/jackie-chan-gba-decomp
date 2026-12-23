@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08003CA4(s32, s32);                     /* extern */
+M2C_UNK updateEntryFlags(s32, s32);                     /* extern */
 s32 sub_0801CE9C(s32);                              /* extern */
 extern M2C_UNK sub_080032A0;
 
@@ -107,7 +107,7 @@ void sub_080026BC(void) {
                 (((Rec_sub_080026BC_var_r4 *) var_r4)->m3) = 0xC2;
                 (((Rec_sub_080026BC_var_r4 *) var_r4)->m4) = lit1_;
                 D_03000A98 = sub_0801CE9C(0x100);
-                sub_08003CA4(D_03000A98, 2);
+                updateEntryFlags(D_03000A98, 2);
                 (((Rec_sub_080026BC_var_r4 *) var_r4)->m0) = (u8) (-2 & (((Rec_sub_080026BC_var_r4 *) var_r4)->m0));
                 temp_r0_3 = (((Rec_sub_080026BC_var_r4 *) var_r4)->m18);
                 (((Rec_sub_080026BC_temp_r0_3 *) temp_r0_3)->mC) = (u8) (0xEF & (((Rec_sub_080026BC_temp_r0_3 *) temp_r0_3)->mC));

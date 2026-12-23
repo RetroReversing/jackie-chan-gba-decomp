@@ -32,17 +32,18 @@ void sub_08000F04(void *arg0, s32 arg1) {
     u8 var_r2;
     u8 var_r4;
     u8 var_r6;
-    u8 var_r7;
+    
     void *temp_r3;
     int temp;
     int temp2;
-    temp_r5 = (((*(u8 *)((s8 *)arg0 + 1)) + (*(u8 *)((s8 *)arg0 + 2))));
+    key = (((*(u8 *)((s8 *)arg0 + 1)) + (*(u8 *)((s8 *)arg0 + 2))));
     /*__repair_loop_weight*/do { var_r4 = 0; } while (0);
-    temp_r2 = temp_r5 - 1;
-    temp_r3 = arg0 + 3; temp_r1 = temp_r5 - 1;
+    temp_r2 = key - 1;
+    temp_r3 = arg0 + 3; temp_r1 = key - 1;
  if (temp_r2 > 0) {
         do {
-            temp_r1 = *(u8 *)(temp_r3 + temp_r2); temp_r5_2 = *(u8 *)(temp_r3 + var_r4); *(u8 *)(sp0 + var_r4) = temp_r1 ^ temp_r5_2;
+             temp_r5_2 = *(u8 *)(temp_r3 + var_r4); temp_r1 = *(u8 *)(temp_r3 + temp_r2);
+            *(u8 *)(sp0 + var_r4) = temp_r1 ^ temp_r5_2;
             do { var_r4 += 1; } while (0);
         } while ((s32) var_r4 < (temp_r1 = temp_r2));
     }
@@ -57,12 +58,11 @@ void sub_08000F04(void *arg0, s32 arg1) {
             *temp_r1_2 = (*temp_r1_2 - var_r2) & key;
             do { var_r2 += 0x11; } while (0);
             do { var_r4 += 1; } while (0);
-        } while ((u32) var_r4 < (u32) temp_r0);
+        } while ((u32) var_r4 < (u32) ((*(u8 *)((s8 *)arg0 + 1))));
     }
-    do { var_r6 = 0; } while (0);
-    var_r5 = 0;
+    var_r5 = var_r6 = 0;
     do { var_r4 = 0; } while (0);
-    do { var_r7 = 0; } while (0);
+    do { key = 0; } while (0);
     if ((temp_r0 << 0x18) != 0) {
         do {
             var_r6 += (*(u8 *)((s8 *)arg0 + 0));
@@ -70,13 +70,13 @@ void sub_08000F04(void *arg0, s32 arg1) {
             temp_r0_2 = temp_r5_2 << 0x10;
             var_r5 = temp_r5_2;
             if ((u32) var_r6 > 7U) {
-                *(s32 *)(arg1 + var_r7) = sub_08001048(temp_r0_2 >> 0x18);
+                *(s32 *)(arg1 + key) = sub_08001048(temp_r0_2 >> 0x18);
                 var_r5 <<= 8;
                 do { var_r6 -= 8; } while (0);
-                do { var_r7 += 1; } while (0);
+                do { key += 1; } while (0);
             }
             do { var_r4 += 1; } while (0);
         } while ((u32) var_r4 < (u32) (*(u8 *)((s8 *)arg0 + 1)));
     }
-    *(s32 *)(arg1 + var_r7) = sub_08001048(var_r5 >> 8);
+    *(s32 *)(arg1 + key) = sub_08001048(var_r5 >> 8);
 }

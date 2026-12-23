@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-u32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+u32 randModulo(s32, s32);                         /* extern */
 M2C_UNK sub_0800950C(s32, u32, u32, u32);           /* extern */
 
 typedef struct {
@@ -72,7 +72,7 @@ for (;;)
 break;
 }
     } else {
-        if (sub_0800397C(sub_08003964(), 0xFF) < (u32) *(s32 *)(D_08022BEB + *(u8 *)0x03003C88)) {
+        if (randModulo(randNext(), 0xFF) < (u32) *(s32 *)(D_08022BEB + *(u8 *)0x03003C88)) {
             sub_0800950C(0x2A, (u32) ((((Rec_sub_08014474_arg0 *) arg0_in)->m5C) << 8) >> 0x10, (u32) ((((Rec_sub_08014474_arg0 *) arg0_in)->m60) << 8) >> 0x10, (u32) ((((Rec_sub_08014474_arg0 *) arg0_in)->m64) << 8) >> 0x10);
         }
         (((Rec_sub_08014474_arg0 *) arg0)->m20) = 0;

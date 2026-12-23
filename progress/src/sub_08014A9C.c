@@ -1,6 +1,6 @@
 extern s32 sub_08009ADC();
 extern s32 sub_08009834(void *, s32, s32);
-extern void sub_080096F0(void *);
+extern void objPickTarget(void *);
 extern void sub_08009924(void *);
 extern void sub_08014010(void *);
 typedef struct {
@@ -12,7 +12,7 @@ typedef struct {
 void sub_08014A9C(R *arg0) {
     R *b = arg0;
     if ((sub_08009ADC() != 0) && (sub_08009834(arg0, 0x2D, 3) == 0)) {
-        sub_080096F0(arg0);
+        objPickTarget(arg0);
     } else {
         sub_08009924(b);
     }

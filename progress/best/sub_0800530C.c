@@ -25,9 +25,8 @@ extern M2C_UNK sub_0800C524;
 
 extern s32 D_03000000;
 
-void sub_0800530C(void *arg0_in, s32 arg1, u8 arg2) {
-  void * arg0;
-    void *__repair_hdr_arg0 = arg0_in;
+void sub_0800530C(void *arg0, s32 arg1, u8 arg2) {
+    void *__repair_hdr_arg0 = arg0;
     u16 *temp_r1;
     u16 *temp_r3;
     u16 *var_r2;
@@ -35,9 +34,8 @@ void sub_0800530C(void *arg0_in, s32 arg1, u8 arg2) {
     u8 temp_r0;
     void *temp_r0_2;
     u16 *temp;
-  arg0 = arg0_in;
+  temp = M2C_FIELD(arg0, u16 **, 0x84);
 
-    temp = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
     temp_r3 = temp;
     if (temp_r3 != NULL) {
         var_r5 = temp_r3;
@@ -49,12 +47,12 @@ void sub_0800530C(void *arg0_in, s32 arg1, u8 arg2) {
         var_r5 = NULL;
         sub_08004AC8(arg0, arg2);
     }
-    M2C_FIELD(__repair_hdr_arg0, s32 *, 0x7C) = arg1;
-    temp_r0 = M2C_FIELD(__repair_hdr_arg0, u8 *, 0x2C);
+    M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
+    temp_r0 = M2C_FIELD(arg0, u8 *, 0x2C);
     if ((temp_r0 == 0) || (temp_r0 == 0x21) || (temp_r0 == 0x42)) {
-        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C524;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800C524;
     } else {
-        temp_r1 = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
+        temp_r1 = M2C_FIELD(arg0, u16 **, 0x84);
         if (temp_r1 != NULL) {
             var_r2 = temp_r1;
             if (var_r2 != NULL) {
@@ -68,11 +66,11 @@ void sub_0800530C(void *arg0_in, s32 arg1, u8 arg2) {
             M2C_FIELD(temp_r0_2, u8 *, 0xC) = (u8) (0x10 | M2C_FIELD(temp_r0_2, u8 *, 0xC));
             sub_080055D4(var_r2);
         }
-        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C218;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800C218;
         if ((var_r5 != NULL) && (M2C_FIELD(var_r5, u8 *, 1) != 4)) {
             sub_0800522C(arg0, 0, 0);
         }
     }
-    M2C_FIELD(__repair_hdr_arg0, s32 *, 0xFC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
     sub_08002960();
 }

@@ -13,7 +13,7 @@ typedef struct {
 } Obj;
 extern u8 D_03000000[];
 struct S3E30 { u8 pad[0xC]; Info *table[1]; };
-extern struct S3E30 D_03003E30;
+extern struct S3E30 gSpriteTable;
 
 void sub_08009924(Obj *arg0) {
     u32 p;
@@ -33,7 +33,7 @@ void sub_08009924(Obj *arg0) {
         if (p & 0x10000) p = 0;
         p += base;
     }
-    h = D_03003E30.table[arg0->m18->m23]->m16 << 8;
+    h = gSpriteTable.table[arg0->m18->m23]->m16 << 8;
     x = ((((Obj *)p)->m5C & 0xFFFFFF00) * 2) - (arg0->m5C & 0xFFFFFF00);
     y = ((((Obj *)p)->m64 & 0xFFFFFF00) * 2) - (arg0->m64 & 0xFFFFFF00);
     if (x < h + 0x2000) {

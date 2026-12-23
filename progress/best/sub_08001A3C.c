@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080018EC();                             /* extern */
+M2C_UNK sceneSelectTable();                             /* extern */
 M2C_UNK sub_08004258(s32);                          /* extern */
 s32 sub_08009F78(u8, s32);                          /* extern */
 M2C_UNK sub_0800A1C8(s32, s32);                     /* extern */
@@ -82,7 +82,7 @@ void sub_08001A3C(u8 arg0) {
     sub_0800A1C8(D_03003E08, 0x03003E30);
     sub_0802145C((M2C_UNK *)0x03004FE0, 0x0802268C, 0x5C);
     sub_08018F38(4);
-    sub_080018EC();
+    sceneSelectTable();
     sub_08018CF0();
     if (D_03004FCC != 0) {
         var_r1 = *(u16 **)0x03003E1C;

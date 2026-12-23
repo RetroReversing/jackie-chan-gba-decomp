@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 s32 sub_08009834(void *, s32, s32);                 /* extern */
 M2C_UNK sub_08009A64(void *);                       /* extern */
 M2C_UNK sub_08015F64(void *, s32, s32);             /* extern */
 M2C_UNK sub_080164BC(void *);                       /* extern */
-extern M2C_UNK sub_08015DD4;
+extern M2C_UNK objUpdateWander;
 extern M2C_UNK sub_08016484;
 
 void sub_080160E8(void *arg0) {
@@ -40,10 +40,10 @@ void sub_080160E8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     sub_08009A64(arg0);
-    temp_r0 = sub_0800397C(sub_08003964(), 0xFF);
+    temp_r0 = randModulo(randNext(), 0xFF);
     if (temp_r0 <= 0) {
-        temp_r4 = sub_0800397C(sub_08003964(), 0xE0) + 0xD0;
-        sub_08015F64(arg0, temp_r4, sub_0800397C(sub_08003964(), 0xAF) + 0x50);
+        temp_r4 = randModulo(randNext(), 0xE0) + 0xD0;
+        sub_08015F64(arg0, temp_r4, randModulo(randNext(), 0xAF) + 0x50);
         return;
     }
     if (temp_r0 <= 0x63) {
@@ -51,11 +51,11 @@ void sub_080160E8(void *arg0) {
         goto block_8;
     }
     if (sub_08009834(arg0, 0x2D, 3) != 0) {
-        temp_r4_2 = sub_0800397C(sub_08003964(), 0xE0) + 0xD0;
-        temp_r0_2 = sub_0800397C(sub_08003964(), 0xAF) + 0x50;
+        temp_r4_2 = randModulo(randNext(), 0xE0) + 0xD0;
+        temp_r0_2 = randModulo(randNext(), 0xAF) + 0x50;
         M2C_FIELD(arg0, s32 *, 0x44) = temp_r4_2;
         M2C_FIELD(arg0, s32 *, 0x48) = temp_r0_2;
-        var_r0 = &sub_08015DD4;
+        var_r0 = &objUpdateWander;
 block_8:
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = var_r0;
     }

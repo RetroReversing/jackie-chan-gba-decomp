@@ -20,12 +20,16 @@ M2C_UNK sub_08004F10(u16 *, u16 *, void *, s32, s32); /* extern */
 
 extern s32 D_03004BC0[];
 typedef struct { unsigned char pad_0[1]; unsigned char field_1; unsigned char pad_2[18]; int field_14; unsigned char pad_18[20]; signed char field_2C; } __repair_record_temp_r2;
+extern s32 D_03000000;
+extern u16 *D_03003E1C;
+extern u16 D_03004BB0;
+extern u16 *D_030050D4;
+
 void sub_0801812C(void) {
     s32 lit0_;
     s32 temp_r0;
     s32 temp_r3;
     u16 *var_r2;
-    u16 *var_r5;
     u32 var_r4;
     
     u8 *temp_r1;
@@ -33,23 +37,23 @@ void sub_0801812C(void) {
     u16 *temp;
     u32 *temp2;
 
-    temp = *(u16 **)0x03003E1C;
+    temp = D_03003E1C;
     
     if ((temp) != NULL) {
-        temp_r0 = *(s32 *)0x03000000; var_r5 = *var_r5 + temp_r0;
+        temp_r0 = D_03000000; temp = *temp + temp_r0;
     }
-    var_r4 = 0;
-    while (var_r4 < (u32) *(u16 *)0x03004BB0) {
+    /*__repair_loop_weight*/do {do {do { var_r4 = 0; } while (0);} while (0);} while (0);
+    while (var_r4 < (u32) D_03004BB0) {
         temp_r2 = D_03004BC0[var_r4];
         if ((((__repair_record_temp_r2*)temp_r2)->field_1 == 1) && (((__repair_record_temp_r2*)temp_r2)->field_14 != 0x11)) {
             ((__repair_record_temp_r2*)temp_r2)->field_2C = 0;
-            sub_08004F10(var_r5, var_r5, temp_r2, 0xFF, 0);
+            sub_08004F10(temp, temp, temp_r2, 0xFF, 0);
         }
         var_r4 = (u32) (u16) (var_r4 + 1);
     }
-    var_r2 = *(u16 **)0x030050D4;
+    var_r2 = D_030050D4;
     if (var_r2 != NULL) {
-        temp_r0 = *(s32 *)0x03000000; var_r2 = *var_r2 + temp_r0;
+        temp_r0 = D_03000000; var_r2 = *var_r2 + temp_r0;
     }
     var_r4 = 0;
     if ((u32) *M2C_FIELD(var_r2, u32 **, 0x3C) > 0U) {
@@ -57,7 +61,7 @@ void sub_0801812C(void) {
             (void)&temp_r3;
             temp_r3 = var_r4 * 4;
             temp2 = M2C_FIELD(var_r2, u32 **, 0x3C) + temp_r3;
-            temp_r0 = *(temp2 + 4);
+            temp_r0 = *(((s8 *)temp2 + 4));
             if (temp_r0 != 0) {
                 temp_r1 = *(u8 *)0x0802273C;
                 temp_r1 += (temp_r0 + 0x14);

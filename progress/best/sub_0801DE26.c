@@ -41,7 +41,7 @@ char *__repair_addr;
         temp_r2 = *(temp_r3 + ((temp_r0 * 2) + 8)) + temp_r3;
         temp_r0_2 = M2C_FIELD(saved_reg_r5, u8 *, 0);
         if ((s32) (temp_r0_2 - *temp_r2) < 0) {
-            temp_r2_2 = *(temp_r2 + ((temp_r0_2 * 2) + 2)) + temp_r3;
+            do { do { temp_r2_2 = *(temp_r2 + ((temp_r0_2 * 2) + 2)) + temp_r3; } while (0); } while (0);
             var_r2 = temp_r2_2 + 1;
             var_r7 = *temp_r2_2; if (var_r7 != 0) {
                 loop_0: {

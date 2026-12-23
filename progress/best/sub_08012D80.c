@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
 s32 sub_080149D8(void *);                       /* extern */
 s32 sub_08014B34(void *, s32 *);            /* extern */
-extern s32 sub_080132B8;
+extern s32 objPickIdleAction;
 extern s32 sub_08014AE0;
 
 typedef struct {
@@ -145,8 +145,7 @@ void sub_08012D80(void *arg0_in) {
                 (((Rec_sub_08012D80_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08012D80_temp_r1 *) temp_r1)->mC));
             }
         }
-        temp_r2_2 = (((Rec_sub_08012D80_arg0 *) arg0)->m18);
-        temp_r3_2 = (*(u16 *)((s8 *)(D_03003E3C[((Rec_sub_08012D80_temp_r2_2 *) temp_r2_2)->m23]) + 0x16));
+        temp_r3_2 = (*(u16 *)((s8 *)(D_03003E3C[((Rec_sub_08012D80_temp_r2_2 *) (temp_r2_2 = (((Rec_sub_08012D80_arg0 *) arg0)->m18)))->m23]) + 0x16));
         temp_r3_2 <<= 8;
         
         if (((((((Rec_sub_08012D80_arg0 *) arg0)->m5C)) > (u32) (temp_r3_2 + 0xD000)) && ((s32) ((((Rec_sub_08012D80_arg0 *) arg0)->m28) << 0x1C) >= 0))) {
@@ -203,7 +202,7 @@ block_29:
     (((Rec_sub_08012D80_arg0 *) arg0)->m68) = 0U;
     (((Rec_sub_08012D80_arg0 *) arg0)->m6C) = 0;
     (((Rec_sub_08012D80_arg0 *) arg0)->m70) = 0U;
-    sub_08014B34(arg0, &sub_080132B8);
+    sub_08014B34(arg0, &objPickIdleAction);
     return;
 repair_exit:
     if (!(opk1_ = 1, opk1_ &= (((Rec_sub_08012D80_arg0 *) arg0)->m58))) {

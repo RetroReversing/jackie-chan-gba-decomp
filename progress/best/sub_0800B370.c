@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_080055D4(u16 *);                        /* extern */
 M2C_UNK sub_0800D504(void *, s32);                  /* extern */
-extern M2C_UNK sub_0800C680;
+extern M2C_UNK initTaskChain;
 extern M2C_UNK sub_0800C728;
 extern M2C_UNK sub_0800C77C;
 extern M2C_UNK sub_0800C7CC;
-extern M2C_UNK sub_0800D004;
+extern M2C_UNK initTaskChainAlt;
 extern M2C_UNK sub_0800D0AC;
 extern M2C_UNK sub_0800D100;
 extern M2C_UNK sub_0800D150;
@@ -46,7 +46,7 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
     u16 *shared_result;
     
     u16 *var_r2;
-    u16 temp_r1_5;
+    s32 temp_r1_5;
     u16 temp_r3_2;
     u16 var_r0_2;
     u16 var_r0_4;
@@ -90,6 +90,7 @@ s32 sub_0800B370(void *arg0, s32 arg2) {
             } else if (M2C_FIELD(var_r2, u8 *, 1) != 4) {
 
             } else {
+                { long long phantom_wide = arg2; }
                 goto block_80;
             }
             goto block_81;
@@ -166,9 +167,9 @@ block_58:
                     M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C728;
                 } else {
                     temp_r1_5 = D_03004FD0;
-                    if (2 & temp_r1_5) {
+                    if (2 & ((u16) temp_r1_5)) {
                         var_r7 = -1;
-                        var_r5 = &sub_0800D004;
+                        var_r5 = &initTaskChainAlt;
 block_11:
                         shared_result = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
                         if (shared_result != NULL) {
@@ -178,9 +179,9 @@ block_11:
                         goto block_77;
                         goto block_78;
                     }
-                    if (1 & temp_r1_5) {
+                    if (1 & ((u16) temp_r1_5)) {
                         var_r7 = -1;
-                        var_r5 = &sub_0800C680;
+                        var_r5 = &initTaskChain;
                         shared_result = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
                         if (shared_result != NULL) {
 var_r2 = shared_result;

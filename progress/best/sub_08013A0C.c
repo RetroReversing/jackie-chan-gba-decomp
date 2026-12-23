@@ -16,14 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 s32 sub_08014B34(void *, M2C_UNK *);                /* extern */
 extern M2C_UNK sub_080129CC;
 
 extern u8 D_030053B0[];
 
 void sub_08013A0C(void *arg0) {
+    u16 carry;
     s32 opk0_;
 int __repair_constant = 8;
 
@@ -35,8 +36,8 @@ char *__repair_addr;
     u16 temp_r5_2;
     u16 temp_r6;
     s32 temp_r6_2;
-    u16 var_r0_5;
-    u16 var_r8;
+    s32 var_r0_5;
+    s32 var_r8;
     u8 temp_r1;
     u8 temp_r1_2;
     void *var_r0;
@@ -66,12 +67,12 @@ char *__repair_addr;
         var_r8 = temp_r6;
         if ((u32) temp_r5 < (u32) temp_r6)
         {
-        var_r8 = sub_0800397C(sub_08003964(), temp_r6 - temp_r5) + temp_r5;
+        var_r8 = randModulo(randNext(), temp_r6 - temp_r5) + temp_r5;
     }
     }
     else
     {
-        var_r8 = sub_0800397C(sub_08003964(), temp_r5 - temp_r6) + temp_r6;
+        var_r8 = randModulo(randNext(arg0), temp_r5 - temp_r6) + temp_r6;
     } } while (0);
     temp_r1 = M2C_FIELD(arg0, u8 *, 5);
     var_r0_3 = 0;
@@ -87,14 +88,18 @@ __repair_addr = (char *)((var_r0_3 + 0x030053B0));
     {
         var_r0_4 = __repair_constant;
     }
-    temp_r5_2 = M2C_FIELD((var_r0_4 + 0x030053B0), u16 *, 6);
+    carry = (var_r0_4 + 0x030053B0);
+    carry = M2C_FIELD(carry, u16 *, 6);
+    temp_r5_2 = carry;
     if ((u32) temp_r6_2 < (u32) temp_r5_2)
     {
-        var_r0_5 = sub_0800397C(sub_08003964(), temp_r5_2 - temp_r6_2) + temp_r6_2;
+        int temp3;
+        temp3 = temp_r5_2 - temp_r6_2;
+        var_r0_5 = randModulo(randNext(arg0), temp3) + temp_r6_2;
     }
     else if ((u32) temp_r5_2 < (u32) temp_r6_2)
     {
-        var_r0_5 = sub_0800397C(sub_08003964(arg0), temp_r6_2 - temp_r5_2) + temp_r5_2;
+        var_r0_5 = randModulo(randNext(arg0), temp_r6_2 - temp_r5_2) + temp_r5_2;
     }
     else
     {

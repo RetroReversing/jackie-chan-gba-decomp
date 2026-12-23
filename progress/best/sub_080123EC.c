@@ -71,12 +71,11 @@ void sub_080123EC(void) {
     s16 loopConst = 1;
     { M2C_FIELD((void *)lit_30053C0, s8 *, 0x1F) = 0xC;
     M2C_FIELD((void *)lit_30053C0, s8 *, 0x20) = 0x11;
-    temp = (void *)(((void *)lit_30053C0 + 0x20)); temp = (void *)((char *)temp + (s32)(1));
     M2C_FIELD(((void *)lit_30053C0 + 0x20), s8 *, loopConst) = 0x16;
-    M2C_FIELD(temp, s8 *, loopConst) = 6;
-    temp_r0_4 = (temp + 1) + 2;
-    M2C_FIELD((temp + 1), s8 *, 2) = 0x2D;
-    temp_r0_5 = temp_r0_4 + 1; }
+    M2C_FIELD(((void *)((char *)((void *)(((void *)lit_30053C0 + 0x20))) + (s32)(1))), s8 *, loopConst) = 6;
+    temp_r0_4 = (((void *)((char *)((void *)(((void *)lit_30053C0 + 0x20))) + (s32)(1))) + 1) + 2;
+    temp_r0_5 = temp_r0_4 + 1;
+    M2C_FIELD((((void *)((char *)((void *)(((void *)lit_30053C0 + 0x20))) + (s32)(1))) + 1), s8 *, 2) = 0x2D; }
     }
     
     k_2 = 2;

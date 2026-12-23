@@ -34,6 +34,7 @@ char *__repair_addr;
     u8 temp;
     s32 sum;
     s32 *temp2;
+    s32 temp3;
 
     temp = (((__repair_record_arg0*)arg0)->field_12);
     if (temp != 0) {
@@ -62,7 +63,8 @@ __repair_addr = (char *)(temp_r5 + (((((__repair_record_arg0*)arg0)->field_10)) 
                 temp_r3_2 = temp_r6 - *(s32 *)sum;
                 (((__repair_record_arg0*)arg0)->field_48) = temp_r3_2;
                 temp_r1_2 = (((__repair_record_arg0*)arg0)->field_10) * 0x1C;
-                temp2 = (s32 *)(temp_r0_2 + 0x14 + temp_r1_2);
+                temp3 = temp_r0_2 + 0x14;
+                temp2 = (s32 *)(temp3 + temp_r1_2);
                 if (temp_r3_2 < (s32) *temp2) {
 do {
                     sum = temp_r4_2 + temp_r1_2;

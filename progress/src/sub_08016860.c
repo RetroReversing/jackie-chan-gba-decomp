@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_080165A0();                                 /* extern */
+s32 tickObjStateTimer();                                 /* extern */
 
 void sub_08016860(void *arg0) {
-    if (sub_080165A0() != 0) {
+    if (tickObjStateTimer() != 0) {
         M2C_FIELD(arg0, s32 *, 0x80) = 0;
     }
 }

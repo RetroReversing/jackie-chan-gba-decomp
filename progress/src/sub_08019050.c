@@ -16,19 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800903C();                             /* extern */
-M2C_UNK sub_0800912C(void *);                       /* extern */
+M2C_UNK objApplyMotion();                             /* extern */
+M2C_UNK objSyncSprite(void *);                       /* extern */
 M2C_UNK sub_080183B8(void *);                       /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 
 s32 sub_08019050(void *arg0_in) {
   void * arg0;
   arg0 = arg0_in;
-    sub_0800903C();
+    objApplyMotion();
     sub_080183B8(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
         ((void (*)()) (M2C_FIELD(arg0, s32 *, 0x20)))(arg0);
     }
-    sub_0800912C(arg0);
+    objSyncSprite(arg0);
     return -1;
 }

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 sub_080181F4(void *, u16 *, s32, s32, s32, s32); /* extern */
-s32 sub_0801826C(void *, u16 *);                /* extern */
+u8 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
+s32 actorUpdateFacing(void *, u16 *);                /* extern */
 extern s32 sub_08017AA8;
 
 extern s32 D_03000000;
@@ -50,8 +50,8 @@ s8 *__repair_phase_var_r0_3_1;
     var_r5 = resolve_entry((u16 **)&temp2, (u32 *)&D_03000000);
     (*(s32 *)((s8 *)arg0 + 0x68)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x70)) = 0;
-    do { do { do { sub_0801826C(arg0, var_r5); } while (0); } while (0); } while (0);
-    do { do { do { temp_r2 = sub_080181F4(arg0, var_r5, 0xA, 4, 0x78, 0); } while (0); } while (0); } while (0);
+    do { do { do { actorUpdateFacing(arg0, var_r5); } while (0); } while (0); } while (0);
+    do { do { do { temp_r2 = actorCompareTarget(arg0, var_r5, 0xA, 4, 0x78, 0); } while (0); } while (0); } while (0);
     if (temp_r2 != 0) {
         if (1 & temp_r2) {
 s32 var_r1_a1;

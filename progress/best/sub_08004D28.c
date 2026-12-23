@@ -43,6 +43,7 @@ void sub_08004D28(void *arg0, void *arg1, s16 *arg2, s16 *arg3) {
     u8 var_r2;
     u8 var_r7;
   u8 key;
+  s32 temp_r0_4_copy;
 
     arg0_copy = arg0;
     arg1_copy = arg1;
@@ -52,12 +53,13 @@ void sub_08004D28(void *arg0, void *arg1, s16 *arg2, s16 *arg3) {
     sp14 = arg3_copy;
     var_r7 = 0;
     { void *__fence_arg0_copy; do { __fence_arg0_copy = arg0_copy; } while (0); temp_r3_2 = (*(u16 *)((s8 *)__fence_arg0_copy + 0)); }
-    temp_r0_4 = temp_r3_2;
-    if (((u32) temp_r0_4 >= ((*(u16 *)((s8 *)arg1_copy + 0)))) && ((s32) temp_r0_4 <= (s32) ((*(u16 *)((s8 *)arg1_copy + 4)) + ((*(u16 *)((s8 *)arg1_copy + 0)))))) {
+    temp_r0_4 = temp_r3_2;temp_r3_2=0;
+    do { temp_r0_4_copy = temp_r0_4;
+ if (((u32) temp_r0_4_copy >= ((*(u16 *)((s8 *)arg1_copy + 0)))) && ((s32) temp_r0_4_copy <= (s32) ((*(u16 *)((s8 *)arg1_copy + 4)) + ((*(u16 *)((s8 *)arg1_copy + 0)))))) {
         temp_r0_2 = (*(u16 *)((s8 *)arg1_copy + 2));
         if ((u32) (*(u16 *)((s8 *)arg0 + 2)) <= (u32) temp_r0_2) {
 do {
-            sp0[0] = temp_r0_4;
+            sp0[0] = temp_r0_4_copy;
             sp8[0] = temp_r0_2;
             var_r7 = 1;
 } while (0);
@@ -65,15 +67,15 @@ do {
         if ((s32) ((*(u16 *)((s8 *)arg0_copy + 6)) + (*(u16 *)((s8 *)arg0_copy + 2))) >= (s32) ((*(u16 *)((s8 *)arg1_copy + 6)) + (*(u16 *)((s8 *)arg1_copy + 2)))) {
             {
               __typeof__(((*(u16 *)((s8 *)arg1_copy + 2)) + (*(u16 *)((s8 *)arg1_copy + 6))) + 0) callArg = (*(u16 *)((s8 *)arg1_copy + 2)) + (*(u16 *)((s8 *)arg1_copy + 6));
-              (&sp0[0])[var_r7] = temp_r0_4;
+              (&sp0[0])[var_r7] = temp_r0_4_copy;
               (&sp8[0])[var_r7] = callArg;
             }
             var_r7 += 1;
         }
-    }
+    } } while (0);
     do { temp_r0_2 = (*(u16 *)((s8 *)arg0_copy + 0));
     temp_r3_2 = (*(u16 *)((s8 *)arg0_copy + 4)) + temp_r0_2;
-    temp_r1 = (*(u16 *)((s8 *)arg1_copy + 0));
+    { void *__fence_arg1_copy; do { __fence_arg1_copy = arg1_copy; } while (0); temp_r1 = (*(u16 *)((s8 *)__fence_arg1_copy + 0)); }
     temp_r2 = (*(u16 *)((s8 *)arg1_copy + 2)); } while (0);
     if (((u32) temp_r3_2 >= (u32) temp_r1) && ((s32) temp_r3_2 <= (s32) ((*(u16 *)((s8 *)arg1_copy + 4)) + (*(u16 *)((s8 *)arg1_copy + 0))))) {
         if ((u32) (*(u16 *)((s8 *)arg0_copy + 2)) <= (u32) temp_r2) {
@@ -82,8 +84,11 @@ do {
             var_r7 += 1;
         }
         if (((*(u16 *)((s8 *)arg0_copy + 6)) + (*(u16 *)((s8 *)arg0_copy + 2))) >= (s32) ((*(u16 *)((s8 *)arg1_copy + 6)) + (*(u16 *)((s8 *)arg1_copy + 2)))) {
-            (&sp0[0])[var_r7] = temp_r3_2;
-            (&sp8[0])[var_r7] = (*(u16 *)((s8 *)arg1_copy + 6)) + temp_r2;
+            {
+              __typeof__(((*(u16 *)((s8 *)arg1_copy + 6)) + temp_r2) + 0) callArg1 = (*(u16 *)((s8 *)arg1_copy + 6)) + temp_r2;
+              (&sp0[0])[var_r7] = temp_r3_2;
+              (&sp8[0])[var_r7] = callArg1;
+            }
             var_r7 += 1;
         }
     }
@@ -110,6 +115,7 @@ do {
         if ((s32) ((*(u16 *)((s8 *)arg0_copy + 4)) + (*(u16 *)((s8 *)arg0_copy + 0))) >= (s32) ((*(u16 *)((s8 *)arg1_copy + 4)) + (*(u16 *)((s8 *)arg1_copy + 0)))) {
             (&sp8[0])[var_r7] = temp_r3_2;
             *(s32 *)((var_r7 * 2) + sp) = (*(u16 *)((s8 *)arg1_copy + 4)) + temp_r1;
+arg1_copy = 0;
             var_r7 += 1;
         }
     }

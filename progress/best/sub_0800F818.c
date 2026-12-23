@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-u32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+u32 randModulo(s32, s32);                         /* extern */
 s32 sub_08009834(void *, s32, s32);                 /* extern */
 extern s32 sub_0800F904;
 extern s32 sub_08011924;
@@ -63,8 +63,8 @@ do {
             (*(u8 *)((s8 *)temp_r1_3 + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)temp_r1_3 + 0xC)));
         }
         if ((*(u16 **)((s8 *)arg0 + 0x84)) == NULL) {
-            if (sub_0800397C(sub_08003964(), 0xFF) <= 0x95U) {
-                if (((*(s32 *)((s8 *)var_r0 + 0x70)) != 0) && (sub_0800397C(sub_08003964(), 0xFF) < (u32) D_08022B89[D_03003C88]) && ((*(u16 **)((s8 *)arg0 + 0x84)) == NULL) && (sub_08009834(arg0, 0x2D, 3) == 0)) {
+            if (randModulo(randNext(), 0xFF) <= 0x95U) {
+                if (((*(s32 *)((s8 *)var_r0 + 0x70)) != 0) && (randModulo(randNext(), 0xFF) < (u32) D_08022B89[D_03003C88]) && ((*(u16 **)((s8 *)arg0 + 0x84)) == NULL) && (sub_08009834(arg0, 0x2D, 3) == 0)) {
                     var_r0_2 = sub_08011924;
                     goto block_17;
                 }

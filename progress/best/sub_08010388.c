@@ -21,6 +21,7 @@ extern M2C_UNK sub_080116FC;
 
 typedef struct { unsigned char pad[132]; void * value; } __repair_field_84;
 void sub_08010388(void *arg0) {
+    s32 opk0_;
     s32 held0_ = 0U;
     u8 __repair_narrow_0;
     void *p = arg0;
@@ -66,7 +67,7 @@ do {
         var_r0 = 0;
         goto block_15;
     }
-    if (0x1010 & temp_r1_2) {
+    if (opk0_ = 0x1010, opk0_ &= temp_r1_2) {
         var_r0 = (u32) (M2C_FIELD(m, u8 *, 0x28) << 0x1A) >> 0x1F;
         if (var_r0 == 0) {
 block_15:
@@ -80,8 +81,8 @@ block_15:
         M2C_FIELD(p, s32 *, 0x68) = held0_;
         M2C_FIELD(p, u32 *, 0x6C) = held0_;
         M2C_FIELD(p, u32 *, 0x70) = held0_;
-        p_own = M2C_FIELD(p, M2C_UNK **, 0x18);
         __repair_narrow_0 = (u8) *(s32 *)(0x083C5260 + ((u32) (((s32)0 - (s32)(((__repair_field_84 *)p)->value)) | (s32) (((__repair_field_84 *)p)->value)) >> 0x1F));
+        p_own = M2C_FIELD(p, M2C_UNK **, 0x18);
         M2C_FIELD(p_own, u8 *, 8) = __repair_narrow_0;
         M2C_FIELD(p_own, s8 *, 9) = held0_;
         M2C_FIELD(p_own, s8 *, 0xB) = held0_;

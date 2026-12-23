@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 *sub_08004550(s32);                             /* extern */
-M2C_UNK sub_0801B518(s32);                          /* extern */
+M2C_UNK screenRunUntilBPressed(s32);                          /* extern */
 
 typedef struct {
     char pad0[0x18];
@@ -44,7 +44,7 @@ void sub_0800578C(void *arg0_in, u8 arg1, u16 arg2, u16 arg3) {
   do { arg0 = arg0_in; } while (0);
   arg0_in = 0;
     if ((u32) arg1 > 3U) {
-        sub_0801B518(0x080226E8);
+        screenRunUntilBPressed(0x080226E8);
         for (;;) {
             continue;
             break;

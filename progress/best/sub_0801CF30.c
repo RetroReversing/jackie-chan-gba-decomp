@@ -62,9 +62,9 @@ __repair_addr = (char *)((void *)0x0801CFC0);
                     (((Rec_sub_0801CF30_temp_r3 *) temp_r3)->m0) = 0U;
                     (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m2) = temp_r4;
                     (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m4) = (s32) ((((Rec_sub_0801CF30_temp_r3 *) temp_r3)->m4) + 0xC + (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m4));
-                    if (!(temp_r4 & 0x80)) {
+                    do { if (!(temp_r4 & 0x80)) {
                         M2C_FIELD(((((Rec_sub_0801CF30_temp_r3 *) temp_r3)->m4) + temp_r3 + 0xC), M2C_UNK **, 8) = temp_r0;
-                    }
+                    } } while (0);
                 }
                 goto block_6;
             }
@@ -80,9 +80,9 @@ block_6:
                     temp_r1_2 = (((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m2);
                     (((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m2) = temp_r1_2;
                     (((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m4) = (s32) ((((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m4) + 0xC + (((Rec_sub_0801CF30_temp_r3_2 *) temp_r3_2)->m4));
-                    if (!(0x80 & temp_r1_2)) {
+                    do { if (!(0x80 & temp_r1_2)) {
                         M2C_FIELD(((((Rec_sub_0801CF30_temp_r0 *) temp_r0)->m4) + 0xC + temp_r0), M2C_UNK **, 8) = temp_r3_2;
-                    }
+                    } } while (0);
                 }
                 /* Duplicate return node #11. Try simplifying control flow for better match */
                 return 1;

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801826C(void *, u16 *);                /* extern */
-extern M2C_UNK sub_08014C88;
+M2C_UNK actorUpdateFacing(void *, u16 *);                /* extern */
+extern M2C_UNK actorUpdateTrackTarget;
 
 typedef struct {
     char pad0[0x18];
@@ -56,12 +56,12 @@ void sub_08014F68(void *arg0) {
 
 
     var_r1 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
-    sub_0801826C(arg0, var_r1);
+    actorUpdateFacing(arg0, var_r1);
     temp_r1 = (((Rec_sub_08014F68_arg0 *) arg0)->m18);
     lit0_ = 1;
     (((Rec_sub_08014F68_temp_r1 *) temp_r1)->m8) = lit0_;
     (((Rec_sub_08014F68_temp_r1 *) temp_r1)->m9) = 0;
     (((Rec_sub_08014F68_temp_r1 *) temp_r1)->mB) = 0;
     (((Rec_sub_08014F68_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08014F68_temp_r1 *) temp_r1)->mC));
-    (((Rec_sub_08014F68_arg0 *) arg0)->m20) = &sub_08014C88;
+    (((Rec_sub_08014F68_arg0 *) arg0)->m20) = &actorUpdateTrackTarget;
 }

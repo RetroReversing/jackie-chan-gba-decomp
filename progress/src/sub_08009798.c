@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
-extern struct __at_D_03003E30_C D_03003E30;
+extern struct __at_D_03003E30_C gSpriteTable;
 
 s32 sub_08009798(void *arg0_in) {
   void * arg0;
@@ -30,7 +30,7 @@ s32 sub_08009798(void *arg0_in) {
     var_r6 = 0;
     var_r5 = 0;
   arg0 = arg0_in;
-    temp_r3 = M2C_FIELD(D_03003E30.table[M2C_FIELD((temp_r4 = M2C_FIELD(arg0, M2C_UNK **, 0x18)), u8 *, 0x23)], u16 *, 0x16) << 8;
+    temp_r3 = M2C_FIELD(gSpriteTable.table[M2C_FIELD((temp_r4 = M2C_FIELD(arg0, M2C_UNK **, 0x18)), u8 *, 0x23)], u16 *, 0x16) << 8;
     if ((((u32) M2C_FIELD(arg0, u32 *, 0x5C) > (u32) (temp_r3 + 0xD000)) && (1 & M2C_FIELD(temp_r4, u8 *, 0xC)))) {
         var_r6 = -1;
     } else if ((((u32) M2C_FIELD(arg0, u32 *, 0x5C) < (u32) (temp_r3 + 0x2000)) && !(1 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)))) {

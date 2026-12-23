@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *sub_080045C0(void *, s32);                            /* extern */
+void *findObjById(void *, s32);                            /* extern */
 
 extern s32 D_03000000;
 extern s32 D_03000B58;
@@ -42,7 +42,7 @@ void sub_08006F14(void *arg0) {
     void *temp_r0;
 
     if (M2C_FIELD(arg0, s32 *, 0x428) == 0xE) {
-        temp_r0 = sub_080045C0(arg0, 0x54);
+        temp_r0 = findObjById(arg0, 0x54);
         if ((temp_r0 == NULL) || (M2C_FIELD(temp_r0, s32 *, 0x48) == 0)) {
             s32 temp_r3_a1;
             temp_r3_a1 = D_03000B58;

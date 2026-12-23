@@ -14,6 +14,7 @@ extern f32 m2c_fbits ;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+typedef struct { unsigned char pad_0[1]; unsigned char field_1; signed char field_2; signed char field_3; unsigned char field_4; } __repair_record_var_r6;
 s32 sub_080058F4 ( s32 arg0 , u32 arg1 , s32 arg2 , s32 arg3 , s32 arg4 ) {
 s32 temp_r0 ;
 s32 temp_r0_2 ;
@@ -21,36 +22,35 @@ s32 temp_r2 ;
 s32 temp_r5 ;
 s32 temp_r7 ;
 s32 var_r0 ;
-u8 var_r12 ;
+
 u8 * var_r6 ;
 u8 temp_r0_4 ;
 u8 temp_r1 ;
-u8 var_r4 ;
 temp_r0 = ( s32 ) ( arg2 << 5 ) >> 0x10 ;
 temp_r7 = ( s32 ) ( arg3 << 5 ) >> 0x10 ;
-var_r12 = - 1 ;
+temp_r0_4 = - 1 ;
 temp_r0_2 = 0xFFFFFF00 & arg3 ;
 temp_r2 = ( s32 ) ( ( temp_r0_2 + ( arg2 & 0xFFFFFF00 ) ) << 8 ) >> 0x13 ;
 temp_r5 = ( s32 ) ( ( temp_r0_2 + ( arg4 & 0xFFFFFF00 ) ) << 5 ) >> 0x10 ;
 temp_r0_2 = ( * ( s16 * ) ( ( s8 * ) ( ( ( arg1 >> 0xB ) * 2 ) + arg0 ) + 2 ) ) ;
-var_r6 = arg0 + temp_r0_2 ;
+do { var_r6 = arg0 + temp_r0_2 ;
 if ( ( * var_r6 ) != 0xFF ) {
 u8 temp ;
 for ( ;
 ;
 ) {
-temp_r1 = (( * ( u8 * ) ( ( s8 * ) var_r6 + 1 ) )) ;
+temp_r1 = (( ((__repair_record_var_r6*)var_r6)->field_1 )) ;
 if ( 1 & temp_r1 ) {
 if ( ( s32 ) ( * var_r6 ) <= temp_r5 ) {
 if ( temp_r1 & 2 ) {
-if ( ( temp_r2 <= ( s32 ) ( ( * ( u8 * ) ( ( s8 * ) var_r6 + 4 ) ) ) ) && ( temp_r7 >= ( s32 ) ( ( * ( s8 * ) ( ( s8 * ) var_r6 + 2 ) ) ) ) ) {
-if ( (( s32 ) ( arg2 << 5 ) >> 0x10) >= ( s32 ) ( ( ( * ( u8 * ) ( ( s8 * ) var_r6 + 4 ) ) ) - ( ( * ( s8 * ) ( ( s8 * ) var_r6 + 2 ) ) ) ) ) {
-{var_r12 = ( * ( s8 * ) ( ( s8 * ) var_r6 + 3 ) ) ;
+if ( ( temp_r2 <= ( s32 ) ( ( ((__repair_record_var_r6*)var_r6)->field_4 ) ) ) && ( temp_r7 >= ( s32 ) ( ( ((__repair_record_var_r6*)var_r6)->field_2 ) ) ) ) {
+if (( s32 ) ( ( ( ((__repair_record_var_r6*)var_r6)->field_4 ) ) - ( ( ((__repair_record_var_r6*)var_r6)->field_2 ) ) ) <= (( s32 ) ( arg2 << 5 ) >> 0x10)) {
+{temp_r0_4 = ( ((__repair_record_var_r6*)var_r6)->field_3 ) ;
 goto block_16 ;}
 }
 goto block_14 ;
 }
-{var_r12 = ( * ( s8 * ) ( ( s8 * ) var_r6 + 3 ) ) ;
+{temp_r0_4 = ( ((__repair_record_var_r6*)var_r6)->field_3 ) ;
 goto block_16 ;}
 }
 goto block_16 ;
@@ -59,16 +59,17 @@ goto block_17 ;
 }
 if ( ( s32 ) ( * var_r6 ) <= ( s32 ) ( temp_r5 + 1 ) ) {
 if ( temp_r1 & 2 ) {
-temp_r0_4 = ( u8 ) ( * ( s8 * ) ( ( s8 * ) var_r6 + 2 ) ) ;
-if ( ( temp_r2 <= ( s32 ) ( * ( u8 * ) ( ( s8 * ) var_r6 + 4 ) ) ) && ( temp_r7 >= ( s32 ) temp_r0_4 ) && ( temp_r0 < ( s32 ) ( ( * var_r6 ) - temp_r0_4 ) ) ) {
+u8 temp_r0_4_a1;
+temp_r0_4_a1 = ( u8 ) ( ((__repair_record_var_r6*)var_r6)->field_2 ) ;
+if ( ( temp_r2 <= ( s32 ) ( ((__repair_record_var_r6*)var_r6)->field_4 ) ) && ( temp_r7 >= ( s32 ) temp_r0_4_a1 ) && ( temp_r0 < ( s32 ) ( ( * var_r6 ) - temp_r0_4_a1 ) ) ) {
 block_14 : return - 1 ;
 }
-block_15 : var_r12 = ( * ( s8 * ) ( ( s8 * ) var_r6 + 3 ) ) ;
+block_15 : temp_r0_4_a1 = ( ((__repair_record_var_r6*)var_r6)->field_3 ) ;
 goto block_16 ;
 }
 block_16 : var_r6 += 4 ;/*__repair_loop_weight*/do {
-var_r4 = * var_r6 ;} while (0);
-if ( var_r4 == 0xFF ) {
+temp_r0_4 = * var_r6 ;} while (0);
+if ( temp_r0_4 == 0xFF ) {
 goto block_17 ;
 }
 continue ;
@@ -76,9 +77,9 @@ continue ;
 break ;
 }
 goto block_17 ;
-}
+} } while (0);
 block_17 : var_r0 = 0 ;
-if ( temp_r7 > ( s32 ) var_r12 ) {
+if ( temp_r7 > ( s32 ) temp_r0_4 ) {
 var_r0 = 1 ;
 }
 return var_r0 ;

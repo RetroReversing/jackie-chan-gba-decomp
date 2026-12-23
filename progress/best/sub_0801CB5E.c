@@ -21,7 +21,7 @@ u32 sub_0801CB5E(void) {
     s32 saved_reg_r6;
     int temp_r0_2;
     u16 temp_r1;
-    u32 temp_r0;
+    
     u32 temp_r2;
     u32 temp_r8;
     u32 temp_r9;
@@ -39,8 +39,8 @@ u32 sub_0801CB5E(void) {
         *(s32 *)(saved_reg_r5 + var_r4) = ((((temp_r2 >> 5) << 5) + (temp_r9 >> 5)) << 5) + (temp_r8 >> 5);
         saved_reg_r5 = ((((temp_r2 & 0x1F) << 5) + (temp_r9 & 0x1F)) << 5); *(s32 *)(saved_reg_r6 + var_r4) = saved_reg_r5 + (temp_r8 & 0x1F);
         do { var_r4 += 2; } while (0);
-        temp_r0 = var_r4 >> 9;
+        saved_reg_r6 = var_r4 >> 9;
     }
-} if (temp_r0 == 0) { goto loop_0; }
-    return temp_r0;
+} if (saved_reg_r6 == 0) { goto loop_0; }
+    return saved_reg_r6;
 }

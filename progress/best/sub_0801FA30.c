@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 /* Warning: missing "bx $lr" in last block of sub_0801FA30 (_0801FAE4). */
 
 u8 _0801FFA4(void *, void *, s32, s32, s32, s32);   /* extern */
-s32 sub_0801FD3C(void *, void *);               /* extern */
+s32 trackProcessRow(void *, void *);               /* extern */
 s32 sub_0801FF04(void *, void *);               /* extern */
 s32 sub_08020D44(void *, s32, s32, s32);        /* extern */
 
@@ -55,7 +55,7 @@ block_9:
     temp_r1 = (*(u8 *)((s8 *)arg0 + 0x1F));
     if (((*(s32 *)((s8 *)arg0 + 0x3C)) != 0) && (temp_r1 == 0)) {
         if ((*(u8 *)((s8 *)arg0 + 0x1E)) != 0) {
-            sub_0801FD3C(arg0, temp_r5);
+            trackProcessRow(arg0, temp_r5);
             var_r0_2 = (*(u8 *)((s8 *)arg0 + 0x1E)) - 1;
             goto block_14;
         }

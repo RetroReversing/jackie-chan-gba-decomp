@@ -26,6 +26,8 @@ extern u8 D_080229B8[];
 
 extern u8 D_080229AC[];
 
+extern u8 objTypeTable[];
+
 s32 sub_08004310(void *arg0) {
 u32 lit_40000D4;
 char *__repair_addr;
@@ -45,7 +47,7 @@ char *__repair_addr;
     do { temp = M2C_FIELD(arg0, u8 *, 0xC); } while (0);
     temp_r0_2 = temp;
     temp_r0_3 = temp_r0_2 * 0xC;
-    temp_r5 = *(s32 *)(0x083C46C0 + temp_r0_3);
+    temp_r5 = *(s32 *)(objTypeTable + temp_r0_3);
     } while (0);
     lit_40000D4 = 0x40000D4;
     temp_r0 = sub_080005F8(arg0, temp_r5);

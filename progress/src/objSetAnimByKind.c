@@ -1,0 +1,186 @@
+typedef struct Obj Obj;
+typedef void (*Func)(Obj *);
+struct Obj {
+    u8 pad0[4];
+    u8 b4;
+    u8 b5;
+    u8 pad6[0xE];
+    s32 kind;
+    s32 handle;
+    u8 pad1C[0xF];
+    u8 b2B;
+    u8 pad2C[8];
+    Func f34;
+    Func f38;
+    Func f3C;
+    Func f40;
+    u8 pad44[0x44];
+    Func f88;
+    Func f8C;
+    u8 pad90[4];
+    Func f94;
+};
+
+extern u8 D_03004B20[];
+extern s32 D_03000C50;
+s32 sub_0801BDEC(s32, s32);
+void sub_080123E0(Obj *);
+void sub_080123E4(Obj *);
+void objHandleHit(Obj *);
+void sub_080123E8(Obj *);
+void sub_080123BC(Obj *);
+void sub_08011A68(Obj *);
+void sub_080122A8(Obj *);
+void sub_080122CC(Obj *);
+void sub_08012300(Obj *);
+void sub_08012320(Obj *);
+void sub_08012350(Obj *);
+void sub_08012380(Obj *);
+
+static inline void SetHandle(Obj *o, s32 id) {
+    o->handle = sub_0801BDEC(id, 0x03004B20);
+}
+
+/**
+ * Sets up an object of kinds 0x56 to 0x68 by installing its update callbacks, loading its animation
+ * for that kind, and running the kind's own init routine. Other kinds get no animation and no init
+ * call.
+ */
+void objSetAnimByKind(Obj *arg0) {
+    Obj *obj = arg0;
+    s32 animId;
+    Func init;
+
+    arg0->f34 = sub_080123E0;
+    arg0->f38 = sub_080123E4;
+    arg0->f3C = objHandleHit;
+    arg0->f40 = sub_080123E8;
+    arg0->f88 = sub_080123BC;
+    arg0->f8C = 0;
+    arg0->f94 = sub_08011A68;
+    D_03000C50 = 0;
+    switch (arg0->kind) {
+    case 0x56:
+        animId = 0x6E;
+        init = sub_08012380;
+        arg0->b4 = 8;
+        obj->b2B = arg0->b5 = 0xA;
+        break;
+    case 0x57:
+        animId = 0x69;
+        init = sub_080122CC;
+        arg0->b4 = 1;
+        obj->b2B = 5;
+        break;
+    case 0x58:
+        animId = 0x67;
+        init = sub_08012300;
+        arg0->b4 = 8;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x59:
+        animId = 7;
+        init = sub_08012380;
+        arg0->b4 = 8;
+        obj->b2B = arg0->b5 = 0xA;
+        break;
+    case 0x5A:
+        animId = 0x7D;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x5B:
+        animId = 0xE;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x5C:
+        animId = 0x5A;
+        init = sub_08012380;
+        arg0->b4 = 8;
+        obj->b2B = arg0->b5 = 0xA;
+        break;
+    case 0x5D:
+        animId = 0xF;
+        init = sub_080122A8;
+        obj->b2B = arg0->b4 = 0;
+        arg0->b5 = 5;
+        break;
+    case 0x5E:
+        animId = 0x10;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x5F:
+        animId = 0x1F;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x60:
+        animId = 0x21;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x61:
+        animId = 0x2C;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x62:
+        animId = 0x35;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x63:
+        animId = 0x51;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x64:
+        animId = 0x5F;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x65:
+        animId = 0x72;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x66:
+        animId = 0x85;
+        init = sub_080122A8;
+        arg0->b4 = 0;
+        obj->b2B = arg0->b5 = 5;
+        break;
+    case 0x67:
+        animId = 0x70;
+        init = sub_08012320;
+        arg0->b4 = 1;
+        obj->b2B = 5;
+        break;
+    case 0x68:
+        animId = 0x40;
+        init = sub_08012350;
+        arg0->b4 = 1;
+        obj->b2B = 5;
+        break;
+    default:
+        animId = 0;
+        init = 0;
+        break;
+    }
+    SetHandle(arg0, animId);
+    if (init != 0) {
+        init(arg0);
+    }
+}

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 s32 sub_08009834(void *);                 /* extern */
 M2C_UNK sub_08011990(void *);                       /* extern */
 
@@ -68,7 +68,6 @@ s32 __repair_result_temp_r5_2;
     s32 temp_r6;
     u16 temp_r6_2;
     s32 var_r0;
-    u16 var_r0_3;
     void *temp_r2;
     void *temp_r2_2;
 
@@ -87,31 +86,32 @@ s32 __repair_result_temp_r5_2;
             temp_r5_a1 = (((struct FixedRec_030053A8 *)0x030053A8)->m4);
             temp_r6 = (((struct FixedRec_030053A8 *)0x030053A8)->m6);
             if ((u32) temp_r5_a1 < (u32) temp_r6) {
-                var_r0 = sub_0800397C(sub_08003964(), temp_r6 - temp_r5_a1) + temp_r5_a1;
+                var_r0 = randModulo(randNext(), temp_r6 - temp_r5_a1) + temp_r5_a1;
             } else if ((u32) temp_r6 < (u32) temp_r5_a1) {
                 s32 temp;
                 temp = temp_r5_a1 - temp_r6;
-                var_r0 = sub_0800397C(sub_08003964(), temp) + temp_r6;
+                var_r0 = randModulo(randNext(), temp) + temp_r6;
             } else {
                 var_r0 = temp_r5_a1;
             }
-            var_r1_2 = arg0 + 0x28;
             (((Rec_sub_080104A8_arg0 *) arg0)->m70) = (s32) var_r0;
+            var_r1_2 = arg0 + 0x28;
             var_r0_2 = 0x20 | (((Rec_sub_080104A8_arg0 *) arg0)->m28);
             goto block_20;
         }
         if ((2 & temp_r0) && !((((Rec_sub_080104A8_arg0 *) arg0)->m58) & 0x1010)) {
+            (void)&temp_r5;
             temp_r5 = (((struct FixedRec_030053A8 *)0x030053A8)->m4);
             temp_r6_2 = (((struct FixedRec_030053A8 *)0x030053A8)->m6);
             if ((u32) ((((struct FixedRec_030053A8 *)0x030053A8)->m4)) < (u32) temp_r6_2) {
-                var_r0_3 = sub_0800397C(sub_08003964(), temp_r6_2 - temp_r5) + temp_r5;
+                temp_r6 = randModulo(randNext(), temp_r6_2 - temp_r5) + temp_r5;
             } else if ((u32) temp_r6_2 < (u32) temp_r5) {
-                var_r0_3 = sub_0800397C(sub_08003964(), temp_r5 - temp_r6_2) + temp_r6_2;
+                temp_r6 = randModulo(randNext(), temp_r5 - temp_r6_2) + temp_r6_2;
             } else {
-                var_r0_3 = temp_r5;temp_r5_2=0;
+                temp_r6 = temp_r5;temp_r5_2=0;
             }
+            (((Rec_sub_080104A8_arg0 *) arg0)->m70) = (s32) temp_r6;
             var_r1_2 = arg0 + 0x28;
-            (((Rec_sub_080104A8_arg0 *) arg0)->m70) = (s32) var_r0_3;
             var_r0_2 = -0x21 & (((Rec_sub_080104A8_arg0 *) arg0)->m28);
 block_20:
             *var_r1_2 = var_r0_2;

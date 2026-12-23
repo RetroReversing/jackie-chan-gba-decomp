@@ -58,6 +58,15 @@ typedef struct {
 extern u8 D_03000000;
 extern u16 D_03004FD0;
 
+static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
+    u16 *entry;
+    u32 base;
+    entry = *slot;
+    do { base = *anchor; } while (0);
+    if (entry) entry = (u16 *)(*entry + base);
+    return entry;
+}
+
 void sub_0800E80C(void) {
     s32 opk0_;
     u8 __repair_narrow_0;
@@ -97,9 +106,7 @@ void sub_0800E80C(void) {
     var_r4 = 0;
     do {
         var_r0 = sub_08004258(0xE);
-        if (var_r0 != NULL) {
-            var_r0 = *var_r0 + D_03000000;
-        }
+        var_r0 = resolve_entry((u16 **)&var_r0, (u32 *)&D_03000000);
         temp_r1_6 = &(&sp0[0])[var_r4];
         *temp_r1_6 = var_r0;
         M2C_FIELD((((Rec_sub_0800E80C_var_r0 *) var_r0)->m18), s16 *, 0xE) = (s16) ((0xD * var_r4) + 0x6E);

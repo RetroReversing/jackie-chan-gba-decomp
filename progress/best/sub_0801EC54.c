@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0801E6B8(void *, u32);                  /* extern */
-s32 sub_0801E700(u16);                              /* extern */
+s32 sub_0801E700(void *, u16);                              /* extern */
 s32 sub_0801E984(void *, s32, u16, M2C_UNK **, u32 *); /* extern */
 M2C_UNK sub_0801EBF8();                             /* extern */
 M2C_UNK sub_08020D3C(s32 **, s32);                  /* extern */
@@ -41,7 +41,6 @@ s32 sub_0801EC54(void *arg0) {
     s32 *var_r5_3;
     s32 temp_r0_10;
     s32 temp_r0_3;
-    s32 temp_r0_7;
     s32 temp_r0_9;
     s32 temp_r1_10;
     s32 temp_r1_11;
@@ -147,7 +146,7 @@ s32 sub_0801EC54(void *arg0) {
     sp4 = temp_r2_2 + 8;
     sp8 = (sp8 - temp_r1_2) - 8;
     M2C_FIELD(temp_r3, M2C_UNK **, 0x14) = temp_r2_2;
-    temp_r4 = sub_0801E700(((__repair_record_arg0*)arg0)->field_8);
+    temp_r4 = sub_0801E700(arg0, ((__repair_record_arg0*)arg0)->field_8);
     M2C_FIELD(temp_r2_2, s8 *, 0) = 8;
     M2C_FIELD(temp_r2_2, s8 *, 1) = 1;
     temp_r4_2 = temp_r4 * 8;
@@ -195,17 +194,16 @@ s32 sub_0801EC54(void *arg0) {
     var_r1 = M2C_FIELD(M2C_FIELD(temp_r0_4, M2C_UNK **, 4), M2C_UNK **, 0x18);
     do {
         temp_r0_5 = M2C_FIELD(var_r1, u32 *, 4);
-        if (temp_r0_5 > var_r8) {
+        do { do { if (temp_r0_5 > var_r8) {
             var_r8 = temp_r0_5;
-        }
+        } } while (0); } while (0);
         var_r1 += 8;
         var_r2 += 1;
     } while (var_r2 <= 2U);
     if (!(0x10 & ((__repair_record_arg0*)arg0)->field_C)) {
         temp_r0_6 = M2C_FIELD(temp_r0_4, s32 **, 0xC);
         if (temp_r0_6 != NULL) {
-            temp_r0_7 = *temp_r0_6;
-            for (var_r1_2 = 0; var_r1_2 < temp_r0_7; var_r1_2++)
+            for (var_r1_2 = 0; var_r1_2 < (*temp_r0_6); var_r1_2++)
             {
                                   var_r2_2 = 0;
                                   var_r1_3 = M2C_FIELD(M2C_FIELD(M2C_FIELD(((var_r1_2 * 4) + (s8 *)temp_r0_6), M2C_UNK **, 4), M2C_UNK **, 4), M2C_UNK **, 0x18);
@@ -311,7 +309,11 @@ block_59:
         if ((sub_0801E984(M2C_FIELD(arg0, M2C_UNK **, 0x30), ((__repair_record_arg0*)arg0)->field_2C, ((__repair_record_arg0*)arg0)->field_E, &sp4, &sp8) << 0x18) == 0) {
             return 0;
         }
-        temp_r0_10 = (s32) (sp4 + 4) & ~3;
+        goto repair_exit;
+    }
+    return 0;
+repair_exit:
+    temp_r0_10 = (s32) (sp4 + 4) & ~3;
         temp_r2_7 = (s32)temp_r0_10 - (s32)sp4;
         sp4 = temp_r0_10;
         temp_r0_11 = sp8 - temp_r2_7;
@@ -344,6 +346,4 @@ block_59:
             M2C_FIELD(D_03005474, s8 *, 0x40) = (s8) var_r1_4;
         }
         return 1;
-    }
-    return 0;
 }

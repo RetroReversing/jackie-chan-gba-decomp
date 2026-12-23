@@ -22,9 +22,9 @@ typedef struct {
     s32 m48;
 } Obj_sub_08016398;
 
-s32 sub_08003964();
-s32 sub_0800397C(s32, s32);
-extern void sub_08015DD4(void);
+s32 randNext();
+s32 randModulo(s32, s32);
+extern void objUpdateWander(void);
 
 void sub_08016398(Obj_sub_08016398 *arg0) {
     s32 x;
@@ -38,9 +38,9 @@ void sub_08016398(Obj_sub_08016398 *arg0) {
     p->cf &= 0xF7;
     arg0->g2 = 0;
     arg0->m2C = 0x50;
-    x = sub_0800397C(sub_08003964(), 0xE0) + 0xD0;
-    y = sub_0800397C(sub_08003964(), 0xAF) + 0x50;
+    x = randModulo(randNext(), 0xE0) + 0xD0;
+    y = randModulo(randNext(), 0xAF) + 0x50;
     arg0->m44 = x;
     arg0->m48 = y;
-    arg0->m20 = sub_08015DD4;
+    arg0->m20 = objUpdateWander;
 }

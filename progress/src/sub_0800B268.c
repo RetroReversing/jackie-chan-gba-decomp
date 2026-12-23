@@ -2,7 +2,7 @@ typedef struct { u8 pad[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; } Spr;
 typedef struct { u8 m0; u8 m1; u8 pad2[0x16]; Spr *m18; } Ent;
 typedef struct Obj Obj;
 struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); u8 pad24[0x60]; u16 *m84; };
-void sub_0800B158(Obj *);
+void actorTurnAround(Obj *);
 extern u32 D_03000000;
 extern s32 D_03005230;
 
@@ -43,5 +43,5 @@ void sub_0800B268(Obj *o) {
     }
     D_03005230 = -1;
     set_anim(o->m18, v);
-    o->m20 = sub_0800B158;
+    o->m20 = actorTurnAround;
 }

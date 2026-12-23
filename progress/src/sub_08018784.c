@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801826C(void *, u16 *);                /* extern */
+M2C_UNK actorUpdateFacing(void *, u16 *);                /* extern */
 extern M2C_UNK sub_0801868C;
 
 extern s32 D_03000000;
@@ -40,7 +40,7 @@ void sub_08018784(void *arg0) {
 
     var_r1 = 0;
     var_r1 = resolve_entry((u16 **)&D_03003E1C, (u32 *)&D_03000000);
-    sub_0801826C(arg0, var_r1);
+    actorUpdateFacing(arg0, var_r1);
     if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
         M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801868C;
     }

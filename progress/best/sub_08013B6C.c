@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003964();                                 /* extern */
-s32 sub_0800397C(s32, s32);                         /* extern */
+s32 randNext();                                 /* extern */
+s32 randModulo(s32, s32);                         /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK sub_08009A10;
 extern M2C_UNK sub_08014B74;
@@ -69,7 +69,7 @@ void sub_08013B6C(void *arg0) {
     temp_r5 = temp;
     __repair_narrow_0 = (u8) *(s32 *)(0x030053C4 + (s32) (*(u8 *)0x03003C88 + temp_r0));
     (((Rec_sub_08013B6C_arg0 *) arg0)->m2B) = __repair_narrow_0;
-    temp_r0_2 = sub_0800397C(sub_08003964(), 0x96);
+    temp_r0_2 = randModulo(randNext(), 0x96);
     if (temp_r0_2 <= 0x27) {
         var_r1 = *(s32 *)(0x030053C0 + ((((Rec_sub_08013B6C_arg0 *) arg0)->m5) * 0xC));
         var_r1 += 2;

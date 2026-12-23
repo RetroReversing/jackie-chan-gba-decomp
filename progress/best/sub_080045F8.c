@@ -40,6 +40,8 @@ extern u16 D_03004FD0;
 extern u16 D_03004FD4;
 
 s32 sub_080045F8(void) {
+char *__repair_addr;
+
     s32 sp8;
     s32 temp_r0;
     s32 temp_r0_2;
@@ -71,9 +73,9 @@ s32 sub_080045F8(void) {
         (((struct FixedRec_03004AE0 *)0x03004AE0)->m14) = temp_r0;
         (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = 0xFFFFU;
     }
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
     sub_0801CCD6(0x03004AE0);
     temp_r0_2 = sub_08019154();
     sub_0801918C(temp_r0_2, 0x083C51FC);
@@ -125,17 +127,19 @@ block_17: ;
         break;
     }
     sub_08019180();
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
     temp2 = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
+    (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = temp2;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
     sub_0801CCD6(0x03004AE0);
     sp8 = 0;
     M2C_FIELD((void *)0x040000D4, s32 **, 0) = &sp8;
-    M2C_FIELD((void *)0x040000D4, s32 *, 4) = (s32) (((struct FixedRec_03004AE0 *)0x03004AE0)->m1C);
+__repair_addr = (char *)((void *)0x040000D4);
+
+    M2C_FIELD(__repair_addr, s32 *, 4) = (s32) (((struct FixedRec_03004AE0 *)0x03004AE0)->m1C);
     M2C_FIELD((void *)0x040000D4, s32 *, 8) = (s32) (((((struct FixedRec_03004AE0 *)0x03004AE0)->m0) * 2) | 0x85000000);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m8) = (u16) (0xFFFF | (((struct FixedRec_03004AE0 *)0x03004AE0)->m8));
     return var_r7;

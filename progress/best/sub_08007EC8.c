@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 sub_0800446C();                             /* extern */
 s32 sub_080048A4(s32);                          /* extern */
 s32 sub_08004980();                             /* extern */
-s32 sub_08008548(u16, u8, s32 *);           /* extern */
+s32 loadBgLayer(u16, u8, s32 *);           /* extern */
 s32 sub_080085F0(s32);                      /* extern */
 s32 sub_08008C60(s32 *);                    /* extern */
 s32 sub_08008CF0(s32, s32);                     /* extern */
@@ -35,6 +35,7 @@ s32 sub_08020D3C(s32);                           /* extern */
 struct FixedRec_03004AE0 { u8 pad0[0x2]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u8 pad8[0x4]; u16 mC; u16 mE; s16 m10; u8 pad12[0x6]; s32 m18; };
 struct FixedRec_030050E0 { u8 pad0[0x1C]; u16 m1C; };
 u16 sub_08007EC8(s32 arg0_in, s32 arg4, s32 arg7C) {
+    u16 size;
     u16 __repair_narrow_0;
   u32 lit_30050E0;
   s32 arg0;
@@ -64,25 +65,25 @@ s32 __repair_phase_arg0;
   var_r5_entry = 1;
         for (;;) {
   u16 temp3;
+            do { size = 0x1F; } while (0);
             if ((*(s32 *)((s8 *)(*(s32 **)((s8 *)((void *)lit_30050E0) + 4)) + 0x34)) != 0) {
                 ((void (*)()) ((*(s32 *)((s8 *)(*(s32 **)((s8 *)((void *)lit_30050E0) + 4)) + 0x34))))(lit_30050E0);
             }
-            sub_08008548((*(u16 *)((s8 *)(*(s32 **)((s8 *)((void *)lit_30050E0) + 4)) + 0)), (*(u8 *)((s8 *)((void *)lit_30050E0) + 8)), &unksp0);
+            loadBgLayer((*(u16 *)((s8 *)(*(s32 **)((s8 *)((void *)lit_30050E0) + 4)) + 0)), (*(u8 *)((s8 *)((void *)lit_30050E0) + 8)), &unksp0);
             *(s8 *)0x03000BE8 = 0;
             sub_08008D44(lit_30050E0);
             sub_080085F0(lit_30050E0);
             sub_0801BE90(0x03004B20, 0);
             sub_0801CCBC(0x03004AE0);
+            ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) = (u16) ((u16) ((u16) (((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) | 0xFFFF)));
             (*(s32 **)((s8 *)((void *)0x03004AE0) + 0x14)) = &unksp0;
-            __repair_narrow_0 = (u16) ((u16) (((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) | 0xFFFF));
-            ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) = __repair_narrow_0;
             do { arg0_a1 = (*(s32 *)((s8 *)((void *)0x03004AE0) + 0x30)); } while (0);
             if (arg0_a1 != 0) {
                 ((((struct FixedRec_03004AE0 *)0x03004AE0)->m18)) = arg0_a1;
                 ((((struct FixedRec_03004AE0 *)0x03004AE0)->mE)) = (u16) (((((struct FixedRec_03004AE0 *)0x03004AE0)->mE)) | 0xFFFF);
             }
-            __repair_phase_arg0 = ((((struct FixedRec_03004AE0 *)0x03004AE0)->m3)); ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2)) = __repair_phase_arg0 = 0x1F;
-            ((((struct FixedRec_03004AE0 *)0x03004AE0)->m6)) = 1;
+            __repair_phase_arg0 = ((((struct FixedRec_03004AE0 *)0x03004AE0)->m3)); ((((struct FixedRec_03004AE0 *)0x03004AE0)->m6)) = 1;
+            ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2)) = __repair_phase_arg0 = size;
             sub_0801CCD6(0x03004AE0);
             sub_0801BBBA(0x03004B20);
             *(u8 *)0x03000BE7 = 2;
@@ -109,10 +110,10 @@ s32 __repair_phase_arg0;
             if ((*(s8 *)((s8 *)((void *)lit_30050E0) + 0)) != -1) {
                 arg7C = arg0_a1;
                 sub_0801E2D4(&arg7C);
+                ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) = 0xFFFFU;
                 (*(s32 **)((s8 *)((void *)0x03004AE0) + 0x14)) = &unksp0;
-                ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) = held0_;
-                ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2)) = 0x1F;
-                ((((struct FixedRec_03004AE0 *)0x03004AE0)->m3)) = 0x1F;
+                ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2)) = size;
+                ((((struct FixedRec_03004AE0 *)0x03004AE0)->m3)) = size;
                 ((((struct FixedRec_03004AE0 *)0x03004AE0)->m6)) = 1;
                 sub_0801CCD6(0x03004AE0);
                 if ((*(s8 *)((s8 *)((void *)lit_30050E0) + 0)) != -1) {
@@ -123,10 +124,8 @@ s32 __repair_phase_arg0;
         }
     }
     ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2)) = 0x1F;
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m10)) = 0;
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m3)) = 0x1F;
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) = held0_;
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->mE)) = 0U;
+    ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) = held0_; ((((struct FixedRec_03004AE0 *)0x03004AE0)->m3)) = 0x1F; ((((struct FixedRec_03004AE0 *)0x03004AE0)->m10)) = 0;
+    ((((struct FixedRec_03004AE0 *)0x03004AE0)->mE)) = 0;
     ((((struct FixedRec_03004AE0 *)0x03004AE0)->m6)) = 9;
     sub_0801CCD6();
     return ((((struct FixedRec_030050E0 *)lit_30050E0)->m1C));
