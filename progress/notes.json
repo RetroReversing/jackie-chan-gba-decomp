@@ -1846,14 +1846,6 @@
   "score_after": 470
  },
  {
-  "function": "sub_0800B0E0",
-  "text": "Profile probe: this saved C scores 2185 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796347127.049597,
-  "score_before": 2775,
-  "score_after": 2185
- },
- {
   "function": "sub_08019AB4",
   "text": "Profile probe: this saved C scores 1020 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -3121,15 +3113,6 @@
   "score_before": 1195,
   "score_after": 935,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0a19c8515736475b1071667a822084b042317dbe4aee014c1aadb220a6c31d77"
- },
- {
-  "function": "sub_0800B0E0",
-  "text": "Screening sweep: submitted a repair-family candidate (store_run_order), score 950 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383602.468451,
-  "score_before": 3980,
-  "score_after": 950,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b35762837c71b398d00a2930df09b9eb3eed68fe63584a9cde7fdca3b31d1a5d"
  },
  {
   "function": "sub_08015D30",
@@ -8118,5 +8101,22 @@
   "created_at": 1798012959.592006,
   "score_before": 415,
   "score_after": 415
+ },
+ {
+  "function": "sub_0800B0E0",
+  "text": "Profile probe: this saved C scores 2185 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796347127.049597,
+  "score_before": 2775,
+  "score_after": 2185
+ },
+ {
+  "function": "sub_0800B0E0",
+  "text": "Screening sweep: submitted a repair-family candidate (store_run_order), score 950 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383602.468451,
+  "score_before": 3980,
+  "score_after": 950,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b35762837c71b398d00a2930df09b9eb3eed68fe63584a9cde7fdca3b31d1a5d"
  }
 ]
