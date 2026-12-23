@@ -459,7 +459,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:df278ca3b006b30d34b007001fd5d42f330a5c315d96d4f6cf8c61055141ff25"
  },
  {
-  "function": "sub_08008FB4",
+  "function": "objInitCreature",
   "text": "Profile probe: this saved C scores 1925 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2140 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338709.755782,
@@ -468,7 +468,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f8b2e26aa167006d3957128900812408b5d779946a66c9f5b093b2eab377630a"
  },
  {
-  "function": "sub_080120F0",
+  "function": "actorStartFollowState",
   "text": "Profile probe: this saved C scores 2850 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 4600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338709.7578309,
@@ -909,7 +909,7 @@
   "score_after": 6297
  },
  {
-  "function": "sub_08008FB4",
+  "function": "objInitCreature",
   "text": "Profile probe: this saved C scores 2480 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796340651.0319371,
@@ -2522,7 +2522,7 @@
   "score_after": 2900
  },
  {
-  "function": "sub_08008FB4",
+  "function": "objInitCreature",
   "text": "Profile probe: this saved C scores 1545 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347928.8701272,
@@ -4336,7 +4336,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1881e5a84b93b5254d9b3e64177ea20b84e30c14310ade1d5b2880f8d3f45a87"
  },
  {
-  "function": "sub_080120F0",
+  "function": "actorStartFollowState",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2605 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383638.714015,
@@ -4381,7 +4381,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f6dc6f14b71ff1496dabc9269a96725e43cc9044639f91f8b5b240dc5aba8641"
  },
  {
-  "function": "sub_080088EC",
+  "function": "loadSaveSnapshot",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3055 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383642.266043,
@@ -5834,7 +5834,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:345f3afbea5fba76be43d2034391068ee142a6e6d2f0d5b44195d5d122b598be"
  },
  {
-  "function": "sub_080088EC",
+  "function": "loadSaveSnapshot",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:2750 from 2900; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495571.691335,
@@ -8785,7 +8785,7 @@
   "score_after": 10
  },
  {
-  "function": "sub_080120F0",
+  "function": "actorStartFollowState",
   "text": "jc-ea: 215 (was 1755); body is exact with an inline resolve of *curActorPtr + gRelocBase, u8 flag bitfields b3 (if/else), b4, b0, b1, and `Obj *self = arg0;` for the m68..m6C writes. Only the resolve differs: target h in r1, base in r0 and a copy `adds r0, r1` after the join. Tried ~5000 resolve forms (inline/macro/ternary/nested/do-while/agbcc): the copy never appears.",
   "by": "manual-e67353445f054746",
   "created_at": 1798039291.291884,
@@ -8794,7 +8794,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
  },
  {
-  "function": "sub_080120F0",
+  "function": "actorStartFollowState",
   "text": "jc-ea: stalled on one register copy; see note.",
   "by": "manual-e67353445f054746",
   "created_at": 1798039291.643971,

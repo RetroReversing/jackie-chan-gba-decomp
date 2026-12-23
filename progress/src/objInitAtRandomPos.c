@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
-s32 sub_080163F8(void *, s32, s32);             /* extern */
+s32 objStartWanderAt(void *, s32, s32);             /* extern */
 void *poolAllocRecord(s32, s32);                       /* extern */
 extern s32 objBeginWander;
 extern s32 objMarkDoneCallback;
@@ -62,5 +62,5 @@ void objInitAtRandomPos(void *obj) {
     (*(u8 *)((s8 *)sprite + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)sprite + 0xC)));
     (*(s8 *)((s8 *)obj + 5)) = zero;
     posX = randModulo(randNext(), 0xE0) + 0xD0;
-    sub_080163F8(obj, posX, randModulo(randNext(), 0xAF) + 0x50);
+    objStartWanderAt(obj, posX, randModulo(randNext(), 0xAF) + 0x50);
 }

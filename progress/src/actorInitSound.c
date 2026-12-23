@@ -31,7 +31,7 @@ extern void sub_08016A64();
 extern void sub_08016A70();
 extern void sub_08016A7C();
 extern void sub_08016A88();
-extern void sub_08016A8C();
+extern void objArmFallTimerAlt();
 extern void actorStartAltSpawn();
 extern void sub_08011A68();
 Snd *poolAllocRecord(u8, void *);
@@ -51,7 +51,7 @@ void actorInitSound(Obj *obj)
     obj->m38 = (void *)0x08016A71;
     obj->m3C = sub_08016A7C;
     obj->m40 = sub_08016A88;
-    obj->m88 = sub_08016A8C;
+    obj->m88 = objArmFallTimerAlt;
     obj->m8C = 0;
     obj->m90 = actorStartAltSpawn;
     obj->m94 = sub_08011A68;

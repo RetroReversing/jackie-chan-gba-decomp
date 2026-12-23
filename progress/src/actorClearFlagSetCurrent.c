@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08008FB4();                             /* extern */
+M2C_UNK objInitCreature();                             /* extern */
 
 /**
- * Clears bit 3 of the flag byte at offset 0x29 of an actor record, after calling sub_08008FB4, and
+ * Clears bit 3 of the flag byte at offset 0x29 of an actor record, after calling objInitCreature, and
  * saves the record's field at offset 0x10 to the global at 0x03005468. The global's purpose is not
  * confirmed yet.
  */
 void actorClearFlagSetCurrent(void *actor) {
     int flags;
-    sub_08008FB4();
+    objInitCreature();
     flags = -9 & M2C_FIELD(actor, u8 *, 0x29);
     M2C_FIELD(actor, u8 *, 0x29) = (u8) flags;
     *(s32 *)0x03005468 = M2C_FIELD(actor, s32 *, 0x10);

@@ -17,9 +17,14 @@ extern u16 *curActorPtr;
 extern void sub_08012170(void);
 extern void sub_08009A3C(void);
 
-void sub_080120F0(Obj *arg0) {
+/**
+ * Sets up an actor's follow state. Its b3 flag is set when its m5C value is below the current
+ * actor's, it sets m68, m6C and flags b0, b1 and b4, installs sub_08012170 and sub_08009A3C as its
+ * callbacks, and sets its timer m50 to 0xA0.
+ */
+void actorStartFollowState(Obj *arg0) {
     Obj *self = arg0;
-    Obj *other;
+    Obj *curActor;
     u32 h; u32 base; u16 **s; u32 *b;
     do { do { s = &curActorPtr; } while (0); } while (0);
     h = (u32)s;
@@ -27,9 +32,9 @@ void sub_080120F0(Obj *arg0) {
     h = *(u32 *)h;
     base = *b;
     if (h) { h = *(u16 *)h; if (h & 0x10000) h = 0; h += base; }
-    other = (Obj *)h;
+    curActor = (Obj *)h;
     h = arg0->m5C;
-    if (h < other->m5C)
+    if (h < curActor->m5C)
         arg0->b3 = 1;
     else
         arg0->b3 = 0;

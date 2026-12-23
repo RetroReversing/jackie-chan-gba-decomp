@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798039779.697649,
- "revision": 4689,
+ "saved_at": 1798039815.836218,
+ "revision": 4698,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -3077,10 +3077,10 @@
    "matched_by": "manual-3788e3ae76eb4390",
    "readable": true
   },
-  "sub_080088EC": {
+  "loadSaveSnapshot": {
    "vram": 134252780,
    "matched_by": "manual-e67353445f054746",
-   "readable": false
+   "readable": true
   },
   "sub_08008964": {
    "vram": 134252900,
@@ -3120,7 +3120,7 @@
   "romTableLookup": {
    "vram": 134253876,
    "matched_by": "manual-cfeceabfd2ed4fdc",
-   "readable": false
+   "readable": true
   },
   "objDestroyChildSlots": {
    "vram": 134253892,
@@ -3162,10 +3162,10 @@
    "best_score": 1180,
    "best_by": ""
   },
-  "sub_08008FB4": {
+  "objInitCreature": {
    "vram": 134254516,
-   "best_score": 1275,
-   "best_by": ""
+   "matched_by": "manual-e67353445f054746",
+   "readable": true
   },
   "objApplyMotion": {
    "vram": 134254652,
@@ -4127,10 +4127,10 @@
    "matched_by": "manual-9331348272f54ad7",
    "readable": true
   },
-  "sub_080116EC": {
+  "objSetLinkedAnimGate": {
    "vram": 134289132,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "actorLinkedAnimGate": {
    "vram": 134289148,
@@ -4297,10 +4297,10 @@
    "best_score": 2980,
    "best_by": ""
   },
-  "sub_080120F0": {
+  "actorStartFollowState": {
    "vram": 134291696,
    "matched_by": "manual-1cbcd1edd30948d6",
-   "readable": false
+   "readable": true
   },
   "actorStartFlashState": {
    "vram": 134291824,
@@ -4772,10 +4772,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08015A64": {
+  "objArmFallTimer": {
    "vram": 134306404,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "objInitByType": {
    "vram": 134306420,
@@ -4887,7 +4887,7 @@
    "matched_by": "manual-4d96c6fe28aa4c92",
    "readable": true
   },
-  "sub_080163F8": {
+  "objStartWanderAt": {
    "vram": 134308856,
    "matched_by": "autopilot",
    "readable": false
@@ -5042,10 +5042,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08016A8C": {
+  "objArmFallTimerAlt": {
    "vram": 134310540,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initObjForKind": {
    "vram": 134310556,
@@ -5874,8 +5874,8 @@
   },
   "sub_08019450": {
    "vram": 134321232,
-   "best_score": 785,
-   "best_by": "manual-e4ac6dd9803b4084"
+   "matched_by": "manual-e67353445f054746",
+   "readable": false
   },
   "actorInitTimed": {
    "vram": 134321416,
@@ -8940,7 +8940,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080088EC",
+   "name": "loadSaveSnapshot",
    "vram": 134252780,
    "size": 118,
    "status": "open"
@@ -9042,7 +9042,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08008FB4",
+   "name": "objInitCreature",
    "vram": 134254516,
    "size": 134,
    "status": "open"
@@ -10200,7 +10200,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080116EC",
+   "name": "objSetLinkedAnimGate",
    "vram": 134289132,
    "size": 16,
    "status": "open"
@@ -10404,7 +10404,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080120F0",
+   "name": "actorStartFollowState",
    "vram": 134291696,
    "size": 128,
    "status": "open"
@@ -10980,7 +10980,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08015A64",
+   "name": "objArmFallTimer",
    "vram": 134306404,
    "size": 16,
    "status": "open"
@@ -11118,7 +11118,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080163F8",
+   "name": "objStartWanderAt",
    "vram": 134308856,
    "size": 16,
    "status": "open"
@@ -11304,7 +11304,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08016A8C",
+   "name": "objArmFallTimerAlt",
    "vram": 134310540,
    "size": 16,
    "status": "open"
@@ -14612,6 +14612,18 @@
    "kind": "data"
   },
   {
+   "name": "gCreatureCount",
+   "address": 50352424,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gCreatureTable",
+   "address": 50352432,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gScriptCursors",
    "address": 50352704,
    "size": 0,
@@ -15674,6 +15686,12 @@
    "kind": "func"
   },
   {
+   "name": "loadSaveSnapshot",
+   "address": 134252780,
+   "size": 118,
+   "kind": "func"
+  },
+  {
    "name": "releaseAllBanks",
    "address": 134253432,
    "size": 144,
@@ -15761,6 +15779,12 @@
    "name": "actorInitPoolRecord",
    "address": 134254276,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "objInitCreature",
+   "address": 134254516,
+   "size": 134,
    "kind": "func"
   },
   {
@@ -16604,6 +16628,12 @@
    "kind": "func"
   },
   {
+   "name": "objSetLinkedAnimGate",
+   "address": 134289132,
+   "size": 16,
+   "kind": "func"
+  },
+  {
    "name": "actorLinkedAnimGate",
    "address": 134289148,
    "size": 28,
@@ -16769,6 +16799,12 @@
    "name": "actorCheckPhaseDone",
    "address": 134291352,
    "size": 156,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartFollowState",
+   "address": 134291696,
+   "size": 128,
    "kind": "func"
   },
   {
@@ -17138,6 +17174,12 @@
    "kind": "func"
   },
   {
+   "name": "objArmFallTimer",
+   "address": 134306404,
+   "size": 16,
+   "kind": "func"
+  },
+  {
    "name": "objInitByType",
    "address": 134306420,
    "size": 148,
@@ -17243,6 +17285,12 @@
    "name": "objResetWander",
    "address": 134308760,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "objStartWanderAt",
+   "address": 134308856,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -17363,6 +17411,12 @@
    "name": "actorStartAltState",
    "address": 134310460,
    "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "objArmFallTimerAlt",
+   "address": 134310540,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -18818,6 +18872,12 @@
    "kind": "data"
   },
   {
+   "name": "gMaxCreaturesMsg",
+   "address": 134359432,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gEntityTypes",
    "address": 134359464,
    "size": 0,
@@ -19083,6 +19143,16 @@
    "source": "match"
   },
   {
+   "address": 50352424,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 50352432,
+   "type": "Entry[]",
+   "source": "match"
+  },
+  {
    "address": 50352924,
    "type": "Rec *",
    "source": "match"
@@ -19109,7 +19179,7 @@
   },
   {
    "address": 134358592,
-   "type": "u16 *",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -19120,6 +19190,11 @@
   {
    "address": 134359380,
    "type": "u32[]",
+   "source": "match"
+  },
+  {
+   "address": 134359432,
+   "type": "u8[]",
    "source": "match"
   },
   {

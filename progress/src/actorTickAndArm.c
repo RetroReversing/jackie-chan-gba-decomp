@@ -15,7 +15,7 @@ typedef struct Obj15C34 {
     void (*func20)(struct Obj15C34 *);
     void (*func24)(struct Obj15C34 *);
 } Obj15C34;
-extern u8 D_03005128;
+extern u8 gCreatureCount;
 s32 actorTickMove(Obj15C34 *);
 void objRunAltCallback(Obj15C34 *);
 void objSpawnEffectOnce(Obj15C34 *);
@@ -27,7 +27,7 @@ void objSpawnEffectOnce(Obj15C34 *);
  * the second hook.
  */
 void actorTickAndArm(Obj15C34 *obj) {
-    if (D_03005128 <= 0x18 && actorTickMove(obj)) {
+    if (gCreatureCount <= 0x18 && actorTickMove(obj)) {
         Sub15C34 *sub;
         obj->f0_4 = 0;
         sub = obj->sub;

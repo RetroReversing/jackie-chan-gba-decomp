@@ -7,7 +7,7 @@ void *memCopy(void *, const void *, u32);
 void *memFill(void *, s32, u32);
 extern u32 gRelocBase;
 extern u32 D_03000000;
-extern u8 D_03005128;
+extern u8 gCreatureCount;
 extern Slot D_03005134[];
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -42,12 +42,12 @@ void objAssignSpritePriorities(void) {
     memCopy(prios, (void *)0x080229A0, 3);
     sub_080007A8();
     i = 0;
-    if (i < D_03005128) do {
+    if (i < gCreatureCount) do {
         { u16 **sl = &D_03005134[i].m0; obj = (Obj *)*sl; k = D_03000000; if (obj) { obj = (Obj *)(u32)*(u16 *)obj; obj = (Obj *)((u32)obj + k); } }
         do { do { do { do { k = (u32)obj->m18; ((Spr *)k)->m2 = i > 0xD ? 0xF : i + 2; } while (0); } while (0); } while (0); } while (0);
         if (obj->m14 == 0x10) tracked[1] = obj;
         if (obj->m14 == 0x11) tracked[2] = obj;
-    i++; n = i; k = D_03005128; if ((u16)k & 0x10000) k = 0;
+    i++; n = i; k = gCreatureCount; if ((u16)k & 0x10000) k = 0;
     } while (n < (s32)k);
     if (tracked[1]->m84)
         linked = (Obj *)resolve_entry(&tracked[1]->m84, &gRelocBase);

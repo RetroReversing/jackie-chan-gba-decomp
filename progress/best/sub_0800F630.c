@@ -21,7 +21,7 @@ s32 randModulo(s32, s32);                         /* extern */
 u16 *spawnSpriteAt(s32, u32, u32, u32);              /* extern */
 M2C_UNK sub_0800F53C();                             /* extern */
 M2C_UNK objSpawnInRange(void *);                       /* extern */
-M2C_UNK sub_080116EC(void *, u16, u16);             /* extern */
+M2C_UNK objSetLinkedAnimGate(void *, u16, u16);             /* extern */
 s32 poolAllocRecord(s32, s32);                         /* extern */
 M2C_UNK sub_0801BE48(s32, s32, u8);                 /* extern */
 extern M2C_UNK sub_080106C4;
@@ -184,14 +184,14 @@ void sub_0800F630(void *arg0_in_in) {
     if ((u32) temp_r5 < (u32) temp_r6_2) {
         u16 var_r2;
         var_r2 = randModulo(randNext(), temp_r6_2 - temp_r5) + temp_r5;
-      sub_080116EC(arg0, var_r8, var_r2);
+      objSetLinkedAnimGate(arg0, var_r8, var_r2);
     } else if ((u32) temp_r6_2 < (u32) temp_r5) {
         u16 var_r2;
         var_r2 = randModulo(randNext(), temp_r5 - temp_r6_2) + temp_r6_2;
-      sub_080116EC(arg0, var_r8, var_r2);
+      objSetLinkedAnimGate(arg0, var_r8, var_r2);
     } else {
         u16 var_r2;
         var_r2 = temp_r5;
-      sub_080116EC(arg0, var_r8, var_r2);
+      objSetLinkedAnimGate(arg0, var_r8, var_r2);
     }
 }

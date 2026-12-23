@@ -1,5 +1,5 @@
 typedef struct { u8 pad0[0x14]; s32 m14; u8 pad18[8]; void (*m20)(void); u8 pad24[4]; u8 m28; u8 pad29[0x33]; s32 m5C; s32 m60; s32 m64; } Obj;
-extern u8 D_03005128;
+extern u8 gCreatureCount;
 extern u32 gRelocBase;
 extern u16 spawnOffsetX;
 extern u16 spawnOffsetY;
@@ -13,12 +13,12 @@ static inline void *resolveLink(u16 **s, u32 *a) { u32 e; u32 base = *a; e = (u3
 /* Spawns this object's effect once, then hands the object over to effectBeginRun.
  * The effect kind comes from the object id in m14 (0x37 or 0x4C), and the spawn
  * point is the object's position, nudged by the offset table for id 0x37.
- * The spawn only happens while D_03005128 is 0x18 or less. */
+ * The spawn only happens while gCreatureCount is 0x18 or less. */
 void objSpawnEffectOnce(Obj *obj) {
     u16 posX, posY, posZ;
     do { posX = (u32)(obj->m5C << 8) >> 16; posY = (u32)(obj->m60 << 8) >> 16; posZ = (u32)(obj->m64 << 8) >> 16; } while (0);
 
-    if (D_03005128 <= 0x18) {
+    if (gCreatureCount <= 0x18) {
         s32 effectKind;
 
         switch (obj->m14) {

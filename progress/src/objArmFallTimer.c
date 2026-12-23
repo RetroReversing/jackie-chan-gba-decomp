@@ -18,7 +18,11 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK objBeginFallTimer;
 
-void sub_08015A64(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objBeginFallTimer;
+/**
+ * Arms the fall timer on an object: clears the word at +0x24 and installs objBeginFallTimer as the
+ * callback at +0x20. Called from sub_08015540 while an object starts to fall.
+ */
+void objArmFallTimer(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x24) = 0;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objBeginFallTimer;
 }
