@@ -8803,15 +8803,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
  },
  {
-  "function": "sub_08006A64",
-  "text": "jc-dy (claim passed to another agent): saved best 100, registers only. Saved best before 1030 was also unfaithful on the first arm (the x-minimum left unset). Gains in order: lo and right loaded per arm; one variable for the flags copy and the x minimum (lo = temp = p[1]; arm 2 tests lo & 2), which gives score 160 pure registers; s32 pos/temp; do{}while(0) fences round the pos reads (r3). Left: target left in r1 (same variable as flags), x minimum r2, top r6, right r5, constant 2 in r0.",
-  "by": "manual-1cbcd1edd30948d6",
-  "created_at": 1798039509.099618,
-  "score_before": 605,
-  "score_after": 100,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4f5f59e01f68a77188e03c37c7b8b822400f8a3729d9c57f961b5074f3498df6"
- },
- {
   "function": "sub_0800578C",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: retried forms/compilers; still r0 stall.",
   "by": "manual-e67353445f054746",
@@ -8842,5 +8833,14 @@
   "created_at": 1798040247.2240388,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "sub_08006A64",
+  "text": "jc-dy (claim passed to another agent): saved best 100, registers only. Saved best before 1030 was also unfaithful on the first arm (the x-minimum left unset). Gains in order: lo and right loaded per arm; one variable for the flags copy and the x minimum (lo = temp = p[1]; arm 2 tests lo & 2), which gives score 160 pure registers; s32 pos/temp; do{}while(0) fences round the pos reads (r3). Left: target left in r1 (same variable as flags), x minimum r2, top r6, right r5, constant 2 in r0.",
+  "by": "manual-1cbcd1edd30948d6",
+  "created_at": 1798039509.099618,
+  "score_before": 605,
+  "score_after": 100,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4f5f59e01f68a77188e03c37c7b8b822400f8a3729d9c57f961b5074f3498df6"
  }
 ]
