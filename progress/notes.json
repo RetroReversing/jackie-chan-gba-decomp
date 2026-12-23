@@ -6366,22 +6366,6 @@
   "score_after": 90
  },
  {
-  "function": "sub_0801A750",
-  "text": "Boundary: the extent swallows the next function at 0x0801A768 (push {r4,lr}; this function stores its address+1). The C for this part is the m2c draft; only the boundary is wrong. propose_change split_end refuses non-MIPS.",
-  "by": "manual-d0223434c6da4bd7",
-  "created_at": 1797194839.046491,
-  "score_before": 200,
-  "score_after": 200
- },
- {
-  "function": "sub_0801A750",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: the extent swallows the next function at 0x0801A768; propose_change split_end refuses non-MIPS projects, so nothing to match until the boundary is split.",
-  "by": "manual-d0223434c6da4bd7",
-  "created_at": 1797194849.073184,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "sub_08011F98",
   "text": "Automated repair-family sweep improved 55 to 30; no further child within the cap.",
   "by": "manual-bd38819d962a4fd1",
@@ -8012,5 +7996,21 @@
   "created_at": 1797993358.231634,
   "score_before": 205,
   "score_after": 205
+ },
+ {
+  "function": "sub_0801A750",
+  "text": "Boundary: the extent swallows the next function at 0x0801A768 (push {r4,lr}; this function stores its address+1). The C for this part is the m2c draft; only the boundary is wrong. propose_change split_end refuses non-MIPS.",
+  "by": "manual-d0223434c6da4bd7",
+  "created_at": 1797194839.046491,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "sub_0801A750",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: the extent swallows the next function at 0x0801A768; propose_change split_end refuses non-MIPS projects, so nothing to match until the boundary is split.",
+  "by": "manual-d0223434c6da4bd7",
+  "created_at": 1797194849.073184,
+  "score_before": 200,
+  "score_after": 200
  }
 ]
