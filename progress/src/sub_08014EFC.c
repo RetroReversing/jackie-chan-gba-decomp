@@ -1,0 +1,28 @@
+typedef struct { u8 pad0[0xC]; u8 mC; } Anim;
+typedef struct Obj {
+    u8 m0_lo:2; u8 m0_b2:1; u8 m0_b3:1; u8 m0_hi:4;
+    u8 pad1[0x17]; Anim *m18; u8 pad1C[4]; s32 m20; u8 pad24[0xFE]; u16 m122;
+} Obj;
+void sub_080031E8(s8);
+void sub_08018F64(s8, s32);
+void sub_080018EC(void);
+
+void sub_08014EFC(Obj *obj)
+{
+    Obj *self = obj;
+
+    if (obj->m122 > 1) {
+        if (obj->m122 & 2)
+            obj->m18->mC |= 0x10;
+        else
+            obj->m18->mC &= 0xEF;
+    } else if (obj->m122 == 1) {
+        if (*(u8 *)0x03003E80 != 1)
+            sub_080031E8(0x19);
+    } else {
+        self->m0_b2 = 1;
+        self->m20 = 0;
+        self->m0_b3 = 1;
+        sub_08018F64(7, (s32)sub_080018EC);
+    }
+}
