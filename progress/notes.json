@@ -991,14 +991,6 @@
   "score_after": 1525
  },
  {
-  "function": "sub_08000C90",
-  "text": "Profile probe: this saved C scores 990 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796343505.135629,
-  "score_before": 1295,
-  "score_after": 990
- },
- {
   "function": "sub_080030E8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 985 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), the saved C scores 1395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -8118,5 +8110,13 @@
   "score_before": 2630,
   "score_after": 1130,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b771a83ed2d613e073db7c9ff548033b0b7307a4d10522c7e7ecb4980047b487"
+ },
+ {
+  "function": "sub_08000C90",
+  "text": "Profile probe: this saved C scores 990 under old_agbcc -mthumb-interwork -O2 (115 functions of this project were built with it), 1295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796343505.135629,
+  "score_before": 1295,
+  "score_after": 990
  }
 ]
