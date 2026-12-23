@@ -27,7 +27,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:dcda11d8eb4e26aa74982ff8a6883b235cb3553dfa1c2027f39345d5da84ee27"
  },
  {
-  "function": "sub_08018440",
+  "function": "actorTickMotionTimer",
   "text": "Profile probe: this saved C scores 925 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338678.7105951,
@@ -45,7 +45,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:edc2e2f528d830f6c348d957495a9ffc0dda9a4f83f31fe5ebd4d3f2390ea736"
  },
  {
-  "function": "sub_080095F0",
+  "function": "actorFinishCountdown",
   "text": "Profile probe: this saved C scores 705 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338680.531487,
@@ -54,7 +54,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:70eeb973eefc9f798aa2c4b2262327bb04c7baa84df3f0cccc02dcda16023718"
  },
  {
-  "function": "sub_08007854",
+  "function": "maybeSpawnMarkerSprite",
   "text": "Profile probe: this saved C scores 1230 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338681.879227,
@@ -81,7 +81,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c52430c581c2345ea34159cf8a07716c71ad84db307d8adabfb58cea3e5cd191"
  },
  {
-  "function": "sub_0801BAD4",
+  "function": "objAllocCenteredSprite",
   "text": "Profile probe: this saved C scores 205 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338683.380356,
@@ -1141,7 +1141,7 @@
   "score_after": 975
  },
  {
-  "function": "sub_08018440",
+  "function": "actorTickMotionTimer",
   "text": "Profile probe: this saved C scores 750 under old_agbcc -mthumb-interwork -O2 (9 of its 12 nearest matched neighbours were built with it), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343142.917871,
@@ -1954,7 +1954,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_08018440",
+  "function": "actorTickMotionTimer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 525 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 750 under its own settings (the saved C: 280); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796346729.982995,
@@ -2002,7 +2002,7 @@
   "score_after": 1875
  },
  {
-  "function": "sub_08003364",
+  "function": "countdownTick",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 15 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 65 under its own settings (the saved C: 15); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796346857.169971,
@@ -2154,7 +2154,7 @@
   "score_after": 2440
  },
  {
-  "function": "sub_08003150",
+  "function": "setScaledVolume",
   "text": "Profile probe: this saved C scores 1000 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1140 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347254.336294,
@@ -2674,7 +2674,7 @@
   "score_after": 350
  },
  {
-  "function": "sub_08018440",
+  "function": "actorTickMotionTimer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 525 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 750 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796349440.9467788,
@@ -3072,7 +3072,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:92095bb7fee2b5b17077107fd98329a55f1882bd8aa4b27a2ac46331cf913b1d"
  },
  {
-  "function": "sub_08009A3C",
+  "function": "actorTickStepTimer",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
   "created_at": 1796377381.871736,
@@ -3133,7 +3133,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2347a4ad31022dd2eb0793d08adcaec2032f3486066008d74f6eb3c424160fad"
  },
  {
-  "function": "sub_080122CC",
+  "function": "objBeginPhaseWait",
   "text": "jc-sweep4 batch sweep: existing library repair families only, no hand matching; moving on.",
   "by": "manual-93872359e4f44b80",
   "created_at": 1796379079.131469,
@@ -3382,7 +3382,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2edb1efb935001a9cb7b2dd98ca1976740b1f89d9a58eca1ba34e36bd5665319"
  },
  {
-  "function": "sub_0800BF94",
+  "function": "actorInstallCallback",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 425 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383563.728371,
@@ -3589,7 +3589,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4b8c828772b3c7a268767361c0decfaf51672b2ece917c83936fd097fda2a792"
  },
  {
-  "function": "sub_08003150",
+  "function": "setScaledVolume",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 690 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383579.1240761,
@@ -4740,7 +4740,7 @@
   "score_after": 1290
  },
  {
-  "function": "sub_08003150",
+  "function": "setScaledVolume",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1205 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1345 under its own settings (the saved C: 690); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796384990.255417,
@@ -4957,7 +4957,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c2d5d3a900296fcb1bb58bb98b7b825e6dc8df52c2831cb78684f0395c33615d"
  },
  {
-  "function": "sub_0800BF94",
+  "function": "actorInstallCallback",
   "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
   "by": "manual-4dfd40faa3b942b6",
   "created_at": 1796479020.943458,
@@ -5150,7 +5150,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:61837394264fad39a45f62bcbe4dc4bd0710e5fd8ac82cdc6f711574905f9eb6"
  },
  {
-  "function": "sub_0800BF94",
+  "function": "actorInstallCallback",
   "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
   "by": "manual-f89883bd6bb0486f",
   "created_at": 1796482186.9248471,
@@ -6391,7 +6391,7 @@
   "score_after": 505
  },
  {
-  "function": "sub_08003150",
+  "function": "setScaledVolume",
   "text": "Automated repair-family sweep: every family chained; no further child improves within the cap.",
   "by": "manual-bd38819d962a4fd1",
   "created_at": 1797195961.603189,
@@ -6526,7 +6526,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4bd1f24f9597eaf8d1b6d93651e3ec14e8cba1fac8ab6fa9d1e04f3f368b96b6"
  },
  {
-  "function": "sub_08003150",
+  "function": "setScaledVolume",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1205 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1345 under its own settings (the saved C: 30); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284692.600553,

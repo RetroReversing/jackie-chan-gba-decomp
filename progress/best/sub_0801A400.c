@@ -21,7 +21,7 @@ s32 randModulo(s32, s32);                         /* extern */
 u8 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 extern M2C_UNK actorBeginHoldState;
 extern M2C_UNK sub_0801A79C;
-extern M2C_UNK sub_0801A7DC;
+extern M2C_UNK objBeginRandomPick;
 extern M2C_UNK actorStartStateSeven;
 
 void sub_0801A400(void *arg0) {
@@ -68,7 +68,7 @@ void sub_0801A400(void *arg0) {
     }
     temp_r2 = actorCompareTarget(arg0, var_r5, 0x1E, 4, 0, 0);
     if (temp_r2 == 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801A7DC;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objBeginRandomPick;
         return;
     }
     if (1 & temp_r2) {

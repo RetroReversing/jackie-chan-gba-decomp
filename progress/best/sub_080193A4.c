@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
-extern M2C_UNK sub_080199B4;
+extern M2C_UNK objEnterLandedState;
 
 typedef struct {
     u8 m0;
@@ -61,7 +61,7 @@ void sub_080193A4(void *arg0) {
     temp_r0 = (((Rec_sub_080193A4_arg0 *) arg0)->m44);
     if (temp_r0 != 0) {
         (((Rec_sub_080193A4_arg0 *) arg0)->m44) = (s32) (temp_r0 - 1);
-        (((Rec_sub_080193A4_arg0 *) arg0)->m20) = &sub_080199B4;
+        (((Rec_sub_080193A4_arg0 *) arg0)->m20) = &objEnterLandedState;
         return;
     }
     temp_r0_2 = objActorOutOfRange(arg0, 4, 4);

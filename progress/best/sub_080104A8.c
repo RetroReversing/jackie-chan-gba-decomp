@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 s32 objActorOutOfRange(void *);                 /* extern */
-M2C_UNK sub_08011990(void *);                       /* extern */
+M2C_UNK objBeginInRangeState(void *);                       /* extern */
 
 typedef struct {
     char pad0[0x18];
@@ -78,7 +78,7 @@ s32 __repair_result_temp_r5_2;
     }
     temp_r0 = objActorOutOfRange(arg0);
     if (!(3 & temp_r0)) {
-        sub_08011990(arg0);
+        objBeginInRangeState(arg0);
     } else {
         if ((1 & temp_r0) && !((((Rec_sub_080104A8_arg0 *) arg0)->m58) & 0x808)) {
             s32 temp_r5_a1;

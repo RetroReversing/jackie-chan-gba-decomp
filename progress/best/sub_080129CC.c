@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 u32 randModulo(s32, s32);                         /* extern */
 s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
-s32 sub_08009ADC(void *);                           /* extern */
+s32 spriteOffscreenX(void *);                           /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
 extern M2C_UNK sub_08012B5C;
@@ -123,7 +123,7 @@ void sub_080129CC(void *arg0) {
         }
     } }
     temp_r5 = objActorOutOfRange(__repair_hdr_arg0, 0x2D, 3);
-    if ((sub_08009ADC(arg0) != 0) && (temp_r5 == 0)) {
+    if ((spriteOffscreenX(arg0) != 0) && (temp_r5 == 0)) {
         if ((((Rec_sub_080129CC_var_r7 *) var_r7)->mE0) != 0) {
             var_r0_2 = &sub_08014B08;
         } else {

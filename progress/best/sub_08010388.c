@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080117D0(void *);                       /* extern */
+M2C_UNK actorSetupDefaults(void *);                       /* extern */
 extern M2C_UNK actorLinkedAnimGate;
 
 typedef struct { unsigned char pad[132]; void * value; } __repair_field_84;
@@ -46,7 +46,7 @@ do {
 }
     __repair_result_temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x58);
     if (!(1 & __repair_result_temp_r0_2)) {
-        do { sub_080117D0(arg0); } while (0);
+        do { actorSetupDefaults(arg0); } while (0);
         return;
     }
     if ((__repair_result_temp_r0_2 & 0x404) && ((s32) (M2C_FIELD(arg0, u8 *, 0x28) << 0x1C) < 0)) {

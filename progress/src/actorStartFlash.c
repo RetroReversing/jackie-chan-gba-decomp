@@ -38,18 +38,23 @@ typedef struct {
     u8 mC;
 } Rec_sub_080121C8_temp_r2;
 
-void actorStartFlash(void *arg0) {
+/**
+ * Starts the hit flash when the actor has flag bit 3 set. It resets the sprite's state fields, clears
+ * its 0x08 bit, sets the flash counter to 100 frames, installs actorUpdateFlash as the update
+ * callback, and then runs objRunAltCallback once.
+ */
+void actorStartFlash(void *actor) {
     s32 lit0_;
-    void *temp_r2;
+    void *sprite;
 
-    temp_r2 = (((Rec_sub_080121C8_arg0 *) arg0)->m18);
+    sprite = (((Rec_sub_080121C8_arg0 *) actor)->m18);
     lit0_ = 9;
-    (((Rec_sub_080121C8_temp_r2 *) temp_r2)->m8) = lit0_;
-    (((Rec_sub_080121C8_temp_r2 *) temp_r2)->m9) = 0;
-    (((Rec_sub_080121C8_temp_r2 *) temp_r2)->mB) = 0;
-    (((Rec_sub_080121C8_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_080121C8_temp_r2 *) temp_r2)->mC));
-    (((Rec_sub_080121C8_arg0 *) arg0)->m44) = 0x64;
-    (((Rec_sub_080121C8_arg0 *) arg0)->m24) = &actorUpdateFlash;
-    (((Rec_sub_080121C8_arg0 *) arg0)->m20) = &objRunAltCallback;
-    ((void (*)()) ((((Rec_sub_080121C8_arg0 *) arg0)->m20)))(arg0);
+    (((Rec_sub_080121C8_temp_r2 *) sprite)->m8) = lit0_;
+    (((Rec_sub_080121C8_temp_r2 *) sprite)->m9) = 0;
+    (((Rec_sub_080121C8_temp_r2 *) sprite)->mB) = 0;
+    (((Rec_sub_080121C8_temp_r2 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_080121C8_temp_r2 *) sprite)->mC));
+    (((Rec_sub_080121C8_arg0 *) actor)->m44) = 0x64;
+    (((Rec_sub_080121C8_arg0 *) actor)->m24) = &actorUpdateFlash;
+    (((Rec_sub_080121C8_arg0 *) actor)->m20) = &objRunAltCallback;
+    ((void (*)()) ((((Rec_sub_080121C8_arg0 *) actor)->m20)))(actor);
 }

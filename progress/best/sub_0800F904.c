@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
-M2C_UNK sub_080117D0(void *);                       /* extern */
+M2C_UNK actorSetupDefaults(void *);                       /* extern */
 extern M2C_UNK sub_08010234;
 extern M2C_UNK sub_080110A8;
 extern M2C_UNK wanderFinishCallback;
@@ -141,7 +141,7 @@ void sub_0800F904(void *arg0) {
     }
     if (!((((Rec_sub_0800F904_arg0 *) arg0)->m58) & 1))
     {
-        sub_080117D0(arg0);
+        actorSetupDefaults(arg0);
         return;
     }
     temp_r1 = M2C_FIELD((((Rec_sub_0800F904_arg0 *) arg0)->m18), u8 *, 8);

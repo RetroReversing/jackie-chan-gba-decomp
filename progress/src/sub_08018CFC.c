@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 s32 poolAllocRecord(s32, s32);                         /* extern */
-extern M2C_UNK sub_08018D20;
+extern M2C_UNK actorDelayTick;
 
 void sub_08018CFC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = poolAllocRecord(0x4C, 0x03004B20);
     M2C_FIELD(arg0, s8 *, 3) = 0xA;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08018D20;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorDelayTick;
 }

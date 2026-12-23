@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08009A3C;
+extern M2C_UNK actorTickStepTimer;
 extern M2C_UNK actorInitLinkedAnim;
 
 typedef struct {
@@ -80,6 +80,6 @@ void actorInitDefaults(void *arg0_in_in) {
     (((Rec_sub_08010AAC_arg0 *) actor)->m6C) = 0x100;
     }
     (((Rec_sub_08010AAC_arg0 *) arg0)->m24) = &actorInitLinkedAnim;
-    (((Rec_sub_08010AAC_arg0 *) arg0)->m20) = &sub_08009A3C;
+    (((Rec_sub_08010AAC_arg0 *) arg0)->m20) = &actorTickStepTimer;
     (((Rec_sub_08010AAC_arg0 *) arg0)->m50) = 0xA0;
 }

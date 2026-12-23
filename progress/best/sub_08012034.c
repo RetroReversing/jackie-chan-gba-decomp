@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08009A3C;
+extern M2C_UNK actorTickStepTimer;
 extern M2C_UNK sub_08012170;
 
 typedef struct {
@@ -77,7 +77,7 @@ void sub_08012034(void *arg0) {
         (((Rec_sub_08012034_arg0 *) arg0)->m28) = (u8) (0x10 | (((Rec_sub_08012034_arg0 *) arg0)->m28));
         (((Rec_sub_08012034_arg0 *) arg0)->m6C) = 0x300;
         (((Rec_sub_08012034_arg0 *) arg0)->m28) = (u8) (1 | (((Rec_sub_08012034_arg0 *) arg0)->m28) | 2);
-        (((Rec_sub_08012034_arg0 *) arg0)->m20) = &sub_08009A3C;
+        (((Rec_sub_08012034_arg0 *) arg0)->m20) = &actorTickStepTimer;
         (((Rec_sub_08012034_arg0 *) arg0)->m50) = 0xA0;
         return;
     }

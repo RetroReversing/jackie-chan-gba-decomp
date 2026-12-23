@@ -21,7 +21,7 @@ s32 randModulo(s32, s32);                         /* extern */
 s32 objActorOutOfRange(void *, s32, s32);                 /* extern */
 M2C_UNK actorSetFacingFromTarget(void *);                       /* extern */
 M2C_UNK actorStartGoal(void *, s32, s32);             /* extern */
-M2C_UNK sub_080164BC(void *);                       /* extern */
+M2C_UNK actorSetupWanderDefaults(void *);                       /* extern */
 extern M2C_UNK objUpdateWander;
 extern M2C_UNK objEnterWanderState;
 
@@ -38,7 +38,7 @@ void actorChooseNextAction(void *actor) {
     s32 wanderX;
 
     if (!(M2C_FIELD(actor, s32 *, 0x58) & 1)) {
-        sub_080164BC(actor);
+        actorSetupWanderDefaults(actor);
         return;
     }
     M2C_FIELD(actor, s32 *, 0x68) = 0;

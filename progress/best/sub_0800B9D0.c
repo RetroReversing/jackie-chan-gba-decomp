@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK actorHandOffPair(void *);                       /* extern */
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 M2C_UNK sub_080055D4(u16 *);                        /* extern */
-s32 sub_08009EF0(void *, s32);                      /* extern */
+s32 anyMaskedSlotFlagged(void *, s32);                      /* extern */
 s32 sub_0800B370(void *, s32, s32);                 /* extern */
 M2C_UNK sub_0800BD7C(void *);                       /* extern */
 extern M2C_UNK sub_0800AB5C;
@@ -112,7 +112,7 @@ void sub_0800B9D0(void *arg0) {
             if (1 & M2C_FIELD(temp_r1_2, u8 *, 0xC)) {
                 var_r1 = 0x20;
             }
-            if ((sub_08009EF0(arg0, var_r1) != 0) && (var_r5 == NULL)) {
+            if ((anyMaskedSlotFlagged(arg0, var_r1) != 0) && (var_r5 == NULL)) {
                 temp_r1_4 = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
                 var_r5_2 = (M2C_UNK *)0x0800AF15;
                 if (temp_r1_4 != NULL) {
@@ -135,7 +135,7 @@ void sub_0800B9D0(void *arg0) {
             goto block_45;
         }
 block_45:
-        if ((0x40 & *(u16 *)0x03004FD4) && (sub_08009EF0(arg0, 0x40) != 0) && !(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & 8) && (var_r5 == NULL)) {
+        if ((0x40 & *(u16 *)0x03004FD4) && (anyMaskedSlotFlagged(arg0, 0x40) != 0) && !(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58) & 8) && (var_r5 == NULL)) {
             var_r5_2 = &actorInitAnim;
             temp_r1_5 = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
             if (temp_r1_5 != NULL) {
@@ -155,7 +155,7 @@ block_45:
             }
             goto block_108;
         }
-        if ((0x80 & *(u16 *)0x03004FD4) && (sub_08009EF0(arg0, 0x80) != 0) && !(opk0_ = 0x10, opk0_ &= M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58)) && (var_r5 == NULL)) {
+        if ((0x80 & *(u16 *)0x03004FD4) && (anyMaskedSlotFlagged(arg0, 0x80) != 0) && !(opk0_ = 0x10, opk0_ &= M2C_FIELD(__repair_hdr_arg0, s32 *, 0x58)) && (var_r5 == NULL)) {
             temp_r1_6 = M2C_FIELD(__repair_hdr_arg0, u16 **, 0x84);
             var_r5_2 = &actorEnterHoldState;
             if (temp_r1_6 != NULL) {

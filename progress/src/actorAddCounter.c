@@ -2,7 +2,11 @@ extern u32 curActorPtr;
 extern u32 gRelocBase;
 void setEaseTarget(u8);
 
-void actorAddCounter(s32 arg0) {
+/**
+ * Adds amount to the current actor's counter byte at offset 0x2C, capping the total at 100. It then
+ * passes the new value to setEaseTarget. objOnPickup calls it when the player collects an item.
+ */
+void actorAddCounter(s32 amount) {
     u32 p, base;
     p = (u32)&curActorPtr;
     base = (u32)&gRelocBase;
@@ -15,9 +19,9 @@ void actorAddCounter(s32 arg0) {
     }
     do {
         base = p + 0x2C;
-        arg0 += *(u8 *)base;
-        if (arg0 > 100) arg0 = 100;
-        *(u8 *)base = arg0;
+        amount += *(u8 *)base;
+        if (amount > 100) amount = 100;
+        *(u8 *)base = amount;
         setEaseTarget(*(u8 *)base);
     } while (0);
 }

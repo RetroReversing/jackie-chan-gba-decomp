@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08009A3C;
+extern M2C_UNK actorTickStepTimer;
 
 void sub_08009A24(void *arg0) {
     if (!(M2C_FIELD(arg0, s32 *, 0x58) & 1)) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_08009A3C;
+        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &actorTickStepTimer;
     }
 }

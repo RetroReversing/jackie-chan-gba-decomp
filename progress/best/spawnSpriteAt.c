@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 *objSpawnEntity();                                /* extern */
-M2C_UNK sub_080094B0(u16 *);                        /* extern */
+M2C_UNK syncSpritePosition(u16 *);                        /* extern */
 
 u16 *spawnSpriteAt(s32 arg1, s32 arg2, u16 arg3) {
     s32 sp0;
@@ -33,7 +33,7 @@ u16 *spawnSpriteAt(s32 arg1, s32 arg2, u16 arg3) {
     do { M2C_FIELD(var_r4, s32 *, 0x5C) = (s32) (arg1 << 8);
     M2C_FIELD(var_r4, s32 *, 0x60) = (s32) (arg2 << 8); } while (0);
     M2C_FIELD(var_r4, s32 *, 0x64) = (s32) (sp0 << 8);
-    sub_080094B0(var_r4);
+    syncSpritePosition(var_r4);
     M2C_FIELD(M2C_FIELD(var_r4, M2C_UNK **, 0x18), u8 *, 0x23) = (u8) *(u8 *)0x03004BB8;
     return temp_r0;
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 sub_08009A3C;
+extern s32 actorTickStepTimer;
 extern s32 sub_080129CC;
 extern s32 sub_08013A0C;
 
@@ -51,7 +51,7 @@ void sub_08013E54(void *arg0) {
         (*(u32 *)((s8 *)arg0 + 0x6C)) = 0U;
         (*(u32 *)((s8 *)arg0 + 0x70)) = 0U;
         (*(u8 *)((s8 *)arg0 + 0x28)) = (u8) (opk0_ = 1, opk0_ |= (0x7F & (*(u8 *)((s8 *)arg0 + 0x28))));
-        (*(s32 *)((s8 *)arg0 + 0x50)) = 0xA0; (*(s32 **)((s8 *)arg0 + 0x20)) = &sub_08009A3C; (*(s32 **)((s8 *)arg0 + 0x24)) = &sub_08013A0C;
+        (*(s32 *)((s8 *)arg0 + 0x50)) = 0xA0; (*(s32 **)((s8 *)arg0 + 0x20)) = &actorTickStepTimer; (*(s32 **)((s8 *)arg0 + 0x24)) = &sub_08013A0C;
         return;
     }
     temp_r2 = (*(s32 **)((s8 *)arg0 + 0x18));

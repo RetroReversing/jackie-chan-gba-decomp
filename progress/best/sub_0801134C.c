@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_080098B0(void *, s32, s32, s32);                 /* extern */
-extern M2C_UNK sub_08009A3C;
+extern M2C_UNK actorTickStepTimer;
 extern M2C_UNK sub_08010B24;
 extern M2C_UNK wanderFinishCallback;
 
@@ -146,7 +146,7 @@ block_29:
         M2C_FIELD(__p_tail, u32 *, 0x70) = temp_r1_7;
         M2C_FIELD(__p_tail, u8 *, 0x28) = (u8) ((0x7F & M2C_FIELD(__p_tail, u8 *, 0x28)) | 1);
         M2C_FIELD(__p_tail, M2C_UNK **, 0x24) = &sub_08010B24;
-        M2C_FIELD(__p_tail, M2C_UNK **, 0x20) = &sub_08009A3C;
+        M2C_FIELD(__p_tail, M2C_UNK **, 0x20) = &actorTickStepTimer;
         M2C_FIELD(__p_tail, s32 *, 0x50) = 0xA0;
     }
 }

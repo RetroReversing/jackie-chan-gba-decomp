@@ -31,10 +31,10 @@ void sub_080123E8(Obj *);
 void objStartFall(Obj *);
 void sub_08011A68(Obj *);
 void sub_080122A8(Obj *);
-void sub_080122CC(Obj *);
+void objBeginPhaseWait(Obj *);
 void sub_08012300(Obj *);
-void sub_08012320(Obj *);
-void sub_08012350(Obj *);
+void objBeginLongWait(Obj *);
+void objBeginTimedPhase(Obj *);
 void sub_08012380(Obj *);
 
 static inline void SetHandle(Obj *o, s32 id) {
@@ -68,7 +68,7 @@ void objSetAnimByKind(Obj *arg0) {
         break;
     case 0x57:
         animId = 0x69;
-        init = sub_080122CC;
+        init = objBeginPhaseWait;
         arg0->b4 = 1;
         obj->b2B = 5;
         break;
@@ -164,13 +164,13 @@ void objSetAnimByKind(Obj *arg0) {
         break;
     case 0x67:
         animId = 0x70;
-        init = sub_08012320;
+        init = objBeginLongWait;
         arg0->b4 = 1;
         obj->b2B = 5;
         break;
     case 0x68:
         animId = 0x40;
-        init = sub_08012350;
+        init = objBeginTimedPhase;
         arg0->b4 = 1;
         obj->b2B = 5;
         break;

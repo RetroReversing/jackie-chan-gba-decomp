@@ -5,7 +5,7 @@ typedef struct { u16 m0; u16 m2; u16 m4; u16 m6; } Range;
 typedef struct { u8 m0; u8 pad[11]; } Kind;
 u32 randNext(void);
 u32 randModulo(u32, u32);
-s32 sub_08009ADC(Obj *);
+s32 spriteOffscreenX(Obj *);
 s32 actorStartAnimByOrder(Obj *, void (*)(Obj *));
 void sub_080129CC(Obj *);
 void sub_08013C48(Obj *);
@@ -59,7 +59,7 @@ void objPickIdleAction(Obj *o) {
     o->m6C = 0;
     o->m70 = 0;
     roll = RandN(0xFF);
-    if (roll <= 9 || sub_08009ADC(o) != 0) {
+    if (roll <= 9 || spriteOffscreenX(o) != 0) {
         x = RandRange(D_030053B0[o->m5 > 5].m0, D_030053B0[o->m5 > 5].m0);
         y = RandRange(D_030053B0[self->m5 > 5].m4, D_030053B0[self->m5 > 5].m6);
         self->m44 = x;

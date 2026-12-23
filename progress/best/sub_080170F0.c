@@ -1,7 +1,7 @@
 typedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; } Spr;
 typedef struct Ent {
     u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(void); u8 pad24[4];
-    u8 m28_0:3; u8 flip:1; u8 m28_4:1; u8 m28_5:2; u8 m28_7:1;
+    u8 m28_0:3; s8 flip:1; u8 m28_4:1; u8 m28_5:2; u8 m28_7:1;
     u8 m29_0:1; u8 m29_1:7;
     u8 pad2A[0x3A]; s32 m64; s32 m68;
 } Ent;
@@ -10,11 +10,13 @@ extern u16 *curActorPtr;
 void sub_080182B4(Ent *a, Ent *b);
 void objUpdateLinkedChild(void);
 
-static inline Ent *resolve(u16 *h) {
-    u32 base = gRelocBase;
-    if (h)
-        h = (u16 *)(*h + base);
-    return (Ent *)h;
+static inline Ent *resolve(u16 **slot) {
+    u32 base = (u32)&gRelocBase;
+    u16 *h = *slot;
+    u16 *e = h;
+    base = *(u32 *)base;
+    if (h) { e = (u16 *)(u32)*e; e = (u16 *)((u32)e + base); }
+    return (Ent *)e;
 }
 
 static inline void setAnim(Spr *s, int n) {
@@ -25,7 +27,8 @@ static inline void setAnim(Spr *s, int n) {
 }
 
 void sub_080170F0(Ent *o) {
-    Ent *e = resolve(curActorPtr);
+    Ent *t = resolve(&curActorPtr);
+    Ent *e = t;
     setAnim(o->m18, 4);
     sub_080182B4(e, o);
     e->m18->mC &= 0xEF;

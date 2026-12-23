@@ -11,7 +11,7 @@ u32 objActorOutOfRange(Obj *, u32, u32);
 void actorStartGoal(Obj *, u32, u32);
 void actorSetPendingCallback(Obj *, void (*)(Obj *));
 void objEnterPausedState(Obj *, void (*)(Obj *));
-void sub_080164BC(Obj *);
+void actorSetupWanderDefaults(Obj *);
 void actorChooseNextAction(Obj *);
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
@@ -26,7 +26,7 @@ void objUpdateWander(Obj *o) {
     u32 actionFlags;
 
     if (!(o->m58 & 1)) {
-        sub_080164BC(o);
+        actorSetupWanderDefaults(o);
         return;
     }
     actionFlags = objActorOutOfRange(o, 0x5A, 0x10);

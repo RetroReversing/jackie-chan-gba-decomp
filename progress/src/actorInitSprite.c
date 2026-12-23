@@ -1,6 +1,6 @@
 void sub_080173CC(void);
 void actorAnimCountdownTick(void);
-void sub_08017878(void);
+void actorSnapToBound(void);
 void sub_080178A8(void);
 void actorSetSpriteDelay(void);
 void sub_080178E4(void);
@@ -31,7 +31,7 @@ typedef struct {
  * a pointer, not a direct call.
  */
 void actorInitSprite(Obj *actor) {
-    actor->m34 = sub_08017878;
+    actor->m34 = actorSnapToBound;
     actor->m38 = sub_080178A8;
     actor->m3C = actorSetSpriteDelay;
     actor->m40 = sub_080178E4;

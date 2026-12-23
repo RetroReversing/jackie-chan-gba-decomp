@@ -18,9 +18,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK objAllocSlot(u16);                          /* extern */
 
-s32 objTryAllocSlot(u16 arg0) {
+/**
+ * Tries to claim an object slot for a new object with the given mode, but only while two engine flags
+ * are both set. If so, it calls objAllocSlot and returns -1; otherwise it returns 0 and does nothing.
+ */
+s32 objTryAllocSlot(u16 mode) {
     if ((*(s32 *)0x03002C50 != 0) && (*(s32 *)0x03003E60 != 0)) {
-        objAllocSlot(arg0);
+        objAllocSlot(mode);
         return -1;
     }
     return 0;

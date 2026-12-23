@@ -16,20 +16,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080095F0(void *);                       /* extern */
+M2C_UNK actorFinishCountdown(void *);                       /* extern */
 
-void actorCountdownStep(void *arg0) {
-    s32 lit0_;
-    u16 temp_r0;
+/**
+ * Advances an actor's countdown by one frame. While the timer at +0x122 runs, it sets a global flag at
+ * 0x03003C80 when the timer reaches 60. When the timer hits zero, it calls actorFinishCountdown and
+ * clears the actor's per-frame callback at +0x20.
+ */
+void actorCountdownStep(void *actor) {
+    s32 flag;
+    u16 timer;
 
-    temp_r0 = M2C_FIELD(arg0, u16 *, 0x122);
-    if (temp_r0 != 0) {
-        if (temp_r0 == 0x3C) {
-            lit0_ = 1;
-            *(s8 *)0x03003C80 = lit0_;
+    timer = M2C_FIELD(actor, u16 *, 0x122);
+    if (timer != 0) {
+        if (timer == 0x3C) {
+            flag = 1;
+            *(s8 *)0x03003C80 = flag;
         }
     } else {
-        do { do { sub_080095F0(arg0); } while (0); } while (0);
-        M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        do { do { actorFinishCountdown(actor); } while (0); } while (0);
+        M2C_FIELD(actor, s32 *, 0x20) = 0;
     }
 }

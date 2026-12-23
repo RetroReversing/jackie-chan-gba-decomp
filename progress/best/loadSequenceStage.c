@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
 u16 *objSpawnEntity(s32);                             /* extern */
-s32 sub_08004594();                             /* extern */
+s32 objDestroyAll();                             /* extern */
 u8 tierForValue(u8, s32);                           /* extern */
 s32 sub_0800E25C(s32, s32, s32);                /* extern */
 s32 runChoicePrompt();                             /* extern */
@@ -95,6 +95,6 @@ void loadSequenceStage(void) {
     (*(u16 *)((s8 *)((void *)lit_3004AE0) + 0xE)) = (u16) (0xFFFF | (*(u16 *)((s8 *)((void *)lit_3004AE0) + 0xE)));
     (*(s16 *)((s8 *)((void *)lit_3004AE0) + 6)) = 9; } while (0);
     sub_0801CCD6(lit_3004AE0);
-    sub_08004594();
+    objDestroyAll();
     sub_0801BE90(0x03004B20, 0);
 }

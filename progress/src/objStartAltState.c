@@ -44,7 +44,7 @@ static inline void SetAnim(struct Sprite *sprite, u8 id)
 /**
  * Switches an object into its alternate state: it sets the sprite to animation 5, clears the bit
  * flags, and sets two speed fields (0x200 and 0x280). It then installs the alt callbacks and runs
- * objRunAltCallback once. Called by sub_08011800.
+ * objRunAltCallback once. Called by objStartIdleState.
  */
 void objStartAltState(struct Obj *obj)
 {

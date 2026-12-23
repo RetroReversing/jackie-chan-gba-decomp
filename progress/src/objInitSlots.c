@@ -1,5 +1,5 @@
 extern void sub_080044F4(void *, s32);
-extern s32 D_03000B40;
+extern s32 gPhaseHook;
 extern s32 gObjPreHook;
 extern s32 gObjDoneHook;
 extern s32 D_03005040;
@@ -9,13 +9,13 @@ struct Obj { u8 pad0[0x10]; s32 m10; u8 pad14[0x14]; s32 m28[0x100]; u8 pad428[0
 
 /**
  * Initializes an object's slot table. It clears the object pre and done hooks and the global at
- * D_03000B40, runs sub_080044F4 on the object, fills all 256 slots with the gSlotDefaults value, saves
+ * gPhaseHook, runs sub_080044F4 on the object, fills all 256 slots with the gSlotDefaults value, saves
  * the object's m10 field to D_03005040, and clears the object's flag bit 0.
  */
 void objInitSlots(struct Obj *obj, s32 setupArg) {
     u32 slot;
 
-    D_03000B40 = 0;
+    gPhaseHook = 0;
     gObjPreHook = 0;
     gObjDoneHook = 0;
     sub_080044F4(obj, setupArg);

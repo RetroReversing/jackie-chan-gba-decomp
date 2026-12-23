@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
-s32 sub_080149D8(void *);                       /* extern */
+s32 actorSetupDefaultsCopy(void *);                       /* extern */
 s32 actorStartAnimByOrder(void *, s32 *);            /* extern */
 extern s32 objPickIdleAction;
 extern s32 objFinishTimedAnim;
@@ -206,7 +206,7 @@ block_29:
     return;
 repair_exit:
     if (!(opk1_ = 1, opk1_ &= (((Rec_sub_08012D80_arg0 *) arg0)->m58))) {
-            sub_080149D8(arg0);
+            actorSetupDefaultsCopy(arg0);
         }
         return;
 }

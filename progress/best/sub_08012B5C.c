@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 s32 objActorOutOfRange(void *, s32, s32);                  /* extern */
-s32 sub_08009ADC(void *);                           /* extern */
+s32 spriteOffscreenX(void *);                           /* extern */
 s32 sub_08014298(void *, void (*)(void *));         /* extern */
 s32 sub_08014354(void *, void (*)(void *));         /* extern */
-M2C_UNK sub_080149D8(void *);                       /* extern */
+M2C_UNK actorSetupDefaultsCopy(void *);                       /* extern */
 extern M2C_UNK sub_08013C48;
 extern M2C_UNK objFinishTimedAnim;
 
@@ -124,7 +124,7 @@ do {
 } while (0);
 }
     if (!((((Rec_sub_08012B5C_arg0 *) arg0)->m58) & 1)) {
-        sub_080149D8(arg0);
+        actorSetupDefaultsCopy(arg0);
         return;
     }
     (((Rec_sub_08012B5C_arg0 *) arg0)->m6C) = 0;
@@ -177,7 +177,7 @@ do {
     (((Rec_sub_08012B5C_arg0 *) arg0)->m68) = 0;
 block_24:
     if (((((Rec_sub_08012B5C_arg0 *) arg0)->m68) != 0) || ((((Rec_sub_08012B5C_arg0 *) arg0)->m6C) != 0) || (temp_r2 = (((Rec_sub_08012B5C_arg0 *) arg0)->m70), (temp_r2 != 0))) {
-        if (sub_08009ADC(arg0) != 0) {
+        if (spriteOffscreenX(arg0) != 0) {
             (((Rec_sub_08012B5C_arg0 *) arg0)->m68) = (s32) ((((Rec_sub_08012B5C_arg0 *) arg0)->m68) * 4);
         }
         temp_r2_2 = *(s32 *)(0x030053C0 + ((((Rec_sub_08012B5C_arg0 *) arg0)->m5) * 0xC));

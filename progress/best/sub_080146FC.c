@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
-extern M2C_UNK sub_08009A3C;
+extern M2C_UNK actorTickStepTimer;
 extern M2C_UNK sub_08013A0C;
 extern M2C_UNK objFinishTimedAnim;
 
@@ -206,7 +206,7 @@ block_29:
         (((Rec_sub_080146FC_arg0 *) arg0)->m70) = temp_r1_8;
         (((Rec_sub_080146FC_arg0 *) arg0)->m28) = (u8) ((0x7F & (((Rec_sub_080146FC_arg0 *) arg0)->m28)) | 1);
         (((Rec_sub_080146FC_arg0 *) arg0)->m24) = &sub_08013A0C;
-        (((Rec_sub_080146FC_arg0 *) arg0)->m20) = &sub_08009A3C;
+        (((Rec_sub_080146FC_arg0 *) arg0)->m20) = &actorTickStepTimer;
         (((Rec_sub_080146FC_arg0 *) arg0)->m50) = 0xA0;
     }
 }

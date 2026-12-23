@@ -31,7 +31,7 @@ extern M2C_UNK sub_08011C2C;
 extern M2C_UNK sub_08011C30;
 extern M2C_UNK sub_08011C34;
 extern M2C_UNK actorIdleSwapCallback;
-extern M2C_UNK sub_08011CA0;
+extern M2C_UNK objBeginRunState;
 
 typedef struct {
     u8 m0;
@@ -112,7 +112,7 @@ void sub_0800F630(void *arg0_in_in) {
     *temp_r1 = &actorIdleSwapCallback;
     temp_r1_2 = temp_r1;
     temp_r1_2 -= 4;
-    (((Rec_sub_0800F630_temp_r1_2 *) temp_r1_2)->m0) = &sub_08011CA0;
+    (((Rec_sub_0800F630_temp_r1_2 *) temp_r1_2)->m0) = &objBeginRunState;
     (((Rec_sub_0800F630_temp_r1_2 *) temp_r1_2)->mC) = &sub_08011A68;
     (((Rec_sub_0800F630_arg0 *) arg0)->m29) = (u8) ((opk0_ = 8, opk0_ |= (((Rec_sub_0800F630_arg0 *) arg0)->m29)) & ~0x10);
     (((Rec_sub_0800F630_arg0 *) arg0)->m18) = poolAllocRecord(0x60, 0x03004B20);

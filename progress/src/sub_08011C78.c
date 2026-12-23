@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK sub_080109D4;
-extern M2C_UNK sub_0801687C;
+extern M2C_UNK objBeginFallTimer;
 
 typedef struct {
     char pad0[0x18];
@@ -46,5 +46,5 @@ void sub_08011C78(void *arg0) {
     (((Rec_sub_08011C78_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_08011C78_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_08011C78_temp_r2 *) temp_r2)->mC));
     (((Rec_sub_08011C78_arg0 *) arg0)->m24) = &sub_080109D4;
-    (((Rec_sub_08011C78_arg0 *) arg0)->m20) = &sub_0801687C;
+    (((Rec_sub_08011C78_arg0 *) arg0)->m20) = &objBeginFallTimer;
 }

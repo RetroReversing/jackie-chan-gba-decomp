@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0801687C;
+extern M2C_UNK objBeginFallTimer;
 
 void sub_08016D5C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801687C;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objBeginFallTimer;
 }

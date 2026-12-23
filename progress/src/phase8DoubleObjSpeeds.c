@@ -21,7 +21,7 @@ void *findObjById(s32);                            /* extern */
 
 /**
  * Hook for the owner's phase 8: it sends cue 0x2B through setCmdByte, then doubles the byte at +0x2C
- * on each of objects 0x72, 0x71 and 0x70 that exist. Installed by sub_08007744.
+ * on each of objects 0x72, 0x71 and 0x70 that exist. Installed by enterPhase8.
  */
 void phase8DoubleObjSpeeds(void *owner) {
     void *objA;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800BF94();                             /* extern */
+M2C_UNK actorInstallCallback();                             /* extern */
 M2C_UNK sub_08018304(void *, s32, s32);             /* extern */
 M2C_UNK sub_08018318(void *, s32, s32);             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
@@ -67,7 +67,7 @@ void objUpdateLinkedChild(void *obj) {
     }
     sub_08018318(linked + 0x34, 0x20, 0);
     if (((s32) M2C_FIELD(linked, s32 *, 0x60) < 0) && ((s32) (M2C_FIELD(linked, u8 *, 0xD8) << 0x1C) < 0)) {
-        sub_0800BF94();
+        actorInstallCallback();
         goto block_13;
     }
     if (!(M2C_FIELD(linked, s32 *, 0x58) & 1)) {

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK sub_08004900(s32);                          /* extern */
+M2C_UNK waitVBlankSeconds(s32);                          /* extern */
 M2C_UNK sub_08018ED0(s32);                          /* extern */
 M2C_UNK counterStart(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
@@ -63,7 +63,7 @@ __repair_addr = (char *)((void *)lit_40000D4);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held0_;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
-    sub_08004900(3);
+    waitVBlankSeconds(3);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = held0_; (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held0_; (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = 0;
@@ -79,7 +79,7 @@ __repair_addr = (char *)((void *)lit_40000D4);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held0_;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
-    sub_08004900(3);
+    waitVBlankSeconds(3);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = held0_;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held0_;
@@ -97,7 +97,7 @@ __repair_addr = (char *)((void *)lit_40000D4);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = held0_;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
     sub_0801CCD6(0x03004AE0);
-    sub_08004900(3);
+    waitVBlankSeconds(3);
     counterStart(7, 0);
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
     (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = held0_;

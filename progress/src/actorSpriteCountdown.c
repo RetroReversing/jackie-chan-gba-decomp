@@ -27,16 +27,21 @@ typedef struct {
     void *m20;
 } Rec_sub_08007B8C_arg0;
 
-void actorSpriteCountdown(void *arg0) {
-    u8 temp_r0;
+/**
+ * Per-frame countdown for an actor sprite. While the counter at +4 is above zero it counts down,
+ * re-arms itself at +0x24 and runs objRunAltCallback through the +0x20 slot. When the counter reaches
+ * zero it sets flag 4 in the flags byte at +0 and returns.
+ */
+void actorSpriteCountdown(void *actor) {
+    u8 count;
 
-    temp_r0 = (((Rec_sub_08007B8C_arg0 *) arg0)->m4);
-    if (temp_r0 == 0) {
-        (((Rec_sub_08007B8C_arg0 *) arg0)->m0) = (u8) (4 | (((Rec_sub_08007B8C_arg0 *) arg0)->m0));
+    count = (((Rec_sub_08007B8C_arg0 *) actor)->m4);
+    if (count == 0) {
+        (((Rec_sub_08007B8C_arg0 *) actor)->m0) = (u8) (4 | (((Rec_sub_08007B8C_arg0 *) actor)->m0));
         return;
     }
-    (((Rec_sub_08007B8C_arg0 *) arg0)->m4) = (u8) (temp_r0 - 1);
-    M2C_FIELD(arg0, void (**)(void *), 0x24) = actorSpriteCountdown;
-    (((Rec_sub_08007B8C_arg0 *) arg0)->m20) = &objRunAltCallback;
-    ((void (*)()) ((((Rec_sub_08007B8C_arg0 *) arg0)->m20)))(arg0);
+    (((Rec_sub_08007B8C_arg0 *) actor)->m4) = (u8) (count - 1);
+    M2C_FIELD(actor, void (**)(void *), 0x24) = actorSpriteCountdown;
+    (((Rec_sub_08007B8C_arg0 *) actor)->m20) = &objRunAltCallback;
+    ((void (*)()) ((((Rec_sub_08007B8C_arg0 *) actor)->m20)))(actor);
 }

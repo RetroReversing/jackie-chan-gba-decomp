@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0801761C;
+extern M2C_UNK actorFlipOnAnimEnd;
 
 typedef struct {
     char pad0[0x18];
@@ -43,5 +43,5 @@ void sub_080175FC(void *arg0) {
     (((Rec_sub_080175FC_temp_r2 *) temp_r2)->m9) = 0;
     (((Rec_sub_080175FC_temp_r2 *) temp_r2)->mB) = 0;
     (((Rec_sub_080175FC_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_080175FC_temp_r2 *) temp_r2)->mC));
-    (((Rec_sub_080175FC_arg0 *) arg0)->m20) = &sub_0801761C;
+    (((Rec_sub_080175FC_arg0 *) arg0)->m20) = &actorFlipOnAnimEnd;
 }

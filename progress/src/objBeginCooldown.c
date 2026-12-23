@@ -18,7 +18,7 @@ typedef struct {
     char pad2C[0x10];
     void (*cb3C)(void *);
 } Obj19E24;
-void sub_08019DA8(void *);
+void objTryHitTarget(void *);
 void objCooldownTick(void *);
 void actorSetFacingFromTarget(void *);
 
@@ -31,7 +31,7 @@ void objBeginCooldown(Obj19E24 *obj) {
     Sub19E24 *subRec;
 
     { u8 *p = &obj->m29; *p |= 4; }
-    obj->cb3C = sub_08019DA8;
+    obj->cb3C = objTryHitTarget;
     subRec = obj->sub;
     { u8 k = 5; subRec->m8 = k; }
     subRec->m9 = 0;

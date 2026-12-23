@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 u32 randModulo(void *, s32, s32);                         /* extern */
 s32 motionPositionOutOfRange(void *);                           /* extern */
-s32 sub_08009ADC(void *);                           /* extern */
+s32 spriteOffscreenX(void *);                           /* extern */
 s32 sub_08014298(void *, M2C_UNK *);                /* extern */
 s32 sub_08014354(void *, M2C_UNK *);                /* extern */
-extern M2C_UNK sub_08009A3C;
+extern M2C_UNK actorTickStepTimer;
 extern M2C_UNK sub_08012B5C;
 extern M2C_UNK objPickIdleAction;
 extern M2C_UNK sub_08013A0C;
@@ -153,11 +153,11 @@ s32 __repair_phase_temp_r1_6;
         (((Rec_sub_08014010_arg0 *) arg0)->m70) = temp_r1_2_own;
         (((Rec_sub_08014010_arg0 *) arg0)->m28) = (u8) ((0x7F & (((Rec_sub_08014010_arg0 *) arg0)->m28)) | 1);
         (((Rec_sub_08014010_arg0 *) arg0)->m24) = &sub_08013A0C;
-        (((Rec_sub_08014010_arg0 *) arg0)->m20) = &sub_08009A3C;
+        (((Rec_sub_08014010_arg0 *) arg0)->m20) = &actorTickStepTimer;
         (((Rec_sub_08014010_arg0 *) arg0)->m50) = 0xA0; } while (0);
         return;
     }
-    if (((((Rec_sub_08014010_var_r2 *) var_r2)->mE0) != 0) && (sub_08009ADC(arg0) != 0) && (randModulo(arg0, randNext(), 0xFF) <= 0x31U)) {
+    if (((((Rec_sub_08014010_var_r2 *) var_r2)->mE0) != 0) && (spriteOffscreenX(arg0) != 0) && (randModulo(arg0, randNext(), 0xFF) <= 0x31U)) {
         var_r0 = &sub_08014B08;
         goto block_50;
     }

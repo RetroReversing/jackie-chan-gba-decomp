@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 s32 randNext();                                 /* extern */
 s32 randModulo(s32, s32);                         /* extern */
 M2C_UNK objEnterPausedState(void *, void (*)(void *));     /* extern */
-M2C_UNK sub_080164BC(void *);                       /* extern */
+M2C_UNK actorSetupWanderDefaults(void *);                       /* extern */
 extern M2C_UNK objUpdateWander;
 
 /**
- * Wander step for an object. If the object's wander flag is clear, it hands off to sub_080164BC.
+ * Wander step for an object. If the object's wander flag is clear, it hands off to actorSetupWanderDefaults.
  * Otherwise it clears three timers, then with a 5-in-256 chance starts a timed walk with a random
  * speed and runs objUpdateWander next. If the roll fails, it pauses through objEnterPausedState and
  * runs this step again.
@@ -33,7 +33,7 @@ void objStartWander(void *obj) {
     s32 wanderTimer;
 
     if (!(M2C_FIELD(obj, s32 *, 0x58) & 1)) {
-        sub_080164BC(obj);
+        actorSetupWanderDefaults(obj);
         return;
     }
     M2C_FIELD(obj, s32 *, 0x68) = 0;

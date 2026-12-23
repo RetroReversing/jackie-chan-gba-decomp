@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08001ED8();                             /* extern */
+M2C_UNK resetSaveSnapshot();                             /* extern */
 M2C_UNK waitFramesOrKeyPress(s32);                          /* extern */
 M2C_UNK sub_08018EB4();                             /* extern */
 M2C_UNK sub_08018F84(s32);                          /* extern */
@@ -140,7 +140,7 @@ block_22:
     var_r2_3 = (*(s32 *)0x03003DE8 == 0xABCD1234) ? var_r5 : 1;
     if ((arg0 == 0) && (var_r2_3 != 0))
     {
-        sub_08001ED8();
+        resetSaveSnapshot();
     }
     *(volatile u16 *)0x04000004 = (u16) (sp8 | *(volatile u16 *)0x04000004);
     var_r0 = 0;

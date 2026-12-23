@@ -1,4 +1,4 @@
-extern s32 sub_08009ADC();
+extern s32 spriteOffscreenX();
 extern s32 objActorOutOfRange(void *, s32, s32);
 extern void objPickTarget(void *);
 extern void actorUpdateCameraOffset(void *);
@@ -16,7 +16,7 @@ typedef struct {
  */
 void actorBeginTargetState(R *actor) {
     R *b = actor;
-    if ((sub_08009ADC() != 0) && (objActorOutOfRange(actor, 0x2D, 3) == 0)) {
+    if ((spriteOffscreenX() != 0) && (objActorOutOfRange(actor, 0x2D, 3) == 0)) {
         objPickTarget(actor);
     } else {
         actorUpdateCameraOffset(b);

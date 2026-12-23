@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK sub_08016784;
-extern M2C_UNK sub_0801687C;
+extern M2C_UNK objBeginFallTimer;
 
 void sub_080168AC(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x24) = &sub_08016784;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0801687C;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &objBeginFallTimer;
 }

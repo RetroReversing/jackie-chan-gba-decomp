@@ -20,7 +20,7 @@ M2C_UNK actorSetFacingFromTarget(void *);                       /* extern */
 s8 sub_08009AA0(void *);                            /* extern */
 s32 actorCompareTarget(void *, u16 *, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08019BC4(void *, s32);                  /* extern */
-extern M2C_UNK sub_08019DA8;
+extern M2C_UNK objTryHitTarget;
 extern M2C_UNK objCooldownTick;
 extern M2C_UNK objBeginCooldown;
 extern M2C_UNK actorFaceAndResume;
@@ -74,7 +74,7 @@ void sub_08019CB4(void *arg0) {
     temp_r2 = (((Rec_sub_08019CB4_arg0 *) arg0)->m4C);
     if (temp_r2 == 0) {
         (((Rec_sub_08019CB4_arg0 *) arg0)->m29) = (u8) (4 | (((Rec_sub_08019CB4_arg0 *) arg0)->m29));
-        (((Rec_sub_08019CB4_arg0 *) arg0)->m3C) = &sub_08019DA8;
+        (((Rec_sub_08019CB4_arg0 *) arg0)->m3C) = &objTryHitTarget;
         temp_r1 = (((Rec_sub_08019CB4_arg0 *) arg0)->m18);
         (((Rec_sub_08019CB4_temp_r1 *) temp_r1)->m8) = 5;
         (((Rec_sub_08019CB4_temp_r1 *) temp_r1)->m9) = (s8) temp_r2;

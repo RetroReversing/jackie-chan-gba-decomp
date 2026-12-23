@@ -34,19 +34,24 @@ typedef struct {
     u8 mC;
 } Rec_sub_08017B74_temp_r1;
 
-void objEnterSendState(void *arg0) {
+/**
+ * Enters the send state of an object: sets the global state byte at 0x03003C80 to 3, runs the object
+ * sweep sub_0801812C, sets the sprite animation to 7, and installs objSendFinishCmd as the update
+ * callback. objChooseSendState calls it when the object picks this state.
+ */
+void objEnterSendState(void *obj) {
     s32 lit1_;
     s32 lit0_;
-    void *temp_r1;
+    void *sprite;
 
     lit0_ = 3;
     *(s8 *)0x03003C80 = lit0_;
     sub_0801812C();
-    temp_r1 = (((Rec_sub_08017B74_arg0 *) arg0)->m18);
+    sprite = (((Rec_sub_08017B74_arg0 *) obj)->m18);
     lit1_ = 7;
-    (((Rec_sub_08017B74_temp_r1 *) temp_r1)->m8) = lit1_;
-    (((Rec_sub_08017B74_temp_r1 *) temp_r1)->m9) = 0;
-    (((Rec_sub_08017B74_temp_r1 *) temp_r1)->mB) = 0;
-    (((Rec_sub_08017B74_temp_r1 *) temp_r1)->mC) = (u8) (0xF7 & (((Rec_sub_08017B74_temp_r1 *) temp_r1)->mC));
-    (((Rec_sub_08017B74_arg0 *) arg0)->m20) = &objSendFinishCmd;
+    (((Rec_sub_08017B74_temp_r1 *) sprite)->m8) = lit1_;
+    (((Rec_sub_08017B74_temp_r1 *) sprite)->m9) = 0;
+    (((Rec_sub_08017B74_temp_r1 *) sprite)->mB) = 0;
+    (((Rec_sub_08017B74_temp_r1 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_08017B74_temp_r1 *) sprite)->mC));
+    (((Rec_sub_08017B74_arg0 *) obj)->m20) = &objSendFinishCmd;
 }

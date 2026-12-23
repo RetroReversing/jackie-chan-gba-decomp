@@ -1,5 +1,5 @@
 extern void objInitFacingTarget(void *);
-extern void sub_0800C604(void *);
+extern void objBeginAltState(void *);
 extern void objRunAltCallback(void *);
 typedef struct {
     char pad0[0x8];
@@ -51,7 +51,7 @@ void objEnterAltState(R *obj) {
     s->m9 = 0;
     s->mB = 0;
     s->mC &= 0xF7;
-    obj->m24 = sub_0800C604;
+    obj->m24 = objBeginAltState;
     obj->m20 = objRunAltCallback;
     obj->m20(obj);
 }

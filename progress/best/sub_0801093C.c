@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 sub_08009A3C;
+extern s32 actorTickStepTimer;
 extern s32 sub_080109D4;
 
 typedef struct {
@@ -81,6 +81,6 @@ do {
     }
     (((Rec_sub_0801093C_arg0 *) p)->m28) = (u8) ((0x7F & (((Rec_sub_0801093C_arg0 *) p)->m28)) | 1 | 0x10);
     (((Rec_sub_0801093C_arg0 *) p)->m24) = &sub_080109D4;
-    (((Rec_sub_0801093C_arg0 *) p)->m20) = &sub_08009A3C;
+    (((Rec_sub_0801093C_arg0 *) p)->m20) = &actorTickStepTimer;
     (((Rec_sub_0801093C_arg0 *) p)->m50) = 0xA0;
 }

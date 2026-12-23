@@ -20,7 +20,7 @@ M2C_UNK objSetAnimTier(s32);                          /* extern */
 M2C_UNK setEaseTarget(u8);                           /* extern */
 M2C_UNK setEntryStepLevel(u8);                           /* extern */
 M2C_UNK updateObjZone(void *);                       /* extern */
-M2C_UNK sub_08009E9C(void *);                       /* extern */
+M2C_UNK actorBeginEase(void *);                       /* extern */
 M2C_UNK sub_0800BFC4(void *);                       /* extern */
 s32 sub_0800E5B4();                                 /* extern */
 M2C_UNK sub_0801CBDA();                             /* extern */
@@ -64,7 +64,7 @@ do {
             var_r6 = -1;
         }
         if (var_r6 != 0) {
-            sub_08009E9C(arg0);
+            actorBeginEase(arg0);
             setEaseTarget(M2C_FIELD(arg0, u8 *, 0x2C));
             setEntryStepLevel(M2C_FIELD(arg0, u8 *, 0xD9));
             M2C_FIELD(arg0, s32 *, 0x5C) = (s32) M2C_FIELD(arg0, s32 *, 0x100);

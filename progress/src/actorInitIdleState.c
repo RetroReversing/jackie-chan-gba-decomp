@@ -4,7 +4,7 @@ struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); u8 pad24[7
 typedef struct { u8 b0; u8 b1; } Pair;
 extern Pair D_0300502C;
 extern u16 D_08022658;
-void sub_0800DBF8(Obj *);
+void objTickFlagWait(Obj *);
 
 static inline void set_anim(Spr *s, u8 v) {
     s->m8 = v;
@@ -15,7 +15,7 @@ static inline void set_anim(Spr *s, u8 v) {
 
 static inline void set_state(Obj *o, s32 v) { o->mE0 = v; }
 
-/* Puts an actor into state 0x13 with the 0x2C animation, copies a config byte, bumps the counter and installs sub_0800DBF8 as the next per-frame callback. */
+/* Puts an actor into state 0x13 with the 0x2C animation, copies a config byte, bumps the counter and installs objTickFlagWait as the next per-frame callback. */
 void actorInitIdleState(Obj *obj) {
     Pair *cfg = &D_0300502C;
     set_anim(obj->m18, 0x2C);
@@ -23,5 +23,5 @@ void actorInitIdleState(Obj *obj) {
     set_state(obj, 0x13);
     obj->mF8++;
     obj->m68 = D_08022658;
-    obj->m20 = sub_0800DBF8;
+    obj->m20 = objTickFlagWait;
 }

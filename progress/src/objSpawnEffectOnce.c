@@ -6,11 +6,11 @@ extern u16 spawnOffsetY;
 extern u16 spawnOffsetZ;
 u16 *spawnSpriteAt(s32, u16, u16, u16);
 void objTryAllocSlot(s32);
-void sub_08015C88(void);
+void effectBeginRun(void);
 
 static inline void *resolveLink(u16 **s, u32 *a) { u32 e; u32 base = *a; e = (u32)*s; if (e) { e = *(u16 *)e; if (e & 0x10000) base = 0; e += base; } return (void *)e; }
 
-/* Spawns this object's effect once, then hands the object over to sub_08015C88.
+/* Spawns this object's effect once, then hands the object over to effectBeginRun.
  * The effect kind comes from the object id in m14 (0x37 or 0x4C), and the spawn
  * point is the object's position, nudged by the offset table for id 0x37.
  * The spawn only happens while D_03005128 is 0x18 or less. */
@@ -39,5 +39,5 @@ void objSpawnEffectOnce(Obj *obj) {
         }
         { u16 *effect = spawnSpriteAt(effectKind, posX, posY, posZ); ((Obj *)resolveLink(&effect, &gRelocBase))->m28 |= 8; }
     }
-    obj->m20 = sub_08015C88;
+    obj->m20 = effectBeginRun;
 }

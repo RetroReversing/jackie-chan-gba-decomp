@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08003150(u8);                           /* extern */
+s32 setScaledVolume(u8);                           /* extern */
 
 extern s32 D_03004FC8;
 
@@ -50,7 +50,7 @@ void sub_08008F0C(void *arg0, u8 arg1) {
             var_r1 = (*(u8 *)((s8 *)arg0 + 0x2C)) - temp_r4;
         } } while (0);
         (*(u8 *)((s8 *)arg0 + 0x2C)) = (u8) ((*(u8 *)((s8 *)arg0 + 0x2C)) - var_r1);
-        do { do { do { sub_08003150((*(u8 *)((s8 *)arg0 + 0x2C))); } while (0); } while (0); } while (0);
+        do { do { do { setScaledVolume((*(u8 *)((s8 *)arg0 + 0x2C))); } while (0); } while (0); } while (0);
         return;
     }
     temp_r4 = (*(u8 *)((s8 *)arg0 + 0x2C));

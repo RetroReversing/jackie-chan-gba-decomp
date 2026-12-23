@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_080098B0(void *, s32, s32);                 /* extern */
-M2C_UNK sub_080117D0(void *);                       /* extern */
+M2C_UNK actorSetupDefaults(void *);                       /* extern */
 extern M2C_UNK wanderFinishCallback;
 extern M2C_UNK sub_080118FC;
 
@@ -60,7 +60,7 @@ block_18:
             }
         }
         if (!(opk0_ = 1, opk0_ &= temp_r1)) {
-            sub_080117D0(arg0);
+            actorSetupDefaults(arg0);
         }
         return;
     }

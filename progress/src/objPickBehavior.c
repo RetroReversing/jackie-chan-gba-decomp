@@ -7,7 +7,7 @@ u32 randNext(void);
 u32 randModulo(u32, u32);
 void sub_0800FBD0(Obj *, u32, u32);
 void objRunAltCallback(Obj *);
-void sub_08011800(Obj *);
+void objStartIdleState(Obj *);
 void sub_08011B30(Obj *);
 extern Kind D_03005370[];
 extern u8 D_03003C88;
@@ -73,6 +73,6 @@ void objPickBehavior(Obj *o) {
     } else if (behaviorFlags & 1) {
         if (D_03005124 != 0)
             D_03005124--;
-        o->m20 = sub_08011800;
+        o->m20 = objStartIdleState;
     }
 }
