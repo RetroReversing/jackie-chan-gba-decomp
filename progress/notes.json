@@ -5793,15 +5793,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ee8a856d00f305d936276cfb70036a251714a32fbda9009bfd6d2515a3595ba"
  },
  {
-  "function": "sub_08010CAC",
-  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
-  "by": "manual-9e7e8e3f96214ace",
-  "created_at": 1796501932.362676,
-  "score_before": 1390,
-  "score_after": 1065,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d8003e752488ad26d0ee352a00b5ec5a8befccc2a8ed07ddbe2ab0bdea4591bb"
- },
- {
   "function": "sub_0801163C",
   "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
   "by": "manual-9e7e8e3f96214ace",
@@ -8028,5 +8019,14 @@
   "score_before": 630,
   "score_after": 520,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:350273e511ac663bbc4e28877209b2a2c4f35ffbd9af23ac3da71fdccc8d8901"
+ },
+ {
+  "function": "sub_08010CAC",
+  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
+  "by": "manual-9e7e8e3f96214ace",
+  "created_at": 1796501932.362676,
+  "score_before": 1390,
+  "score_after": 1065,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d8003e752488ad26d0ee352a00b5ec5a8befccc2a8ed07ddbe2ab0bdea4591bb"
  }
 ]
