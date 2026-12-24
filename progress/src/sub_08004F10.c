@@ -26,13 +26,13 @@ extern u8 D_03004B20[];
 extern u8 D_080226E8[];
 Info *sub_0801C2F8(void *, Sprite *);
 void sub_08004D28(Rect *, Rect *, u16 *, u16 *);
-u16 *spriteCreateAt(s32, u16, u16);
-s32 objSetAnimTier(void);
-void addPendingNumber(Actor *, u16);
-void actorSetAnimState(u8);
+u16 *sub_08004550(s32, u16, u16);
+u8 sub_08002960(u32);
+void sub_08018CA0(Actor *, u16);
+void sub_08003074(u8);
 void sub_08008F0C(Actor *, u32);
-void objTryAllocSlot(s32);
-void screenRunUntilBPressed(void *);
+void sub_08018F94(s32);
+void sub_0801B518(void *);
 
 static inline Box *findBox(Sprite *s, s32 id) {
     Info *info = sub_0801C2F8(D_03004B20, s);
@@ -68,11 +68,7 @@ static inline Sprite *resolveSprite(u16 *h) {
 
 typedef struct { u8 pad0[0x18]; Sprite *sprite; } Obj;
 
-static inline Obj *resolve(u16 *h) {
-    u32 base = gRelocBase;
-    if (h) { u32 o = *h; o += base; h = (u16 *)o; }
-    return (Obj *)h;
-}
+static inline Obj *resolve(u16 *h) { u32 b = gRelocBase; u32 u = (u32)h; if (u) { u = *(u16 *)u; if (u & 0x10000) b = 0; u += b; } return (Obj *)u; }
 
 static inline void setAnim(Sprite *s, u8 anim) {
     s->anim = anim;
@@ -83,10 +79,10 @@ static inline void setAnim(Sprite *s, u8 anim) {
 
 static inline Obj *spawnEffect(u16 x, u16 y, u32 kind) {
     if (kind > 3) {
-        screenRunUntilBPressed(D_080226E8);
+        sub_0801B518(D_080226E8);
         while (1) {}
     }
-    return resolve(spriteCreateAt(0x17, x, y));
+    return resolve(sub_08004550(0x17, x, y));
 }
 
 void sub_08004F10(Actor *a, Actor *b, Actor *c, u8 d, s32 e) {
@@ -98,7 +94,7 @@ void sub_08004F10(Actor *a, Actor *b, Actor *c, u8 d, s32 e) {
     u16 x;
     u16 y;
     u32 kind;
-    Obj *o;
+    Obj *o = 0; Obj *t;
 
     if (a->kind == 3) holder = a;
     box = findBox(b->sprite, 1);
@@ -111,31 +107,34 @@ void sub_08004F10(Actor *a, Actor *b, Actor *c, u8 d, s32 e) {
     b->f7C = c;
     if (c->b29_2) kind = 3;
     else { kind = 2; if (d > 3) { kind = 0; if (d <= 4) kind = 1; } }
-    o = spawnEffect(x, y, kind);
+    t = spawnEffect(x, y, kind);
+    do { do { do { do { do { do { do { do { do { do { do { do { o = t; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
     setAnim(o->sprite, kind);
     o->sprite->f2 = 0;
     o->sprite->f15 = a->sprite->f15;
     o->sprite->f23 = a->sprite->f23;
     if (c->b29_2) {
-        objTryAllocSlot(0x21);
+        sub_08018F94(0x21);
     } else {
-        objTryAllocSlot(0x22);
+        sub_08018F94(0x22);
         if (holder && e) {
-            Entry *base = D_03004FE0;
-            Entry *ent = (Entry *)(e * sizeof(Entry) + (u32)base);
+            Entry *ent = &D_03004FE0[e];
             u16 v = ent->val;
             s32 dec = v >> 6;
             if (c->kind == 1 || c->kind == 7) {
+    if ((u16)v & 0x10000) v = 0;
+    if ((u16)v & 0x20000) v = 0;
                 if (dec == 0 && v > 0x32) dec = 1;
                 v -= dec;
                 ent->val = v;
-                holder->fFC++;
-                v *= objSetAnimTier();
-                addPendingNumber(c, v);
+                v *= sub_08002960(++holder->fFC);
+                sub_08018CA0(c, v);
             }
-            actorSetAnimState(D_03004FE0[e].id);
+            sub_08003074(D_03004FE0[e].id);
         }
         sub_08008F0C(c, d);
         if (c->f90) c->f90(c);
     }
 }
+
+

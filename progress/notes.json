@@ -810,15 +810,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ebf2037f3a5e45174ec1f199c7a5a0775a4e682b90144f2a3e37c6650e9d137d"
  },
  {
-  "function": "sub_08004F10",
-  "text": "Profile probe: this saved C scores 14409 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 17374 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338744.780988,
-  "score_before": 17374,
-  "score_after": 14409,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
- },
- {
   "function": "sub_0800A800",
   "text": "Profile probe: this saved C scores 18265 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 21665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9398,15 +9389,6 @@
   "score_after": 410
  },
  {
-  "function": "sub_08004F10",
-  "text": "jc-ha: rewritten as plain C, 14409->885 (705 saved source declares objSetAnimTier s32, which is wrong: keep u8, then 885). Keys: do-while search inline findBox (packed Box), separate box2 var, inline spawnEffect(x,y,kind) with the kind>3 assert loop, u32 bitfields, kind via if(b29_2)kind=3;else{...}. Only diff: resolve() copies spriteCreateAt result into r3 (target keeps r0, gRelocBase address in r1). Same stall as sub_0800F630; ~25 spellings tried.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798077980.699437,
-  "score_before": 885,
-  "score_after": 705,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
- },
- {
   "function": "sub_0800D9E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: has conditional branch onto a lone b in the handle resolve; not tried.",
   "by": "manual-c1017faa41dd474e",
@@ -9668,22 +9650,6 @@
   "created_at": 1798082083.629947,
   "score_before": 2320,
   "score_after": 2320
- },
- {
-  "function": "sub_08004F10",
-  "text": "Saved best (705) is a WRONG program: objSetAnimTier (sub_08002960) returns u8, not s32 (target lsls/lsrs #24). With u8 and unmatched address names the faithful source scores 885-1085. One-row root: after spriteCreateAt the resolved handle must stay in r0; ours copies it to r3 because block-local temps (zero, 0xF7 mask, sprite loads) take r0 first. Measured: routing the 0xF7 mask through a variable reused later (m = 0xF7; m &= s->flags; ... m = d; sub_08008F0C(c, m)) puts the mask in r1 as the target; the zero stored to frame/mB/f2 still lands in r0 (z = 0 and reuse was folded by cse). prove_chain all families on the saved best: nothing.",
-  "by": "manual-76a8351e6d6e4bda",
-  "created_at": 1798082583.512516,
-  "score_before": 705,
-  "score_after": 705
- },
- {
-  "function": "sub_08004F10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best is a wrong program (objSetAnimTier returns u8). Open: resolved spawn handle should stay in r0.",
-  "by": "manual-76a8351e6d6e4bda",
-  "created_at": 1798082593.518658,
-  "score_before": 705,
-  "score_after": 705
  },
  {
   "function": "sub_08003524",
@@ -10526,14 +10492,6 @@
   "created_at": 1798088172.636662,
   "score_before": 75,
   "score_after": 75
- },
- {
-  "function": "sub_08004F10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ii: prove_chain all (1140, uncapped) on saved 705: none better. fast_judge only (nothing submitted). Extra row is adds r3,r0,#0 after the spawn bl: the handle loses r0 to block-local temps (greg conflicts). A dead trailing `kind=(u32)o;` after the if/else keeps the handle and its ldrh/adds in r0 (only the copy to r2 at the join is left), but the score there is 1218 (scaffolding, o still loses r0 to temps). Resolve helper with dead bit16 test `if (h){u32 t=*h; if(t&0x10000) base=0; t+=base; h=(u16*)t;}` plus `s=o->sprite` local reused before f2 moves sprite to r2 (faithful, 1065-1073 by fast_judge; plain faithful 1085 there). Mask/zero in global vars (m, z reused for d) do not help. ~100 variants.",
-  "by": "manual-41fb7338d3784fe9",
-  "created_at": 1798088954.017637,
-  "score_before": 705,
-  "score_after": 705
  },
  {
   "function": "sub_080134A0",
@@ -12224,5 +12182,91 @@
   "score_before": 661,
   "score_after": 661,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8ea2d5a7b0bafc438f2daa418d2318c4af453134a513bb0a8a8896661118ec1f"
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "Profile probe: this saved C scores 14409 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 17374 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338744.780988,
+  "score_before": 17374,
+  "score_after": 14409,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "jc-ha: rewritten as plain C, 14409->885 (705 saved source declares objSetAnimTier s32, which is wrong: keep u8, then 885). Keys: do-while search inline findBox (packed Box), separate box2 var, inline spawnEffect(x,y,kind) with the kind>3 assert loop, u32 bitfields, kind via if(b29_2)kind=3;else{...}. Only diff: resolve() copies spriteCreateAt result into r3 (target keeps r0, gRelocBase address in r1). Same stall as sub_0800F630; ~25 spellings tried.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798077980.699437,
+  "score_before": 885,
+  "score_after": 705,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "Saved best (705) is a WRONG program: objSetAnimTier (sub_08002960) returns u8, not s32 (target lsls/lsrs #24). With u8 and unmatched address names the faithful source scores 885-1085. One-row root: after spriteCreateAt the resolved handle must stay in r0; ours copies it to r3 because block-local temps (zero, 0xF7 mask, sprite loads) take r0 first. Measured: routing the 0xF7 mask through a variable reused later (m = 0xF7; m &= s->flags; ... m = d; sub_08008F0C(c, m)) puts the mask in r1 as the target; the zero stored to frame/mB/f2 still lands in r0 (z = 0 and reuse was folded by cse). prove_chain all families on the saved best: nothing.",
+  "by": "manual-76a8351e6d6e4bda",
+  "created_at": 1798082583.512516,
+  "score_before": 705,
+  "score_after": 705
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best is a wrong program (objSetAnimTier returns u8). Open: resolved spawn handle should stay in r0.",
+  "by": "manual-76a8351e6d6e4bda",
+  "created_at": 1798082593.518658,
+  "score_before": 705,
+  "score_after": 705
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ii: prove_chain all (1140, uncapped) on saved 705: none better. fast_judge only (nothing submitted). Extra row is adds r3,r0,#0 after the spawn bl: the handle loses r0 to block-local temps (greg conflicts). A dead trailing `kind=(u32)o;` after the if/else keeps the handle and its ldrh/adds in r0 (only the copy to r2 at the join is left), but the score there is 1218 (scaffolding, o still loses r0 to temps). Resolve helper with dead bit16 test `if (h){u32 t=*h; if(t&0x10000) base=0; t+=base; h=(u16*)t;}` plus `s=o->sprite` local reused before f2 moves sprite to r2 (faithful, 1065-1073 by fast_judge; plain faithful 1085 there). Mask/zero in global vars (m, z reused for d) do not help. ~100 variants.",
+  "by": "manual-41fb7338d3784fe9",
+  "created_at": 1798088954.017637,
+  "score_before": 705,
+  "score_after": 705
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "jc-kl: saved best (705) is NOT faithful: declares objSetAnimTier s32, callee returns u8 (target lsls/lsrs #24). Faithful = same C with u8, revision f877bbdc84bf, 1085 now (327 vs 328 insns). Only real gap: resolved spawn handle is copied to r3 (base takes r0). 13 more resolve() spellings (ternary, base as param, u32 handle, macro, u8* base, inline in caller) all identical 1085 or worse; fence_solver: no plan.",
+  "by": "manual-33ac3cb841dc467e",
+  "created_at": 1798104614.746846,
+  "score_before": 705,
+  "score_after": 705,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kj: only read and re-judged the saved 705; nothing new.",
+  "by": "manual-4c9fe474e76845f2",
+  "created_at": 1798107201.85615,
+  "score_before": 705,
+  "score_after": 705
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "jc-me: saved best 290 is FAITHFUL (u8 sub_08002960) and replaces the wrong-return-type 705. 705->445->290: (1) f2=0 inside inline setAnim(Sprite*,anim) as s->f2; (2) Entry *ent=&D_03004FE0[e]; (3) resolve(): u32 base=gRelocBase; Obj *o=(Obj*)h; if(o) o=(Obj*)(*h+base); return o. Left: one extra adds r3,r0,#0 (handle leaves r0, block temps take it) and one missing reload of o->sprite before the f2 store (o->sprite->f2=0 outside setAnim gives the reload but scores ~1025 while the handle is not in r0: probably the real source). Tried: ~300 resolve/helper shapes, global zero/sprite vars, address-taken handle, fence_solver (no plan), prove_chain all (400 of 1123 children, none better); agbcc and other -O levels do not help. Lead: a dead h=0 after o=(Obj*)h makes the handle copy survive into the join block (lands in r2, not r0).",
+  "by": "manual-b59ecd58adb14b37",
+  "created_at": 1798113982.125751,
+  "score_before": 705,
+  "score_after": 290,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "Source bug: sub_08002960 takes the incremented counter; write `v *= sub_08002960(++holder->fFC);` (prototype u8 sub_08002960(u32)) instead of holder->fFC++ and a no-argument call. Same score (290), so the saved best still has the old form. Left is register choice in one struct store run.",
+  "by": "manual-6bd78b61d9c7411a",
+  "created_at": 1798115381.492767,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
+ },
+ {
+  "function": "sub_08004F10",
+  "text": "Call/argument audit: sub_08002960 needs the incremented counter as its argument (same score 290). Only register allocation is left, outside this audit.",
+  "by": "manual-6bd78b61d9c7411a",
+  "created_at": 1798115441.801042,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
  }
 ]
