@@ -1738,6 +1738,16 @@
    "timeout": 20,
    "function": "sub_08003394",
    "vram": 134230932
+  },
+  "22964:134240692": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "sub_080059B4",
+   "vram": 134240692
   }
  },
  "instructions": "",
@@ -2746,8 +2756,8 @@
   },
   "sub_080059B4": {
    "vram": 134240692,
-   "best_score": 425,
-   "best_by": "manual-141df8de58684a17"
+   "matched_by": "manual-141df8de58684a17",
+   "readable": false
   },
   "lookupObjCell": {
    "vram": 134241432,

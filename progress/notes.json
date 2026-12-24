@@ -9807,15 +9807,6 @@
   "score_after": 1645
  },
  {
-  "function": "sub_080059B4",
-  "text": "15132 -> 5277 (85.5%) with a static inline hitLayer(u16 id,s32 off,left,right,u32 y,bottom,top) doing return 0 / return -1, locals declared at function scope, p += *(s16*)(p+off), do-while over x=*p; only register allocation left: target spills left as well as off (sub sp,#8) and copies flags into r2 (adds r2,r1,#0); bitfields, param order, loop forms, flags copies did not produce it",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798078651.526667,
-  "score_before": 6742,
-  "score_after": 5277,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4618f0b62a1170209f5d058cb702280c2a527b020c298767ee4ab6edf9953991"
- },
- {
   "function": "loadSequenceStage",
   "text": "[Released without compiling it once; notes not checked by a compile.] not retried: heavily worked, register-only",
   "by": "manual-a113ed73e9bf4c5c",
@@ -9831,14 +9822,6 @@
   "score_before": 14060,
   "score_after": 4900,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ebf2037f3a5e45174ec1f199c7a5a0775a4e682b90144f2a3e37c6650e9d137d"
- },
- {
-  "function": "sub_080059B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; previous agent's register-only 5277 stands.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798078730.897439,
-  "score_before": 5277,
-  "score_after": 5277
  },
  {
   "function": "sub_0800D698",
@@ -10127,24 +10110,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:152b95d7a2af08cba34519b8214d6b2c960caac7ee7a038b60bec7c24d8c822e"
- },
- {
-  "function": "sub_080059B4",
-  "text": "jc-hr: saved 1725 (from 5277). Got there with: D_ globals as constant-address derefs, opk0 mask-local form OR u32 pm with dx&=~0xFF, separate flags copy (flags=p[1]; cf=flags; flags&1, cf&2), odd branch order e=p[4];a=p[2];b=p[3];hi=e-a-1;v=x-a. Left: register roles only (target x=r5 e=r6 b=r4 v=r2). Tried ~4000 spelling combos (random hill climb, struct/bitfield records, rectangle inline helper): none below 1725. old_agbcc dumps work by hand: run old_agbcc -dl -dg on a preprocessed file.",
-  "by": "manual-e1bebd85621449c0",
-  "created_at": 1798083081.059813,
-  "score_before": 5277,
-  "score_after": 1725,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4618f0b62a1170209f5d058cb702280c2a527b020c298767ee4ab6edf9953991"
- },
- {
-  "function": "sub_080059B4",
-  "text": "Register-only residue at 1725 after ~4000 spellings; see note.",
-  "by": "manual-e1bebd85621449c0",
-  "created_at": 1798083086.424822,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4618f0b62a1170209f5d058cb702280c2a527b020c298767ee4ab6edf9953991"
  },
  {
   "function": "sub_08008964",
@@ -11584,5 +11549,40 @@
   "created_at": 1798086933.81851,
   "score_before": 270,
   "score_after": 270
+ },
+ {
+  "function": "sub_080059B4",
+  "text": "15132 -> 5277 (85.5%) with a static inline hitLayer(u16 id,s32 off,left,right,u32 y,bottom,top) doing return 0 / return -1, locals declared at function scope, p += *(s16*)(p+off), do-while over x=*p; only register allocation left: target spills left as well as off (sub sp,#8) and copies flags into r2 (adds r2,r1,#0); bitfields, param order, loop forms, flags copies did not produce it",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798078651.526667,
+  "score_before": 6742,
+  "score_after": 5277,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4618f0b62a1170209f5d058cb702280c2a527b020c298767ee4ab6edf9953991"
+ },
+ {
+  "function": "sub_080059B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; previous agent's register-only 5277 stands.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798078730.897439,
+  "score_before": 5277,
+  "score_after": 5277
+ },
+ {
+  "function": "sub_080059B4",
+  "text": "jc-hr: saved 1725 (from 5277). Got there with: D_ globals as constant-address derefs, opk0 mask-local form OR u32 pm with dx&=~0xFF, separate flags copy (flags=p[1]; cf=flags; flags&1, cf&2), odd branch order e=p[4];a=p[2];b=p[3];hi=e-a-1;v=x-a. Left: register roles only (target x=r5 e=r6 b=r4 v=r2). Tried ~4000 spelling combos (random hill climb, struct/bitfield records, rectangle inline helper): none below 1725. old_agbcc dumps work by hand: run old_agbcc -dl -dg on a preprocessed file.",
+  "by": "manual-e1bebd85621449c0",
+  "created_at": 1798083081.059813,
+  "score_before": 5277,
+  "score_after": 1725,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4618f0b62a1170209f5d058cb702280c2a527b020c298767ee4ab6edf9953991"
+ },
+ {
+  "function": "sub_080059B4",
+  "text": "Register-only residue at 1725 after ~4000 spellings; see note.",
+  "by": "manual-e1bebd85621449c0",
+  "created_at": 1798083086.424822,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4618f0b62a1170209f5d058cb702280c2a527b020c298767ee4ab6edf9953991"
  }
 ]
