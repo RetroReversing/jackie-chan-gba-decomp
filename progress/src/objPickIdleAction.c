@@ -8,9 +8,9 @@ u32 randModulo(u32, u32);
 s32 spriteOffscreenX(Obj *);
 s32 actorStartAnimByOrder(Obj *, void (*)(Obj *));
 void sub_080129CC(Obj *);
-void sub_08013C48(Obj *);
+void actorStartWalk(Obj *);
 extern u32 gRelocBase;
-extern Range D_030053B0[];
+extern Range gActorRangeTable[];
 extern Kind gObjAnimTable[];
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
@@ -60,14 +60,14 @@ void objPickIdleAction(Obj *o) {
     o->m70 = 0;
     roll = RandN(0xFF);
     if (roll <= 9 || spriteOffscreenX(o) != 0) {
-        x = RandRange(D_030053B0[o->m5 > 5].m0, D_030053B0[o->m5 > 5].m0);
-        y = RandRange(D_030053B0[self->m5 > 5].m4, D_030053B0[self->m5 > 5].m6);
+        x = RandRange(gActorRangeTable[o->m5 > 5].m0, gActorRangeTable[o->m5 > 5].m0);
+        y = RandRange(gActorRangeTable[self->m5 > 5].m4, gActorRangeTable[self->m5 > 5].m6);
         self->m44 = x;
         self->m48 = y;
         if (actorStartAnimByOrder(self, sub_080129CC) == 0)
             self->m20 = sub_080129CC;
     } else if (roll <= 0x1D) {
-        o->m20 = sub_08013C48;
+        o->m20 = actorStartWalk;
     } else {
         set_anim(o->m18, gObjAnimTable[o->m5].m0);
         { u16 *h2; do { h2 = *slot; } while (0); if (h2)

@@ -1,36 +1,12 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { u8 pad[6]; u16 count; } Header;
+typedef struct { u32 pad0; u8 *data; u8 pad8[0x18]; u8 *buf; } Obj;
+void sub_0801BBBA(Obj *obj)
+{
+    u8 *data = obj->data;
+    s32 i = *(u16 *)(data + ((Header *)data)->count) + 15;
+    u8 *p = obj->buf + 0x22;
 
-void sub_0801BBBA(void *arg0_in) {
-  void * arg0;
-    void *arg0_2 = arg0;
-    s32 var_r3;
-    void *temp_r1;
-  arg0 = arg0_in;
-
-    
-    var_r3 = *(s32 *)(M2C_FIELD((M2C_FIELD(arg0, M2C_UNK **, 4)), u16 *, 6) + (M2C_FIELD(arg0, M2C_UNK **, 4)));
-    var_r3 += 0xF;
-    loop_0: {
-        s32 *temp;
-        s32 *temp_entry;
-        temp_entry = (s32 *)(M2C_FIELD(arg0_2, s32 *, 0x20) + 0x22 + var_r3);
-        do {*temp = 0xFF;}while(0);
-        var_r3 -= 1;
-    } if (var_r3 >= 0) { goto loop_0; }
+    do {
+        p[i] = 0xFF;
+    } while (--i >= 0);
 }

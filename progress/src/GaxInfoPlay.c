@@ -21,7 +21,7 @@ typedef struct {
     u16 f24;
 } Anim;
 
-s32 sub_0801F8C8(Anim *a, s32 unused, u32 time) {
+s32 GaxInfoPlay(Anim *a, s32 unused, u32 time) {
     s32 opk0_;
     u16 d;
     u8 c;

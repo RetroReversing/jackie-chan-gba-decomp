@@ -24,8 +24,8 @@ typedef struct Actor {
 
 typedef struct { u16 m0; u16 m2; u16 m4; u16 m6; } Range;
 typedef struct { u8 m0; u8 pad[11]; } AnimRec;
-extern Range D_030053B0[];
-extern AnimRec D_030053C0[];
+extern Range gActorRangeTable[];
+extern AnimRec gObjAnimTable[];
 
 s32 randNext(void);
 s32 randModulo(s32, s32);
@@ -69,56 +69,61 @@ static inline u32 randRange(u32 lo, u32 hi) {
         return lo;
 }
 
-void sub_08013600(Actor *obj) {
-    Actor *self = obj;
-    Actor *child;
+/**
+ * Re-targets an actor: most of the time it picks a new random destination within its range
+ * and starts a move, otherwise it switches to the idle animation and picks a new wander point.
+ * The partner actor linked through m84 is kept in step when present.
+ */
+void actorRandomizeTarget(Actor *actor) {
+    Actor *self = actor;
+    Actor *partner;
 
     {
-        u16 **slot = &obj->m84;
+        u16 **slot = &actor->m84;
         u32 *anchor = &gRelocBase;
         u32 base;
-        child = (Actor *) *slot;
+        partner = (Actor *) *slot;
         do { base = *anchor; } while (0);
-        if (child) {
-            child = (Actor *) (u32) *(u16 *) child;
-            if ((u32) child & 0x10000) child = 0;
-            child = (Actor *) ((u32) child + base);
+        if (partner) {
+            partner = (Actor *) (u32) *(u16 *) partner;
+            if ((u32) partner & 0x10000) partner = 0;
+            partner = (Actor *) ((u32) partner + base);
         }
     }
-    if (randModulo(randNext(), 0xFF) <= 0x31 && obj->m2C <= 9) {
+    if (randModulo(randNext(), 0xFF) <= 0x31 && actor->m2C <= 9) {
         Actor *me;
         s32 h;
         u32 x, y;
-        x = randRange(D_030053B0[obj->m5 > 5].m0, D_030053B0[obj->m5 > 5].m0);
-        y = randRange(D_030053B0[obj->m5 > 5].m4, D_030053B0[obj->m5 > 5].m6);
-        me = obj;
-        child = (Actor *) (gSpriteTable.table[obj->m18->m23]->m16 << 8);
-        obj->m44 = x;
-        obj->m48 = y;
-        obj->m4 = 0x78;
+        x = randRange(gActorRangeTable[actor->m5 > 5].m0, gActorRangeTable[actor->m5 > 5].m0);
+        y = randRange(gActorRangeTable[actor->m5 > 5].m4, gActorRangeTable[actor->m5 > 5].m6);
+        me = actor;
+        partner = (Actor *) (gSpriteTable.table[actor->m18->m23]->m16 << 8);
+        actor->m44 = x;
+        actor->m48 = y;
+        actor->m4 = 0x78;
         if ((u32) randModulo(randNext(), 0xFF) <= 0x7E)
-            obj->m28_5 = 1;
+            actor->m28_5 = 1;
         else
-            obj->m28_5 = 0;
+            actor->m28_5 = 0;
         {
             s32 r;
-            if ((u32) randModulo(randNext(), 0xFF) <= 0x7E || me->m5C > (u32) child + 0xD000)
-                r = sub_08014298(obj, sub_08012D80);
+            if ((u32) randModulo(randNext(), 0xFF) <= 0x7E || me->m5C > (u32) partner + 0xD000)
+                r = sub_08014298(actor, sub_08012D80);
             else
-                r = sub_08014354(obj, sub_08012D80);
+                r = sub_08014354(actor, sub_08012D80);
             if (r == 0)
-                sub_08012D80(obj);
+                sub_08012D80(actor);
         }
     } else {
         u32 x, y;
-        setAnim(obj->m18, D_030053C0[obj->m5].m0);
+        setAnim(actor->m18, gObjAnimTable[actor->m5].m0);
         if (self->m84)
-            setAnim(child->m18, 7);
-        x = randRange(D_030053B0[obj->m5 > 5].m0, D_030053B0[obj->m5 > 5].m0);
-        y = randRange(D_030053B0[obj->m5 > 5].m4, D_030053B0[obj->m5 > 5].m6);
-        obj->m44 = x;
-        obj->m48 = y;
-        if (actorStartAnimByOrder(obj, sub_080129CC) == 0)
-            obj->m20 = sub_080129CC;
+            setAnim(partner->m18, 7);
+        x = randRange(gActorRangeTable[actor->m5 > 5].m0, gActorRangeTable[actor->m5 > 5].m0);
+        y = randRange(gActorRangeTable[actor->m5 > 5].m4, gActorRangeTable[actor->m5 > 5].m6);
+        actor->m44 = x;
+        actor->m48 = y;
+        if (actorStartAnimByOrder(actor, sub_080129CC) == 0)
+            actor->m20 = sub_080129CC;
     }
 }

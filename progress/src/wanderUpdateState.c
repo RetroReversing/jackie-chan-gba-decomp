@@ -22,7 +22,12 @@ static inline void set_anim(Spr *s, u8 v) {
     }
 }
 
-void sub_0801134C(Obj *o) {
+/**
+ * Runs once per frame for a wandering actor. It advances the actor's step timer, checks whether it has
+ * reached its target or been blocked, and either switches it to the next behaviour or lets it keep
+ * moving.
+ */
+void wanderUpdateState(Obj *o) {
     Obj *a;
     Obj *q;
     Obj *p;

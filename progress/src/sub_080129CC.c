@@ -14,7 +14,7 @@ s32 objActorOutOfRange(Obj *, s32, s32);
 s32 spriteOffscreenX(Obj *);
 void objRunAltCallback(Obj *);
 void sub_080129CC(Obj *);
-void sub_08012B5C(Obj *);
+void actorStepTowardTarget(Obj *);
 void sub_08014B08(Obj *);
 void sub_08014A9C(Obj *);
 
@@ -82,7 +82,7 @@ void sub_080129CC(Obj *o)
             o->m20(o);
         }
     } else {
-        o->m20 = sub_08012B5C;
+        o->m20 = actorStepTowardTarget;
     }
 }
 

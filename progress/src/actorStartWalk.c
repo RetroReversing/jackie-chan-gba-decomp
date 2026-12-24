@@ -62,7 +62,7 @@ static inline void SetAnim(Sprite *s, s32 anim)
     }
 }
 
-void sub_08013C48(Actor *self) {
+void actorStartWalk(Actor *self) {
     Child *child;
     s32 side = 0;
     Actor *actor = self;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801E720(M2C_UNK);                      /* extern */
+M2C_UNK soundCalcBufferSize(M2C_UNK);                      /* extern */
 M2C_UNK sub_0801EC54(M2C_UNK);                      /* extern */
 
 struct FixedRec_03002C18 { u8 pad0[0x4]; u32 m4; u8 pad8[0x28]; s32 m30; };
@@ -24,7 +24,7 @@ s32 sub_08018ED0(s32 arg0) {
 
 
     (((struct FixedRec_03002C18 *)0x03002C18)->m30) = arg0;
-    sub_0801E720(0x03002C18);
+    soundCalcBufferSize(0x03002C18);
     if ((u32) (((struct FixedRec_03002C18 *)0x03002C18)->m4) > 0x1FB4U) {
         return 0;
     }

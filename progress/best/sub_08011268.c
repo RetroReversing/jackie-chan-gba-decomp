@@ -5,41 +5,14 @@ typedef struct Actor {
 extern u32 gRelocBase;
 extern u16 *curActorPtr;
 extern u8 D_083C5260[];
-extern void sub_0801134C(void);
+extern void wanderUpdateState(void);
 static inline void setAnim(Anim *a, u8 id) { if (a->m8 != id) { a->m8 = id; a->m9 = 0; a->mB = 0; a->mC &= 0xF7; } }
 static inline Actor *resolve(u16 *h, u32 b) { do { } while (0); if (h) h = (u16 *)(*(volatile u16 *)h + b); return (Actor *)h; }
-void sub_08011268(Actor *self) {
-    Actor *me = self;
-    u16 **slot = &self->other;
-    Actor *o;
-    Actor *p;
-    u16 *h, *raw;
-    u32 base;
-    h = *slot;
-    raw = h;
-    do {
-    base = gRelocBase;
-    if (h) h = (u16 *)(*h + base);
-    do {
-    o = (Actor *)h;
-    p = resolve(curActorPtr, base);
-    } while (0);
-    do { } while (0);
-    } while (0);
-    do {
-    do {
-    setAnim(self->anim, D_083C5260[raw ? 3 : 2]);
-    } while (0);
-    self->anim->m10 |= 8;
-    do {
-    if (me->other) {
-        setAnim(((Actor *)h)->anim, 3);
-        o->anim->m10 |= 8;
-    }
-    do {
-    if (self->x < p->x) me->f3 = 1; else if (self->x > p->x) me->f3 = 0;
-    } while (0);
-    } while (0);
-    } while (0);
-    self->cb = sub_0801134C;
-}
+void sub_08011268(Actor *self) { Actor *me = self; u16 **slot = &self->other; Actor *o; Actor *p; u16 *h, *raw; u32 base; Anim *a;
+raw = *slot; h = raw;
+ base = gRelocBase; if (h) h = (u16 *)(*h + base); do { do { o = (Actor *)h; } while (0); } while (0); if ((u16)(u32)h & 0x10000) h = 0; p = resolve(curActorPtr, base); 
+do { do { do { do { do { do {  setAnim(self->anim, D_083C5260[raw ? 3 : 2]);  } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+do { do {  self->anim->m10 |= 8;
+do { do {  if (me->other) { a = ((Actor *)h)->anim; if (a->m8 != 3) { a->m8 = 3; do { do { do { a->m9 = 0; } while (0); } while (0); } while (0); a->mB = 0; a->mC &= 0xF7; } o->anim->m10 |= 8; }
+do { do { do { do { do { do {  if (me->x < p->x) do { do { do { me->f3 = 1; } while (0); } while (0); } while (0); else if (me->x > p->x) do { do { do { me->f3 = 0; } while (0); } while (0); } while (0);  } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);  } while (0); } while (0);  } while (0); } while (0);
+do { do { do { do { self->cb = wanderUpdateState; } while (0); } while (0); } while (0); } while (0); }

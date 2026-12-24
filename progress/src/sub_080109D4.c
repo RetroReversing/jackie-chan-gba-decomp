@@ -12,7 +12,7 @@ extern u32 gRelocBase;
 extern u16 *curActorPtr;
 extern u8 D_03004FF8[];
 void objTryAllocSlot(s32);
-void sub_08004F10(u16 *, u16 *, Obj *, u8, s32);
+void resolveHitEffect(u16 *, u16 *, Obj *, u8, s32);
 void objRunAltCallback(Obj *);
 void actorInitLinkedSprite(Obj *);
 void objStartAltAnim(Obj *);
@@ -48,7 +48,7 @@ void sub_080109D4(Obj *obj) {
     if (obj->f29_4 < 0) {
         u8 *info = D_03004FF8;
         obj->m90 = objSetWanderCallback;
-        sub_08004F10(p, p, obj, info[1], 6);
+        resolveHitEffect(p, p, obj, info[1], 6);
         obj->f29_4 = 0;
     }
     if (obj->m2C == 0) {

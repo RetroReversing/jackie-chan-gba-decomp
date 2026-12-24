@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08004F10(u16 *, void *, void *, u8, s32); /* extern */
+M2C_UNK resolveHitEffect(u16 *, void *, void *, u8, s32); /* extern */
 
 typedef struct {
     char pad0[0x29];
@@ -45,7 +45,7 @@ extern s32 gRelocBase;
 
 /**
  * Spawns an effect for the actor when it is moving, flagged, and not already linked to the current
- * actor; the spawn is a call to sub_08004F10 with 0x14. It records the link on the other object. Its
+ * actor; the spawn is a call to resolveHitEffect with 0x14. It records the link on the other object. Its
  * own spawn result is not used.
  */
 void actorMaybeSpawnEffect(void *actor, void *other) {
@@ -62,5 +62,5 @@ void actorMaybeSpawnEffect(void *actor, void *other) {
     cur = *(u16 **)cur;
     do { if (cur != NULL) { cur = (u16 *)(u32)*cur; if ((u32)cur & 0x10000) cur = 0; cur = (u16 *)((u32)cur + temp_r1); } } while (0);
     curLink = (((Rec_sub_08011BA0_arg0 *) actor)->m80); if (curLink != NULL) { curLink = (u16 *)(u32)*curLink; if ((u32)curLink & 0x10000) curLink = 0; curLink = (u16 *)((u32)curLink + temp_r1); }
-    do { if ((((((Rec_sub_08011BA0_arg0 *) actor)->m68) != 0) || ((((Rec_sub_08011BA0_arg0 *) actor)->m6C) != 0) || ((((Rec_sub_08011BA0_arg0 *) actor)->m70) != 0)) && (((((Rec_sub_08011BA0_arg0 *) actor)->m29) << 0x1F) != 0) && (other != cur) && ((temp_r1 = (((Rec_sub_08011BA0_var_r2 *) cur)->mF8)) != (((Rec_sub_08011BA0_arg1 *) other)->m54))) { sub_08004F10(curLink, actor, other, (((Rec_sub_08011BA0_arg0 *) actor)->m2B), 0x14); do { do { do { (((Rec_sub_08011BA0_arg1 *) other)->m2E) = (u8) *(u8 *)0x08022985; } while (0); } while (0); } while (0); do { (((Rec_sub_08011BA0_arg1 *) other)->m54) = (s32) (((Rec_sub_08011BA0_var_r2 *) cur)->mF8); } while (0); } } while (0);
+    do { if ((((((Rec_sub_08011BA0_arg0 *) actor)->m68) != 0) || ((((Rec_sub_08011BA0_arg0 *) actor)->m6C) != 0) || ((((Rec_sub_08011BA0_arg0 *) actor)->m70) != 0)) && (((((Rec_sub_08011BA0_arg0 *) actor)->m29) << 0x1F) != 0) && (other != cur) && ((temp_r1 = (((Rec_sub_08011BA0_var_r2 *) cur)->mF8)) != (((Rec_sub_08011BA0_arg1 *) other)->m54))) { resolveHitEffect(curLink, actor, other, (((Rec_sub_08011BA0_arg0 *) actor)->m2B), 0x14); do { do { do { (((Rec_sub_08011BA0_arg1 *) other)->m2E) = (u8) *(u8 *)0x08022985; } while (0); } while (0); } while (0); do { (((Rec_sub_08011BA0_arg1 *) other)->m54) = (s32) (((Rec_sub_08011BA0_var_r2 *) cur)->mF8); } while (0); } } while (0);
 }

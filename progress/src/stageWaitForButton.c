@@ -3,7 +3,7 @@ void objUpdateAll(void);
 void sub_08004594(void);
 void waitFrames(s32);
 void keyPollInput(void);
-void sub_08008964(u8, s32);
+void hudBuildPanelSprites(u8, s32);
 void sub_08008B78(void);
 void sub_0801BBBA(s32);
 void sub_0801BE90(s32, s32);
@@ -23,7 +23,7 @@ void stageWaitForButton(void) {
     sub_08001088(0x17, 0, 1, 0, 0, D_03004AE0.m2C);
     sub_08001088(0x1A, 1, 4, 1, 0, D_03004AE0.m2C);
     sub_0801BBBA(0x03004B20);
-    sub_08008964(*(u8 *)0x03003E80, 0x08022B74);
+    hudBuildPanelSprites(*(u8 *)0x03003E80, 0x08022B74);
     sub_0801BE90(0x03004B20, 0);
     sub_0801CCBC(&D_03004AE0);
     {

@@ -18,20 +18,13 @@ extern f32 m2c_fbits;
 
 void sub_0801BDC8(void) {
     u32 lit_40000B0;
-    s32 lit0_;
-    s32 key;
-char *__repair_addr;
-
     s32 saved_reg_r4;
     s32 sp0;
+    s32 temp;
 
-    /*__repair_chain_scope*/key = (s32) (*(s32 *)((s8 *)saved_reg_r4 + 0x30));
-                            lit_40000B0 = 0x40000B0;
-                            sp0 = key;
-                            (*(s32 **)((s8 *)((void *)lit_40000B0) + 0x24)) = &sp0;
-__repair_addr = (char *)((void *)lit_40000B0);
-
-    /*__repair_chain_scope*/(*(s32 *)((s8 *)__repair_addr + 0x28)) = sp0;
-    lit0_ = 0x85000020;
-    (*(s32 *)((s8 *)((void *)lit_40000B0) + 0x2C)) = lit0_;
+    temp = (s32) (*(s32 *)((s8 *)saved_reg_r4 + 0x30));
+    lit_40000B0 = 0x40000B0;
+    (*(s32 **)((s8 *)((void *)lit_40000B0) + 0x24)) = &sp0;
+    (*(s32 *)((s8 *)((void *)lit_40000B0) + 0x28)) = temp;
+    (*(s32 *)((s8 *)((void *)lit_40000B0) + 0x2C)) = 0x85000020;
 }

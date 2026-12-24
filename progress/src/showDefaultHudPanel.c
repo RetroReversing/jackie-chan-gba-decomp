@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08008964(s32, s32);                     /* extern */
+M2C_UNK hudBuildPanelSprites(s32, s32);                     /* extern */
 
 /**
- * Marks the default HUD panel as active and builds it by calling sub_08008964 with panel kind 1 and
+ * Marks the default HUD panel as active and builds it by calling hudBuildPanelSprites with panel kind 1 and
  * the layout record at 0x08022740. Its caller is not known yet, so the purpose is inferred from the
  * callee's spawning code.
  */
 void showDefaultHudPanel(void) {
     *(s8 *)0x03000BE4 = 1;
-    sub_08008964(1, 0x08022740);
+    hudBuildPanelSprites(1, 0x08022740);
 }

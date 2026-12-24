@@ -33,7 +33,7 @@ u32 sub_08009834(Actor *, s32, s32);
 s32 sub_08014298(Actor *, void *);
 s32 sub_08014354(Actor *, void *);
 s32 sub_08009ADC(Actor *);
-void sub_08013C48(Actor *);
+void actorStartWalk(Actor *);
 void sub_08014B34(Actor *, void *);
 void sub_080149D8(Actor *);
 void sub_080132B8(Actor *);
@@ -57,7 +57,12 @@ static inline void set_anim(Spr *s, s32 v) {
         s->mC &= 0xF7;
     }
 }
-void sub_08012B5C(Actor *a) {
+/**
+ * Runs once per frame for an actor walking toward its target. It works out which way the actor should
+ * face and which walk animation to play, and when the target is reached it switches the actor back to
+ * its idle animation and sets its next update callback.
+ */
+void actorStepTowardTarget(Actor *a) {
     Actor *self = a;
     u16 **slot;
     Actor *child = 0;
@@ -81,11 +86,11 @@ void sub_08012B5C(Actor *a) {
             self->m70 = 0;
         }
         if ((f & 4) && !(self->m58 & 0x404)) {
-            if (sub_08014298(a, sub_08012B5C))
+            if (sub_08014298(a, actorStepTowardTarget))
                 return;
             self->m68 = self->m44;
         } else if ((f & 8) && !(self->m58 & 0x202)) {
-            if (sub_08014354(a, sub_08012B5C))
+            if (sub_08014354(a, actorStepTowardTarget))
                 return;
             self->m68 = self->m44;
         } else {
@@ -101,7 +106,7 @@ void sub_08012B5C(Actor *a) {
             set_anim(a->m18, gObjAnimTable[a->m5][0]);
             if (self->m84)
                 set_anim(child->m18, 7);
-            a->m20 = sub_08013C48;
+            a->m20 = actorStartWalk;
         }
     } else {
         set_anim(a->m18, gObjAnimTable[a->m5][0]);

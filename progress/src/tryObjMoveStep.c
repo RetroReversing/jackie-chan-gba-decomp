@@ -1,7 +1,7 @@
-u32 sub_080059B4(s32, s32, s32, s32);
+u32 checkCollisionAt(s32, s32, s32, s32);
 s32 lookupObjCell();
 /**
- * Tries one move step for an object over the grid cells, using lookupObjCell and sub_080059B4 to test
+ * Tries one move step for an object over the grid cells, using lookupObjCell and checkCollisionAt to test
  * the cells it would enter. It writes the new position and the outFlag bit, and returns a step code
  * (0x2000, 0x4001 or 1) when the step works, or 0 when the object is blocked.
  */
@@ -31,7 +31,7 @@ s32 tryObjMoveStep(void *obj, s32 *posX, s32 *posY, s32 *posZ, u32 *outFlag)
     }
     goto block_11;
   }
- do { hit = sub_080059B4(x, y, z, y); } while (0);
+ do { hit = checkCollisionAt(x, y, z, y); } while (0);
   if (hit != 0)
   {
     *outFlag = flagBit;
@@ -47,7 +47,7 @@ s32 tryObjMoveStep(void *obj, s32 *posX, s32 *posY, s32 *posZ, u32 *outFlag)
     }
     while (0);
   }
-  if (sub_080059B4(x, y + 0xFFFFFF00, z, y) != 0)
+  if (checkCollisionAt(x, y + 0xFFFFFF00, z, y) != 0)
   {
     *outFlag = hit;
     block_10:

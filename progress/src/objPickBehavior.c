@@ -5,7 +5,7 @@ typedef struct { u8 m0[4]; u8 m4[6]; u8 mA; u8 mB; } Kind;
 typedef struct { u16 m0; u16 m2; u16 m4; u16 m6; } Range;
 u32 randNext(void);
 u32 randModulo(u32, u32);
-void sub_0800FBD0(Obj *, u32, u32);
+void wanderStartMove(Obj *, u32, u32);
 void objRunAltCallback(Obj *);
 void objStartIdleState(Obj *);
 void objLinkedStateAltTick(Obj *);
@@ -69,7 +69,7 @@ void objPickBehavior(Obj *o) {
             gLinkedStateCountdown--;
         x = RandRange(wanderRange.m0, wanderRange.m2);
         y = RandRange(wanderRange.m4, wanderRange.m6);
-        sub_0800FBD0(o, x, y);
+        wanderStartMove(o, x, y);
     } else if (behaviorFlags & 1) {
         if (gLinkedStateCountdown != 0)
             gLinkedStateCountdown--;

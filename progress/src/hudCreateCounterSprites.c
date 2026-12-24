@@ -22,7 +22,12 @@ extern u8 D_03000A48, D_03000A49, D_03000A4A, D_03000A4B, D_03000A4C;
 #define LOOPS(q, d, c, div) if (value > div - 1) { q = (u32)(d); c = 0; do { do { do { do { do { do { do { value -= div; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); t0 = c + 1; c = t0; } while (value > div - 1); *(u8 *)q = t0; }
 #define KEEP(v) dead = dead2 + (u32)(v); dead2 = dead;
 
-void sub_080023F8(void) {
+/**
+ * Creates the HUD counter's base sprite and six digit sprites on screen, spacing the digits 8 pixels
+ * apart, and stores their handles for later updates. It clears the counter values, and if the counter
+ * is active it draws the initial digits. Called from actorBeginSpriteSetup.
+ */
+void hudCreateCounterSprites(void) {
     u32 t0, t1, value, o, x, i, a68, z8;
     u32 t2, t5 = 0;
     u32 q1 = 0, q2 = 0, q3 = 0, q4 = 0, n1 = 0, n2 = 0, n3 = 0, n4 = 0;

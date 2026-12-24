@@ -16,7 +16,7 @@ void objTryAllocSlot(s32);
 void sub_08020D3C(Obj *);
 void sub_08014974(Obj *);
 void sub_08009A10(void);
-void sub_08013600(void);
+void actorRandomizeTarget(void);
 
 static inline void setAnim(Obj *o, u8 anim) {
     Sprite *s = o->sprite;
@@ -80,7 +80,7 @@ do { self->count2C &= 0xF8; } while (0);
     }
 do { do { do { setAnim(obj, D_030053C0[obj->type].anim + 3); } while (0); } while (0); } while (0);
     objTryAllocSlot(0x1A);
-    obj->cb24 = sub_08013600;
+    obj->cb24 = actorRandomizeTarget;
     obj->cb20 = sub_08009A10;
     ((void (*)(Obj *))obj->cb20)(obj);
 }

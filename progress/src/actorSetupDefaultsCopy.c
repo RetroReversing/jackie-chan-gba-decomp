@@ -21,7 +21,7 @@ extern M2C_UNK actorTickStepTimer;
 extern M2C_UNK sub_08013A0C;
 
 /**
- * Second copy of actorSetupDefaults, used by sub_08012B5C and sub_08012D80. It clears the three motion
+ * Second copy of actorSetupDefaults, used by actorStepTowardTarget and sub_08012D80. It clears the three motion
  * fields at +0x68 to +0x70, sets flag bit 0 and clears bit 7 at +0x28, installs the step and next
  * callbacks, and starts the timer at 0xA0.
  */

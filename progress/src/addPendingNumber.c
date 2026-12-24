@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 /**
  * Adds amount to gPendingNumber and copies the word at +0x10 of rec into gPendingNumberTarget. It is
- * called from sub_08004F10 when an actor hits a target.
+ * called from resolveHitEffect when an actor hits a target.
  */
 void addPendingNumber(void *rec, s32 amount) {
     *(s32 *)0x03000C5C += amount;

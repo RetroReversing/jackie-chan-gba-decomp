@@ -18,76 +18,30 @@ extern u16 gKeysHeld;
 extern u16 D_08022686;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
-    u16 *entry;
-    u32 base;
-    entry = *slot;
-    do { base = *anchor; } while (0);
-    if ((u16)(u32)entry & 0x10000) entry = 0;
-    if (entry) { entry = (u16 *)(u32)*entry; if ((u16)(u32)entry & 0x10000) entry = 0; entry = (u16 *)((u32)entry + base); }
-    return entry;
+u16 *entry;
+u32 base;
+u32 base_c1;
+entry = *slot;
+if ((u16)(u32)slot & 0x10000) slot++;
+do { do { do { base = *anchor; if ((u16)(u32)entry & 0x10000) entry++; } while (0); } while (0); } while (0);
+if ((u16)(u32)entry & 0x10000) entry = 0;
+if (entry) { entry = (u16 *)(u32)*entry; base_c1 = base; if ((u16)(u32)entry & 0x10000) entry = 0; entry = (u16 *)((u32)entry + base); }
+return entry;
 }
 
 static inline void set_anim(Spr *s, u8 v) {
-    s->m8 = v;
-    s->m9 = 0;
-    s->mB = 0;
-    s->mC &= 0xF7;
+s->m8 = v;
+s->m9 = 0;
+s->mB = 0;
+s->mC &= 0xF7;
+if ((u16)(u32)v & 0x10000) v++;
 }
 
 void sub_0800C820(Obj *o) {
-    Obj *a;
-    a = o;
-
-    scriptCountEnabled = -1;
-    if (scriptCursor->m1C != 0) {
-        if (D_03000C24 != o->m18->m9) {
-            o->mF8++;
-            D_03000C24 = o->m18->m9;
-        }
-    }
-    if (gKeysPressed & scriptCursor->m2) {
-        scriptCursor = scriptCursor->m24;
-        o->m24 = actorApplyScriptCursor;
-        o->m20 = objRunAltCallback;
-        o->m20(o);
-    } else if (a->m18->mC & 8) {
-        set_anim(a->m18, scriptCursor->m1);
-        o->m20 = scriptCursor->m28;
-        if (scriptCountEnabled != 0 && scriptCursor->m20 != 0) {
-            Obj *b;
-            Obj *e;
-            do { b = o; } while (0);
-            if (o->m84)
-                e = (Obj *)resolve_entry(&o->m84, &gRelocBase);
-            else
-                e = 0;
-            e->m2A++;
-            if (e->m2A >= D_08022686)
-                sub_0800522C(b, 0, 0);
-        }
-    } else if (scriptCursor->m14 != 0) {
-        u16 v;
-        if (a->m18->mC & 1)
-            v = gKeysHeld & 0x10;
-        else
-            v = gKeysHeld & 0x20;
-        if (v != 0 && (gKeysPressed & 1)) {
-            actorBeginTurn(o);
-            o->m24 = actorToggleSideAndRearm;
-            o->m20 = objRunAltCallback;
-            o->m20(o);
-        }
-    } else if (scriptCursor->m18 != 0) {
-        u16 v;
-        if (a->m18->mC & 1)
-            v = gKeysHeld & 0x10;
-        else
-            v = gKeysHeld & 0x20;
-        if (v != 0 && (gKeysPressed & 2)) {
-            actorBeginTurn(o);
-            o->m24 = actorToggleSideAndRearmAlt;
-            o->m20 = objRunAltCallback;
-            o->m20(o);
-        }
-    }
+Obj *a;
+a = o;
+scriptCountEnabled = -1;
+if (scriptCursor->m1C != 0) { if (D_03000C24 != o->m18->m9) { o->mF8++; D_03000C24 = o->m18->m9; } if ((u16)(u32)a & 0x10000) a = 0; }
+if (gKeysPressed & scriptCursor->m2) { scriptCursor = scriptCursor->m24; o->m24 = actorApplyScriptCursor; o->m20 = objRunAltCallback; o->m20(o); } else if (a->m18->mC & 8) { set_anim(a->m18, scriptCursor->m1); o->m20 = scriptCursor->m28; if (scriptCountEnabled != 0 && scriptCursor->m20 != 0) { Obj *b; Obj *e; do { b = o; } while (0); if (o->m84) e = (Obj *)resolve_entry(&o->m84, &gRelocBase); else e = 0; e->m2A++; if (e->m2A >= D_08022686) sub_0800522C(b, 0, 0); } } else if (scriptCursor->m14 != 0) { u16 v; if (a->m18->mC & 1) v = gKeysHeld & 0x10; else v = gKeysHeld & 0x20; if (v != 0 && (gKeysPressed & 1)) { actorBeginTurn(o); o->m24 = actorToggleSideAndRearm; o->m20 = objRunAltCallback; o->m20(o); } } else if (scriptCursor->m18 != 0) { u16 v; if (a->m18->mC & 1) v = gKeysHeld & 0x10; else v = gKeysHeld & 0x20; if (v != 0 && (gKeysPressed & 2)) { if ((u16)(u32)a & 0x10000) a++; if ((u16)(u32)o & 0x10000) o++; actorBeginTurn(o); o->m24 = actorToggleSideAndRearmAlt; o->m20 = objRunAltCallback; o->m20(o); } }
 }
+

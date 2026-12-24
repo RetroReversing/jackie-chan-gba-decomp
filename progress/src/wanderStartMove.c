@@ -51,7 +51,7 @@ static inline u32 Rand(u32 n)
     return sub_0800397C(sub_08003964(), n);
 }
 
-void sub_0800FBD0(Obj *obj, s32 x, s32 z)
+void wanderStartMove(Obj *obj, s32 x, s32 z)
 {
     Obj *self = obj;
     s32 stop;

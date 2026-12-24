@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setupEaseSprite();                             /* extern */
-M2C_UNK sub_080023F8();                             /* extern */
+M2C_UNK hudCreateCounterSprites();                             /* extern */
 M2C_UNK sub_08002778();                             /* extern */
 M2C_UNK spawnStaticSprite();                             /* extern */
 M2C_UNK sub_08002858();                             /* extern */
@@ -38,7 +38,7 @@ void actorBeginSpriteSetup(void *actor) {
     setupEaseSprite();
     sub_08002778();
     sub_080029E0();
-    sub_080023F8();
+    hudCreateCounterSprites();
     spawnStaticSprite();
     sub_08002858();
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &easeSpriteFrame;

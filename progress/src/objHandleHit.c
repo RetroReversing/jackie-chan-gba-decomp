@@ -25,7 +25,7 @@ struct Hit {
     s32 unk54;
 };
 
-void sub_08004F10(struct Obj *, struct Obj *, struct Hit *, u8, s32);
+void resolveHitEffect(struct Obj *, struct Obj *, struct Hit *, u8, s32);
 extern s32 gRelocBase;
 extern s32 D_03000C50;
 
@@ -33,7 +33,7 @@ extern s32 D_03000C50;
  * Resolves a hit from `hit` on `obj`. If obj is invulnerable the hit is
  * dropped and the flag is set. Otherwise it finds the attacker linked to obj,
  * and when the hit is not from kind 3 or 4 it applies damage through
- * sub_08004F10 and records the target's counter in hit->unk54 so the same
+ * resolveHitEffect and records the target's counter in hit->unk54 so the same
  * hit is not applied twice.
  */
 void objHandleHit(struct Obj *obj, struct Hit *hit) {
@@ -71,7 +71,7 @@ void objHandleHit(struct Obj *obj, struct Hit *hit) {
         other->flags28 |= 4;
         D_03000C50 = -1;
         if (power != 0 && hit->kind != 4 && hit->unk14 != 0x55 && target->unkF8 != hit->unk54) {
-            sub_08004F10(other, obj, hit, power, amount);
+            resolveHitEffect(other, obj, hit, power, amount);
             hit->unk54 = target->unkF8;
         }
     }

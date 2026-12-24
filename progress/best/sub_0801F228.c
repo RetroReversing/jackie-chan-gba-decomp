@@ -17,6 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void sub_0801F228(void) {
+    u32 lit_40000C6;
     s32 lit0_;
     void *temp_r3;
     void *temp_r3_2;
@@ -31,11 +32,12 @@ void sub_0801F228(void) {
         }
         temp_r3_2 = *(void **)0x03005474;
         if (M2C_FIELD(temp_r3_2, s32 *, 0x2C) == 1) {
+            lit_40000C6 = 0x40000C6;
             do { lit0_ = 0x8640;
-            *(volatile s16 *)0x040000C6 = lit0_;
-            *(volatile s16 *)0x040000C6 = 0x640;
+            *(volatile s16 *)lit_40000C6 = lit0_;
+            *(volatile s16 *)lit_40000C6 = 0x640;
             *(volatile s32 *)0x040000BC = M2C_FIELD(temp_r3_2, s32 *, 0x18); } while (0);
-            *(volatile s16 *)0x040000C6 = 0xB660;
+            *(volatile s16 *)lit_40000C6 = 0xB660;
         }
     }
 }

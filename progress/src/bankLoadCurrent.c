@@ -5,7 +5,7 @@ typedef struct { char pad0[0xC]; u16 mC; u16 mE; char pad10[0x1C]; s32 m2C; char
 typedef struct { s32 pad0; Cfg *cfg; void **banks[2]; s32 cur; char pad14[8]; s32 m1C; char pad20[0x10]; s32 m30; char pad34[0xD]; u8 m41; char pad42[0x142]; s32 m184; u32 m188; } G;
 extern G *D_03005474;
 extern void memZeroFast(s32, u32);
-extern u8 sub_0801E984(s32 *, s32, u16, s32 *, u32 *);
+extern u8 bankBuildObjects(s32 *, s32, u16, s32 *, u32 *);
 extern void sub_08020D3C(void *, s32);
 
 static inline void **CurList(void) { return D_03005474->banks[D_03005474->cur]; }
@@ -39,7 +39,7 @@ s32 bankLoadCurrent(s32 *entryCount) {
             u8 ok;
             data += count;
             size -= count;
-            ok = sub_0801E984(entryCount, D_03005474->cfg->m2C, D_03005474->cfg->mE, &data, &size);
+            ok = bankBuildObjects(entryCount, D_03005474->cfg->m2C, D_03005474->cfg->mE, &data, &size);
             if (ok != 0) {
                 CurBank()->m14 = D_03005474->cfg->mE;
                 CurBank()->m10 = D_03005474->m1C;

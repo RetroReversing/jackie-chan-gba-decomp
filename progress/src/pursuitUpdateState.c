@@ -76,7 +76,12 @@ static inline void SetAnim(Obj146FC *o, u8 anim)
     }
 }
 
-void sub_080146FC(Obj146FC *obj)
+/**
+ * Runs once per frame for an actor that is pursuing a target. It advances the step timer, checks
+ * whether the target is reached or the chase is blocked, and then either ends the pursuit or keeps
+ * going. It returns nothing; it only updates the actor's state.
+ */
+void pursuitUpdateState(Obj146FC *obj)
 {
     s32 done = 0;
     Obj146FC *p = obj;

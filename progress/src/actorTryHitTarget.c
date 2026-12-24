@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08004F10(void *, void *, void *, u8, s32); /* extern */
+M2C_UNK resolveHitEffect(void *, void *, void *, u8, s32); /* extern */
 
 /**
  * Per-state callback from actorInitStage. If the actor has power left and the target is not already
- * hit by it (checked by field 0xF8), it runs sub_08004F10 with that power and records the actor's
+ * hit by it (checked by field 0xF8), it runs resolveHitEffect with that power and records the actor's
  * last-hit ID on the target. Its callees are not yet named.
  */
 void actorTryHitTarget(void *actor, void *target) {
@@ -28,7 +28,7 @@ void actorTryHitTarget(void *actor, void *target) {
 
     power = M2C_FIELD(actor, s32 *, 0xE0);
     if ((power != 0) && (M2C_FIELD(actor, s32 *, 0xF8) != M2C_FIELD(target, s32 *, 0x54)) && (M2C_FIELD(target, s32 *, 0x80) != M2C_FIELD(actor, s32 *, 0x10)) && (M2C_FIELD(target, u8 *, 1) != 4) && (M2C_FIELD(target, s32 *, 0x14) != 0x55)) {
-        sub_08004F10(actor, actor, target, M2C_FIELD(actor, u8 *, 0x2B), power);
+        resolveHitEffect(actor, actor, target, M2C_FIELD(actor, u8 *, 0x2B), power);
         M2C_FIELD(target, s32 *, 0x54) = (s32) M2C_FIELD(actor, s32 *, 0xF8);
     }
 }

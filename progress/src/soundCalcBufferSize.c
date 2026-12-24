@@ -35,7 +35,12 @@ typedef struct {
 } Player;
 typedef struct { u32 hz; u32 pad; } Rate;
 
-void sub_0801E720(Player *p) {
+/**
+ * Works out how many bytes the sound player needs for its work buffer, from the song's channel count,
+ * sample rate, voice count and longest sample. Stores the result in player->size, adding a fixed
+ * overhead.
+ */
+void soundCalcBufferSize(Player *p) {
     u32 size = 0;
     u32 hz;
     u32 longest = 0;
@@ -58,8 +63,8 @@ void sub_0801E720(Player *p) {
     if (p->buffer == 0)
         p->voices = voices = 0;
     {
-        extern Rate D_083C0848[];
-        hz = D_083C0848[findThresholdIndex(rate)].hz;
+        extern Rate gSoundRateTable[];
+        hz = gSoundRateTable[findThresholdIndex(rate)].hz;
     }
     if (p->flags & 4)
         size += 0xF0;

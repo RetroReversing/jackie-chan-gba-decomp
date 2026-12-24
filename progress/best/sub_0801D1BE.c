@@ -29,7 +29,7 @@ void sub_0801D1BE(void) {
 
     var_r0 = sub_0801CE9C(0x30 * saved_reg_r7);
     var_r4 = saved_reg_r4 + 0xC;
-    /*__repair_loop_weight*/do { do { do { var_r2 = 0; } while (0); } while (0); } while (0);
+    var_r2 = 0;
     do {
         *var_r4 = var_r0;
         M2C_FIELD(var_r0, u16 *, 4) = (u16) M2C_FIELD(var_r5, u16 *, 4);
@@ -41,9 +41,9 @@ void sub_0801D1BE(void) {
         M2C_FIELD(var_r0, u16 *, 0xC) = (u16) M2C_FIELD(var_r5, u16 *, 2);
         M2C_FIELD(var_r0, u16 *, 0xA) = (u16) M2C_FIELD(var_r5, u16 *, 0);
         M2C_FIELD(var_r0, u8 *, 9) = (u8) M2C_FIELD(var_r5, u8 *, 0x1B);
-        do { var_r0 += 0x30; } while (0);
-        do { var_r5 += 0x28; } while (0);
-        do { var_r4 += 4; } while (0);
-        do { do { do { var_r2 += 1; } while (0); } while (0); } while (0);
+        var_r0 += 0x30;
+        var_r5 += 0x28;
+        var_r4 += 4;
+        var_r2 += 1;
     } while (var_r2 != saved_reg_r7);
 }

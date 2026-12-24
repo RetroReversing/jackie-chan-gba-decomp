@@ -1,3 +1,5 @@
+typedef u32 DeadFn(void);
+typedef const volatile DeadFn DeadEnd;
 typedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; } Spr;
 typedef struct Obj Obj;
 typedef struct Node Node;
@@ -55,6 +57,20 @@ static inline void trigger(Obj *o, void (*cb)(Obj *)) {
     o->m20 = cb;
 }
 
+static inline void triggerE(Obj *o, void (*cb)(Obj *)) {
+    Obj *e;
+    if (o->m84) {
+        u32 base;
+        { u32 *anchor = &gRelocBase; e = (Obj *)o->m84; base = *anchor; }
+        if ((u16)(u32)e & 0x10000) e = 0; if (e) { e = (Obj *)(u32)*(u16 *)e; if ((u8)(u32)e & 0x100) e = 0; e = (Obj *)((u32)e + base); } do { } while (0); if ((u8)base & 0x100) ((DeadEnd *)0)();
+    } else e = 0;
+    if (e && e->type == 4) {
+        e->m18->mC |= 0x10;
+        objClearSubState(e);
+    }
+    o->m20 = cb;
+}
+
 void sub_0800CA7C(Obj *o) {
     Obj *a;
     Obj *e;
@@ -91,9 +107,9 @@ void sub_0800CA7C(Obj *o) {
         }
     } else if (scriptCursor->mC != 0) {
         if ((gKeysHeld & 1) && (gKeysHeld & 2) && (o->mE4 & 0x20)) {
-            trigger(o, actorInitScriptCursorB);
+            triggerE(o, actorInitScriptCursorB);
         } else if ((gKeysHeld & 2) && (gKeysPressed & 0x40) && (a->mE4 & 2)) {
-            trigger(o, actorInitScriptCursor);
+            triggerE(o, actorInitScriptCursor);
         } else if ((gKeysHeld & 2) && (gKeysPressed & 0x140) == 0x140) {
             do { do { trigger(o, actorStartScriptB); } while (0); } while (0);
         } else if ((gKeysHeld & 0x142) == 0x142) {
@@ -103,7 +119,7 @@ void sub_0800CA7C(Obj *o) {
             else
                 v = o->m58 & 2;
             if (v != 0 && (o->mE4 & 0x40))
-                trigger(o, objEnterTimedState);
+                triggerE(o, objEnterTimedState);
         }
     } else if (scriptCursor->m10 != 0) {
         if (o->m84)
@@ -122,3 +138,4 @@ void sub_0800CA7C(Obj *o) {
         }
     }
 }
+

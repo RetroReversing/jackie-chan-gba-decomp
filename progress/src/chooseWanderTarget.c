@@ -4,7 +4,7 @@ struct Obj { u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); u8 pad24[
 typedef struct { u16 m0; u16 m2; u16 m4; u16 m6; } Range;
 u32 randNext(void);
 u32 randModulo(u32, u32);
-void sub_0800FBD0(Obj *, u32, u32);
+void wanderStartMove(Obj *, u32, u32);
 void actorLinkedAnimGate(Obj *);
 extern Range D_030053A0;
 extern Range wanderRange;
@@ -35,7 +35,7 @@ void chooseWanderTarget(Obj *o) {
     if ((s32)RandN(0xFF) <= 0x31 && o->m2C <= 9) {
         targetX = RandRange(D_030053A0.m0, D_030053A0.m2);
         targetY = RandRange(D_030053A0.m4, D_030053A0.m6);
-        sub_0800FBD0(o, targetX, targetY);
+        wanderStartMove(o, targetX, targetY);
     } else {
         set_anim(o->m18, 0xE);
         {

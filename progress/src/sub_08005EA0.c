@@ -32,7 +32,7 @@ extern void objClampToLimits(Obj5EA0 *obj, u32 *hit);
 extern s32 findClearObjPosition(Obj5EA0 *obj, s32 *x, s32 *y, s32 *z);
 extern s32 stepClearObjPosition(Obj5EA0 *obj, s32 *x, s32 *y, s32 *z);
 extern s32 tryObjMoveStep(Obj5EA0 *obj, s32 *x, s32 *y, s32 *z, s32 *w);
-extern u32 sub_080059B4(s32 x, s32 y, s32 z, s32 oy);
+extern u32 checkCollisionAt(s32 x, s32 y, s32 z, s32 oy);
 extern s32 sub_080058F4(s32 map, s32 x, s32 y, s32 z, s32 h);
 extern s32 romEntryLookup(s32 id);
 extern u8 *sub_0801C2F8(void *table, void *sprite);
@@ -271,48 +271,48 @@ void sub_08005EA0(Obj5EA0 *obj, u32 *hit)
         }
 
         if ((obj->kind == 1 || obj->kind == 7) && (*hit & 1)) {
-            if (sub_080059B4(obj->m5C - 0x800, obj->m60 - 0x1800, obj->m64, obj->m60) == 0) {
+            if (checkCollisionAt(obj->m5C - 0x800, obj->m60 - 0x1800, obj->m64, obj->m60) == 0) {
                 *hit |= 0x400;
                 if ((s32)(*((u8 *)obj + 0x28) << 0x1C) < 0)
                     obj->m68 = 0;
             }
-            if (sub_080059B4(obj->m5C + 0x800, obj->m60 - 0x1800, obj->m64, obj->m60) == 0) {
+            if (checkCollisionAt(obj->m5C + 0x800, obj->m60 - 0x1800, obj->m64, obj->m60) == 0) {
                 *hit |= 0x200;
                 if (!((u32)(*((u8 *)obj + 0x28) << 0x1C) >> 0x1F))
                     obj->m68 = 0;
             }
-            if (sub_080059B4(obj->m5C, obj->m60 - 0x1800, obj->m64 + 0x800, obj->m60) == 0) {
+            if (checkCollisionAt(obj->m5C, obj->m60 - 0x1800, obj->m64 + 0x800, obj->m60) == 0) {
                 *hit |= 0x800;
                 if ((s32)(*((u8 *)obj + 0x28) << 0x1A) < 0)
                     obj->m70 = 0;
             }
-            if (sub_080059B4(obj->m5C, obj->m60 - 0x1800, obj->m64 - 0x800, obj->m60) == 0) {
+            if (checkCollisionAt(obj->m5C, obj->m60 - 0x1800, obj->m64 - 0x800, obj->m60) == 0) {
                 *hit |= 0x1000;
                 if (!((u32)(*((u8 *)obj + 0x28) << 0x1A) >> 0x1F))
                     obj->m70 = 0;
             }
-            if (sub_080059B4(obj->m5C - 0x800, obj->m60 - 0x1800, obj->m64 + 0x800, obj->m60) == 0) {
+            if (checkCollisionAt(obj->m5C - 0x800, obj->m60 - 0x1800, obj->m64 + 0x800, obj->m60) == 0) {
                 *hit |= 0xC00;
                 if (obj->b3 && obj->b5) {
                     obj->m68 = 0;
                     obj->m70 = 0;
                 }
             }
-            if (sub_080059B4(obj->m5C - 0x800, obj->m60 - 0x1800, obj->m64 - 0x800, obj->m60) == 0) {
+            if (checkCollisionAt(obj->m5C - 0x800, obj->m60 - 0x1800, obj->m64 - 0x800, obj->m60) == 0) {
                 *hit |= 0x1400;
                 if (obj->b3 && !obj->b5) {
                     obj->m68 = 0;
                     obj->m70 = 0;
                 }
             }
-            if (sub_080059B4(obj->m5C + 0x800, obj->m60 - 0x1800, obj->m64 + 0x800, obj->m60) == 0) {
+            if (checkCollisionAt(obj->m5C + 0x800, obj->m60 - 0x1800, obj->m64 + 0x800, obj->m60) == 0) {
                 *hit |= 0xA00;
                 if (!obj->b3 && obj->b5) {
                     obj->m68 = 0;
                     obj->m70 = 0;
                 }
             }
-            if (sub_080059B4(obj->m5C + 0x800, obj->m60 - 0x1800, obj->m64 - 0x800, obj->m60) == 0) {
+            if (checkCollisionAt(obj->m5C + 0x800, obj->m60 - 0x1800, obj->m64 - 0x800, obj->m60) == 0) {
                 *hit |= 0x1200;
                 if (!obj->b3 && !obj->b5) {
                     obj->m68 = 0;

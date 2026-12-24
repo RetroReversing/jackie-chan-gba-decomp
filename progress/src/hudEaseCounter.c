@@ -19,7 +19,12 @@ extern u8 D_03000A48, D_03000A49, D_03000A4A, D_03000A4B, D_03000A4C;
 #define LOOPS(q, d, c, div) if (value > div - 1) { q = (u32)(d); c = 0; do { value -= div; t0 = c + 1; c = t0; } while (value > div - 1); *(u8 *)q = t0; }
 #define KEEP(v) dead = dead2 + (u32)(v); dead2 = dead;
 
-void sub_08002174(void) {
+/**
+ * Moves the HUD counter's displayed value a step toward its target each frame: a larger gap moves by a
+ * sixteenth of the difference, and a small gap moves by one. Once the counter's sprites exist it
+ * redraws the six digits. Called from easeSpriteFrame.
+ */
+void hudEaseCounter(void) {
     u32 t0, t1, value, o;
     u32 t2, t5 = 0;
     u32 q0 = 0, q1 = 0, q2 = 0, q3 = 0, q4 = 0, n0 = 0, n1 = 0, n2 = 0, n3 = 0, n4 = 0;

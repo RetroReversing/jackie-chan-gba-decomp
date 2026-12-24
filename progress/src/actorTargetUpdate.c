@@ -39,8 +39,8 @@ s32 sub_08014354(Actor *, void *);
 extern u8 sub_08013A0C[];
 extern u8 actorTickStepTimer[];
 extern u8 objStartTimedAnim[];
-extern u8 sub_08012B5C[];
-extern u8 sub_08013C48[];
+extern u8 actorStepTowardTarget[];
+extern u8 actorStartWalk[];
 extern u8 objPickIdleAction[];
 
 static inline void setAnim(Actor *o, s32 anim) {
@@ -53,14 +53,19 @@ static inline void setAnim(Actor *o, s32 anim) {
     }
 }
 
+/**
+ * Per-frame update for an actor that is tracking the player. It resets the actor when it is first set
+ * up, and otherwise checks for a timed animation, then turns the actor away from walls and ledges. It
+ * sets the walk, idle, or step callback to match. Called from actorBeginTargetState.
+ */
 void actorTargetUpdate(Actor *self) {
-    Actor *a = self;
+    Actor *actor = self;
     Actor *child;
     Actor *target;
     u32 base;
     u32 flags;
 
-    target = (Actor *)&a->child;
+    target = (Actor *)&actor->child;
     base = gRelocBase;
     child = *(Actor **)target;
     if (child) {
@@ -91,49 +96,49 @@ void actorTargetUpdate(Actor *self) {
         self->step = objStartTimedAnim;
         return;
     }
-    flags = motionPositionOutOfRange(a) & self->m4;
+    flags = motionPositionOutOfRange(actor) & self->m4;
     if (flags) {
-        if ((flags & 1) && !(a->m58 & 0x808)) {
-            a->m70 = a->m48;
+        if ((flags & 1) && !(actor->m58 & 0x808)) {
+            actor->m70 = actor->m48;
             self->m4 &= ~2;
-            a->f5 = 1;
-        } else if ((flags & 2) && !(a->m58 & 0x1010)) {
-            a->m70 = a->m48;
+            actor->f5 = 1;
+        } else if ((flags & 2) && !(actor->m58 & 0x1010)) {
+            actor->m70 = actor->m48;
             self->m4 &= ~1;
-            a->f5 = 0;
+            actor->f5 = 0;
         } else {
-            a->m70 = 0;
-            if ((flags & 4) && !(a->m58 & 0x404)) {
-                a->m68 = 0;
-                a->m6C = 0;
-                a->m70 = 0;
-                if (sub_08014298(self, sub_08012B5C))
+            actor->m70 = 0;
+            if ((flags & 4) && !(actor->m58 & 0x404)) {
+                actor->m68 = 0;
+                actor->m6C = 0;
+                actor->m70 = 0;
+                if (sub_08014298(self, actorStepTowardTarget))
                     return;
-                a->m68 = a->m44;
-            } else if ((flags & 8) && !(a->m58 & 0x202)) {
-                a->m68 = 0;
-                a->m6C = 0;
-                a->m70 = 0;
-                if (sub_08014354(self, sub_08012B5C))
+                actor->m68 = actor->m44;
+            } else if ((flags & 8) && !(actor->m58 & 0x202)) {
+                actor->m68 = 0;
+                actor->m6C = 0;
+                actor->m70 = 0;
+                if (sub_08014354(self, actorStepTowardTarget))
                     return;
-                a->m68 = a->m44;
+                actor->m68 = actor->m44;
             } else {
-                a->m68 = 0;
+                actor->m68 = 0;
             }
         }
-        if (a->m68 || a->m6C || a->m70) {
+        if (actor->m68 || actor->m6C || actor->m70) {
             setAnim(self, gObjAnimTable[self->m5].anim + 4);
-            if (a->child)
+            if (actor->child)
                 setAnim(child, 1);
         } else {
             setAnim(self, gObjAnimTable[self->m5].anim);
-            if (a->child)
+            if (actor->child)
                 setAnim(child, 7);
-            self->step = sub_08013C48;
+            self->step = actorStartWalk;
         }
     } else {
         setAnim(self, gObjAnimTable[self->m5].anim);
-        if (a->child)
+        if (actor->child)
             setAnim(child, 7);
         self->step = objPickIdleAction;
     }

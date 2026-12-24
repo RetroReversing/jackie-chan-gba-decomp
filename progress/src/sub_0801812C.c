@@ -11,7 +11,7 @@ typedef struct { u32 count; u8 *items[1]; } List;
 typedef struct { u8 pad0[0x38]; int free; List *list; } Pool;
 typedef struct { u8 pad0[0x14]; struct { u8 bits : 6; } e[1]; } Item;
 
-extern void sub_08004F10(void *, void *, void *, int, int);
+extern void resolveHitEffect(void *, void *, void *, int, int);
 extern Obj *gObjList[];
 extern int gRelocBase;
 extern Handle *curActorPtr;
@@ -35,7 +35,7 @@ void sub_0801812C(void)
         Obj *obj = gObjList[i];
         if (obj->type == 1 && obj->state != 0x11) {
             obj->flag = 0;
-            sub_08004F10((void *)actor, (void *)actor, obj, 0xFF, 0);
+            resolveHitEffect((void *)actor, (void *)actor, obj, 0xFF, 0);
         }
     }
     { Handle **s_ = &D_030050D4; int *b_ = &gRelocBase; u32 base_; pp = (u32)*s_; base_ = *b_; if (pp) { pp = *(u16 *)pp; if (pp & 0x10000) base_ = 0; pp += base_; } }

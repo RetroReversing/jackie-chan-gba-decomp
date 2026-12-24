@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_0801C9C0();                             /* extern */
-void *romEntryLookup(s32);                            /* extern */
+void *sub_0801C9C6(s32);                            /* extern */
 M2C_UNK *sub_0801CE9C();                         /* extern */
 s32 sub_0801DB90();                                 /* extern */
 M2C_UNK sub_0801DB9E(M2C_UNK *);                    /* extern */
@@ -25,6 +25,7 @@ M2C_UNK sub_0801DBAC(M2C_UNK *);                    /* extern */
 extern volatile s32 _0801BD74;
 
 void sub_0801BCD8(s32 arg0) {
+    s32 saved_reg_r4;
     M2C_UNK *temp_r0_2;
     M2C_UNK *temp_r0_3;
     M2C_UNK *var_r6;
@@ -32,33 +33,31 @@ void sub_0801BCD8(s32 arg0) {
     s32 *var_r5;
     s32 var_r7;
     void *temp_r0;
-    u16 temp2;
 
     sub_0801C9C0();
-    temp_r0 = romEntryLookup(arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 4) = temp_r0;
+    temp_r0 = sub_0801C9C6(arg0);
+    M2C_FIELD(saved_reg_r4, M2C_UNK **, 4) = temp_r0;
     do {
 
     } while (M2C_FIELD(temp_r0, s32 *, 0) != _0801BD74);
-    temp2 = M2C_FIELD(temp_r0, u16 *, 4);
-    var_r7 = temp2;
+    var_r7 = M2C_FIELD(temp_r0, u16 *, 4);
     temp_r0_2 = sub_0801CE9C(var_r7 * 4);
-    M2C_FIELD(arg0, M2C_UNK **, 8) = temp_r0_2;
+    M2C_FIELD(saved_reg_r4, M2C_UNK **, 8) = temp_r0_2;
     var_r6 = temp_r0_2;
     var_r5 = temp_r0 + 0xC;
-    loop_1: {
+    do {
         void *temp;
         temp = *var_r5 + temp_r0;
         var_r8 = temp;
         if (sub_0801DB90() != 0) {
             sub_0801DB9E(var_r8);
             temp_r0_3 = var_r8;
-            temp_r0_2 = sub_0801CE9C();
+            var_r8 = sub_0801CE9C();
             sub_0801DBAC(temp_r0_3);
         }
-        *var_r6 = temp_r0_2;
-        /*__repair_loop_weight*/{ var_r5 += 4; }
-        do { var_r6 += 4; } while (0);
-        { var_r7 -= 1; }
-    } if (var_r7 != 0) { goto loop_1; }
+        *var_r6 = var_r8;
+        var_r5 += 4;
+        var_r6 += 4;
+        var_r7 -= 1;
+    } while (var_r7 != 0);
 }

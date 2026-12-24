@@ -36,12 +36,12 @@ char *__repair_addr;
     s32 saved_reg_r5;
     s32 saved_reg_r8;
 
-    if (sub_0801DB90((*(s32 *)((s8 *)saved_reg_r5 + 0x1C)) + saved_reg_r8) != 1) {
+    { do { do { do { do { do { if (!(sub_0801DB90((*(s32 *)((s8 *)saved_reg_r5 + 0x1C)) + saved_reg_r8) != 1)) goto guard_skip; } while (0); } while (0); } while (0); } while (0); } while (0); {
         void *temp;
         temp = (void *) (*(s32 *)((s8 *)saved_reg_r5 + 0x1C));
         __repair_addr = temp; 
         sub_0801D346_step(saved_reg_r5, (u32) __repair_addr + saved_reg_r8);
         return;
-    }
+    } guard_skip:; }
     sub_0801DBAC((*(s32 *)((s8 *)saved_reg_r5 + 0x1C)) + saved_reg_r8, (*(u16 *)((s8 *)saved_reg_r5 + 0)) | 0x06000000);
 }

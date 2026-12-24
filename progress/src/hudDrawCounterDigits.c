@@ -21,7 +21,12 @@ extern u8 D_03000A49, D_03000A4A, D_03000A4B, D_03000A4C;
 
 /* t0..t45: one local for each value the original keeps in a register. ZX/ZB: never true (a u16 has no bit 16);
  * KEEP: dead sums that keep a local's own copy through cse. */
-void sub_08002D34(void) {
+/**
+ * Splits a HUD counter into six decimal digits, from hundred-thousands down to ones, and writes each
+ * to its sprite frame. Leading zeros are hidden, and the ones digit always shows. Called from
+ * objInstallStepCallback.
+ */
+void hudDrawCounterDigits(void) {
     u32 t0, t1, value, o3, t4, t41, t42, t43, t44, t45;
     u32 *bank;
     u8 *d0, *d1, *d2, *d3, *q, *q1, *q2, *q3; u32 c = 0, c1 = 0, c2 = 0, c3 = 0;

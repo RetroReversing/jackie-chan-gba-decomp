@@ -18,50 +18,40 @@ extern f32 m2c_fbits;
 
 void *sub_08000710(s32);                            /* extern */
 
+struct E {
+    u32 key;
+    u32 val;
+};
+
 void sub_080007A8(void) {
-  u32 __repair_entry_temp_r0_2;
-unsigned int __repair_literal;
+    u32 count = *(u8 *)0x03005128;
 
-    u32 temp_r0_2;
-    u32 temp_r2;
-    u32 var_r4;
-    u8 temp_r0;
-    void *var_r5;
-    void *var_r7;
+    if (count >= 2) {
+        u32 i = 0;
+        struct E *e = (struct E *)0x03005130;
 
-    void *old;
-    s32 temp_copy;
-    temp_r0 = *(u8 *)0x03005128;
-__repair_literal = 2U;
-
-    if ((u32) temp_r0 >= __repair_literal) {
-        
-        var_r5 = (void *)0x03005130;
         do {
-            temp_r0_2 = M2C_FIELD(sub_08000710(M2C_FIELD(var_r5, s32 *, 4)), u32 *, 0x64);
-            M2C_FIELD(var_r5, u32 *, 0) = temp_r0_2;
-            if (var_r4 * 1 != 0) {
-                do { __repair_entry_temp_r0_2 = temp_r0_2; } while (0);
-                var_r7 = var_r5 - 8;
-loop_4:
-                temp_r2 = M2C_FIELD(var_r7, u32 *, 0);
-                if (__repair_entry_temp_r0_2 < temp_r2) {
-                    M2C_FIELD(var_r7, u32 *, 8) = temp_r2;
-                    temp_copy = (s32) M2C_FIELD(var_r5, s32 *, 4);
-                    M2C_FIELD(var_r7, s32 *, 0xC) = (s32) M2C_FIELD(var_r7, s32 *, 4);
-                    do { do { M2C_FIELD(var_r7, u32 *, 0) = __repair_entry_temp_r0_2; } while (0); } while (0);
-                    M2C_FIELD(var_r7, s32 *, 4) = temp_copy;
-                    var_r7 -= 8;
-                    __repair_entry_temp_r0_2 = var_r4 * 1;
-                    do { do { __repair_entry_temp_r0_2 -= 1; } while (0); } while (0);
-                    if (__repair_entry_temp_r0_2 != 0) {
-                        goto loop_4;
+            struct E tmp;
+
+            e->key = *(u32 *)((u8 *)sub_08000710(e->val) + 0x64);
+            tmp = *e;
+            if (i != 0) {
+                u32 j = i;
+                struct E *p = e - 1;
+
+                do {
+                    struct E q = *p;
+
+                    if (tmp.key >= q.key) {
+                        break;
                     }
-                }
+                    p[1] = q;
+                    *p = tmp;
+                    p--;
+                } while (--j != 0);
             }
-            do { old = var_r5; } while (0);
-            var_r5 = old + 8;
-            
-        } while (var_r4 < (u32) temp_r0);
+            e++;
+            i++;
+        } while (i < count);
     }
 }

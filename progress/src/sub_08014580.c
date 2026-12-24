@@ -13,7 +13,7 @@ typedef struct Obj {
 
 extern u16 *D_03003E1C;
 extern u32 gRelocBase;
-extern u8 D_030053B0[];
+extern u8 gActorRangeTable[];
 u32 sub_08003964(void);
 u32 sub_0800397C(u32, u32);
 s32 sub_08014298(Obj *, void (*)());
@@ -22,7 +22,7 @@ void sub_08014634();
 
 static inline u32 Limit(Obj *obj)
 {
-    u8 *table = D_030053B0;
+    u8 *table = gActorRangeTable;
     u8 kind = obj->kind;
     u32 off = 0;
     if (kind > 5)

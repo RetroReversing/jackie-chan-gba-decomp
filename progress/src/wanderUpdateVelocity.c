@@ -56,13 +56,18 @@ static inline void setAnim(Sprite *s, u8 anim) {
     }
 }
 
-void sub_0800F904(Actor *actor) {
+/**
+ * Updates an actor's wander velocity and animation after its movement check. Walls and ledges stop
+ * motion in the blocked direction, and the actor switches to walk, idle, or attack animations to
+ * match. Its state callback is changed when the actor should idle or attack.
+ */
+void wanderUpdateVelocity(Actor *actor) {
     Actor *self = actor;
     Actor *child;
     u32 base;
     u32 *anchor;
     u16 *handle;
-    s32 attack;
+    s32 isAttacking;
     s32 flags;
     u32 left;
 
@@ -79,9 +84,9 @@ void sub_0800F904(Actor *actor) {
         sub_080117D0(actor);
         return;
     }
-    attack = 0;
+    isAttacking = 0;
     if (actor->spr->anim == 0xF)
-        attack = 1;
+        isAttacking = 1;
     if (actor->spr->anim != ANIMS[handle ? 5 : 4]) {
         flags = sub_08009834(actor, 0x5A, 0x10);
     } else {
@@ -112,7 +117,7 @@ void sub_0800F904(Actor *actor) {
         } else {
             actor->velX = 0;
         }
-        if (attack) {
+        if (isAttacking) {
             if (sub_0800397C(sub_08003964(), 0xFF) == 0)
                 self->state = sub_080110A8;
             return;
@@ -135,7 +140,7 @@ void sub_0800F904(Actor *actor) {
             self->state = sub_08010234;
         }
     } else {
-        if (attack) {
+        if (isAttacking) {
             self->state = sub_080110A8;
             return;
         }

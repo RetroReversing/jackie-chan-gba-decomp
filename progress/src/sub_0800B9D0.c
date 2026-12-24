@@ -1,3 +1,5 @@
+typedef u32 DeadFn(void);
+typedef const volatile DeadFn DeadEnd;
 typedef struct Spr {
     u8 pad0[8];
     u8 anim;
@@ -61,7 +63,7 @@ void actorStartRandomWait(Obj *);
             if ((u16)(u32)p >> 16) p = 0; \
             p = (u16 *)((u32)p + base_); \
         } \
-        if ((u16)(u32)p >> 16) p = 0; \
+ if ((u16)base_ & 0x10000) ((DeadEnd *)0)(); \
     } while (0)
 
 #define RESOLVE1(p, slot, anchor) \
@@ -77,7 +79,7 @@ void actorStartRandomWait(Obj *);
             if ((u16)(u32)p >> 16) p = 0; \
             { u16 *t_ = (u16 *)((u32)p + base_); p = t_; } \
         } \
-         \
+ if ((u16)base_ & 0x10000) ((DeadEnd *)0)(); \
     } while (0)
 
 #define GETLINKED(p, obj) \
@@ -104,15 +106,19 @@ static inline u16 pressedDir(Spr *s, u16 right, u16 left) {
     return s->flip ? (D_03004FD4 & right) : (D_03004FD4 & left);
 }
 
+static inline void stopObj(Obj *e) {
+    if (e && e->type == 4) {
+        ((struct { u8 pad[0xC]; u8 mC; } *)e->sprite)->mC |= 0x10;
+        objClearSubState(e);
+    }
+}
+
 #define START_STATE(fn_) \
     do { \
         u16 *p_; \
         next = (void (*)(Obj *))(fn_); \
         GETLINKED(p_, obj); \
-        if (p_ && ((Obj *)p_)->type == 4) { \
-            { u8 *f_ = (u8 *)((Obj *)p_)->sprite + 0xC; *f_ = 0x10 | *f_; } \
-            objClearSubState((Obj *)p_); \
-        } \
+        stopObj((Obj *)p_); \
         obj->state = next; \
     } while (0)
 
@@ -183,3 +189,4 @@ void sub_0800B9D0(Obj *actor) {
     }
     D_03000C14++;
 }
+

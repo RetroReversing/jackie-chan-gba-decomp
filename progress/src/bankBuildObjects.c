@@ -11,7 +11,12 @@ typedef struct { s32 pad0; s32 pad4; Obj **banks[2]; s32 cur; Info *m14; s32 pad
 extern G *D_03005474;
 extern u32 sub_08021324(u32, u32) __attribute__((const));
 
-u8 sub_0801E984(Hdr *hdr, Src **extra, s32 extraCount, u8 **data, u32 *size) {
+/**
+ * Builds the object list for the bank that is loading: lays each object and its link table out
+ * in the data buffer, cross-links objects that point at each other, and fills in the step table
+ * from the header's first source. Returns 0 if the buffer is too small, 1 on success.
+ */
+u8 bankBuildObjects(Hdr *hdr, Src **extra, s32 extraCount, u8 **data, u32 *size) {
     u32 count;
     s32 i;
 

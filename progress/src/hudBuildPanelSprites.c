@@ -79,7 +79,13 @@ static inline void initSpr(Obj *o, u8 anim) {
 #define NR(o, h, k) { u16 *q = (h); { bb = (u32)&gRelocBase; o = (Obj *)q; base = *(u32 *)bb; if (o) { o = (Obj *)(u32)*(u16 *)o; ZB(o, k, o) o = (Obj *)((u32)o + base); } } }
 #define NS(o, h, k) { u16 *q = (h); { o = (Obj *)q; bb = *(u32 *)bb; if (o) { o = (Obj *)(u32)*(u16 *)o; ZB(o, k, o) o = (Obj *)((u32)o + bb); } } }
 #define KEEP(v) dead = dead2 + (u32)(v); dead2 = dead;
-void sub_08008964(u8 id, Pos *pos) {
+/**
+ * Builds the sprite entities for one HUD panel when it is shown: a tier badge, the saved snapshot
+ * values drawn as digit sprites, and the rows of sprites that frame them. The body is written around
+ * the exact register use the match needs, so its macros and wrappers are kept as they are. id selects
+ * the tier and pos gives where the panel sits on screen.
+ */
+void hudBuildPanelSprites(u8 id, Pos *pos) {
     Obj *obj;
     u32 i, bank, t7, t0, t1, t2, t6;
     u32 ix, b1, b2, b4, sv, b12, b8, b16, row;

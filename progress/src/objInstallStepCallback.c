@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08002D34();                             /* extern */
+M2C_UNK hudDrawCounterDigits();                             /* extern */
 extern M2C_UNK objStartTrackedPos;
 
 /**
- * Installs objStartTrackedPos as the object's callback pointer at +0x20, then calls sub_08002D34 to
+ * Installs objStartTrackedPos as the object's callback pointer at +0x20, then calls hudDrawCounterDigits to
  * run the setup that depends on it. Eight callers across the game use it to start an object's step.
  */
 void objInstallStepCallback(void *obj) {
     M2C_FIELD(obj, M2C_UNK **, 0x20) = &objStartTrackedPos;
-    sub_08002D34();
+    hudDrawCounterDigits();
 }

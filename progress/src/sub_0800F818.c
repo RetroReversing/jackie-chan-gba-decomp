@@ -5,7 +5,7 @@ typedef struct Actor { u8 pad0[0x18]; Sprite *sprite; u8 pad1C[4]; void *state; 
 s32 randNext(void);
 u32 randModulo(u32, u32);
 s32 sub_08009834(void *, s32, s32);
-extern void sub_0800F904();
+extern void wanderUpdateVelocity();
 extern void sub_08011924();
 extern u8 D_08022B89[];
 extern u8 D_083C5260[];
@@ -51,6 +51,6 @@ void sub_0800F818(Actor *self) {
             { Sprite *os = other->sprite; if (os->anim != 5) { os->anim = 5; os->frame = 0; os->timer = 0; os->flags &= 0xF7; } }
         }
     }
-    self->state = sub_0800F904;  } while (0); } while (0); } while (0);
+    self->state = wanderUpdateVelocity;  } while (0); } while (0); } while (0);
     } while (0);
 }

@@ -22,7 +22,7 @@ void sub_0801F80C(void) {
 
     temp_r0 = *(void **)0x03005474;
     temp = 8 + (M2C_FIELD(temp_r0, s32 *, 0x10) * 4);
-    M2C_FIELD(M2C_FIELD(*(u8 *)(temp + (s32) temp_r0), M2C_UNK **, 4), s8 *, 0x1A) = 0;
+    M2C_FIELD(M2C_FIELD(*(u8 **)(temp + (s32) temp_r0), M2C_UNK **, 4), s8 *, 0x1A) = 0;
     M2C_FIELD(*(void **)0x03005474, s32 *, 0x30) = 0;
     *(volatile s16 *)0x04000084 = 0;
     *(volatile s16 *)0x040000C6 = 0x8640;

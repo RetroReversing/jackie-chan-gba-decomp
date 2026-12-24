@@ -4,7 +4,7 @@ typedef struct Obj { u8 pad0[5]; u8 m5; u8 pad6[0x12]; Anim *sprite; u8 pad1C[4]
 extern u32 gRelocBase;
 extern u16 *curActorPtr;
 extern u8 gObjAnimTable[][12];
-extern void sub_080146FC(Obj *);
+extern void pursuitUpdateState(Obj *);
 
 static inline void SetAnim(Obj *obj, s32 n)
 {
@@ -22,7 +22,7 @@ static inline void SetBits(Anim *a, u32 set, u32 x) { a->m10 = (a->m10 | set) ^ 
 /*
  * Starts a pursuit. Resolves the target and child links from the data base,
  * sets their animations, sets the facing bit from the relative x position of
- * the target, and switches obj->func to the per-frame step (sub_080146FC).
+ * the target, and switches obj->func to the per-frame step (pursuitUpdateState).
  */
 void objStartPursuit(Obj *obj) {
     Obj *self = obj;
@@ -66,4 +66,4 @@ do {
         self->b28_3 = 1;
     else if (self->m5C > ((Obj *)targetObj)->m5C)
         self->b28_3 = 0; do { do { do {
-    obj->func = sub_080146FC;} while (0); } while (0);} while (0);} while (0);} while (0);} while (0);}
+    obj->func = pursuitUpdateState;} while (0); } while (0);} while (0);} while (0);} while (0);} while (0);}

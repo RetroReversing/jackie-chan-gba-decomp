@@ -85,12 +85,18 @@ static inline Obj *spawnEffect(u16 x, u16 y, u32 kind) {
     return resolve(sub_08004550(0x17, x, y));
 }
 
-void sub_08004F10(Actor *a, Actor *b, Actor *c, u8 d, s32 e) {
+/**
+ * Resolves one hit between an attacker and a target: it works out the overlap point, spawns a hit
+ * effect whose kind depends on the target's state and the hit strength, and plays the matching sound.
+ * For some target kinds it also reduces the hit entry's value and notifies the target through its
+ * callback. Called from actorTryHitTarget and objHandleHit.
+ */
+void resolveHitEffect(Actor *a, Actor *b, Actor *c, u8 d, s32 e) {
     Actor *holder = 0;
     Box *box;
-    Box *box2;
-    Rect r1;
-    Rect r2;
+    Box *targetBox;
+    Rect attackRect;
+    Rect targetRect;
     u16 x;
     u16 y;
     u32 kind;
@@ -99,10 +105,10 @@ void sub_08004F10(Actor *a, Actor *b, Actor *c, u8 d, s32 e) {
     if (a->kind == 3) holder = a;
     box = findBox(b->sprite, 1);
     if (!box) box = findBox(b->sprite, 0);
-    hitRect(b->sprite, box, &r1);
-    box2 = findBox(c->sprite, 0);
-    hitRect(c->sprite, box2, &r2);
-    sub_08004D28(&r1, &r2, &x, &y);
+    hitRect(b->sprite, box, &attackRect);
+    targetBox = findBox(c->sprite, 0);
+    hitRect(c->sprite, targetBox, &targetRect);
+    sub_08004D28(&attackRect, &targetRect, &x, &y);
     b->b28_2 = 1;
     b->f7C = c;
     if (c->b29_2) kind = 3;

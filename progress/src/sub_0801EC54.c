@@ -70,14 +70,14 @@ extern const u32 D_08020A10[];
 extern const u32 D_08020A64[];
 extern const u32 D_08020B2C[];
 extern const u32 D_08020C08[];
-extern Rate D_083C0848[];
+extern Rate gSoundRateTable[];
 extern const char *D_083C0844;
 extern u32 findThresholdIndex(u16);
 extern u32 sub_08020D74(u32, u32);
 extern u32 uDivide(u32, u32) __attribute__((const));
 extern u32 sub_08021324(u32, u32) __attribute__((const));
 extern void memZeroFast(void *, u32);
-extern u8 sub_0801E984(Song *, Src **, u16, u8 **, u32 *);
+extern u8 bankBuildObjects(Song *, Src **, u16, u8 **, u32 *);
 extern void sub_0801EBF8(void);
 
 #define ALIGN4() { u32 pad_ = (((u32)data + 4) & ~3) - (u32)data; data += pad_; size -= pad_; }
@@ -143,9 +143,9 @@ s32 sub_0801EC54(Player *p) {
     while (0);
     mix->m0 = 8;
     mix->m1 = 1;
-    mix->hz = D_083C0848[idx].hz;
+    mix->hz = gSoundRateTable[idx].hz;
     mix->n = sub_08020D74(mix->hz * 1000, 0xE94F);
-    D_03005474->m34 = D_083C0848[idx].val;
+    D_03005474->m34 = gSoundRateTable[idx].val;
     D_03005474->m40 = 0;
     if (D_083C0844[2] != 'X' || D_083C0844[1] != 'A' || D_083C0844[0] != 'G')
         D_03005474->m34 *= 2;
@@ -235,7 +235,7 @@ s32 sub_0801EC54(Player *p) {
         D_03005474->m17C = 0;
     }
     D_03005474->m180 = 0;
-    if (!sub_0801E984(p->song, p->extra, p->voices, &data, &size))
+    if (!bankBuildObjects(p->song, p->extra, p->voices, &data, &size))
         return 0;
     ALIGN4();
     g_2 = D_03005474;

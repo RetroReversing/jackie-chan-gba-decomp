@@ -19,7 +19,7 @@ extern Rec D_03005370[];
 extern u8 D_03005124;
 s32 randNext(void);
 s32 randModulo(s32, s32);
-void sub_0800FBD0(Actor *, s32, s32);
+void wanderStartMove(Actor *, s32, s32);
 s32 sub_080098B0(Actor *, s32, s32);
 s32 sub_08009834(Actor *, s32, s32);
 s32 sub_08009798(Actor *);
@@ -58,31 +58,36 @@ static inline void setAnim(Sprite *s, u8 anim) {
     }
 }
 
-void sub_0800FDFC(Actor *a) {
-    s32 r = 0;
-    Actor *self = a;
+/**
+ * Chooses what an actor does on its next AI update: it either starts a wander move to a random nearby
+ * point, switches to a chase or attack state when the player is close, or sets a new wander target. It
+ * runs once per update for each wandering actor and is called from wanderFinishCallback.
+ */
+void wanderPickNextAction(Actor *actor) {
+    s32 overlap = 0;
+    Actor *self = actor;
     Actor *player;
     Actor *child;
-    s32 rnd;
+    s32 roll;
     u32 base;
     u16 **slot;
     s32 x, y;
 
     { u16 **s = &D_03003E1C; base = gRelocBase; player = (Actor *)*s; }
     if (player) { player = (Actor *)(u32)*(u16 *)player; if ((u32)player & 0x10000) D_03003E1C = 0; player = (Actor *)((u32)player + base); }
-    slot = &a->child; child = (Actor *)*slot;
-    if (child) { child = (Actor *)(u32)*(u16 *)child; if ((u32)child & 0x10000) do { *slot = (u16 *)r; } while (0); child = (Actor *)((u32)child + base); }
-    a->dx = r;
-    a->dy = r;
-    a->dz = r;
-    do { setAnimZ(a->sprite, D_083C5260[*slot != 0], r); } while (0);
-    if (*slot) setAnimZ(child->sprite, 5, r);
-    rnd = randModulo(randNext(), 0xFF);
-    if (player->fE0 && rnd < D_08022B89[D_03003C88] && !self->child) {
-        a->f20 = sub_08011924;
+    slot = &actor->child; child = (Actor *)*slot;
+    if (child) { child = (Actor *)(u32)*(u16 *)child; if ((u32)child & 0x10000) do { *slot = (u16 *)overlap; } while (0); child = (Actor *)((u32)child + base); }
+    actor->dx = overlap;
+    actor->dy = overlap;
+    actor->dz = overlap;
+    do { setAnimZ(actor->sprite, D_083C5260[*slot != 0], overlap); } while (0);
+    if (*slot) setAnimZ(child->sprite, 5, overlap);
+    roll = randModulo(randNext(), 0xFF);
+    if (player->fE0 && roll < D_08022B89[D_03003C88] && !self->child) {
+        actor->f20 = sub_08011924;
         return;
     }
-    if (rnd <= 0) {
+    if (roll <= 0) {
         if (self->f2C <= 9) {
             x = randRange(((Range *)0x030053A0)->lo, ((Range *)0x030053A0)->hi);
             y = randRange(((Range *)0x030053A0)->lo2, ((Range *)0x030053A0)->hi2);
@@ -90,32 +95,32 @@ void sub_0800FDFC(Actor *a) {
             x = randRange(((Range *)0x030053A8)->lo, ((Range *)0x030053A8)->hi);
             y = randRange(((Range *)0x030053A8)->lo2, ((Range *)0x030053A8)->hi2);
         }
-        sub_0800FBD0(a, x, y);
+        wanderStartMove(actor, x, y);
         return;
     }
-    if (self->child) r = sub_080098B0(self, 0x20, 3);
-    else r = sub_080098B0(self, 0x18, 3);
-    if ((r & 4) && sub_08009798(a)) {
-        sub_08011AC8(a);
+    if (self->child) overlap = sub_080098B0(self, 0x20, 3);
+    else overlap = sub_080098B0(self, 0x18, 3);
+    if ((overlap & 4) && sub_08009798(actor)) {
+        sub_08011AC8(actor);
         return;
     }
-    if (D_03005124 < D_080229A3[D_03003C88] && rnd < D_03005370[0x7F & a->f5].v[D_03003C88] + 1) {
+    if (D_03005124 < D_080229A3[D_03003C88] && roll < D_03005370[0x7F & actor->f5].v[D_03003C88] + 1) {
         if (self->child) {
             D_03005124++;
-            a->f20 = sub_08010CAC;
+            actor->f20 = sub_08010CAC;
         } else {
             D_03005124++;
-            a->f20 = sub_08010D20;
+            actor->f20 = sub_08010D20;
         }
         return;
     }
-    if (rnd < D_08022B89[D_03003C88] + 0x15) a->f20 = sub_08010234;
+    if (roll < D_08022B89[D_03003C88] + 0x15) actor->f20 = sub_08010234;
     if (sub_08009834(self, 0x2D, 3)) {
-        s32 x2 = randRange(((Range *)0x030053A8)->lo, ((Range *)0x030053A8)->hi);
-        s32 y2 = randRange(((Range *)0x030053A8)->lo2, ((Range *)0x030053A8)->hi2);
-        a->f44 = x2;
-        a->f48 = y2;
-        a->f20 = sub_080116FC;
+        s32 wanderX = randRange(((Range *)0x030053A8)->lo, ((Range *)0x030053A8)->hi);
+        s32 wanderY = randRange(((Range *)0x030053A8)->lo2, ((Range *)0x030053A8)->hi2);
+        actor->f44 = wanderX;
+        actor->f48 = wanderY;
+        actor->f20 = sub_080116FC;
     }
 }
 

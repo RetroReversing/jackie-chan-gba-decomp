@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK memCopy(M2C_UNK *, s32 *, s32);        /* extern */
+s32 memCopy(s32 *, s32 *, s32);        /* extern */
 extern void **_080206FC;
 
 void sub_080206A4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -27,18 +27,18 @@ void sub_080206A4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_r4;
     int temp;
 
-    do { temp_r0 = M2C_FIELD(arg0, M2C_UNK **, 4); } while (0);
+    do { temp_r0 = (*(s32 **)((s8 *)arg0 + 4)); } while (0);
     temp_r6 = _080206FC;
     temp_r4 = *temp_r6;
-    call_r = M2C_FIELD(temp_r0, u8 *, 1);
+    call_r = (*(u8 *)((s8 *)temp_r0 + 1));
     sp0[7] = arg1;
     temp = call_r * 2;
-    sp0[10] = arg3;
-    sp0[8] = temp * M2C_FIELD(temp_r0, u16 *, 4);
+    sp0[8] = temp * (*(u16 *)((s8 *)temp_r0 + 4));
     sp0[9] = 0x55 - arg2;
-    sp0[11] = M2C_FIELD(temp_r4, s32 *, 0x20);
-    sp0[12] = M2C_FIELD(temp_r4, s32 *, 0x28);
-    sp0[13] = M2C_FIELD(temp_r4, s32 *, 0x24);
+    sp0[10] = arg3;
+    sp0[11] = (*(s32 *)((s8 *)temp_r4 + 0x20));
+    sp0[12] = (*(s32 *)((s8 *)temp_r4 + 0x28));
+    sp0[13] = (*(s32 *)((s8 *)temp_r4 + 0x24));
     memCopy(sp0, &sp0[7], 0x1C);
-    sp0[14] = (s32) (&sp0);    M2C_FIELD(*temp_r6, M2C_UNK (**)(M2C_UNK *), 0x17C)(sp0);
+    sp0[14] = (s32) (&sp0);    (*(s32 (**)(s32 *))((s8 *)(*temp_r6) + 0x17C))(sp0);
 }

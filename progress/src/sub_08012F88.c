@@ -11,7 +11,7 @@ extern u8 D_03003C88;
 extern u16 *curActorPtr;
 extern struct Table gSpriteTable;
 extern u8 gLinkedStateCountdown;
-extern Range D_030053B0[];
+extern Range gActorRangeTable[];
 extern Kind gObjAnimTable[];
 extern u8 D_080229A3[];
 extern u8 D_08022BE8[];
@@ -28,7 +28,7 @@ void sub_080129CC(Obj *);
 void sub_08012D80(Obj *);
 void sub_08013AE4(Obj *);
 void sub_08013B6C(Obj *);
-void sub_08013C48(Obj *);
+void actorStartWalk(Obj *);
 void sub_08014B08(Obj *);
 
 static inline u32 RandN(u32 n) { return randModulo(randNext(), n); }
@@ -64,8 +64,8 @@ void sub_08012F88(Obj *o) {
         return;
     }
     if (r <= 0) {
-        x = RandRange(D_030053B0[o->m5 > 5].m0, D_030053B0[o->m5 > 5].m0);
-        y = RandRange(D_030053B0[o->m5 > 5].m4, D_030053B0[o->m5 > 5].m6);
+        x = RandRange(gActorRangeTable[o->m5 > 5].m0, gActorRangeTable[o->m5 > 5].m0);
+        y = RandRange(gActorRangeTable[o->m5 > 5].m4, gActorRangeTable[o->m5 > 5].m6);
         a = o;
         speed = gSpriteTable.m[o->m18->m23]->m16 << 8;
         o->m44 = x;
@@ -107,10 +107,10 @@ void sub_08012F88(Obj *o) {
         }
     }
     if (r < D_08022BE8[D_03003C88] + 0x15)
-        o->m20 = sub_08013C48;
+        o->m20 = actorStartWalk;
     if (sub_08009834(a, 0x2D, 3) != 0) {
-        { u32 x2, y2; x2 = RandRange(D_030053B0[o->m5 > 5].m0, D_030053B0[o->m5 > 5].m0);
-        y2 = RandRange(D_030053B0[o->m5 > 5].m4, D_030053B0[o->m5 > 5].m6);
+        { u32 x2, y2; x2 = RandRange(gActorRangeTable[o->m5 > 5].m0, gActorRangeTable[o->m5 > 5].m0);
+        y2 = RandRange(gActorRangeTable[o->m5 > 5].m4, gActorRangeTable[o->m5 > 5].m6);
         o->m44 = x2;
         o->m48 = y2; }
         if (sub_08014B34(o, sub_080129CC) == 0)

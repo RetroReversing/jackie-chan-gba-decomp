@@ -163,25 +163,30 @@ do {
     base = 0; return (s32)base;
 }
 
-s32 sub_080059B4(u32 pos, s32 dx, s32 py, s32 dz) {
+/**
+ * Checks whether a box around an object overlaps a collision rectangle in any of the room's layers. It
+ * searches the foreground list first and then the two background layers, returning -1 on a hit and 0
+ * when nothing is in the way. Movement code calls it before an object steps into a new cell.
+ */
+s32 checkCollisionAt(u32 pos, s32 dx, s32 posY, s32 dz) {
     s32 opk0_;
     s32 left = (s32)(dx << 5) >> 16;
     s32 right = (s32)(dz << 5) >> 16;
-    u32 y = (s32)(py << 5) >> 16;
-    u32 pm = py & ~0xFF;
+    u32 y = (s32)(posY << 5) >> 16;
+    u32 pm = posY & ~0xFF;
     s32 bottom = (s32)((pm + (dx &= ~0xFF)) << 8) >> 19;
     s32 top = (s32)((pm + (dz &= ~0xFF)) << 5) >> 16;
     s32 off = ((pos >> 11) << 1) + 2;
-    s32 hit;
+    s32 result;
 
-    do { do { hit = hitFirst(D_03003E64, off, left, right, y, bottom, top); } while (0); } while (0);
-    if (hit == 0 && D_03003DF4 != 0) {
-        hit = hitLayer(D_03003DF4, off, left, right, y, bottom, top);
-        if (hit == 0) {
-            if (D_03003DEC != 0) hit = hitLayer(D_03003DEC, off, left, right, y, bottom, top);
-            if (hit == 0 && D_03003E5C != 0)
+    do { do { result = hitFirst(D_03003E64, off, left, right, y, bottom, top); } while (0); } while (0);
+    if (result == 0 && D_03003DF4 != 0) {
+        result = hitLayer(D_03003DF4, off, left, right, y, bottom, top);
+        if (result == 0) {
+            if (D_03003DEC != 0) result = hitLayer(D_03003DEC, off, left, right, y, bottom, top);
+            if (result == 0 && D_03003E5C != 0)
                 return hitLast(D_03003E5C, off, left, right, y, bottom, top);
         }
     }
-    return hit;
+    return result;
 }

@@ -13,7 +13,7 @@ typedef struct {
     s32 velY;
 } SpeedObj;
 
-extern SpeedRange D_030053B0[];
+extern SpeedRange gActorRangeTable[];
 s32 randNext();
 s32 randModulo(s32, s32);
 s32 actorStartAnimByOrder();
@@ -40,8 +40,8 @@ void sub_08013A0C(SpeedObj *obj) {
 
     obj->b7 = 1;
     obj->b0 = 0;
-    x = RandRange(D_030053B0[obj->type > 5].xMin, D_030053B0[obj->type > 5].xMin);
-    y = RandRange(D_030053B0[obj->type > 5].yMin, D_030053B0[obj->type > 5].yMax);
+    x = RandRange(gActorRangeTable[obj->type > 5].xMin, gActorRangeTable[obj->type > 5].xMin);
+    y = RandRange(gActorRangeTable[obj->type > 5].yMin, gActorRangeTable[obj->type > 5].yMax);
     obj->velX = x;
     obj->velY = y;
     SetAnim(obj, sub_080129CC);

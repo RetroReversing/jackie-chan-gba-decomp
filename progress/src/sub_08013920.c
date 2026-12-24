@@ -42,7 +42,7 @@ extern Kind D_030053C0[];
 struct G4FF8 { u8 m0; u8 m1; };
 extern struct G4FF8 D_03004FF8;
 void sub_08018F94(s32);
-void sub_08004F10(u16 *, u16 *, Obj *, u8, s32);
+void resolveHitEffect(u16 *, u16 *, Obj *, u8, s32);
 void sub_08014954(Obj *);
 void sub_0801440C(Obj *);
 void sub_0801498C(Obj *);
@@ -77,7 +77,7 @@ void sub_08013920(Obj *obj)
     sub_08018F94(0x22);
     if (obj->c4) {
         obj->draw = sub_08014954;
-        sub_08004F10(h, h, obj, g->m1, 6);
+        resolveHitEffect(h, h, obj, g->m1, 6);
         obj->c4 = 0;
     }
     if (obj->mode == 0) {
