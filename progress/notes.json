@@ -3947,15 +3947,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
  },
  {
-  "function": "sub_0800AB5C",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1470 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383623.2735949,
-  "score_before": 1810,
-  "score_after": 1470,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:946a0cfc66c95ed415428698818b0a03b617ecf56da28386b07d93aeec57de80"
- },
- {
   "function": "sub_08009AA0",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1495 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5079,15 +5070,6 @@
   "score_before": 1140,
   "score_after": 1040,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4856ce75b1fc96735329092f38a3a1b4ab5892b6fe8e4c13d69f263abefec6e9"
- },
- {
-  "function": "sub_0800AB5C",
-  "text": "Library sweep (decomp-repair main): constant_store_local:1050 from 1110; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495262.5991528,
-  "score_before": 1470,
-  "score_after": 1050,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:946a0cfc66c95ed415428698818b0a03b617ecf56da28386b07d93aeec57de80"
  },
  {
   "function": "actorBeginLinkedAnim",
@@ -8171,14 +8153,6 @@
   "score_after": 1000
  },
  {
-  "function": "sub_0800AB5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: the listing ends in a .byte blob that holds a second function (boundary).",
-  "by": "manual-81fc920b072d4580",
-  "created_at": 1798048111.723924,
-  "score_before": 1010,
-  "score_after": 1010
- },
- {
   "function": "sub_0800C488",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released: handle-resolve shape where the inner beq lands on a lone b (see docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md).",
   "by": "manual-81fc920b072d4580",
@@ -9462,24 +9436,6 @@
   "created_at": 1798091430.65602,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "sub_0800AB5C",
-  "text": "jc-io: 1010 -> 10 saved. (1) handle resolve: u32 *bank=&gRelocBase; p=link; do { base=*bank; } while (0); if ((u16)(u32)p & 0x10000) p=0; if (p) { p=(u16*)(u32)*p; if ((u16)(u32)p & 0x10000) p=0; p=(u16*)((u32)p+base); } (never-true tests keep the second null test). (2) declare gRelocBase u32, not s8. (3) split_function at 0x0800ABE8 removed 4 bytes of the next function; that left a 2-insn stub func_0800ABE8 whose real body is the unclaimed blob after it (needs extending, or join back). Only row left: inner beq must land on the outer-if b (AB76), ours is threaded to AB7E; prove_chain all (1433 children), guard placements (2000 forms) and else forms stay at 10.",
-  "by": "manual-93aa8a950bb94233",
-  "created_at": 1798091591.438622,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c646c3e72e96f1f26363f4764612d89429c6280749757566a7a6978be52777d6"
- },
- {
-  "function": "sub_0800AB5C",
-  "text": "jc-io: saved 10; one threaded-branch row left, see note.",
-  "by": "manual-93aa8a950bb94233",
-  "created_at": 1798091591.896335,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c646c3e72e96f1f26363f4764612d89429c6280749757566a7a6978be52777d6"
  },
  {
   "function": "sub_08007CAC",
@@ -13651,6 +13607,91 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
   "by": "manual-221a52e367924d9a",
   "created_at": 1798115430.141574,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1470 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383623.2735949,
+  "score_before": 1810,
+  "score_after": 1470,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:946a0cfc66c95ed415428698818b0a03b617ecf56da28386b07d93aeec57de80"
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "Library sweep (decomp-repair main): constant_store_local:1050 from 1110; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495262.5991528,
+  "score_before": 1470,
+  "score_after": 1050,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:946a0cfc66c95ed415428698818b0a03b617ecf56da28386b07d93aeec57de80"
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: the listing ends in a .byte blob that holds a second function (boundary).",
+  "by": "manual-81fc920b072d4580",
+  "created_at": 1798048111.723924,
+  "score_before": 1010,
+  "score_after": 1010
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "jc-io: 1010 -> 10 saved. (1) handle resolve: u32 *bank=&gRelocBase; p=link; do { base=*bank; } while (0); if ((u16)(u32)p & 0x10000) p=0; if (p) { p=(u16*)(u32)*p; if ((u16)(u32)p & 0x10000) p=0; p=(u16*)((u32)p+base); } (never-true tests keep the second null test). (2) declare gRelocBase u32, not s8. (3) split_function at 0x0800ABE8 removed 4 bytes of the next function; that left a 2-insn stub func_0800ABE8 whose real body is the unclaimed blob after it (needs extending, or join back). Only row left: inner beq must land on the outer-if b (AB76), ours is threaded to AB7E; prove_chain all (1433 children), guard placements (2000 forms) and else forms stay at 10.",
+  "by": "manual-93aa8a950bb94233",
+  "created_at": 1798091591.438622,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c646c3e72e96f1f26363f4764612d89429c6280749757566a7a6978be52777d6"
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "jc-io: saved 10; one threaded-branch row left, see note.",
+  "by": "manual-93aa8a950bb94233",
+  "created_at": 1798091591.896335,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c646c3e72e96f1f26363f4764612d89429c6280749757566a7a6978be52777d6"
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "jc-ja: best 10 only differs in the first guard: target beq lands on a lone `b _0800AB7E` (before the literal pool). Excluded shape for this batch. prove_chain --families all --max-judged 0 (1437 children) finds nothing.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798092625.83473,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c646c3e72e96f1f26363f4764612d89429c6280749757566a7a6978be52777d6"
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: tried 70 more inline resolve x outer if/ternary forms (plain, ternary, do, bank pointer, mask): best 1170, all drop the second null test or the copy; saved 10 (threaded inner beq) stays the best.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111295.464026,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-la: looked only, not worked. Saved 10 still has the one threaded-branch row (no register rows), already tried widely by jc-io/jc-ja/jc-lc.",
+  "by": "manual-77067092551b4ada",
+  "created_at": 1798112707.210749,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mi: tried replacing the first resolve with a static inline resolve(u16 **slot, u32 *anchor) with a never-true (u16)(u32)h & 0x10000 test, in 3 call forms: all 230, not submitted; saved 10 stays.",
+  "by": "manual-0e173d798e5e4b1b",
+  "created_at": 1798114867.941369,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800AB5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115430.884546,
   "score_before": 10,
   "score_after": 10
  }

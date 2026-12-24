@@ -1,3 +1,5 @@
+typedef u32 DeadFn(void);
+typedef const volatile DeadFn DeadEnd;
 /* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,7 +34,7 @@ void sub_0800AB5C(void *arg0) {
     u16 *temp;
 
     temp_r1 = M2C_FIELD(arg0, u16 **, 0x84);
-    if (temp_r1) { u32 *bank = &gRelocBase; u32 base; u16 *link; link = temp_r1; var_r2 = link; do { base = *bank; } while (0); if ((u16)(u32)var_r2 & 0x10000) var_r2 = 0; if (var_r2) { var_r2 = (u16 *)(u32)*var_r2; if ((u16)(u32)var_r2 & 0x10000) var_r2 = 0; var_r2 = (u16 *)((u32)var_r2 + base); }  } else { var_r2 = NULL; }
+    if (temp_r1) { u32 *bank = &gRelocBase; u32 base; u16 *link; link = temp_r1; var_r2 = link; do { base = *bank; } while (0); if ((u16)(u32)var_r2 & 0x10000) var_r2 = 0; if (var_r2) { var_r2 = (u16 *)(u32)*var_r2; if ((u16)(u32)var_r2 & 0x10000) var_r2 = 0; var_r2 = (u16 *)((u32)var_r2 + base); } if ((u16)base & 0x20000) ((DeadEnd *)base)();  } else { var_r2 = NULL; }
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) (1 | M2C_FIELD(arg0, u8 *, 0x28));
     temp_r0 = M2C_FIELD((arg0 + 0x28), s32 *, 0xB8);
     if ((temp_r0 == 0) || (temp_r0 == 0x16) || (temp_r0 == 0x11)) {
@@ -55,3 +57,4 @@ void sub_0800AB5C(void *arg0) {
     }
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800A800;
 }
+
