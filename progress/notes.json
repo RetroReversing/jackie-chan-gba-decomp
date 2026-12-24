@@ -2072,14 +2072,6 @@
   "score_after": 3575
  },
  {
-  "function": "sub_08009AA0",
-  "text": "Profile probe: this saved C scores 1815 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796347313.274987,
-  "score_before": 2075,
-  "score_after": 1815
- },
- {
   "function": "sub_080206A4",
   "text": "Profile probe: this saved C scores 2514 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2869 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2414,14 +2406,6 @@
   "created_at": 1796356567.826874,
   "score_before": 3970,
   "score_after": 3370
- },
- {
-  "function": "sub_08009AA0",
-  "text": "Profile probe: this saved C scores 1815 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796356686.4566898,
-  "score_before": 2055,
-  "score_after": 1815
  },
  {
   "function": "actorUpdateFrame",
@@ -3694,15 +3678,6 @@
   "score_before": 1810,
   "score_after": 1470,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:946a0cfc66c95ed415428698818b0a03b617ecf56da28386b07d93aeec57de80"
- },
- {
-  "function": "sub_08009AA0",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1495 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383623.8797262,
-  "score_before": 2075,
-  "score_after": 1495,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b670740006bf4ebc6eaaf44e0a1d185729d0a0dd9f8e68b4508a9b0e915a3569"
  },
  {
   "function": "sub_08002778",
@@ -7245,15 +7220,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1e14f9d4babacd6b3967fc50310e4c4a1acfca6124c7e0422235644da3b34454"
  },
  {
-  "function": "sub_08009AA0",
-  "text": "jc-ds: faithful 880; only registers differ (resolved handle and base swapped: r0/r1). -O1 and -O2 alike.",
-  "by": "manual-eadd9c1962e04e3c",
-  "created_at": 1798032194.200057,
-  "score_before": 1495,
-  "score_after": 880,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b670740006bf4ebc6eaaf44e0a1d185729d0a0dd9f8e68b4508a9b0e915a3569"
- },
- {
   "function": "sub_080106C4",
   "text": "sub_080106C4: typed rewrite reaches 30 (register rows only) with a per-function profile old_agbcc -mthumb-interwork -O2 -fno-rerun-cse-after-loop (default flags: 1585, that source is the saved best). Left: the address of the 0x29 flag byte and one later reload go through r0/r1 where the target uses r2/r7. Source shape: static inline resolve2(u16 **slot) { u32 *an=&D_03000000; u32 h=(u32)*slot; u32 b=*an; if (h) {h=*(u16*)h; if (h&0x10000) b=0; h+=b;} do{}while(0); return h; } in main: a=o; slot=&a->m84; u32 h=resolve2(slot); Child *c; do{}while(0); c=(Child*)h; done=o->f2 (bitfields at 0x28/0x29). Tried ~30000 compiles of spellings/loops/inline bodies without the r2 row. Theory: the target had one earlier reload using r1.",
   "by": "manual-66ed822da0a44c3e",
@@ -8930,5 +8896,39 @@
   "score_before": 1400,
   "score_after": 485,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
+ },
+ {
+  "function": "sub_08009AA0",
+  "text": "Profile probe: this saved C scores 1815 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796347313.274987,
+  "score_before": 2075,
+  "score_after": 1815
+ },
+ {
+  "function": "sub_08009AA0",
+  "text": "Profile probe: this saved C scores 1815 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796356686.4566898,
+  "score_before": 2055,
+  "score_after": 1815
+ },
+ {
+  "function": "sub_08009AA0",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1495 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383623.8797262,
+  "score_before": 2075,
+  "score_after": 1495,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b670740006bf4ebc6eaaf44e0a1d185729d0a0dd9f8e68b4508a9b0e915a3569"
+ },
+ {
+  "function": "sub_08009AA0",
+  "text": "jc-ds: faithful 880; only registers differ (resolved handle and base swapped: r0/r1). -O1 and -O2 alike.",
+  "by": "manual-eadd9c1962e04e3c",
+  "created_at": 1798032194.200057,
+  "score_before": 1495,
+  "score_after": 880,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b670740006bf4ebc6eaaf44e0a1d185729d0a0dd9f8e68b4508a9b0e915a3569"
  }
 ]
