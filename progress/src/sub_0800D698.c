@@ -1,3 +1,5 @@
+typedef u32 DeadFn(void);
+typedef const volatile DeadFn DeadEnd;
 typedef struct {
     u8 pad0[0x18];
     u8 *m18;
@@ -55,17 +57,31 @@ void sub_0800D698(Actor *arg0) {
     s32 v;
     u8 *rec;
 
-    obj = getLink(arg0);
+    if (arg0->link) {
+        u32 *bank = &gRelocBase;
+        u32 base;
+        obj = (Actor *)arg0->link;
+        do { base = *bank; } while (0);
+        if ((u16)(u32)obj & 0x10000) obj = 0;
+        if (obj) {
+            obj = (Actor *)(u32)*(u16 *)obj;
+            if ((u16)(u32)obj & 0x10000) obj = 0;
+            obj = (Actor *)((u32)obj + base);
+        } if ((u16)base & 0x20000) ((DeadEnd *)base)();
+    } else
+        obj = NULL;
     oldX = self->x;
     oldY = self->y;
     oldZ = self->z;
-    if (obj == NULL) {
+    if (obj == NULL)
+    {
         objInitCallbackState(arg0);
         return;
     }
     obj->m58 = 0;
     rec = sub_0801C2F8(D_03004B20, arg0->m18);
-    if (rec[3] != 0) {
+    if (rec[3] != 0)
+    {
         u8 *p = rec + rec[4];
         u8 ox;
         s32 oy;
@@ -81,28 +97,38 @@ void sub_0800D698(Actor *arg0) {
         obj->y = self->y + (s16)(oy << 8);
         if (obj->y < oldY)
             obj->y = oldY;
-        v = 0;
         if (self->z != 0)
             v = self->z - 1;
+        else
+            v = 0;
         obj->z = v;
-        if (obj->z >= oldZ) {
+        if (obj->z >= oldZ)
+        {
             obj->dz = obj->z - oldZ;
             obj->zPos = 1;
-        } else {
+        }
+        else
+        {
             obj->dz = oldZ - obj->z;
             obj->zPos = 0;
         }
-        if (obj->y >= oldY) {
+        if (obj->y >= oldY)
+        {
             obj->dy = obj->y - oldY;
             obj->yNeg = 0;
-        } else {
+        }
+        else
+        {
             obj->dy = oldY - obj->y;
             obj->yNeg = 1;
         }
-        if (obj->x >= oldX) {
+        if (obj->x >= oldX)
+        {
             obj->dx = obj->x - oldX;
             obj->xNeg = 0;
-        } else {
+        }
+        else
+        {
             obj->dx = oldX - obj->x;
             obj->xNeg = 1;
         }
@@ -111,15 +137,18 @@ void sub_0800D698(Actor *arg0) {
         obj->dy = 0;
         obj->dx = 0;
     }
-    if (obj->m58 & 6) {
+    if (obj->m58 & 6)
+    {
         obj->x = oldX;
         obj->y = oldY;
         obj->z = oldZ;
         sub_0800522C(self, 0, 0);
         return;
     }
-    if (arg0->m18[0xC] & 8) {
+    if (arg0->m18[0xC] & 8)
+    {
         self->d1 = 1;
         objInitCallbackState(arg0);
     }
 }
+

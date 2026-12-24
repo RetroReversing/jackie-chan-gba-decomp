@@ -4136,15 +4136,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5b10aa6fb5300c28c11c7ec1ad2118b4b9de55750a74f17458d52adf1fd4c1ae"
  },
  {
-  "function": "sub_0800D698",
-  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, constant_operand_local), score 4370 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383646.971043,
-  "score_before": 5195,
-  "score_after": 4370,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b1dbe84dedeeb6ab09f436601c958b44c6dfd396f717102a2e5c2c6807828e3b"
- },
- {
   "function": "sub_08013E54",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 4505 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8303,15 +8294,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6ba81f4b94d034669b89ee6a64417e8b0b2a532cba9c936ffa99be1d7c94e1d4"
  },
  {
-  "function": "sub_0800D698",
-  "text": "jc-gt: saved best 1055 (from 3350): typed rewrite (Actor record, u8 bitfields at 0x28 and 0xD8, s16<<8 offsets, getLink/resolve inline). Blocked: the outer if(link) around a resolve that tests the copy again (cmp r4,#0; beq) is the known unsolved shape (docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md).",
-  "by": "manual-30838bdac0ab4c8c",
-  "created_at": 1798072844.732637,
-  "score_before": 3350,
-  "score_after": 1055,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:b1dbe84dedeeb6ab09f436601c958b44c6dfd396f717102a2e5c2c6807828e3b"
- },
- {
   "function": "sub_08004B2C",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; excluded shape (handle null-tested again after deref).",
   "by": "manual-9906984121f24d07",
@@ -8344,14 +8326,6 @@
   "created_at": 1798075844.765492,
   "score_before": 205,
   "score_after": 205
- },
- {
-  "function": "sub_0800D698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] excluded shape (handle retest)",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798076376.574043,
-  "score_before": 1055,
-  "score_after": 1055
  },
  {
   "function": "sub_0800F630",
@@ -8394,14 +8368,6 @@
   "created_at": 1798078410.93726,
   "score_before": 1645,
   "score_after": 1645
- },
- {
-  "function": "sub_0800D698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: excluded shape, not attempted.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798078761.152827,
-  "score_before": 1055,
-  "score_after": 1055
  },
  {
   "function": "sub_08001B50",
@@ -13915,5 +13881,57 @@
   "created_at": 1798115569.509249,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "sub_0800D698",
+  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, constant_operand_local), score 4370 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383646.971043,
+  "score_before": 5195,
+  "score_after": 4370,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b1dbe84dedeeb6ab09f436601c958b44c6dfd396f717102a2e5c2c6807828e3b"
+ },
+ {
+  "function": "sub_0800D698",
+  "text": "jc-gt: saved best 1055 (from 3350): typed rewrite (Actor record, u8 bitfields at 0x28 and 0xD8, s16<<8 offsets, getLink/resolve inline). Blocked: the outer if(link) around a resolve that tests the copy again (cmp r4,#0; beq) is the known unsolved shape (docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md).",
+  "by": "manual-30838bdac0ab4c8c",
+  "created_at": 1798072844.732637,
+  "score_before": 3350,
+  "score_after": 1055,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:b1dbe84dedeeb6ab09f436601c958b44c6dfd396f717102a2e5c2c6807828e3b"
+ },
+ {
+  "function": "sub_0800D698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] excluded shape (handle retest)",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798076376.574043,
+  "score_before": 1055,
+  "score_after": 1055
+ },
+ {
+  "function": "sub_0800D698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: excluded shape, not attempted.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798078761.152827,
+  "score_before": 1055,
+  "score_after": 1055
+ },
+ {
+  "function": "sub_0800D698",
+  "text": "jc-jd sweep: default_into_else took 1055 to 995 (v = 0 written as the else arm of the self->z test); same program. Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798095404.880266,
+  "score_before": 1055,
+  "score_after": 995,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:b1dbe84dedeeb6ab09f436601c958b44c6dfd396f717102a2e5c2c6807828e3b"
+ },
+ {
+  "function": "sub_0800D698",
+  "text": "jc-kn: saved best now 10 (faithful; the always-false & 0x10000 tests in the handle resolve are scaffolding). Only row: inner beq should land on the lone b before the pool = the known unsolved shape (docs/learnings/finding/gba-handle-resolve-beq-to-b-unsolved.md). Do not respell.",
+  "by": "manual-e4efbd2c2aa34555",
+  "created_at": 1798105655.843455,
+  "score_before": 995,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:b1dbe84dedeeb6ab09f436601c958b44c6dfd396f717102a2e5c2c6807828e3b"
  }
 ]
