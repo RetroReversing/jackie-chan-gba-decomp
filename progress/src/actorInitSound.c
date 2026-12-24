@@ -35,7 +35,7 @@ extern void objArmFallTimerAlt();
 extern void actorStartAltSpawn();
 extern void sub_08011A68();
 Snd *poolAllocRecord(u8, void *);
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 
 /**
  * Initialises an actor's per-frame callbacks and attaches its sound. The sound id comes from the
@@ -69,7 +69,7 @@ void actorInitSound(Obj *obj)
         obj->b3 = 0;
         break;
     }
-    sound = poolAllocRecord(soundId, D_03004B20);
+    sound = poolAllocRecord(soundId, gRecordPool);
     obj->m18 = sound;
     sound->m8 = obj->m4;
     sound->m9 = 0;

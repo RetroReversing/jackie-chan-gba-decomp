@@ -33,7 +33,7 @@ typedef struct {
 typedef struct { u8 pad0[3]; u8 count; u8 off; } Info;
 
 extern u32 gRelocBase;
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 void sub_0800522C(void *, s32, s32);
 void sub_08005EA0(void *, void *);
 void objInitCallbackState(void *);
@@ -81,7 +81,7 @@ void actorMoveBody(Actor *actor) {
     a->dy = 0;
     a->dz = 0;
     if (body) {
-        info = sub_0801C2F8(D_03004B20, actor->spr);
+        info = sub_0801C2F8(gRecordPool, actor->spr);
         if (info->count) {
             box = (u8 *)info + info->off;
             if (!(a->spr->flags & 1))

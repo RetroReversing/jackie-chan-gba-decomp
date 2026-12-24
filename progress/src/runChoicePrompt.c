@@ -11,7 +11,7 @@ void insertHighScore(void);
 s32 stageTimeExpired(void);
 void sub_0801BE90(void *, s32);
 extern u32 gRelocBase;
-extern u8 D_03004B20;
+extern u8 gRecordPool;
 extern u16 gKeysPressed;
 extern u8 gSequenceStage;
 extern s32 gSequenceJumpPending;
@@ -27,7 +27,7 @@ static inline void tick(void) {
     waitFrames(1);
     keyPollInput();
     objUpdateAll();
-    sub_0801BE90(&D_03004B20, 0);
+    sub_0801BE90(&gRecordPool, 0);
 }
 
 /**

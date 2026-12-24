@@ -4,8 +4,8 @@ struct Obj { s8 m0; u8 pad1[3]; Desc *m4; u8 m8; u8 pad9[0x13]; u16 m1C; };
 typedef struct { u8 pad0[2]; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u8 pad8[4]; u16 mC; u16 mE; u16 m10; u8 pad12[2]; void *m14; void *m18; u8 pad1C[0x14]; void *m30; } Disp;
 typedef struct { u8 b[1]; } Rec4B20;
 extern Obj D_030050E0;
-extern Disp D_03004AE0;
-extern Rec4B20 D_03004B20;
+extern Disp gScreen;
+extern Rec4B20 gRecordPool;
 extern u8 D_03000BE7;
 extern u8 D_03000BE8;
 void sub_08008CF0(Obj *, s32);
@@ -45,16 +45,16 @@ u16 runMenuScreen(s32 arg0) {
         D_03000BE8 = 0;
         sub_08008D44(&D_030050E0);
         sub_080085F0(&D_030050E0);
-        k = &D_03004B20;
+        k = &gRecordPool;
         sub_0801BE90(k, 0);
-        d = &D_03004AE0;
+        d = &gScreen;
         sub_0801CCBC(d);
         do { } while (0);
         {
             u8 level = 0x1F;
-            void *p = D_03004AE0.m30;
-            D_03004AE0.m14 = pal;
-            D_03004AE0.mC |= 0xFFFF;
+            void *p = gScreen.m30;
+            gScreen.m14 = pal;
+            gScreen.mC |= 0xFFFF;
             if (p) {
                 d->m18 = p;
                 d->mE |= 0xFFFF;
@@ -71,7 +71,7 @@ u16 runMenuScreen(s32 arg0) {
             sub_080048A4(1);
             sub_08004980();
             sub_0800446C();
-            sub_0801BE90(&D_03004B20, 0);
+            sub_0801BE90(&gRecordPool, 0);
             if (D_030050E0.m4->m38) {
                 s32 r = (s8)D_030050E0.m4->m38(&D_030050E0);
                 if (r != D_030050E0.m0) {
@@ -84,7 +84,7 @@ u16 runMenuScreen(s32 arg0) {
         do {
             sub_080048A4(1);
             sub_0800446C();
-            sub_0801BE90(&D_03004B20, 0);
+            sub_0801BE90(&gRecordPool, 0);
         } while (1 & D_03000BE7);
         sub_08008D44(&D_030050E0);
         if (D_030050E0.m0 == -1)
@@ -93,18 +93,18 @@ u16 runMenuScreen(s32 arg0) {
         sub_0801E2D4(&fill, pal + 16, 0x01000078);
         {
             u8 level = 0x1F;
-            D_03004AE0.m14 = pal;
-            D_03004AE0.mC = 0xFFFF;
-            D_03004AE0.m2 = level;
-            D_03004AE0.m3 = level;
-            D_03004AE0.m6 = 1;
+            gScreen.m14 = pal;
+            gScreen.mC = 0xFFFF;
+            gScreen.m2 = level;
+            gScreen.m3 = level;
+            gScreen.m6 = 1;
         }
-        sub_0801CCD6(&D_03004AE0);
+        sub_0801CCD6(&gScreen);
     }
-    setLv(&D_03004AE0, 0x1F);
-    D_03004AE0.mC = 0xFFFF;
-    D_03004AE0.mE = 0;
-    D_03004AE0.m6 = 9;
-    sub_0801CCD6(&D_03004AE0);
+    setLv(&gScreen, 0x1F);
+    gScreen.mC = 0xFFFF;
+    gScreen.mE = 0;
+    gScreen.m6 = 9;
+    sub_0801CCD6(&gScreen);
     return D_030050E0.m1C;
 }

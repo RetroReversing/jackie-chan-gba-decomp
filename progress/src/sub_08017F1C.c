@@ -9,7 +9,7 @@ struct Obj {
 };
 extern u32 gRelocBase;
 extern u16 *D_03005040;
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 void *poolAllocRecord(u8, u8 *);
 void actorShiftPosAndFlag(Obj *);
 void sub_080028D0(u8, u8);
@@ -32,7 +32,7 @@ void sub_08017F1C(Obj *obj, Def *def) {
 
     rec = (Rec *)resolve_entry(&D_03005040, &gRelocBase);
     do {
-    obj->sprite = poolAllocRecord(def->id, D_03004B20);
+    obj->sprite = poolAllocRecord(def->id, gRecordPool);
     set0(obj, def->b2);
     } while (0);
     obj->f28_7 = def->b3;

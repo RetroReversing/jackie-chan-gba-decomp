@@ -10,7 +10,7 @@ void counterStart(s32, s32);
 void seqSetCueId(s32);
 void sub_0801CCD6(Rec *);
 
-extern Rec D_03004AE0;
+extern Rec gScreen;
 extern Pair D_08022CBC[];
 extern s32 D_03003E60;
 extern u16 gKeysPressed;
@@ -43,7 +43,7 @@ void creatureListScreen(void) {
     running = -1;
     lk = 0x78;
     {
-    Rec *p = &D_03004AE0;
+    Rec *p = &gScreen;
     tmp = 0;
     DMA3SET(&tmp, p->m1C, 0x85000000 | (p->m0 * 2));
     p->m8 = 0xFFFF;
@@ -69,19 +69,19 @@ void creatureListScreen(void) {
             *ofs = neg;
             tmp2 = zz;
             DMA3SET(&tmp2, 0x06000000, 0x85006000);
-            loadRomEntryToBg(D_08022CBC[i].a, 0, 8, 0, 0x58, D_03004AE0.m2C);
+            loadRomEntryToBg(D_08022CBC[i].a, 0, 8, 0, 0x58, gScreen.m2C);
             id = D_08022CBC[i].b;
-            loadRomEntryToBg(id, 1, 8, 0, zz, D_03004AE0.m2C + 0x100);
+            loadRomEntryToBg(id, 1, 8, 0, zz, gScreen.m2C + 0x100);
             bgAddPaletteBank(1, 8);
             pal = 0x1F;
-            if (D_03004AE0.m2C != 0) {
-                D_03004AE0.m14 = D_03004AE0.m2C;
-                D_03004AE0.mC = 0xFFFF;
+            if (gScreen.m2C != 0) {
+                gScreen.m14 = gScreen.m2C;
+                gScreen.mC = 0xFFFF;
             }
-            D_03004AE0.m2 = pal;
-            D_03004AE0.m3 = pal;
-            D_03004AE0.m6 = 1;
-            sub_0801CCD6(&D_03004AE0);
+            gScreen.m2 = pal;
+            gScreen.m3 = pal;
+            gScreen.m6 = 1;
+            sub_0801CCD6(&gScreen);
             width = romEntryPixelWidth(id);
             done = 0;
         wait:
@@ -106,22 +106,22 @@ void creatureListScreen(void) {
                     running = 0;
             }
         }
-if ((u32)D_03004AE0.m6 & 0x10000) { lit0_ = 0; }
+if ((u32)gScreen.m6 & 0x10000) { lit0_ = 0; }
         held0_ = 0x1F;
-        D_03004AE0.m10 = lit0_ = 0;
-        D_03004AE0.m2 = held0_;
-        D_03004AE0.m3 = held0_;
-        D_03004AE0.mC |= 0xFFFF;
-        D_03004AE0.mE = lit0_;
-        D_03004AE0.m6 = 9;
-        sub_0801CCD6(&D_03004AE0);
+        gScreen.m10 = lit0_ = 0;
+        gScreen.m2 = held0_;
+        gScreen.m3 = held0_;
+        gScreen.mC |= 0xFFFF;
+        gScreen.mE = lit0_;
+        gScreen.m6 = 9;
+        sub_0801CCD6(&gScreen);
         i++;
         if (running != 0 && i < 5)
             goto loop;
     }
     counterStart(7, 0);
     {
-    Rec *p = &D_03004AE0;
+    Rec *p = &gScreen;
     tmp = lit0_;
     DMA3SET(&tmp, p->m1C, 0x85000000 | (p->m0 * 2));
     p->m8 |= 0xFFFF;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK objHandleMsg(u16 *, u8 *);                  /* extern */
 
 extern s32 gRelocBase;
-extern u8 D_03003E74;
+extern u8 gType3ActorCount;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -44,7 +44,7 @@ extern u16 *D_03005040;
 void notifyEntryUnlessDisabled(u8 *msg) {
     u16 *target;
 
-    if (D_03003E74 == 0) {
+    if (gType3ActorCount == 0) {
         target = resolve_entry((u16 **)&(D_03005040), (u32 *)&gRelocBase);
         objHandleMsg(target, msg);
         *msg |= 4;

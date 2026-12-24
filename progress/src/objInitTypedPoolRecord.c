@@ -33,7 +33,7 @@ extern void actorStartRepeatSpawn(void);
 extern void sub_08011A68(void);
 extern void objCountdownTick(void);
 extern Sub *poolAllocRecord(s32, void *);
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 
 /**
  * Initialises an object of a given type: installs its callbacks, picks a pooled record kind from the
@@ -70,7 +70,7 @@ void objInitTypedPoolRecord(Obj *obj) {
         obj->b3 = 0;
         break;
     }
-    obj->sub = poolAllocRecord(recKind, D_03004B20);
+    obj->sub = poolAllocRecord(recKind, gRecordPool);
     rec = obj->sub;
     rec->m8 = obj->m4;
     rec->m9 = 0;

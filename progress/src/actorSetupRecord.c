@@ -29,8 +29,8 @@ typedef struct {
     void *handler94;
 } Actor;
 
-extern u8 D_03003E74;
-extern u8 D_03004B20[];
+extern u8 gType3ActorCount;
+extern u8 gRecordPool[];
 PoolRecord *poolAllocRecord(u16 kind, void *pool);
 void objNotifyActorLinkedThunk(void);
 void sub_08015A48(void);
@@ -40,11 +40,15 @@ void objArmFallTimer(void);
 void sub_08011A68(void);
 void func_0801581C(void);
 
-void sub_08015540(Actor *actor)
+/**
+ * Sets up a freshly spawned actor: installs its handler table, sets the shadow flag from its
+ * state, and attaches a pool record whose kind is looked up from that state.
+ */
+void actorSetupRecord(Actor *actor)
 {
     Actor *o = actor;
-    s32 kind;
-    PoolRecord *rec;
+    s32 poolKind;
+    PoolRecord *poolRec;
 
     actor->onHit = objNotifyActorLinkedThunk;
     actor->onTouch = sub_08015A48;
@@ -55,139 +59,139 @@ void sub_08015540(Actor *actor)
     actor->handler90 = func_0801581C;
     actor->handler94 = sub_08011A68;
     if (actor->type == 3) {
-        D_03003E74++;
+        gType3ActorCount++;
         actor->airborne = 0;
     }
     switch (actor->state) {
     case 0x1c:
-        kind = 0xa;
+        poolKind = 0xa;
         o->shadow = 1;
         break;
     case 0x40:
-        kind = 0xb;
+        poolKind = 0xb;
         o->shadow = 0;
         break;
     case 0x41:
-        kind = 0xc;
+        poolKind = 0xc;
         o->shadow = 0;
         break;
     case 0x42:
-        kind = 0xd;
+        poolKind = 0xd;
         o->shadow = 0;
         break;
     case 0x39:
-        kind = 0x15;
+        poolKind = 0x15;
         o->shadow = 1;
         break;
     case 0x3a:
-        kind = 0x16;
+        poolKind = 0x16;
         o->shadow = 1;
         break;
     case 0x3b:
-        kind = 0x17;
+        poolKind = 0x17;
         o->shadow = 1;
         break;
     case 0x2f:
-        kind = 0x10;
+        poolKind = 0x10;
         o->shadow = 1;
         break;
     case 0x1d:
-        kind = 0x19;
+        poolKind = 0x19;
         o->shadow = 1;
         break;
     case 0x1e:
-        kind = 0x1a;
+        poolKind = 0x1a;
         o->shadow = 1;
         break;
     case 0x1f:
-        kind = 0x1b;
+        poolKind = 0x1b;
         o->shadow = 1;
         break;
     case 0x30:
-        kind = 0x1e;
+        poolKind = 0x1e;
         o->shadow = 1;
         break;
     case 0x50:
-        kind = 0x2d;
+        poolKind = 0x2d;
         o->shadow = 1;
         break;
     case 0x35:
-        kind = 0x36;
+        poolKind = 0x36;
         o->shadow = 0;
         break;
     case 0x36:
-        kind = 0x3e;
+        poolKind = 0x3e;
         o->shadow = 0;
         break;
     case 0x45:
-        kind = 0x3f;
+        poolKind = 0x3f;
         o->shadow = 0;
         break;
     case 0x22:
-        kind = 0x4f;
+        poolKind = 0x4f;
         o->shadow = 0;
         break;
     case 0x23:
-        kind = 0x50;
+        poolKind = 0x50;
         o->shadow = 1;
         break;
     case 0x34:
-        kind = 0x56;
+        poolKind = 0x56;
         o->shadow = 1;
         break;
     case 0x3c:
-        kind = 0x5e;
+        poolKind = 0x5e;
         o->shadow = 1;
         break;
     case 0x24:
-        kind = 0x65;
+        poolKind = 0x65;
         o->shadow = 1;
         break;
     case 0x3d:
-        kind = 0x7a;
+        poolKind = 0x7a;
         o->shadow = 1;
         break;
     case 0x3e:
-        kind = 0x7b;
+        poolKind = 0x7b;
         o->shadow = 1;
         break;
     case 0x25:
-        kind = 0x80;
+        poolKind = 0x80;
         o->shadow = 1;
         break;
     case 0x26:
-        kind = 0x81;
+        poolKind = 0x81;
         o->shadow = 1;
         break;
     case 0x27:
-        kind = 0x82;
+        poolKind = 0x82;
         o->shadow = 1;
         break;
     case 0x28:
-        kind = 0x83;
+        poolKind = 0x83;
         o->shadow = 1;
         break;
     case 0x4d:
-        kind = 0x84;
+        poolKind = 0x84;
         o->shadow = 0;
         break;
     case 0x4e:
-        kind = 0x87;
+        poolKind = 0x87;
         o->shadow = 1;
         break;
     case 0x4a:
-        kind = 0x8c;
+        poolKind = 0x8c;
         o->shadow = 1;
         break;
     default:
-        kind = 0;
+        poolKind = 0;
         o->shadow = 0;
         break;
     }
-    rec = poolAllocRecord(kind, D_03004B20);
-    actor->record = rec;
-    rec->b8 = 0;
-    rec->b9 = 0;
-    rec->bB = 0;
-    rec->flagsC &= ~8;
+    poolRec = poolAllocRecord(poolKind, gRecordPool);
+    actor->record = poolRec;
+    poolRec->b8 = 0;
+    poolRec->b9 = 0;
+    poolRec->bB = 0;
+    poolRec->flagsC &= ~8;
 }

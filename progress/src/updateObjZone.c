@@ -3,7 +3,7 @@ typedef struct { u8 pad0[2]; u8 count; u8 pad1[9]; Slot slots[1]; } Table;
 typedef struct { u8 pad0[0x15]; u8 zone; } Sub;
 typedef struct { u8 pad0[0x18]; Sub *m18; u8 pad1[0x40]; s32 m5C; s32 m60; s32 m64; } Obj;
 
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 extern u16 stageHeightMap;
 extern u16 stageHeightMap2;
 extern u16 stageHeightMap3;
@@ -42,7 +42,7 @@ void updateObjZone(Obj *self)
 {
     s32 probeY;
     Sub *sub = self->m18;
-    Table *table = sub_0801C2F8(D_03004B20, sub);
+    Table *table = sub_0801C2F8(gRecordPool, sub);
 
     probeY = self->m60 + ((findIdleSlot(table)->value - 1) << 8);
     if (sub_080058F4(romEntryLookup(stageHeightMap), self->m5C, self->m60, self->m64, probeY))

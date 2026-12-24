@@ -35,9 +35,9 @@ extern void sub_0801CCD6(Screen *);
     dma[2]; \
 }
 
-extern Screen D_03004AE0;
+extern Screen gScreen;
 s32 sub_0801A320(void) {
-    Screen *s = &D_03004AE0;
+    Screen *s = &gScreen;
     s32 x;
 
     dmaFill32(0, s->m1C, s->m0 * 2);

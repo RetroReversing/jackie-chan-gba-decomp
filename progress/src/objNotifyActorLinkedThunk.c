@@ -20,7 +20,7 @@ M2C_UNK objUpdateNotifyActorLinked();                             /* extern */
 
 /**
  * Callback slot for linked objects: forwards to objUpdateNotifyActorLinked with the same two
- * object pointers. sub_08015540 stores its address in the object's handler table.
+ * object pointers. actorSetupRecord stores its address in the object's handler table.
  */
 void objNotifyActorLinkedThunk(void *obj, void *other) {
     objUpdateNotifyActorLinked(obj, other);

@@ -39,7 +39,7 @@ extern s32 D_03004FCC;
 extern u16 gKeysPressed;
 extern u16 gKeysHeld;
 typedef struct { u8 m0; u8 pad1; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u16 m8; u8 padA[2]; u16 mC; u16 mE; u16 m10; u8 pad12[2]; u32 m14; u8 pad18[4]; u32 m1C; u8 pad20[0xC]; u32 m2C; } Screen;
-extern Screen D_03004AE0;
+extern Screen gScreen;
 
 static inline void setLevel(Screen *p, u8 level) {
     p->m10 = 0;
@@ -79,18 +79,18 @@ char *__repair_addr;
     D_03004FC4 = 0;
     D_03003C84 = 0x64;
     sub_08002004();
-    loadRomEntryToBg(0xB, 0, 8, 0, 0, (D_03004AE0.m2C));
+    loadRomEntryToBg(0xB, 0, 8, 0, 0, (gScreen.m2C));
     {
         s32 level = 0x1F;
-        if ((D_03004AE0.m2C) != 0) {
-            (D_03004AE0.m14) = (D_03004AE0.m2C);
-            (D_03004AE0.mC) = 0xFFFF;
+        if ((gScreen.m2C) != 0) {
+            (gScreen.m14) = (gScreen.m2C);
+            (gScreen.mC) = 0xFFFF;
         }
-        (D_03004AE0.m2) = level;
-        (D_03004AE0.m3) = level;
-        (D_03004AE0.m6) = 1;
+        (gScreen.m2) = level;
+        (gScreen.m3) = level;
+        (gScreen.m6) = 1;
     }
-    sub_0801CCD6(&D_03004AE0);
+    sub_0801CCD6(&gScreen);
     menuList = allocZeroedBlock108();
     listAppendSeq(menuList, 0x083C51FC);
     listAppendSeq(menuList, 0x083C521E);
@@ -141,20 +141,20 @@ block_17: ;
         break;
     }
     releaseListNodeAlias2(menuList);
-    setLevel(&D_03004AE0, 0x1F);
-    (D_03004AE0.mC) |= 0xFFFF;
-    (D_03004AE0.mE) = 0;
-    (D_03004AE0.m6) = 9;
-    sub_0801CCD6(&D_03004AE0);
+    setLevel(&gScreen, 0x1F);
+    (gScreen.mC) |= 0xFFFF;
+    (gScreen.mE) = 0;
+    (gScreen.m6) = 9;
+    sub_0801CCD6(&gScreen);
     {
         vu32 tmp = 0;
         vu32 *dma = (vu32 *)0x040000D4;
         dma[0] = (u32)&tmp;
-        dma[1] = (D_03004AE0.m1C);
-        dma[2] = ((D_03004AE0.m0) * 2) | 0x85000000;
+        dma[1] = (gScreen.m1C);
+        dma[2] = ((gScreen.m0) * 2) | 0x85000000;
         dma[2];
     }
-    (D_03004AE0.m8) |= 0xFFFF;
+    (gScreen.m8) |= 0xFFFF;
     return result;
 }
 

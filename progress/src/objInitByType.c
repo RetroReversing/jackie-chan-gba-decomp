@@ -25,7 +25,7 @@ extern void objSpawnEffectIfPassed(void);
 extern ObjSub *poolAllocRecord(s32, void *);
 extern s32 randNext(void);
 extern s32 randModulo(s32, s32);
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 
 /**
  * Sets up an object from its type value at +0x14. Types 0x4C and 0x37 pick a per-frame callback and a
@@ -57,7 +57,7 @@ void objInitByType(Obj *obj) {
         fn = 0;
         break;
     }
-    obj->sub = poolAllocRecord(kind, D_03004B20);
+    obj->sub = poolAllocRecord(kind, gRecordPool);
     obj->variant = randModulo(randNext(), 3);
     self->unk44 = 0;
     self->timer = randModulo(randNext(), 5);

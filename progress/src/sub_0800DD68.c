@@ -16,8 +16,8 @@ typedef struct {
 
 typedef struct { u8 m0; u8 pad1; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u16 m8; u8 padA[2]; u16 mC; u16 mE; u16 m10; u8 pad12[2]; u32 m14; u32 m18; u32 m1C; u8 pad20[0xC]; u32 m2C; u32 m30; } Screen;
 
-extern Screen D_03004AE0;
-#define D_03004B20 (*(u8 *)0x03004B20)
+extern Screen gScreen;
+#define gRecordPool (*(u8 *)0x03004B20)
 extern u16 *D_03005330[15];
 extern s32 D_03000000;
 extern u8 D_03003E10;
@@ -132,14 +132,14 @@ s32 sub_0800DD68(void) {
     D_03003E10 = 3;
     D_03003C84 = 0x64;
     D_03004FCC = 0;
-    ClearPalette(&D_03004AE0); 
-    D_03004AE0.m8 = 0xFFFF;
+    ClearPalette(&gScreen); 
+    gScreen.m8 = 0xFFFF;
     *(vu16 *)0x04000008 = 0x1D00;
     *(vu16 *)0x04000000 = 0x1140;
     *(vu16 *)0x04000008 = 0x1D00;
     ((u16 *)0x04000010)[0] = 0;
     ((u16 *)0x04000010)[1] = 0;
-    loadRomEntryToBg(0x16, 0, 8, 0, 0, D_03004AE0.m2C);
+    loadRomEntryToBg(0x16, 0, 8, 0, 0, gScreen.m2C);
     y = 0x10;
     x = 0x1E;
     do { do { do { do { do { do { iz = 0; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); ZC(x, 1, iz)
@@ -161,32 +161,32 @@ s32 sub_0800DD68(void) {
     cursor = 0;
     
     t1 = (u32)D_03005330; t0 = (u32)&D_03000000; t1 = W32(t1); t0 = W32(t0); if (t1) { t1 = *(u16 *)t1; ZC(t1, 5, t1) t1 += t0; } t4 = (u32)D_08022B48; ZC(t1, 6, t4) h8 = t4; ZC(t0, 7, h8) t0 = ((u8 *)t4)[14]; t1 = SPR(t1); ST(t0, cursor) t0 = 0xF7; ZC(t1, 8, t0) zero = AP(t1)->flags; ZC(zero, 9, zero) do { t0 &= zero; } while (0); AP(t1)->flags = t0;
-    sub_0801BBBA(&D_03004B20);
-    sub_0801BE90(&D_03004B20, 0);
-    sub_0801CCBC(&D_03004AE0);
+    sub_0801BBBA(&gRecordPool);
+    sub_0801BE90(&gRecordPool, 0);
+    sub_0801CCBC(&gScreen);
     {
         s32 level = 0x1F;
-        u32 a = D_03004AE0.m2C;
-        u32 b = D_03004AE0.m30;
+        u32 a = gScreen.m2C;
+        u32 b = gScreen.m30;
         if (a != 0) {
-            D_03004AE0.m14 = a;
-            D_03004AE0.mC |= 0xFFFF;
+            gScreen.m14 = a;
+            gScreen.mC |= 0xFFFF;
         }
         if (b != 0) {
-            D_03004AE0.m18 = b;
-            D_03004AE0.mE = 0xFFFF;
+            gScreen.m18 = b;
+            gScreen.mE = 0xFFFF;
         }
-        D_03004AE0.m2 = level;
-        D_03004AE0.m3 = level;
-        D_03004AE0.m6 = 1;
+        gScreen.m2 = level;
+        gScreen.m3 = level;
+        gScreen.m6 = 1;
     }
-    { Screen *sc_ = &D_03004AE0; sub_0801CCD6(sc_); }
+    { Screen *sc_ = &gScreen; sub_0801CCD6(sc_); }
     zero = 0; ZC(cursor, 10, zero) do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { mask = 0xF7; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); ZC(cursor, 11, mask) tbl = h8;
     do {
         waitFrames(1);
         keyPollInput();
         objUpdateAll();
-        sub_0801BE90(&D_03004B20, 0);
+        sub_0801BE90(&gRecordPool, 0);
         t0 = (u32)&gKeysPressed; t1 = *(u16 *)t0;
         do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { t0 = 0x80; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); do { t0 &= t1; } while (0); ZC(cursor, 12, t0) t0 <<= 16; t3 = t0 >> 16;
         if (t3) {
@@ -259,16 +259,16 @@ s32 sub_0800DD68(void) {
         objDestroy((u32)(D_03005330[i]));
     objUpdateAll();
     waitFrames(1);
-    sub_0801BE90(&D_03004B20, 0);
+    sub_0801BE90(&gRecordPool, 0);
      if (result == 2)
         counterStart(7, 0);
-    SetLevel(&D_03004AE0, 0x1F);
-    D_03004AE0.mC = 0xFFFF;
-    D_03004AE0.mE = 0xFFFF;
-    D_03004AE0.m6 = 9;
-    sub_0801CCD6(&D_03004AE0);
-    ClearPalette(&D_03004AE0); 
-    D_03004AE0.m8 |= 0xFFFF;
+    SetLevel(&gScreen, 0x1F);
+    gScreen.mC = 0xFFFF;
+    gScreen.mE = 0xFFFF;
+    gScreen.m6 = 9;
+    sub_0801CCD6(&gScreen);
+    ClearPalette(&gScreen); 
+    gScreen.m8 |= 0xFFFF;
      t1 = 0x03003E80; t0 = (u32)D_08022B64; ZC(cursor, 55, t0) t0 = *(u8 *)(cursor + t0); t0 -= 1; *(u8 *)t1 = t0;
     KEEP(zero) KEEP(mask) KEEP(tbl) KEEP(h8) KEEP(t0) KEEP(t1) KEEP(t2) KEEP(t3) KEEP(t4)
     return result;

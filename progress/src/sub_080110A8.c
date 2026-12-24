@@ -25,7 +25,7 @@ typedef struct {
     u8 pad[11];
 } Rec;
 extern Rec creatureVariantTable[];
-extern u8 D_03004B20;
+extern u8 gRecordPool;
 s32 objTryAllocSlot(u16 mode);
 void glyphSetFont(void *, Sprite *, u8);
 void actorBeginRandomMove(Obj *);
@@ -42,7 +42,7 @@ void sub_080110A8(Obj *obj) {
     obj->m68 = 0;
     obj->m6C = 0;
     obj->m70 = 0;
-    glyphSetFont(&D_03004B20, obj->m18, creatureVariantTable[0x7F & obj->kind].a);
+    glyphSetFont(&gRecordPool, obj->m18, creatureVariantTable[0x7F & obj->kind].a);
     SetAnim(obj->m18, 0x10);
     obj->m18->mC &= 0xBF;
     switch (obj->m14) {

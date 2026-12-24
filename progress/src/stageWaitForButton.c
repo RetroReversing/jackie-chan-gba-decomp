@@ -15,35 +15,35 @@ typedef struct {
 
 void sub_0801CCBC(Screen *);
 void sub_0801CCD6(Screen *);
-extern Screen D_03004AE0;
+extern Screen gScreen;
 
 void stageWaitForButton(void) {
     s32 running;
 
-    loadRomEntryToBg(0x17, 0, 1, 0, 0, D_03004AE0.m2C);
-    loadRomEntryToBg(0x1A, 1, 4, 1, 0, D_03004AE0.m2C);
+    loadRomEntryToBg(0x17, 0, 1, 0, 0, gScreen.m2C);
+    loadRomEntryToBg(0x1A, 1, 4, 1, 0, gScreen.m2C);
     sub_0801BBBA(0x03004B20);
     hudBuildPanelSprites(*(u8 *)0x03003E80, 0x08022B74);
     sub_0801BE90(0x03004B20, 0);
-    sub_0801CCBC(&D_03004AE0);
+    sub_0801CCBC(&gScreen);
     {
         u8 v = 0x1F;
-        s32 a = D_03004AE0.m2C;
-        s32 b = D_03004AE0.m30;
+        s32 a = gScreen.m2C;
+        s32 b = gScreen.m30;
 
         if (a != 0) {
-            D_03004AE0.m14 = a;
-            D_03004AE0.mC = 0xFFFF;
+            gScreen.m14 = a;
+            gScreen.mC = 0xFFFF;
         }
         if (b != 0) {
-            D_03004AE0.m18 = b;
-            D_03004AE0.mE = 0xFFFF;
+            gScreen.m18 = b;
+            gScreen.mE = 0xFFFF;
         }
-        D_03004AE0.m2 = v;
-        D_03004AE0.m3 = v;
+        gScreen.m2 = v;
+        gScreen.m3 = v;
     }
-    D_03004AE0.m6 = 1;
-    sub_0801CCD6(&D_03004AE0);
+    gScreen.m6 = 1;
+    sub_0801CCD6(&gScreen);
     running = -1;
     do {
         waitFrames(1);
@@ -56,17 +56,17 @@ void stageWaitForButton(void) {
     if (running)
         running = 0;
     {
-        Screen *p = &D_03004AE0;
+        Screen *p = &gScreen;
         u8 v = 0x1F;
         u16 z = 0;
         p->m10 = z;
         p->m2 = v;
         p->m3 = v;
     }
-    D_03004AE0.mC |= 0xFFFF;
-    D_03004AE0.mE |= 0xFFFF;
-    D_03004AE0.m6 = 9;
-    sub_0801CCD6(&D_03004AE0);
+    gScreen.mC |= 0xFFFF;
+    gScreen.mE |= 0xFFFF;
+    gScreen.m6 = 9;
+    sub_0801CCD6(&gScreen);
     sub_08008B78();
     sub_08004594();
     sub_0801BE90(0x03004B20, 0);

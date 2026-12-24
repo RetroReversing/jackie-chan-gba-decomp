@@ -21,7 +21,7 @@ struct Obj {
     Func f94;
 };
 
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 extern s32 D_03000C50;
 s32 poolAllocRecord(s32, s32);
 void objNoopAnimHandler(Obj *);

@@ -24,7 +24,7 @@ typedef struct {
     u8 d1 : 1;
 } Actor;
 extern u32 gRelocBase;
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 u8 *sub_0801C2F8(u8 *, u8 *);
 void sub_08005EA0(Actor *, s32 *);
 void sub_0800522C(Actor *, s32, s32);
@@ -85,7 +85,7 @@ void actorFollowLink(Actor *parent) {
         return;
     }
     obj->m58 = 0;
-    rec = sub_0801C2F8(D_03004B20, parent->m18);
+    rec = sub_0801C2F8(gRecordPool, parent->m18);
     if (rec[3] != 0)
     {
         u8 *p = rec + rec[4];

@@ -20,7 +20,7 @@ extern M2C_UNK objBeginFallTimer;
 
 /**
  * Arms the fall timer on an object: clears the word at +0x24 and installs objBeginFallTimer as the
- * callback at +0x20. Called from sub_08015540 while an object starts to fall.
+ * callback at +0x20. Called from actorSetupRecord while an object starts to fall.
  */
 void objArmFallTimer(void *obj) {
     M2C_FIELD(obj, s32 *, 0x24) = 0;

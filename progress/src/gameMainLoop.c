@@ -12,8 +12,8 @@ typedef struct {
 } Entry;
 extern u8 nameLetters[];
 extern u8 D_080223CC[];
-extern S D_03004AE0;
-extern u8 D_03004B20[];
+extern S gScreen;
+extern u8 gRecordPool[];
 extern u8 D_03000B30;
 #define D_03000B32 (*(u16 *)0x03000B32)
 extern s32 D_03003E60;
@@ -39,7 +39,7 @@ s32 showIntroSequence(void);
 s32 sub_0800DD68(void);
 s32 advanceSequenceStage(void);
 s32 sub_080015C4(void *, s32);
-s32 sub_0801A024(void);
+s32 sequenceRunAttractScene(void);
 s32 sub_0801A320(void);
 void *romEntryLookup(u16);
 
@@ -63,13 +63,13 @@ void gameMainLoop(void) {
         for (;;) {
         }
     }
-    D_03004AE0.b0 = 0x10;
-    D_03004AE0.b1 = 0x10;
-    D_03004AE0.f14 = (void *)0x05000000;
-    D_03004AE0.f18 = (void *)0x05000200;
-    sub_0801C9E8(&D_03004AE0);
-    sub_0801BB0C(0x1C, D_03004B20, &D_03004AE0, 0);
-    setSharedWord(D_03004B20);
+    gScreen.b0 = 0x10;
+    gScreen.b1 = 0x10;
+    gScreen.f14 = (void *)0x05000000;
+    gScreen.f18 = (void *)0x05000200;
+    sub_0801C9E8(&gScreen);
+    sub_0801BB0C(0x1C, gRecordPool, &gScreen, 0);
+    setSharedWord(gRecordPool);
     initMainSlotBuf();
     D_03000B30 = 0;
     D_03000B32 = 3;
@@ -118,7 +118,7 @@ void gameMainLoop(void) {
             gSequenceStage = savedValue;
             break;
         case 8:
-            D_03000B32 = sub_0801A024();
+            D_03000B32 = sequenceRunAttractScene();
             break;
         case 10:
             D_03000B32 = sub_0801A320();

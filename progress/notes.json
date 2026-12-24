@@ -1664,6 +1664,15 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:983a331dea42250f1f2a5b8483192df142ad7b92c04ad38447a803b2e31b1f0a"
  },
  {
+  "function": "sub_08016A64",
+  "text": "Code is 10 bytes: push {lr}; bl sub_080167E4; pop {r0}; bx r0. The C `void f(void){ s32 sub_080167E4(void); sub_080167E4(); }` gives the first 4 insns; best score 300 is caused by the claim's 16-byte extent covering 0x0000 padding plus the next function (adds r0,#0x28; movs r1,#4; ...). report_boundary filed for end=0x08016A6C. Next step: a person should approve the boundary, then the function should match with the pure wrapper form (also check sub_080167E4's return type via its own definition; the return passes through r0).",
+  "by": "claude-haiku-5-5-2",
+  "created_at": 1796344373.914367,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efb6a058b4397a954bce50df76c19b5b4b7c3974bfd21c80cdcd33569ebf665a"
+ },
+ {
   "function": "romTableLookup",
   "text": "Score 60: the body is ldr r1,=0x083C5248; lsls r0,r0,#2; adds r0,r0,r1; ldr r0,[r0]; bx lr. Ours computes lsls before the constant load. Tried: (a) direct `*(s32*)(0x083C5248 + arg0*4)`, (b) `s32 *table = (s32*)0x083C5248; table[arg0]`, (c) `u32 base=...; *(base+arg0*4)`, (d) `*((s32*)0x083C5248 + arg0)`. All stuck at 60. The compiler emits the shift before the pool load in every variant.\naddress-as-constant pointer variants (a)-(d) in notes\nall stuck at score 60; shift emitted before the constant load",
   "by": "claude-haiku-5-5-1",
@@ -4506,7 +4515,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c65dd2d172823e179c4e7bce1b50b45922459b271b41d5bf18902c4296865acd"
  },
  {
-  "function": "sub_0801A024",
+  "function": "sequenceRunAttractScene",
   "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, literal_local_before_call), score 7195 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383652.015553,
@@ -8443,7 +8452,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08015540",
+  "function": "actorSetupRecord",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: listing runs to 08015820 and includes push {r4,lr}; adds r4,r0,#0 of the function at 0801581c (its address+1 is stored into f90). Trim to 0801581c. 0x35-case jump table: anim id, then obj->b29_3 = 1/0 per arm.",
   "by": "manual-7c3f121f11ef489c",
   "created_at": 1798024996.860517,
@@ -11006,6 +11015,14 @@
   "score_after": 300
  },
  {
+  "function": "sub_08016A64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 300",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798087084.969945,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
   "function": "sub_080087D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 300",
   "by": "manual-2536097668d74ba7",
@@ -11617,6 +11634,15 @@
   "created_at": 1798092703.49371,
   "score_before": 230,
   "score_after": 230
+ },
+ {
+  "function": "sub_08016A64",
+  "text": "jc-io: split off the glued function; saved C is now 100, the only row is the 2-byte alignment padding before the next function.",
+  "by": "manual-93aa8a950bb94233",
+  "created_at": 1798092703.662946,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6d2a90f53a6df9004d9ad507e0a3e71e019ccd4a95c45fa57c7299926acf012e"
  },
  {
   "function": "sub_0801812C",
@@ -13197,6 +13223,14 @@
   "score_after": 130
  },
  {
+  "function": "sub_08016A64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 100 is only the trailing alignment movs r0,r0 inside the extent; the C is already right. Boundary/padding issue.",
+  "by": "manual-bd7011ed5b5244be",
+  "created_at": 1798100630.781549,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
   "function": "flagSavedObjRefs",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-jt: saved 110 stands. New 120 form: every site opened on function-level u32 h/base (anchor=&gRelocBase; h=(u32)D; base=*anchor; if(h){h=*(volatile u16*)h; h+=base;} o=(Obj*)h; if(o)...) has handle in r0 everywhere; only ONE pseudo is wrong: the shared base gets r1, target r4 (14 operands, plus ldrb r3). fence_solver: no plan. ~2900 hill-climb variants of per-site scope/forms: no lower. Needs the shared base live across the 0x10 mask (r1).",
   "by": "manual-d7df33a999a140dd",
@@ -13335,7 +13369,7 @@
   "score_after": 80
  },
  {
-  "function": "sub_08015540",
+  "function": "actorSetupRecord",
   "text": "C is finished; only a boundary fix is missing. Saved best (score 200) is exact for 0x08015540-0x0801581C: a switch on actor->state (+0x14) with cases written in order of the sprite id they pick (0xA..0x8C), each `kind=N; o->shadow(bit3 of +0x29)=0 or 1`, o = a second pointer to the actor, then rec = poolAllocRecord(kind, D_03004B20) with a u16 kind prototype. The only 2 rows left are push {r4,lr}; adds r4,r0 at 0x0801581C: that is the start of the NEXT function (the first stores its Thumb address 0x0801581D into +0x90). It is a second switch state machine running 0x0801581C-0x0801596C; the extent holds its first 4 bytes and the rest is a .byte blob. Needs a boundary fix at 0x0801581C by the user, then resubmit the saved best.",
   "by": "manual-b0ac2115b0cb41d0",
   "created_at": 1798101937.83789,
@@ -13731,7 +13765,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
  },
  {
-  "function": "sub_08015540",
+  "function": "actorSetupRecord",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ki: not compiled. Agree with the earlier note: only the boundary at 0x0801581C is left (user decision); the saved 200 needs no C work.",
   "by": "manual-caa3767c7ec54416",
   "created_at": 1798104610.206077,
@@ -14206,7 +14240,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
  },
  {
-  "function": "sub_08015540",
+  "function": "actorSetupRecord",
   "text": "jc-ku: random fence search did not reach a match from the saved best.",
   "by": "manual-5fda1dcea4104d3a",
   "created_at": 1798109485.02322,
@@ -16639,37 +16673,12 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f02c6c6881f52f1cd9dcc4ce5690b961677192a01fc54d61224c1e2aed5f87f1"
  },
  {
-  "function": "sub_08016A64",
-  "text": "Code is 10 bytes: push {lr}; bl sub_080167E4; pop {r0}; bx r0. The C `void f(void){ s32 sub_080167E4(void); sub_080167E4(); }` gives the first 4 insns; best score 300 is caused by the claim's 16-byte extent covering 0x0000 padding plus the next function (adds r0,#0x28; movs r1,#4; ...). report_boundary filed for end=0x08016A6C. Next step: a person should approve the boundary, then the function should match with the pure wrapper form (also check sub_080167E4's return type via its own definition; the return passes through r0).",
-  "by": "claude-haiku-5-5-2",
-  "created_at": 1796344373.914367,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efb6a058b4397a954bce50df76c19b5b4b7c3974bfd21c80cdcd33569ebf665a"
- },
- {
-  "function": "sub_08016A64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 300",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798087084.969945,
-  "score_before": 300,
-  "score_after": 300
- },
- {
-  "function": "sub_08016A64",
-  "text": "jc-io: split off the glued function; saved C is now 100, the only row is the 2-byte alignment padding before the next function.",
-  "by": "manual-93aa8a950bb94233",
-  "created_at": 1798092703.662946,
+  "function": "sub_080087D8",
+  "text": "End moved from 0x08008874 to 0x0800887C (approved). Real code ends at the bx r0, 0x0800887A; the last halfword 0x0800887A is alignment padding (0000), the only differing row left. The saved C is byte-exact for 0x080087D8-0x0800887A: ending the function at 0x0800887A (split there) makes it match at once. Do not search the C.",
+  "by": "manual-b14539f9e71a4301",
+  "created_at": 1798129434.383336,
   "score_before": 100,
   "score_after": 100,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6d2a90f53a6df9004d9ad507e0a3e71e019ccd4a95c45fa57c7299926acf012e"
- },
- {
-  "function": "sub_08016A64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 100 is only the trailing alignment movs r0,r0 inside the extent; the C is already right. Boundary/padding issue.",
-  "by": "manual-bd7011ed5b5244be",
-  "created_at": 1798100630.781549,
-  "score_before": 100,
-  "score_after": 100
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c37ec12e5869cb9655b672c2c90a557df68f54cfe03778bd832ac0013f58fa07"
  }
 ]

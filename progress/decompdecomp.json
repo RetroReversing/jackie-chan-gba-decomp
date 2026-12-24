@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798129407.395602,
- "revision": 6314,
+ "saved_at": 1798129466.248244,
+ "revision": 6325,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1737,16 +1737,6 @@
     "-ffixed-r9",
     "-ffixed-r10"
    ]
-  },
-  "92772:134310500": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "sub_08016A64",
-   "vram": 134310500
   }
  },
  "instructions": "",
@@ -1915,8 +1905,7 @@
   "local_source_17179870336": "common_local_source_17179870336.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -3216,8 +3205,8 @@
   },
   "sub_080087D8": {
    "vram": 134252504,
-   "best_score": 300,
-   "best_by": ""
+   "best_score": 100,
+   "best_by": "manual-b14539f9e71a4301"
   },
   "actorUpdateSpriteFacing": {
    "vram": 134252668,
@@ -4899,8 +4888,13 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_08015540": {
+  "actorSetupRecord": {
    "vram": 134305088,
+   "matched_by": "manual-b14539f9e71a4301",
+   "readable": true
+  },
+  "func_0801581C": {
+   "vram": 134305820,
    "matched_by": "manual-b14539f9e71a4301",
    "readable": false
   },
@@ -6204,10 +6198,10 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_0801A024": {
+  "sequenceRunAttractScene": {
    "vram": 134324260,
    "matched_by": "manual-fd43306864ef464e",
-   "readable": false
+   "readable": true
   },
   "creatureListScreen": {
    "vram": 134324516,
@@ -9131,7 +9125,7 @@
   {
    "name": "sub_080087D8",
    "vram": 134252504,
-   "size": 156,
+   "size": 164,
    "status": "open"
   },
   {
@@ -11157,7 +11151,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08015540",
+   "name": "actorSetupRecord",
    "vram": 134305088,
    "size": 732,
    "status": "open"
@@ -12735,7 +12729,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801A024",
+   "name": "sequenceRunAttractScene",
    "vram": 134324260,
    "size": 256,
    "status": "open"
@@ -14879,6 +14873,12 @@
    "kind": "data"
   },
   {
+   "name": "gType3ActorCount",
+   "address": 50347636,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "gSequenceStage",
    "address": 50347648,
    "size": 1,
@@ -14888,6 +14888,18 @@
    "name": "gSequenceJumpPending",
    "address": 50350800,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gScreen",
+   "address": 50350816,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gRecordPool",
+   "address": 50350880,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -18041,6 +18053,12 @@
    "kind": "func"
   },
   {
+   "name": "actorSetupRecord",
+   "address": 134305088,
+   "size": 732,
+   "kind": "func"
+  },
+  {
    "name": "emitObjSprite",
    "address": 134306156,
    "size": 208,
@@ -19487,6 +19505,12 @@
    "kind": "func"
   },
   {
+   "name": "sequenceRunAttractScene",
+   "address": 134324260,
+   "size": 256,
+   "kind": "func"
+  },
+  {
    "name": "creatureListScreen",
    "address": 134324516,
    "size": 508,
@@ -20510,12 +20534,17 @@
   },
   {
    "address": 50347568,
-   "type": "u8[]",
+   "type": "Pos",
    "source": "match"
   },
   {
    "address": 50347620,
    "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 50347636,
+   "type": "u8",
    "source": "match"
   },
   {
@@ -20526,6 +20555,16 @@
   {
    "address": 50350800,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 50350816,
+   "type": "Screen",
+   "source": "match"
+  },
+  {
+   "address": 50350880,
+   "type": "u8[]",
    "source": "match"
   },
   {

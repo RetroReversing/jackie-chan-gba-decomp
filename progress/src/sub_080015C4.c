@@ -57,7 +57,7 @@ extern u16 gKeysHeld;
 extern u16 *D_03005040;
 extern u16 *curActorPtr;
 struct R4AE0 { u8 pad0[2]; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u8 pad8[4]; u16 mC; u16 mE; u16 m10; };
-extern struct R4AE0 D_03004AE0;
+extern struct R4AE0 gScreen;
 static inline u16 *res0(u16 **slot, u32 *anchor) {
 u16 *entry;
 u32 base;
@@ -214,8 +214,8 @@ base = *bank;
 if (e) {
 e = (u16 *)(u32)*e;
 if ((u16)(u32)e & 0x10000) {
-u32 a = ((u32 *)&D_03004AE0)[1];
-u32 b = ((u32 *)&D_03004AE0)[2];
+u32 a = ((u32 *)&gScreen)[1];
+u32 b = ((u32 *)&gScreen)[2];
 do { do { do { e = (u16 *)(a + b); } while (0); } while (0); } while (0);
 }
 e = (u16 *)((u32)e + base);
@@ -266,7 +266,7 @@ D_03003DF8 = (s8) (((struct { __typeof__(*(s32 *)0) v; } *)((s8 *)(var_r2) + (0x
 counterStart(7, ((void *)0));
 do { do { sceneSetStatus2(); } while (0); } while (0);
 {
-struct R4AE0 *f = &D_03004AE0;
+struct R4AE0 *f = &gScreen;
 u8 lv = 0x1F;
 u16 z = 0;
 do {

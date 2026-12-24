@@ -3,9 +3,9 @@ typedef struct { u8 pad0[0x2C]; u8 ease; u8 pad2D[0x2F]; s32 x; s32 y; s32 z; u8
 extern u16 *curActorPtr;
 extern u32 gRelocBase;
 extern u8 D_03005124;
-extern u8 D_03003E74;
-extern Ctl D_03004AE0;
-extern u8 D_03004B20[];
+extern u8 gType3ActorCount;
+extern Ctl gScreen;
+extern u8 gRecordPool[];
 extern u8 gSequenceStage;
 extern s32 D_03003E58;
 extern s32 D_03003E84;
@@ -58,7 +58,7 @@ void stageSetup(void) {
     sub_08007D54();
     D_03005124 = 0;
     *(vu16 *)0x04000000 = 0x1F40;
-    ctl = &D_03004AE0;
+    ctl = &gScreen;
     fullLevel = 0x1F;
     zero = 0;
     ctl->m10 = 0;
@@ -70,9 +70,9 @@ void stageSetup(void) {
     sub_0801CCD6(ctl);
     *(vu16 *)0x04000050 = 0x1F40;
     *(vu16 *)0x04000052 = 0x908;
-    D_03003E74 = zero;
-    sub_0801BBBA(D_03004B20);
-    sub_0801BE90(D_03004B20, 0);
+    gType3ActorCount = zero;
+    sub_0801BBBA(gRecordPool);
+    sub_0801BE90(gRecordPool, 0);
     sub_0801CCBC(ctl);
     stageLoadLevel(gSequenceStage);
     objSpawnEntity(0x96);

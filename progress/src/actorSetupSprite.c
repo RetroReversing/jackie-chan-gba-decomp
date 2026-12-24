@@ -4,7 +4,7 @@ struct Arg { u8 pad0[0x10]; u16 *m10; u8 pad14[4]; struct Sub18 *m18; u8 pad1C[4
 extern u16 *D_03005040;
 extern u32 gRelocBase;
 extern s32 gBlockTable[];
-extern u8 D_03004B20;
+extern u8 gRecordPool;
 struct Sub18 *poolAllocRecord(s32, void *);
 void objRegisterSlot(void *, u16 *, u8);
 
@@ -30,7 +30,7 @@ void actorSetupSprite(struct Arg *actor) {
         p += base;
     }
     actor->m3C = gBlockTable[actor->m34];
-    actor->m18 = poolAllocRecord(0x13, &D_03004B20);
+    actor->m18 = poolAllocRecord(0x13, &gRecordPool);
     { u16 x = actor->m28; struct Sub18 *q = actor->m18; do { do { do { zero = 0; } while (0); } while (0); } while (0); q->mE = x; }
     { u32 h = *(u16 *)actor->m10; if (h & 0x10000) h = 0; }
     actor->m18->m12 = actor->m2A;

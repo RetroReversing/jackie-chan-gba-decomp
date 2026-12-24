@@ -8,7 +8,7 @@ extern u8 D_03004B60;
 extern u16 *D_03004B64;
 extern Slot gMenuItems[];
 extern u16 D_03004FD0;
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 extern u8 D_03003E30[];
 
 u16 *spriteCreateAt(s32, s32, s32);
@@ -74,7 +74,7 @@ s32 runOptionMenu(void) {
         if ((D_03004FD0 & 0x40) && gMenuCursor != 0) { objTryAllocSlot(0x32); gMenuCursor--; }
         if ((D_03004FD0 & 0x80) && gMenuCursor == 0) { objTryAllocSlot(0x32); gMenuCursor++; }
         objUpdateAll();
-        sub_0801BE90(D_03004B20, D_03003E30);
+        sub_0801BE90(gRecordPool, D_03003E30);
         if (D_03004FD0 & 2) { objTryAllocSlot(0x31); gMenuCursor = 1; running = 0; }
     } while (running != 0);
     objDestroy(a);

@@ -6,7 +6,7 @@ struct Obj { u8 m0; u8 m1; u8 pad2[0x16]; u32 m18; u8 pad1C[0x68]; u16 *m84; u8 
 s32 checkCollisionAt(s32, s32, s32, s32);
 Tbl *sub_0801C2F8(void *, u32);
 extern u32 gRelocBase;
-extern u8 D_03004B20;
+extern u8 gRecordPool;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -19,7 +19,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
 }
 
 static inline u8 *find_free(u32 h) {
-    Tbl *t = sub_0801C2F8(&D_03004B20, h);
+    Tbl *t = sub_0801C2F8(&gRecordPool, h);
     u8 n = t->count;
     u8 *p;
     u8 i;

@@ -31,7 +31,7 @@ typedef struct {
 typedef struct { u8 pad0[3]; u8 count; u8 off; } Info;
 typedef struct { s16 x; s16 y; } Pair;
 extern u32 gRelocBase;
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 extern s16 D_0802264C[];
 extern s16 D_0802264E[];
 void sub_08005654(void *, s32, s32);
@@ -69,7 +69,7 @@ s32 actorSyncBodyToSprite(Actor *actor) {
         } if ((u16)relocBase & 0x20000) ((DeadEnd *)relocBase)();
     } else
         body = 0;
-    info = sub_0801C2F8(D_03004B20, self->spr);
+    info = sub_0801C2F8(gRecordPool, self->spr);
     if (info->count) {
         box = (u8 *)info + info->off;
         if (!(actor->spr->flags & 1))

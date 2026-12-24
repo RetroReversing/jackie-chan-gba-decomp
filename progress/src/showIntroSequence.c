@@ -2,7 +2,7 @@ typedef struct {
     u8 count; u8 pad1; u8 b2; u8 b3; u8 pad4[2]; u16 mode; u16 m8; u8 padA[2];
     u16 mC; u16 mE; u16 m10; u8 pad12[2]; s32 m14; u8 pad18[4]; void *m1C; u8 pad20[0xC]; s32 m2C;
 } Screen;
-extern Screen D_03004AE0;
+extern Screen gScreen;
 extern s32 D_03003E60;
 void loadRomEntryToBg(s32, s32, s32, s32, s32, s32);
 void waitVBlankSeconds(s32);
@@ -43,24 +43,24 @@ static inline void setKeys(Screen *s, u16 m) { s->m8 |= m; }
  * sequence is done. Called by gameMainLoop.
  */
 s32 showIntroSequence(void) {
-    clearMap(&D_03004AE0);
-    D_03004AE0.m8 |= 0xFFFF;
+    clearMap(&gScreen);
+    gScreen.m8 |= 0xFFFF;
     *(u16 *)0x04000008 = 0x1D00;
     *(u16 *)0x04000000 = 0x100;
     if (D_03003E60 != 0) {
         sub_08018ED0((const void *)0x08377D18);
     }
-    loadRomEntryToBg(0xD, 0, 8, 0, 0, D_03004AE0.m2C);
-    fadeOut(&D_03004AE0);
-    fadeIn(&D_03004AE0);
-    loadRomEntryToBg(0xF, 0, 8, 0, 0, D_03004AE0.m2C);
-    fadeOut(&D_03004AE0);
-    fadeIn(&D_03004AE0);
-    loadRomEntryToBg(0xE, 0, 8, 0, 0, D_03004AE0.m2C);
-    fadeOut(&D_03004AE0);
+    loadRomEntryToBg(0xD, 0, 8, 0, 0, gScreen.m2C);
+    fadeOut(&gScreen);
+    fadeIn(&gScreen);
+    loadRomEntryToBg(0xF, 0, 8, 0, 0, gScreen.m2C);
+    fadeOut(&gScreen);
+    fadeIn(&gScreen);
+    loadRomEntryToBg(0xE, 0, 8, 0, 0, gScreen.m2C);
+    fadeOut(&gScreen);
     counterStart(7, 0);
-    fadeIn(&D_03004AE0);
-    clearMap(&D_03004AE0);
-    D_03004AE0.m8 |= 0xFFFF;
+    fadeIn(&gScreen);
+    clearMap(&gScreen);
+    gScreen.m8 |= 0xFFFF;
     return 1;
 }

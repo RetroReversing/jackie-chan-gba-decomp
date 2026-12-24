@@ -33,7 +33,7 @@ typedef struct Obj {
 extern s32 D_03000C20;
 extern s32 D_03003E6C;
 extern s32 gNewScore;
-extern Fade D_03004AE0;
+extern Fade gScreen;
 extern const u16 D_0802267A;
 extern const u16 D_0802267C;
 void objSetAnimTier(s32);
@@ -61,7 +61,7 @@ void sub_0800C390(Obj *obj)
                 D_03003E6C = -1;
                 gNewScore = 0;
             } else {
-                D_03004AE0.pos = z(); D_03004AE0.volume = D_0802267A; D_03000C20 = D_0802267A; D_03004AE0.flags |= 3; sub_0801CBDA(&D_03004AE0);
+                gScreen.pos = z(); gScreen.volume = D_0802267A; D_03000C20 = D_0802267A; gScreen.flags |= 3; sub_0801CBDA(&gScreen);
                 obj->callback = sub_0800C638;
             }
         } else {

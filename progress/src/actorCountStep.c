@@ -22,7 +22,7 @@ extern M2C_UNK notifyEntryUnlessDisabled;
 /**
  * Counts one step of an actor's sequence. It increments the counter at +0x38 and sets flag bit 0x02 at
  * +0x40. When the counter reaches the value that +0x3C points to, it installs notifyEntryUnlessDisabled as the next
- * callback and, if D_03003E74 is set, calls setCmdByte(0x28).
+ * callback and, if gType3ActorCount is set, calls setCmdByte(0x28).
  */
 void actorCountStep(void *actor) {
     M2C_FIELD(actor, s32 *, 0x38) = (s32) (M2C_FIELD(actor, s32 *, 0x38) + 1);

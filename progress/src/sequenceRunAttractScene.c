@@ -35,10 +35,10 @@ extern void sub_0801D044(Pos *);
 extern void spriteTableRelease(Pos *);
 extern void sub_080009B0(void);
 
-extern u8 D_03003E80;
-extern Pos D_03003E30;
-extern Screen D_03004AE0;
-extern u16 D_03004FD0;
+extern u8 gSequenceStage;
+extern Pos gSpriteTable;
+extern Screen gScreen;
+extern u16 gKeysPressed;
 
 static inline void setColour(Screen *s, int v)
 {
@@ -65,45 +65,50 @@ static inline void fadeSet(Screen *s, int v, int z)
     setColour(s, v);
 }
 
-int sub_0801A024(void)
+/**
+ * Runs one attract-style scene: sets up the sprite and screen, fades in, then loops until a key is
+ * pressed or the sprite passes its limit. It then fades out, clears the objects and restores the
+ * previous sequence stage. Returns 1, which hands control back to the sequence state machine.
+ */
+int sequenceRunAttractScene(void)
 {
-    u8 saved;
+    u8 savedStage;
     int running;
 
-    saved = D_03003E80;
-    D_03003E80 = 0xF;
-    D_03003E30.x = 0;
-    D_03003E30.y = 0;
-    sub_0801CFE0(&D_03003E30, &D_03004AE0, 0x1B, 0xF);
+    savedStage = gSequenceStage;
+    gSequenceStage = 0xF;
+    gSpriteTable.x = 0;
+    gSpriteTable.y = 0;
+    sub_0801CFE0(&gSpriteTable, &gScreen, 0x1B, 0xF);
     sceneSelectTable();
     objSpawnEntity(0x96);
     sub_0800099C();
     setCurrentEntryValue(sub_080009B0);
     spriteSelectSlot(0);
-    restore(&D_03004AE0, 0x1F, D_03004AE0.m2C, D_03004AE0.m30);
-    D_03004AE0.mode = 1;
-    sub_0801CCD6(&D_03004AE0);
+    restore(&gScreen, 0x1F, gScreen.m2C, gScreen.m30);
+    gScreen.mode = 1;
+    sub_0801CCD6(&gScreen);
     running = -1;
     do {
             waitFrames(1);
         keyPollInput();
-        if (D_03004FD0 & 0xC || D_03004FD0 & 1 || D_03004FD0 & 2)
+        if (gKeysPressed & 0xC || gKeysPressed & 1 || gKeysPressed & 2)
             running = 0;
         objUpdateAll();
-        sub_0801D60C(&D_03003E30);
+        sub_0801D60C(&gSpriteTable);
         if (spriteBeyondLimit() != 0)
             running = 0;
     } while (running != 0);
     if (running)
         running = 0;
     counterStart(7, 0);
-    fadeSet(&D_03004AE0, 0x1F, 0);
-    D_03004AE0.mC |= 0xFFFF;
-    D_03004AE0.mE |= 0xFFFF;
-    D_03004AE0.mode = 9;
-    sub_0801CCD6(&D_03004AE0);
+    fadeSet(&gScreen, 0x1F, 0);
+    gScreen.mC |= 0xFFFF;
+    gScreen.mE |= 0xFFFF;
+    gScreen.mode = 9;
+    sub_0801CCD6(&gScreen);
     objDestroyAll();
-    sub_0801D044(&D_03003E30);
-    D_03003E80 = saved;
+    sub_0801D044(&gSpriteTable);
+    gSequenceStage = savedStage;
     return 1;
 }

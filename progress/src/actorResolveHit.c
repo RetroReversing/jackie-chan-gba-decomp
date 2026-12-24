@@ -11,10 +11,10 @@ void sub_0800530C(Obj *, Obj *, u8);
 void glyphSetFont(void *, Spr *, s32);
 void sub_08018F94(s32);
 extern u32 gRelocBase;
-extern u8 D_03004B20;
+extern u8 gRecordPool;
 
 static inline Box *findBox(Spr *s, s32 type) {
-    BoxHdr *h = sub_0801C2F8(&D_03004B20, s);
+    BoxHdr *h = sub_0801C2F8(&gRecordPool, s);
     u8 i;
     u8 n;
     Box *p;
@@ -130,7 +130,7 @@ void actorResolveHit(Obj *a, Obj *b) {
         if ((u32)h & 0x10000) h = 0;
         h = (u16 *)((u32)h + (u32)anchor);
     }
-        glyphSetFont(&D_03004B20, ((Obj *)h)->m18, 0x31);
+        glyphSetFont(&gRecordPool, ((Obj *)h)->m18, 0x31);
         dead_count_0 = (u8)(u32)o;
         sub_08018F94(0x21);
     }

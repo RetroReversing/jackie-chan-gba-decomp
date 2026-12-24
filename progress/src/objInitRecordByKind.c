@@ -6,7 +6,7 @@ struct obj {
     void (*func)(void);
 };
 
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 s32 poolAllocRecord(s32, void *);
 void objWaitRecordFlagCopy(void);
 
@@ -27,6 +27,6 @@ void objInitRecordByKind(struct obj *obj) {
         recordSize = 0x68;
         break;
     }
-    obj->value = poolAllocRecord(recordSize, D_03004B20);
+    obj->value = poolAllocRecord(recordSize, gRecordPool);
     obj->func = objWaitRecordFlagCopy;
 }

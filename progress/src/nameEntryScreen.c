@@ -7,7 +7,7 @@ void keyPollInput(void);
 void objUpdateAll(void);
 void sub_0801BE90(void *, s32);
 
-extern u8 D_03004B20;
+extern u8 gRecordPool;
 extern u8 nameLetters[];
 extern u16 gKeysPressed;
 extern u32 gRelocBase;
@@ -60,12 +60,12 @@ void nameEntryScreen(void) {
         waitFrames(1);
         keyPollInput();
         objUpdateAll();
-        sub_0801BE90(&D_03004B20, 0);
+        sub_0801BE90(&gRecordPool, 0);
         if (((gKeysPressed & 1) || (gKeysPressed & 8)) && sel == 2) {
             cursor->m18->mC |= 0x10;
             waitFrames(1);
             objUpdateAll();
-            sub_0801BE90(&D_03004B20, 0);
+            sub_0801BE90(&gRecordPool, 0);
             break;
         }
         if ((gKeysPressed & 1) || (gKeysPressed & 8)) {

@@ -22,7 +22,7 @@ typedef struct { u16 x, y, w, h; } Rect;
 typedef struct { u8 id; u8 pad; u16 val; } Entry;
 extern u32 gRelocBase;
 extern Entry D_03004FE0[];
-extern u8 D_03004B20[];
+extern u8 gRecordPool[];
 extern u8 D_080226E8[];
 Info *sub_0801C2F8(void *, Sprite *);
 void rectOverlapCenter(Rect *, Rect *, u16 *, u16 *);
@@ -35,7 +35,7 @@ void sub_08018F94(s32);
 void sub_0801B518(void *);
 
 static inline Box *findBox(Sprite *s, s32 id) {
-    Info *info = sub_0801C2F8(D_03004B20, s);
+    Info *info = sub_0801C2F8(gRecordPool, s);
     u8 n = info->count;
     Box *p;
     u8 i;
