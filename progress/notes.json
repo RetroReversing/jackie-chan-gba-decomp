@@ -14494,14 +14494,6 @@
   "score_after": null
  },
  {
-  "function": "func_0800ABE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lh (read, not compiled): WRONG BOUNDARY, real compiled agbcc C (not data or asm). The function runs 0x0800ABE8..0x0800AE90 (push {r4-r7,lr}; mov r7,r9; mov r6,r8 ... pop {r3,r4}; pop {r4-r7}; pop {r0}; bx r0; pool 0x0800AB5D) but the extent is 4 bytes. Move the end to 0x0800AE90 before writing C.",
-  "by": "manual-1b9ac6b832cf471a",
-  "created_at": 1798110781.2656,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "poolAllocRecord",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-lh (read, not compiled): HAND-WRITTEN Thumb assembly (not agbcc C): orrs r0,r0 zero test, DMA3 fill through 0x040000B0+0x24 with push {r0}/mov r0,sp. Also uses pop {..,pc}, unlike the game's interworking agbcc epilogue (pop {r0}; bx r0).",
   "by": "manual-1b9ac6b832cf471a",
@@ -16680,5 +16672,13 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c37ec12e5869cb9655b672c2c90a557df68f54cfe03778bd832ac0013f58fa07"
+ },
+ {
+  "function": "func_0800ABE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lh (read, not compiled): WRONG BOUNDARY, real compiled agbcc C (not data or asm). The function runs 0x0800ABE8..0x0800AE90 (push {r4-r7,lr}; mov r7,r9; mov r6,r8 ... pop {r3,r4}; pop {r4-r7}; pop {r0}; bx r0; pool 0x0800AB5D) but the extent is 4 bytes. Move the end to 0x0800AE90 before writing C.",
+  "by": "manual-1b9ac6b832cf471a",
+  "created_at": 1798110781.2656,
+  "score_before": null,
+  "score_after": null
  }
 ]
