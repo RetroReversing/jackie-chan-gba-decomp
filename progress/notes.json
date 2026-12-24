@@ -4596,15 +4596,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4f34f982b720d7e867f7e8b81d155b7b4bfcd8202b79a82616e0bd5233746418"
  },
  {
-  "function": "sub_0801EC54",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 19331 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383661.6386921,
-  "score_before": 21721,
-  "score_after": 19331,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
- },
- {
   "function": "sub_0800DD68",
   "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, constant_store_local), score 31810 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -11745,5 +11736,41 @@
   "created_at": 1798110424.143505,
   "score_before": 35,
   "score_after": 35
+ },
+ {
+  "function": "sub_0801EC54",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 19331 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383661.6386921,
+  "score_before": 21721,
+  "score_after": 19331,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
+ },
+ {
+  "function": "sub_0801EC54",
+  "text": "jc-kj: saved best 1890 (from 15635, 599=599 instructions), a typed rewrite of the GAX2 init using the structs of sub_0801E984/sub_0801E720; faithful. Left: reload-register rotation from the first pool load; uDivide product (target muls into r2 then adds r0,r2); table-pointer preheader order; list copy adds r4,r0; flags & mask load order. Scaffolding in the best: *(volatile u16 *) flag/field reads, two volatile __typeof__ casts, one do-while(0) on the k loop, `for (i=0; t9=..,t44=.., ..)`, m10 typed u32, longest reused as the product.",
+  "by": "manual-4c9fe474e76845f2",
+  "created_at": 1798107001.193437,
+  "score_before": 11450,
+  "score_after": 1890,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
+ },
+ {
+  "function": "sub_0801EC54",
+  "text": "jc-ko: 1890->1880 (volatile typeof read of mix->n). Releasing: time-limited sweep session; rest is register choice and the table-copy loop bases.",
+  "by": "manual-d23adae0a2634dfa",
+  "created_at": 1798108189.165687,
+  "score_before": 1890,
+  "score_after": 1880,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
+ },
+ {
+  "function": "sub_0801EC54",
+  "text": "jc-la: 1880->145 (saved). Edits: volatile u16 reads for voices/m10/flags>>3; t9=;t44= set inside the m48 loop body; second loop uses t9[i] then t9=t44 and m44=t9[i]; product in i then uDivide(i,1000)*2; list loop reuses song=song->chunk[2], Song *sg=*(j+list->song), sg->chunk[0]->info read inside the k loop. Left: count+=voices operand order; reload regs around the D_083C0844 check (spellings invariant, 20 tried); movs r1 before adds r0,r2 at the uDivide call; loop2 address/pointer in r5/r3 instead of r3/r5 (fence_solver: no plan). ~5000 random variants found nothing below 145.",
+  "by": "manual-77067092551b4ada",
+  "created_at": 1798112667.68016,
+  "score_before": 1880,
+  "score_after": 145,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
  }
 ]
