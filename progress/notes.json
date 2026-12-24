@@ -8325,24 +8325,6 @@
   "score_after": 0
  },
  {
-  "function": "sub_0800578C",
-  "text": "jc-dz: typed source (script-style handler: screenRunUntilBPressed loop if n>3, spriteCreateAt-like call sub_08004550(0x17,x,y), single handle resolve, anim set, copy m15/m23; returns h) 1660 -> saved. Only register rows left: the target never writes r0 after the call (keeps h there through the whole tail, pop {r1}), ours puts h elsewhere and uses r0 for tail temps. A version with NO return statement scores 170 (not submitted: it would not return h). Matched sibling spriteCreateAt is old_agbcc -O1; -O1/-O3/-fforce-mem/agbcc and about 2500 temp-variable reuse combinations did not put h in r0. prove_chain all on the m2c best: nothing; local_weight_ladder 220->200 on the no-return form.",
-  "by": "manual-7837c4aba7154b5a",
-  "created_at": 1798037217.337482,
-  "score_before": 510,
-  "score_after": 510,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
- },
- {
-  "function": "sub_0800578C",
-  "text": "register-only stall on keeping the returned handle in r0; see note",
-  "by": "manual-7837c4aba7154b5a",
-  "created_at": 1798037218.079762,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
- },
- {
   "function": "actorSetFacingFromTarget",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 775 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8452,14 +8434,6 @@
   "score_before": 605,
   "score_after": 100,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4f5f59e01f68a77188e03c37c7b8b822400f8a3729d9c57f961b5074f3498df6"
- },
- {
-  "function": "sub_0800578C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: retried forms/compilers; still r0 stall.",
-  "by": "manual-e67353445f054746",
-  "created_at": 1798039626.203593,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "runSequenceFromStart",
@@ -9919,15 +9893,6 @@
   "score_after": 215
  },
  {
-  "function": "sub_0800578C",
-  "text": "sweep jc-hz: pointer_statement_run_two_fences x2: 220->200 (do/while(0) fences only)",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798086092.919608,
-  "score_before": 510,
-  "score_after": 200,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
- },
- {
   "function": "sub_0801D906",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 225",
   "by": "manual-2536097668d74ba7",
@@ -10542,14 +10507,6 @@
   "created_at": 1798092173.478788,
   "score_before": 1130,
   "score_after": 1130
- },
- {
-  "function": "sub_0800578C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 200, registers only: target keeps the resolved entry in r4 and obj in r6 though no call follows; ours r3/r4. prove_chain all (227 children): nothing.",
-  "by": "manual-f467d7cb189544f6",
-  "created_at": 1798092239.838962,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "sub_08002004",
@@ -12509,5 +12466,158 @@
   "score_before": 965,
   "score_after": 965,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8438e3737cd2c6bd3cfc3d48de9c90be41f97d3cfb37615f8c09d5d7de16cae3"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "jc-dz: typed source (script-style handler: screenRunUntilBPressed loop if n>3, spriteCreateAt-like call sub_08004550(0x17,x,y), single handle resolve, anim set, copy m15/m23; returns h) 1660 -> saved. Only register rows left: the target never writes r0 after the call (keeps h there through the whole tail, pop {r1}), ours puts h elsewhere and uses r0 for tail temps. A version with NO return statement scores 170 (not submitted: it would not return h). Matched sibling spriteCreateAt is old_agbcc -O1; -O1/-O3/-fforce-mem/agbcc and about 2500 temp-variable reuse combinations did not put h in r0. prove_chain all on the m2c best: nothing; local_weight_ladder 220->200 on the no-return form.",
+  "by": "manual-7837c4aba7154b5a",
+  "created_at": 1798037217.337482,
+  "score_before": 510,
+  "score_after": 510,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "register-only stall on keeping the returned handle in r0; see note",
+  "by": "manual-7837c4aba7154b5a",
+  "created_at": 1798037218.079762,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: retried forms/compilers; still r0 stall.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798039626.203593,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "sweep jc-hz: pointer_statement_run_two_fences x2: 220->200 (do/while(0) fences only)",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798086092.919608,
+  "score_before": 510,
+  "score_after": 200,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 200, registers only: target keeps the resolved entry in r4 and obj in r6 though no call follows; ours r3/r4. prove_chain all (227 children): nothing.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798092239.838962,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "jc-ja: 200 -> 140 saved: base via bank address before copying the call result into e, then the two-statement handle resolve with the dead 0x10000 test. Rest: target keeps e in r4 and never uses r0 in the last block (r0 looks occupied by the call result to the end, yet no adds r0 at the end); return h/e variants add rows.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798094737.30441,
+  "score_before": 200,
+  "score_after": 140,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "jc-jh: saved a faithful improvement found by a small local mutation pass (dead (u16)x & 0x10000 test or do-while(0) wrap on the previous best). Not worked further; see the repair-queue request for the pass.",
+  "by": "manual-de528e7272bd417e",
+  "created_at": 1798095905.69584,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jk: saved best 140 (app). The target never writes r0 after bl sub_08004550 and ends pop {r1}; bx r1, so the function is non-void and r0 seems to stay reserved: every temporary in ours sits one register lower (r0 for r1, r1 for r2, r2 for r3), and h/e want r4, o r6, n r5. Tried: add return h (550/530: extra copy of h and a final adds r0); non-void with no return statement and the same resolve 160 (push r6 lost, not an improvement); plain static inline resolver 510-585; 18 spellings of the call result/copy 510-585; bank address before e=h is needed. fence_solver on the 160 source: no plan below 150. prove_chain --families all and the decomp-repair main Thumb rules: no child below 140.",
+  "by": "manual-1b1f5207598e4695",
+  "created_at": 1798097588.372438,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jt: not worked; read the earlier r0 stall notes and released. Untested idea: make h itself the returned pseudo so it stays in r0 and e is a copy in r4.",
+  "by": "manual-d7df33a999a140dd",
+  "created_at": 1798098616.493142,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "140 -> 130: random do{}while(0) ranges plus one never-true (u16)o & 0x10000 test (scaffolding). Register rows remain.",
+  "by": "manual-545fdd3e86cf4a90",
+  "created_at": 1798099591.39335,
+  "score_before": 140,
+  "score_after": 130,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ju: saved best is 130 now. pop {r1} and the target never touching r0 after the call mean r0 holds the returned handle (return h) with e = resolve(h) in r4; adding return h gives an extra mov (h leaves r0 because local-alloc temporaries take it first). ~180 rewrites and prove_chain all did not help.",
+  "by": "manual-bd7011ed5b5244be",
+  "created_at": 1798100603.711245,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "140 -> 110: random do{}while(0) ranges, pointer copy in Resolve, never-true (u16)x & 0x10000 tests (scaffolding). 8 values still in the wrong register, 5 local.",
+  "by": "manual-545fdd3e86cf4a90",
+  "created_at": 1798101551.659741,
+  "score_before": 130,
+  "score_after": 110,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kd: sub_08014580 resolve shape (u32 handle, do-while base load, zero-seeded result) gives 370-380 here, no better than saved 110. Not improved.",
+  "by": "manual-543da66591884933",
+  "created_at": 1798103561.144204,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kf: 110; 2594 more random fences no gain",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798104624.576425,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "jc-ky: no improvement on 110. Target never writes r0 after the sub_08004550 call and pops into r1, so it returns the handle, and the final block never uses r0 (e=r4, o=r6 follow from that). A plain `return h` does not do it: old_agbcc local-alloc gives r0 to the final-block temporaries before global alloc places h (checked -dg/-dl). ~3600 random spellings with/without return and do-while fences: best 220. Needs a source form that keeps hard r0 live through the last block.",
+  "by": "manual-ea3484ba9bb34283",
+  "created_at": 1798108036.092733,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lj: 110 unchanged, nothing submitted. Lead on the r0 stall: old_agbcc is built with OLD_COMPILER, so expand_function_end skips use_return_register(); newer agbcc emits that use. Under toolchain agbcc, plain C (no fences) in a u16* function with no return keeps r0 untouched after the call, like the target. Best agbcc 385: e=(Ent*)call(); if(e) e=(Ent*)(*(u16*)e+gRelocBase); setAnim with {int m=0xF7; s->mC = m & s->mC;}; then the plain stores. Left there: one extra push r7 (e r5/zero r4, target e r4/zero r3) and the base load sits after the branch. Not tried: fence_solver/random fences under agbcc. Compiler not changed.",
+  "by": "manual-5426dbd512f34322",
+  "created_at": 1798111948.564669,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lq: agbcc, plain C: 210, only one order row left (target ldr r1,=gRelocBase BEFORE adds r4,r0). Recipe: inline Resolve(u32 h, u32 *bank){base=*bank; if(h){h=*(u16*)h; h+=base;} return h;}; flag clear reuses param n: {int m=0xF7; n=s->mC; m&=n; s->mC=m;} (gives ldrb r5); no return statement in u16* function. Inline with bank FIRST gives right order but an extra adds r1,r0. prove_chain agbcc no gain. old_agbcc best of these 160, saved 110 stays. Profile not changed.",
+  "by": "manual-ad507d6a02ac4a85",
+  "created_at": 1798112838.25675,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "Saved best 110 is unfaithful: a u16* function with no return statement (target pops r1 and leaves the handle in r0) plus never-true dead tests. Faithful clean source with resolve(h)/setAnim and `return h;` scores 530: GCC puts h in r4 and adds adds r0,r4 (target keeps h in r0 and uses r5 as scratch). 10 spellings of h/e gave 530-1000. Next: find a spelling that keeps h in r0 across the resolve.",
+  "by": "manual-9674025e7b8e4a92",
+  "created_at": 1798114266.429751,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
  }
 ]
