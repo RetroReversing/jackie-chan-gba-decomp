@@ -369,15 +369,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:eda7c03b44c319f00eeaa6fadb093d8c10e654e0744c7a55e87a255613caefbb"
  },
  {
-  "function": "sub_08002778",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3005 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4440 under its own settings (the saved C: 2290); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338705.434915,
-  "score_before": 2290,
-  "score_after": 3005,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
- },
- {
   "function": "actorSetupSprite",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1885 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2380 under its own settings (the saved C: 1535); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4049,15 +4040,6 @@
   "score_before": 2075,
   "score_after": 1495,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b670740006bf4ebc6eaaf44e0a1d185729d0a0dd9f8e68b4508a9b0e915a3569"
- },
- {
-  "function": "sub_08002778",
-  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, ram_address_symbol_inline), score 1510 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383624.5072,
-  "score_before": 2020,
-  "score_after": 1510,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
  },
  {
   "function": "sub_0800D504",
@@ -8168,24 +8150,6 @@
   "score_after": 85
  },
  {
-  "function": "sub_08002778",
-  "text": "Best 340 (submitted). Typed: two handle resolves of D_03000A58 (helper reads D_03000000 and *slot), ->m18 flags |= (bit-field b5 gives const in r1; plain |= gives the two zero movs), guard fences on if(D_03000A98). Stall: handle lands in r2 (copy after bl) where target keeps it in r0 and puts m18 in r2; needs r0 unavailable to local-alloc in the block after the beq. Tried ~1500 helper/call/write spellings, fence depths, weighted address locals, in-place pointer helpers.",
-  "by": "manual-cd3b254a2ed44806",
-  "created_at": 1798031065.226196,
-  "score_before": 1510,
-  "score_after": 340,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
- },
- {
-  "function": "sub_08002778",
-  "text": "Register-allocation stall at 340 after about 1500 spellings; see the note.",
-  "by": "manual-cd3b254a2ed44806",
-  "created_at": 1798031087.481049,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
- },
- {
   "function": "sub_08009AA0",
   "text": "jc-ds: faithful 880; only registers differ (resolved handle and base swapped: r0/r1). -O1 and -O2 alike.",
   "by": "manual-eadd9c1962e04e3c",
@@ -9933,14 +9897,6 @@
   "score_after": 325
  },
  {
-  "function": "sub_08002778",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 340",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798087532.991725,
-  "score_before": 340,
-  "score_after": 340
- },
- {
   "function": "sub_0800099C",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 400",
   "by": "manual-2536097668d74ba7",
@@ -10284,14 +10240,6 @@
   "created_at": 1798091995.334901,
   "score_before": 1585,
   "score_after": 1585
- },
- {
-  "function": "sub_08002778",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 340. Rows: target keeps the handle in r0 (no adds r2,r0) and has a second zero in r7 used for m2 and gHeldObj=0. Tried sibling spawnStaticSprite shape (~2000), zero locals (500), value-forwarding resolves (340-720): no gain.",
-  "by": "manual-f467d7cb189544f6",
-  "created_at": 1798092078.617658,
-  "score_before": 340,
-  "score_after": 340
  },
  {
   "function": "sub_080015C4",
@@ -12867,5 +12815,124 @@
   "score_before": 710,
   "score_after": 20,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
+ },
+ {
+  "function": "sub_08002778",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3005 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4440 under its own settings (the saved C: 2290); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338705.434915,
+  "score_before": 2290,
+  "score_after": 3005,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
+ },
+ {
+  "function": "sub_08002778",
+  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, ram_address_symbol_inline), score 1510 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383624.5072,
+  "score_before": 2020,
+  "score_after": 1510,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
+ },
+ {
+  "function": "sub_08002778",
+  "text": "Best 340 (submitted). Typed: two handle resolves of D_03000A58 (helper reads D_03000000 and *slot), ->m18 flags |= (bit-field b5 gives const in r1; plain |= gives the two zero movs), guard fences on if(D_03000A98). Stall: handle lands in r2 (copy after bl) where target keeps it in r0 and puts m18 in r2; needs r0 unavailable to local-alloc in the block after the beq. Tried ~1500 helper/call/write spellings, fence depths, weighted address locals, in-place pointer helpers.",
+  "by": "manual-cd3b254a2ed44806",
+  "created_at": 1798031065.226196,
+  "score_before": 1510,
+  "score_after": 340,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
+ },
+ {
+  "function": "sub_08002778",
+  "text": "Register-allocation stall at 340 after about 1500 spellings; see the note.",
+  "by": "manual-cd3b254a2ed44806",
+  "created_at": 1798031087.481049,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
+ },
+ {
+  "function": "sub_08002778",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 340",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798087532.991725,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08002778",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 340. Rows: target keeps the handle in r0 (no adds r2,r0) and has a second zero in r7 used for m2 and gHeldObj=0. Tried sibling spawnStaticSprite shape (~2000), zero locals (500), value-forwarding resolves (340-720): no gain.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798092078.617658,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08002778",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jt: 340 stands. prove_chain not rerun (sweeps did). Tried ~2900 grid forms (opened u32 resolve with zero in both arms, inline setters with zero params, z1/z2 locals, do-while ranges) plus fence_solver: nothing below 340. Untried idea: the dead movs r6/live r7 pair may be two zero pseudos of different modes hoisted together.",
+  "by": "manual-d7df33a999a140dd",
+  "created_at": 1798099521.639843,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08002778",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ju: 340 unchanged. Target keeps the spriteCreateAt result in r0 for the first resolve, has two hoisted zeros (r6 unused, r7 for m2 and gHeldObj). ~530 rewrites, prove_chain all (110 children) none.",
+  "by": "manual-bd7011ed5b5244be",
+  "created_at": 1798101195.780635,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08002778",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kf: hint: target has an unused 'movs r6,#0' beside 'movs r7,#0' (m2=0 and gHeldObj=0 use r7), i.e. probably an inline set(o, unused=0, m2=0); attempts gave 500-550, not yet the form. saved 340 untouched",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798105329.436082,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08002778",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kn: 340 stays. Tried ~860 resolve/flag/guard combinations from the learnings (shared base var, dead bit16, address locals), fence_solver (no plan, pseudos r0/r2/r3 handle vs m18), prove_chain all (nothing).",
+  "by": "manual-e4efbd2c2aa34555",
+  "created_at": 1798105837.016194,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08002778",
+  "text": "jc-ll: 340 -> 280 saved. The two hoisted zeros (movs r6,#0; movs r7,#0) come from an inline setter with constant args, one dead after combine: static inline void set(Obj *o, u8 x, u8 b, u8 c) { Sub *s = o->m18; s->mC |= x | b; s->m2 = c; } called set(first, 0x20, 0, 0), plus fence_solver do-while(0) wraps (scaffolding). Only missing instruction: the reload ldr r0,[r0,#0x18] before strb m2; the rest is registers. Writing o->m18->m2 = c restores it with every instruction present, but then local-alloc gives the 0x20 mask r0 and first moves to r2 (~1000); never-true bit16 tests in set()/resolve get 395, fence_solver no plan. ~3000 variants of resolve form, param types and setter shape tried. Open: a form that reloads o->m18 while r0 stays unavailable to the mask.",
+  "by": "manual-d41f87194a2e46b5",
+  "created_at": 1798112381.463803,
+  "score_before": 280,
+  "score_after": 280
+ },
+ {
+  "function": "sub_08002778",
+  "text": "Cannot get closer in my time limit: 280 saved and recompiled, see the jc-ll note (one missing reload, rest registers); no untried idea left.",
+  "by": "manual-d41f87194a2e46b5",
+  "created_at": 1798112390.265903,
+  "score_before": 280,
+  "score_after": 280,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
+ },
+ {
+  "function": "sub_08002778",
+  "text": "Joint per-site handle-resolve spelling search: see attempt; no other lever tried.",
+  "by": "manual-0863b178c707446f",
+  "created_at": 1798112611.297976,
+  "score_before": 280,
+  "score_after": 280,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
+ },
+ {
+  "function": "sub_08002778",
+  "text": "jc-mx: 280 -> 265 (64-bit pass-through on the reloc base in first resolve: 'long long t = *a; u32 base = (u32)t;', plus no do-while around the spriteCreateAt store; scaffolding, same program). Handle pass-through itself did not help (~1000 forms). Writing set() as o->m18->mC |= ..; o->m18->m2 = c gives every instruction but adds 'adds r2,r0,#0' (335+).",
+  "by": "manual-61a6c7aea0224125",
+  "created_at": 1798115961.551377,
+  "score_before": 280,
+  "score_after": 265,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
  }
 ]
