@@ -7906,14 +7906,6 @@
   "score_after": 7545
  },
  {
-  "function": "sub_0800C820",
-  "text": "Profile probe: this saved C scores 6660 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 7440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797990448.4915369,
-  "score_before": 7440,
-  "score_after": 6660
- },
- {
   "function": "sub_08012F88",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 34480); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8367,15 +8359,6 @@
   "score_after": 10
  },
  {
-  "function": "sub_0800C820",
-  "text": "jc-ce: typed rewrite saved at 205 (inline resolve_entry with dead bit16 tests, set_anim, copy b=o for the sub_0800522C call). Left: target has adds r3,r4,#0 after the set_anim strb and calls sub_0800522C with r3; the first guard is a long branch (bne; b). b=o right after set_anim gives the r3 copy but a short beq (550); do{b=o;}while(0) inside the guarded block gives the long branch but the copy lands in r2 (205).",
-  "by": "manual-3e5b29d79e574a28",
-  "created_at": 1798020942.425269,
-  "score_before": 9330,
-  "score_after": 205,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2d6eacf14b75f9a066032f4e569462380a5a797cc76723654e700c715adeca65"
- },
- {
   "function": "swapActorBank",
   "text": "Compiler detection: sub_0801F318's saved C scores 40 under agbcc -mthumb-interwork -O2, 280 under its own settings. Evidence: 2 of 12 matched neighbours were judged with it. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
@@ -8434,14 +8417,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:65b686f72e9f07efb8519cc9f44f610d3b89eaaf6f00437c89e409cf2d005cb2"
- },
- {
-  "function": "sub_0800C820",
-  "text": "jc-cq: `b = o;` placed right after set_anim (no do-while) with the call using b gives every instruction but the first guard: it stays a short beq where the target has bne; b (score 550). old_agbcc only goes long with about 2 more bytes of estimated length in the tail; do{b=o;} inside the guarded block adds them but puts the copy in r2 (205, the saved best). Tried with no effect: inline resolve/set_anim/bit-test/start helpers, extra dead bit16 tests, volatile on single globals, constant-address globals, later-arm spellings of v, prove_chain all families.",
-  "by": "manual-f1a926d63568419f",
-  "created_at": 1798023437.397943,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "sub_080004DC",
@@ -9316,14 +9291,6 @@
   "score_after": 1710
  },
  {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-gn read the saved best and the notes of jc-cq and jc-ce, which tried the remaining branch-length and copy-register rows at length; no new attempt made, moving to an untried function.",
-  "by": "manual-1c1ba2a355b14b95",
-  "created_at": 1798066737.187864,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "actorApplyScriptCursor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Has the shape this session was told to skip (beq to a lone b); nothing tried.",
   "by": "manual-9eecf4255a564244",
@@ -9389,14 +9356,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6feeb0fede0d3517f7a332407b0e8b46f228cd82a4e61efbf7770b7b54605043"
- },
- {
-  "function": "sub_0800C820",
-  "text": "Best 205 (saved). Only difference: target copies o into r3 right after set_anim (outer b = o;) and keeps bne+b over the script-count block. With a plain outer b = o; (inner copy removed) registers all match (550) but the branch shortens to beq: agbcc length estimate is ~2 bytes short. do{}while(0) around the outer copy swaps a/&scriptCursor into r7/r6 (970). Tried ~150 copy, inline-helper, o/a alias, type and length variants without closing it.",
-  "by": "manual-bc1095cd268c4784",
-  "created_at": 1798069826.754608,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "runTitleSelect",
@@ -9600,14 +9559,6 @@
   "score_after": 190
  },
  {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (205) differs only by `adds r3,r4,#0` (copy of o for the sub_0800522C call, made before `ldr r1,[r7]`; ours copies after the branches). Writing `b = o;` right after set_anim (before o->m20 = scriptCursor->m28), call takes b, gives EVERY row except the first `bne;b` long branch (550): old_agbcc's length estimate is then exactly at the 254 limit (checked with -dp), one 2-byte estimate short. Tried (all normalise or add real code): inline tick/resolve helpers, casts, types, do-while wraps, return/goto forms, extern vs literal 0x08022686, prove_chain --families all from both.",
-  "by": "manual-cb351f7cc67c4cac",
-  "created_at": 1798075844.765492,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "actorUpdateWalk",
   "text": "Saved 140: open-coded set_anim with shared v/s for the two a->m18 sites (child calls stay inline). Only register choices remain (ldrh of m84 handle, const 1 in r2, y in r3 vs r1). Dead ends: resolve rewrites, do-while, volatile read, shared vars elsewhere; prove_chain all found nothing on 155.",
   "by": "manual-6d9f7b8213f94292",
@@ -9749,14 +9700,6 @@
   "created_at": 1798077145.384991,
   "score_before": 470,
   "score_after": 470
- },
- {
-  "function": "sub_0800C820",
-  "text": "jc-hj: saved 205 keeps the b=o copy in the wrong place (r2, later). Target has adds r3,r4 right after set_anim and before loading scriptCursor->m28; only the sub_0800522C call uses r3. Tried: plain b=o (cse folds it, 550); do{b=o;}while(0) right after set_anim puts the copy and r3 exactly right but swaps r6(a)/r7(&scriptCursor) and drops adds r1,r7 (970; &scriptCursor gets 4 refs); inline helper with a dead (u16)x&0x10000 test returning o (405: extra adds r0,r4); helper (o,a) passing a as call arg (only adds r3,r6 wrong). prove_chain all families on 205: no child.",
-  "by": "manual-748571d90d55483c",
-  "created_at": 1798077361.709351,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "actorStepTowardTarget",
@@ -9921,14 +9864,6 @@
   "created_at": 1798079218.034548,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ho: read notes and asm, no new compile; released untouched.",
-  "by": "manual-78190d85821b4f25",
-  "created_at": 1798079485.566492,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "actorStepTowardTarget",
@@ -10112,14 +10047,6 @@
   "created_at": 1798081734.802219,
   "score_before": 6258,
   "score_after": 6258
- },
- {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; earlier notes exhaustive.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798081756.256068,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "loadRomEntryToBg",
@@ -10748,14 +10675,6 @@
   "score_before": 1335,
   "score_after": 1335,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
- },
- {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 205",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798085921.730542,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "sub_0801DFFA",
@@ -12343,14 +12262,6 @@
   "score_after": 205
  },
  {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 205 = target copies the object (adds r3,r4) right after set_anim, ours after the beq; moving 'b = o' up loses a branch (550+). ~60 variants stay at 205.",
-  "by": "manual-1529515b71fc4429",
-  "created_at": 1798095632.580887,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "sub_0801D84A",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1105 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
@@ -12830,14 +12741,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
  },
  {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jk: saved best 205 (app): only the `b = o` copy is misplaced. Target copies it (adds r3, r4) just after strb [r1,#0xC] and before ldr r1,[scriptCursor]; the store to o->m20 and o->m84 still use r4, the call sub_0800522C(b,0,0) uses r3. `do { b = o; } while (0); o->m20 = scriptCursor->m28;` puts the copy right but swaps r6/r7 and loses an `adds r1, r7` (970; also with an empty do-while beside a plain copy). A plain copy there is propagated away (550, all registers right, one insn short so beq instead of bne+b). A setter `setCb(o, cb){o->m20=cb; return o;}` keeps the copy but after the store (610, registers right, order only). fence_solver: no plan. prove_chain and main Thumb rules: nothing under 205.",
-  "by": "manual-1b1f5207598e4695",
-  "created_at": 1798097594.539754,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "sub_08003ADC",
   "text": "jc-jd sweep: single_use_inline child (1575 to 1420) rewrites next = cur + 1 as next = D_03000B38 + 1, an extra volatile read the target does not make; NOT submitted. Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
@@ -12904,14 +12807,6 @@
   "created_at": 1798098076.335664,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-js: read notes and saved best only, no compile; the dead-bit16 double test is already in the saved source, so nothing new to try.",
-  "by": "manual-e4498e822fc44b33",
-  "created_at": 1798098193.576801,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "sub_0800D9E8",
@@ -13637,15 +13532,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0800C820",
-  "text": "jc-kf: 205 -> 60 (saved) by random dead-test/do-while fences. Only 'adds r3,r4' (b=o copy) order left. Moving 'b = o;' before 'o->m20 = scriptCursor->m28;' puts it right, but then the scriptCountEnabled beq is not long (target has bne;b): needs one more insn in branch-length estimate that emits nothing (best 210-220 with that)",
-  "by": "manual-606f896bbece4e0c",
-  "created_at": 1798104047.861613,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d6eacf14b75f9a066032f4e569462380a5a797cc76723654e700c715adeca65"
- },
- {
   "function": "hudBuildPanelSprites",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new best (2035). But the saved C is wrong about one thing: the target computes tier+2 as u8 ((x<<24)+0x2000000>>24), so declare 'u8 tier' (not s32). That alone shows 3005 only because of literal-pool shifts; with macros RP/RU/RP/RU on the four resolve sites only 30 rows differ (2890): left is caller-save placement of bank (r3 reloaded at loop-1 end in the target) and base register r6 vs r0. Work from that structure.",
   "by": "manual-95c26203769a47f1",
@@ -14264,22 +14150,6 @@
   "created_at": 1798109587.163668,
   "score_before": 110,
   "score_after": 110
- },
- {
-  "function": "sub_0800C820",
-  "text": "Saved 60 has 2 order rows: target copies `b = o` before `o->m20 = scriptCursor->m28`. Writing `b = o;` there (+fence_solver wrappers) gets every register and row right except the far branch after `if (scriptCountEnabled != 0` (beq instead of bne;b): the old_agbcc length estimate is 2 bytes short (550). 104 one-statement insertions, resolve_entry load spellings and compare spellings did not add it. Recent rules (to 2026-12-24 10:00) emit nothing better.",
-  "by": "manual-55fc35d3abb84458",
-  "created_at": 1798109647.102673,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 2 order rows left; see note on the far-branch estimate.",
-  "by": "manual-55fc35d3abb84458",
-  "created_at": 1798109647.423404,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "runOptionMenu",
@@ -15808,14 +15678,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8ea2d5a7b0bafc438f2daa418d2318c4af453134a513bb0a8a8896661118ec1f"
  },
  {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (60): the only differences are where `b = o` lands: target copies before the o->m20 = scriptCursor->m28 load. Hoisting b = o in source gives 560+.",
-  "by": "manual-3db73a2bb1e9453c",
-  "created_at": 1798115071.346326,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "sub_0801EBF8",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: checked: target has the inline-asm DMA delay (.inst 0x1C1B + 3 nops); no asm allowed, not worked.",
   "by": "manual-736e5278e1dc46bd",
@@ -16407,15 +16269,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ddeafc4ea89a7b8618301fd499997291065bbfadc4cdebdd3f506806c909beec"
  },
  {
-  "function": "sub_0800C820",
-  "text": "Still 60; not worked on in this session. The diff is one copy, `adds r3, r4, #0`, placed on the other side of a branch.",
-  "by": "manual-69de3fd550234a40",
-  "created_at": 1798125947.08528,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d6eacf14b75f9a066032f4e569462380a5a797cc76723654e700c715adeca65"
- },
- {
   "function": "flagSavedObjRefs",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 110. The target's bank base (r1 first, then r4, r2 last) and the mask's operand (r3) follow reload's round robin (r3, r4, r3, r4), ours give r1 and r4. Random search over scopes and dead bit tests on the 110 source: no gain in 467 compiles. One function-level base local written open: 1585. Integer handles in the inline resolve with a dead bit-16 test: 9900.",
   "by": "manual-a7d0b36c5d874df0",
@@ -16433,14 +16286,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
  },
  {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] op-9: still 60. Why the far branch: thumb.md/final.c count 2 bytes for align_4 and 2 for consttable_end in each pool, so bne;b appears when the ESTIMATED distance passes 254; with b = o placed right it is exactly 254, 2 bytes short. An inline-asm resolve with a 1: label counts 5 lines (10 bytes) for 8, which is the missing 2: the target's estimate fits an asm resolve. In plain C only extendqisi2 (6 for 4), extendhisi2 with a register index (4 for 2) over-count, and the target has neither, so I see no plain C way to the last 60.",
-  "by": "manual-98a6902f0a8d42c9",
-  "created_at": 1798126387.750961,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "sub_08011268",
   "text": "op-9: 450 -> 205 (saved), every row left is a register. Structure solved: (1) raw = *slot; h = raw; and a never-true if ((u16)(u32)h & 0x10000) h = 0; right after o = (Actor *)h stops copy propagation, so the first partner access uses h (r3) and the second o (sb); (2) the second setAnim written open with its own Anim *a and a literal 3 (loads the 3 after the compare). Then do-while(0) depths by random search. Two register sets were reached separately: h r3/self r4/me r5/slot ip/o sb/anim r0/orr r1 right with p in r6 (510: only p r6 -> sl, the dead zero sl -> r7, the mB/m9 zero r2 -> r6, second a r1 -> r2 left), and the 205. Plan not reached: the dead QI zero must outrank the m9/mB zero and take r2 first (reload evicts it to r7), the m9/mB zero r6, and p last so it lands in sl; fences on m9/mB raise only the second, self->anim->m10 |= 8 only the first (and the 8), slot = / raw = the slot, self->x tests p and me.",
   "by": "manual-98a6902f0a8d42c9",
@@ -16448,14 +16293,6 @@
   "score_before": 450,
   "score_after": 205,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
- },
- {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] op-10: still 60, no new C judged. Read thumb.md for a pattern that counts 2 bytes more than it writes: only a DImode load (6 for 4), adddi3/subdi3 (8 for 4), extendhisi2/extendqisi2 and an empty asm do; the target's span has none of the instructions they write. Redundant compares are not dropped in final either (cc_status is never set). So bne;b fits an asm resolve only. Do not retry with C spellings.",
-  "by": "manual-5b46157021484556",
-  "created_at": 1798128460.452118,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "sub_08000710",
@@ -16620,14 +16457,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bca18b8cfbfd1917a1bd1ef2cda9913b484cc6a3af0e1b7cc8e514ebffbf7d3e"
  },
  {
-  "function": "sub_0800C820",
-  "text": "[Released without compiling it once; notes not checked by a compile.] op-10: still 60. Also tried since the last note: the dead noreturn call that solves beq-onto-lone-b (8 placements, none below the saved score) and a label address taken in a never-true arm to keep a label between the bne and the b (3 positions; jump2 still inverts the pair). Read shorten_branches in final.c and every pattern length in thumb.md: a dead arm leaves only USE insns, which count 0; blockage counts 0; the only peephole that writes less than it counts makes add rN, sp, #n, which the target does not have. A label kept through a static initialiser would add a data word, so not tried. Leave it unless a new counted-but-unwritten insn turns up.",
-  "by": "manual-5b46157021484556",
-  "created_at": 1798128763.461017,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "sub_0801D912",
   "text": "Claimed by mistake (a wrong argument name made claim_function hand out the next function); only the saved candidate was compiled, nothing was tried. The code takes its inputs in r0, r3, r4 and r5 and returns with mov pc, lr, so it looks like hand-written assembly or a fragment of a larger ARM/Thumb routine: check that before spending attempts on C.",
   "by": "manual-4f66d1f21a644f96",
@@ -16671,5 +16500,176 @@
   "score_before": 1545,
   "score_after": 1545,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f02c6c6881f52f1cd9dcc4ce5690b961677192a01fc54d61224c1e2aed5f87f1"
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "Profile probe: this saved C scores 6660 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 7440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797990448.4915369,
+  "score_before": 7440,
+  "score_after": 6660
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "jc-ce: typed rewrite saved at 205 (inline resolve_entry with dead bit16 tests, set_anim, copy b=o for the sub_0800522C call). Left: target has adds r3,r4,#0 after the set_anim strb and calls sub_0800522C with r3; the first guard is a long branch (bne; b). b=o right after set_anim gives the r3 copy but a short beq (550); do{b=o;}while(0) inside the guarded block gives the long branch but the copy lands in r2 (205).",
+  "by": "manual-3e5b29d79e574a28",
+  "created_at": 1798020942.425269,
+  "score_before": 9330,
+  "score_after": 205,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2d6eacf14b75f9a066032f4e569462380a5a797cc76723654e700c715adeca65"
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "jc-cq: `b = o;` placed right after set_anim (no do-while) with the call using b gives every instruction but the first guard: it stays a short beq where the target has bne; b (score 550). old_agbcc only goes long with about 2 more bytes of estimated length in the tail; do{b=o;} inside the guarded block adds them but puts the copy in r2 (205, the saved best). Tried with no effect: inline resolve/set_anim/bit-test/start helpers, extra dead bit16 tests, volatile on single globals, constant-address globals, later-arm spellings of v, prove_chain all families.",
+  "by": "manual-f1a926d63568419f",
+  "created_at": 1798023437.397943,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-gn read the saved best and the notes of jc-cq and jc-ce, which tried the remaining branch-length and copy-register rows at length; no new attempt made, moving to an untried function.",
+  "by": "manual-1c1ba2a355b14b95",
+  "created_at": 1798066737.187864,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "Best 205 (saved). Only difference: target copies o into r3 right after set_anim (outer b = o;) and keeps bne+b over the script-count block. With a plain outer b = o; (inner copy removed) registers all match (550) but the branch shortens to beq: agbcc length estimate is ~2 bytes short. do{}while(0) around the outer copy swaps a/&scriptCursor into r7/r6 (970). Tried ~150 copy, inline-helper, o/a alias, type and length variants without closing it.",
+  "by": "manual-bc1095cd268c4784",
+  "created_at": 1798069826.754608,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (205) differs only by `adds r3,r4,#0` (copy of o for the sub_0800522C call, made before `ldr r1,[r7]`; ours copies after the branches). Writing `b = o;` right after set_anim (before o->m20 = scriptCursor->m28), call takes b, gives EVERY row except the first `bne;b` long branch (550): old_agbcc's length estimate is then exactly at the 254 limit (checked with -dp), one 2-byte estimate short. Tried (all normalise or add real code): inline tick/resolve helpers, casts, types, do-while wraps, return/goto forms, extern vs literal 0x08022686, prove_chain --families all from both.",
+  "by": "manual-cb351f7cc67c4cac",
+  "created_at": 1798075844.765492,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "jc-hj: saved 205 keeps the b=o copy in the wrong place (r2, later). Target has adds r3,r4 right after set_anim and before loading scriptCursor->m28; only the sub_0800522C call uses r3. Tried: plain b=o (cse folds it, 550); do{b=o;}while(0) right after set_anim puts the copy and r3 exactly right but swaps r6(a)/r7(&scriptCursor) and drops adds r1,r7 (970; &scriptCursor gets 4 refs); inline helper with a dead (u16)x&0x10000 test returning o (405: extra adds r0,r4); helper (o,a) passing a as call arg (only adds r3,r6 wrong). prove_chain all families on 205: no child.",
+  "by": "manual-748571d90d55483c",
+  "created_at": 1798077361.709351,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ho: read notes and asm, no new compile; released untouched.",
+  "by": "manual-78190d85821b4f25",
+  "created_at": 1798079485.566492,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; earlier notes exhaustive.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798081756.256068,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 205",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798085921.730542,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 205 = target copies the object (adds r3,r4) right after set_anim, ours after the beq; moving 'b = o' up loses a branch (550+). ~60 variants stay at 205.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798095632.580887,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jk: saved best 205 (app): only the `b = o` copy is misplaced. Target copies it (adds r3, r4) just after strb [r1,#0xC] and before ldr r1,[scriptCursor]; the store to o->m20 and o->m84 still use r4, the call sub_0800522C(b,0,0) uses r3. `do { b = o; } while (0); o->m20 = scriptCursor->m28;` puts the copy right but swaps r6/r7 and loses an `adds r1, r7` (970; also with an empty do-while beside a plain copy). A plain copy there is propagated away (550, all registers right, one insn short so beq instead of bne+b). A setter `setCb(o, cb){o->m20=cb; return o;}` keeps the copy but after the store (610, registers right, order only). fence_solver: no plan. prove_chain and main Thumb rules: nothing under 205.",
+  "by": "manual-1b1f5207598e4695",
+  "created_at": 1798097594.539754,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-js: read notes and saved best only, no compile; the dead-bit16 double test is already in the saved source, so nothing new to try.",
+  "by": "manual-e4498e822fc44b33",
+  "created_at": 1798098193.576801,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "jc-kf: 205 -> 60 (saved) by random dead-test/do-while fences. Only 'adds r3,r4' (b=o copy) order left. Moving 'b = o;' before 'o->m20 = scriptCursor->m28;' puts it right, but then the scriptCountEnabled beq is not long (target has bne;b): needs one more insn in branch-length estimate that emits nothing (best 210-220 with that)",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798104047.861613,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d6eacf14b75f9a066032f4e569462380a5a797cc76723654e700c715adeca65"
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "Saved 60 has 2 order rows: target copies `b = o` before `o->m20 = scriptCursor->m28`. Writing `b = o;` there (+fence_solver wrappers) gets every register and row right except the far branch after `if (scriptCountEnabled != 0` (beq instead of bne;b): the old_agbcc length estimate is 2 bytes short (550). 104 one-statement insertions, resolve_entry load spellings and compare spellings did not add it. Recent rules (to 2026-12-24 10:00) emit nothing better.",
+  "by": "manual-55fc35d3abb84458",
+  "created_at": 1798109647.102673,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 2 order rows left; see note on the far-branch estimate.",
+  "by": "manual-55fc35d3abb84458",
+  "created_at": 1798109647.423404,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (60): the only differences are where `b = o` lands: target copies before the o->m20 = scriptCursor->m28 load. Hoisting b = o in source gives 560+.",
+  "by": "manual-3db73a2bb1e9453c",
+  "created_at": 1798115071.346326,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "Still 60; not worked on in this session. The diff is one copy, `adds r3, r4, #0`, placed on the other side of a branch.",
+  "by": "manual-69de3fd550234a40",
+  "created_at": 1798125947.08528,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d6eacf14b75f9a066032f4e569462380a5a797cc76723654e700c715adeca65"
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-9: still 60. Why the far branch: thumb.md/final.c count 2 bytes for align_4 and 2 for consttable_end in each pool, so bne;b appears when the ESTIMATED distance passes 254; with b = o placed right it is exactly 254, 2 bytes short. An inline-asm resolve with a 1: label counts 5 lines (10 bytes) for 8, which is the missing 2: the target's estimate fits an asm resolve. In plain C only extendqisi2 (6 for 4), extendhisi2 with a register index (4 for 2) over-count, and the target has neither, so I see no plain C way to the last 60.",
+  "by": "manual-98a6902f0a8d42c9",
+  "created_at": 1798126387.750961,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-10: still 60, no new C judged. Read thumb.md for a pattern that counts 2 bytes more than it writes: only a DImode load (6 for 4), adddi3/subdi3 (8 for 4), extendhisi2/extendqisi2 and an empty asm do; the target's span has none of the instructions they write. Redundant compares are not dropped in final either (cc_status is never set). So bne;b fits an asm resolve only. Do not retry with C spellings.",
+  "by": "manual-5b46157021484556",
+  "created_at": 1798128460.452118,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "sub_0800C820",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-10: still 60. Also tried since the last note: the dead noreturn call that solves beq-onto-lone-b (8 placements, none below the saved score) and a label address taken in a never-true arm to keep a label between the bne and the b (3 positions; jump2 still inverts the pair). Read shorten_branches in final.c and every pattern length in thumb.md: a dead arm leaves only USE insns, which count 0; blockage counts 0; the only peephole that writes less than it counts makes add rN, sp, #n, which the target does not have. A label kept through a static initialiser would add a data word, so not tried. Leave it unless a new counted-but-unwritten insn turns up.",
+  "by": "manual-5b46157021484556",
+  "created_at": 1798128763.461017,
+  "score_before": 60,
+  "score_after": 60
  }
 ]
