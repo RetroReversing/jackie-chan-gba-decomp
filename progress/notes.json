@@ -5347,15 +5347,6 @@
   "score_after": 125
  },
  {
-  "function": "sub_0800F904",
-  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
-  "by": "manual-76f690a4f2104472",
-  "created_at": 1797190985.085093,
-  "score_before": 6540,
-  "score_after": 5745,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3a3a7300c1acf51e4d5e654fa5142f51cd800dd6ea9d084d45e58e99c3650861"
- },
- {
   "function": "sub_0801134C",
   "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
   "by": "manual-76f690a4f2104472",
@@ -8903,5 +8894,14 @@
   "score_before": 7050,
   "score_after": 3770,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ba81f4b94d034669b89ee6a64417e8b0b2a532cba9c936ffa99be1d7c94e1d4"
+ },
+ {
+  "function": "sub_0800F904",
+  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
+  "by": "manual-76f690a4f2104472",
+  "created_at": 1797190985.085093,
+  "score_before": 6540,
+  "score_after": 5745,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3a3a7300c1acf51e4d5e654fa5142f51cd800dd6ea9d084d45e58e99c3650861"
  }
 ]
