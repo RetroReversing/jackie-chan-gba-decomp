@@ -8392,15 +8392,6 @@
   "score_after": 85
  },
  {
-  "function": "sub_0801B8B4",
-  "text": "Boundary problem, not a source problem: the extent stops at 0x0801BA16, before pop/bx and the literal pool (should end at 0x0801BA28). Saved best (900) is complete C; its only rows are that epilogue. Do not grind; fix the boundary (GBA propose_change boundary actions are MIPS only).",
-  "by": "manual-180cae8d0b944ae4",
-  "created_at": 1798022274.309612,
-  "score_before": 900,
-  "score_after": 900,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
- },
- {
   "function": "sub_0800C218",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: the only remaining row (score 10) is the resolved-handle double test (cmp r1,#0 before and after the base load) that another matcher holds, so released untouched. agbcc on the saved best scores 2005, so the function is old_agbcc.",
   "by": "manual-4cc25693b8b64394",
@@ -8416,15 +8407,6 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:65b686f72e9f07efb8519cc9f44f610d3b89eaaf6f00437c89e409cf2d005cb2"
- },
- {
-  "function": "sub_0801B8B4",
-  "text": "Boundary: the extent stops at 0x0801BA16 before pop/bx and the pool; saved best 900 is complete C. Fix the boundary first.",
-  "by": "manual-180cae8d0b944ae4",
-  "created_at": 1798023127.717521,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
  },
  {
   "function": "trackProcessRow",
@@ -11612,14 +11594,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c646c3e72e96f1f26363f4764612d89429c6280749757566a7a6978be52777d6"
  },
  {
-  "function": "sub_0801B8B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] BOUNDARY, not C: the extent is 18 bytes short (354, ends 0x0801BA16). The epilogue pop{r4,r5,r6}; pop{r0}; bx r0 and pool words 030031F0, 030031F4, 030031A0 at 0x0801BA16..0x0801BA28 belong to it (next function resetSceneState at 0x0801BA28). The saved best (900, old_agbcc -O2 interwork) differs ONLY by those 9 rows as extras: extend the end to 0x0801BA28 and judge it unchanged.",
-  "by": "manual-a876d80b295345be",
-  "created_at": 1798092669.491024,
-  "score_before": 900,
-  "score_after": 900
- },
- {
   "function": "sub_080098B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-io: not worked (notes show it is exhausted); saved 15 unchanged.",
   "by": "manual-93aa8a950bb94233",
@@ -12092,15 +12066,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:681bad06911454387e2bb00f7ed1d00bbbbd954aab7630844e5d7f9e2b0773bd"
- },
- {
-  "function": "sub_0801B8B4",
-  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 900 Family sweep only: no hand matching planned, moving on.",
-  "by": "manual-d8a59c1e2da94823",
-  "created_at": 1798094806.187573,
-  "score_before": 900,
-  "score_after": 900,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
  },
  {
   "function": "sub_0801BE3C",
@@ -13343,14 +13308,6 @@
   "score_before": 975,
   "score_after": 975,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6226967cf7485eaeea899940f9f20a64e0fbce5b9ac0cdf33005b24e4ebfad10"
- },
- {
-  "function": "sub_0801B8B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem, not a C problem: the extent is 177 insns and ends at 0x0801BA16 (before the epilogue). The function really runs to 0x0801BA28 (pop {r4,r5,r6}; pop {r0}; bx r0; literal pool 0x30031F0/F4/31A0). The saved best (900, switch on state 0..4 with fallthroughs and inline Clamp) differs only by those 9 trailing halfwords (--rows all: all else equal), so it should be exact once the end is 0x0801BA28. Do not grind the C; a boundary fix by the user is needed.",
-  "by": "manual-b0ac2115b0cb41d0",
-  "created_at": 1798101574.97519,
-  "score_before": 900,
-  "score_after": 900
  },
  {
   "function": "timedChoiceScreen",
@@ -16671,5 +16628,48 @@
   "score_before": 1545,
   "score_after": 1545,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f02c6c6881f52f1cd9dcc4ce5690b961677192a01fc54d61224c1e2aed5f87f1"
+ },
+ {
+  "function": "sub_0801B8B4",
+  "text": "Boundary problem, not a source problem: the extent stops at 0x0801BA16, before pop/bx and the literal pool (should end at 0x0801BA28). Saved best (900) is complete C; its only rows are that epilogue. Do not grind; fix the boundary (GBA propose_change boundary actions are MIPS only).",
+  "by": "manual-180cae8d0b944ae4",
+  "created_at": 1798022274.309612,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
+ },
+ {
+  "function": "sub_0801B8B4",
+  "text": "Boundary: the extent stops at 0x0801BA16 before pop/bx and the pool; saved best 900 is complete C. Fix the boundary first.",
+  "by": "manual-180cae8d0b944ae4",
+  "created_at": 1798023127.717521,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
+ },
+ {
+  "function": "sub_0801B8B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] BOUNDARY, not C: the extent is 18 bytes short (354, ends 0x0801BA16). The epilogue pop{r4,r5,r6}; pop{r0}; bx r0 and pool words 030031F0, 030031F4, 030031A0 at 0x0801BA16..0x0801BA28 belong to it (next function resetSceneState at 0x0801BA28). The saved best (900, old_agbcc -O2 interwork) differs ONLY by those 9 rows as extras: extend the end to 0x0801BA28 and judge it unchanged.",
+  "by": "manual-a876d80b295345be",
+  "created_at": 1798092669.491024,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
+  "function": "sub_0801B8B4",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 900 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798094806.187573,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
+ },
+ {
+  "function": "sub_0801B8B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem, not a C problem: the extent is 177 insns and ends at 0x0801BA16 (before the epilogue). The function really runs to 0x0801BA28 (pop {r4,r5,r6}; pop {r0}; bx r0; literal pool 0x30031F0/F4/31A0). The saved best (900, switch on state 0..4 with fallthroughs and inline Clamp) differs only by those 9 trailing halfwords (--rows all: all else equal), so it should be exact once the end is 0x0801BA28. Do not grind the C; a boundary fix by the user is needed.",
+  "by": "manual-b0ac2115b0cb41d0",
+  "created_at": 1798101574.97519,
+  "score_before": 900,
+  "score_after": 900
  }
 ]
