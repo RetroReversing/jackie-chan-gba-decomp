@@ -621,15 +621,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:482a5e3003e985c5f6463d929c4e3c330ea94a30c90687d96087dcd57368a167"
  },
  {
-  "function": "objSyncSprite",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6025 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 6825 under its own settings (the saved C: 6585); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338739.428344,
-  "score_before": 6585,
-  "score_after": 6025,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0927cb0f769800d05b3dadd40ae5517f01c90724279c0dd9431e1f1138121a5f"
- },
- {
   "function": "sub_0800E80C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4142 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 6162 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4963,15 +4954,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3231244322a7b25e1fc79cbfc3f01a2460b104d01e5f0d9a884b89a1438e316d"
  },
  {
-  "function": "objSyncSprite",
-  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:1395 from 1545; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495290.8062341,
-  "score_before": 2825,
-  "score_after": 1395,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0927cb0f769800d05b3dadd40ae5517f01c90724279c0dd9431e1f1138121a5f"
- },
- {
   "function": "sub_0801C442",
   "text": "Library sweep (decomp-repair main): constant_store_local:1405,statement_slide:1400 from 1510; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -8903,5 +8885,23 @@
   "created_at": 1797994906.551489,
   "score_before": 3920,
   "score_after": 3490
+ },
+ {
+  "function": "objSyncSprite",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6025 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 6825 under its own settings (the saved C: 6585); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338739.428344,
+  "score_before": 6585,
+  "score_after": 6025,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0927cb0f769800d05b3dadd40ae5517f01c90724279c0dd9431e1f1138121a5f"
+ },
+ {
+  "function": "objSyncSprite",
+  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:1395 from 1545; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495290.8062341,
+  "score_before": 2825,
+  "score_after": 1395,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0927cb0f769800d05b3dadd40ae5517f01c90724279c0dd9431e1f1138121a5f"
  }
 ]
