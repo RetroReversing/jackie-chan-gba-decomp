@@ -482,2089 +482,3497 @@
   "accepted": [],
   "skipped": [
     {
-      "function": "sub_080009F4",
+      "function": "func_08002028",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_0801522C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_08016EC0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_0801B76C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "sub_08000800",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "updateTrackedObjPos",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "cameraUpdateClamped",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080009B0",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "getCurSprite",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setCurrentEntryValue",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorCacheSpriteSlot",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteSelectSlot",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "getRelocatedEntry",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "getCameraPos",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setSpriteOffset",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteReadOffset",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "clampPosToBounds",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "getRelocEntryValue",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteBeyondLimit",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08000CE8",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08000E44",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "slotBufInit",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "bitReverseByte",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08001088",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "noopHandler",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "romEntryWidth",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "romEntryPixelWidth",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setBgControl",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080013B8",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "advanceByTableStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sceneSelectTable",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08001B50",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08001CD0",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "saveSlotWriteIfEnabled",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "saveSlotCheckIfEnabled",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "stageTeardown",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sceneRestartCurrent",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "resetSaveSnapshot",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "curActorCopyStageVars",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08002004",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "easeCurrentTowardTarget",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setupEaseSprite",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080026BC",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spawnStaticSprite",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSetAnimTier",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "blendSlotStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "blendQueueUpdate",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "releaseStageObjRefs",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setEaseTarget",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSetAnimState",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "curObjSetSpriteBit10",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setPendingValue",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setEntryStepLevel",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setScaledVolume",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "markRelocatedEntryFlags",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "isRelocObjFlag10Clear",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setCmdByte",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorClearHeld",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStartCountdown",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "recordSetCoordAndValue",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorRepeatCountdownCb",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "easeSpriteFrame",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorBeginSpriteSetup",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "countdownTick",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08003394",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSetupPoolRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorAllocStateRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocPoolRecord47",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocPoolRecord2F",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08003524",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "frameSystemsTick",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "serviceSeqAndSetFlag",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setSharedWord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080035D4",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "gameMainLoop",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "initTableAndTimerChannel",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setRandSeed",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "getRandSeed",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "randNext",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "randModulo",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "updateEntryFlags",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objClearUnkeptFlags",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "maybeRunSceneReset",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocPoolRecord55",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocPoolRecord23",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSpawnEntity",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "createObjRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objDestroy",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objUpdateAll",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "resetObjListAndInit",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objApplyEntityKind",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "copySpawnParams",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "storeSpawnParams",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteCreateAt",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "runFrameHousekeeping",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objDestroyAll",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "findObjById",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080045F8",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080047FC",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "waitFrames",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "waitFramesOrKeyPress",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "waitVBlankSeconds",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "waitSecondsOrKeyPress",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "waitForKeyPress",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "keyPollInput",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "checkResetCombo",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "resetComboArm",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "u32ToDecimalStr",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objApplyHit",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08004B2C",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorHandOffPair",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_0800522C",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080053C4",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objFlagsContainMask",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objClearSubState",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitStage",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSetEaseValue",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSelectCallback",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSetStageMask",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorHitRect",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorAdvanceEase",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSetWord7C",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSideCheck",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorTryHitTarget",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "rectsOverlap",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorNoopCallbackB",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocRecordWithHook",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080058F4",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080059B4",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "lookupObjCell",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08005DEC",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08005EA0",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "findClearObjPosition",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "updateObjZone",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "rangeTableLookup",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "hitTestRecordTable",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "tryObjMoveStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "stepClearObjPosition",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objClampToLimits",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "startSpriteFade",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "startSingleSpriteFade",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteDecayUpdate",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "startFadeTransition",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08006F14",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorAllocSprite",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objInitSlots",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objCallHandlerAt20",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objRegisterSlot",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objHandleMsg",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objGetFlag43C",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objFindMatchingSlot",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSyncPhaseAndRunHook",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartTrackedPos",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objDispatchHandler",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spawnEntityKind98",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "tickFadeTimer",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "fadeFinish",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "waitRelocFlagThenChain",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "fadeWaitThenChain",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorDestroySideSprites",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objBeginFade",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spawnTripleSprite",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "curActorBeginEase",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sendStateCmd",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sendAltStateCmd",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartFadeTask",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "replaceCurrentObject",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080075EC",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartFadeTaskAlt",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartEaseCallback",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "phase8DoubleObjSpeeds",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objNoopHook",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "enterPhase8",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objBeginFadeStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartFadeTimer",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartEaseCallbackB",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objTickTimerSetFlag4",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "maybeSpawnMarkerSprite",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSetByte2BDefault",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objInitChildWait",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteFadeNextStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteFadeDone",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSetCmd14AndInstallStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objBeginFadeTimer",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objEnterStep15",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartFadeTaskAlt2",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSetCmd16AndInstallStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartFadeTaskAlt3",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "bumpDecayMode",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objEnterStep23",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "decayCheckSettled",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSetPostFadeSteps",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "onFadeDone",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objEnterStep26",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "fadeStartCountdown",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartEaseCallbackAlt",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartStepCallback",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSpriteCountdown",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objInstallStepCallback",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSetupSprite",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objReapplyKindAndReset",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objCallHandlerAt20Copy",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objEnqueueAndClear8",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteLoadRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objListAppend",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorCountStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "initBlockPool",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "freeBlockTable",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objInCameraWindow",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSlotMatchNone",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08007E20",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "notifyEntryUnlessDisabled",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08007EC8",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "loadBgLayer",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_080085F0",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorUpdateAnimPhase",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorUpdateSpriteFacing",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "loadSaveSnapshot",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "releaseAllBanks",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "tierForValue",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "videoResetRegs",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "runSequenceFromStart",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "initTableRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "setTableRecordIndex",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "romTableLookup",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objDestroyChildSlots",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "showDefaultHudPanel",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "bgAddPaletteBank",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocKindRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocAnimRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorAllocFacingRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitPoolRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objInitCreature",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objApplyMotion",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSyncSprite",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAssignSpritePriorities",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSnapshotMotion",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objUpdateActiveState",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorUpdatePosition",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "syncSpritePosition",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorUpdateFrame",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "relocTableRemoveEntry",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorFinishCountdown",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "copyMotionRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objPickTarget",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objIsWithinBounds",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorUpdateCameraOffset",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "motionPositionOutOfRange",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorAddCounter",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objRunAltCallback",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorArmStepTimer",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorTickStepTimer",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorSetFacingFromTarget",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08009AA0",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteOffscreenX",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spriteStripSlotByte",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "initMainSlotBuf",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objUpdate",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objUpdateSpritePos",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objTickFlagTimers",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorBeginFrame",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorBeginEase",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorClearScratch",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "anyMaskedSlotFlagged",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objClampXToCamera",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_08009F78",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_0800A098",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSetupFromRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spatialGridBuild",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_0800A340",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_0800A3F0",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "releaseListNode",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "entityPlaceInGrid",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objOutsideCamera",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "queuePush",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSetWord08",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "forEachItemHandle",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "releaseItemHandle",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "gridInsertObj",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "poolReset",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "levelSpawnObjects",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objInCameraView",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "playerBackFlipLoop",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "playerStartBackFlip",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorTurnAround",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorBeginTurn",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitAnim",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorEnterHoldState",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStopFacingStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInstallCallback",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objEnterSettleWait",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSelectTaskChain",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorHandleAbKeys",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorWaitSettled",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorHoldCallback",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objInitFacingTarget",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objEnterAltState",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_0800C390",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStartInit",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStartHoldRelease",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorHoldTimerTick",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objBeginAltState",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "initTaskChain",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "scriptCursorReset",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitScriptCursorAlt",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "scriptCursorResetAlt",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorRunScriptStep",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "scriptCursorApplyUncounted",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorTickScriptCounter",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorToggleSideAndRearm",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorToggleSideAndRearmAlt",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "initTaskChainAlt",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStartScript",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStartScriptAlt",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStartScriptB",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitScriptCursor",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitScriptCursorB",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStartTimedAnim",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_0800D504",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "scriptCursorInit",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStartPairedAnim",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objEnterTimedState",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitIdleState",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objBeginFlagWait",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorStartRandomWait",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objFlagWaitTick",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objTickFlagWait",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorResetToStart",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objStartAltCallback",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "playerBlockNextAnim",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorCheckHandOff",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objSetTimedStateCallbacks",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "bumpEventCountAndSetFlag",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocPoolRecord11",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "spawnSpriteStrip",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "advanceSequenceStage",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitIdle",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_0800E80C",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "captureSaveSnapshot",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "runChoicePrompt",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "sub_0800ECC4",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "stageWaitForButton",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "stageTimeExpired",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "hudUpdateTierIcon",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "noopCallback",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "recInitPooled",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitPoolRecordSlot",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocSmallRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "objAllocPoolRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "initOwnerRecord",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorNoopCallback2",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorInitPoolRecordSmall",
+      "reason": "Standalone layout checks are not available for this object format yet."
+    },
+    {
+      "function": "actorNoop",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08000C28",
+      "function": "saveSnapshotClearAll",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08001048",
+      "function": "objOnPickup",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080012F0",
+      "function": "objSetDoneState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080012F4",
+      "function": "objCheckPickupContact",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08001308",
+      "function": "noopTableHandler",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800159C",
+      "function": "noopSlotCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08001E4C",
+      "function": "actorStopOnFlag58",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08001E68",
+      "function": "objResetMotionState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08001E88",
+      "function": "objStateThreeCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08001EC0",
+      "function": "objNoopCallbackA",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08001ED8",
+      "function": "objNoopCallbackB",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08002FFC",
+      "function": "objNoopCallbackC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08003068",
+      "function": "objInitPoolRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08003110",
+      "function": "sub_0800F53C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080031E8",
+      "function": "sub_0800F630",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08003280",
+      "function": "sub_0800F818",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080032F8",
+      "function": "sub_0800F904",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800330C",
+      "function": "sub_0800FBD0",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08003364",
+      "function": "sub_0800FD2C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800349C",
+      "function": "sub_0800FDFC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080034BC",
+      "function": "sub_080100E0",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080034E8",
+      "function": "sub_08010234",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08003504",
+      "function": "sub_08010388",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800356C",
+      "function": "sub_080104A8",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080035A4",
+      "function": "wanderCountdownTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080035BC",
+      "function": "actorSpawnAttachedSprite",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08003928",
+      "function": "chooseWanderTarget",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800394C",
+      "function": "actorStartIdleStep",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08003958",
+      "function": "sub_080109D4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08003964",
+      "function": "actorInitDefaults",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800418C",
+      "function": "sub_08010B24",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080041B0",
+      "function": "actorWanderPickTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080041CC",
+      "function": "objEnterLinkedState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800446C",
+      "function": "objPickBehavior",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080044DC",
+      "function": "actorStartWander",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080044F4",
+      "function": "actorPickRandomSpot",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08004514",
+      "function": "objSpawnInRange",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08004534",
+      "function": "sub_080110A8",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08004584",
+      "function": "actorBeginRandomMove",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08004594",
+      "function": "actorStartLinkedSprite",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080048A4",
+      "function": "sub_0801134C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08004900",
+      "function": "actorBeginLinkedAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08004968",
+      "function": "objStartLinkedAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08004980",
+      "function": "objSetLinkedAnimGate",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08004A58",
+      "function": "actorLinkedAnimGate",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080055D4",
+      "function": "objSetWanderCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080055E8",
+      "function": "actorInitMotion",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08005644",
+      "function": "objStartAltAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080056CC",
+      "function": "actorInitLinkedAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080056F4",
+      "function": "actorSetupDefaults",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08005720",
+      "function": "objStartIdleState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080057F4",
+      "function": "objStartAltState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08005838",
+      "function": "objSetAltCallbacks",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800588C",
+      "function": "actorBeginWanderIdle",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080058C8",
+      "function": "wanderFinishCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080058CC",
+      "function": "actorResetAnimState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080067C8",
+      "function": "actorBeginWanderTimer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08006B08",
+      "function": "objLinkedAnimOrFallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08006BD8",
+      "function": "objBeginInRangeState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800706C",
+      "function": "actorInitLinkedSprite",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007168",
+      "function": "objTrySpawnEffect",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007220",
+      "function": "sub_08011A68",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007244",
+      "function": "objInitWander",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007260",
+      "function": "objLinkedStateAltTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007270",
+      "function": "objPickLinkedAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800727C",
+      "function": "actorMaybeSpawnEffect",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080072AC",
+      "function": "objStateNoopCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080072C4",
+      "function": "noopSlotCallbackB",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080072E0",
+      "function": "noopSlotCallbackC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080072EC",
+      "function": "actorIdleSwapCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080073F4",
+      "function": "objBeginFallState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080074BC",
+      "function": "objBeginRunState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080074F8",
+      "function": "objFallStateUpdate",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007530",
+      "function": "objHandleHit",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007568",
+      "function": "objSetAnimByKind",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080075D0",
+      "function": "actorCheckPhaseDone",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007668",
+      "function": "sub_08012034",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007688",
+      "function": "actorStartFollowState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080076EC",
+      "function": "actorStartFlashState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007740",
+      "function": "actorStartFlash",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007744",
+      "function": "actorInitFlash",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080077B4",
+      "function": "actorUpdateFlash",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080077CC",
+      "function": "objInitRecordState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080077E8",
+      "function": "objBeginPhaseWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800783C",
+      "function": "objInitPhaseUpdate",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007854",
+      "function": "objBeginLongWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007884",
+      "function": "objBeginTimedPhase",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080078F8",
+      "function": "objInitPhaseUpdateB",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007910",
+      "function": "objLandWaitTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007930",
+      "function": "objStartFall",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007948",
+      "function": "objNoopAnimHandler",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007964",
+      "function": "objNoopAnimHook",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800797C",
+      "function": "objNoopAnimHandler2",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080079C8",
+      "function": "sub_080123EC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080079E0",
+      "function": "actorSuspend",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007A00",
+      "function": "objInitByKind",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007A1C",
+      "function": "sub_080129CC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007A7C",
+      "function": "sub_08012B5C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007A98",
+      "function": "sub_08012F88",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007AE0",
+      "function": "objPickIdleAction",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007AF8",
+      "function": "objTickTimedAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007B2C",
+      "function": "sub_08013600",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007B80",
+      "function": "sub_08013874",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007B8C",
+      "function": "sub_08013920",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007BC0",
+      "function": "sub_08013A0C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007C48",
+      "function": "objEnterTimedAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007C5C",
+      "function": "sub_08013B6C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007C70",
+      "function": "sub_08013C48",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007C88",
+      "function": "sub_08013E54",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007D14",
+      "function": "actorTargetUpdate",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007D54",
+      "function": "sub_08014298",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007D7C",
+      "function": "sub_08014354",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007D98",
+      "function": "objEnterTimedWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08007E1C",
+      "function": "objRunTimedWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080086F4",
+      "function": "objCleanupSprite",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008C60",
+      "function": "sub_08014580",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008CE0",
+      "function": "objStartPursuit",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008CF0",
+      "function": "sub_080146FC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008D1C",
+      "function": "objSetPosition",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008D34",
+      "function": "objBeginSlotUpdate",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008D44",
+      "function": "objSetSpawnPos",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008D68",
+      "function": "objStartAnimFromTable",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008E20",
+      "function": "actorSetupDefaultsCopy",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008E64",
+      "function": "actorBeginTargetState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008E98",
+      "function": "objFinishTimedAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08008EC4",
+      "function": "objStartTimedAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080093B8",
+      "function": "actorStartAnimByOrder",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800945C",
+      "function": "objTimedAnimAltTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080094B0",
+      "function": "objUpdateNotifyActor",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080094E4",
+      "function": "objNoopInitHook",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009660",
+      "function": "objNoopInitHandler",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800999C",
+      "function": "objNoopInitHookB",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009A10",
+      "function": "objSetKindAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009A24",
+      "function": "objAllocRecordByKind",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009A3C",
+      "function": "actorUpdateTrackTarget",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009B20",
+      "function": "sub_08014D84",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009B34",
+      "function": "objStartRandomAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009D3C",
+      "function": "objRunPhaseStep",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009E4C",
+      "function": "actorBeginTrackState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009E9C",
+      "function": "objResetAnimAndWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009EF0",
+      "function": "objArmDecisionStep",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08009F24",
+      "function": "objEnterDecisionStep",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800A4A0",
+      "function": "objEnterRecordWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800A514",
+      "function": "objStepOnAnimDone",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800A58C",
+      "function": "actorStartAnimWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800BEC4",
+      "function": "actorInitTrackAnim",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800BF74",
+      "function": "actorWaitAnimFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800BF94",
+      "function": "actorDispatchInit",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800BFC4",
+      "function": "actorUpdateFacingIfFlagged",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800BFE8",
+      "function": "sub_08015200",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C05C",
+      "function": "actorInitPhase3",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C0C0",
+      "function": "actorPhase1Start",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C108",
+      "function": "objTryStartPhase3",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C188",
+      "function": "objNoopHandler",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C31C",
+      "function": "objNoopCallbackD",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C58C",
+      "function": "sceneStartIfEnabled",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C5A0",
+      "function": "objInitHandlers",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C5D0",
+      "function": "recordInputFrame",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C604",
+      "function": "allocZeroedBlock16",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C680",
+      "function": "demoPlaybackInit",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C728",
+      "function": "demoPlaybackStep",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C77C",
+      "function": "releaseListNodeAlt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800C7CC",
+      "function": "releaseListNodeAlias",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800CF04",
+      "function": "objInitWorkBuffer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800CF84",
+      "function": "recordAppendEntry",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800CFC4",
+      "function": "emitObjSprite",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800D004",
+      "function": "objNotifyActorLinkedThunk",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800D0AC",
+      "function": "actorSetFlag4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800D100",
+      "function": "objSetFlag04",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800D150",
+      "function": "objNoopHookD",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800D19C",
+      "function": "objArmFallTimer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800D1F0",
+      "function": "objInitByType",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800D614",
+      "function": "actorTickMove",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800DB44",
+      "function": "objSpawnEffectOnce",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800DBBC",
+      "function": "actorTickAndArm",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800DBF8",
+      "function": "effectBeginRun",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800DC6C",
+      "function": "effectResetCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800DD2C",
+      "function": "objSpawnEffectIfPassed",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800DD4C",
+      "function": "objNoopCallbackE",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800E244",
+      "function": "objNoopCallbackF",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800E528",
+      "function": "objNoopHookE",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800E7B8",
+      "function": "objNoopCallbackG",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800EF54",
+      "function": "objInitAtRandomPos",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800EFA4",
+      "function": "objUpdateWander",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800EFC8",
+      "function": "actorStartGoal",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800EFEC",
+      "function": "actorWanderTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F024",
+      "function": "actorChooseNextAction",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F05C",
+      "function": "objStartWander",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F060",
+      "function": "objBeginWander",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F0A8",
+      "function": "actorPickWanderGoal",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F188",
+      "function": "actorPickWanderPoint",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F19C",
+      "function": "objBeginStageEntry",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F1BC",
+      "function": "objResetWander",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F1C0",
+      "function": "objStartWanderAt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F1C4",
+      "function": "actorSetPendingCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F498",
+      "function": "objEnterPausedState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F4B8",
+      "function": "objEnterWanderState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F4D4",
+      "function": "actorSetupWanderDefaults",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F4D8",
+      "function": "objBeginWanderHandoff",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F4DC",
+      "function": "objTimedFlagUpdate",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0800F4E0",
+      "function": "objMarkDoneCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080105F0",
+      "function": "objNoopCallbackH",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080116EC",
+      "function": "objSetFlag4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080116FC",
+      "function": "objSetFlag4Alt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011718",
+      "function": "objNoopCallbackI",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011738",
+      "function": "tickObjStateTimer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011750",
+      "function": "objInitTypedPoolRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801178C",
+      "function": "actorStartRepeatSpawn",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080117D0",
+      "function": "objCountdownTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011800",
+      "function": "actorRepeatSpawnTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801187C",
+      "function": "objUpdateNotifyActorLinked",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011894",
+      "function": "objFallTickCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080118E0",
+      "function": "objBeginFallTimer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080118FC",
+      "function": "objInstallFallCallbacks",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011924",
+      "function": "objLinkChildToActor",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011974",
+      "function": "objSetFlag4B",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011990",
+      "function": "objSetFlag4C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080119C4",
+      "function": "objNoopCallbackJ",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011B30",
+      "function": "actorInitSound",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011C2C",
+      "function": "actorStartAltSpawn",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011C30",
+      "function": "actorStartAltState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011C34",
+      "function": "actorSetFlag4B",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011C38",
+      "function": "objNoopHookF",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011C78",
+      "function": "objArmFallTimerAlt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011CA0",
+      "function": "initObjForKind",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08011CD0",
+      "function": "objStartKindEvent",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08012170",
+      "function": "objHandleKindEvent",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080121C8",
+      "function": "objUpdateNotifyActorLinkedThunk",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080121FC",
+      "function": "objSetLatchFlagOnce",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080122A8",
+      "function": "objNoopCallbackK",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080122CC",
+      "function": "objNoopCallbackL",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08012300",
+      "function": "objQueueFallTimer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08012320",
+      "function": "sub_08016D6C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08012350",
+      "function": "sub_08016E38",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08012380",
+      "function": "objSnapSlotFromInfo",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080123A0",
+      "function": "objUpdateNotifyActorLinkedAlt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080123BC",
+      "function": "objSetFlag4Hook",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080123E0",
+      "function": "actorSetFlag4C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080123E4",
+      "function": "objNoopHookG",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080123E8",
+      "function": "objSetFallState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801272C",
+      "function": "sub_08016F20",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801440C",
+      "function": "objCheckAgainstLinked",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014934",
+      "function": "objAttachLinkedChild",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014954",
+      "function": "objUpdateLinkedChild",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014974",
+      "function": "sub_080172F0",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080149D8",
+      "function": "actorStartWaitState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014A9C",
+      "function": "actorStartShortWaitState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014AE0",
+      "function": "objEnterAnimStep6",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014B08",
+      "function": "objArmCallbackIfFlag8",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014B74",
+      "function": "objEnterWaitState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014C10",
+      "function": "objWaitRecordFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014C14",
+      "function": "objPickLinkedCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014C18",
+      "function": "objStartTimedWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014C1C",
+      "function": "objEnterShortWaitIfIdle",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014F68",
+      "function": "objAttachChildIfFlag8",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014FAC",
+      "function": "actorBeginHit",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014FD8",
+      "function": "objBeginHitIfFlag8",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08014FF0",
+      "function": "objEnterRecordWaitB",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015010",
+      "function": "objEnterAnimStep9",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015030",
+      "function": "actorFlipOnAnimEnd",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015050",
+      "function": "actorAnimCountdownTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015090",
+      "function": "actorCheckRecordFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080150D0",
+      "function": "actorBeginCountdown",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080150F4",
+      "function": "actorCountdownStep",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801513C",
+      "function": "actorResetAnimRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015268",
+      "function": "objArmTrackWaitIfFlag8",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080152B4",
+      "function": "objEnterTrackWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080152E4",
+      "function": "actorTrackWaitCb",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015304",
+      "function": "objEnterRecordWaitC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015308",
+      "function": "objMarkAnimDone",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801530C",
+      "function": "sub_08017828",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015338",
+      "function": "actorSnapToBound",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080153D8",
+      "function": "objNoopHookH",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801546C",
+      "function": "actorSetSpriteDelay",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015484",
+      "function": "actorNoopState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080154E8",
+      "function": "actorInitSprite",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080154F4",
+      "function": "objNoopHookI",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015500",
+      "function": "actorSetFlag4D",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015524",
+      "function": "actorSetFlag4E",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015A3C",
+      "function": "objNoopHookJ",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015A48",
+      "function": "actorInitAnimRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015A54",
+      "function": "sub_080179AC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015A60",
+      "function": "actorBeginTargetCheck",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015A64",
+      "function": "actorStartEffectWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015C88",
+      "function": "actorCheckEffectFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015CB8",
+      "function": "objChooseSendState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015D20",
+      "function": "actorCheckTargetFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015D24",
+      "function": "objEnterSendState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015D28",
+      "function": "objSendFinishCmd",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015D2C",
+      "function": "objPartnerWatchCountdown",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08015D30",
+      "function": "actorNoopStateAlt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080160E8",
+      "function": "objNoopHookK",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016188",
+      "function": "actorNoopStateAlt2",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080161F0",
+      "function": "actorNoopStateAlt3",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080162E4",
+      "function": "actorInitSpriteAlt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016328",
+      "function": "objPartnerWatchNoopState0",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080163F8",
+      "function": "objPartnerWatchNoop",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016408",
+      "function": "objPartnerWatchTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016444",
+      "function": "objPartnerWatchNoop2",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016484",
+      "function": "objInitPartnerWatch",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080164BC",
+      "function": "objFinishRecordWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080164EC",
+      "function": "objWaitRecordFlagCopy",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801656C",
+      "function": "objInitRecordByKind",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016580",
+      "function": "sub_08017F1C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016584",
+      "function": "actorShiftPosHistory",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016590",
+      "function": "objStartMoveTo",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801659C",
+      "function": "actorCompareTarget",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080165A0",
+      "function": "actorUpdateFacing",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016738",
+      "function": "objCopyRecordFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016784",
+      "function": "actorCopyInvertedFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016794",
+      "function": "actorUpdateOrderFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016860",
+      "function": "addStepClamped",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801687C",
+      "function": "decayCounterToFloor",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080168AC",
+      "function": "resetRelocatedEntry",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801693C",
+      "function": "actorUpdateTimers",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016948",
+      "function": "actorShiftPosAndFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016954",
+      "function": "objStartMoveBy",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080169F0",
+      "function": "actorTickMotionTimer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016A3C",
+      "function": "actorTickCounters",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016A7C",
+      "function": "spawnSpriteRow",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016A88",
+      "function": "numSetDigitFrames",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016A8C",
+      "function": "actorStartHomingMove",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016C80",
+      "function": "actorSpawnSidePair",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016D34",
+      "function": "actorResetSubRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016D40",
+      "function": "objArmSpawnStateIfZero",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016D54",
+      "function": "objStartSpawnState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016D58",
+      "function": "actorFaceAndSpawnChild",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016D5C",
+      "function": "actorStartFacingStep",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016ED0",
+      "function": "actorStepFacingTarget",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016EE4",
+      "function": "objResetAnimTo4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016EF0",
+      "function": "objNoopCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016EFC",
+      "function": "sub_080187F0",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016F08",
+      "function": "objWaitRecordDone",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08016F0C",
+      "function": "actorBeginResetPhase",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080173A4",
+      "function": "actorStartPhaseIfFlagged",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080173CC",
+      "function": "objTickDelayThenDone",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080173F4",
+      "function": "objSetDoneStateCopy",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017414",
+      "function": "objStartFadeIn",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017444",
+      "function": "objFadeInCb",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801747C",
+      "function": "fadeInTickCb",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080174F4",
+      "function": "fadeOutTickCb",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017530",
+      "function": "actorSpawnerNoopState0",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017554",
+      "function": "objNoopCallbackExtra",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080175C4",
+      "function": "actorSpawnerNoopSlot3C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080175DC",
+      "function": "actorSpawnerNoopSlot40",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080175FC",
+      "function": "actorInitSpawner",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801761C",
+      "function": "objNotifyOwnerDone",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801764C",
+      "function": "actorNoopStateHoming",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017698",
+      "function": "actorHomingNoopSlot3C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080176B0",
+      "function": "actorHomingNoopSlot40",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080176F8",
+      "function": "actorInitHomingRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017728",
+      "function": "actorInitTinyPoolRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017744",
+      "function": "objInitPoolRecordTimed",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801775C",
+      "function": "spawnNumberDigits",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080177E8",
+      "function": "addPendingNumber",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017808",
+      "function": "flushPendingNumber",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017878",
+      "function": "clearPendingNumber",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080178A8",
+      "function": "actorInitDelayRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080178AC",
+      "function": "actorDelayTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080178E4",
+      "function": "actorUpdateDelayedAdd",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801794C",
+      "function": "seqTickCounter",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017950",
+      "function": "vcountIrqSetup",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801795C",
+      "function": "seqStopIfActive",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017968",
+      "function": "seqServiceIfActive",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801796C",
+      "function": "setSceneMode",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017A8C",
+      "function": "counterStart",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017AA8",
+      "function": "seqSetCueId",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017B28",
+      "function": "objTryAllocSlot",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017B5C",
+      "function": "objTryAllocWhenSeqActive",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017B74",
+      "function": "objSetAllSlotBytes",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017C1C",
+      "function": "actorClearFlagSetCurrent",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017C20",
+      "function": "objUpdateFrame",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017C24",
+      "function": "objRemoveFromTable",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017C28",
+      "function": "sub_08019090",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017C2C",
+      "function": "allocZeroedBlock108",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017C78",
+      "function": "releaseListNodeAlias2",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017C7C",
+      "function": "listAppendSeq",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017CC8",
+      "function": "objAllocStateRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017CCC",
+      "function": "objAllocStateRecordAlt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017D10",
+      "function": "objAllocStateRecordLarge",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017D20",
+      "function": "objAllocStateRecordMid",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08017FC0",
+      "function": "objMarkAnimDoneAlt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801826C",
+      "function": "objEnterHeldState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018290",
+      "function": "objInitWithAnimRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080182B4",
+      "function": "sub_080193A4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080182DC",
+      "function": "objHopStep",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018304",
+      "function": "actorInitTimed",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018318",
+      "function": "actorJumpStep",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080183B8",
+      "function": "actorUpdateAnimHold",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080183EC",
+      "function": "sub_08019668",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018404",
+      "function": "sub_080196EC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018440",
+      "function": "objSetupTowardActor",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018468",
+      "function": "actorInitJump",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018640",
+      "function": "actorTryEnterChase",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080186D0",
+      "function": "objHeldStateTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080186E8",
+      "function": "objInitHeldState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018714",
+      "function": "actorTryLinkSource",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018764",
+      "function": "objEnterLandedState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018784",
+      "function": "actorTimedWaitFrame",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080187C0",
+      "function": "objEnterAnimHold",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080187EC",
+      "function": "actorJumpCooldownCb",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018854",
+      "function": "actorJumpTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801887C",
+      "function": "objCheckHeldEntry",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080188EC",
+      "function": "actorJumpLandedCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018904",
+      "function": "actorUpdateBlinkTimer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018918",
+      "function": "sub_08019BC4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801899C",
+      "function": "sub_08019CB4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080189F0",
+      "function": "objTryHitTarget",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018A28",
+      "function": "objCooldownTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018A2C",
+      "function": "objBeginCooldown",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018A30",
+      "function": "actorFaceAndResume",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018A34",
+      "function": "objEnterSpriteWaitState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018A38",
+      "function": "objArmPhase3Callback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018A94",
+      "function": "objEnterPhase3IfClear",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018AD4",
+      "function": "actorInitPhase3Alt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018AD8",
+      "function": "actorStartWaitTimer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018ADC",
+      "function": "actorBlinkStart",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018AE0",
+      "function": "actorWaitTimerTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018B20",
+      "function": "sub_0801A024",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018CA0",
+      "function": "sub_0801A124",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018CF0",
+      "function": "sub_0801A320",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018CFC",
+      "function": "sub_0801A400",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018D20",
+      "function": "actorBeginHoldState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018D54",
+      "function": "objEnterRandomAnimState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018DA8",
+      "function": "actorBeginWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018EB4",
+      "function": "actorWaitInit",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018F1C",
+      "function": "objResetAnimAndWaitCountdown",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018F38",
+      "function": "objWaitCountdownTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018F64",
+      "function": "objEnterAnimStep14",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018F84",
+      "function": "actorFlipFacingRecordFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018F94",
+      "function": "objBeginRandomPick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08018FC8",
+      "function": "actorWaitAnimCountdownFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019014",
+      "function": "objPickRandomCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019028",
+      "function": "objEnterAnimStep3",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019050",
+      "function": "objEnterFollowUpPick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801907C",
+      "function": "actorPickRandomFollowUp",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019180",
+      "function": "actorBeginCountdownFlagWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080191CC",
+      "function": "actorStartWaitAnimState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019204",
+      "function": "actorUpdateFacingIfFlaggedAlt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801923C",
+      "function": "actorCheckHoldFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019274",
+      "function": "actorInitWaitRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080192AC",
+      "function": "actorCheckAnimFlag",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019344",
+      "function": "objEnterAnimStep17",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019508",
+      "function": "actorWaitAnimFlagAlt",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019854",
+      "function": "actorWaitForTimer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080198B4",
+      "function": "actorWaitTimeout",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019918",
+      "function": "actorBeginRecordFlagWait",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019978",
+      "function": "objArmWaitStubIfFlag8",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080199B4",
+      "function": "actorStartStateSeven",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_080199E8",
+      "function": "actorWaitForTargetIdle",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019A28",
+      "function": "objWaitMaskCb",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019A50",
+      "function": "objEnterDoneCallback",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019AB4",
+      "function": "objStageNoopState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019AFC",
+      "function": "objStageNoopSlot38",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019B48",
+      "function": "objStageNoopState2",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019DA8",
+      "function": "objStageNoopSlot40",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019E68",
+      "function": "objInitStageState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019EA0",
+      "function": "sub_0801AC04",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019F0C",
+      "function": "sub_0801ADC0",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019F20",
+      "function": "sub_0801AE8C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019F34",
+      "function": "sub_0801B410",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019F7C",
+      "function": "screenRunUntilBPressed",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019FB4",
+      "function": "objSetFlagBit4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08019FE0",
+      "function": "sub_0801B6FC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A6C8",
+      "function": "screenRunMenu",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A724",
+      "function": "actorMarkFlag4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A79C",
+      "function": "actorInitRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A7BC",
+      "function": "resetSceneState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A7DC",
+      "function": "waitStartCountdown",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A810",
+      "function": "sceneSetStatus2",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A834",
+      "function": "getSpriteBiasX",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A870",
+      "function": "getSpriteBiasY",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A890",
+      "function": "objAllocCenteredSprite",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A8B8",
+      "function": "objCenteredSpriteIdle",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A8F4",
+      "function": "spriteTableRelease",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A914",
+      "function": "setActiveTableForKind",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A93C",
+      "function": "timerCountdownTick",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A988",
+      "function": "timerSetChannel",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A9A0",
+      "function": "linkQueueWrite",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A9C4",
+      "function": "linkQueueFinish",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A9DC",
+      "function": "dma3Copy16",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801A9FC",
+      "function": "sub_0801E4C4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AA20",
+      "function": "sub_0801E57C",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AA44",
+      "function": "saveSlotCompare",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AA68",
+      "function": "memZeroFast",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AA88",
+      "function": "findThresholdIndex",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AAA0",
+      "function": "sub_0801E720",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AACC",
+      "function": "initObjRecord",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AB08",
+      "function": "sub_0801E984",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AB6C",
+      "function": "bankLoadCurrent",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AB80",
+      "function": "swapActorBank",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AB84",
+      "function": "objAllocSlot",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AB88",
+      "function": "allocObjSlot",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801AB8C",
+      "function": "objSetSlotValue",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801B6F0",
+      "function": "objInitMotionDefaults",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801B7D0",
+      "function": "objZeroMotionFieldsThenInit",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801B838",
+      "function": "objInitMotionState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801B844",
+      "function": "objNoopHookL",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801BAA0",
+      "function": "sub_0801F8C8",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801BAAC",
+      "function": "sub_0801F9A4",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801BAB8",
+      "function": "objNoopCallbackTableEntry",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801BAD4",
+      "function": "trackSetVoiceState",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801BB08",
+      "function": "trackLoadPattern",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801E2FC",
+      "function": "trackProcessRow",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801E364",
+      "function": "trackUpdateMotion",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801E6B8",
+      "function": "envEvaluate",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801E700",
+      "function": "trackUpdateVibrato",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801E95C",
+      "function": "sub_08020418",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801F85C",
+      "function": "trackPlayerInit",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801F8A8",
+      "function": "tickTrackPlayer",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801F8C4",
+      "function": "objNoopHookM",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801FA2C",
+      "function": "hookGroupRunAll",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801FCA4",
+      "function": "objNoopCallbackTableEntry2",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_0801FCE8",
+      "function": "sub_08020700",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08020534",
+      "function": "objNoopCallbackTableEntry3",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08020604",
+      "function": "sub_08020EDC",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08020608",
+      "function": "memCopy",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08020650",
+      "function": "memFill",
       "reason": "Standalone layout checks are not available for this object format yet."
     },
     {
-      "function": "sub_08020D70",
+      "function": "stringLength",
       "reason": "Standalone layout checks are not available for this object format yet."
     }
   ],
   "verified_build": true,
-  "matched_app": 520,
+  "matched_app": 872,
   "build_tools": {
-    "build.py": "ac9b84fb5b5b84e00e8cb00ed695b75b21953033d2f504ff2956f657231c4de4"
+    "build.py": "8c70c91028bcefc8d2add0bfcf1436299b578d49377e525f63b676e13220df0c"
   }
 }
