@@ -18,11 +18,11 @@ typedef struct {
 } Rec;
 void objArmSpawnStateIfZero(void);
 extern u8 D_083C52CF[];
-extern u8 D_03003C88;
+extern u8 idleRateShift;
 
 /**
  * Resets an actor's sub-record: clears its counters and the 0x08 flag bit, sets the actor's 0x04 flag,
- * loads its 0x122 field from a table entry chosen by D_03003C88, and installs objArmSpawnStateIfZero as the
+ * loads its 0x122 field from a table entry chosen by idleRateShift, and installs objArmSpawnStateIfZero as the
  * per-frame callback. Called from actorSpawnSidePair, actorStepFacingTarget and fadeInTickCb.
  */
 void actorResetSubRecord(Rec *actor) {
@@ -33,6 +33,6 @@ void actorResetSubRecord(Rec *actor) {
     sub->mB = 0;
     sub->mC &= 0xF7;
     actor->m29 |= 4;
-    actor->m122 = D_083C52CF[D_03003C88];
+    actor->m122 = D_083C52CF[idleRateShift];
     actor->m20 = objArmSpawnStateIfZero;
 }

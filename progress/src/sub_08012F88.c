@@ -7,14 +7,14 @@ typedef struct { u8 m0; u8 pad[6]; u8 m7[5]; } Kind;
 typedef struct { u8 pad0[0x16]; u16 m16; } Info;
 struct Table { u8 pad0[0xC]; Info *m[1]; };
 extern u32 gRelocBase;
-extern u8 D_03003C88;
+extern u8 idleRateShift;
 extern u16 *curActorPtr;
 extern struct Table gSpriteTable;
 extern u8 gLinkedStateCountdown;
 extern Range gActorRangeTable[];
 extern Kind gObjAnimTable[];
 extern u8 D_080229A3[];
-extern u8 D_08022BE8[];
+extern u8 idleAltChanceTable[];
 u32 randNext(void);
 u32 randModulo(u32, u32);
 s32 sub_080098B0(Obj *, s32, s32);
@@ -24,7 +24,7 @@ void sub_08014580(Obj *);
 s32 sub_08014298(Obj *, void (*)(Obj *));
 s32 sub_08014354(Obj *, void (*)(Obj *));
 s32 sub_08014B34(Obj *, void (*)(Obj *));
-void sub_080129CC(Obj *);
+void actorIdleStep(Obj *);
 void actorUpdateWalk(Obj *);
 void sub_08013AE4(Obj *);
 void sub_08013B6C(Obj *);
@@ -59,7 +59,7 @@ void sub_08012F88(Obj *o) {
     { u16 **p = &curActorPtr; u32 *an = &gRelocBase; u32 b; def = (s32 *)*p; do { b = *an; } while (0); if (def) { def = (s32 *)(u32)*(u16 *)def; if ((u32)def & 0x10000) def = 0; def = (s32 *)((u32)def + b); } }
     r = RandN(0xFF);
     def += 0x38;
-    if (*def != 0 && r < D_08022BE8[D_03003C88]) {
+    if (*def != 0 && r < idleAltChanceTable[idleRateShift]) {
         o->m20 = sub_08014B08;
         return;
     }
@@ -93,27 +93,27 @@ void sub_08012F88(Obj *o) {
         sub_08014580(o);
         return;
     }
-    if (gLinkedStateCountdown < D_080229A3[D_03003C88]) {
+    if (gLinkedStateCountdown < D_080229A3[idleRateShift]) {
         if (*slot) {
-            if (r < gObjAnimTable[o->m5].m7[D_03003C88] + 6) {
+            if (r < gObjAnimTable[o->m5].m7[idleRateShift] + 6) {
                 gLinkedStateCountdown++;
                 o->m20 = sub_08013AE4;
                 return;
             }
-        } else if (r < gObjAnimTable[o->m5].m7[D_03003C88] + 1) {
+        } else if (r < gObjAnimTable[o->m5].m7[idleRateShift] + 1) {
             gLinkedStateCountdown++;
             o->m20 = sub_08013B6C;
             return;
         }
     }
-    if (r < D_08022BE8[D_03003C88] + 0x15)
+    if (r < idleAltChanceTable[idleRateShift] + 0x15)
         o->m20 = actorStartWalk;
     if (sub_08009834(a, 0x2D, 3) != 0) {
         { u32 x2, y2; x2 = RandRange(gActorRangeTable[o->m5 > 5].m0, gActorRangeTable[o->m5 > 5].m0);
         y2 = RandRange(gActorRangeTable[o->m5 > 5].m4, gActorRangeTable[o->m5 > 5].m6);
         o->m44 = x2;
         o->m48 = y2; }
-        if (sub_08014B34(o, sub_080129CC) == 0)
-            o->m20 = sub_080129CC;
+        if (sub_08014B34(o, actorIdleStep) == 0)
+            o->m20 = actorIdleStep;
     }
 }

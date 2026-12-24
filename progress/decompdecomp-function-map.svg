@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
-<title id="title">931 / 1,146 functions matched (81.2%)</title>
+<title id="title">932 / 1,146 functions matched (81.3%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="330" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">931 / 1,146 functions matched (81.2%)</text>
+<text x="20" y="59" font-size="16">932 / 1,146 functions matched (81.3%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="649.913" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="650.611" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 931</text>
+<text x="36" y="118" font-size="13">Matched: 932</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 158</text>
+<text x="236" y="118" font-size="13">Attempt: 157</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 57</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -188,10 +188,10 @@
 <g><title>sub_08001A3C: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08001B50: {&#x27;matched&#x27;: 1}</title>
+<g><title>stageSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08001CD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>saveSlotTransfer: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>saveSlotWriteIfEnabled: {&#x27;matched&#x27;: 1}</title>
@@ -257,7 +257,7 @@
 <g><title>blendQueueUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08002B78: {&#x27;matched&#x27;: 1}</title>
+<g><title>flagSavedObjRefs: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>hudDrawCounterDigits: {&#x27;matched&#x27;: 1}</title>
@@ -344,7 +344,7 @@
 <g><title>setSharedWord: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080035D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>showIntroSequence: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gameMainLoop: {&#x27;matched&#x27;: 1}</title>
@@ -380,7 +380,7 @@
 <g><title>objClearUnkeptFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08003E1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>runTitleSelect: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08003FAC: {&#x27;attempt&#x27;: 1}</title>
@@ -797,7 +797,7 @@
 <g><title>notifyEntryUnlessDisabled: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08007EC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMenuScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadBgLayer: {&#x27;matched&#x27;: 1}</title>
@@ -1139,8 +1139,8 @@
 <g><title>actorRunScriptStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800CA7C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="560.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_0800CA7C: {&#x27;matched&#x27;: 1}</title>
+<rect x="560.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorApplyScriptCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="200" width="8.000" height="8" fill="#238636"/>
@@ -1262,7 +1262,7 @@
 <g><title>actorInitIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800E80C: {&#x27;matched&#x27;: 1}</title>
+<g><title>nameEntryScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>captureSaveSnapshot: {&#x27;matched&#x27;: 1}</title>
@@ -1352,10 +1352,10 @@
 <g><title>objInitPoolRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800F53C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initActorTables: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800F630: {&#x27;matched&#x27;: 1}</title>
+<g><title>creatureInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800F818: {&#x27;matched&#x27;: 1}</title>
@@ -1607,7 +1607,7 @@
 <g><title>objInitByKind: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080129CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorIdleStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorStepTowardTarget: {&#x27;matched&#x27;: 1}</title>
@@ -1649,7 +1649,7 @@
 <g><title>actorStartWalk: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08013E54: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorWalkStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorTargetUpdate: {&#x27;matched&#x27;: 1}</title>

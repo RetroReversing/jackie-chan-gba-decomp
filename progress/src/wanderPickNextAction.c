@@ -13,9 +13,9 @@ extern u16 *D_03003E1C;
 extern const u8 D_083C5260[];
 extern const u8 D_08022B89[];
 extern const u8 D_080229A3[];
-extern u8 D_03003C88;
+extern u8 idleRateShift;
 typedef struct { u8 pad[7]; u8 v[5]; } Rec;
-extern Rec D_03005370[];
+extern Rec creatureVariantTable[];
 extern u8 D_03005124;
 s32 randNext(void);
 s32 randModulo(s32, s32);
@@ -83,7 +83,7 @@ void wanderPickNextAction(Actor *actor) {
     do { setAnimZ(actor->sprite, D_083C5260[*slot != 0], overlap); } while (0);
     if (*slot) setAnimZ(child->sprite, 5, overlap);
     roll = randModulo(randNext(), 0xFF);
-    if (player->fE0 && roll < D_08022B89[D_03003C88] && !self->child) {
+    if (player->fE0 && roll < D_08022B89[idleRateShift] && !self->child) {
         actor->f20 = sub_08011924;
         return;
     }
@@ -104,7 +104,7 @@ void wanderPickNextAction(Actor *actor) {
         sub_08011AC8(actor);
         return;
     }
-    if (D_03005124 < D_080229A3[D_03003C88] && roll < D_03005370[0x7F & actor->f5].v[D_03003C88] + 1) {
+    if (D_03005124 < D_080229A3[idleRateShift] && roll < creatureVariantTable[0x7F & actor->f5].v[idleRateShift] + 1) {
         if (self->child) {
             D_03005124++;
             actor->f20 = sub_08010CAC;
@@ -114,7 +114,7 @@ void wanderPickNextAction(Actor *actor) {
         }
         return;
     }
-    if (roll < D_08022B89[D_03003C88] + 0x15) actor->f20 = sub_08010234;
+    if (roll < D_08022B89[idleRateShift] + 0x15) actor->f20 = sub_08010234;
     if (sub_08009834(self, 0x2D, 3)) {
         s32 wanderX = randRange(((Range *)0x030053A8)->lo, ((Range *)0x030053A8)->hi);
         s32 wanderY = randRange(((Range *)0x030053A8)->lo2, ((Range *)0x030053A8)->hi2);

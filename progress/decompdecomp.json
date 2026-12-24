@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798128780.066599,
- "revision": 6229,
+ "saved_at": 1798128956.278095,
+ "revision": 6251,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1737,16 +1737,6 @@
     "-ffixed-r9",
     "-ffixed-r10"
    ]
-  },
-  "70248:134287976": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "sub_08011268",
-   "vram": 134287976
   }
  },
  "instructions": "",
@@ -1915,8 +1905,7 @@
   "local_source_17179870336": "common_local_source_17179870336.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -2179,15 +2168,15 @@
    "matched_by": "manual-001565c453b1477c",
    "readable": false
   },
-  "sub_08001B50": {
+  "stageSetup": {
    "vram": 134224720,
    "matched_by": "manual-f7a2c8ef116b493f",
-   "readable": false
+   "readable": true
   },
-  "sub_08001CD0": {
+  "saveSlotTransfer": {
    "vram": 134225104,
    "matched_by": "manual-4609346d45864d09",
-   "readable": false
+   "readable": true
   },
   "saveSlotWriteIfEnabled": {
    "vram": 134225484,
@@ -2294,10 +2283,10 @@
    "matched_by": "manual-abd05d3dda5048e8",
    "readable": true
   },
-  "sub_08002B78": {
+  "flagSavedObjRefs": {
    "vram": 134228856,
    "matched_by": "manual-98a6902f0a8d42c9",
-   "readable": false
+   "readable": true
   },
   "hudDrawCounterDigits": {
    "vram": 134229300,
@@ -2439,10 +2428,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_080035D4": {
+  "showIntroSequence": {
    "vram": 134231508,
    "matched_by": "manual-2656a474e397479f",
-   "readable": false
+   "readable": true
   },
   "gameMainLoop": {
    "vram": 134231924,
@@ -2499,15 +2488,15 @@
    "matched_by": "manual-0c497007920b49e2",
    "readable": true
   },
-  "sub_08003E1C": {
+  "runTitleSelect": {
    "vram": 134233628,
    "matched_by": "manual-6546bdc64b51471e",
-   "readable": false
+   "readable": true
   },
   "sub_08003FAC": {
    "vram": 134234028,
-   "best_score": 585,
-   "best_by": "manual-aa4f3d6423ac4924"
+   "best_score": 190,
+   "best_by": "manual-d8b56e10fbb44498"
   },
   "maybeRunSceneReset": {
    "vram": 134234508,
@@ -3194,10 +3183,10 @@
    "matched_by": "manual-3788e3ae76eb4390",
    "readable": true
   },
-  "sub_08007EC8": {
+  "runMenuScreen": {
    "vram": 134250184,
    "matched_by": "manual-78190d85821b4f25",
-   "readable": false
+   "readable": true
   },
   "loadBgLayer": {
    "vram": 134251848,
@@ -3322,7 +3311,7 @@
   "objSyncSprite": {
    "vram": 134254892,
    "matched_by": "manual-b1d49623b01f42b4",
-   "readable": false
+   "readable": true
   },
   "objAssignSpritePriorities": {
    "vram": 134255280,
@@ -3761,8 +3750,8 @@
   },
   "sub_0800CA7C": {
    "vram": 134269564,
-   "best_score": 10,
-   "best_by": "manual-4f66d1f21a644f96"
+   "matched_by": "manual-4f66d1f21a644f96",
+   "readable": false
   },
   "actorApplyScriptCursor": {
    "vram": 134270424,
@@ -3964,10 +3953,10 @@
    "matched_by": "manual-93872359e4f44b80",
    "readable": true
   },
-  "sub_0800E80C": {
+  "nameEntryScreen": {
    "vram": 134277132,
    "matched_by": "manual-e131d581adc040de",
-   "readable": false
+   "readable": true
   },
   "captureSaveSnapshot": {
    "vram": 134277564,
@@ -4114,15 +4103,15 @@
    "matched_by": "manual-e2c2d0603a6d428a",
    "readable": true
   },
-  "sub_0800F53C": {
+  "initActorTables": {
    "vram": 134280508,
    "matched_by": "manual-6089797a821c45fc",
    "readable": false
   },
-  "sub_0800F630": {
+  "creatureInit": {
    "vram": 134280752,
    "matched_by": "manual-6d9f7b8213f94292",
-   "readable": false
+   "readable": true
   },
   "sub_0800F818": {
    "vram": 134281240,
@@ -4539,10 +4528,10 @@
    "matched_by": "manual-7c3f121f11ef489c",
    "readable": true
   },
-  "sub_080129CC": {
+  "actorIdleStep": {
    "vram": 134293964,
    "matched_by": "manual-bcebf00789eb4675",
-   "readable": false
+   "readable": true
   },
   "actorStepTowardTarget": {
    "vram": 134294364,
@@ -4609,10 +4598,10 @@
    "matched_by": "manual-ef58e5a6ce6b4a82",
    "readable": true
   },
-  "sub_08013E54": {
+  "actorWalkStep": {
    "vram": 134299220,
    "matched_by": "manual-2a8945cf79a44b05",
-   "readable": false
+   "readable": true
   },
   "actorTargetUpdate": {
    "vram": 134299664,
@@ -7881,13 +7870,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08001B50",
+   "name": "stageSetup",
    "vram": 134224720,
    "size": 384,
    "status": "open"
   },
   {
-   "name": "sub_08001CD0",
+   "name": "saveSlotTransfer",
    "vram": 134225104,
    "size": 380,
    "status": "open"
@@ -8019,7 +8008,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08002B78",
+   "name": "flagSavedObjRefs",
    "vram": 134228856,
    "size": 444,
    "status": "open"
@@ -8193,7 +8182,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080035D4",
+   "name": "showIntroSequence",
    "vram": 134231508,
    "size": 416,
    "status": "open"
@@ -8265,7 +8254,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08003E1C",
+   "name": "runTitleSelect",
    "vram": 134233628,
    "size": 400,
    "status": "open"
@@ -9099,7 +9088,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007EC8",
+   "name": "runMenuScreen",
    "vram": 134250184,
    "size": 428,
    "status": "open"
@@ -10029,7 +10018,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800E80C",
+   "name": "nameEntryScreen",
    "vram": 134277132,
    "size": 432,
    "status": "open"
@@ -10209,13 +10198,13 @@
    "status": "open"
   },
   {
-   "name": "sub_0800F53C",
+   "name": "initActorTables",
    "vram": 134280508,
    "size": 244,
    "status": "open"
   },
   {
-   "name": "sub_0800F630",
+   "name": "creatureInit",
    "vram": 134280752,
    "size": 488,
    "status": "open"
@@ -10719,7 +10708,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080129CC",
+   "name": "actorIdleStep",
    "vram": 134293964,
    "size": 400,
    "status": "open"
@@ -10803,7 +10792,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08013E54",
+   "name": "actorWalkStep",
    "vram": 134299220,
    "size": 444,
    "status": "open"
@@ -14759,6 +14748,12 @@
    "kind": "data"
   },
   {
+   "name": "idleRateShift",
+   "address": 50347144,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "gSaveSnapshot",
    "address": 50347152,
    "size": 0,
@@ -14780,6 +14775,12 @@
    "name": "gSequenceEnabled",
    "address": 50347524,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "nameLetters",
+   "address": 50347544,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -14903,6 +14904,12 @@
    "kind": "data"
   },
   {
+   "name": "creatureVariantTable",
+   "address": 50353008,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "wanderRange",
    "address": 50353064,
    "size": 0,
@@ -14924,6 +14931,12 @@
    "name": "gPendingNumberTarget",
    "address": 50353260,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "REG_DISPSTAT",
+   "address": 67108868,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -15059,6 +15072,18 @@
    "kind": "func"
   },
   {
+   "name": "stageSetup",
+   "address": 134224720,
+   "size": 384,
+   "kind": "func"
+  },
+  {
+   "name": "saveSlotTransfer",
+   "address": 134225104,
+   "size": 380,
+   "kind": "func"
+  },
+  {
    "name": "saveSlotWriteIfEnabled",
    "address": 134225484,
    "size": 28,
@@ -15140,6 +15165,12 @@
    "name": "blendQueueUpdate",
    "address": 134228748,
    "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "flagSavedObjRefs",
+   "address": 134228856,
+   "size": 444,
    "kind": "func"
   },
   {
@@ -15293,6 +15324,12 @@
    "kind": "func"
   },
   {
+   "name": "showIntroSequence",
+   "address": 134231508,
+   "size": 416,
+   "kind": "func"
+  },
+  {
    "name": "gameMainLoop",
    "address": 134231924,
    "size": 436,
@@ -15338,6 +15375,12 @@
    "name": "objClearUnkeptFlags",
    "address": 134233508,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "runTitleSelect",
+   "address": 134233628,
+   "size": 400,
    "kind": "func"
   },
   {
@@ -16085,6 +16128,12 @@
    "kind": "func"
   },
   {
+   "name": "runMenuScreen",
+   "address": 134250184,
+   "size": 428,
+   "kind": "func"
+  },
+  {
    "name": "loadBgLayer",
    "address": 134251848,
    "size": 166,
@@ -16829,6 +16878,12 @@
    "kind": "func"
   },
   {
+   "name": "nameEntryScreen",
+   "address": 134277132,
+   "size": 432,
+   "kind": "func"
+  },
+  {
    "name": "captureSaveSnapshot",
    "address": 134277564,
    "size": 100,
@@ -16988,6 +17043,18 @@
    "name": "objInitPoolRecord",
    "address": 134280416,
    "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "initActorTables",
+   "address": 134280508,
+   "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "creatureInit",
+   "address": 134280752,
+   "size": 488,
    "kind": "func"
   },
   {
@@ -17405,6 +17472,12 @@
    "kind": "func"
   },
   {
+   "name": "actorIdleStep",
+   "address": 134293964,
+   "size": 400,
+   "kind": "func"
+  },
+  {
    "name": "actorStepTowardTarget",
    "address": 134294364,
    "size": 548,
@@ -17444,6 +17517,12 @@
    "name": "actorStartWalk",
    "address": 134298696,
    "size": 524,
+   "kind": "func"
+  },
+  {
+   "name": "actorWalkStep",
+   "address": 134299220,
+   "size": 444,
    "kind": "func"
   },
   {
@@ -19907,6 +19986,12 @@
    "kind": "data"
   },
   {
+   "name": "idleAltChanceTable",
+   "address": 134360040,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gActorStepTimers",
    "address": 134360196,
    "size": 0,
@@ -20115,13 +20200,23 @@
    "source": "match"
   },
   {
+   "address": 50347144,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 50347152,
-   "type": "Snap[][3]",
+   "type": "SaveData",
    "source": "match"
   },
   {
    "address": 50347524,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 50347544,
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -20131,7 +20226,7 @@
   },
   {
    "address": 50347568,
-   "type": "struct SpriteTable",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -20215,6 +20310,11 @@
    "source": "match"
   },
   {
+   "address": 50353008,
+   "type": "Rec[]",
+   "source": "match"
+  },
+  {
    "address": 50353064,
    "type": "Range",
    "source": "match"
@@ -20226,12 +20326,17 @@
   },
   {
    "address": 50353088,
-   "type": "u8[][12]",
+   "type": "Anim[]",
    "source": "match"
   },
   {
    "address": 50353260,
    "type": "u16 *",
+   "source": "match"
+  },
+  {
+   "address": 67108868,
+   "type": "vu16",
    "source": "match"
   },
   {
@@ -20271,6 +20376,11 @@
   },
   {
    "address": 134359874,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 134360040,
    "type": "u8[]",
    "source": "match"
   },

@@ -3,8 +3,8 @@ typedef struct { u8 pad0[0x1C]; u16 f1C; } Obj;
 extern Save D_03003C90;
 extern u8 D_03003E80;
 extern u8 D_03003E10;
-extern u8 D_03003C88;
-extern u8 D_03003E18[];
+extern u8 idleRateShift;
+extern u8 nameLetters[];
 
 /**
  * Restores the live game state from gSaveSnapshot when the snapshot holds a save (its first byte is
@@ -19,9 +19,9 @@ s32 loadSaveSnapshot(Obj *obj) {
     if (D_03003C90.f150 != 0) {
         D_03003E80 = D_03003C90.f150;
         D_03003E10 = D_03003C90.f151;
-        D_03003C88 = D_03003C90.f152;
+        idleRateShift = D_03003C90.f152;
         for (idx = 0; idx < 3; idx++)
-            D_03003E18[idx] = D_03003C90.f153[idx];
+            nameLetters[idx] = D_03003C90.f153[idx];
         obj->f1C = 2;
     } else {
         result = 0;

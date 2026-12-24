@@ -2,7 +2,7 @@ void objDestroy();
 
 /**
  * Destroys the four child objects stored at offset 0x0C of the given object. Each non-null slot is
- * destroyed with objDestroy and then cleared to zero. Called from sub_08007EC8 during teardown.
+ * destroyed with objDestroy and then cleared to zero. Called from runMenuScreen during teardown.
  */
 void objDestroyChildSlots(s32 obj) {
     s32 *slot;

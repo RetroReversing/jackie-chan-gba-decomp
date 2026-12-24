@@ -33,7 +33,13 @@ static inline void setAnim(Obj *o, u8 anim) {
 #define SPR(o) ((u32)((Obj *)(o))->sprite)
 #define SP(s) ((Sprite *)(s))
 #define KEEP(v) dead = dead2 + (u32)(v); dead2 = dead;
-s32 sub_08003E1C(void) {
+/**
+ * Runs the title screen's selection. It spawns the title sprite and three menu entries from the table
+ * at D_03004B70 (copied from ROM), runs each entry's callback once per frame until one returns a
+ * result, then removes the sprites. It returns 0 when the result is 2 and -1 otherwise. Called by
+ * sub_080015C4.
+ */
+s32 runTitleSelect(void) {
     u32 t4;
     u8 buf[0x100];
     u16 *title;

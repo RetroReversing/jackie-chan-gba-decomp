@@ -20,7 +20,7 @@ extern M2C_UNK actorLinkedAnimGate;
 
 /**
  * Stores two values in the object at +0x44 and +0x48 and installs actorLinkedAnimGate as its step
- * callback at +0x20. sub_0800F630 calls it to start the linked-animation gate.
+ * callback at +0x20. creatureInit calls it to start the linked-animation gate.
  */
 void objSetLinkedAnimGate(void *obj, s32 value44, s32 value48) {
     M2C_FIELD(obj, s32 *, 0x44) = value44;

@@ -49,7 +49,7 @@ extern u8 gObjAnimTable[][12];
 s32 randNext(void);
 u32 randModulo(s32, s32);
 s32 spriteOffscreenX(Actor *);
-extern void sub_08013E54(void);
+extern void actorWalkStep(void);
 extern void actorBeginTargetState(void);
 
 extern u32 gRelocBase;
@@ -139,5 +139,5 @@ void actorStartWalk(Actor *self) {
     }
     if (actor->child != NULL)
         SetAnim(partner->sprite, 1);
-    self->update = sub_08013E54;
+    self->update = actorWalkStep;
 }

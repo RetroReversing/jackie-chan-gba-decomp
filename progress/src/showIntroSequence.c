@@ -37,7 +37,12 @@ static inline void fadeIn(Screen *s) {
 }
 static inline void setKeys(Screen *s, u16 m) { s->m8 |= m; }
 
-s32 sub_080035D4(void) {
+/**
+ * Shows the intro screens. It clears the display map, loads three background layers from ROM one after
+ * another with a fade out and in between them, and starts a short counter. It returns 1 when the
+ * sequence is done. Called by gameMainLoop.
+ */
+s32 showIntroSequence(void) {
     clearMap(&D_03004AE0);
     D_03004AE0.m8 |= 0xFFFF;
     *(u16 *)0x04000008 = 0x1D00;

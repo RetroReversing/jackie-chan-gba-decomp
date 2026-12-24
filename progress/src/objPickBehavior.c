@@ -9,8 +9,8 @@ void wanderStartMove(Obj *, u32, u32);
 void objRunAltCallback(Obj *);
 void objStartIdleState(Obj *);
 void objLinkedStateAltTick(Obj *);
-extern Kind D_03005370[];
-extern u8 D_03003C88;
+extern Kind creatureVariantTable[];
+extern u8 idleRateShift;
 extern u8 gLinkedStateCountdown;
 extern Range wanderRange;
 
@@ -44,11 +44,11 @@ static inline void start(Obj *o) {
  */
 void objPickBehavior(Obj *o) {
     u32 kindIdx = 0x7F & o->m5;
-    u8 behaviorFlags = D_03005370[kindIdx].mA;
+    u8 behaviorFlags = creatureVariantTable[kindIdx].mA;
     Obj *a = o;
     u32 roll;
 
-    o->m2B = D_03005370[kindIdx].m4[D_03003C88];
+    o->m2B = creatureVariantTable[kindIdx].m4[idleRateShift];
     roll = RandN(0xFF);
     if ((s32)roll <= 0x27 && (behaviorFlags & 1)) {
         set_anim(o->m18, 1);

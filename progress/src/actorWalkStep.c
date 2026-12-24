@@ -49,7 +49,7 @@ extern u32 gRelocBase;
 extern Kind D_030053C0[];
 void sub_08009A3C(Obj *);
 void sub_08013A0C(Obj *);
-void sub_080129CC(Obj *);
+void actorIdleStep(Obj *);
 
 static inline void SetAnim(Anim *anim, u8 id)
 {
@@ -69,16 +69,22 @@ static inline void ChangeAnim(Anim *anim, u8 id)
     }
 }
 
-void sub_08013E54(Obj *arg0)
+/**
+ * Per-frame step for an actor that is walking. On the first frame it stops the velocity, switches the
+ * callbacks and sets a 0xA0-frame wait. Afterwards it stops the walk when the actor reaches its limit,
+ * runs out of steps, or stops moving, then switches the animation and installs actorIdleStep as the
+ * next step.
+ */
+void actorWalkStep(Obj *arg0)
 {
     Obj *obj;
     u32 p;
     u32 base;
     u32 *bank;
     u16 **slot;
-    s32 out;
+    s32 stopNow;
 
-    do { do { out = 0; } while (0); } while (0);
+    do { do { stopNow = 0; } while (0); } while (0);
     obj = arg0;
 
     slot = &arg0->link;
@@ -88,7 +94,7 @@ void sub_08013E54(Obj *arg0)
     if (p) { p = *(u16 *)p; if (p & 0x10000) base = 0; p += base; }
 
     if (!(arg0->flags & 1)) {
-        do { arg0->vx = out; arg0->vy = out; arg0->vz = out; } while (0);
+        do { arg0->vx = stopNow; arg0->vy = stopNow; arg0->vz = stopNow; } while (0);
         arg0->b7 = 0;
         arg0->b0 = 1;
         arg0->callback2 = sub_08013A0C;
@@ -96,13 +102,13 @@ void sub_08013E54(Obj *arg0)
         arg0->wait = 0xA0;
     } else {
         Anim *anim;
-        s32 lim = D_03003E30.p[arg0->anim->slot]->h << 8;
-        u32 max = lim + 0xD000;
+        s32 limitX = D_03003E30.p[arg0->anim->slot]->h << 8;
+        u32 maxX = limitX + 0xD000;
         u32 x = arg0->x;
 
         do { do { anim = arg0->anim; } while (0); } while (0);
-        if ((x > max && !arg0->f3) || (obj->x < lim + 0x2000 && obj->f3))
-            do { do { out = -1; } while (0); } while (0);
+        if ((x > maxX && !arg0->f3) || (obj->x < limitX + 0x2000 && obj->f3))
+            do { do { stopNow = -1; } while (0); } while (0);
 
         if ((obj->flags & 0x404) && obj->f3)
             do { obj->vy = 0; } while (0);
@@ -114,7 +120,7 @@ void sub_08013E54(Obj *arg0)
         else if ((obj->flags & 0x1010) && !obj->f5)
             obj->vz = 0;
 
-        if (--arg0->count == 0 || (!obj->vx && !obj->vy && !obj->vz) || out) {
+        if (--arg0->count == 0 || (!obj->vx && !obj->vy && !obj->vz) || stopNow) {
             obj->vx = 0;
             obj->vy = 0;
             obj->vz = 0;
@@ -124,7 +130,7 @@ void sub_08013E54(Obj *arg0)
                 ChangeAnim(((Obj *)p)->anim, 7);
                 ((Obj *)p)->anim->flags2 &= 0xF7;
             }
-            arg0->callback = sub_080129CC;
+            arg0->callback = actorIdleStep;
         }
     }
 }

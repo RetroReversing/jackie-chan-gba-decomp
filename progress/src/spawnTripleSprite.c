@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08002B78();                             /* extern */
+M2C_UNK flagSavedObjRefs();                             /* extern */
 M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK spawnSpriteAt(s32, u16, u32, u32);           /* extern */
 M2C_UNK actorStopFacingStep(u16 *);                        /* extern */
@@ -57,7 +57,7 @@ void spawnTripleSprite(void *obj) {
     spawnSpriteAt(0x48, (u16) (posX - 0x28), posY, posZ);
     spawnSpriteAt(0x44, (u16) (posX + 0x28), posY, posZ);
     spawnSpriteAt(0x4F, (u16) (posX + 0x50), posY, posZ);
-    sub_08002B78();
+    flagSavedObjRefs();
     actorStopFacingStep(actor);
     setCmdByte(9);
     M2C_FIELD(obj, M2C_UNK **, 0x24) = &objBeginFade;

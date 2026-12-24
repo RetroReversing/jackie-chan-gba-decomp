@@ -2,7 +2,7 @@ typedef struct { u8 name[3]; u32 score; } Score;
 extern Score D_03003C90[][3];
 extern u8 D_03003E80;
 extern u32 D_03003E14;
-extern u8 D_03003E18[];
+extern u8 nameLetters[];
 void sub_08001E4C(void);
 
 static inline s32 qualifies(u8 stage) {
@@ -25,7 +25,7 @@ void sub_0800ECC4(void) {
             D_03003C90[D_03003E80][i] = D_03003C90[D_03003E80][i - 1];
         D_03003C90[D_03003E80][pos].score = D_03003E14;
         for (j = 0; j < 3; j++)
-            D_03003C90[D_03003E80][pos].name[j] = D_03003E18[j];
+            D_03003C90[D_03003E80][pos].name[j] = nameLetters[j];
         sub_08001E4C();
     }
 }

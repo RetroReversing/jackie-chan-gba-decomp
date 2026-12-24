@@ -7,7 +7,7 @@ u32 randNext(void);
 u32 randModulo(u32, u32);
 s32 spriteOffscreenX(Obj *);
 s32 actorStartAnimByOrder(Obj *, void (*)(Obj *));
-void sub_080129CC(Obj *);
+void actorIdleStep(Obj *);
 void actorStartWalk(Obj *);
 extern u32 gRelocBase;
 extern Range gActorRangeTable[];
@@ -64,8 +64,8 @@ void objPickIdleAction(Obj *o) {
         y = RandRange(gActorRangeTable[self->m5 > 5].m4, gActorRangeTable[self->m5 > 5].m6);
         self->m44 = x;
         self->m48 = y;
-        if (actorStartAnimByOrder(self, sub_080129CC) == 0)
-            self->m20 = sub_080129CC;
+        if (actorStartAnimByOrder(self, actorIdleStep) == 0)
+            self->m20 = actorIdleStep;
     } else if (roll <= 0x1D) {
         o->m20 = actorStartWalk;
     } else {

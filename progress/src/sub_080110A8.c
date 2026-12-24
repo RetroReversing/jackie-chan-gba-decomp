@@ -24,7 +24,7 @@ typedef struct {
     u8 a;
     u8 pad[11];
 } Rec;
-extern Rec D_03005370[];
+extern Rec creatureVariantTable[];
 extern u8 D_03004B20;
 s32 objTryAllocSlot(u16 mode);
 void sub_0801BE48(void *, Sprite *, u8);
@@ -42,7 +42,7 @@ void sub_080110A8(Obj *obj) {
     obj->m68 = 0;
     obj->m6C = 0;
     obj->m70 = 0;
-    sub_0801BE48(&D_03004B20, obj->m18, D_03005370[0x7F & obj->kind].a);
+    sub_0801BE48(&D_03004B20, obj->m18, creatureVariantTable[0x7F & obj->kind].a);
     SetAnim(obj->m18, 0x10);
     obj->m18->mC &= 0xBF;
     switch (obj->m14) {

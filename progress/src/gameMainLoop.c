@@ -10,7 +10,7 @@ typedef struct {
     u16 id;
     u16 value;
 } Entry;
-extern u8 D_03003E18[];
+extern u8 nameLetters[];
 extern u8 D_080223CC[];
 extern S D_03004AE0;
 extern u8 D_03004B20[];
@@ -35,7 +35,7 @@ void resetObjListAndInit(void);
 void runFrameHousekeeping(void);
 u16 runSequenceFromStart(void);
 s32 titleMenuLoop(void);
-s32 sub_080035D4(void);
+s32 showIntroSequence(void);
 s32 sub_0800DD68(void);
 s32 advanceSequenceStage(void);
 s32 sub_080015C4(void *, s32);
@@ -54,7 +54,7 @@ void gameMainLoop(void) {
 
     sub_080047FC();
     for (idx = 0; idx < 3; idx++) {
-        D_03003E18[idx] = 0;
+        nameLetters[idx] = 0;
     }
     initTableAndTimerChannel();
     saveSlotCheckIfEnabled();
@@ -86,7 +86,7 @@ void gameMainLoop(void) {
             D_03000B32 = titleMenuLoop();
             break;
         case 3:
-            D_03000B32 = sub_080035D4();
+            D_03000B32 = showIntroSequence();
             break;
         case 5:
             D_03000B32 = sub_0800DD68();

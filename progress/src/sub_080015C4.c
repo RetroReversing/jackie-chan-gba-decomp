@@ -4,10 +4,10 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern u32 m2c_bits;
 extern f32 m2c_fbits;
-M2C_UNK sub_08001B50(s32);
+M2C_UNK stageSetup(s32);
 M2C_UNK stageTeardown();
 M2C_UNK blendQueueUpdate();
-s32 sub_08003E1C();
+s32 runTitleSelect();
 M2C_UNK objSpawnEntity(s32);
 M2C_UNK objUpdateAll();
 M2C_UNK waitFrames(u8);
@@ -129,7 +129,7 @@ var_r9 = 6;
 D_03003E88 = 0;
 if ((u8)(u32)var_r7 & 0x10000) { do { do { do { var_r10 = 0; } while (0); } while (0); } while (0); }
 gPhaseStarted = 1;
-sub_08001B50(0);
+stageSetup(0);
 do { do { resetSceneState(); } while (0); } while (0);
 if (var_r7 != 0) {
 temp_r0 = allocZeroedBlock16();
@@ -169,7 +169,7 @@ do { var_r5=0; } while (0);
 }
 D_03003E88 = (u16) (D_03003E88 + 1);
 if (0xC & (gKeysPressed)) {
-if (sub_08003E1C() == 0) {
+if (runTitleSelect() == 0) {
 counterStart(7, ((void *)0));
 do { var_r5 = 0; } while (0);
 var_r9 = 1;

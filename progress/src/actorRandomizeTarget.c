@@ -33,7 +33,7 @@ void actorUpdateWalk(Actor *);
 s32 sub_08014298(Actor *, void *);
 s32 sub_08014354(Actor *, void *);
 s32 actorStartAnimByOrder(Actor *, void *);
-void sub_080129CC(void);
+void actorIdleStep(void);
 
 extern u32 gRelocBase;
 struct SprTab { u8 pad[0xC]; struct { u8 pad[0x16]; u16 m16; } *table[1]; };
@@ -123,7 +123,7 @@ void actorRandomizeTarget(Actor *actor) {
         y = randRange(gActorRangeTable[actor->m5 > 5].m4, gActorRangeTable[actor->m5 > 5].m6);
         actor->m44 = x;
         actor->m48 = y;
-        if (actorStartAnimByOrder(actor, sub_080129CC) == 0)
-            actor->m20 = sub_080129CC;
+        if (actorStartAnimByOrder(actor, actorIdleStep) == 0)
+            actor->m20 = actorIdleStep;
     }
 }

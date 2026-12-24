@@ -28,7 +28,7 @@ struct Obj {
 
 struct Range { u16 lo0; u16 hi0; u16 lo1; u16 hi1; };
 struct Slot { u8 pad0[0xA]; u8 flags; u8 padB; };
-extern struct Slot D_03005370[];
+extern struct Slot creatureVariantTable[];
 
 extern void sub_080116FC(void);
 extern void sub_08010EE0(void);
@@ -97,7 +97,7 @@ void sub_080100E0(struct Obj *obj)
         obj->callback = sub_08010EE0;
     } else if (r <= 0x27) {
         obj->callback = sub_08010234;
-    } else if (r <= 0x81 && (D_03005370[obj->slot & 0x7F].flags & 0x20)) {
+    } else if (r <= 0x81 && (creatureVariantTable[obj->slot & 0x7F].flags & 0x20)) {
         obj->callback = sub_08011974;
     } else {
         do { do { do { do { do { do { SetAnim(obj->spr, D_083C5260[self->link != 0]); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);

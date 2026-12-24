@@ -74,6 +74,8 @@ static inline void triggerE(Obj *o, void (*cb)(Obj *)) {
 void sub_0800CA7C(Obj *o) {
     Obj *a;
     Obj *e;
+    Obj *t, *r;
+    void (*cb)(Obj *);
     a = o;
 
     if ((s32)(o->f28 << 29) < 0) {
@@ -111,7 +113,15 @@ void sub_0800CA7C(Obj *o) {
         } else if ((gKeysHeld & 2) && (gKeysPressed & 0x40) && (a->mE4 & 2)) {
             triggerE(o, actorInitScriptCursor);
         } else if ((gKeysHeld & 2) && (gKeysPressed & 0x140) == 0x140) {
-            do { do { trigger(o, actorStartScriptB); } while (0); } while (0);
+            { 
+            cb = actorStartScriptB; if ((u8)(u32)cb & 0x100) { if (o->type == 4) o->m20 = 0; }
+            if (o->m84) {
+                u32 base;
+                { u32 *anchor = &gRelocBase; t = (Obj *)o->m84; base = *anchor; }
+                if ((u16)(u32)t & 0x10000) t = 0;
+                if (t) { t = (Obj *)(u32)*(u16 *)t; if ((u8)(u32)t & 0x100) t = 0; t = (Obj *)((u32)t + base); }
+                goto P;
+            } else { r = 0; if ((u8)(u32)cb & 0x100) { r = o; if (o->type == 4) o->m20 = 0; } goto Y; }  }
         } else if ((gKeysHeld & 0x142) == 0x142) {
             u32 v;
             if (o->m18->mC & 1)
@@ -130,11 +140,33 @@ void sub_0800CA7C(Obj *o) {
             if (gKeysPressed & 2)
                 sub_0800D504(o, 0);
         } else if ((gKeysHeld & 1) && (gKeysPressed & 0x40) && (a->mE4 & 4)) {
-            do { do { trigger(o, scriptCursorResetAlt); } while (0); } while (0);
+            { do { do {
+            cb = scriptCursorResetAlt; 
+            if (o->m84) {
+                u32 base;
+                { u32 *anchor = &gRelocBase; t = (Obj *)o->m84; base = *anchor; }
+                if ((u16)(u32)t & 0x10000) t = 0;
+                if (t) { t = (Obj *)(u32)*(u16 *)t; if ((u8)(u32)t & 0x100) t = 0; t = (Obj *)((u32)t + base); }
+                goto P;
+            } else { r = 0; if ((u8)(u32)cb & 0x100) { if (o->type == 4) o->m20 = 0; } goto Y; } } while (0); } while (0); }
         } else if ((gKeysHeld & 1) && (gKeysPressed & 0x100) && (o->mE4 & 0x100)) {
             o->m20 = actorInitIdleState;
         } else if ((gKeysHeld & 1) && (gKeysHeld & 2) && (a->mE4 & 0x20)) {
-            do { do { trigger(o, actorInitScriptCursorB); } while (0); } while (0);
+            { 
+            cb = actorInitScriptCursorB;
+            if (o->m84) {
+                u32 base;
+                { u32 *anchor = &gRelocBase; t = (Obj *)o->m84; base = *anchor; }
+                if ((u16)(u32)t & 0x10000) t = 0;
+                if (t) { t = (Obj *)(u32)*(u16 *)t; if ((u8)(u32)t & 0x100) t = 0; t = (Obj *)((u32)t + base); }
+                P: if ((u8)(u32)t & 0x100) ((DeadEnd *)0)();
+             goto Z; } else { r = 0; if ((u8)(u32)cb & 0x100) { r = o; o->m58 = o->mE4; } } Y: t = r; Z:
+            
+            if (t && t->type == 4) {
+                t->m18->mC |= 0x10;
+                objClearSubState(t);
+            }
+            o->m20 = cb;  }
         }
     }
 }

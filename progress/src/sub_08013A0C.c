@@ -17,7 +17,7 @@ extern SpeedRange gActorRangeTable[];
 s32 randNext();
 s32 randModulo(s32, s32);
 s32 actorStartAnimByOrder();
-void sub_080129CC();
+void actorIdleStep();
 
 static inline u32 RandRange(u32 a, u32 b) {
     if (a < b) {
@@ -44,5 +44,5 @@ void sub_08013A0C(SpeedObj *obj) {
     y = RandRange(gActorRangeTable[obj->type > 5].yMin, gActorRangeTable[obj->type > 5].yMax);
     obj->velX = x;
     obj->velY = y;
-    SetAnim(obj, sub_080129CC);
+    SetAnim(obj, actorIdleStep);
 }

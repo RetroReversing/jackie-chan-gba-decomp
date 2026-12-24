@@ -24,7 +24,12 @@ void sub_08008D1C(Obj *, s32);
 void sub_0801E2D4(void *, void *, u32);
 
 static inline void setLv(Disp *p, u8 v) { p->m10 = 0; p->m2 = v; p->m3 = v; }
-u16 sub_08007EC8(s32 arg0) {
+/**
+ * Runs a menu screen until the player makes a choice and returns the chosen value (the menu's m1C
+ * field). It sets up the menu from the given id, runs its per-frame and input callbacks each frame,
+ * and resets the display records around each run. Called by runSequenceFromStart.
+ */
+u16 runMenuScreen(s32 arg0) {
     u16 pal[256];
     u32 fill;
     s32 flag;

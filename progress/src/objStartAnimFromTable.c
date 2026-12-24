@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08020D3C();                             /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_080129CC;
+extern M2C_UNK actorIdleStep;
 
 typedef struct {
     char pad0[0x8];
@@ -33,7 +33,7 @@ extern s32 gObjAnimTable[][3];
 
 /**
  * Starts an object's animation from gObjAnimTable: it sets the sprite's frame from the table entry for
- * the object's current animation index, clears the sprite's flags, installs sub_080129CC and
+ * the object's current animation index, clears the sprite's flags, installs actorIdleStep and
  * objRunAltCallback as callbacks, then calls sub_08020D3C. Called by sub_08013920.
  */
 void objStartAnimFromTable(void *obj) {
@@ -47,7 +47,7 @@ void objStartAnimFromTable(void *obj) {
     do { (((Rec_sub_0801498C_temp_r2 *) sprite)->m9) = 0;
     (((Rec_sub_0801498C_temp_r2 *) sprite)->mB) = 0;
     (((Rec_sub_0801498C_temp_r2 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_0801498C_temp_r2 *) sprite)->mC));
-    M2C_FIELD(obj, M2C_UNK **, 0x24) = &sub_080129CC;
+    M2C_FIELD(obj, M2C_UNK **, 0x24) = &actorIdleStep;
     M2C_FIELD(obj, M2C_UNK **, 0x20) = &objRunAltCallback; } while (0);
     sub_08020D3C();
 }

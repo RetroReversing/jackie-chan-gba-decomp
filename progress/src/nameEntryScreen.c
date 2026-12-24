@@ -8,7 +8,7 @@ void objUpdateAll(void);
 void sub_0801BE90(void *, s32);
 
 extern u8 D_03004B20;
-extern u8 D_03003E18[];
+extern u8 nameLetters[];
 extern u16 gKeysPressed;
 extern u32 gRelocBase;
 
@@ -26,7 +26,13 @@ static inline void set_anim(Spr *s, u8 v) {
     s->mC &= 0xF7;
 }
 
-void sub_0800E80C(void) {
+/**
+ * Runs the three-letter name entry screen. It spawns a cursor and three letter sprites, then lets the
+ * player cycle each letter through 26 letters with up and down and move the cursor with left and
+ * right. Pressing A or Start on the last letter confirms, and the chosen letters are saved to
+ * nameLetters. Called by runChoicePrompt.
+ */
+void nameEntryScreen(void) {
     Obj *letters[3];
     Obj *cursor;
     s32 run;
@@ -45,7 +51,7 @@ void sub_0800E80C(void) {
         { u32 base; u16 *h = objSpawnEntity(0xE); base = (u32)&gRelocBase; base = *(u32 *)base; do { do { do { if (h) { h = (u16 *)(u32)*h; if ((u16)(u32)h & 0x10000) h = 0; h = (u16 *)((u32)h + base); }  } while (0); } while (0); } while (0); k = i << 2; slot = (Obj **)((u8 *)letters + k); *slot = (Obj *)h;  }
         (*slot)->m18->mE = 0x6E + i * 13;
         (*slot)->m18->m12 = 0x82;
-        (*slot)->m18->m9 = D_03003E18[i];
+        (*slot)->m18->m9 = nameLetters[i];
     }
     run = -1;
     sel = 0;
@@ -78,7 +84,7 @@ void sub_0800E80C(void) {
         }
     }
     for (i = 0; i < 3; i++) {
-        D_03003E18[i] = letters[i]->m18->m9;
+        nameLetters[i] = letters[i]->m18->m9;
         letters[i]->m18->mC |= 0x10;
     }
 }

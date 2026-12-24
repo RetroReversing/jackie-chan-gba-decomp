@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_080129CC;
+extern M2C_UNK actorIdleStep;
 
 /**
  * Per-frame alternate callback for an object in a timed animation state. It decrements
  * gLinkedStateCountdown while it is above zero, then sets the object's update callback to
- * sub_080129CC. It is called from objEnterTimedAnim and sub_08013B6C.
+ * actorIdleStep. It is called from objEnterTimedAnim and sub_08013B6C.
  */
 void objTimedAnimAltTick(void *obj) {
     u8 temp_r0;
@@ -30,5 +30,5 @@ void objTimedAnimAltTick(void *obj) {
     if (temp_r0 != 0) {
         *(u8 *)0x03005124 = temp_r0 - 1;
     }
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_080129CC;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorIdleStep;
 }

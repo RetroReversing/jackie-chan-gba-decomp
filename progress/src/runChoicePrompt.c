@@ -5,7 +5,7 @@ u16 *objSpawnEntity(s32);
 void objUpdateAll(void);
 void waitFrames(s32);
 void keyPollInput(void);
-void sub_0800E80C(void);
+void nameEntryScreen(void);
 void captureSaveSnapshot(void);
 void sub_0800ECC4(void);
 s32 stageTimeExpired(void);
@@ -57,7 +57,7 @@ void runChoicePrompt(void) {
                 stillHeld = 0;
         } while (stillHeld);
         set_anim(promptObj->m18, 0);
-        sub_0800E80C();
+        nameEntryScreen();
         sub_0800ECC4();
     }
     if (gSequenceStage == 0xD)

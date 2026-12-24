@@ -4,7 +4,7 @@ void vblankIntrWait(void);
 static inline void W(u16 n) { u16 j; for (j = 0; j < n; j++) vblankIntrWait(); }
 /**
  * Polls the keys once per frame for up to frames frames, and returns early when a key is newly
- * pressed. Each frame it waits for vblank through vblankIntrWait. Its callers are sub_08001CD0 and
+ * pressed. Each frame it waits for vblank through vblankIntrWait. Its callers are saveSlotTransfer and
  * sub_0801A320, which are not yet named.
  */
 void waitFramesOrKeyPress(u16 frames) { u16 frame; frame = 0; if (frame < frames) { do { keyPollInput(); if (gKeysPressed != 0) break; W(1); frame++; } while (frame < frames); } }

@@ -10,7 +10,7 @@ extern void sub_08011924();
 extern u8 D_08022B89[];
 extern u8 D_083C5260[];
 extern u32 gRelocBase;
-extern u8 D_03003C88;
+extern u8 idleRateShift;
 extern u16 *curActorPtr;
 
 static inline void *resolveO(u16 **slot, u32 base) {
@@ -41,7 +41,7 @@ void sub_0800F818(Actor *self) {
         setAnim(self->sprite, D_083C5260[*link != 0]);
         if (*link == 0) {
             if (randModulo(randNext(), 0xFF) <= 0x95) {
-                if (cur->mE0 != 0 && randModulo(randNext(), 0xFF) < ({u8 *t; u8 i; u8 v; do { do { do { t = D_08022B89; } while (0); } while (0); } while (0); i = D_03003C88; v = t[i]; v;})
+                if (cur->mE0 != 0 && randModulo(randNext(), 0xFF) < ({u8 *t; u8 i; u8 v; do { do { do { t = D_08022B89; } while (0); } while (0); } while (0); i = idleRateShift; v = t[i]; v;})
                     && *link == 0 && sub_08009834(self, 0x2D, 3) == 0) {
                     self->state = sub_08011924;
                 }

@@ -71,7 +71,7 @@ void actorSuspend(Obj *);
 
 extern Rec gObjAnimTable[];
 extern Range gActorRangeTable[];
-extern u8 D_03003C88;
+extern u8 idleRateShift;
 extern s32 gRelocBase;
 extern u8 D_083C5268[];
 
@@ -165,8 +165,8 @@ void objInitByKind(Obj *arg0) {
         obj->f8C = actorSuspend;
         obj->f88 = objSetKindAnim;
     }
-    obj->b2C = gObjAnimTable[arg0->b5].f1[D_03003C88];
-    obj->b2B = gObjAnimTable[arg0->b5].f4[D_03003C88];
+    obj->b2C = gObjAnimTable[arg0->b5].f1[idleRateShift];
+    obj->b2B = gObjAnimTable[arg0->b5].f4[idleRateShift];
     posX = RandRange(gActorRangeTable[arg0->b5 > 5 ? 1 : 0].m0, gActorRangeTable[arg0->b5 > 5 ? 1 : 0].m0);
     posY = RandRange(gActorRangeTable[arg0->b5 > 5 ? 1 : 0].m4, gActorRangeTable[arg0->b5 > 5 ? 1 : 0].m6);
     objSetPosition(arg0, posX, posY);

@@ -19,58 +19,63 @@ typedef struct Obj {
 } Obj;
 extern u32 gRelocBase;
 extern u32 gMotionLimit;
-s32 sub_0800A514(Obj *, void *);
+extern u8 gSpriteTable[];
+s32 objOutsideCamera(Obj *, void *);
 
+/**
+ * Copies an object's motion values and draw flags into its sprite. If the object has a linked partner
+ * of kind 4, the partner's timing and flip flags are updated to match. The object is then marked (bit
+ * b2) when it has drifted outside its camera window.
+ */
 void objSyncSprite(Obj *o) {
-    Spr *s = o->spr;
-    u32 lim;
-    Obj *p;
-    u32 v;
+    Spr *spr = o->spr;
+    u32 motionLimit;
+    Obj *linked;
     u32 base;
-    u32 *bank;
+    u32 *anchor;
 
-    s->mE = o->m5C >> 8;
-    s->mD = o->m5C;
-    lim = gMotionLimit;
-    s->m12 = (lim - o->m64 - o->m60) >> 8;
-    s->m11 = lim - o->m64 - o->m60;
+    spr->mE = o->m5C >> 8;
+    spr->mD = o->m5C;
+    motionLimit = gMotionLimit;
+    spr->m12 = (motionLimit - o->m64 - o->m60) >> 8;
+    spr->m11 = motionLimit - o->m64 - o->m60;
     o->c2 = 0;
     if (o->link) {
-        bank = &gRelocBase; p = (Obj *)o->link; do { base = *bank; } while (0); if ((u16)(u32)p & 0x10000) p = 0; if (p) { p = (Obj *)(u32)*(u16 *)p; if ((u16)(u32)p & 0x10000) p = 0; p = (Obj *)((u32)p + base); }
-        if ((u16)(u32)p & 0x10000) p = 0;
-        if (p && p->kind == 4) {
-            p->m5C = o->m5C;
-            p->m60 = o->m60;
-            p->m64 = o->m64 ? o->m64 - 1 : 0;
+        anchor = &gRelocBase; linked = (Obj *)o->link; do { base = *anchor; } while (0); if ((u16)(u32)linked & 0x10000) linked = 0; if (linked) { linked = (Obj *)(u32)*(u16 *)linked; if ((u16)(u32)linked & 0x10000) linked = 0; linked = (Obj *)((u32)linked + base); }
+        if ((u16)(u32)linked & 0x10000) linked = 0;
+        if (linked && linked->kind == 4) {
+            linked->m5C = o->m5C;
+            linked->m60 = o->m60;
+            linked->m64 = o->m64 ? o->m64 - 1 : 0;
             if (o->spr->flags & 1)
-                p->spr->flags |= 1;
+                linked->spr->flags |= 1;
             else
-                p->spr->flags &= 0xFE;
+                linked->spr->flags &= 0xFE;
             if (o->spr->flags & 2)
-                p->spr->flags |= 2;
+                linked->spr->flags |= 2;
             else
-                p->spr->flags &= 0xFD;
+                linked->spr->flags &= 0xFD;
             if (o->spr->flags & 4)
-                p->spr->flags |= 4;
+                linked->spr->flags |= 4;
             else
-                p->spr->flags &= 0xFB;
+                linked->spr->flags &= 0xFB;
             if (o->kind == 3) {
                 if ((u32)o->mD8 << 31) {
                     if (!(o->spr->flags & 0x10))
-                        p->spr->flags &= 0xEF;
+                        linked->spr->flags &= 0xEF;
                     else
-                        p->spr->flags |= 0x10;
+                        linked->spr->flags |= 0x10;
                 }
             } else {
                 if (!(o->spr->flags & 0x10))
-                    p->spr->flags &= 0xEF;
+                    linked->spr->flags &= 0xEF;
                 else
-                    p->spr->flags |= 0x10;
+                    linked->spr->flags |= 0x10;
             }
-            p->spr->m23 = o->spr->m23;
-            p->spr->m15 = o->spr->m15;
+            linked->spr->m23 = o->spr->m23;
+            linked->spr->m15 = o->spr->m15;
         }
     }
-    if (o->m2 != *(u8 *)0x08022A97 && (s32)(*(u8 *)o << 27) < 0 && sub_0800A514(o, (void *)0x03003E30) && (!(u32)(*((u8 *)o + 0x28) << 31) || (o->m58 & 1)))
+    if (o->m2 != *(u8 *)0x08022A97 && (s32)(*(u8 *)o << 27) < 0 && objOutsideCamera(o, (void *)gSpriteTable) && (!(u32)(*((u8 *)o + 0x28) << 31) || (o->m58 & 1)))
         o->b2 = 1;
 }

@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08001CD0(s32);                          /* extern */
+M2C_UNK saveSlotTransfer(s32);                          /* extern */
 
 /**
  * Writes the save slot if saving is enabled: when the flag word at 0x03004FC4 is zero it calls the
- * save routine sub_08001CD0 with -1. The sibling saveSlotCheckIfEnabled calls the same routine with 0
+ * save routine saveSlotTransfer with -1. The sibling saveSlotCheckIfEnabled calls the same routine with 0
  * to verify instead. The -1 meaning (write) is inferred from the code.
  */
 void saveSlotWriteIfEnabled(void) {
     if (*(s32 *)0x03004FC4 == 0) {
-        sub_08001CD0(-1);
+        saveSlotTransfer(-1);
     }
 }
