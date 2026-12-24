@@ -8846,14 +8846,6 @@
   "score_after": 4015
  },
  {
-  "function": "sub_0800E5B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] not worked beyond one typed draft (14020 offline, above saved best); handle-resolve register allocation",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798076686.101685,
-  "score_before": 6258,
-  "score_after": 6258
- },
- {
   "function": "loadSequenceStage",
   "text": "jc-gt: saved best 470. ~60 variants of spawnTier/resolve/do-while weights stay at 470: the target keeps the D_03003E14 read in r6 and the resolved obj in r4 (ours swapped), plus one extra adds r2,r7 in the a/b block.",
   "by": "manual-30838bdac0ab4c8c",
@@ -9041,15 +9033,6 @@
   "score_after": 3120
  },
  {
-  "function": "sub_0800E5B4",
-  "text": "jc-hp: fresh typed source (inline resolve(u16*) + set_anim(spr,v) + tick(), for/while(!done) loop, fenced base read) scores 7474 (-fno-gcse 6567) vs saved 6258; structure is right. Blocker: second/third sprite handles get r4/r5 instead of r10/r9, so constants (0 in r5, &gRelocBase r6, timer r7) shift. See sub_0800E80C matched C for the style.",
-  "by": "manual-437fbb8b480f447e",
-  "created_at": 1798080367.839292,
-  "score_before": 7474,
-  "score_after": 7474,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
- },
- {
   "function": "sub_08002B78",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: 80 helper forms (bit16 test, volatile ldrh, fenced base, return/out, 5 OR spellings) floor at 110. Target base in r4 for calls 2-5,12,13 means r1 and r3 are busy at the base load.",
   "by": "manual-437fbb8b480f447e",
@@ -9100,29 +9083,12 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
  },
  {
-  "function": "sub_0800E5B4",
-  "text": "jc-hp: fresh typed rewrite 7474 vs saved 6258; second/third sprite handles land in r4/r5, target r10/r9.",
-  "by": "manual-437fbb8b480f447e",
-  "created_at": 1798081489.276839,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
- },
- {
   "function": "sub_08002B78",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted beyond judging; 3 agents floor at 110.",
   "by": "manual-9906984121f24d07",
   "created_at": 1798081586.581045,
   "score_before": 110,
   "score_after": 110
- },
- {
-  "function": "sub_0800E5B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: typed rewrite (count/title/num/done on stack) 11503; yes/no handles should sit in r10/r9 and count at sp+0x10C; not solved.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798081734.802219,
-  "score_before": 6258,
-  "score_after": 6258
  },
  {
   "function": "sub_0800C820",
@@ -12984,5 +12950,118 @@
   "score_before": 1605,
   "score_after": 1605,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] not worked beyond one typed draft (14020 offline, above saved best); handle-resolve register allocation",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798076686.101685,
+  "score_before": 6258,
+  "score_after": 6258
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "jc-hp: fresh typed source (inline resolve(u16*) + set_anim(spr,v) + tick(), for/while(!done) loop, fenced base read) scores 7474 (-fno-gcse 6567) vs saved 6258; structure is right. Blocker: second/third sprite handles get r4/r5 instead of r10/r9, so constants (0 in r5, &gRelocBase r6, timer r7) shift. See sub_0800E80C matched C for the style.",
+  "by": "manual-437fbb8b480f447e",
+  "created_at": 1798080367.839292,
+  "score_before": 7474,
+  "score_after": 7474,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "jc-hp: fresh typed rewrite 7474 vs saved 6258; second/third sprite handles land in r4/r5, target r10/r9.",
+  "by": "manual-437fbb8b480f447e",
+  "created_at": 1798081489.276839,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: typed rewrite (count/title/num/done on stack) 11503; yes/no handles should sit in r10/r9 and count at sp+0x10C; not solved.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798081734.802219,
+  "score_before": 6258,
+  "score_after": 6258
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Typed rewrite from target (setAnim + inline handle resolve, count spilled and read as byte): 7540 after do-while wraps, saved 6258 better; &gRelocBase wants r6, h0/h3 want stack slots.",
+  "by": "manual-504763fb60394212",
+  "created_at": 1798093277.344358,
+  "score_before": 6258,
+  "score_after": 6258
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "jc-ji: typed rewrite from the target saved (score 5124, saved best): 4x spriteCreateAt, inline Resolve(handle) with s32 *bp=&gRelocBase, SetAnim(sub,anim), loop for(;;) with sel=!sel. Left: register allocation only - target keeps h2/h3 in sl/sb, zero r5, 0xF7 r4, spills h1,h4,done,count (frame 0x110); ours puts h3/h2 in r4/r5 (cse propagates the handle into the inline copies, so h2/h3 outrank). Hoisting &gRelocBase into r6 needed the address pointer local (loop 130 RTL insns vs threshold).",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798095916.579561,
+  "score_before": 7474,
+  "score_after": 5124,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "See note: typed rewrite at 5124, only register allocation of the sprite handles left.",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798095916.759521,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No gain over 5124. prove_chain all 600 children: none. Target frame 0x110: h1@0x100, h4@0x104 (spilled), done@0x108, count@0x10c; wait in r7, sel r4, zero r5, &gRelocBase r6, h2 sl, h3 sb. Ours keeps h4 in r7 and spills wait. Resolve spellings x done placement x decl order (176 variants) and fence_solver found nothing better; moving done=0 after sel is structurally right (target stores it there) but shifts rows.",
+  "by": "manual-95c26203769a47f1",
+  "created_at": 1798101817.67604,
+  "score_before": 5124,
+  "score_after": 5124
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "jc-lc: saved 5124 -> 4916 (faithful; fences + u16* handles + SetAnim via inline helper). Random search of ~15k variants (Resolve spellings, decl order, init placement, loop shape, fences) and fence_solver: no structural gain. Still one spill short (frame 0x10c vs 0x110): target spills h1,h4,done,count with h2 sl, h3 sb, zero r5 shared setup+loop, separate 0xF7 in r4 (setup) and r8 (loop); ours shares 0xF7 across setup and loop and re-materialises zero.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111175.493157,
+  "score_before": 5124,
+  "score_after": 4916,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "jc-kx: 4916 -> 4901 saved (per-site resolve forms chosen jointly: sites 1,2,4 vu16 read, site 7 bit16 test). Structural gap remains (253 insns vs 241), so resolve spelling is not the blocker here.",
+  "by": "manual-a8b209fd82534225",
+  "created_at": 1798111737.400456,
+  "score_before": 4916,
+  "score_after": 4901,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "jc-lc: 4901 -> 4841 (per-SetAnim-site body chosen by random search: z=0 local for frame/timer, mask through a u8/s32 local). Textual fence search (1400) no gain after that. Frame still 0x10c vs 0x110.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798112761.963282,
+  "score_before": 4901,
+  "score_after": 4841,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "jc-mg: 4841 -> 3055 (frame now 0x110 as target; h2/h3 in sl/sb). Latest submission (rev 060fc...) is the same code with unused helpers removed, also 3055. Cause found (old_agbcc -dg/-dl): cse substitutes the handle for the inline resolver's copy, so each handle gets 3 refs per site (17 total), outranks wait/zero/&gRelocBase and takes low regs. Target needs <=7 refs (copy only). Passing the handle through a 64-bit param/local ((u32)h -> long long -> (u16*)(u32)) does that, at the cost of extra 'adds r2,r0' copies (most of the rest); no 32-bit spelling tried did (u16** param, union, struct, macro, do-while, goto, switch). Also a `zero` local passed to the SetAnim inline for setup and sel!=0 sites gives the target's single zero register. Left: register rotation r4/r5/r6 (target sel r4, zero r5, &gRelocBase r6; need priority sel > zero > base) and those copies. ~20k random variants of resolve/set forms, decl/init order, types and fences after that: no further gain. Next idea: find the natural source form that keeps the copy out of cse without DImode.",
+  "by": "manual-a8360f15176b4cf6",
+  "created_at": 1798115351.506908,
+  "score_before": 4841,
+  "score_after": 3055,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
+ },
+ {
+  "function": "sub_0800E5B4",
+  "text": "op-2: 3055 -> 65 (same instructions; only registers differ). What did it:\n1) Plain typed C per site: p = h; base = *bank; if (p) p = *p + base, one local p per site, with a self-feeding dead pair after the last use of the handles: dead = dead2 + (u32)p5; dead2 = dead;. delete_trivially_dead_insns keeps the pair (each use counts), so p outlives h in cse1 AND cse2 and the copy is not replaced by the handle; flow deletes it. 3055 -> 2600 with bank/zero/mask as locals.\n2) mask1 &= s->flags; s->flags = mask1 for setup site 3 gives ands r4,r2.\n3) one fence on RESOLVE(p8,h2) and one on p5 = h3 put h3 in sb, h2 in sl, count on the stack.\n4) base in r2 at the sel != 0 site: identical arms `if (keys) p5 = *p5; else p5 = *p5;` keep the key halfword (r1) alive across the base load; jump2 merges the arms and deletes the test.\nLeft (13 rows): reload registers only. With the handle resolve written as inline asm (refused by the judge) an untuned typed C is the ROM instruction for instruction except one inherited count byte: there the base load is itself a reload (ldr r1,[r6]), which advances reload's round robin (last_spill_reg). In C the base is a pseudo, so every later reload picks the previous register. An empty test whose operand is reloaded moves the round robin but leaves its ldr behind. Do not respell the resolves again.",
+  "by": "manual-63937e16dd26410d",
+  "created_at": 1798117408.110177,
+  "score_before": 3055,
+  "score_after": 65,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
  }
 ]
