@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 s32 objPickLinkedAnim(void *, M2C_UNK *);                /* extern */
-extern M2C_UNK sub_0800F818;
+extern M2C_UNK actorLinkedIdleTick;
 
 /**
  * Tries to start a linked animation on an actor with objPickLinkedAnim. If that does not start one, it
- * installs sub_0800F818 as the object's update callback so the object's per-frame logic takes over. It
+ * installs actorLinkedIdleTick as the object's update callback so the object's per-frame logic takes over. It
  * is called from several actor update paths.
  */
 void actorLinkedAnimGate(void *obj) {
-    if (objPickLinkedAnim(obj, &sub_0800F818) == 0) {
-        M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_0800F818;
+    if (objPickLinkedAnim(obj, &actorLinkedIdleTick) == 0) {
+        M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorLinkedIdleTick;
     }
 }

@@ -1,7 +1,7 @@
 extern u32 randNext(void);
 extern u32 randModulo(u32, u32);
 extern s32 objPickLinkedAnim(struct Obj *, s32);
-extern void sub_08011268(void);
+extern void actorEnterLinkedWander(void);
 
 struct Range { u16 minX; u16 maxX; };
 extern struct Range wanderRange;
@@ -33,13 +33,13 @@ static inline u32 RandRange(u32 a, u32 b)
 
 /* Starts an object wandering: picks a random x inside wanderRange, puts it on the floor (y = 0),
    sets its 120-frame timer, and hands it to the linked-animation start. If that start reports
-   nothing (returns 0), the object's update is set to sub_08011268. */
+   nothing (returns 0), the object's update is set to actorEnterLinkedWander. */
 void objInitWander(struct Obj *obj)
 {
     struct Obj *self = obj;
     self->x = RandRange(wanderRange.minX, wanderRange.maxX);
     self->y = 0;
     obj->timer = 0x78;
-    if (objPickLinkedAnim(obj, (s32)sub_08011268) == 0)
-        obj->func = sub_08011268;
+    if (objPickLinkedAnim(obj, (s32)actorEnterLinkedWander) == 0)
+        obj->func = actorEnterLinkedWander;
 }

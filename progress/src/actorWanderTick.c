@@ -7,48 +7,54 @@ void actorSetFacingFromTarget(Obj *);
 void actorChooseNextAction(void);
 void objStartWander(void *);
 
-void sub_08015FEC(Obj *arg) {
-    Obj *o = arg;
-    s32 flags;
-    s32 r;
+/**
+ * Per-frame tick for a wandering actor. Clears or sets the wander targets from its flag bits,
+ * then counts down its timer. When the timer runs out or there is no target left, it goes to the
+ * paused state and picks the next action. Otherwise it steers toward its target, or starts
+ * wandering if it has none.
+ */
+void actorWanderTick(Obj *actor) {
+    Obj *obj = actor;
+    s32 moveFlags;
+    s32 result;
 
-    if ((arg->m58 & 0x404) && (s32)(arg->f28 << 28) < 0) {
-        arg->m68 = 0;
-    } else if (o->m58 & 0x202) {
-        u32 v = (u32)(o->f28 << 28) >> 31;
-        if (v == 0)
-            o->m68 = v;
+    if ((actor->m58 & 0x404) && (s32)(actor->f28 << 28) < 0) {
+        actor->m68 = 0;
+    } else if (obj->m58 & 0x202) {
+        u32 bit = (u32)(obj->f28 << 28) >> 31;
+        if (bit == 0)
+            obj->m68 = bit;
     }
-    r = o->m58;
-    flags = r;
+    result = obj->m58;
+    moveFlags = result;
     {
-        u32 v;
-        if ((flags & 0x808) && (s32)(o->f28 << 26) < 0) {
-            v = 0;
+        u32 bit;
+        if ((moveFlags & 0x808) && (s32)(obj->f28 << 26) < 0) {
+            bit = 0;
             goto store;
         }
-        if (flags & 0x1010) {
-            v = (u32)(o->f28 << 26) >> 31;
-            if (v == 0) {
+        if (moveFlags & 0x1010) {
+            bit = (u32)(obj->f28 << 26) >> 31;
+            if (bit == 0) {
             store:
-                o->m70 = v;
+                obj->m70 = bit;
             }
         }
     }
-    if (--arg->timer == 0 || (o->m68 == 0 && o->m6C == 0 && o->m70 == 0)) {
-        objEnterPausedState(arg, actorChooseNextAction);
-    } else if (!(o->m58 & 1)) {
-        actorSetupWanderDefaults(arg);
+    if (--actor->timer == 0 || (obj->m68 == 0 && obj->m6C == 0 && obj->m70 == 0)) {
+        objEnterPausedState(actor, actorChooseNextAction);
+    } else if (!(obj->m58 & 1)) {
+        actorSetupWanderDefaults(actor);
     } else {
-        r = sub_080098B0(o, 0x32, 5);
-        if (r) {
-            if (r & 1)
-                o->m70 = o->m48;
-            if (r & 4)
-                o->m68 = o->m44;
+        result = sub_080098B0(obj, 0x32, 5);
+        if (result) {
+            if (result & 1)
+                obj->m70 = obj->m48;
+            if (result & 4)
+                obj->m68 = obj->m44;
         } else {
-            actorSetFacingFromTarget(arg);
-            arg->m20 = objStartWander;
+            actorSetFacingFromTarget(actor);
+            actor->m20 = objStartWander;
         }
     }
 }

@@ -45,7 +45,7 @@ typedef struct {
 /**
  * Starts a wander: sets the actor's anim to 0x17, picks a random countdown of 4 to 8 ticks, sets the
  * wander flag, and installs wanderCountdownTick as the per-frame callback. It then runs the alternate
- * callback once. It is called by sub_0800F818 when an actor begins to wander.
+ * callback once. It is called by actorLinkedIdleTick when an actor begins to wander.
  */
 void actorBeginWanderTimer(void *actor) {
     s32 lit0_;

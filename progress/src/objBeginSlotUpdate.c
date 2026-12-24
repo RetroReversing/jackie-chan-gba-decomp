@@ -20,7 +20,7 @@ M2C_UNK objTryAllocSlot(s32);                          /* extern */
 extern M2C_UNK actorStepLinkedState;
 
 /**
- * Callback stored at +0x90 by sub_08013920 that starts the object's slot update. It installs
+ * Callback stored at +0x90 by objEnterKindIdle that starts the object's slot update. It installs
  * actorStepLinkedState as the per-frame update at +0x90 and allocates slot 0x17 when the byte at +0x2C is
  * zero.
  */

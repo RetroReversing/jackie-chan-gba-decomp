@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK actorStartInit(u16 *);                        /* extern */
-extern M2C_UNK sub_0800C390;
+extern M2C_UNK actorCountdownTick;
 
 extern s32 gRelocBase;
 
@@ -32,7 +32,7 @@ static inline u16 *__resolve(u16 **slot, u32 *anchor) {
 }
 /**
  * Resolves the current actor pointer from its relocated offset, passes it to actorStartInit, then points
- * the actor's callback at offset 0x20 to sub_0800C390. Called by the actor hold and linked-child
+ * the actor's callback at offset 0x20 to actorCountdownTick. Called by the actor hold and linked-child
  * update code.
  */
 void actorInstallCallback(void) {
@@ -41,5 +41,5 @@ void actorInstallCallback(void) {
     
     actor = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
     actorStartInit(actor);
-    M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_0800C390;
+    M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorCountdownTick;
 }

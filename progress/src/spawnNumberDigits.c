@@ -15,11 +15,16 @@ typedef struct Actor {
     Sprite *sprite;
     u32 value;
 } Actor;
-extern const u32 D_08022CA4[];
+extern const u32 kDigitPlaceValues[];
 extern u32 gRelocBase;
 u16 *objSpawnEntity(s32);
 void *memFill(void *dst, int c, u32 n);
 
+/**
+ * Spawns one digit object for each digit of value, lined up centred above the owner's sprite. The
+ * leading zeros are skipped. The last digit object carries the full value, and the others carry 0.
+ * Each object copies the owner's unk23 flag.
+ */
 void spawnNumberDigits(Actor *self, u32 value) {
     u8 digits[4];
     u32 i;
@@ -40,7 +45,7 @@ void spawnNumberDigits(Actor *self, u32 value) {
     i = 0;
     src = self->sprite;
     for (; i <= 3; i++) {
-        u32 d = D_08022CA4[i];
+        u32 d = kDigitPlaceValues[i];
         while (rest >= d) {
             rest -= d;
             digits[i]++;

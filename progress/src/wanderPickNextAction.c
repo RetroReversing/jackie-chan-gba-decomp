@@ -11,7 +11,7 @@ typedef struct { u16 lo, hi, lo2, hi2; } Range;
 extern u32 gRelocBase;
 extern u16 *D_03003E1C;
 extern const u8 D_083C5260[];
-extern const u8 D_08022B89[];
+extern const u8 idleChanceTable[];
 extern const u8 D_080229A3[];
 extern u8 idleRateShift;
 typedef struct { u8 pad[7]; u8 v[5]; } Rec;
@@ -83,7 +83,7 @@ void wanderPickNextAction(Actor *actor) {
     do { setAnimZ(actor->sprite, D_083C5260[*slot != 0], overlap); } while (0);
     if (*slot) setAnimZ(child->sprite, 5, overlap);
     roll = randModulo(randNext(), 0xFF);
-    if (player->fE0 && roll < D_08022B89[idleRateShift] && !self->child) {
+    if (player->fE0 && roll < idleChanceTable[idleRateShift] && !self->child) {
         actor->f20 = sub_08011924;
         return;
     }
@@ -114,7 +114,7 @@ void wanderPickNextAction(Actor *actor) {
         }
         return;
     }
-    if (roll < D_08022B89[idleRateShift] + 0x15) actor->f20 = wanderStartRandomMove;
+    if (roll < idleChanceTable[idleRateShift] + 0x15) actor->f20 = wanderStartRandomMove;
     if (sub_08009834(self, 0x2D, 3)) {
         s32 wanderX = randRange(((Range *)0x030053A8)->lo, ((Range *)0x030053A8)->hi);
         s32 wanderY = randRange(((Range *)0x030053A8)->lo2, ((Range *)0x030053A8)->hi2);

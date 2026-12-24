@@ -12,7 +12,7 @@ void waitFramesOrKeyPress(u16 frames);
 void seqStopIfActive(void);
 void resetSaveSnapshot(void);
 u16 sub_0801E4C4(u16 addr, u8 *buf);
-u16 sub_0801E57C(u16 addr, u8 *buf);
+u16 eepromWriteBlock(u16 addr, u8 *buf);
 u16 saveSlotCompare(u16 addr, u8 *buf);
 void memCopy(void *dst, const void *src, u32 n);
 void memFill(void *dst, u8 value, u32 n);
@@ -54,7 +54,7 @@ s32 saveSlotTransfer(s32 write) {
             if (write) {
                 memFill(chunk, 0, 8);
                 memCopy(chunk, cursor, remaining > 8 ? 8 : remaining);
-                error = sub_0801E57C(slotAddr, chunk);
+                error = eepromWriteBlock(slotAddr, chunk);
                 error += saveSlotCompare(slotAddr, chunk);
             } else {
                 error = sub_0801E4C4(slotAddr, chunk);

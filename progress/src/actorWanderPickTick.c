@@ -28,6 +28,11 @@ static inline void set_anim(Sub *p, u8 id)
     }
 }
 
+/**
+ * Per-frame tick for an actor that is wandering. It sets the animations for the actor and its linked
+ * partner, then counts down its wait timer. When the timer runs out, it picks a new random target
+ * inside wanderRange and returns to the linked animation gate.
+ */
 void actorWanderPickTick(Obj *actor)
 {
     Obj *self = actor;

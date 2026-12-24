@@ -56,7 +56,12 @@ static inline void SetAnim(Anim *anim, u8 id)
     ((u8 *)anim)[0xC] &= 0xF7;
 }
 
-void sub_08013920(Obj *obj)
+/**
+ * Puts an object into its idle state for its kind. It stops the object's velocity, sets its animation
+ * to the kind's idle entry, and starts any pending hit effect. It then installs the callbacks for the
+ * object's mode.
+ */
+void objEnterKindIdle(Obj *obj)
 {
     u16 *h;
     u32 base;

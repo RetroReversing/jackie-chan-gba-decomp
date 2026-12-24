@@ -24,7 +24,7 @@ void actorStartPartnerLink(Obj *, s32);
 void objTryAllocSlot(s32);
 void objRunAltCallback(Obj *);
 void objInitCallbackState(Obj *);
-void sub_0800C390(Obj *);
+void actorCountdownTick(Obj *);
 
 static __inline__ u16 *resolve_entry(u16 **slot, u32 *anchor) {
 u8 t_1172 = 0x10000;
@@ -112,7 +112,7 @@ void sub_0800A800(Obj *obj) {
         partner = 0;
     obj->tick++;
     if ((s32)(((u8 *)obj)[0xD8] << 0x1C) < 0 && obj->m60 < 0) {
-        { Obj * c; c = (Obj *)resolve_entry(&D_03003E1C, &gRelocBase); actorStartInit(c); c->cb = sub_0800C390; }
+        { Obj * c; c = (Obj *)resolve_entry(&D_03003E1C, &gRelocBase); actorStartInit(c); c->cb = actorCountdownTick; }
     }
     if (timerState(obj) == 0) {
         if (2 & gKeysPressed) {

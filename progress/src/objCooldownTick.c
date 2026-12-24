@@ -20,12 +20,12 @@ typedef struct {
     s32 unk44;
 } Obj;
 
-void sub_08019CB4(void);
+void actorAttackTick(void);
 
 /**
  * Per-frame callback that runs while the cooldown flag (bit 3 of the sub-struct flags) is set. It
  * counts the cooldown at +0x44 down, clears the sub-struct's fields and flag, and hands the object
- * back to the state chooser sub_08019CB4.
+ * back to the state chooser actorAttackTick.
  */
 void objCooldownTick(Obj *actor) {
     Obj *obj = actor;
@@ -42,7 +42,7 @@ void objCooldownTick(Obj *actor) {
             s->flags &= 0xF7;
         }
         obj->unk3C = 0;
-        obj->unk20 = sub_08019CB4;
+        obj->unk20 = actorAttackTick;
         obj->b2 = 0;
     }
 }

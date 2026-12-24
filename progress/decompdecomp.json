@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798129466.248244,
- "revision": 6325,
+ "saved_at": 1798129631.146575,
+ "revision": 6348,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1654,7 +1654,7 @@
   },
   "124284:134342012": {
    "vram": 134342012,
-   "function": "sub_0801E57C",
+   "function": "eepromWriteBlock",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1737,16 +1737,6 @@
     "-ffixed-r9",
     "-ffixed-r10"
    ]
-  },
-  "88092:134305820": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_0801581C",
-   "vram": 134305820
   }
  },
  "instructions": "",
@@ -1915,8 +1905,7 @@
   "local_source_17179870336": "common_local_source_17179870336.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -2479,10 +2468,10 @@
    "matched_by": "manual-63937e16dd26410d",
    "readable": true
   },
-  "sub_08003ADC": {
+  "menuHandleKeys": {
    "vram": 134232796,
    "matched_by": "manual-a7d0b36c5d874df0",
-   "readable": false
+   "readable": true
   },
   "sub_08003BC4": {
    "vram": 134233028,
@@ -3589,6 +3578,11 @@
    "matched_by": "manual-4f66d1f21a644f96",
    "readable": false
   },
+  "func_0800ABE8": {
+   "vram": 134261736,
+   "matched_by": "manual-b14539f9e71a4301",
+   "readable": false
+  },
   "sub_0800AE90": {
    "vram": 134262416,
    "matched_by": "manual-4f66d1f21a644f96",
@@ -3694,10 +3688,10 @@
    "matched_by": "manual-3a3945e57a104bb2",
    "readable": true
   },
-  "sub_0800C390": {
+  "actorCountdownTick": {
    "vram": 134267792,
    "matched_by": "manual-c392d98d7c564851",
-   "readable": false
+   "readable": true
   },
   "sub_0800C488": {
    "vram": 134268040,
@@ -3934,10 +3928,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_0800E25C": {
+  "digitsDrawValue": {
    "vram": 134275676,
    "matched_by": "manual-e46c8bdf83c14a05",
-   "readable": false
+   "readable": true
   },
   "spawnSpriteStrip": {
    "vram": 134275916,
@@ -3987,7 +3981,7 @@
   "stageWaitForButton": {
    "vram": 134278624,
    "matched_by": "manual-1cad107522774c40",
-   "readable": false
+   "readable": true
   },
   "stageTimeExpired": {
    "vram": 134278876,
@@ -4117,17 +4111,17 @@
   "initActorTables": {
    "vram": 134280508,
    "matched_by": "manual-6089797a821c45fc",
-   "readable": false
+   "readable": true
   },
   "creatureInit": {
    "vram": 134280752,
    "matched_by": "manual-6d9f7b8213f94292",
    "readable": true
   },
-  "sub_0800F818": {
+  "actorLinkedIdleTick": {
    "vram": 134281240,
    "matched_by": "manual-317950c8d4e7416c",
-   "readable": false
+   "readable": true
   },
   "wanderUpdateVelocity": {
    "vram": 134281476,
@@ -4212,7 +4206,7 @@
   "actorWanderPickTick": {
    "vram": 134286272,
    "matched_by": "manual-8e5a21b157974c94",
-   "readable": false
+   "readable": true
   },
   "objEnterLinkedState": {
    "vram": 134286508,
@@ -4254,10 +4248,10 @@
    "matched_by": "manual-c9c8f7a06f8d4e39",
    "readable": true
   },
-  "sub_08011268": {
+  "actorEnterLinkedWander": {
    "vram": 134287976,
    "matched_by": "manual-8c1c16fc6d794116",
-   "readable": false
+   "readable": true
   },
   "wanderUpdateState": {
    "vram": 134288204,
@@ -4584,10 +4578,10 @@
    "matched_by": "manual-98007a3607d74a99",
    "readable": false
   },
-  "sub_08013920": {
+  "objEnterKindIdle": {
    "vram": 134297888,
    "matched_by": "manual-1831c773c5324457",
-   "readable": false
+   "readable": true
   },
   "sub_08013A0C": {
    "vram": 134298124,
@@ -5012,7 +5006,7 @@
   "actorWanderTick": {
    "vram": 134307820,
    "matched_by": "manual-6667c76f3ba342b1",
-   "readable": false
+   "readable": true
   },
   "actorChooseNextAction": {
    "vram": 134308072,
@@ -5882,7 +5876,7 @@
   "spawnNumberDigits": {
    "vram": 134319024,
    "matched_by": "manual-038eb72b33ed4a9e",
-   "readable": false
+   "readable": true
   },
   "addPendingNumber": {
    "vram": 134319264,
@@ -6144,15 +6138,15 @@
    "matched_by": "manual-c790da5894af4135",
    "readable": true
   },
-  "sub_08019BC4": {
+  "actorSpawnAttackSprites": {
    "vram": 134323140,
    "matched_by": "manual-fb398628a47b445c",
-   "readable": false
+   "readable": true
   },
-  "sub_08019CB4": {
+  "actorAttackTick": {
    "vram": 134323380,
    "matched_by": "manual-40b239053d1541bd",
-   "readable": false
+   "readable": true
   },
   "objTryHitTarget": {
    "vram": 134323624,
@@ -7124,7 +7118,7 @@
    "matched_by": "manual-ecc124d6a8ca4e2e",
    "readable": false
   },
-  "sub_0801E57C": {
+  "eepromWriteBlock": {
    "vram": 134342012,
    "matched_by": "manual-d25056cf7f8546e6",
    "readable": false
@@ -7526,7 +7520,7 @@
   "timerSetChannel": "local_source_17179870268",
   "dma3Copy16": "local_source_17179870271",
   "sub_0801E4C4": "local_source_17179870272",
-  "sub_0801E57C": "local_source_17179870273",
+  "eepromWriteBlock": "local_source_17179870273",
   "findThresholdIndex": "local_source_17179870276",
   "bankBuildObjects": "local_source_17179870279",
   "sub_0801EC54": "local_source_17179870281",
@@ -8252,7 +8246,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08003ADC",
+   "name": "menuHandleKeys",
    "vram": 134232796,
    "size": 230,
    "status": "open"
@@ -9716,7 +9710,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800C390",
+   "name": "actorCountdownTick",
    "vram": 134267792,
    "size": 248,
    "status": "open"
@@ -10004,7 +9998,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800E25C",
+   "name": "digitsDrawValue",
    "vram": 134275676,
    "size": 238,
    "status": "open"
@@ -10232,7 +10226,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800F818",
+   "name": "actorLinkedIdleTick",
    "vram": 134281240,
    "size": 236,
    "status": "open"
@@ -10388,7 +10382,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08011268",
+   "name": "actorEnterLinkedWander",
    "vram": 134287976,
    "size": 228,
    "status": "open"
@@ -10784,7 +10778,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08013920",
+   "name": "objEnterKindIdle",
    "vram": 134297888,
    "size": 236,
    "status": "open"
@@ -12662,13 +12656,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08019BC4",
+   "name": "actorSpawnAttackSprites",
    "vram": 134323140,
    "size": 240,
    "status": "open"
   },
   {
-   "name": "sub_08019CB4",
+   "name": "actorAttackTick",
    "vram": 134323380,
    "size": 244,
    "status": "open"
@@ -14144,7 +14138,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801E57C",
+   "name": "eepromWriteBlock",
    "vram": 134342012,
    "size": 228,
    "status": "open"
@@ -14722,6 +14716,18 @@
    "kind": "data"
   },
   {
+   "name": "digitQuotient",
+   "address": 50334768,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "digitSpriteSlots",
+   "address": 50334776,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gTrackWaitTimer",
    "address": 50334804,
    "size": 1,
@@ -15012,7 +15018,7 @@
   {
    "name": "creatureVariantTable",
    "address": 50353008,
-   "size": 0,
+   "size": 48,
    "kind": "data"
   },
   {
@@ -15037,6 +15043,12 @@
    "name": "gPendingNumberTarget",
    "address": 50353260,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gEepromConfig",
+   "address": 50353264,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -15493,6 +15505,12 @@
    "name": "menuMoveCursor",
    "address": 134232472,
    "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "menuHandleKeys",
+   "address": 134232796,
+   "size": 230,
    "kind": "func"
   },
   {
@@ -16786,6 +16804,12 @@
    "kind": "func"
   },
   {
+   "name": "actorCountdownTick",
+   "address": 134267792,
+   "size": 248,
+   "kind": "func"
+  },
+  {
    "name": "actorStartInit",
    "address": 134268300,
    "size": 20,
@@ -17032,6 +17056,12 @@
    "kind": "func"
   },
   {
+   "name": "digitsDrawValue",
+   "address": 134275676,
+   "size": 238,
+   "kind": "func"
+  },
+  {
    "name": "spawnSpriteStrip",
    "address": 134275916,
    "size": 102,
@@ -17248,6 +17278,12 @@
    "kind": "func"
   },
   {
+   "name": "actorLinkedIdleTick",
+   "address": 134281240,
+   "size": 236,
+   "kind": "func"
+  },
+  {
    "name": "wanderUpdateVelocity",
    "address": 134281476,
    "size": 716,
@@ -17371,6 +17407,12 @@
    "name": "actorStartLinkedSprite",
    "address": 134287836,
    "size": 140,
+   "kind": "func"
+  },
+  {
+   "name": "actorEnterLinkedWander",
+   "address": 134287976,
+   "size": 228,
    "kind": "func"
   },
   {
@@ -17731,6 +17773,12 @@
    "name": "actorRandomizeTarget",
    "address": 134297088,
    "size": 628,
+   "kind": "func"
+  },
+  {
+   "name": "objEnterKindIdle",
+   "address": 134297888,
+   "size": 236,
    "kind": "func"
   },
   {
@@ -19450,6 +19498,18 @@
    "kind": "func"
   },
   {
+   "name": "actorSpawnAttackSprites",
+   "address": 134323140,
+   "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "actorAttackTick",
+   "address": 134323380,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "objTryHitTarget",
    "address": 134323624,
    "size": 46,
@@ -19912,6 +19972,12 @@
    "kind": "func"
   },
   {
+   "name": "eepromWriteBlock",
+   "address": 134342012,
+   "size": 228,
+   "kind": "func"
+  },
+  {
    "name": "saveSlotCompare",
    "address": 134342240,
    "size": 86,
@@ -20260,6 +20326,12 @@
    "kind": "data"
   },
   {
+   "name": "idleChanceTable",
+   "address": 134359945,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "idleAltChanceTable",
    "address": 134360040,
    "size": 0,
@@ -20268,6 +20340,12 @@
   {
    "name": "gActorStepTimers",
    "address": 134360196,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "kDigitPlaceValues",
+   "address": 134360228,
    "size": 0,
    "kind": "data"
   },
@@ -20329,6 +20407,18 @@
    "name": "gJumpOffsetY",
    "address": 138171604,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "kAttackSpawnOffsetX",
+   "address": 138172132,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "kAttackSpawnOffsetXFlipped",
+   "address": 138172136,
+   "size": 2,
    "kind": "data"
   }
  ],
@@ -20444,6 +20534,16 @@
    "source": "match"
   },
   {
+   "address": 50334768,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 50334776,
+   "type": "u16 *[]",
+   "source": "match"
+  },
+  {
    "address": 50334804,
    "type": "u8",
    "source": "match"
@@ -20530,7 +20630,7 @@
   },
   {
    "address": 50347540,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -20570,7 +20670,7 @@
   },
   {
    "address": 50350816,
-   "type": "Screen",
+   "type": "Fade",
    "source": "match"
   },
   {
@@ -20580,7 +20680,7 @@
   },
   {
    "address": 50350960,
-   "type": "Slot[]",
+   "type": "Item[]",
    "source": "match"
   },
   {
@@ -20655,12 +20755,12 @@
   },
   {
    "address": 50353008,
-   "type": "struct Slot[]",
+   "type": "u8[4][12]",
    "source": "match"
   },
   {
    "address": 50353064,
-   "type": "struct Range",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -20724,6 +20824,11 @@
    "source": "match"
   },
   {
+   "address": 134359945,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 134360040,
    "type": "u8[]",
    "source": "match"
@@ -20731,6 +20836,11 @@
   {
    "address": 134360196,
    "type": "u8[][5]",
+   "source": "match"
+  },
+  {
+   "address": 134360228,
+   "type": "const u32[]",
    "source": "match"
   },
   {
@@ -20781,6 +20891,16 @@
   {
    "address": 138171604,
    "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 138172132,
+   "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 138172136,
+   "type": "u16",
    "source": "match"
   }
  ],

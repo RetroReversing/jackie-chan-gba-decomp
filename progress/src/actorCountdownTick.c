@@ -47,7 +47,14 @@ void updateObjZone(Obj *);
 void objEnterSettleWait(Obj *);
 
 static __inline__ u16 z(void) { return 0; }
-void sub_0800C390(Obj *obj)
+
+/**
+ * Per-frame countdown step for an actor. When the shared countdown expires it runs the timed
+ * choice screen while the actor is in state 0. If the player makes a choice it clears the new
+ * score, otherwise it starts the fade and points the actor at its next callback. The actor then
+ * moves back to its home position and enters the settle wait.
+ */
+void actorCountdownTick(Obj *obj)
 {
     Obj *self = obj;
     s32 done = 0;
@@ -61,7 +68,11 @@ void sub_0800C390(Obj *obj)
                 D_03003E6C = -1;
                 gNewScore = 0;
             } else {
-                gScreen.pos = z(); gScreen.volume = D_0802267A; D_03000C20 = D_0802267A; gScreen.flags |= 3; sub_0801CBDA(&gScreen);
+                gScreen.pos = z();
+                gScreen.volume = D_0802267A;
+                D_03000C20 = D_0802267A;
+                gScreen.flags |= 3;
+                sub_0801CBDA(&gScreen);
                 obj->callback = sub_0800C638;
             }
         } else {

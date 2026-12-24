@@ -25,7 +25,7 @@ void actorSetFacingFromTarget(void *);
 /**
  * Starts an object's cooldown state. It sets the flag bit 0x04 at offset 0x29, installs the state
  * callback objCooldownTick, sets the sub-record's counters, and sets the byte at offset 0x2B to 8
- * before running actorSetFacingFromTarget once. Called from sub_08019CB4.
+ * before running actorSetFacingFromTarget once. Called from actorAttackTick.
  */
 void objBeginCooldown(Obj19E24 *obj) {
     Sub19E24 *subRec;

@@ -21,7 +21,7 @@ extern M2C_UNK actorWaitSettled;
 
 /**
  * Puts an object into the settle-wait state: it resets the callback state, sets flag bit 0x10 at
- * +0xD8, and points the object's callback at actorWaitSettled. Called from sub_0800C390.
+ * +0xD8, and points the object's callback at actorWaitSettled. Called from actorCountdownTick.
  */
 void objEnterSettleWait(void *obj) {
     objInitCallbackState();

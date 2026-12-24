@@ -2506,7 +2506,7 @@
   "score_after": 7240
  },
  {
-  "function": "sub_0801E57C",
+  "function": "eepromWriteBlock",
   "text": "Profile probe: this saved C scores 3022 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3952 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347915.7726521,
@@ -2810,7 +2810,7 @@
   "score_after": 2795
  },
  {
-  "function": "sub_0801E57C",
+  "function": "eepromWriteBlock",
   "text": "Profile probe: this saved C scores 3022 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3372 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796363410.468045,
@@ -4354,7 +4354,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5702c167131836f069e593fc7b27340b5851c6d40d8949495e8d8cbf207c8e8e"
  },
  {
-  "function": "sub_08011268",
+  "function": "actorEnterLinkedWander",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2880 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383640.3081942,
@@ -4363,7 +4363,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
  },
  {
-  "function": "sub_0800C390",
+  "function": "actorCountdownTick",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2925 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383640.972409,
@@ -4399,7 +4399,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1f9b332a2899f369f10577890aa5e2b1651f0b1cfec59b92306cc9657bbfad1e"
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3380 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383643.6501691,
@@ -5744,7 +5744,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
  },
  {
-  "function": "sub_0801E57C",
+  "function": "eepromWriteBlock",
   "text": "Library sweep (decomp-repair main): constant_operand_local:2362 from 2872; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495317.258194,
@@ -6041,7 +6041,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:908f37ac314390be7dd3b04719922e668519789ef105a2f10e543a3e07482b26"
  },
  {
-  "function": "sub_08013920",
+  "function": "objEnterKindIdle",
   "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
   "by": "manual-9e7e8e3f96214ace",
   "created_at": 1796501919.837184,
@@ -6050,7 +6050,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:39821209597050bf21f8d2bdadb979990bb1b80fe2f417c0e5be70ab01e65b8c"
  },
  {
-  "function": "sub_0800C390",
+  "function": "actorCountdownTick",
   "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
   "by": "manual-9e7e8e3f96214ace",
   "created_at": 1796501923.252491,
@@ -6949,7 +6949,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3241f38952cf4608dad11abf5cc33fa355a1234349aa051d10f88d888a089669"
  },
  {
-  "function": "sub_0801E57C",
+  "function": "eepromWriteBlock",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4112 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4612 under its own settings (the saved C: 2362); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284729.232116,
@@ -7625,7 +7625,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:305451fa86f68051d7b84803f7a9972d436e728f7ce087596e796ce13890ebf1"
  },
  {
-  "function": "sub_0801E57C",
+  "function": "eepromWriteBlock",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4112 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4612 under its own settings (the saved C: 1827); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987858.477082,
@@ -9107,7 +9107,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "Saved best 10: only the bank value register differs (r0 for r3 in ldr/ldr/adds). What got there from the m2c draft (2325): in-place handle resolve with dead bit16 test, obj carrying the handle; loop-top locals slot=D_03000C38; bank=&gRelocBase; count=&D_03000C30 in that order (hoisted unallocated, so reload matches r1/r3); D_03000C30++ in the while; u8 d=*count before frame store. Tried base reuse, helpers (obj copy, 390+), flags -fno-*, prove_chain all (713 children): none give r3.",
   "by": "manual-b5b1eec679db4a32",
   "created_at": 1798059213.769286,
@@ -9152,7 +9152,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "Typed shape reaches ~2025-2315 (saved 1765): gKeysPressed & 0x40/0x80/1 arms; 20-byte records D_03004B70 {u8 animA@4, animB@5; u16* handle@8}; static inline Resolve(handle,&gRelocBase) + SetAnim (id, frame=0, timer=0, byte0xC &= 0xF7); shared tail by goto; item=&table[D_03000B38] per arm, again after D_03000B38=next. Left: target keeps next in r12, table r5, bank r4, &D_03000B38 r6; ours gets next in r5 and table in ip.",
   "by": "manual-b5b1eec679db4a32",
   "created_at": 1798060546.92955,
@@ -9170,7 +9170,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
  },
  {
-  "function": "sub_0800C390",
+  "function": "actorCountdownTick",
   "text": "Saved ~350: one instruction off (and alignment). Shape: if (--D_03000C20 == 0) { obj->unkFC=0; ...; done=sub_0800E5B4() ...}; sub_0801CBDA takes &D_03004AE0 (not obj). Only left: in the done==0 arm the target has movs r1,#0; strh r1,[r0,#0x10] while ours reuses the known-zero register; do{}while(0) fences, flags -fno-cse-*, inline helpers and zero variables did not change it.",
   "by": "manual-b5b1eec679db4a32",
   "created_at": 1798061120.819476,
@@ -9187,7 +9187,7 @@
   "score_after": 1700
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "10 (jc-fz): only the gRelocBase value register differs (target ldr r3,[r3]; adds r2,r2,r3; ours r0). Thousands of local variants of the resolve (temps, orders, wraps in do-while(0), helpers, flags-byte reuse of base) never put base in r3 while keeping the rest. old_agbcc dumps: base is a global pseudo with no r0/r1 conflict.",
   "by": "manual-d113fee972654377",
   "created_at": 1798061792.705271,
@@ -9211,7 +9211,7 @@
   "score_after": 25
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "Saved best 10 (old_agbcc -O2): only the base load register differs (target ldr r3,[r3] reusing the 0x03000000 anchor; ours r0). prove_chain all families (713 children): none below 10. ~300 variants tried (inline resolve helpers, macros, load order, base types, reusing base for flags/frame: that moves it r0->r1 only). Not solved.",
   "by": "manual-f7d23b24496e41c6",
   "created_at": 1798062617.053577,
@@ -9228,7 +9228,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "Saved best 1590 (from 1765), clean shape: inline setItem(u8 next){item=&D_03004B70[D_03000B38] (0x14-byte records: u8 off@4,on@5,u16 *obj@8); showFrame(resolve(item->obj),item->off); D_03000B38=next; same with on; objTryAllocSlot(0x32)} and if/else on next in each key branch; non-volatile source is 2460 with the right D re-read after the store. Rest is register allocation (target r4=&gRelocBase, r5=array, r6=&D_03000B38, r2=mask, next in ip).",
   "by": "manual-f7d23b24496e41c6",
   "created_at": 1798063196.531957,
@@ -10189,7 +10189,7 @@
   "score_after": 2035
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Read the notes; did not retry.",
   "by": "manual-76a8351e6d6e4bda",
   "created_at": 1798083152.125182,
@@ -10473,7 +10473,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 10",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798084100.355722,
@@ -10541,7 +10541,7 @@
   "score_after": 15
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: dead-bit16-test body grid (23 bodies x 9 pre-load forms incl. bank=(u32*)*bank) on the 10: all 10 or worse",
   "by": "manual-303df24fe82b4992",
   "created_at": 1798084397.13199,
@@ -10817,7 +10817,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
  },
  {
-  "function": "sub_08011268",
+  "function": "actorEnterLinkedWander",
   "text": "jc-ib: 2230 -> 450 (saved best, old_agbcc -O2 project flags; no flag or agbcc helps). Typed rewrite: static inline setAnim(anim,id), resolve(h,base) returning base+*h, u8 f3:1 bitfield for flags28 bit 3, ((Actor*)h) for the first partner access. do{}while(0) wrappers placed by a hill climb did most of the drop (scaffolding). Only register allocation left: target keeps &self->other in ip, the partner copy in sb, p in sl, zeros r7/r6, 8 in r8, and ldrh r3,[r3] in place; 576 order/wrapper grid + ~4000 hill-climb variants did not move those.",
   "by": "manual-567743657de0462f",
   "created_at": 1798086258.56214,
@@ -10875,7 +10875,7 @@
   "score_after": 1375
  },
  {
-  "function": "sub_08011268",
+  "function": "actorEnterLinkedWander",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ib final: saved best 450, register allocation only. prove_chain on that best: no child of 168 improves. From a clean typed seed (resolve(self->other, gRelocBase), inline setAnim, f3 bitfield, 2700) prove_chain --families all --max-judged 0 reaches 565 within 3 min; the do-while(0) depth search (repair queue 1798012569-3abf) is the same gap.",
   "by": "manual-567743657de0462f",
   "created_at": 1798086545.18728,
@@ -11039,7 +11039,7 @@
   "score_after": 305
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "jc-if: 1590->1575 submitted: per arm 'u8 cur = D_03000B38; if (cur==..) next=..; else next = cur +/- 1;' and plain 'gKeysPressed & 1' (only together). Register-only left (target r4=&gRelocBase r5=table r6=&D_03000B38 r2=0xF7). ~600 spellings (slot/anchor resolve, local anchor/table/mask/cursor) none lower.",
   "by": "manual-ee69595d490948ea",
   "created_at": 1798087257.590554,
@@ -11136,7 +11136,7 @@
   "score_after": 435
  },
  {
-  "function": "sub_08011268",
+  "function": "actorEnterLinkedWander",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 450",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798087844.145032,
@@ -11697,7 +11697,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dcf30577ad52cbc0d8493d146de550f0190e736bc17cb2fa53fe9dae27d5e5"
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "jc-ja: 10 = register rows only (base value in r3 in target, r0 ours, in the offset-resolve before obj). ~300 decl-order/resolve-helper/constant-address variants and prove_chain (also from a 50 variant) stay at 10.",
   "by": "manual-1529515b71fc4429",
   "created_at": 1798093464.440362,
@@ -12724,7 +12724,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4bd1f24f9597eaf8d1b6d93651e3ec14e8cba1fac8ab6fa9d1e04f3f368b96b6"
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "jc-jn: base r3 needs base live past the adds (dumps). Diagnostic `if (base) *count = 0; else *count = 0;` gives r3 but adds code; dead-arm/store-bit sweeps (~1000) found no exact form. See learnings gba-reloc-base-register-allocation.",
   "by": "manual-31f54e1343c24fa2",
   "created_at": 1798097039.8458,
@@ -12838,7 +12838,7 @@
   "score_after": 205
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "jc-jd sweep: single_use_inline child (1575 to 1420) rewrites next = cur + 1 as next = D_03000B38 + 1, an extra volatile read the target does not make; NOT submitted. Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798097687.5614169,
@@ -13577,7 +13577,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4394240be3634fc5c692c17ef334f13f06197a81eb32fe71bf6f86e348d47002"
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "jc-kd: 15 -> 10 by reading the base as *(volatile u32 *)bank. Left: ldr r3 vs r0 for base. Coordinator: needs an asm resolve per study.",
   "by": "manual-543da66591884933",
   "created_at": 1798103383.952769,
@@ -13891,7 +13891,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "jc-kl: saved best is now 1565 and FAITHFUL (scaffold only: a do-while(0) around the key dispatch, or D_03000B38 as a volatile array, each 1565). Grids of ~560 spellings (resolve, mask, index after store, arm form, fences, table locals) plateau at 1565; registers only (target next=ip, D_03004B70=r5, &gRelocBase=r4, &D_03000B38=r6).",
   "by": "manual-33ac3cb841dc467e",
   "created_at": 1798105461.507397,
@@ -13985,7 +13985,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "jc-kr: saved best 1330 (from 1565), same program. D_03000B38 declared plain u8, only the helper's FIRST index read is *(volatile u8 *)& (arm reads plain: the post-store lsls/ldrb mix then matches); plus do{}while(0) around the second showFrame. Registers only left (target &reloc=r4 table=r5 &D=r6 mask=r2). ~7000 helper/dispatch/type/mask/local spellings and prove_chain all: plateau 1330; fence_solver no plan.",
   "by": "manual-2854bd4a63334de5",
   "created_at": 1798106504.968573,
@@ -14231,7 +14231,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
  },
  {
-  "function": "sub_08011268",
+  "function": "actorEnterLinkedWander",
   "text": "jc-ku: random fence search did not reach a match from the saved best.",
   "by": "manual-5fda1dcea4104d3a",
   "created_at": 1798109484.717607,
@@ -14380,7 +14380,7 @@
   "score_after": 550
  },
  {
-  "function": "sub_08011268",
+  "function": "actorEnterLinkedWander",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-lf: saved 450 unchanged. Swapping which of h/o the two partner accesses use scores 3075; typed resolve-inline forms without the hill-climbed fences 2955-4145; setAnim(o->anim,3) 490, p resolved before o=h 645.",
   "by": "manual-3f052a818c33438a",
   "created_at": 1798110337.38003,
@@ -15042,7 +15042,7 @@
   "score_after": 1605
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "jc-lf: 1330 -> 710 submitted by porting the twin sub_08003BC4 saved best (its select() helper: u32 o1/b1 and o2/b2 resolve with bp pointer, plain if/else next). Same register-only gap as the twin now; anything that moves one should move the other.",
   "by": "manual-3f052a818c33438a",
   "created_at": 1798111465.002882,
@@ -15344,7 +15344,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ba913e4bd7921370494a0c955199e472ae79271bb419cd4fe3cbc42ffb19e34"
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "jc-ln, still 710 (no improvement; about 1,500 structured variants). All 710 or worse: u8/s32/u32 params on select/setAnim; D_03000B38 as array/struct; table/bank/cursor hoisted or passed as params (only the cursor pointer is neutral); split e; mask or zero in a variable; flag spellings; bank reuse (bp=*bp); local copies of the object pointer; anim byte through b1/o2/an; index spellings. A cleaner lighter-scaffold form also gives 710: inline res(u16 *h, u32 *bank){o=h; b=*bank; if(o) o=*h+b; return o} with o1=res(e->obj,&gRelocBase), do-while only round the second resolve plus the outer one. fence_solver: no plan on 8 different bases. greg reading: e gets r0 and o1 r1 (target e=r1, o=r0) because a block-local pseudo in the join block (e->off / o ldrh temp) takes r0 before global allocation; and mask (pseudo ~182, r5) ranks below b2 (r2) where the target has mask=r2, b2=r4, table=r5. So look for a source where the object pointer is block-local after the null test, or where e->off is not block-local.",
   "by": "manual-ab021b3469724263",
   "created_at": 1798112601.383549,
@@ -15352,7 +15352,7 @@
   "score_after": 710
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ln: no gain over saved 710; details in my add_note.",
   "by": "manual-ab021b3469724263",
   "created_at": 1798112605.728843,
@@ -15378,7 +15378,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
  },
  {
-  "function": "sub_08011268",
+  "function": "actorEnterLinkedWander",
   "text": "Joint per-site handle-resolve spelling search: see attempt; no other lever tried.",
   "by": "manual-0863b178c707446f",
   "created_at": 1798112681.912711,
@@ -15587,7 +15587,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ac5ad5de1f6ea67341e87fcb0c853f013bd536beb5097331e6fbde1b1b7880ef"
  },
  {
-  "function": "sub_08011268",
+  "function": "actorEnterLinkedWander",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mc: ported objStartPursuit SetBits/SetAnim onto saved 450; only register rows remain; no gain.",
   "by": "manual-1162b62b309242eb",
   "created_at": 1798113988.998909,
@@ -15629,7 +15629,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
  },
  {
-  "function": "sub_0800E25C",
+  "function": "digitsDrawValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (10): only the gRelocBase value loads into r0 where the target uses r3 (the same reg as its address). Tried about 30 forms (result local holding slot address, base holding address then value = 50 with both in r0, do-while(0) fences, inline resolver 415): no gain.",
   "by": "manual-24ca6c898a29432d",
   "created_at": 1798114254.096395,
@@ -16319,7 +16319,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ddeafc4ea89a7b8618301fd499997291065bbfadc4cdebdd3f506806c909beec"
  },
  {
-  "function": "sub_08003ADC",
+  "function": "menuHandleKeys",
   "text": "op-3: 710 to 20 (faithful). What did it: e no longer prefers r0 when the index product is in k,q variables shared by both halves; first anim byte goes in b (reuses r2); mask m=0xF7 then m &= s2->flags; zero in z shared by both halves; second base read reuses bp (ldr r4,[r4]); dead (o & 0x10000) only in the SECOND resolve; select() fence depths from fence_solver. Left: combine folds the first resolve ldrh into the adds (reload register r3, target ldrh r0,[r0]), which also shifts the reload round-robin (movs r2,#0). A dead test in the first resolve fixes that row but the table constant then loads in r0 and the index registers swap: best 770 with the table in a local from bp= onward (tb) and k2 index form. Tried: about 30 resolve spellings, fences on table/resolve, late-folded zero terms. The twins 08003ADC/08003BC4 take the same select().",
   "by": "manual-032db5fab89d4d2f",
   "created_at": 1798121031.65869,
@@ -16441,7 +16441,7 @@
   "score_after": 60
  },
  {
-  "function": "sub_08011268",
+  "function": "actorEnterLinkedWander",
   "text": "op-9: 450 -> 205 (saved), every row left is a register. Structure solved: (1) raw = *slot; h = raw; and a never-true if ((u16)(u32)h & 0x10000) h = 0; right after o = (Actor *)h stops copy propagation, so the first partner access uses h (r3) and the second o (sb); (2) the second setAnim written open with its own Anim *a and a literal 3 (loads the 3 after the compare). Then do-while(0) depths by random search. Two register sets were reached separately: h r3/self r4/me r5/slot ip/o sb/anim r0/orr r1 right with p in r6 (510: only p r6 -> sl, the dead zero sl -> r7, the mB/m9 zero r2 -> r6, second a r1 -> r2 left), and the 205. Plan not reached: the dead QI zero must outrank the m9/mB zero and take r2 first (reload evicts it to r7), the m9/mB zero r6, and p last so it lands in sl; fences on m9/mB raise only the second, self->anim->m10 |= 8 only the first (and the 8), slot = / raw = the slot, self->x tests p and me.",
   "by": "manual-98a6902f0a8d42c9",
   "created_at": 1798128339.912093,

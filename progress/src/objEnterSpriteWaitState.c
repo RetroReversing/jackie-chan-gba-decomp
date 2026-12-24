@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK setCmdByte(s32);                          /* extern */
 M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
-extern M2C_UNK sub_08019CB4;
+extern M2C_UNK actorAttackTick;
 extern M2C_UNK objArmPhase3Callback;
 extern M2C_UNK objEnterPhase3IfClear;
 extern M2C_UNK actorStartWaitTimer;
@@ -26,7 +26,7 @@ extern M2C_UNK actorStartWaitTimer;
 /**
  * Puts an object into its sprite wait state: it loads the sprite from its ROM table and sets the state
  * flags and callbacks. It also resets the sprite's animation and plays sound 0x1D, then installs
- * sub_08019CB4 as the per-frame callback.
+ * actorAttackTick as the per-frame callback.
  */
 void objEnterSpriteWaitState(void *obj) {
     void *spr;
@@ -49,6 +49,6 @@ void objEnterSpriteWaitState(void *obj) {
     M2C_FIELD(spr, s8 *, 9) = 0;
     M2C_FIELD(spr, s8 *, 0xB) = 0;
     M2C_FIELD(spr, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(spr, u8 *, 0xC));
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_08019CB4;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorAttackTick;
     M2C_FIELD(obj, s32 *, 0x44) = 1;
 }

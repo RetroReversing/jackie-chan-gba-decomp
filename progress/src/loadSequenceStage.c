@@ -7,7 +7,7 @@ typedef struct {
 
 void loadRomEntryToBg(s32, s32, s32, s32, s32, u32);
 void sub_0801BBBA(void *);
-void sub_0800E25C(u32, s32, s32);
+void digitsDrawValue(u32, s32, s32);
 u16 *objSpawnEntity(s32);
 u8 tierForValue(u8, u32);
 void sub_0801BE90(void *, s32);
@@ -66,7 +66,7 @@ loadRomEntryToBg(0x19, 1, 7, 1, zero, (*__base_D_03004AE0).m2C);
 lk = &gRecordPool;
 sub_0801BBBA(lk);
 do { do { do { do { do { sc = &gNewScore; } while (0); } while (0); } while (0); } while (0); } while (0);
-do { do { sub_0800E25C(*sc, 0x98, 0x35); } while (0); } while (0);
+do { do { digitsDrawValue(*sc, 0x98, 0x35); } while (0); } while (0);
 {
 u32 s;
 do { do { do { do { s = *sc; } while (0); } while (0); } while (0); } while (0);

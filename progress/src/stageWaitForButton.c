@@ -16,31 +16,38 @@ typedef struct {
 void sub_0801CCBC(Screen *);
 void sub_0801CCD6(Screen *);
 extern Screen gScreen;
+extern u8 gSequenceStage;
+extern u8 gRecordPool[];
+extern u16 gKeysPressed;
 
+/**
+ * Stage title screen: loads the stage art and HUD, fades the screen in, then loops until a button
+ * is pressed. It then fades out, tears down the sprites and returns control to the caller.
+ */
 void stageWaitForButton(void) {
     s32 running;
 
     loadRomEntryToBg(0x17, 0, 1, 0, 0, gScreen.m2C);
     loadRomEntryToBg(0x1A, 1, 4, 1, 0, gScreen.m2C);
-    sub_0801BBBA(0x03004B20);
-    hudBuildPanelSprites(*(u8 *)0x03003E80, 0x08022B74);
-    sub_0801BE90(0x03004B20, 0);
+    sub_0801BBBA((s32)gRecordPool);
+    hudBuildPanelSprites(gSequenceStage, 0x08022B74);
+    sub_0801BE90((s32)gRecordPool, 0);
     sub_0801CCBC(&gScreen);
     {
-        u8 v = 0x1F;
-        s32 a = gScreen.m2C;
-        s32 b = gScreen.m30;
+        u8 fadeColour = 0x1F;
+        s32 savedM2C = gScreen.m2C;
+        s32 savedM30 = gScreen.m30;
 
-        if (a != 0) {
-            gScreen.m14 = a;
+        if (savedM2C != 0) {
+            gScreen.m14 = savedM2C;
             gScreen.mC = 0xFFFF;
         }
-        if (b != 0) {
-            gScreen.m18 = b;
+        if (savedM30 != 0) {
+            gScreen.m18 = savedM30;
             gScreen.mE = 0xFFFF;
         }
-        gScreen.m2 = v;
-        gScreen.m3 = v;
+        gScreen.m2 = fadeColour;
+        gScreen.m3 = fadeColour;
     }
     gScreen.m6 = 1;
     sub_0801CCD6(&gScreen);
@@ -49,19 +56,19 @@ void stageWaitForButton(void) {
         waitFrames(1);
         keyPollInput();
         objUpdateAll();
-        sub_0801BE90(0x03004B20, 0);
-        if ((*(u16 *)0x03004FD0 & 1) || (*(u16 *)0x03004FD0 & 8))
+        sub_0801BE90((s32)gRecordPool, 0);
+        if ((gKeysPressed & 1) || (gKeysPressed & 8))
             running = 0;
     } while (running);
     if (running)
         running = 0;
     {
-        Screen *p = &gScreen;
-        u8 v = 0x1F;
-        u16 z = 0;
-        p->m10 = z;
-        p->m2 = v;
-        p->m3 = v;
+        Screen *screen = &gScreen;
+        u8 fadeColour = 0x1F;
+        u16 zero = 0;
+        screen->m10 = zero;
+        screen->m2 = fadeColour;
+        screen->m3 = fadeColour;
     }
     gScreen.mC |= 0xFFFF;
     gScreen.mE |= 0xFFFF;
@@ -69,5 +76,5 @@ void stageWaitForButton(void) {
     sub_0801CCD6(&gScreen);
     sub_08008B78();
     sub_08004594();
-    sub_0801BE90(0x03004B20, 0);
+    sub_0801BE90((s32)gRecordPool, 0);
 }

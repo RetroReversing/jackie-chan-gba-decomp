@@ -8,7 +8,7 @@ void sub_0800522C(Obj *, s32, s32);
 void objTryAllocSlot(s32);
 void setEntryStepLevel(u8);
 void objRunAltCallback(Obj *);
-void sub_0800C390(Obj *);
+void actorCountdownTick(Obj *);
 extern u32 gRelocBase;
 
 static inline void sprSetAnim(Spr *s, u8 anim) {
@@ -42,7 +42,7 @@ void sub_0800C488(Obj *arg) {
     setEntryStepLevel(o->mD9);
     sprSetAnim(o->m18, 0x16);
     *(u32 *)0x03000C20 = *(u16 *)0x08022678;
-    do { do { arg->m24 = sub_0800C390; } while (0); } while (0);
+    do { do { arg->m24 = actorCountdownTick; } while (0); } while (0);
     arg->m20 = objRunAltCallback;
     arg->m20(arg);
 }

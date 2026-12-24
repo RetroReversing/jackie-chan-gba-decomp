@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
-<title id="title">939 / 1,147 functions matched (81.9%)</title>
+<title id="title">940 / 1,147 functions matched (82.0%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="330" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">939 / 1,147 functions matched (81.9%)</text>
+<text x="20" y="59" font-size="16">940 / 1,147 functions matched (82.0%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="654.926" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="655.623" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 939</text>
+<text x="36" y="118" font-size="13">Matched: 940</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
 <text x="236" y="118" font-size="13">Attempt: 151</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
-<text x="436" y="118" font-size="13">Open: 57</text>
+<text x="436" y="118" font-size="13">Open: 56</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
 <text x="636" y="118" font-size="13">Aside: 23</text>
 <text x="20" y="144" font-size="12">Function map: up to 1 function(s) per tile</text>
@@ -371,7 +371,7 @@
 <g><title>menuMoveCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08003ADC: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuHandleKeys: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08003BC4: {&#x27;matched&#x27;: 1}</title>
@@ -1037,8 +1037,8 @@
 <g><title>sub_0800AB5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_0800ABE8: {&#x27;open&#x27;: 1}</title>
-<rect x="220.000" y="200" width="8.000" height="8" fill="#64748b"/>
+<g><title>func_0800ABE8: {&#x27;matched&#x27;: 1}</title>
+<rect x="220.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800AE90: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="200" width="8.000" height="8" fill="#238636"/>
@@ -1103,7 +1103,7 @@
 <g><title>objEnterAltState: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800C390: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorCountdownTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800C488: {&#x27;matched&#x27;: 1}</title>
@@ -1247,7 +1247,7 @@
 <g><title>objAllocPoolRecord11: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800E25C: {&#x27;matched&#x27;: 1}</title>
+<g><title>digitsDrawValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnSpriteStrip: {&#x27;matched&#x27;: 1}</title>
@@ -1361,7 +1361,7 @@
 <g><title>creatureInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800F818: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorLinkedIdleTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>wanderUpdateVelocity: {&#x27;matched&#x27;: 1}</title>
@@ -1439,7 +1439,7 @@
 <g><title>actorStartLinkedSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011268: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorEnterLinkedWander: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>wanderUpdateState: {&#x27;matched&#x27;: 1}</title>
@@ -1637,7 +1637,7 @@
 <g><title>sub_08013874: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08013920: {&#x27;matched&#x27;: 1}</title>
+<g><title>objEnterKindIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08013A0C: {&#x27;matched&#x27;: 1}</title>
@@ -2576,10 +2576,10 @@
 <g><title>actorUpdateBlinkTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08019BC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorSpawnAttackSprites: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08019CB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorAttackTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>objTryHitTarget: {&#x27;matched&#x27;: 1}</title>
@@ -3317,7 +3317,7 @@
 <g><title>sub_0801E4C4: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801E57C: {&#x27;matched&#x27;: 1}</title>
+<g><title>eepromWriteBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>saveSlotCompare: {&#x27;matched&#x27;: 1}</title>

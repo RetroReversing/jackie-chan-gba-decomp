@@ -35,7 +35,7 @@ typedef struct {
 } Obj;
 
 extern Entry gObjAnimTable[];
-extern void sub_08013920(void);
+extern void objEnterKindIdle(void);
 extern void objBeginFallTimer(void);
 
 static inline void SetAnim(Obj *obj, u8 id) {
@@ -52,6 +52,6 @@ static inline void SetAnim(Obj *obj, u8 id) {
  */
 void objSetKindAnim(Obj *obj) {
     SetAnim(obj, gObjAnimTable[obj->kind].base + 7);
-    obj->update = sub_08013920;
+    obj->update = objEnterKindIdle;
     obj->draw = objBeginFallTimer;
 }

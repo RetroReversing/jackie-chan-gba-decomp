@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08019CB4;
+extern M2C_UNK actorAttackTick;
 
 /**
  * Per-frame tick for an actor in its wait phase. Once the sprite's flag 0x08 is set, it counts the
  * actor's +0x44 timer down to zero, clears flag bit 0x04 in the byte at +0x29, resets the sprite's
- * anim state, and installs sub_08019CB4 as the next callback.
+ * anim state, and installs actorAttackTick as the next callback.
  */
 void actorWaitTimerTick(void *actor) {
     void *__repair_hdr_arg0 = actor;
@@ -41,6 +41,6 @@ void actorWaitTimerTick(void *actor) {
         M2C_FIELD(sprite, s8 *, 9) = 0;
         M2C_FIELD(sprite, s8 *, 0xB) = 0;
         M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sprite, u8 *, 0xC));
-        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_08019CB4;
+        M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorAttackTick;
     }
 }

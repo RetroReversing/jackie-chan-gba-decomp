@@ -34,7 +34,7 @@ extern s32 gObjAnimTable[][3];
 /**
  * Starts an object's animation from gObjAnimTable: it sets the sprite's frame from the table entry for
  * the object's current animation index, clears the sprite's flags, installs actorIdleStep and
- * objRunAltCallback as callbacks, then calls sub_08020D3C. Called by sub_08013920.
+ * objRunAltCallback as callbacks, then calls sub_08020D3C. Called by objEnterKindIdle.
  */
 void objStartAnimFromTable(void *obj) {
   s32 frame;

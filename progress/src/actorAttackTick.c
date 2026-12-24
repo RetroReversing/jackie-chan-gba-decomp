@@ -28,7 +28,7 @@ extern u32 gRelocBase;
 extern u16 *curActorPtr;
 extern s32 D_03002C60;
 extern u8 sub_080181F4(Obj *, void *, s32, s32, s32, s32);
-extern void sub_08019BC4(Obj *, s32);
+extern void actorSpawnAttackSprites(Obj *, s32);
 extern void objTryHitTarget();
 extern void objCooldownTick();
 extern void actorFaceAndResume();
@@ -48,20 +48,26 @@ static inline void *resolve(u16 **slot, u32 *anchor) {
     return h;
 }
 
-void sub_08019CB4(Obj *obj) {
+/**
+ * Per-frame attack logic for an actor. The first call (state 0) arms the attack sprite and starts
+ * the cooldown. After that it reads the target sensor: if the target is gone it faces the actor
+ * and resumes. Otherwise it counts down the fire timer, fires a new attack when that runs out, and
+ * begins cooldown once the attack sprite has finished.
+ */
+void actorAttackTick(Obj *obj) {
     Obj *self = obj;
-    void *h = resolve(&curActorPtr, &gRelocBase);
-    s32 r;
+    void *targetHandle = resolve(&curActorPtr, &gRelocBase);
+    s32 sensor;
 
     if (obj->state == 0) {
         obj->flags29 |= 4;
         obj->hit = objTryHitTarget;
         {
-            Sprite *s = obj->sprite;
-            s->m8 = 5;
-            s->m9 = 0;
-            s->mB = 0;
-            s->mC &= ~8;
+            Sprite *sprite = obj->sprite;
+            sprite->m8 = 5;
+            sprite->m9 = 0;
+            sprite->mB = 0;
+            sprite->mC &= ~8;
         }
         obj->update = objCooldownTick;
         obj->m2B = 8;
@@ -69,24 +75,24 @@ void sub_08019CB4(Obj *obj) {
         obj->state = 4;
         return;
     }
-    r = sub_08009AA0(obj);
-    if (r == 0) {
-        Sprite *s = obj->sprite;
-        s->m8 = 8;
-        s->m9 = r;
-        s->mB = r;
-        s->mC &= ~8;
+    sensor = sub_08009AA0(obj);
+    if (sensor == 0) {
+        Sprite *sprite = obj->sprite;
+        sprite->m8 = 8;
+        sprite->m9 = sensor;
+        sprite->mB = sensor;
+        sprite->mC &= ~8;
         obj->update = actorFaceAndResume;
         return;
     }
     if (obj->timer != 0) {
         if (obj->sprite->mC & 8) {
             obj->timer--;
-            if (obj->state == 0 || !sub_080181F4(obj, h, 0x50, 0xA, 0xA, 0))
+            if (obj->state == 0 || !sub_080181F4(obj, targetHandle, 0x50, 0xA, 0xA, 0))
                 obj->update = objBeginCooldown;
         }
     } else {
-        sub_08019BC4(self, ++D_03002C60 & 3);
+        actorSpawnAttackSprites(self, ++D_03002C60 & 3);
         obj->timer = 0xA;
     }
 }

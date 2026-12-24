@@ -3,7 +3,7 @@ typedef struct { u8 anim; u8 pad[11]; } AnimRow;
 typedef struct Obj Obj;
 struct Obj { u8 pad0[5]; u8 kind; u8 pad6[0x12]; Spr *sprite; u8 pad1C[4]; void (*update)(Obj *); void (*altUpdate)(Obj *);
     u8 b0:1; u8 b1:2; u8 f3:1; u8 f4:1; u8 b5:2; u8 f7:1; u8 pad29[0x27]; s32 m50; u8 pad54[8]; u32 m5C; };
-void sub_08013920(Obj *);
+void objEnterKindIdle(Obj *);
 void sub_08009A3C(Obj *);
 extern u32 gRelocBase;
 extern u16 *curActorPtr;
@@ -39,7 +39,7 @@ void sub_08013874(Obj *arg0) {
     obj->f7 = 0;
     obj->b0 = 1;
     obj->f4 = 1;
-    arg0->altUpdate = sub_08013920;
+    arg0->altUpdate = objEnterKindIdle;
     arg0->update = sub_08009A3C;
     arg0->m50 = 0xA0;
 }

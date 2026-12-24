@@ -25,7 +25,12 @@ extern Item gMenuItems[];
 extern u16 gKeysPressed;
 s32 runOptionMenu(void);
 void objTryAllocSlot(s32);
-s32 sub_08003ADC(void) {
+/**
+ * Handles the main menu's key presses for one frame. Up and down move gMenuCursor with wraparound and
+ * update the highlight sprites of the old and new items. A press of A opens the option menu, and the
+ * function returns 2 when that menu asks to leave. Otherwise it returns 0.
+ */
+s32 menuHandleKeys(void) {
 Item *e1; u32 bp1, o1, b1, m1, k1, q1, z1, t1; u8 an1; Spr *s1; Spr *v1; u8 next1;
 Item *e2; u32 bp2, o2, b2, m2, k2, q2, z2, t2; u8 an2; Spr *s2; Spr *v2; u8 next2;
 u32 zz;

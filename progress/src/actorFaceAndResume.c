@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK actorSetFacingFromTarget(void *);                       /* extern */
-extern M2C_UNK sub_08019CB4;
+extern M2C_UNK actorAttackTick;
 
 /**
- * Callback installed by sub_08019CB4 as the actor's next step. If the actor's sub-record has flag 0x08
+ * Callback installed by actorAttackTick as the actor's next step. If the actor's sub-record has flag 0x08
  * set, it turns the actor toward its target, clears the three timer bytes, clears flag 0x08 and hands
- * control back to sub_08019CB4.
+ * control back to actorAttackTick.
  */
 void actorFaceAndResume(void *actor) {
     void *sub;
@@ -34,6 +34,6 @@ void actorFaceAndResume(void *actor) {
         M2C_FIELD(sub, s8 *, 9) = 0;
         M2C_FIELD(sub, s8 *, 0xB) = 0;
         M2C_FIELD(sub, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sub, u8 *, 0xC));
-        M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_08019CB4;
+        M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorAttackTick;
     }
 }

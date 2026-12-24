@@ -1,11 +1,16 @@
 extern u8 creatureVariantTable[4][12];
-extern u16 D_030053A8[];
+extern u16 wanderRange[];
 extern u16 D_030053A0[];
+
+/**
+ * Fills the creature setup tables at startup: the wander range pairs and the per-variant values
+ * that creatureInit reads for each of the four creature variants.
+ */
 void initActorTables(void) {
-    D_030053A8[0] = 0x100;
-    D_030053A8[1] = 0x1FF;
-    D_030053A8[2] = 0x100;
-    D_030053A8[3] = 0x1FF;
+    wanderRange[0] = 0x100;
+    wanderRange[1] = 0x1FF;
+    wanderRange[2] = 0x100;
+    wanderRange[3] = 0x1FF;
     D_030053A0[0] = 0x200;
     D_030053A0[1] = 0x2FF;
     D_030053A0[2] = 0x200;

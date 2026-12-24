@@ -7,7 +7,12 @@ extern u16 *curActorPtr;
 extern u8 D_083C5260[];
 extern void wanderUpdateState(void);
 static inline void setAnim(Anim *a, u8 id) { if (a->m8 != id) { a->m8 = id; a->m9 = 0; a->mB = 0; a->mC &= 0xF7; } }
-void sub_08011268(Actor *self) {
+/**
+ * Starts the wander state for an actor that may be linked to a partner. It sets both actors'
+ * animations from gActorWanderAnims, which depends on whether the actor is linked. It also turns the
+ * actor to face its partner, then hands over to wanderUpdateState.
+ */
+void actorEnterLinkedWander(Actor *self) {
     Actor *me = self; u16 **slot = &self->other; Actor *o; Actor *p; u32 h, q; u32 raw; u32 base;
     raw = (u32)*slot; h = raw; base = gRelocBase;
     if (h) { h = *(u16 *)h; if ((s32)h < 0) h = 0; h += base; }
