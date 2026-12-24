@@ -1,3 +1,5 @@
+typedef u32 DeadFn(void);
+typedef const volatile DeadFn DeadEnd;
 typedef struct { u8 pad[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; u8 padD[3]; u8 m10; } Spr;
 typedef struct Obj Obj;
 struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24)(Obj *);
@@ -13,16 +15,6 @@ void objTryAllocSlot(s32);
 extern u32 gRelocBase;
 extern s32 D_03005230;
 
-static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
-    u16 *entry;
-    u32 base;
-    entry = *slot;
-    do { base = *anchor; } while (0);
-    if ((u16)(u32)entry & 0x10000) entry = 0;
-    if (entry) { entry = (u16 *)(u32)*entry; if ((u16)(u32)entry & 0x10000) entry = 0; entry = (u16 *)((u32)entry + base); }
-    return entry;
-}
-
 static inline void set_anim(Spr *s, u8 v) {
     s->m8 = v;
     s->m9 = 0;
@@ -35,9 +27,19 @@ void sub_0800C218(Obj *arg) {
     u16 *e;
     Spr *s;
 
-    if (o->m84)
-        e = resolve_entry(&o->m84, &gRelocBase);
-    else
+    if (o->m84) {
+        u32 *bank = &gRelocBase;
+        u32 base;
+        e = o->m84;
+        do { base = *bank; } while (0);
+        if ((u16)(u32)e & 0x10000) e = 0;
+        if (e) {
+            e = (u16 *)(u32)*e;
+            if ((u16)(u32)e & 0x10000) e = 0;
+            e = (u16 *)((u32)e + base);
+        }
+        if ((u16)base & 0x20000) ((DeadEnd *)base)();
+    } else
         e = 0;
     o->mE0 = 0;
     if (e)
@@ -79,3 +81,4 @@ void sub_0800C218(Obj *arg) {
         arg->m20(arg);
     }
 }
+

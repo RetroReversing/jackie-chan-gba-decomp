@@ -2805,15 +2805,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d1f60219855ec4348de9514fd7dc5cdfc368528962ff1996dbe5ede54b8701bf"
  },
  {
-  "function": "sub_0800C218",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363671.800233,
-  "score_before": 3325,
-  "score_after": 2425,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ed9ade1ca5c46c9e2850adcb045d5effba94ce066eab9405a87b17873d5755b1"
- },
- {
   "function": "objPickBehavior",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -7636,31 +7627,6 @@
   "score_after": 805
  },
  {
-  "function": "sub_0800C218",
-  "text": "Saved C at 10: only the inner handle beq differs (target lands on the then-arm b over the else arm; ours goes past it). Typed struct, resolve_entry inline, set_anim helper, *((u8*)o+0xD8) |= 2. Many spellings and -fno-rerun-cse-after-loop leave the row; prove_chain all finds nothing.",
-  "by": "manual-abd05d3dda5048e8",
-  "created_at": 1798017223.481838,
-  "score_before": 2425,
-  "score_after": 10,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ed9ade1ca5c46c9e2850adcb045d5effba94ce066eab9405a87b17873d5755b1"
- },
- {
-  "function": "sub_0800C218",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released unchanged (handle tested twice, left to the matchers holding that family).",
-  "by": "manual-52cd52ca62304f3f",
-  "created_at": 1798017616.319783,
-  "score_before": 10,
-  "score_after": 10
- },
- {
-  "function": "sub_0800C218",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released at once without edits: the last row is the resolved-handle family (cmp r1,#0 before and after the base load, ours branches past ldrh/adds differently), which other matchers hold. Saved best is 10.",
-  "by": "manual-51709ddee2364546",
-  "created_at": 1798019565.943965,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "sub_0800C820",
   "text": "jc-ce: typed rewrite saved at 205 (inline resolve_entry with dead bit16 tests, set_anim, copy b=o for the sub_0800522C call). Left: target has adds r3,r4,#0 after the set_anim strb and calls sub_0800522C with r3; the first guard is a long branch (bne; b). b=o right after set_anim gives the r3 copy but a short beq (550); do{b=o;}while(0) inside the guarded block gives the long branch but the copy lands in r2 (205).",
   "by": "manual-3e5b29d79e574a28",
@@ -7693,14 +7659,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
- },
- {
-  "function": "sub_0800C218",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: the only remaining row (score 10) is the resolved-handle double test (cmp r1,#0 before and after the base load) that another matcher holds, so released untouched. agbcc on the saved best scores 2005, so the function is old_agbcc.",
-  "by": "manual-4cc25693b8b64394",
-  "created_at": 1798022611.77795,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "trackProcessRow",
@@ -7752,22 +7710,6 @@
   "created_at": 1798024996.860517,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "sub_0800C218",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Doubled handle test (cmp r1 twice); left for the matcher handling that shape. Not attempted.",
-  "by": "manual-7c3f121f11ef489c",
-  "created_at": 1798025028.352961,
-  "score_before": 10,
-  "score_after": 10
- },
- {
-  "function": "sub_0800C218",
-  "text": "x",
-  "by": "manual-7c3f121f11ef489c",
-  "created_at": 1798025038.033572,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "sub_080087D8",
@@ -7996,14 +7938,6 @@
   "created_at": 1798040297.941851,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "sub_0800C218",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-eh: released untried; doubled handle test family, excluded by my task.",
-  "by": "manual-83ff4e7d71424c8d",
-  "created_at": 1798044319.930315,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "sub_08014298",
@@ -8435,14 +8369,6 @@
   "score_after": 15
  },
  {
-  "function": "sub_0800C218",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: not attempted, doubled handle test",
-  "by": "manual-437fbb8b480f447e",
-  "created_at": 1798080521.586654,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "sub_0801A124",
   "text": "jc-hj 2026-12-24: saved best 595 (from 6202), faithful: goto outer+wait loops, `zz = i = 0`, `s32 k = 8; k &= keys;` for the first A-button test (stops the constant 8 being shared), lit0_ zero shared by m10/mE/final tmp. Remaining: target keeps 0x04000016 in r7 (ofs pointer) and reloads &gKeysPressed (ldr r1, later ldr r4) from ONE pool word. With `ofs` set before the first write and gKeysPressed used in both tests, gcse shares &gKeysPressed into r7 and ofs goes to r8. Writing the first test as *(u16*)0x03004FD0 and the later pointer as &gKeysPressed (or the reverse) gives the right registers and only small order diffs (675) but two pool words, so it cannot match; cast in both is shared like the symbol. Next: find a spelling that gives the pointer priority over the key address. Do not set lit0_ after tmp2 = lit0_ (read before set).",
   "by": "manual-748571d90d55483c",
@@ -8704,14 +8630,6 @@
   "score_before": 20,
   "score_after": 0,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
- },
- {
-  "function": "sub_0800C218",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 10",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798084210.860816,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "sub_080015C4",
@@ -13993,5 +13911,95 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f6dc6f14b71ff1496dabc9269a96725e43cc9044639f91f8b5b240dc5aba8641"
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363671.800233,
+  "score_before": 3325,
+  "score_after": 2425,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ed9ade1ca5c46c9e2850adcb045d5effba94ce066eab9405a87b17873d5755b1"
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "Saved C at 10: only the inner handle beq differs (target lands on the then-arm b over the else arm; ours goes past it). Typed struct, resolve_entry inline, set_anim helper, *((u8*)o+0xD8) |= 2. Many spellings and -fno-rerun-cse-after-loop leave the row; prove_chain all finds nothing.",
+  "by": "manual-abd05d3dda5048e8",
+  "created_at": 1798017223.481838,
+  "score_before": 2425,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ed9ade1ca5c46c9e2850adcb045d5effba94ce066eab9405a87b17873d5755b1"
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released unchanged (handle tested twice, left to the matchers holding that family).",
+  "by": "manual-52cd52ca62304f3f",
+  "created_at": 1798017616.319783,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released at once without edits: the last row is the resolved-handle family (cmp r1,#0 before and after the base load, ours branches past ldrh/adds differently), which other matchers hold. Saved best is 10.",
+  "by": "manual-51709ddee2364546",
+  "created_at": 1798019565.943965,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: the only remaining row (score 10) is the resolved-handle double test (cmp r1,#0 before and after the base load) that another matcher holds, so released untouched. agbcc on the saved best scores 2005, so the function is old_agbcc.",
+  "by": "manual-4cc25693b8b64394",
+  "created_at": 1798022611.77795,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Doubled handle test (cmp r1 twice); left for the matcher handling that shape. Not attempted.",
+  "by": "manual-7c3f121f11ef489c",
+  "created_at": 1798025028.352961,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "x",
+  "by": "manual-7c3f121f11ef489c",
+  "created_at": 1798025038.033572,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-eh: released untried; doubled handle test family, excluded by my task.",
+  "by": "manual-83ff4e7d71424c8d",
+  "created_at": 1798044319.930315,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: not attempted, doubled handle test",
+  "by": "manual-437fbb8b480f447e",
+  "created_at": 1798080521.586654,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 10",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798084210.860816,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C218",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (10) differs only in the inner if (entry) false branch: target beq goes to the b before the pool, ours threads past it. About 100 inline/ternary/return-shape variants all 10 or worse; shared by sub_0800A800, objInitCallbackState, actorApplyScriptCursor.",
+  "by": "manual-3db73a2bb1e9453c",
+  "created_at": 1798114788.776893,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
