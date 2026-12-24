@@ -8228,14 +8228,6 @@
   "score_after": 205
  },
  {
-  "function": "actorApplyScriptCursor",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Has the shape this session was told to skip (beq to a lone b); nothing tried.",
-  "by": "manual-9eecf4255a564244",
-  "created_at": 1798066748.238121,
-  "score_before": 4015,
-  "score_after": 4015
- },
- {
   "function": "sub_08001B50",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-gn typed rewrite reaches the target's shape except one row: the first fade block keeps 'mov r0,r8; ldrh r2,[r6,#0xC]; orrs r0,r2' with mask 0xFFFF in r8. old_agbcc's combine folds 'mC |= 0xFFFF' to a plain constant store in every spelling tried (u16/s16/bitfield field, inline with u16 mask param, local mask, temp locals). Ingredients that match the rest: u32 *gRelocBase + resolve(slot,anchor) inline, f local = (Fade*)0x03004AE0, color local 0x1F, fields mC/mE u16 at 0xC/0xE, m10 0x10, m2C/m30.",
   "by": "manual-1c1ba2a355b14b95",
@@ -8406,14 +8398,6 @@
   "score_after": 1055
  },
  {
-  "function": "actorApplyScriptCursor",
-  "text": "[Released without compiling it once; notes not checked by a compile.] excluded shape: beq onto a lone b",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798076416.444226,
-  "score_before": 4015,
-  "score_after": 4015
- },
- {
   "function": "sub_0800F630",
   "text": "jc-ha: rewritten from target, 6760->485 (230/230 insns). switch 0x6A/default sets f5=0; second pointer b=a for f2B/f2C/b1/child test; randRange(u16,u16) inline with d=hi-lo local; spawn result resolve. Only resolve allocation left (o copied to r1, target keeps r0; base should be r1) and first spawn arg asr vs lsl/lsr. Const base and many inline spellings tried.",
   "by": "manual-9906984121f24d07",
@@ -8421,14 +8405,6 @@
   "score_before": 1400,
   "score_after": 485,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
- },
- {
-  "function": "actorApplyScriptCursor",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; excluded shape (beq onto lone b).",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798076643.617731,
-  "score_before": 4015,
-  "score_after": 4015
  },
  {
   "function": "sub_0800C820",
@@ -13752,6 +13728,55 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mw (no compiles): saved is 10 (jc-ms), the handle copy gap is solved. The one row left is the beq onto a lone b, documented as inline-asm only (learnings gba-handle-resolve-beq-to-b-is-inline-asm). Do not grind.",
   "by": "manual-16bfb80a76b145b3",
   "created_at": 1798115409.934448,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "actorApplyScriptCursor",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Has the shape this session was told to skip (beq to a lone b); nothing tried.",
+  "by": "manual-9eecf4255a564244",
+  "created_at": 1798066748.238121,
+  "score_before": 4015,
+  "score_after": 4015
+ },
+ {
+  "function": "actorApplyScriptCursor",
+  "text": "[Released without compiling it once; notes not checked by a compile.] excluded shape: beq onto a lone b",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798076416.444226,
+  "score_before": 4015,
+  "score_after": 4015
+ },
+ {
+  "function": "actorApplyScriptCursor",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; excluded shape (beq onto lone b).",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798076643.617731,
+  "score_before": 4015,
+  "score_after": 4015
+ },
+ {
+  "function": "actorApplyScriptCursor",
+  "text": "jc-js: 4015 -> 10 (saved). Typed: inline resolve(handle) with dead (u16)x&0x10000 tests; first site open-coded with the if/else both setting one local e, then body=(Body*)e (copy adds r3,r1 only appears this way; inline helpers lose it, 230). Only row left: first resolve inner beq should land on the then-arm lone b (ours lands past it). ~400 helper/if shapes, other flags, agbcc: nothing under 10. No matched function has this lone-b shape.",
+  "by": "manual-e4498e822fc44b33",
+  "created_at": 1798099399.845094,
+  "score_before": 4015,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:e8227aac5f8b189b8258b1735c97093470c902ca44dba1ab1bab4c42c48cb111"
+ },
+ {
+  "function": "actorApplyScriptCursor",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: not worked; lone-b threaded-branch shape, same as sub_0800AB5C.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111332.999955,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "actorApplyScriptCursor",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-la: looked only. Saved 10 is the single lone-b threaded-branch row; no register rows.",
+  "by": "manual-77067092551b4ada",
+  "created_at": 1798112722.514181,
   "score_before": 10,
   "score_after": 10
  }
