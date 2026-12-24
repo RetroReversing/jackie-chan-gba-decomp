@@ -4091,15 +4091,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:26baee66d08d9cfef6e1028f839cf8489c83133feb16f300c65704898dc1ce25"
  },
  {
-  "function": "sub_0800530C",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2945 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383641.621493,
-  "score_before": 3195,
-  "score_after": 2945,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f6dc6f14b71ff1496dabc9269a96725e43cc9044639f91f8b5b240dc5aba8641"
- },
- {
   "function": "loadSaveSnapshot",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3055 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8729,14 +8720,6 @@
   "created_at": 1798084530.964371,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "sub_0800530C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] The handle resolve at the top (outer if + inner re-test) is the unsolved guarded re-test shape (gba-guarded-handle-retest-needs-no-cse-rerun); typed C with anchor-pointer resolve scores 2710, the two resolves fold.",
-  "by": "manual-fa411b4091ec4b6f",
-  "created_at": 1798084665.809377,
-  "score_before": 1855,
-  "score_after": 1855
  },
  {
   "function": "sub_0801E006",
@@ -13933,5 +13916,82 @@
   "score_before": 995,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:b1dbe84dedeeb6ab09f436601c958b44c6dfd396f717102a2e5c2c6807828e3b"
+ },
+ {
+  "function": "sub_0800530C",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2945 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383641.621493,
+  "score_before": 3195,
+  "score_after": 2945,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f6dc6f14b71ff1496dabc9269a96725e43cc9044639f91f8b5b240dc5aba8641"
+ },
+ {
+  "function": "sub_0800530C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] The handle resolve at the top (outer if + inner re-test) is the unsolved guarded re-test shape (gba-guarded-handle-retest-needs-no-cse-rerun); typed C with anchor-pointer resolve scores 2710, the two resolves fold.",
+  "by": "manual-fa411b4091ec4b6f",
+  "created_at": 1798084665.809377,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "sub_0800530C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Uses the resolve-entry preamble with else ent=0 twice (see sub_0800C488 note): the inner beq to the then-arm b could not be reproduced.",
+  "by": "manual-0ff83b9c5b61425c",
+  "created_at": 1798107993.5832179,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "sub_0800530C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: both resolves have the inner beq landing on the lone then-arm b (the known unsolved branch shape), so left unmatched.",
+  "by": "manual-baad09e35c1f4a47",
+  "created_at": 1798111693.187529,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "sub_0800530C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mi: saved 1855 source is faithful (no unset reads). Typed rewrite with p->sprite->b4 bitfield and fn local scored 2735, not submitted; both handle re-tests are the known unsolved shape.",
+  "by": "manual-0e173d798e5e4b1b",
+  "created_at": 1798114418.858469,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "sub_0800530C",
+  "text": "jc-mi: faithful typed rewrite with resolve(&a->partner,&gRelocBase): u16 *h=*slot; do{base=*anchor}while(0); if((u16)(u32)h & 0x10000) h=0 (never true, scaffolding); if(h) h=*h+base. That keeps the guarded re-test and the lone b (the 'unsolved' shape). Only left: target copies the handle before the re-test (adds rN,rM).",
+  "by": "manual-0e173d798e5e4b1b",
+  "created_at": 1798114798.529935,
+  "score_before": 485,
+  "score_after": 460,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f6dc6f14b71ff1496dabc9269a96725e43cc9044639f91f8b5b240dc5aba8641"
+ },
+ {
+  "function": "sub_0800530C",
+  "text": "jc-ms: 460 -> 20. Both handle resolves written inline in their if arms with the result variable itself (other/p = (Actor*)a->partner; do{base=*bank;}while(0); dead bit16 tests; *h + base), then fence_solver: nested do{}while(0) around a->step = fn gives the registers. Only the two lone-b branch targets remain. The static-inline-helper claim is wrong: its beq lands on the inline return copy.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115286.606913,
+  "score_before": 460,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f6dc6f14b71ff1496dabc9269a96725e43cc9044639f91f8b5b240dc5aba8641"
+ },
+ {
+  "function": "sub_0800530C",
+  "text": "jc-mq: cannot get closer than 20: the only two differing rows are the inner beq landing on the lone b, which only inline asm produces (gba-handle-resolve-beq-to-b-is-inline-asm; the judge refuses asm). Saved C fix: call s32 objSetAnimTier(u32) as objSetAnimTier(0), same code; it is in my latest attempt.",
+  "by": "manual-3812a3248b3d48f5",
+  "created_at": 1798115318.955065,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f6dc6f14b71ff1496dabc9269a96725e43cc9044639f91f8b5b240dc5aba8641"
+ },
+ {
+  "function": "sub_0800530C",
+  "text": "Cannot get closer: the only 2 rows (20) are beq onto a lone b at the two resolve joins, confirmed not reachable without inline asm, which is refused.",
+  "by": "manual-9a9feebff9ab4046",
+  "created_at": 1798115945.495696,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f6dc6f14b71ff1496dabc9269a96725e43cc9044639f91f8b5b240dc5aba8641"
  }
 ]
