@@ -1,3 +1,5 @@
+typedef u32 DeadFn(void);
+typedef const volatile DeadFn DeadEnd;
 void sub_0800522C(void *, s16, s16);
 extern u32 gRelocBase;
 typedef struct {
@@ -9,7 +11,7 @@ typedef struct { u8 pad0[0x84]; u16 *h; } Obj;
 void sub_08005654(Obj *obj, u16 x, u16 y) {
     Spr *s;
 
-    if (obj->h) { u32 *bank = &gRelocBase; u32 base; s = (Spr *)obj->h; do { base = *bank; } while (0); if ((u16)(u32)s & 0x10000) s = 0; if (s) { s = (Spr *)(u32)*(u16 *)s; if ((u16)(u32)s & 0x10000) s = 0; s = (Spr *)((u32)s + base); } }
+    if (obj->h) { u32 *bank = &gRelocBase; u32 base; s = (Spr *)obj->h; do { base = *bank; } while (0); if ((u16)(u32)s & 0x10000) s = 0; if (s) { s = (Spr *)(u32)*(u16 *)s; if ((u16)(u32)s & 0x10000) s = 0; s = (Spr *)((u32)s + base); } if ((u16)base & 0x20000) ((DeadEnd *)base)(); }
     else
         s = 0;
     sub_0800522C(obj, x, y);
@@ -22,3 +24,4 @@ void sub_08005654(Obj *obj, u16 x, u16 y) {
         s->f1 = 0;
     }
 }
+

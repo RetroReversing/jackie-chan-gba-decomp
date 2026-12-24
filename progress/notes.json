@@ -3524,15 +3524,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e13d40974e0821c3ca35cb4b9acb40e0bd7c99d076d97447c3f4d661bff16c86"
  },
  {
-  "function": "sub_08005654",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 770 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383582.897272,
-  "score_before": 1220,
-  "score_after": 770,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:70051364bd3d3dc03e137d38f43d0edaa50aee98da9c2cb03efabbfa7f9651e5"
- },
- {
   "function": "setCurrentEntryValue",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 775 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -7735,22 +7726,6 @@
   "score_after": 805
  },
  {
-  "function": "sub_08005654",
-  "text": "Handle resolve `if (arg->m84) {o = (Obj*)arg->m84; do { base = *anchor; } while (0); if (o) o = base + *(u16*)o;} else o = NULL;` (anchor = &D_03000000 assigned first) with flag -fno-rerun-cse-after-loop reaches 20: only ldrh into r3 not r4 and the inner beq goes past the b (target: beq to the b). Default flags fold the inner test (770). Bit-fields for m28/m29 are right.",
-  "by": "manual-d232d47311d34be5",
-  "created_at": 1798015659.605468,
-  "score_before": 770,
-  "score_after": 770
- },
- {
-  "function": "sub_08005654",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Handle-resolve double test is unsolved (inner beq lands on the then-block b); see note.",
-  "by": "manual-d232d47311d34be5",
-  "created_at": 1798015664.3379,
-  "score_before": 770,
-  "score_after": 770
- },
- {
   "function": "sub_0800C218",
   "text": "Saved C at 10: only the inner handle beq differs (target lands on the then-arm b over the else arm; ours goes past it). Typed struct, resolve_entry inline, set_anim helper, *((u8*)o+0xD8) |= 2. Many spellings and -fno-rerun-cse-after-loop leave the row; prove_chain all finds nothing.",
   "by": "manual-abd05d3dda5048e8",
@@ -9481,15 +9456,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8d0adebe1bf85eb89a3c65865f298c41a0cf0c2ffc4007e477388396dda0b101"
  },
  {
-  "function": "sub_08005654",
-  "text": "n1-style C (typed records, bitfields, handle resolve with dead (u16)p & 0x10000 guard + do-while base load) = 10, submitted; only the inner beq target differs (target branches to the b over the literal pool, ours threads to the join). ~100 spellings tried.",
-  "by": "manual-504763fb60394212",
-  "created_at": 1798091299.735549,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:70051364bd3d3dc03e137d38f43d0edaa50aee98da9c2cb03efabbfa7f9651e5"
- },
- {
   "function": "sub_08003524",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem: the saved best (DmaSet macro) is exact for the first function; the only 2 differing rows are a trailing bx lr; movs r0,r0 (bytes 70 47 00 00), a separate empty function. Split it off and the saved best matches.",
   "by": "manual-f467d7cb189544f6",
@@ -9522,14 +9488,6 @@
   "created_at": 1798091672.267343,
   "score_before": 2270,
   "score_after": 2270
- },
- {
-  "function": "sub_08005654",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 10: the only row is the inner if branching to the then-blocks trailing b (beq onto lone b); ours is threaded to the join. Excluded class. Tried ~30 spellings (do-while, goto, inline/ternary, noop copies): none keep the branch.",
-  "by": "manual-f467d7cb189544f6",
-  "created_at": 1798091777.453507,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "sub_080087D8",
@@ -13613,5 +13571,87 @@
   "score_before": 945,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fc0c7a69247e3778ef7e3b1c611f214bf9f289241dc769a57a66a9286871b199"
+ },
+ {
+  "function": "sub_08005654",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 770 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383582.897272,
+  "score_before": 1220,
+  "score_after": 770,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:70051364bd3d3dc03e137d38f43d0edaa50aee98da9c2cb03efabbfa7f9651e5"
+ },
+ {
+  "function": "sub_08005654",
+  "text": "Handle resolve `if (arg->m84) {o = (Obj*)arg->m84; do { base = *anchor; } while (0); if (o) o = base + *(u16*)o;} else o = NULL;` (anchor = &D_03000000 assigned first) with flag -fno-rerun-cse-after-loop reaches 20: only ldrh into r3 not r4 and the inner beq goes past the b (target: beq to the b). Default flags fold the inner test (770). Bit-fields for m28/m29 are right.",
+  "by": "manual-d232d47311d34be5",
+  "created_at": 1798015659.605468,
+  "score_before": 770,
+  "score_after": 770
+ },
+ {
+  "function": "sub_08005654",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Handle-resolve double test is unsolved (inner beq lands on the then-block b); see note.",
+  "by": "manual-d232d47311d34be5",
+  "created_at": 1798015664.3379,
+  "score_before": 770,
+  "score_after": 770
+ },
+ {
+  "function": "sub_08005654",
+  "text": "n1-style C (typed records, bitfields, handle resolve with dead (u16)p & 0x10000 guard + do-while base load) = 10, submitted; only the inner beq target differs (target branches to the b over the literal pool, ours threads to the join). ~100 spellings tried.",
+  "by": "manual-504763fb60394212",
+  "created_at": 1798091299.735549,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:70051364bd3d3dc03e137d38f43d0edaa50aee98da9c2cb03efabbfa7f9651e5"
+ },
+ {
+  "function": "sub_08005654",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 10: the only row is the inner if branching to the then-blocks trailing b (beq onto lone b); ours is threaded to the join. Excluded class. Tried ~30 spellings (do-while, goto, inline/ternary, noop copies): none keep the branch.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798091777.453507,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_08005654",
+  "text": "jc-ji: the remaining 10 is a conditional branch onto a lone b (beq to the b that ends the then-block); ~70 control-flow spellings of the resolve all thread it. Same shape as sub_0800D284. (A did-not-compile attempt recorded at this time was sub_0800D284 source sent to the wrong claim.)",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798098075.223562,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_08005654",
+  "text": "10: branch onto lone b only.",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798098076.335664,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_08005654",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lb: looked only, no change; lone beq-to-b row (excluded class).",
+  "by": "manual-55509d102b524c63",
+  "created_at": 1798111007.501701,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_08005654",
+  "text": "[Released without compiling it once; notes not checked by a compile.] The one differing row (beq onto the lone b) is not reachable from C: jump.c jump2 would retarget it unless an inline asm sits there. An asm resolve (cmp/beq 1f/ldrh/add/1:) with plain base = gRelocBase reproduces all instructions; the judge refuses asm. See docs/learnings/finding/gba-handle-resolve-beq-to-b-is-inline-asm.md (PR 9030). Best C stays at 10; do not spend attempts on it.",
+  "by": "manual-572d39c04746410c",
+  "created_at": 1798112741.878751,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_08005654",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115430.141574,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
