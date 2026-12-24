@@ -44,10 +44,7 @@ static inline u32 RandRange(u32 a, u32 b)
     return a;
 }
 
-static inline Obj *Resolve(u32 *bank, u16 **anchor)
-{
-    u16 *h = *anchor; u32 base; do { base = *bank; } while (0); if (h != 0) h = (u16 *)(*h + base); return (Obj *)h;
-}
+static inline Obj *Resolve(u16 **slot, u32 *anchor) { u32 h; u32 base; h = (u32)*slot; do { base = *anchor; } while (0); if (h) { h = *(u16 *)h; if (h & 0x10000) h = 0; h += base; } return (Obj *)h; }
 
 void sub_08014580(Obj *obj)
 {
@@ -56,15 +53,18 @@ void sub_08014580(Obj *obj)
     u32 b = Limit(obj);
     void (*cb)();
     s32 result;
+    Obj *o = 0;
 
     self->speed = RandRange(a, b);
     self->step = 0;
     obj->timer = 0x78;
     cb = sub_08014634;
-    if (self->x < Resolve(&gRelocBase, &D_03003E1C)->x)
+    o = Resolve(&D_03003E1C, &gRelocBase);
+    if (obj->x < ((volatile Obj *)o)->x)
         result = sub_08014354(obj, cb);
     else
         result = sub_08014298(obj, cb);
     if (result == 0)
         obj->callback = sub_08014634;
 }
+

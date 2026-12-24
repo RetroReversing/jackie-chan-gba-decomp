@@ -9005,15 +9005,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d3372136d3ab6e899f9a40b75a8f4917e189415c6e0f1f9da0721602aba93ac2"
  },
  {
-  "function": "sub_08014580",
-  "text": "Saved best 235: all matches but the handle resolve: target ldr r1,[curActorPtr]; ldr r0,[gRelocBase]; if r1: r1 = *r1 + r0; adds r0,r1,#0 (a copy kept before the ->x compare). Source: static inline RandRange/RandN, Limit(obj) reading u16 at D_030053B0 + (kind>5 ? 8 : 0), Obj *self for the two stores, a resolver helper. Tried helper/in-place forms, do-while, -O1/-fno-cse-* flags; none keeps the copy.",
-  "by": "manual-b5b1eec679db4a32",
-  "created_at": 1798060044.394741,
-  "score_before": 245,
-  "score_after": 235,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0098f32555ad10ae28fcd84798eabe8dc3c9ebf4dc2a24be6f816ca62ca8385b"
- },
- {
   "function": "sub_08001A3C",
   "text": "Saved best 45: only r0/r1 swapped in the last block. Table is StageDef stages[15] {u16 map,m2,m4,m6; u8 m8; s32 entity} memCopy-ed from 0x080220D4. Tail: resolve(&curActorPtr,&gRelocBase) static inline (slot/anchor pointers) then ((Obj*)p)+0xE4 = 0xFFFF. Variant exact except one extra ldrh: inline resolve with do{base=*anchor;}while(0), h=(u16*)(u32)*h, then ((volatile Obj*)p)->mE4=0xFFFF (score 350, 2 rows: volatile read-back and padding). Non-volatile member store gives everything but the adds r0,r1,#0 address copy; pointer-local stores give the copy but load 0xFFFF via a HImode reg. Tried ~400 spellings + prove_chain.",
   "by": "manual-22d0e3eebca14592",
@@ -9893,14 +9884,6 @@
   "score_after": 25
  },
  {
-  "function": "sub_08014580",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: ~900 resolve forms (out-param, return copies, operand order), floor 230; target keeps a copy adds r0,r1 of the resolved handle",
-  "by": "manual-437fbb8b480f447e",
-  "created_at": 1798080755.52165,
-  "score_before": 235,
-  "score_after": 235
- },
- {
   "function": "sub_0801A124",
   "text": "jc-hj 2026-12-24: saved best 595 (from 6202), faithful: goto outer+wait loops, `zz = i = 0`, `s32 k = 8; k &= keys;` for the first A-button test (stops the constant 8 being shared), lit0_ zero shared by m10/mE/final tmp. Remaining: target keeps 0x04000016 in r7 (ofs pointer) and reloads &gKeysPressed (ldr r1, later ldr r4) from ONE pool word. With `ofs` set before the first write and gKeysPressed used in both tests, gcse shares &gKeysPressed into r7 and ofs goes to r8. Writing the first test as *(u16*)0x03004FD0 and the later pointer as &gKeysPressed (or the reverse) gives the right registers and only small order diffs (675) but two pool words, so it cannot match; cast in both is shared like the symbol. Next: find a spelling that gives the pointer priority over the key address. Do not set lit0_ after tmp2 = lit0_ (read before set).",
   "by": "manual-748571d90d55483c",
@@ -10731,15 +10714,6 @@
   "score_after": 230
  },
  {
-  "function": "sub_08014580",
-  "text": "sweep jc-hz: parameter_second_copy_more 235->230 (self for obj in one read; same value)",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798086716.141278,
-  "score_before": 235,
-  "score_after": 230,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0098f32555ad10ae28fcd84798eabe8dc3c9ebf4dc2a24be6f816ca62ca8385b"
- },
- {
   "function": "sub_0801812C",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 240",
   "by": "manual-2536097668d74ba7",
@@ -11255,14 +11229,6 @@
   "score_after": 10
  },
  {
-  "function": "sub_08014580",
-  "text": "jc-io: stayed at 230. 1200 more forms (never-true guards inside the resolver and on a result copy in the caller, fence on load, u32 vs u16* result var) and prove_chain all (106 children): none below 230.",
-  "by": "manual-93aa8a950bb94233",
-  "created_at": 1798091872.08061,
-  "score_before": 230,
-  "score_after": 230
- },
- {
   "function": "sub_080098B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] 15, register rows only; earlier agents tried thousands of forms and prove_chain --families all with no judge cap finds nothing (1061 children). Not pursued further.",
   "by": "manual-f467d7cb189544f6",
@@ -11619,5 +11585,55 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:9e5ff6051d75a6e0df962cce57955683f38778fc09efa5cf5d53cae503e5a956"
+ },
+ {
+  "function": "sub_08014580",
+  "text": "Saved best 235: all matches but the handle resolve: target ldr r1,[curActorPtr]; ldr r0,[gRelocBase]; if r1: r1 = *r1 + r0; adds r0,r1,#0 (a copy kept before the ->x compare). Source: static inline RandRange/RandN, Limit(obj) reading u16 at D_030053B0 + (kind>5 ? 8 : 0), Obj *self for the two stores, a resolver helper. Tried helper/in-place forms, do-while, -O1/-fno-cse-* flags; none keeps the copy.",
+  "by": "manual-b5b1eec679db4a32",
+  "created_at": 1798060044.394741,
+  "score_before": 245,
+  "score_after": 235,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0098f32555ad10ae28fcd84798eabe8dc3c9ebf4dc2a24be6f816ca62ca8385b"
+ },
+ {
+  "function": "sub_08014580",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: ~900 resolve forms (out-param, return copies, operand order), floor 230; target keeps a copy adds r0,r1 of the resolved handle",
+  "by": "manual-437fbb8b480f447e",
+  "created_at": 1798080755.52165,
+  "score_before": 235,
+  "score_after": 235
+ },
+ {
+  "function": "sub_08014580",
+  "text": "sweep jc-hz: parameter_second_copy_more 235->230 (self for obj in one read; same value)",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798086716.141278,
+  "score_before": 235,
+  "score_after": 230,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0098f32555ad10ae28fcd84798eabe8dc3c9ebf4dc2a24be6f816ca62ca8385b"
+ },
+ {
+  "function": "sub_08014580",
+  "text": "jc-io: stayed at 230. 1200 more forms (never-true guards inside the resolver and on a result copy in the caller, fence on load, u32 vs u16* result var) and prove_chain all (106 children): none below 230.",
+  "by": "manual-93aa8a950bb94233",
+  "created_at": 1798091872.08061,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "sub_08014580",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-io: tried never-true guard and slot/bank resolver forms (about 1200) and prove_chain all; stays 230.",
+  "by": "manual-93aa8a950bb94233",
+  "created_at": 1798092703.49371,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "sub_08014580",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jt: saved 230 stands. ~3300 forms (opened u32 resolve with zeros in both arms / dead tests, inline resolver bodies, result reuse, obj->x for the compare): best 240-245. With obj->x the only rows left are handle r1 / base r0 and the adds r0,r1 copy; fence_solver finds no plan.",
+  "by": "manual-d7df33a999a140dd",
+  "created_at": 1798100070.537794,
+  "score_before": 230,
+  "score_after": 230
  }
 ]
