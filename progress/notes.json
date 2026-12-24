@@ -4258,15 +4258,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1f9b332a2899f369f10577890aa5e2b1651f0b1cfec59b92306cc9657bbfad1e"
  },
  {
-  "function": "sub_08003ADC",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3380 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383643.6501691,
-  "score_before": 3995,
-  "score_after": 3380,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
- },
- {
   "function": "sub_0800E80C",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3387 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8585,15 +8576,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d3372136d3ab6e899f9a40b75a8f4917e189415c6e0f1f9da0721602aba93ac2"
  },
  {
-  "function": "sub_08003ADC",
-  "text": "Typed shape reaches ~2025-2315 (saved 1765): gKeysPressed & 0x40/0x80/1 arms; 20-byte records D_03004B70 {u8 animA@4, animB@5; u16* handle@8}; static inline Resolve(handle,&gRelocBase) + SetAnim (id, frame=0, timer=0, byte0xC &= 0xF7); shared tail by goto; item=&table[D_03000B38] per arm, again after D_03000B38=next. Left: target keeps next in r12, table r5, bank r4, &D_03000B38 r6; ours gets next in r5 and table in ip.",
-  "by": "manual-b5b1eec679db4a32",
-  "created_at": 1798060546.92955,
-  "score_before": 2555,
-  "score_after": 2555,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
- },
- {
   "function": "sub_0800C390",
   "text": "Saved ~350: one instruction off (and alignment). Shape: if (--D_03000C20 == 0) { obj->unkFC=0; ...; done=sub_0800E5B4() ...}; sub_0801CBDA takes &D_03004AE0 (not obj). Only left: in the done==0 arm the target has movs r1,#0; strh r1,[r0,#0x10] while ours reuses the known-zero register; do{}while(0) fences, flags -fno-cse-*, inline helpers and zero variables did not change it.",
   "by": "manual-b5b1eec679db4a32",
@@ -8634,15 +8616,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
- },
- {
-  "function": "sub_08003ADC",
-  "text": "Saved best 1590 (from 1765), clean shape: inline setItem(u8 next){item=&D_03004B70[D_03000B38] (0x14-byte records: u8 off@4,on@5,u16 *obj@8); showFrame(resolve(item->obj),item->off); D_03000B38=next; same with on; objTryAllocSlot(0x32)} and if/else on next in each key branch; non-volatile source is 2460 with the right D re-read after the store. Rest is register allocation (target r4=&gRelocBase, r5=array, r6=&D_03000B38, r2=mask, next in ip).",
-  "by": "manual-f7d23b24496e41c6",
-  "created_at": 1798063196.531957,
-  "score_before": 2555,
-  "score_after": 1590,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
  },
  {
   "function": "sub_08003BC4",
@@ -9961,15 +9934,6 @@
   "created_at": 1798087219.535803,
   "score_before": 305,
   "score_after": 305
- },
- {
-  "function": "sub_08003ADC",
-  "text": "jc-if: 1590->1575 submitted: per arm 'u8 cur = D_03000B38; if (cur==..) next=..; else next = cur +/- 1;' and plain 'gKeysPressed & 1' (only together). Register-only left (target r4=&gRelocBase r5=table r6=&D_03000B38 r2=0xF7). ~600 spellings (slot/anchor resolve, local anchor/table/mask/cursor) none lower.",
-  "by": "manual-ee69595d490948ea",
-  "created_at": 1798087257.590554,
-  "score_before": 1590,
-  "score_after": 1575,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
  },
  {
   "function": "sub_0801C4A8",
@@ -12748,5 +12712,102 @@
   "created_at": 1798111571.058075,
   "score_before": 2225,
   "score_after": 2225
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3380 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383643.6501691,
+  "score_before": 3995,
+  "score_after": 3380,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "Typed shape reaches ~2025-2315 (saved 1765): gKeysPressed & 0x40/0x80/1 arms; 20-byte records D_03004B70 {u8 animA@4, animB@5; u16* handle@8}; static inline Resolve(handle,&gRelocBase) + SetAnim (id, frame=0, timer=0, byte0xC &= 0xF7); shared tail by goto; item=&table[D_03000B38] per arm, again after D_03000B38=next. Left: target keeps next in r12, table r5, bank r4, &D_03000B38 r6; ours gets next in r5 and table in ip.",
+  "by": "manual-b5b1eec679db4a32",
+  "created_at": 1798060546.92955,
+  "score_before": 2555,
+  "score_after": 2555,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "Saved best 1590 (from 1765), clean shape: inline setItem(u8 next){item=&D_03004B70[D_03000B38] (0x14-byte records: u8 off@4,on@5,u16 *obj@8); showFrame(resolve(item->obj),item->off); D_03000B38=next; same with on; objTryAllocSlot(0x32)} and if/else on next in each key branch; non-volatile source is 2460 with the right D re-read after the store. Rest is register allocation (target r4=&gRelocBase, r5=array, r6=&D_03000B38, r2=mask, next in ip).",
+  "by": "manual-f7d23b24496e41c6",
+  "created_at": 1798063196.531957,
+  "score_before": 2555,
+  "score_after": 1590,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "jc-if: 1590->1575 submitted: per arm 'u8 cur = D_03000B38; if (cur==..) next=..; else next = cur +/- 1;' and plain 'gKeysPressed & 1' (only together). Register-only left (target r4=&gRelocBase r5=table r6=&D_03000B38 r2=0xF7). ~600 spellings (slot/anchor resolve, local anchor/table/mask/cursor) none lower.",
+  "by": "manual-ee69595d490948ea",
+  "created_at": 1798087257.590554,
+  "score_before": 1590,
+  "score_after": 1575,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "jc-jd sweep: single_use_inline child (1575 to 1420) rewrites next = cur + 1 as next = D_03000B38 + 1, an extra volatile read the target does not make; NOT submitted. Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798097687.5614169,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "jc-kl: saved best is now 1565 and FAITHFUL (scaffold only: a do-while(0) around the key dispatch, or D_03000B38 as a volatile array, each 1565). Grids of ~560 spellings (resolve, mask, index after store, arm form, fences, table locals) plateau at 1565; registers only (target next=ip, D_03004B70=r5, &gRelocBase=r4, &D_03000B38=r6).",
+  "by": "manual-33ac3cb841dc467e",
+  "created_at": 1798105461.507397,
+  "score_before": 1575,
+  "score_after": 1565,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "jc-kr: saved best 1330 (from 1565), same program. D_03000B38 declared plain u8, only the helper's FIRST index read is *(volatile u8 *)& (arm reads plain: the post-store lsls/ldrb mix then matches); plus do{}while(0) around the second showFrame. Registers only left (target &reloc=r4 table=r5 &D=r6 mask=r2). ~7000 helper/dispatch/type/mask/local spellings and prove_chain all: plateau 1330; fence_solver no plan.",
+  "by": "manual-2854bd4a63334de5",
+  "created_at": 1798106504.968573,
+  "score_before": 1565,
+  "score_after": 1330,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "jc-lf: 1330 -> 710 submitted by porting the twin sub_08003BC4 saved best (its select() helper: u32 o1/b1 and o2/b2 resolve with bp pointer, plain if/else next). Same register-only gap as the twin now; anything that moves one should move the other.",
+  "by": "manual-3f052a818c33438a",
+  "created_at": 1798111465.002882,
+  "score_before": 1330,
+  "score_after": 710,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "jc-ln, still 710 (no improvement; about 1,500 structured variants). All 710 or worse: u8/s32/u32 params on select/setAnim; D_03000B38 as array/struct; table/bank/cursor hoisted or passed as params (only the cursor pointer is neutral); split e; mask or zero in a variable; flag spellings; bank reuse (bp=*bp); local copies of the object pointer; anim byte through b1/o2/an; index spellings. A cleaner lighter-scaffold form also gives 710: inline res(u16 *h, u32 *bank){o=h; b=*bank; if(o) o=*h+b; return o} with o1=res(e->obj,&gRelocBase), do-while only round the second resolve plus the outer one. fence_solver: no plan on 8 different bases. greg reading: e gets r0 and o1 r1 (target e=r1, o=r0) because a block-local pseudo in the join block (e->off / o ldrh temp) takes r0 before global allocation; and mask (pseudo ~182, r5) ranks below b2 (r2) where the target has mask=r2, b2=r4, table=r5. So look for a source where the object pointer is block-local after the null test, or where e->off is not block-local.",
+  "by": "manual-ab021b3469724263",
+  "created_at": 1798112601.383549,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ln: no gain over saved 710; details in my add_note.",
+  "by": "manual-ab021b3469724263",
+  "created_at": 1798112605.728843,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sub_08003ADC",
+  "text": "op-3: 710 to 20 (faithful). What did it: e no longer prefers r0 when the index product is in k,q variables shared by both halves; first anim byte goes in b (reuses r2); mask m=0xF7 then m &= s2->flags; zero in z shared by both halves; second base read reuses bp (ldr r4,[r4]); dead (o & 0x10000) only in the SECOND resolve; select() fence depths from fence_solver. Left: combine folds the first resolve ldrh into the adds (reload register r3, target ldrh r0,[r0]), which also shifts the reload round-robin (movs r2,#0). A dead test in the first resolve fixes that row but the table constant then loads in r0 and the index registers swap: best 770 with the table in a local from bp= onward (tb) and k2 index form. Tried: about 30 resolve spellings, fences on table/resolve, late-folded zero terms. The twins 08003ADC/08003BC4 take the same select().",
+  "by": "manual-032db5fab89d4d2f",
+  "created_at": 1798121031.65869,
+  "score_before": 710,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
  }
 ]
