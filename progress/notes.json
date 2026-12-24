@@ -2296,14 +2296,6 @@
   "score_after": 19425
  },
  {
-  "function": "sub_08012F88",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 37780); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796348926.732074,
-  "score_before": 37780,
-  "score_after": 34045
- },
- {
   "function": "sub_08002D34",
   "text": "Profile probe: this saved C scores 26260 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 36430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4022,15 +4014,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:43123dc564804532e9fd04198c46f7111620881500caa6b235a90492f3ed79b5"
  },
  {
-  "function": "sub_08012F88",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 37155 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383663.0363991,
-  "score_before": 37845,
-  "score_after": 37155,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4ac77c2246f7b106ca35cedbf8949289b093b4d0c8075b11b4fe9f4d0e8a02a3"
- },
- {
   "function": "actorSetupSprite",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1440 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1970 under its own settings (the saved C: 1140); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4173,14 +4156,6 @@
   "created_at": 1796389661.048512,
   "score_before": 31810,
   "score_after": 38732
- },
- {
-  "function": "sub_08012F88",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 37155); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796389748.057172,
-  "score_before": 37155,
-  "score_after": 34045
  },
  {
   "function": "sub_08002D34",
@@ -5923,15 +5898,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fc72b3ba4863c3bd7305719397b83bc3ebd817751bea4aa49fa8d683c3c18dc7"
  },
  {
-  "function": "sub_08012F88",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 35235); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284743.092033,
-  "score_before": 35235,
-  "score_after": 34045,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4ac77c2246f7b106ca35cedbf8949289b093b4d0c8075b11b4fe9f4d0e8a02a3"
- },
- {
   "function": "sub_0800DD68",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 38732 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 43927 under its own settings (the saved C: 27740); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6445,15 +6411,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fc72b3ba4863c3bd7305719397b83bc3ebd817751bea4aa49fa8d683c3c18dc7"
  },
  {
-  "function": "sub_08012F88",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 30805); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797987902.286391,
-  "score_before": 30805,
-  "score_after": 34045,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4ac77c2246f7b106ca35cedbf8949289b093b4d0c8075b11b4fe9f4d0e8a02a3"
- },
- {
   "function": "sub_0800DD68",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 38732 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 43927 under its own settings (the saved C: 19860); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6541,14 +6498,6 @@
   "created_at": 1797990448.4915369,
   "score_before": 7440,
   "score_after": 6660
- },
- {
-  "function": "sub_08012F88",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 34480); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797990487.814707,
-  "score_before": 34480,
-  "score_after": 34045
  },
  {
   "function": "sub_0801BD32",
@@ -8972,5 +8921,56 @@
   "score_before": 25525,
   "score_after": 18900,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4f34f982b720d7e867f7e8b81d155b7b4bfcd8202b79a82616e0bd5233746418"
+ },
+ {
+  "function": "sub_08012F88",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 37780); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796348926.732074,
+  "score_before": 37780,
+  "score_after": 34045
+ },
+ {
+  "function": "sub_08012F88",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 37155 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383663.0363991,
+  "score_before": 37845,
+  "score_after": 37155,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4ac77c2246f7b106ca35cedbf8949289b093b4d0c8075b11b4fe9f4d0e8a02a3"
+ },
+ {
+  "function": "sub_08012F88",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 37155); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796389748.057172,
+  "score_before": 37155,
+  "score_after": 34045
+ },
+ {
+  "function": "sub_08012F88",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 35235); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284743.092033,
+  "score_before": 35235,
+  "score_after": 34045,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4ac77c2246f7b106ca35cedbf8949289b093b4d0c8075b11b4fe9f4d0e8a02a3"
+ },
+ {
+  "function": "sub_08012F88",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 30805); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797987902.286391,
+  "score_before": 30805,
+  "score_after": 34045,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4ac77c2246f7b106ca35cedbf8949289b093b4d0c8075b11b4fe9f4d0e8a02a3"
+ },
+ {
+  "function": "sub_08012F88",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 34045 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 37845 under its own settings (the saved C: 34480); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797990487.814707,
+  "score_before": 34480,
+  "score_after": 34045
  }
 ]
