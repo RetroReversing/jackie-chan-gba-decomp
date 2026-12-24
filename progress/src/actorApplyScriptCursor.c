@@ -6,7 +6,7 @@ typedef struct { u8 m0; u8 pad1[3]; s32 m4; u8 m8; u8 pad9[0x17]; u8 m20; u8 pad
 typedef struct { u8 pad0; u8 m1; u8 pad2[0x16]; Spr *spr; u8 pad1C[0xD]; u8 m29; u8 m2A; } Body;
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } Ent;
 struct Actor { u8 pad0[0x18]; Spr *spr; u8 pad1C[4]; void (*m20)(Actor *); u8 pad24[7]; u8 m2B; u8 pad2C[0x58]; u16 *handle; u8 pad88[0x58]; s32 mE0; u16 mE4; u8 padE6[0x12]; s32 mF8; };
-void sub_0800522C(Actor *, s32, s32);
+void actorLaunchLinkedPartner(Actor *, s32, s32);
 void sub_0800CA7C(Actor *);
 extern u32 gRelocBase;
 extern Node *scriptCursor;
@@ -85,7 +85,7 @@ void actorApplyScriptCursor(Actor *o) {
                 e = 0;
             e->m2A++;
             if (e->m2A >= D_08022686)
-                sub_0800522C(b, 0, 0);
+                actorLaunchLinkedPartner(b, 0, 0);
         }
     }
 }

@@ -23,40 +23,40 @@ typedef struct {
 Obj *sub_080005F8(s32);
 s32 sub_080006DC(Obj *);
 
-extern Obj *D_03004BC0[];
-extern u16 D_03004BB0;
-#define REG_DMA3 ((volatile u32 *)0x040000D4)
-extern Entry D_083C46B8[];
-#define gEntries D_083C46B8
-extern Type D_080229A8[];
-#define gTypes D_080229A8
-#define gCount D_03004BB0
-#define gObjs ((Obj **)0x03004BC0)
+extern Obj *gObjList[];
+extern u16 gObjListCount;
+extern Entry gEntityKinds[];
+extern Type gEntityTypes[];
 
-s32 objSpawnEntity(s32 arg0) {
-    Entry *e;
-    u32 type;
+/**
+ * Spawns the entity at gEntityKinds[entryIndex]. Allocates an object of the entry's type, clears its
+ * memory with a DMA3 copy sized from the type, adds it to gObjList with an id and a handle, runs the
+ * type's init, then calls the entry's onSpawn if there is one. Returns the new object's handle.
+ */
+s32 objSpawnEntity(s32 entryIndex) {
+    Entry *entry;
+    u32 typeIndex;
     Obj *obj;
 
-    e = &gEntries[arg0];
-    type = gEntries[arg0].type;
-    obj = sub_080005F8(type);
-    D_03004BC0[D_03004BB0] = obj;
+    entry = &gEntityKinds[entryIndex];
+    typeIndex = gEntityKinds[entryIndex].type;
+    obj = sub_080005F8(typeIndex);
+    gObjList[gObjListCount] = obj;
     {
-        vu16 tmp = 0;
-        vu32 *dma = (vu32 *)0x040000D4;
-        dma[0] = (u32)&tmp;
-        dma[1] = (u32)obj;
-        dma[2] = (gTypes[type].size >> 1) | 0x81000000;
-        dma[2];
+        vu16 zero = 0;
+        vu32 *dma3 = (vu32 *)0x040000D4;
+        dma3[0] = (u32)&zero;
+        dma3[1] = (u32)obj;
+        dma3[2] = (gEntityTypes[typeIndex].size >> 1) | 0x81000000;
+        dma3[2];
     }
-    obj->id = gCount;
-    gCount++;
+    obj->id = gObjListCount;
+    gObjListCount++;
     obj->handle = sub_080006DC(obj);
     obj->flags |= 0x10;
     obj->kind = *(u8 *)0x08022A97;
-    gTypes[type].init(obj, arg0);
-    if (e->onSpawn != 0)
-        e->onSpawn(obj);
+    gEntityTypes[typeIndex].init(obj, entryIndex);
+    if (entry->onSpawn != 0)
+        entry->onSpawn(obj);
     return obj->handle;
 }

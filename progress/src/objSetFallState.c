@@ -20,7 +20,7 @@ extern M2C_UNK objBeginFallTimer;
 
 /**
  * Puts the object into its falling state: sets the step callback at +0x20 to objBeginFallTimer and the
- * handler at +0x24 to the routine at 0x08016EC1. Called from sub_08016D6C; the exact trigger there is
+ * handler at +0x24 to the routine at 0x08016EC1. Called from objSetupKindHooks; the exact trigger there is
  * not yet checked.
  */
 void objSetFallState(void *obj) {

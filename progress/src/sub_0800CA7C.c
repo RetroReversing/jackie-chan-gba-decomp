@@ -16,7 +16,7 @@ void objEnterTimedState(Obj *);
 void scriptCursorResetAlt(Obj *);
 void actorInitIdleState(Obj *);
 void objClearSubState(Obj *);
-void sub_0800522C(Obj *, s32, s32);
+void actorLaunchLinkedPartner(Obj *, s32, s32);
 void actorStartPartnerLink(Obj *, s32);
 extern u32 gRelocBase;
 extern s32 scriptCountEnabled;
@@ -104,7 +104,7 @@ void sub_0800CA7C(Obj *o) {
                     e = 0;
                 e->m2A++;
                 if (e->m2A >= D_08022686)
-                    sub_0800522C(b, 0, 0);
+                    actorLaunchLinkedPartner(b, 0, 0);
             }
         }
     } else if (scriptCursor->mC != 0) {

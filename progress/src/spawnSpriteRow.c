@@ -1,5 +1,5 @@
 void *poolAllocRecord(s32, s32);                       /* extern */
-u8 *sub_0801CE9C(u32);                              /* extern */
+u8 *blockPoolAlloc(u32);                              /* extern */
 
 typedef struct {
     char pad0[0xC];
@@ -20,7 +20,7 @@ u8 *spawnSpriteRow(u8 count, u8 y) {
     int slot;
 
     x = 0xF0;
-    row = sub_0801CE9C((u32)((count << 0x1A) + 0x04000000) >> 0x18);
+    row = blockPoolAlloc((u32)((count << 0x1A) + 0x04000000) >> 0x18);
     *row = count;
     for (i = 0; i < count; i++) {
         obj = (SpriteObj *)poolAllocRecord(0x23, 0x03004B20);

@@ -37,14 +37,10 @@ typedef struct ClassInfo {
 extern Obj *sub_080005F8(s32);
 extern s32 sub_080006DC(Obj *);
 
-extern TypeInfo D_083C46B8[];
-#define gTypeInfo D_083C46B8
-extern Obj *D_03004BC0[];
-extern u16 D_03004BB0;
-extern ClassInfo D_080229A8[];
-#define gClassInfo D_080229A8
-#define gObjects ((Obj **)0x03004BC0)
-#define gObjectCount (*(u16 *)0x03004BB0)
+extern TypeInfo gEntityKinds[];
+extern Obj *gObjList[];
+extern u16 gObjListCount;
+extern ClassInfo gEntityTypes[];
 
 #define dmaFill16(value, dst, count) \
 { \
@@ -56,22 +52,28 @@ extern ClassInfo D_080229A8[];
     dma[2]; \
 }
 
+/**
+ * Creates a new object from a spawn record. It allocates an object for the kind's class, zeroes it by
+ * DMA, adds it to gObjList and gives it a handle. It then runs the class init and optional setup
+ * callbacks, draws it if the kind has a draw callback, and copies the spawn argument into its sprite.
+ * Returns the object's handle.
+ */
 s32 createObjRecord(Spawn *spawn) {
     u8 type = spawn->type;
-    TypeInfo *info = &gTypeInfo[type];
-    s32 classId = gTypeInfo[type].classId;
+    TypeInfo *info = &gEntityKinds[type];
+    s32 classId = gEntityKinds[type].classId;
     Obj *obj = sub_080005F8(classId);
 
-    D_03004BC0[gObjectCount] = obj;
-    dmaFill16(0, obj, gClassInfo[classId].size >> 1);
-    obj->slot = gObjectCount;
-    gObjectCount = obj->slot + 1;
+    gObjList[gObjListCount] = obj;
+    dmaFill16(0, obj, gEntityTypes[classId].size >> 1);
+    obj->slot = gObjListCount;
+    gObjListCount = obj->slot + 1;
     obj->handle = sub_080006DC(obj);
     obj->flags |= 0x10;
     obj->b2 = *(u8 *)0x08022A97;
-    gClassInfo[classId].init(obj, type);
-    if (gClassInfo[classId].setup)
-        gClassInfo[classId].setup(obj, spawn);
+    gEntityTypes[classId].init(obj, type);
+    if (gEntityTypes[classId].setup)
+        gEntityTypes[classId].setup(obj, spawn);
     if (info->draw)
         info->draw(obj);
     { u8 v = spawn->arg; Sprite *p = obj->sprite; p->b15 = v; p->b23 = v; }

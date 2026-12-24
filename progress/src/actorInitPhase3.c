@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801812C();                             /* extern */
+M2C_UNK actorSweepHitsAndItems();                             /* extern */
 extern M2C_UNK actorPhase1Start;
 
 /**
- * Starts phase 3 for an actor: sets the global phase byte to 3, runs sub_0801812C, clears the motion
+ * Starts phase 3 for an actor: sets the global phase byte to 3, runs actorSweepHitsAndItems, clears the motion
  * fields, plays anim 7 and installs actorPhase1Start as the next callback.
  */
 void actorInitPhase3(void *actor) {
@@ -31,7 +31,7 @@ void actorInitPhase3(void *actor) {
 
     phase = 3;
     *(s8 *)0x03003C80 = phase;
-    sub_0801812C();
+    actorSweepHitsAndItems();
     __repair_narrow_0 = (u8) (0x7F & M2C_FIELD(actor, u8 *, 0x28));
     M2C_FIELD(actor, u8 *, 0x28) = __repair_narrow_0;
     __repair_narrow_1 = (u8) (8 | M2C_FIELD(actor, u8 *, 0));

@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[0x34]; s32 m34; s32 m38; s32 m3C; s32 m40; } Rec;
-extern Rec D_030031A0;
-extern s32 D_030031F0, D_030031F4, D_030031EC;
+extern Rec gShake;
+extern s32 gShakeOffsetX, gShakeOffsetY, gShakeActive;
 
 /**
  * Starts a wait countdown of the given number of frames. It stores the frame count in the wait record
@@ -8,8 +8,8 @@ extern s32 D_030031F0, D_030031F4, D_030031EC;
  * the third wait flag to -1.
  */
 void waitStartCountdown(s32 frames) {
-    D_030031A0.m40 = 0;
-    D_030031A0.m34 = D_030031A0.m38 = frames;
-    D_030031F0 = D_030031F4 = 0;
-    D_030031EC = -1;
+    gShake.m40 = 0;
+    gShake.m34 = gShake.m38 = frames;
+    gShakeOffsetX = gShakeOffsetY = 0;
+    gShakeActive = -1;
 }

@@ -20,7 +20,7 @@ M2C_UNK objUpdateNotifyActorLinked();                             /* extern */
 
 /**
  * Thin wrapper that forwards to objUpdateNotifyActorLinked, passing its register arguments through
- * unchanged. It is a second entry point to that update, reached from sub_08016D6C; it adds no logic of
+ * unchanged. It is a second entry point to that update, reached from objSetupKindHooks; it adds no logic of
  * its own.
  */
 void objUpdateNotifyActorLinkedAlt(void) {

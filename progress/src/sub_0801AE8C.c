@@ -16,7 +16,7 @@ extern u8 gGlyphPool[];
 #define gColor (*(u8 *)0x03003198)
 #define gCount (*(u8 *)0x03003158)
 #define gFont (*(s32 *)0x03003154)
-extern s32 D_03002C68[];
+extern s32 gTextHandles[];
 extern u8 gTextWidth;
 s32 textSpawnString(s32, s32, u8, const u8 *);
 void sub_08004A74(s32, u8 *);
@@ -36,7 +36,7 @@ typedef struct {
 static inline void addText(s32 x, u8 y, const u8 *str)
 {
     if (gCount < 0x40) {
-        D_03002C68[gCount] = textSpawnString(gFont, x, y, str);
+        gTextHandles[gCount] = textSpawnString(gFont, x, y, str);
         gCount++;
     }
 }
@@ -46,7 +46,7 @@ static inline void addNum(s32 x, u8 y, s32 value)
     if (gCount < 0x40) {
         u8 buf[0x10];
         sub_08004A74(value, buf);
-        D_03002C68[gCount] = textSpawnString(gFont, x, y, buf);
+        gTextHandles[gCount] = textSpawnString(gFont, x, y, buf);
         gCount++;
     }
 }

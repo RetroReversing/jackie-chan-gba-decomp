@@ -2,7 +2,7 @@ typedef struct Obj Obj;
 typedef struct Rec { u8 pad0[0x20]; u8 m20; u8 pad21[7]; void (*m28)(Obj *); } Rec;
 typedef struct { u8 pad[0x2A]; u8 m2A; } Ent;
 struct Obj { u8 pad[0x20]; void (*m20)(Obj *); u8 pad24[0x60]; u16 *m84; };
-void sub_0800522C(Obj *, s32, s32);
+void actorLaunchLinkedPartner(Obj *, s32, s32);
 extern Rec *scriptCursor;
 extern u32 gRelocBase;
 extern s32 scriptCountEnabled;
@@ -20,7 +20,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
 /**
  * Runs one script step for an actor: it copies the current script cursor's callback onto the actor.
  * When the debug flag is set and the cursor has its flag, it increments a counter in the linked entry
- * and calls sub_0800522C once the counter reaches its limit at 0x08022686.
+ * and calls actorLaunchLinkedPartner once the counter reaches its limit at 0x08022686.
  */
 void actorTickScriptCounter(Obj *actor) {
     Ent *linked;
@@ -35,6 +35,6 @@ void actorTickScriptCounter(Obj *actor) {
             linked = 0;
         linked->m2A++;
         if (linked->m2A >= *(u16 *)0x08022686)
-            sub_0800522C(actor, 0, 0);
+            actorLaunchLinkedPartner(actor, 0, 0);
     }
 }

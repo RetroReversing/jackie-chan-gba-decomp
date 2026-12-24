@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 *sub_0801CE9C(s32);                             /* extern */
+s16 *blockPoolAlloc(s32);                             /* extern */
 
 void sub_0801BCB6(void) {
     s32 saved_reg_r4;
     s16 *temp_r0;
 
-    M2C_FIELD(saved_reg_r4, s16 **, 0x28) = sub_0801CE9C(0x1000);
-    temp_r0 = sub_0801CE9C(0x802);
+    M2C_FIELD(saved_reg_r4, s16 **, 0x28) = blockPoolAlloc(0x1000);
+    temp_r0 = blockPoolAlloc(0x802);
     M2C_FIELD(saved_reg_r4, s16 **, 0x2C) = temp_r0;
     *temp_r0 = 0;
 }

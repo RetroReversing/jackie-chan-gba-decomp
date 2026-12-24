@@ -30,8 +30,8 @@ extern u8 gObjAnimTable[][12];
 extern u32 gRelocBase;
 u32 sub_080098B0(Actor *, s32, s32);
 u32 sub_08009834(Actor *, s32, s32);
-s32 sub_08014298(Actor *, void *);
-s32 sub_08014354(Actor *, void *);
+s32 actorStartLinkedAnim(Actor *, void *);
+s32 actorRestartLinkedAnim(Actor *, void *);
 s32 sub_08009ADC(Actor *);
 void actorStartWalk(Actor *);
 void sub_08014B34(Actor *, void *);
@@ -86,11 +86,11 @@ void actorStepTowardTarget(Actor *a) {
             self->m70 = 0;
         }
         if ((f & 4) && !(self->m58 & 0x404)) {
-            if (sub_08014298(a, actorStepTowardTarget))
+            if (actorStartLinkedAnim(a, actorStepTowardTarget))
                 return;
             self->m68 = self->m44;
         } else if ((f & 8) && !(self->m58 & 0x202)) {
-            if (sub_08014354(a, actorStepTowardTarget))
+            if (actorRestartLinkedAnim(a, actorStepTowardTarget))
                 return;
             self->m68 = self->m44;
         } else {

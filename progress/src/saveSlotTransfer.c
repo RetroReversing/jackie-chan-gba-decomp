@@ -11,7 +11,7 @@ void seqSetCueId(u8 cueId);
 void waitFramesOrKeyPress(u16 frames);
 void seqStopIfActive(void);
 void resetSaveSnapshot(void);
-u16 sub_0801E4C4(u16 addr, u8 *buf);
+u16 eepromReadBlock(u16 addr, u8 *buf);
 u16 eepromWriteBlock(u16 addr, u8 *buf);
 u16 saveSlotCompare(u16 addr, u8 *buf);
 void memCopy(void *dst, const void *src, u32 n);
@@ -57,7 +57,7 @@ s32 saveSlotTransfer(s32 write) {
                 error = eepromWriteBlock(slotAddr, chunk);
                 error += saveSlotCompare(slotAddr, chunk);
             } else {
-                error = sub_0801E4C4(slotAddr, chunk);
+                error = eepromReadBlock(slotAddr, chunk);
                 error += saveSlotCompare(slotAddr, chunk);
                 memCopy(cursor, chunk, remaining > 8 ? 8 : remaining);
             }

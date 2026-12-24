@@ -7,7 +7,7 @@ BoxHdr *sub_0801C2F8(void *, Spr *);
 void sub_08005720(Spr *, Box *, Rect *);
 void rectOverlapCenter(Rect *, Rect *, u16 *, u16 *);
 u16 *sub_08004550(s32, u16, u16);
-void sub_0800530C(Obj *, Obj *, u8);
+void actorOnHit(Obj *, Obj *, u8);
 void glyphSetFont(void *, Spr *, s32);
 void sub_08018F94(s32);
 extern u32 gRelocBase;
@@ -97,7 +97,7 @@ void actorResolveHit(Obj *a, Obj *b) {
         if (d > 0) flip = -1;
     }
     if (flip == 0) {
-        sub_0800530C(a, b, b->m2B);
+        actorOnHit(a, b, b->m2B);
     } else {
         if (!(a->m18->mC & 1)) face = 1; else face = 0;
         a->b3 = face;

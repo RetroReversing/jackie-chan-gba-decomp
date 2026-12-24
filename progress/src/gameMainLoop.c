@@ -40,7 +40,7 @@ s32 sub_0800DD68(void);
 s32 advanceSequenceStage(void);
 s32 sub_080015C4(void *, s32);
 s32 sequenceRunAttractScene(void);
-s32 sub_0801A320(void);
+s32 screenRunIntro(void);
 void *romEntryLookup(u16);
 
 /**
@@ -121,7 +121,7 @@ void gameMainLoop(void) {
             D_03000B32 = sequenceRunAttractScene();
             break;
         case 10:
-            D_03000B32 = sub_0801A320();
+            D_03000B32 = screenRunIntro();
             break;
         }
         runFrameHousekeeping();

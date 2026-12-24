@@ -8,7 +8,7 @@ typedef struct {
 
 /**
  * Sets bit 0x4 in the flag byte at +0x28 of an actor, leaving the other bits alone. It is called from
- * sub_08016D6C, which has no name yet; the flag's meaning is not confirmed.
+ * objSetupKindHooks, which has no name yet; the flag's meaning is not confirmed.
  */
 void actorSetFlag4C(void *actor) {
     (((Rec_sub_08017950_arg0 *) actor)->m28) = (u8) (4 | (((Rec_sub_08017950_arg0 *) actor)->m28));

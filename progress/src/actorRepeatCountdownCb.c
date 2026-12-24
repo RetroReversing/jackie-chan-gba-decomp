@@ -1,6 +1,6 @@
 typedef struct { u8 pad[9]; u8 count; } M18;
 typedef struct { u8 pad0[3]; u8 m3; u8 m4; u8 pad5[0x13]; M18 *m18; u8 pad1c[8]; void (*cb)(void); } Rec;
-extern u16 *D_03000A58;
+extern u16 *gHeldActorHandle;
 extern u32 gRelocBase;
 extern u8 gRecordPool[];
 extern u8 sub_0801C34E(void *, void *);
@@ -19,7 +19,7 @@ static inline Rec *resolve(u16 **slot, u32 *anchor) {
  * it calls actorClearHeld to finish.
  */
 void actorRepeatCountdownCb(void) {
-    Rec *actor = resolve(&D_03000A58, &gRelocBase);
+    Rec *actor = resolve(&gHeldActorHandle, &gRelocBase);
     u8 ticks = actor->m18->count;
     u8 limit = sub_0801C34E(gRecordPool, actor->m18);
     ticks++;

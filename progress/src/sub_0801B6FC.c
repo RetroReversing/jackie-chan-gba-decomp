@@ -23,14 +23,14 @@ s32 textSpawnString(s32, s32, s32, s32);               /* extern */
 M2C_UNK sub_0801AD20();                             /* extern */
 M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 
-extern s32 D_03002C68[];
+extern s32 gTextHandles[];
 
 void sub_0801B6FC(s32 arg0) {
     s32 lit0_;
     lit0_ = 0x15;
     *(s32 *)0x03003154 = lit0_;
     *(u8 *)0x03003158 = 0;
-    D_03002C68[*(u8 *)0x03003158] = textSpawnString(0x15, 0x10, 0x14, arg0);
+    gTextHandles[*(u8 *)0x03003158] = textSpawnString(0x15, 0x10, 0x14, arg0);
     *(u8 *)0x03003158 += 1;
     do {
         waitFrames(1);

@@ -4,12 +4,12 @@ typedef struct { u8 pad0[0x20]; void *update; u8 pad24[0x20]; s32 started; u8 pa
 extern u16 *curActorPtr;
 extern u32 gRelocBase;
 void actorJumpStep(Arg80 *);
-void sub_080196EC(void);
+void actorChaseTargetTick(void);
 
 /**
  * Sets an enemy up to move toward the current actor. Its sprite's facing bit is set when the
  * actor is to the right and cleared otherwise. The enemy then goes active, starts its sprite
- * at animation 0x15, and installs sub_080196EC as its update.
+ * at animation 0x15, and installs actorChaseTargetTick as its update.
  */
 void objSetupTowardActor(Arg80 *arg0) {
     u16 **slot = &curActorPtr;
@@ -38,5 +38,5 @@ void objSetupTowardActor(Arg80 *arg0) {
     ((Enemy *) obj)->update = 0;
     ((Enemy *) obj)->sprite->anim = 0x15;
     ((Enemy *) obj)->sprite->frame = 0;
-    arg0->update = sub_080196EC;
+    arg0->update = actorChaseTargetTick;
 }

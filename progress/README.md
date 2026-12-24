@@ -14,8 +14,8 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 - **Compiler:** old_agbcc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 940 matching function(s), 156 best attempt(s)
-- **Completion:** 940 / 1,147 functions (82.0%). 23 set aside, excluded from completion.
+- **Progress:** 946 matching function(s), 151 best attempt(s)
+- **Completion:** 946 / 1,146 functions (82.5%). 24 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

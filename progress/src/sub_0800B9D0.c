@@ -38,7 +38,7 @@ extern u16 D_03004FD4;
 extern s32 D_03000C14;
 void objInitCallbackState(Obj *);
 void actorHandOffPair(Obj *, Obj *);
-void sub_0800522C(Obj *, s16, s16);
+void actorLaunchLinkedPartner(Obj *, s16, s16);
 void objClearSubState(Obj *);
 s32 anyMaskedSlotFlagged(Obj *, s32);
 s32 sub_0800B370(Obj *, s32, s32);
@@ -152,7 +152,7 @@ void sub_0800B9D0(Obj *actor) {
     if (linked && ((Obj *)linked)->type != 4)
         busy = -1;
     if (busy && (obj->flags & 0x4000))
-        sub_0800522C(obj, 0, 0);
+        actorLaunchLinkedPartner(obj, 0, 0);
     if (!(obj->flags & 1)) {
         if (++obj->counter > 0xA)
             obj->state = sub_0800AB5C;

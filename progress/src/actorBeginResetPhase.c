@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801812C();                             /* extern */
+M2C_UNK actorSweepHitsAndItems();                             /* extern */
 extern M2C_UNK actorStartPhaseIfFlagged;
 
 typedef struct {
@@ -37,7 +37,7 @@ typedef struct {
 
 /**
  * Starts the reset phase for an actor. It sets the global mode byte at 0x03003C80 to 3, runs the reset
- * pass sub_0801812C, sets flag 0x08 on the actor, puts its sprite into anim 6, and installs
+ * pass actorSweepHitsAndItems, sets flag 0x08 on the actor, puts its sprite into anim 6, and installs
  * actorStartPhaseIfFlagged as the next callback. That callback moves the mode to 1 once the sprite's flag 0x08 is
  * set.
  */
@@ -48,7 +48,7 @@ void actorBeginResetPhase(void *actor) {
     *(s32 *)0x03000C58 = 0;
     mode = 3;
     *(s8 *)0x03003C80 = mode;
-    sub_0801812C();
+    actorSweepHitsAndItems();
     (((Rec_sub_0801887C_arg0 *) actor)->m0) = (u8) (8 | (((Rec_sub_0801887C_arg0 *) actor)->m0));
     sprite = (((Rec_sub_0801887C_arg0 *) actor)->m18);
     (((Rec_sub_0801887C_temp_r1 *) sprite)->m8) = 6;

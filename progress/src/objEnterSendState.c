@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801812C();                             /* extern */
+M2C_UNK actorSweepHitsAndItems();                             /* extern */
 extern M2C_UNK objSendFinishCmd;
 
 typedef struct {
@@ -36,7 +36,7 @@ typedef struct {
 
 /**
  * Enters the send state of an object: sets the global state byte at 0x03003C80 to 3, runs the object
- * sweep sub_0801812C, sets the sprite animation to 7, and installs objSendFinishCmd as the update
+ * sweep actorSweepHitsAndItems, sets the sprite animation to 7, and installs objSendFinishCmd as the update
  * callback. objChooseSendState calls it when the object picks this state.
  */
 void objEnterSendState(void *obj) {
@@ -46,7 +46,7 @@ void objEnterSendState(void *obj) {
 
     lit0_ = 3;
     *(s8 *)0x03003C80 = lit0_;
-    sub_0801812C();
+    actorSweepHitsAndItems();
     sprite = (((Rec_sub_08017B74_arg0 *) obj)->m18);
     lit1_ = 7;
     (((Rec_sub_08017B74_temp_r1 *) sprite)->m8) = lit1_;

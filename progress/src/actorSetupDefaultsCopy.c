@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK actorTickStepTimer;
-extern M2C_UNK sub_08013A0C;
+extern M2C_UNK actorPickIdleVelocity;
 
 /**
  * Second copy of actorSetupDefaults, used by actorStepTowardTarget and actorUpdateWalk. It clears the three motion
@@ -30,7 +30,7 @@ void actorSetupDefaultsCopy(void *actor) {
     M2C_FIELD(actor, s32 *, 0x6C) = 0;
     M2C_FIELD(actor, s32 *, 0x70) = 0;
     M2C_FIELD(actor, u8 *, 0x28) = (u8) ((0x7F & M2C_FIELD(actor, u8 *, 0x28)) | 1);
-    M2C_FIELD(actor, M2C_UNK **, 0x24) = &sub_08013A0C;
+    M2C_FIELD(actor, M2C_UNK **, 0x24) = &actorPickIdleVelocity;
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorTickStepTimer;
     M2C_FIELD(actor, s32 *, 0x50) = 0xA0;
 }

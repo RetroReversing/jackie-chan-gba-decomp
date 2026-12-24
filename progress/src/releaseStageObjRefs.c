@@ -20,7 +20,7 @@ M2C_UNK objDestroy(s32);                          /* extern */
 
 extern s32 D_03000A50;
 extern s32 D_03000A54;
-extern s32 D_03000A58;
+extern s32 gHeldActorHandle;
 extern s32 D_03000A5C;
 extern s32 gCurObjRef;
 extern s32 D_03000A84;
@@ -33,8 +33,8 @@ extern s32 D_03000A88;
 void releaseStageObjRefs(void) {
     objDestroy(D_03000A54);
     D_03000A54 = 0;
-    objDestroy(D_03000A58);
-    D_03000A58 = 0;
+    objDestroy(gHeldActorHandle);
+    gHeldActorHandle = 0;
     objDestroy(D_03000A5C);
     D_03000A5C = 0;
     objDestroy(gCurObjRef);

@@ -48,7 +48,7 @@ extern Cams D_03003E30;
 extern u32 gRelocBase;
 extern Kind D_030053C0[];
 void sub_08009A3C(Obj *);
-void sub_08013A0C(Obj *);
+void actorPickIdleVelocity(Obj *);
 void actorIdleStep(Obj *);
 
 static inline void SetAnim(Anim *anim, u8 id)
@@ -97,7 +97,7 @@ void actorWalkStep(Obj *arg0)
         do { arg0->vx = stopNow; arg0->vy = stopNow; arg0->vz = stopNow; } while (0);
         arg0->b7 = 0;
         arg0->b0 = 1;
-        arg0->callback2 = sub_08013A0C;
+        arg0->callback2 = actorPickIdleVelocity;
         arg0->callback = sub_08009A3C;
         arg0->wait = 0xA0;
     } else {

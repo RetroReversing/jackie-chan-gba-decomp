@@ -15,7 +15,7 @@ void actorApplyScriptCursor(Obj *);
 void actorToggleSideAndRearm(Obj *);
 void actorToggleSideAndRearmAlt(Obj *);
 void actorBeginTurn(Obj *);
-void sub_0800522C(Obj *, s32, s32);
+void actorLaunchLinkedPartner(Obj *, s32, s32);
 extern u32 gRelocBase;
 extern s32 scriptCountEnabled;
 extern u8 gLastSpriteFrame;
@@ -82,11 +82,11 @@ lab:
                 entry->hitCount++;
                 if (entry->hitCount >= D_08022686) {
                     if ((u16)(u32)cur & 0x20000) { cur = 0; goto X; }
-                    do { do { do { do { sub_0800522C(self, 0, 0); } while (0); } while (0); } while (0); } while (0);
+                    do { do { do { do { actorLaunchLinkedPartner(self, 0, 0); } while (0); } while (0); } while (0); } while (0);
                     if ((u16)(u32)obj & 0x40000) {
 X:
                         cur = (Obj *)&&lab;
-                        sub_0800522C(cur, 0, 0);
+                        actorLaunchLinkedPartner(cur, 0, 0);
                     }
                 }
             }

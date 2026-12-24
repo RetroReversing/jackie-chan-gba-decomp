@@ -31,11 +31,11 @@ M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
 M2C_UNK sub_0801BF1A(s32, M2C_UNK *);               /* extern */
 extern M2C_UNK objSetFlagBit4;
 
-extern s32 D_03003154;
-extern u8 D_03003158;
+extern s32 gTextType;
+extern u8 gTextCount;
 extern u16 gKeysPressed;
 
-extern s32 D_03002C68[];
+extern s32 gTextHandles[];
 
 /**
  * Runs a screen until the B button is pressed. It sets up the screen state for
@@ -48,10 +48,10 @@ void screenRunUntilBPressed(s32 entryId) {
     updateEntryFlags(flagBuf, 1);
     sub_0801BB0C(0x1C, 0x03003160, 0x03004AE0, 0);
     setSharedWord(0x03003160);
-    { s32 v = 0x15; D_03003154 = v; }
-    D_03003158 = 0;
-    D_03002C68[D_03003158] = textSpawnString(0x15, 0x10, 0x14, entryId);
-    D_03003158 += 1;
+    { s32 v = 0x15; gTextType = v; }
+    gTextCount = 0;
+    gTextHandles[gTextCount] = textSpawnString(0x15, 0x10, 0x14, entryId);
+    gTextCount += 1;
     do {
         waitFrames(1);
         keyPollInput();

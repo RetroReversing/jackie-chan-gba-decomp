@@ -21,13 +21,13 @@ s32 sub_080098B0(Obj *, s32, s32);
 s32 sub_08009798(Obj *);
 s32 sub_08009834(Obj *, s32, s32);
 void sub_08014580(Obj *);
-s32 sub_08014298(Obj *, void (*)(Obj *));
-s32 sub_08014354(Obj *, void (*)(Obj *));
+s32 actorStartLinkedAnim(Obj *, void (*)(Obj *));
+s32 actorRestartLinkedAnim(Obj *, void (*)(Obj *));
 s32 sub_08014B34(Obj *, void (*)(Obj *));
 void actorIdleStep(Obj *);
 void actorUpdateWalk(Obj *);
 void sub_08013AE4(Obj *);
-void sub_08013B6C(Obj *);
+void actorPickIdleAnim(Obj *);
 void actorStartWalk(Obj *);
 void sub_08014B08(Obj *);
 
@@ -77,9 +77,9 @@ void sub_08012F88(Obj *o) {
             o->f28_5 = 0;
         { s32 res;
         if (RandN(0xFF) <= 0x7E || a->m5C > speed + 0xD000)
-            res = sub_08014298(o, actorUpdateWalk);
+            res = actorStartLinkedAnim(o, actorUpdateWalk);
         else
-            res = sub_08014354(o, actorUpdateWalk);
+            res = actorRestartLinkedAnim(o, actorUpdateWalk);
         if (res == 0)
             actorUpdateWalk(o); }
         return;
@@ -102,7 +102,7 @@ void sub_08012F88(Obj *o) {
             }
         } else if (r < gObjAnimTable[o->m5].m7[idleRateShift] + 1) {
             gLinkedStateCountdown++;
-            o->m20 = sub_08013B6C;
+            o->m20 = actorPickIdleAnim;
             return;
         }
     }

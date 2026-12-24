@@ -14,7 +14,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03000A58;
+extern u16 *gHeldActorHandle;
 extern u32 gRelocBase;
 extern void *gHeldObj;
 extern u8 gCmdByte;
@@ -29,7 +29,7 @@ void sub_0801CF30(void *);
 void actorClearHeld(void) {
     Obj *actor;
 
-    actor = (Obj *)resolve_entry(&D_03000A58, &gRelocBase);
+    actor = (Obj *)resolve_entry(&gHeldActorHandle, &gRelocBase);
     do { if (gHeldObj) {
         objClearUnkeptFlags(gHeldObj);
         sub_0801CF30(gHeldObj);

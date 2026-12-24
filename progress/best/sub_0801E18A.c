@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0801CE9C();                              /* extern */
+s32 blockPoolAlloc();                              /* extern */
 s32 sub_0801DB90(u32 *);                            /* extern */
 M2C_UNK sub_0801DB9E(u32 *);                        /* extern */
 M2C_UNK sub_0801DBAC(u32 *, s32);                   /* extern */
@@ -37,7 +37,7 @@ char *__repair_addr;
     temp_r6 = ((__repair_field_4 *)temp_r5)->value + saved_reg_r8;
     if (sub_0801DB90(temp_r6) != 1) {
         s32 temp_r0_a1;
-        temp_r0_a1 = sub_0801CE9C(*temp_r6);
+        temp_r0_a1 = blockPoolAlloc(*temp_r6);
         lit_40000B0 = 0x40000B0;
         ((__repair_field_4 *)temp_r5)->value = temp_r0_a1;
         M2C_FIELD((void *)lit_40000B0, u32 **, 0x24) = (u32 *) (temp_r6 + 4);
@@ -48,7 +48,7 @@ __repair_addr = (char *)((void *)lit_40000B0);
         return;
     }
     sub_0801DB9E(temp_r6);
-    temp_r0 = sub_0801CE9C();
+    temp_r0 = blockPoolAlloc();
     ((__repair_field_4 *)temp_r5)->value = temp_r0;
     sub_0801DBAC(temp_r6, temp_r0);
 }

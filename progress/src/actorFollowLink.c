@@ -27,7 +27,7 @@ extern u32 gRelocBase;
 extern u8 gRecordPool[];
 u8 *sub_0801C2F8(u8 *, u8 *);
 void sub_08005EA0(Actor *, s32 *);
-void sub_0800522C(Actor *, s32, s32);
+void actorLaunchLinkedPartner(Actor *, s32, s32);
 void objInitCallbackState(Actor *);
 
 static inline Actor *resolve(u16 *h, u32 *anchor) {
@@ -148,7 +148,7 @@ void actorFollowLink(Actor *parent) {
         obj->x = oldX;
         obj->y = oldY;
         obj->z = oldZ;
-        sub_0800522C(self, 0, 0);
+        actorLaunchLinkedPartner(self, 0, 0);
         return;
     }
     if (parent->m18[0xC] & 8)

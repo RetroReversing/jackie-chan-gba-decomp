@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801812C();                             /* extern */
+M2C_UNK actorSweepHitsAndItems();                             /* extern */
 extern M2C_UNK actorCountdownStep;
 
 typedef struct {
@@ -38,7 +38,7 @@ typedef struct {
 } Sprite_actorBeginCountdown;
 
 /* Idle entry callback. Sets the global mode at 0x03003C80 to 3, calls
- * sub_0801812C, sets flag bit 3 of the actor, plays anim 10 on its sprite,
+ * actorSweepHitsAndItems, sets flag bit 3 of the actor, plays anim 10 on its sprite,
  * loads a 0x64-frame countdown, and installs actorCountdownStep. */
 void actorBeginCountdown(const void *arg0) {
     s32 lit1_;
@@ -47,7 +47,7 @@ void actorBeginCountdown(const void *arg0) {
 
     lit0_ = 3;
     *(s8 *)0x03003C80 = lit0_;
-    sub_0801812C();
+    actorSweepHitsAndItems();
     (((Actor_actorBeginCountdown *) arg0)->flags) = (u8) (8 | (((Actor_actorBeginCountdown *) arg0)->flags));
     do { sprite = (((Actor_actorBeginCountdown *) arg0)->sprite); } while (0);
     lit1_ = 0xA;

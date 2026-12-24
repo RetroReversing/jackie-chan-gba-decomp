@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 extern u8 D_083C5293[];
 
-M2C_UNK sub_0800530C(s32, void *, u8);              /* extern */
+M2C_UNK actorOnHit(s32, void *, u8);              /* extern */
 
 /**
  * Starts a 0x28-frame delay on an actor whose delay field at 0x120 is zero. While the delay is idle,
- * it runs sub_0800530C with the sprite argument and a byte from the table at D_083C5293, indexed by
+ * it runs actorOnHit with the sprite argument and a byte from the table at D_083C5293, indexed by
  * the value at 0x03003C88. It is called from actorInitSprite.
  */
 void actorSetSpriteDelay(void *actor, s32 sprite) {
     if (M2C_FIELD(actor, u16 *, 0x120) == 0) {
-        sub_0800530C(sprite, actor, D_083C5293[*(u8 *)0x03003C88]);
+        actorOnHit(sprite, actor, D_083C5293[*(u8 *)0x03003C88]);
         M2C_FIELD(actor, u16 *, 0x120) = 0x28U;
     }
 }

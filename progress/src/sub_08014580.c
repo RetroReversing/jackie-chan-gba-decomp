@@ -16,8 +16,8 @@ extern u32 gRelocBase;
 extern u8 gActorRangeTable[];
 u32 sub_08003964(void);
 u32 sub_0800397C(u32, u32);
-s32 sub_08014298(Obj *, void (*)());
-s32 sub_08014354(Obj *, void (*)());
+s32 actorStartLinkedAnim(Obj *, void (*)());
+s32 actorRestartLinkedAnim(Obj *, void (*)());
 void sub_08014634();
 
 static inline u32 Limit(Obj *obj)
@@ -61,9 +61,9 @@ void sub_08014580(Obj *obj)
     cb = sub_08014634;
     o = Resolve(&D_03003E1C, &gRelocBase);
     if (obj->x < ((volatile Obj *)o)->x)
-        result = sub_08014354(obj, cb);
+        result = actorRestartLinkedAnim(obj, cb);
     else
-        result = sub_08014298(obj, cb);
+        result = actorStartLinkedAnim(obj, cb);
     if (result == 0)
         obj->callback = sub_08014634;
 }

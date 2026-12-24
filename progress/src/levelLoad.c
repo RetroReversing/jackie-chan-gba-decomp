@@ -23,7 +23,7 @@ typedef struct LevelTable {
     u8 pad0[0xC];
     u32 ofs[1];
 } LevelTable;
-extern void *sub_0801CE9C(s32);
+extern void *blockPoolAlloc(s32);
 extern void sub_0801CF30(void *);
 extern void poolReset(void *);
 extern void sub_0800A3F0(void *);
@@ -65,15 +65,15 @@ static inline u32 *getData(u8 *base, u32 ofs) {
  * map's width and height in 32-pixel tiles. It frees the temporary buffers and returns the grid.
  */
 void *levelLoad(u8 id, Level *level) {
-    Grid *grid = sub_0801CE9C(0x2214);
+    Grid *grid = blockPoolAlloc(0x2214);
     u8 *objs;
     void *names;
     u32 *data;
     u8 *base;
 
     poolReset(grid);
-    objs = sub_0801CE9C(0xA00);
-    names = sub_0801CE9C(0x100);
+    objs = blockPoolAlloc(0xA00);
+    names = blockPoolAlloc(0x100);
     sub_0800A3F0(names);
     base = romEntryLookup(0x1B);
     data = getData(base, getEntry(base, id)->nameOfs);

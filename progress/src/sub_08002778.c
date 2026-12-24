@@ -1,7 +1,7 @@
 typedef struct { u8 pad0[2]; u8 m2; u8 pad3[9]; u8 mC; } Sub;
 typedef struct { u8 pad0[0x18]; Sub *m18; } Obj;
 typedef struct { u8 lo:4; u8 b4:1; u8 b5:1; u8 hi:2; } Bits;
-extern u16 *D_03000A58;
+extern u16 *gHeldActorHandle;
 extern u32 gRelocBase;
 extern void *gHeldObj;
 extern u8 gCmdByte;
@@ -10,7 +10,7 @@ void objClearUnkeptFlags(void *);
 void sub_0801CF30(void *);
 void sub_08002778(void) {
     Obj *a; Obj *b; Obj *c; Sub *s; u32 base; u32 *bank; u16 **slot; u16 *h; u8 m; s32 y; s32 z;
-    h = spriteCreateAt(0x12, 0, 8); slot = &D_03000A58; *slot = h; bank = &gRelocBase;
+    h = spriteCreateAt(0x12, 0, 8); slot = &gHeldActorHandle; *slot = h; bank = &gRelocBase;
     a = (Obj *)h; base = *bank; if (a) { a = (Obj *)(u32)*(u16 *)a; if ((u32)a & 0x10000) a = 0; a = (Obj *)((u32)a + base); }
     do { do { do { do { c = a; } while (0); } while (0); } while (0); } while (0); a = (Obj *)bank; s = c->m18; m = 0x20; y = 0; z = 0;
     { u8 f = s->mC; f |= m; s->mC = f; }

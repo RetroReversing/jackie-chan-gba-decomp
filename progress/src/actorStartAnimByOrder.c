@@ -1,8 +1,8 @@
 typedef struct { u8 pad[0x5C]; volatile u32 m5C; } Obj;
 extern u16 *curActorPtr;
 extern u32 gRelocBase;
-s32 sub_08014298(Obj *, s32);
-s32 sub_08014354(Obj *, s32);
+s32 actorStartLinkedAnim(Obj *, s32);
+s32 actorRestartLinkedAnim(Obj *, s32);
 static inline void *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
@@ -21,5 +21,5 @@ static inline void *resolve_entry(u16 **slot, u32 *anchor) {
  * runs, and that helper's return value is passed back.
  */
 s32 actorStartAnimByOrder(Obj *actor, s32 arg) {
-    Obj *cur = 0; s32 result; cur = resolve_entry(&curActorPtr, &gRelocBase); if (actor->m5C < cur->m5C) result = sub_08014354(actor, arg); else result = sub_08014298(actor, arg); return result;
+    Obj *cur = 0; s32 result; cur = resolve_entry(&curActorPtr, &gRelocBase); if (actor->m5C < cur->m5C) result = actorRestartLinkedAnim(actor, arg); else result = actorStartLinkedAnim(actor, arg); return result;
 }

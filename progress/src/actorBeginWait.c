@@ -7,7 +7,7 @@ struct Obj {
     u8 pad74[0xAE]; u16 m122;
 };
 typedef struct { u8 pad[0x5C]; u32 m5C; } Other;
-void sub_0801812C(void);
+void actorSweepHitsAndItems(void);
 void actorUpdateFacing(Obj *, Other *);
 void actorWaitForTimer(Obj *);
 extern u16 *curActorPtr;
@@ -49,7 +49,7 @@ void actorBeginWait(Obj *actor) {
     me->m122 = 0x1E;
     if (actor->m2C == 0) {
         { u8 v = 3; gPhaseStarted = v; }
-        sub_0801812C();
+        actorSweepHitsAndItems();
     }
     actor->m6C = 0x200;
     actor->b4 = 1;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801812C();                             /* extern */
+M2C_UNK actorSweepHitsAndItems();                             /* extern */
 extern M2C_UNK actorBlinkStart;
 
 typedef struct {
@@ -30,7 +30,7 @@ typedef struct {
 
 /**
  * Starts phase 3 for an actor without clearing its +0x68 and +0x70 motion fields. It sets the global
- * phase byte to 3, runs sub_0801812C, clears the actor's bit 0x80 flag, sets bit 8, plays anim 7 on
+ * phase byte to 3, runs actorSweepHitsAndItems, clears the actor's bit 0x80 flag, sets bit 8, plays anim 7 on
  * the sprite and installs actorBlinkStart as the next callback. It is the sibling of actorInitPhase3.
  */
 void actorInitPhase3Alt(void *arg0) {
@@ -40,7 +40,7 @@ void actorInitPhase3Alt(void *arg0) {
 
     phase = 3;
     *(s8 *)0x03003C80 = phase;
-    sub_0801812C();
+    actorSweepHitsAndItems();
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) (0x7F & M2C_FIELD(arg0, u8 *, 0x28));
     M2C_FIELD(arg0, u8 *, 0) = (u8) (8 | M2C_FIELD(arg0, u8 *, 0));
     sprite = M2C_FIELD(arg0, M2C_UNK **, 0x18);

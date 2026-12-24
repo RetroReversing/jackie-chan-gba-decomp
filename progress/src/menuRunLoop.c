@@ -2,19 +2,19 @@ void waitFrames(s32);
 void keyPollInput(void);
 void objUpdateAll(void);
 void sub_0801AD20(void);
-void sub_0801ADC0(u8, u8, u8);
+void menuDrawObjectList(u8, u8, u8);
 void sub_0801AE8C(s32);
 void sub_0801BE90(s32, s32);
 
-extern s32 D_03003154;
-extern u8 D_03003158;
+extern s32 gTextType;
+extern u8 gTextCount;
 extern u16 gKeysPressed;
 extern u16 gObjListCount;
 extern s32 gObjList[];
 
 static inline void setN(s32 n) {
-    D_03003154 = n;
-    D_03003158 = 0;
+    gTextType = n;
+    gTextCount = 0;
 }
 
 /**
@@ -66,7 +66,7 @@ check:
         }
         sub_0801AD20();
         setN(0x15);
-        sub_0801ADC0(firstVisible, visibleEnd, cursor);
+        menuDrawObjectList(firstVisible, visibleEnd, cursor);
         redraw = 0;
     }
     sub_0801AD20();

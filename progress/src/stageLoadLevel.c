@@ -10,7 +10,7 @@ typedef struct {
 void sceneSelectTable(void);
 void objSpawnEntity(s32);
 s32 levelLoad(u8, void *);
-void sub_0800A1C8(s32, void *);
+void mapScanCameraCells(s32, void *);
 void forEachItemHandle(s32, void *);
 void clearPendingNumber(void);
 void seqStopIfActive(void);
@@ -55,7 +55,7 @@ void stageLoadLevel(u8 stageIndex) {
     sub_0801CFE0((void *)0x03003E30, (void *)0x03004AE0, 0x1B, stageIndex);
     if (D_03003E84 == 0) { objSpawnEntity(stageTable[stageIndex].entity); }
     forEachItemHandle(gLevelHandle, (void *)0x03003E30);
-    sub_0800A1C8(gLevelHandle, (void *)0x03003E30);
+    mapScanCameraCells(gLevelHandle, (void *)0x03003E30);
     memCopy((void *)0x03004FE0, (void *)0x0802268C, 0x5C);
     setSceneMode(4);
     sceneSelectTable();

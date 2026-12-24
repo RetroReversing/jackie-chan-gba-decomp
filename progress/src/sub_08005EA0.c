@@ -33,7 +33,7 @@ extern s32 findClearObjPosition(Obj5EA0 *obj, s32 *x, s32 *y, s32 *z);
 extern s32 stepClearObjPosition(Obj5EA0 *obj, s32 *x, s32 *y, s32 *z);
 extern s32 tryObjMoveStep(Obj5EA0 *obj, s32 *x, s32 *y, s32 *z, s32 *w);
 extern u32 checkCollisionAt(s32 x, s32 y, s32 z, s32 oy);
-extern s32 sub_080058F4(s32 map, s32 x, s32 y, s32 z, s32 h);
+extern s32 heightMapProbe(s32 map, s32 x, s32 y, s32 z, s32 h);
 extern s32 romEntryLookup(s32 id);
 extern u8 *sub_0801C2F8(void *table, void *sprite);
 
@@ -344,13 +344,13 @@ void sub_08005EA0(Obj5EA0 *obj, u32 *hit)
             h += findPart(other->m18)[4] << 8;
     }
 
-    if (sub_080058F4(romEntryLookup(*(u16 *)0x03003E64), obj->m5C, obj->m60, obj->m64, h)) {
+    if (heightMapProbe(romEntryLookup(*(u16 *)0x03003E64), obj->m5C, obj->m60, obj->m64, h)) {
         obj->m18->m15 = *(u8 *)0x03004BB8 + 1;
     } else if (*(u16 *)0x03003DF4 &&
-               sub_080058F4(romEntryLookup(*(u16 *)0x03003DF4), obj->m5C, obj->m60, obj->m64, h)) {
+               heightMapProbe(romEntryLookup(*(u16 *)0x03003DF4), obj->m5C, obj->m60, obj->m64, h)) {
         obj->m18->m15 = *(u8 *)0x03004BB8;
     } else if (*(u16 *)0x03003DEC &&
-               !sub_080058F4(romEntryLookup(*(u16 *)0x03003DEC), obj->m5C, obj->m60, obj->m64, h)) {
+               !heightMapProbe(romEntryLookup(*(u16 *)0x03003DEC), obj->m5C, obj->m60, obj->m64, h)) {
         obj->m18->m15 = *(u8 *)0x03004BB8 - 2;
     } else {
         obj->m18->m15 = *(u8 *)0x03004BB8 - 1;

@@ -22,7 +22,7 @@ typedef struct {
     s32 layer;
 } MapCam;
 
-void sub_0800A340(MapCam *, s32, s32, MapInfo *);
+void mapCellReleaseInView(MapCam *, s32, s32, MapInfo *);
 static inline s32 Max(s32 a, s32 b) { if (a > b) return a; else return b; }
 static inline s32 Min(s32 a, s32 b) { if (a < b) return a; else return b; }
 
@@ -32,7 +32,7 @@ static inline s32 Min(s32 a, s32 b) { if (a < b) return a; else return b; }
 
 /**
  * Checks whether the camera has crossed a 32-pixel tile boundary on either axis. When it has, it calls
- * sub_0800A340 for each tile in the newly exposed edge row or column, wrapping at the map edge if that
+ * mapCellReleaseInView for each tile in the newly exposed edge row or column, wrapping at the map edge if that
  * axis wraps. It then records the new tile position in the camera.
  */
 void mapStreamEdges(MapCam *cam, MapInfo *map) {
@@ -49,7 +49,7 @@ void mapStreamEdges(MapCam *cam, MapInfo *map) {
                 t = map->layers[cam->layer]->y >> 5; t--; i = t > 0 ? (s16)t : 0;
                 t = map->layers[cam->layer]->y + 0xF0; end = (t >> 5) + 1 < map->layers[cam->layer]->width ? (s16)((t >> 5) + 1) : map->layers[cam->layer]->width;
                 for (; i <= end; i++) {
-                    sub_0800A340(cam, i, (s16)col, map);
+                    mapCellReleaseInView(cam, i, (s16)col, map);
                 }
             }
         }
@@ -65,7 +65,7 @@ void mapStreamEdges(MapCam *cam, MapInfo *map) {
                 t = map->layers[cam->layer]->x >> 5; t--; i = t > 0 ? (s16)t : 0;
                 t = map->layers[cam->layer]->x + 0xA0; end = (t >> 5) + 1 < map->layers[cam->layer]->height ? (s16)((t >> 5) + 1) : map->layers[cam->layer]->height;
                 for (; i <= end; i++) {
-                    sub_0800A340(cam, (s16)row, i, map);
+                    mapCellReleaseInView(cam, (s16)row, i, map);
                 }
             }
         }

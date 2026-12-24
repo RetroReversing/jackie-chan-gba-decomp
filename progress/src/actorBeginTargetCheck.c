@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_080179AC;
+extern M2C_UNK actorTargetCheckTick;
 
 /**
- * Resets an actor's sprite state and makes sub_080179AC its next step, which checks the actor against
+ * Resets an actor's sprite state and makes actorTargetCheckTick its next step, which checks the actor against
  * the current actor. It clears three bytes in the state record at +0x18 and the 0x08 flag in its +0xC
  * byte, then sets the step at +0x20.
  */
@@ -31,5 +31,5 @@ void actorBeginTargetCheck(void *actor) {
     M2C_FIELD(state, s8 *, 9) = 0;
     M2C_FIELD(state, s8 *, 0xB) = 0;
     M2C_FIELD(state, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(state, u8 *, 0xC));
-    M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_080179AC;
+    M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorTargetCheckTick;
 }

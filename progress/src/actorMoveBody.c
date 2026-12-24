@@ -34,7 +34,7 @@ typedef struct { u8 pad0[3]; u8 count; u8 off; } Info;
 
 extern u32 gRelocBase;
 extern u8 gRecordPool[];
-void sub_0800522C(void *, s32, s32);
+void actorLaunchLinkedPartner(void *, s32, s32);
 void sub_08005EA0(void *, void *);
 void objInitCallbackState(void *);
 Info *sub_0801C2F8(void *, Spr *);
@@ -141,7 +141,7 @@ void actorMoveBody(Actor *actor) {
                 body->x = oldx;
                 body->y = oldy;
                 body->z = oldz;
-                sub_0800522C(a, 0, 0);
+                actorLaunchLinkedPartner(a, 0, 0);
             }
         } else {
             a->cb = actorResetToStart;

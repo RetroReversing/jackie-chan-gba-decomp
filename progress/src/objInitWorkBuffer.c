@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getRandSeed();                                 /* extern */
-s32 *sub_0801CE9C(s32);                             /* extern */
+s32 *blockPoolAlloc(s32);                             /* extern */
 
 /**
  * Allocates a 0x1774-byte work buffer for an object and stores its pointer at +0x08. It clears the
@@ -25,7 +25,7 @@ s32 *sub_0801CE9C(s32);                             /* extern */
  * word. Called from sub_080015C4.
  */
 void objInitWorkBuffer(void *obj) {
-    M2C_FIELD(obj, s32 **, 8) = sub_0801CE9C(0x1774);
+    M2C_FIELD(obj, s32 **, 8) = blockPoolAlloc(0x1774);
     M2C_FIELD(obj, s32 *, 0xC) = 0;
     M2C_FIELD(obj, s32 *, 4) = 0;
     *M2C_FIELD(obj, s32 **, 8) = getRandSeed();

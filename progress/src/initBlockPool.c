@@ -1,9 +1,9 @@
 extern s32 *gBlockTable[];
-s32 *sub_0801CE9C(s32 size);
+s32 *blockPoolAlloc(s32 size);
 
 /**
  * Fills gBlockTable with 32 blocks of 0x404 bytes each, taken from the heap
- * allocator (sub_0801CE9C). The first word of every block is cleared.
+ * allocator (blockPoolAlloc). The first word of every block is cleared.
  */
 void initBlockPool(void) {
     s32 **slot;
@@ -13,7 +13,7 @@ void initBlockPool(void) {
     i = 0;
     slot = (s32 **)gBlockTable;
     do {
-        block = sub_0801CE9C(0x404);
+        block = blockPoolAlloc(0x404);
         *slot = block;
         slot += 1;
         *block = 0;

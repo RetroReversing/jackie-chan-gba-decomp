@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
+M2C_UNK actorLaunchLinkedPartner(void *, s32, s32);             /* extern */
 extern M2C_UNK sub_0800A800;
 
 extern u32 gRelocBase;
@@ -51,7 +51,7 @@ void sub_0800AB5C(void *arg0) {
                 M2C_FIELD(temp_r1_2, s8 *, 0xB) = M2C_FIELD(temp_r1_2, s8 *, 9) = lit1_;
                 M2C_FIELD(temp_r1_2, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1_2, u8 *, 0xC));
             } else {
-                sub_0800522C(arg0, 0, 0);
+                actorLaunchLinkedPartner(arg0, 0, 0);
             }
         }
     }

@@ -38,7 +38,7 @@ typedef struct {
 /**
  * Starts an actor's effect-wait phase. It sets the wait timer at offset 0x122 to 200, puts the
  * sub-record in state 6 with flag bit 0x08 cleared, and installs actorCheckEffectFlag as the actor's
- * update callback. Called from sub_080179AC. The purpose is inferred from the callback name.
+ * update callback. Called from actorTargetCheckTick. The purpose is inferred from the callback name.
  */
 void actorStartEffectWait(void *actor) {
     void *sub;

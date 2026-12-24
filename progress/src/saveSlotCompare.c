@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[4]; u16 count; } Rec03005470;
 extern Rec03005470 *gEepromConfig;
-void sub_0801E4C4(u16, u16 *);
+void eepromReadBlock(u16, u16 *);
 
 /**
  * Compares four halfwords of the caller's data against a stored save slot. Returns 0x80FF if the slot
@@ -14,7 +14,7 @@ s32 saveSlotCompare(u16 slot, u16 *expected) {
 
     if (slot >= gEepromConfig->count)
         return 0x80FF;
-    sub_0801E4C4(slot, stored);
+    eepromReadBlock(slot, stored);
     storedPtr = stored;
     for (i = 0; i < 4; i++) {
         if (*expected++ != *storedPtr++) {

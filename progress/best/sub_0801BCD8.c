@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_0801C9C0();                             /* extern */
 void *sub_0801C9C6(s32);                            /* extern */
-M2C_UNK *sub_0801CE9C();                         /* extern */
+M2C_UNK *blockPoolAlloc();                         /* extern */
 s32 sub_0801DB90();                                 /* extern */
 M2C_UNK sub_0801DB9E(M2C_UNK *);                    /* extern */
 M2C_UNK sub_0801DBAC(M2C_UNK *);                    /* extern */
@@ -41,7 +41,7 @@ void sub_0801BCD8(s32 arg0) {
 
     } while (M2C_FIELD(temp_r0, s32 *, 0) != _0801BD74);
     var_r7 = M2C_FIELD(temp_r0, u16 *, 4);
-    temp_r0_2 = sub_0801CE9C(var_r7 * 4);
+    temp_r0_2 = blockPoolAlloc(var_r7 * 4);
     M2C_FIELD(saved_reg_r4, M2C_UNK **, 8) = temp_r0_2;
     var_r6 = temp_r0_2;
     var_r5 = temp_r0 + 0xC;
@@ -52,7 +52,7 @@ void sub_0801BCD8(s32 arg0) {
         if (sub_0801DB90() != 0) {
             sub_0801DB9E(var_r8);
             temp_r0_3 = var_r8;
-            var_r8 = sub_0801CE9C();
+            var_r8 = blockPoolAlloc();
             sub_0801DBAC(temp_r0_3);
         }
         *var_r6 = var_r8;

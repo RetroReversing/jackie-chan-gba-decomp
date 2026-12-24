@@ -1,44 +1,50 @@
-struct EEPROMConfig { u32 size; u16 count; u16 waitcnt; u8 width; };
+struct EEPROMConfig { u32 size; u16 slotCount; u16 waitcnt; u8 addrBits; };
 extern struct EEPROMConfig *gEepromConfig;
+extern u8 gTimerExpired;
 extern void dma3Copy16(const void *src, void *dest, u16 count);
 extern void linkQueueWrite(u16 *packet);
 extern void linkQueueFinish(void);
 
+/**
+ * Writes one 8-byte block to the save EEPROM at the given block address. It builds the request as a
+ * bit stream in a buffer (start bit, address bits, 64 data bits, stop bit), DMAs it to the EEPROM
+ * port at 0x0D000000, then waits for the chip to answer or for the timer to expire. Returns 0 on
+ * success, 0xC001 on timeout, and 0x80FF when the address is past the last slot.
+ */
 u16 eepromWriteBlock(u16 address, u16 *data) {
-    u16 buffer[0x52];
-    u16 *ptr;
-    u8 i, j;
-    u16 value;
+    u16 bitStream[0x52];
+    u16 *cursor;
+    u8 idx, bitIdx;
+    u16 word;
     u16 result;
 
-    if (address >= gEepromConfig->count)
+    if (address >= gEepromConfig->slotCount)
         return 0x80FF;
-    { u8 w = gEepromConfig->width; ptr = (u16 *)(w * 2 + (u32)buffer) + 0x42; }
-    *ptr-- = 0;
-    for (i = 0; i < 4; i++) {
-        value = *data++;
-        for (j = 0; j < 16; j++) {
-            *ptr-- = value;
-            value >>= 1;
+    { u8 addrBits = gEepromConfig->addrBits; cursor = (u16 *)(addrBits * 2 + (u32)bitStream) + 0x42; }
+    *cursor-- = 0;
+    for (idx = 0; idx < 4; idx++) {
+        word = *data++;
+        for (bitIdx = 0; bitIdx < 16; bitIdx++) {
+            *cursor-- = word;
+            word >>= 1;
         }
     }
-    for (i = 0; i < gEepromConfig->width; i++) {
-        *ptr-- = address;
+    for (idx = 0; idx < gEepromConfig->addrBits; idx++) {
+        *cursor-- = address;
         address >>= 1;
     }
-    *ptr-- = 0;
-    *ptr = 1;
-    dma3Copy16(buffer, (u16 *)0x0D000000, gEepromConfig->width + 0x43);
+    *cursor-- = 0;
+    *cursor = 1;
+    dma3Copy16(bitStream, (u16 *)0x0D000000, gEepromConfig->addrBits + 0x43);
     linkQueueWrite((u16 *)0x083C0798);
     result = 0;
-    { extern u8 D_0300385C;
     while (!(*(volatile u16 *)0x0D000000 & 1)) {
-        if (D_0300385C) {
+        if (gTimerExpired) {
             if (!(u8)(*(volatile u16 *)0x0D000000 & 1))
                 result = 0xC001;
             break;
         }
-    } }
+    }
     linkQueueFinish();
     return result;
 }

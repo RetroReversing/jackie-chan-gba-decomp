@@ -3,7 +3,7 @@ typedef struct Rec { u8 m0; u8 m1; u8 pad2[0x1E]; u8 m20; u8 pad21[3]; struct Re
 typedef struct { u8 pad[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; } Spr;
 typedef struct { u8 pad[0x2A]; u8 m2A; } Ent;
 struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24)(Obj *); u8 m28; u8 pad29[0x5B]; u16 *m84; };
-void sub_0800522C(Obj *, s32, s32);
+void actorLaunchLinkedPartner(Obj *, s32, s32);
 void objRunAltCallback(Obj *);
 void actorApplyScriptCursor(Obj *);
 void actorTickScriptCounter(Obj *);
@@ -27,7 +27,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
  * actor switches to the next state. Otherwise, when the sprite's 0x08 flag is
  * set, the cursor record either sets the sprite's animation (m1) and switches
  * handler, or hands the actor the record's handler and counts the step in the
- * entry at m84. When the count reaches the limit at 0x08022686, sub_0800522C
+ * entry at m84. When the count reaches the limit at 0x08022686, actorLaunchLinkedPartner
  * runs.
  */
 void actorRunScriptStep(Obj *actor) {
@@ -64,7 +64,7 @@ void actorRunScriptStep(Obj *actor) {
                     ent = 0;
                 ent->m2A++;
                 if (ent->m2A >= *(u16 *)0x08022686)
-                    sub_0800522C(actor, 0, 0);
+                    actorLaunchLinkedPartner(actor, 0, 0);
             }
         }
     }

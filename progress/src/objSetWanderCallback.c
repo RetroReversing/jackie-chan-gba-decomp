@@ -22,7 +22,7 @@ extern M2C_UNK actorRestartWander;
 /**
  * Step callback that points the object's next-step pointer at the wander step (actorRestartWander). If the
  * object's state byte at +0x2C is clear, it also requests object slot 0x15 first. It is installed as
- * the next step by sub_080109D4.
+ * the next step by objResetStateCommon.
  */
 void objSetWanderCallback(void *obj) {
     M2C_FIELD(obj, M2C_UNK **, 0x90) = &actorRestartWander;

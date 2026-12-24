@@ -9,7 +9,7 @@ extern u8 stageFloorBase;
 extern u16 stageHeightMap, stageHeightMap2, stageHeightMap3;
 s32 romEntryLookup(u16);
 s32 rangeTableLookup(s32, s32, s32, s32);
-s32 sub_080058F4(s32, s32, s32, s32, s32);
+s32 heightMapProbe(s32, s32, s32, s32, s32);
 
 #define RESOLVE(v, s, a) do { u16 **slot = (s); u32 *anchor = (a); v = (Def *)*slot; base = *anchor; if (v) v = (Def *)(*(u16 *)v + base); } while (0)
 
@@ -69,11 +69,11 @@ void objSnapToFloor(Obj *actor)
         cacheEntry->m7 = floorY >> 11;
         if (floorY >= 0) {
             if ((u32)(floorY + 0x800) < spawnDef->y) {
-                if (sub_080058F4(romEntryLookup(stageHeightMap), self->x, floorY, self->z, floorY))
+                if (heightMapProbe(romEntryLookup(stageHeightMap), self->x, floorY, self->z, floorY))
                     floorLevel = stageFloorBase + 1;
-                else if (stageHeightMap2 && sub_080058F4(romEntryLookup(stageHeightMap2), self->x, floorY, self->z, floorY))
+                else if (stageHeightMap2 && heightMapProbe(romEntryLookup(stageHeightMap2), self->x, floorY, self->z, floorY))
                     floorLevel = stageFloorBase;
-                else if (stageHeightMap3 && !sub_080058F4(romEntryLookup(stageHeightMap3), self->x, floorY, self->z, floorY))
+                else if (stageHeightMap3 && !heightMapProbe(romEntryLookup(stageHeightMap3), self->x, floorY, self->z, floorY))
                     floorLevel = stageFloorBase - 2;
                 else
                     floorLevel = stageFloorBase - 1;

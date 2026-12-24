@@ -21,7 +21,7 @@ extern M2C_UNK actorIdleStep;
 /**
  * Per-frame alternate callback for an object in a timed animation state. It decrements
  * gLinkedStateCountdown while it is above zero, then sets the object's update callback to
- * actorIdleStep. It is called from objEnterTimedAnim and sub_08013B6C.
+ * actorIdleStep. It is called from objEnterTimedAnim and actorPickIdleAnim.
  */
 void objTimedAnimAltTick(void *obj) {
     u8 temp_r0;

@@ -11,7 +11,7 @@ extern u8 stageFloorBase;
 
 Table *sub_0801C2F8(void *, void *);
 s32 romEntryLookup(u16);
-s32 sub_080058F4(s32, s32, s32, s32, s32);
+s32 heightMapProbe(s32, s32, s32, s32, s32);
 
 static inline Slot *findIdleSlot(Table *t)
 {
@@ -45,11 +45,11 @@ void updateObjZone(Obj *self)
     Table *table = sub_0801C2F8(gRecordPool, sub);
 
     probeY = self->m60 + ((findIdleSlot(table)->value - 1) << 8);
-    if (sub_080058F4(romEntryLookup(stageHeightMap), self->m5C, self->m60, self->m64, probeY))
+    if (heightMapProbe(romEntryLookup(stageHeightMap), self->m5C, self->m60, self->m64, probeY))
         self->m18->zone = stageFloorBase + 1;
-    else if (stageHeightMap2 && sub_080058F4(romEntryLookup(stageHeightMap2), self->m5C, self->m60, self->m64, probeY))
+    else if (stageHeightMap2 && heightMapProbe(romEntryLookup(stageHeightMap2), self->m5C, self->m60, self->m64, probeY))
         self->m18->zone = stageFloorBase;
-    else if (stageHeightMap3 && !sub_080058F4(romEntryLookup(stageHeightMap3), self->m5C, self->m60, self->m64, probeY))
+    else if (stageHeightMap3 && !heightMapProbe(romEntryLookup(stageHeightMap3), self->m5C, self->m60, self->m64, probeY))
         self->m18->zone = stageFloorBase - 2;
     else
         self->m18->zone = stageFloorBase - 1;

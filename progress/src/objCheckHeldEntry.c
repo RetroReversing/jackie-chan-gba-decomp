@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
+M2C_UNK actorOnHit(void *, void *, u8);           /* extern */
 extern M2C_UNK objEnterHeldState;
 extern M2C_UNK objHeldStateTick;
 
 /**
  * Per-frame check that moves an object into its held state when its target is in state 3 and not
- * already held. When it enters, it runs the hit helper sub_0800530C once and points the callback at
+ * already held. When it enters, it runs the hit helper actorOnHit once and points the callback at
  * objEnterHeldState. It then sets a cooldown of 8 frames at +0x44.
  */
 void objCheckHeldEntry(void *obj, void *target) {
@@ -32,7 +32,7 @@ void objCheckHeldEntry(void *obj, void *target) {
         if ((M2C_FIELD(obj, s32 *, 0x44) == 0) && ((M2C_FIELD(target, u8 *, 0xD8) << 0x1F) == 0)) {
             temp_r2 = M2C_FIELD(obj, M2C_UNK **, 0x20);
             if ((temp_r2 != &objEnterHeldState) && (temp_r2 != &objHeldStateTick)) {
-                sub_0800530C(target, obj, M2C_FIELD(obj, u8 *, 0x2B));
+                actorOnHit(target, obj, M2C_FIELD(obj, u8 *, 0x2B));
                 M2C_FIELD(obj, M2C_UNK **, 0x20) = &objEnterHeldState;
             }
         }

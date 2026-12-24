@@ -558,7 +558,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e41495301e88c19f464056ae7e4b595ede328a941ddb8676e239342a11ff92bf"
  },
  {
-  "function": "sub_0800A340",
+  "function": "mapCellReleaseInView",
   "text": "Profile probe: this saved C scores 3595 under agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 4010 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338716.760627,
@@ -585,7 +585,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e637e9796ee76a0e99f5d6987a7c6d8a94ec00e602499a5e80ef6fce16362a35"
  },
  {
-  "function": "sub_080172F0",
+  "function": "actorChaseTargetCb",
   "text": "Profile probe: this saved C scores 4160 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 5020 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338717.760087,
@@ -603,7 +603,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:01849f7943d5ba7090fbaac9f0b216a22ddbd4c43e1bb065c3008a52dce7ccbb"
  },
  {
-  "function": "sub_0801E4C4",
+  "function": "eepromReadBlock",
   "text": "Profile probe: this saved C scores 2417 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3502 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338718.9693708,
@@ -621,7 +621,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:709683c4945c9a0834677b8e6e6dade8f80a7fa8055bd3240607a2779049b6ba"
  },
  {
-  "function": "sub_08019090",
+  "function": "comboCheckInput",
   "text": "Profile probe: this saved C scores 2447 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338720.9321651,
@@ -630,7 +630,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:97dcead935bd5829f9a05ff600dadf442d03c203a84328247e57e7dddd61346a"
  },
  {
-  "function": "sub_08020418",
+  "function": "voiceUpdateSweep",
   "text": "Profile probe: this saved C scores 3970 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338720.951591,
@@ -639,7 +639,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5d9019dcbc5d17f1d26c711f259142b936422b84d1b2099cf8896ea154340114"
  },
  {
-  "function": "sub_080109D4",
+  "function": "objResetStateCommon",
   "text": "Profile probe: this saved C scores 3910 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338724.734831,
@@ -648,7 +648,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d1f60219855ec4348de9514fd7dc5cdfc368528962ff1996dbe5ede54b8701bf"
  },
  {
-  "function": "sub_080196EC",
+  "function": "actorChaseTargetTick",
   "text": "Profile probe: this saved C scores 4295 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 5005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338727.670083,
@@ -893,7 +893,7 @@
   "score_after": 2490
  },
  {
-  "function": "sub_0801E4C4",
+  "function": "eepromReadBlock",
   "text": "Profile probe: this saved C scores 2417 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3872 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796340373.113098,
@@ -1466,7 +1466,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84bc82644f8e7a03679ad9e36c12451d02f1acc15ad2d1ca8d677265b65b2771"
  },
  {
-  "function": "sub_080009A8",
+  "function": "sub_0800099C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matchable as written. Target is 8 bytes with no return: `lsrs r4,r4,#8; lsls r0,r0,#0xC` then falls into label _080009AC: `lsrs r0,r5,#8; lsls r0,r0,#0xC`, which then needs to continue into code I cannot see. Inputs come from r4/r5, which are not arguments, and the body does not end in bx lr. This is a fragment of a larger function (extent starts/ends mid-body), so a boundary review is needed. Not C work. The saved draft (305) reads an undeclared saved_reg_r5 and has no real content.",
   "by": "claude-haiku-5-5-2",
   "created_at": 1796343975.538858,
@@ -2434,7 +2434,7 @@
   "score_after": 2065
  },
  {
-  "function": "sub_08020418",
+  "function": "voiceUpdateSweep",
   "text": "Profile probe: this saved C scores 3810 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347735.0657332,
@@ -2458,7 +2458,7 @@
   "score_after": 1775
  },
  {
-  "function": "sub_080172F0",
+  "function": "actorChaseTargetCb",
   "text": "Profile probe: this saved C scores 2610 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347767.951057,
@@ -2474,7 +2474,7 @@
   "score_after": 4180
  },
  {
-  "function": "sub_0801E4C4",
+  "function": "eepromReadBlock",
   "text": "Profile probe: this saved C scores 2267 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3872 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347840.903956,
@@ -2530,7 +2530,7 @@
   "score_after": 1545
  },
  {
-  "function": "sub_080196EC",
+  "function": "actorChaseTargetTick",
   "text": "Profile probe: this saved C scores 3245 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347933.022272,
@@ -2854,7 +2854,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:25772cb283eab9485386d5321db951d5a566937f5f1596a5a2168c571ab5b28d"
  },
  {
-  "function": "sub_08014354",
+  "function": "actorRestartLinkedAnim",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
   "created_at": 1796363664.18628,
@@ -2890,7 +2890,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
  },
  {
-  "function": "sub_080109D4",
+  "function": "objResetStateCommon",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
   "created_at": 1796363670.662205,
@@ -2926,7 +2926,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f5d653286df26923562b995a92a00aecbf71dd1f19bf915c095335e11142850"
  },
  {
-  "function": "sub_080196EC",
+  "function": "actorChaseTargetTick",
   "text": "Profile probe: this saved C scores 3075 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796363674.06439,
@@ -3006,7 +3006,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efe6edd5574d99898fb61bc176340cb4fd7c145c255873b1c35aebdf9641991b"
  },
  {
-  "function": "sub_0800D804",
+  "function": "actorUpdatePartner",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
   "created_at": 1796363680.5572102,
@@ -3922,7 +3922,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a0253bc24bebaf44341469f12de0ea4fd45ee820dc5a6c226ff5ceb2b68f2f64"
  },
  {
-  "function": "sub_08014298",
+  "function": "actorStartLinkedAnim",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1060 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383609.259179,
@@ -4102,7 +4102,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1d085ecbd6c33a8c63da282bdcf351e78868f35e3eb0ff8af50b34ed6c293ceb"
  },
  {
-  "function": "sub_08014354",
+  "function": "actorRestartLinkedAnim",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1450 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383622.028505,
@@ -4192,7 +4192,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ab5497fd5704c9aaa1639d500273b7b80584ac703a6083d3739d9bf948b68004"
  },
  {
-  "function": "sub_080179AC",
+  "function": "actorTargetCheckTick",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1970 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383628.4132428,
@@ -4228,7 +4228,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0244877eefed986ea1663c2b03f84c5b86ce0f206e1140f41d9cd2b780610cc4"
  },
  {
-  "function": "sub_0800522C",
+  "function": "actorLaunchLinkedPartner",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2115 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383631.260274,
@@ -4264,7 +4264,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a908345f76ac223f8a1013241652f2cb340ed3dcc0ab1054a7f7e887746ce5d2"
  },
  {
-  "function": "sub_08017228",
+  "function": "actorTrackHitCb",
   "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, constant_store_local), score 2365 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383633.768529,
@@ -4273,7 +4273,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
  },
  {
-  "function": "sub_080196EC",
+  "function": "actorChaseTargetTick",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2395 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383634.387559,
@@ -4282,7 +4282,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3241f38952cf4608dad11abf5cc33fa355a1234349aa051d10f88d888a089669"
  },
  {
-  "function": "sub_080026BC",
+  "function": "actorStartHeldAnim",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2400 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383635.012291,
@@ -4291,7 +4291,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ee9620fd879086862041e2b6dc01cced571477b884ab55a321e167e5daeb1249"
  },
  {
-  "function": "sub_080172F0",
+  "function": "actorChaseTargetCb",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2450 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383635.618607,
@@ -4372,7 +4372,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:26baee66d08d9cfef6e1028f839cf8489c83133feb16f300c65704898dc1ce25"
  },
  {
-  "function": "sub_0800530C",
+  "function": "actorOnHit",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2945 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383641.621493,
@@ -4390,7 +4390,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d0e639ea760eaaf41a68a5afa4871c656c0c39d992c419c0395d329182c043e7"
  },
  {
-  "function": "sub_08013B6C",
+  "function": "actorPickIdleAnim",
   "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, arm_call_veneer_indirect), score 3215 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383642.9018838,
@@ -4417,7 +4417,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:98578a8b1470bb78cb5bb9bf4808c35198fe65f944e0b1d55ef74e7479f7a768"
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3500 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383645.0615082,
@@ -4796,7 +4796,7 @@
   "score_after": 1775
  },
  {
-  "function": "sub_0800522C",
+  "function": "actorLaunchLinkedPartner",
   "text": "Profile probe: this saved C scores 1735 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 2115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796387379.239917,
@@ -4804,7 +4804,7 @@
   "score_after": 1735
  },
  {
-  "function": "sub_080172F0",
+  "function": "actorChaseTargetCb",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3360 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4175 under its own settings (the saved C: 2450); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796387460.475678,
@@ -4820,7 +4820,7 @@
   "score_after": 2900
  },
  {
-  "function": "sub_080196EC",
+  "function": "actorChaseTargetTick",
   "text": "Profile probe: this saved C scores 1960 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796387936.0571132,
@@ -5429,7 +5429,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c37905160210ee15408067dc5b356ad91e37797275d72a79277508b88847d2a2"
  },
  {
-  "function": "sub_08014354",
+  "function": "actorRestartLinkedAnim",
   "text": "Library sweep (decomp-repair main): byte_mask_bitfield:1215,code_label_address:1000 from 1445; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495227.929984,
@@ -5537,7 +5537,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d302815a7c2c419b61e88f5da5f2c755bb1548432c09a107e2752011ffc25581"
  },
  {
-  "function": "sub_0800FD2C",
+  "function": "wanderMoveTick",
   "text": "Library sweep (decomp-repair main): constant_operand_local:1305 from 1315; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495281.0443919,
@@ -5600,7 +5600,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fd0344a884c07f318064febd85d4698e4df5ef64575d316d39465a325a28ea54"
  },
  {
-  "function": "sub_0800522C",
+  "function": "actorLaunchLinkedPartner",
   "text": "Library sweep (decomp-repair main): constant_operand_local:1530,constant_store_local:1510 from 1910; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495294.32036,
@@ -5771,7 +5771,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:384a368fbdbfc21bc4c830cd7a329ec44dc66ca6c50b99bd211e6e348cb8fe7d"
  },
  {
-  "function": "sub_0801ADC0",
+  "function": "menuDrawObjectList",
   "text": "Library sweep (decomp-repair main): constant_store_local:2430 from 2480; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495321.439414,
@@ -5780,7 +5780,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:21a7dc094745c3614454c8fca5d65215e20d71a11df3037e6aca52bdb52abddb"
  },
  {
-  "function": "sub_08016D6C",
+  "function": "objSetupKindHooks",
   "text": "Library sweep (decomp-repair main): statement_slide:2470,statement_slide:2465 from 2760; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495323.209117,
@@ -5807,7 +5807,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e9c8afa8096f5162cccf43623c2ef9625bd80944ef3258751d7b8cecefed5ec6"
  },
  {
-  "function": "sub_0800A1C8",
+  "function": "mapScanCameraCells",
   "text": "Library sweep (decomp-repair main): statement_slide:2665 from 2770; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495329.18734,
@@ -5870,7 +5870,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ba81f4b94d034669b89ee6a64417e8b0b2a532cba9c936ffa99be1d7c94e1d4"
  },
  {
-  "function": "sub_08013A0C",
+  "function": "actorPickIdleVelocity",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:4400 from 4540; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495586.726679,
@@ -6095,7 +6095,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2f1d638c13c09e8a7a19c9c9da3a28e52b9c16cc91b22b1009fc79b48fa86632"
  },
  {
-  "function": "sub_08014298",
+  "function": "actorStartLinkedAnim",
   "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
   "by": "manual-9e7e8e3f96214ace",
   "created_at": 1796501931.5183601,
@@ -6358,7 +6358,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3cf1223d08b0181d1c3ddaee331a94ff2c99cde7f8bc868d6357649c97a45905"
  },
  {
-  "function": "sub_080009A8",
+  "function": "sub_0800099C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: an 8-byte fragment (reads r4/r5, no return) that falls into the next label; needs a boundary review, not C.",
   "by": "manual-3efa15d160174704",
   "created_at": 1797195219.937921,
@@ -6877,7 +6877,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:01849f7943d5ba7090fbaac9f0b216a22ddbd4c43e1bb065c3008a52dce7ccbb"
  },
  {
-  "function": "sub_080172F0",
+  "function": "actorChaseTargetCb",
   "text": "Profile probe: this saved C scores 1685 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284722.808809,
@@ -6895,7 +6895,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
  },
  {
-  "function": "sub_0801E4C4",
+  "function": "eepromReadBlock",
   "text": "Profile probe: this saved C scores 1503 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3052 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284724.584704,
@@ -6913,7 +6913,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:709683c4945c9a0834677b8e6e6dade8f80a7fa8055bd3240607a2779049b6ba"
  },
  {
-  "function": "sub_08020418",
+  "function": "voiceUpdateSweep",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3970 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4440 under its own settings (the saved C: 3295); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284725.4364219,
@@ -6940,7 +6940,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:305451fa86f68051d7b84803f7a9972d436e728f7ce087596e796ce13890ebf1"
  },
  {
-  "function": "sub_080196EC",
+  "function": "actorChaseTargetTick",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3300 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4100 under its own settings (the saved C: 1840); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284728.0062861,
@@ -7538,7 +7538,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e637e9796ee76a0e99f5d6987a7c6d8a94ec00e602499a5e80ef6fce16362a35"
  },
  {
-  "function": "sub_080172F0",
+  "function": "actorChaseTargetCb",
   "text": "Profile probe: this saved C scores 1390 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987844.27784,
@@ -7573,7 +7573,7 @@
   "score_after": 30
  },
  {
-  "function": "sub_0801E4C4",
+  "function": "eepromReadBlock",
   "text": "Profile probe: this saved C scores 1212 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2687 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987849.11617,
@@ -7590,7 +7590,7 @@
   "score_after": 320
  },
  {
-  "function": "sub_08020418",
+  "function": "voiceUpdateSweep",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3970 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4440 under its own settings (the saved C: 2995); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987851.9315999,
@@ -7842,7 +7842,7 @@
   "score_after": 3795
  },
  {
-  "function": "sub_08013B6C",
+  "function": "actorPickIdleAnim",
   "text": "Profile probe: this saved C scores 1725 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 3205 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797989293.029987,
@@ -7858,7 +7858,7 @@
   "score_after": 1040
  },
  {
-  "function": "sub_080172F0",
+  "function": "actorChaseTargetCb",
   "text": "Profile probe: this saved C scores 1375 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797989434.6360981,
@@ -7866,7 +7866,7 @@
   "score_after": 1375
  },
  {
-  "function": "sub_0801E4C4",
+  "function": "eepromReadBlock",
   "text": "Profile probe: this saved C scores 1178 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2687 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797989624.439206,
@@ -8392,7 +8392,7 @@
   "score_after": 85
  },
  {
-  "function": "sub_0801B8B4",
+  "function": "screenShakeUpdate",
   "text": "Boundary problem, not a source problem: the extent stops at 0x0801BA16, before pop/bx and the literal pool (should end at 0x0801BA28). Saved best (900) is complete C; its only rows are that epilogue. Do not grind; fix the boundary (GBA propose_change boundary actions are MIPS only).",
   "by": "manual-180cae8d0b944ae4",
   "created_at": 1798022274.309612,
@@ -8418,7 +8418,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:65b686f72e9f07efb8519cc9f44f610d3b89eaaf6f00437c89e409cf2d005cb2"
  },
  {
-  "function": "sub_0801B8B4",
+  "function": "screenShakeUpdate",
   "text": "Boundary: the extent stops at 0x0801BA16 before pop/bx and the pool; saved best 900 is complete C. Fix the boundary first.",
   "by": "manual-180cae8d0b944ae4",
   "created_at": 1798023127.717521,
@@ -8517,7 +8517,7 @@
   "score_after": 920
  },
  {
-  "function": "sub_0801E4C4",
+  "function": "eepromReadBlock",
   "text": "Profile probe: this saved C scores 1028 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2422 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1798028261.859961,
@@ -8878,7 +8878,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:62b41d657958d837b133f4c136736eca528c61ae2b59267cb8f287eb42c90179"
  },
  {
-  "function": "sub_08014298",
+  "function": "actorStartLinkedAnim",
   "text": "jc-ei: 975->75, only register rows (saved best). Shape: inline setAnim(sprite,anim){anim; frame=0; timer=0; flags&=0xF7}; obj+0x28 bit3 as 1-bit bitfield (union, then pad to link at 0x84); inline resolve(&obj->link,&gRelocBase). Stuck: target keeps &obj->link in r4 and other in r7, ours r7/r4; other outranks the slot pseudo in global alloc (6 refs vs 3); do-while weighting did not reproduce it.",
   "by": "manual-a62c6faf539e41b3",
   "created_at": 1798045164.891169,
@@ -8887,7 +8887,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6ee8a856d00f305d936276cfb70036a251714a32fbda9009bfd6d2515a3595ba"
  },
  {
-  "function": "sub_08014298",
+  "function": "actorStartLinkedAnim",
   "text": "jc-ei: 75, register-only; see note",
   "by": "manual-a62c6faf539e41b3",
   "created_at": 1798045170.366803,
@@ -8920,7 +8920,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08014298",
+  "function": "actorStartLinkedAnim",
   "text": "[Released without compiling it once; notes not checked by a compile.] 75 is pure rotation: target &obj->link in r4 and resolved other in r7; ours swapped. do-while weighting link def/load/check moves link to r4 but other to r5 (110). Dead bit16 test, resolve return shapes and prove_chain add nothing.",
   "by": "manual-9255edb3b03f484b",
   "created_at": 1798045643.172814,
@@ -8936,7 +8936,7 @@
   "score_after": 945
  },
  {
-  "function": "sub_08014298",
+  "function": "actorStartLinkedAnim",
   "text": "jc-el (greg dumps, old_agbcc -dg): stays 75. do-while(0)x3 on a `lk = obj->link` read before the if gets slot into r4 (110); then other is r5 and reload takes r6/r7 instead of r5. do-while around one setAnim &=0xF7 also gets slot r4, 0xF7 r6 (805 only from size drift). Target needs other in r7 at global time (lowest priority, ~3 refs); resolve() spellings, dead reads and statement wraps do not get there. Target also has ldrh r7,[r7] (same pseudo), ours ldrh r1.",
   "by": "manual-a2e4b7e35a424fea",
   "created_at": 1798046286.488589,
@@ -9045,7 +9045,7 @@
   "score_after": 1070
  },
  {
-  "function": "sub_080026BC",
+  "function": "actorStartHeldAnim",
   "text": "4400->510 (saved best). Left: a copy adds r6,r0 after the ldrb of the command byte, and the second resolve (target ldr r2,[r2]; ldrh r4,[r4]; adds r4,r4,r2). What worked: cmd s32 reused to hold 0x03000A98 (do{}while(0) around the assignment) so the address is loaded before the bl; one mask variable = 0xEF with the last clear as mask &= *p; setState-like block with flag=1, size=flag<<8; constant-address reads *(s32*)0x03003E8C etc.",
   "by": "manual-81fc920b072d4580",
   "created_at": 1798052108.730089,
@@ -9116,7 +9116,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d2bffa33b656f21afead3c6833fe4c4782cde65082e65ca597f85dd2a74dc276"
  },
  {
-  "function": "sub_0801A320",
+  "function": "screenRunIntro",
   "text": "saved best 425: DmaFill32 as macro with count s->m0*2; ORs written { u16 h=s->m8; s16 w=h; w|=all; } with s32 all=0xFFFF after the DMA, m8 volatile. Only the first |= still folds (target keeps ldrh; orrs r0,r7 with r7=HI copy of pool 0xFFFF; combine folds it). A volatile-stack mask gives the exact shape plus one str, so the mask must be unknown to combine at the first OR. 2000+ variants of mask/temp types, copies, loop fences did not keep it.",
   "by": "manual-77eb897e358a4208",
   "created_at": 1798059948.390449,
@@ -9237,7 +9237,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "Best 710 (from 1955), saved as best. Menu cursor up/down: each arm computes u8 next, sets the old entry's sprite anim (entry = 20-byte record at 0x03004B70: u8 +4 off anim, +5 on anim, u16* handle +8; sprite at obj+0x18: +8 anim, +9 frame, +0xB timer, +0xC flags &= ~8), stores D_03000B38, sets the new entry, sound 0x32. Two whole copies of the body (one per arm; a shared tail scores 3500+); clean form is an inline select(u8 next) called in both arms; resolve reads &e->handle then *bp (u32 *bp=&gRelocBase), do{}while(0) around the second half fixes &cursor in r6 and bp in r4. Left: register choice only (table r7 vs r5, 0xF7 r5 vs r2, second base r2 vs r4 (target ldr r4,[r4])). Tried: ~6000 variants of do-while placement, declaration order, dead bit16 test, types, inline helpers; prove_chain all stops.",
   "by": "manual-9eecf4255a564244",
   "created_at": 1798064494.523271,
@@ -9246,7 +9246,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "Stalled on register choice only at 710 (table/0xF7/second base registers) after 30 minutes; see the note.",
   "by": "manual-9eecf4255a564244",
   "created_at": 1798064502.134145,
@@ -9255,7 +9255,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
  },
  {
-  "function": "sub_08017228",
+  "function": "actorTrackHitCb",
   "text": "1950 -> 105 (saved). Typed structs; first resolve written out (u16 **slot, u32 *anchor = &D_03000000; o = *slot; base = *anchor; if (o) {o = *(u16*)o; if (o & 0x10000) base = 0; o += base}), then bank = &D_03000000 after it; second resolve with an inner test entry != 0 && o != NULL. Left: handle-tested-twice (target cmp r0 twice; every spelling tried folds the inner test, ours tests r4) and base in r2 vs r0.",
   "by": "manual-fb398628a47b445c",
   "created_at": 1798064638.830849,
@@ -9264,7 +9264,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "Saved 710 is register choice only: target keeps the 0xF7 mask in r2 across both setAnim calls and loads the second bank base into r4; ours r5/r2. ~300 spellings of setAnim/mask/base variables found nothing lower.",
   "by": "manual-fb398628a47b445c",
   "created_at": 1798064876.661537,
@@ -9272,7 +9272,7 @@
   "score_after": 710
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "jc-gg: typed rewrite reached 240 (saved; per-field structs, two handle resolves). A 3-row-from-exact variant (score 1025 only by length) is: second resolve written inline on a Pool* (pool=*slot; base=*&gRelocBase; if(pool){pool=(Pool*)(u32)pool->off; if((u32)pool&0x10000)pool=0; pool+=base}), single u32 i (first loop i=(u16)(i+1)), load/store as *(Item**)((u32)list->items + off) with off=i*4 and static inline list_items(), body int s=0; p=(u8*)item+0x14; p+=D_0802273C[0]; *p|=0x3F<<s. Left: target has a second dead 'movs r7,#0' before 'movs r6,#0' in loop 2's preheader, first resolve wants ldrh r5,[r5] (ours r0), and obj->type in r0 (ours r7). Tried s types/positions, inline params, bitfields, s8 pointers, guard+do-while, agbcc: none gives both zeros. Seeds under -fno-rerun-cse-after-loop give 225.",
   "by": "manual-fd43306864ef464e",
   "created_at": 1798064881.335517,
@@ -9281,7 +9281,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ba913e4bd7921370494a0c955199e472ae79271bb419cd4fe3cbc42ffb19e34"
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "Best 240 saved. Target has a second dead movs r7,#0 in loop 2 preheader with no source shape found; typed rewrite notes are in the function notes.",
   "by": "manual-fd43306864ef464e",
   "created_at": 1798064891.184645,
@@ -10080,7 +10080,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
  },
  {
-  "function": "sub_0800A1C8",
+  "function": "mapScanCameraCells",
   "text": "jc-hp: 1470->1335 (prove_chain local_weight_ladder). Left: target computes (map+0xC)+idx*4 in the first read and reloads idx+layer ptr after the x0 if/else; typed rewrites reach only 3215.",
   "by": "manual-437fbb8b480f447e",
   "created_at": 1798081475.862081,
@@ -10581,7 +10581,7 @@
   "score_after": 45
  },
  {
-  "function": "sub_0800530C",
+  "function": "actorOnHit",
   "text": "[Released without compiling it once; notes not checked by a compile.] The handle resolve at the top (outer if + inner re-test) is the unsolved guarded re-test shape (gba-guarded-handle-retest-needs-no-cse-rerun); typed C with anchor-pointer resolve scores 2710, the two resolves fold.",
   "by": "manual-fa411b4091ec4b6f",
   "created_at": 1798084665.809377,
@@ -10669,7 +10669,7 @@
   "score_after": 710
  },
  {
-  "function": "sub_08014298",
+  "function": "actorStartLinkedAnim",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 75",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798085113.045065,
@@ -10677,7 +10677,7 @@
   "score_after": 75
  },
  {
-  "function": "sub_08017228",
+  "function": "actorTrackHitCb",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 105",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798085246.650269,
@@ -10741,7 +10741,7 @@
   "score_after": 205
  },
  {
-  "function": "sub_0800A1C8",
+  "function": "mapScanCameraCells",
   "text": "jc-ia: saved best 2015 (from 3870 typed rewrite, then prove_chain: pointer_param_scalar_reuse, scoped_pointer_capture, local_weight_ladder; no unused-param inserts, those change the ABI). Typed core: x0=Max((L->sx>>5)-1,0); x1=Min(((L->sx+0xF0)>>5)+1,L->w); y0, y1 likewise with L=map->layers[obj->layer]; for x in x0..x1, y in y0..y1 total+=sub_0800A340(obj,x,y,map). Saved source holds scaffolding (volatile re-read of obj->layer, do{}while(0), s16 param in Max). Left: target keeps two arms for x0 (ble; adds r5,r0; b; movs r5,0) and reloads obj->layer after that join; every spelling tried (ternary, if/else, inline, do-while arms) is hoisted to movs r,#0 first by old_agbcc.",
   "by": "manual-fa411b4091ec4b6f",
   "created_at": 1798085887.572494,
@@ -10783,7 +10783,7 @@
   "score_after": 225
  },
  {
-  "function": "sub_0800D804",
+  "function": "actorUpdatePartner",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-if: excluded shape (beq _0800D828 lands on a lone b in the handle resolve); prove_chain all reached only 1685, not submitted.",
   "by": "manual-ee69595d490948ea",
   "created_at": 1798086156.566843,
@@ -10892,7 +10892,7 @@
   "score_after": 230
  },
  {
-  "function": "sub_0800A1C8",
+  "function": "mapScanCameraCells",
   "text": "jc-id: saved best 2015 -> 1520 (prove_chain thumb_member_read_volatile_typeof_one on an explicit temp/if form of x1). Not matched: target keeps map in r10 (ours r8) and adds a fresh map+0xC for the x0 read, reloads obj from sp for the layer only once; x1/y1 minima built in r4 then copied.",
   "by": "manual-607745aaeeea4e00",
   "created_at": 1798086598.494182,
@@ -10951,7 +10951,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0098f32555ad10ae28fcd84798eabe8dc3c9ebf4dc2a24be6f816ca62ca8385b"
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 240",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798086792.267772,
@@ -11031,7 +11031,7 @@
   "score_after": 1410
  },
  {
-  "function": "sub_080009A8",
+  "function": "sub_0800099C",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 305",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798087219.535803,
@@ -11612,7 +11612,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c646c3e72e96f1f26363f4764612d89429c6280749757566a7a6978be52777d6"
  },
  {
-  "function": "sub_0801B8B4",
+  "function": "screenShakeUpdate",
   "text": "[Released without compiling it once; notes not checked by a compile.] BOUNDARY, not C: the extent is 18 bytes short (354, ends 0x0801BA16). The epilogue pop{r4,r5,r6}; pop{r0}; bx r0 and pool words 030031F0, 030031F4, 030031A0 at 0x0801BA16..0x0801BA28 belong to it (next function resetSceneState at 0x0801BA28). The saved best (900, old_agbcc -O2 interwork) differs ONLY by those 9 rows as extras: extend the end to 0x0801BA28 and judge it unchanged.",
   "by": "manual-a876d80b295345be",
   "created_at": 1798092669.491024,
@@ -11645,7 +11645,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6d2a90f53a6df9004d9ad507e0a3e71e019ccd4a95c45fa57c7299926acf012e"
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-io: not worked; earlier notes stand (240).",
   "by": "manual-93aa8a950bb94233",
   "created_at": 1798092704.333801,
@@ -11892,7 +11892,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5fd70d305406c8b32edb1da21faf927121fb5f8e4e9392ef60fc8622e38b4408"
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 710 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798094101.042092,
@@ -12094,7 +12094,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:681bad06911454387e2bb00f7ed1d00bbbbd954aab7630844e5d7f9e2b0773bd"
  },
  {
-  "function": "sub_0801B8B4",
+  "function": "screenShakeUpdate",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 900 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798094806.187573,
@@ -12137,7 +12137,7 @@
   "score_after": 45
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "jc-jj: at 240 the dead movs r7,#0: several hundred zero-variable forms (types, do{}while(0) fences, compare/shift/index/add uses of a zero) never gave two hoisted zeros; a fenced zero in the item compare gives one shared movs rX,#0 (410). prove_chain all on saved best: none of 235.",
   "by": "manual-aa4f3d6423ac4924",
   "created_at": 1798094905.570126,
@@ -12145,7 +12145,7 @@
   "score_after": 240
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-jj: no match, 240 stays; see note.",
   "by": "manual-aa4f3d6423ac4924",
   "created_at": 1798094905.896046,
@@ -12222,7 +12222,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8438e3737cd2c6bd3cfc3d48de9c90be41f97d3cfb37615f8c09d5d7de16cae3"
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 710 (typed, old_agbcc -O2). Register-only gap: target keeps D_03004B70 base in r5 (ours r7), second-arm index byte loaded in r7 then copied to r1 before the shared tail (ours r4, so the tail merges one insn later). prove_chain --families all: no child. About 45 hand variants of select/resolve (table pointer, shared locals, u8 index local, casts, resolve_entry-style inline, ternaries, volatile, keys local) none below 710; declaration/statement order changes are very sensitive (2440-4730).",
   "by": "manual-3451dba8b1ba46c0",
   "created_at": 1798095158.485221,
@@ -12821,7 +12821,7 @@
   "score_after": 140
  },
  {
-  "function": "sub_0800A1C8",
+  "function": "mapScanCameraCells",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1520 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798097591.2402182,
@@ -12923,7 +12923,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
  },
  {
-  "function": "sub_0800D804",
+  "function": "actorUpdatePartner",
   "text": "jc-jd sweep: parameter_second_copy_more 1695 to 1690 (parameter copy used at one more call); same program. Search cut by the 3 min cap. Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798098464.625724,
@@ -12949,7 +12949,7 @@
   "score_after": 1785
  },
  {
-  "function": "sub_08017228",
+  "function": "actorTrackHitCb",
   "text": "105 -> 80 (saved). Second resolve as a static inline res2(u32 entry){u32 base=D_03000000; dead (u16) bit16 test; if(entry){entry=*(u16*)entry; same dead test; entry+=base;} return entry;} and child = o->h84 ? res2(..) : NULL; then base = o->f5C; if (base > self->f5C) (the resolve base local reused) fixes all first-resolve registers. Left: inner beq must land on the lone b (conditional branch onto a lone b; dead tests/do-while after the if do not keep it), adds r6,r1 placed after the two f5C loads instead of after ldr r2, and ldr r6,[r6].",
   "by": "manual-d7df33a999a140dd",
   "created_at": 1798098599.297654,
@@ -12991,7 +12991,7 @@
   "score_after": 15
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-jt: fence_solver on the saved 710: 10 values wrong (4 local), 32 places, no plan better; a value is missing from the C.",
   "by": "manual-d7df33a999a140dd",
   "created_at": 1798098859.326133,
@@ -13255,7 +13255,7 @@
   "score_after": 10
  },
  {
-  "function": "sub_08017228",
+  "function": "actorTrackHitCb",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ka: not attempted (lone-b class per previous note).",
   "by": "manual-6e3ca26c42f84b50",
   "created_at": 1798100994.521941,
@@ -13345,7 +13345,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6226967cf7485eaeea899940f9f20a64e0fbce5b9ac0cdf33005b24e4ebfad10"
  },
  {
-  "function": "sub_0801B8B4",
+  "function": "screenShakeUpdate",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem, not a C problem: the extent is 177 insns and ends at 0x0801BA16 (before the epilogue). The function really runs to 0x0801BA28 (pop {r4,r5,r6}; pop {r0}; bx r0; literal pool 0x30031F0/F4/31A0). The saved best (900, switch on state 0..4 with fallthroughs and inline Clamp) differs only by those 9 trailing halfwords (--rows all: all else equal), so it should be exact once the end is 0x0801BA28. Do not grind the C; a boundary fix by the user is needed.",
   "by": "manual-b0ac2115b0cb41d0",
   "created_at": 1798101574.97519,
@@ -13361,7 +13361,7 @@
   "score_after": 5124
  },
  {
-  "function": "sub_08017228",
+  "function": "actorTrackHitCb",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-kf: lone-b class; 1731 random fence variants no gain",
   "by": "manual-606f896bbece4e0c",
   "created_at": 1798101886.249644,
@@ -13798,7 +13798,7 @@
   "score_after": 110
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-kd: sub_08014580 resolve shape (static inline u32, do-while base, zero-seeded pool) 255, volatile base/handle 240; nothing under 240.",
   "by": "manual-543da66591884933",
   "created_at": 1798104696.959995,
@@ -13823,7 +13823,7 @@
   "score_after": 165
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-kn: not worked (earlier notes stand, 240); only re-read the saved best diff.",
   "by": "manual-e4efbd2c2aa34555",
   "created_at": 1798104811.610932,
@@ -13918,7 +13918,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ebf2037f3a5e45174ec1f199c7a5a0775a4e682b90144f2a3e37c6650e9d137d"
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-kn: 710 stays. Only register/copy rows (target: entry pointer r1, handle r0, table r5, &D_03000B38 r6, arm2 index in r7 then copied to r1). Tried: prove_chain all (nothing), fence_solver (no plan), ~300 resolve/inline spellings, 3000-step fence/dead-bit16/order hill climb from the saved best (nothing under 710), unfenced inline resolve gives 1550.",
   "by": "manual-e4efbd2c2aa34555",
   "created_at": 1798105611.498192,
@@ -14076,7 +14076,7 @@
   "score_after": 1370
  },
  {
-  "function": "sub_0800530C",
+  "function": "actorOnHit",
   "text": "[Released without compiling it once; notes not checked by a compile.] Uses the resolve-entry preamble with else ent=0 twice (see sub_0800C488 note): the inner beq to the then-arm b could not be reproduced.",
   "by": "manual-0ff83b9c5b61425c",
   "created_at": 1798107993.5832179,
@@ -14111,7 +14111,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved 710 is register-only-ish; prove_chain and fence_solver found nothing.",
   "by": "manual-0ff83b9c5b61425c",
   "created_at": 1798108296.6101189,
@@ -14249,7 +14249,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:520e32f8cc328843a02e4014acfd52aeb91563bd1baacc3f1a87ce164f2cf554"
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "jc-ku: random fence search did not reach a match from the saved best.",
   "by": "manual-5fda1dcea4104d3a",
   "created_at": 1798109485.318804,
@@ -14490,6 +14490,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-lh (read, not compiled): HAND-WRITTEN Thumb assembly (not agbcc C): push {r0-r3}; mov r1,sp; shifts by a register holding a constant, dead ldrb, passes r0/r1 to callees, returns with mov pc,r0.",
   "by": "manual-1b9ac6b832cf471a",
   "created_at": 1798110780.245803,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "actorPartnerInputTick",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lh (read, not compiled): WRONG BOUNDARY, real compiled agbcc C (not data or asm). The function runs 0x0800ABE8..0x0800AE90 (push {r4-r7,lr}; mov r7,r9; mov r6,r8 ... pop {r3,r4}; pop {r4-r7}; pop {r0}; bx r0; pool 0x0800AB5D) but the extent is 4 bytes. Move the end to 0x0800AE90 before writing C.",
+  "by": "manual-1b9ac6b832cf471a",
+  "created_at": 1798110781.2656,
   "score_before": null,
   "score_after": null
  },
@@ -14985,7 +14993,7 @@
   "score_after": 1420
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-lf: 710 stays. ~1300 random combos of setAnim/resolve-inline/entry spellings (all above 1000) and 696 one-to-three edit mutations of the saved best (same o/b local for both halves, second entry pointer, flag mask spellings, next type): none under 710.",
   "by": "manual-3f052a818c33438a",
   "created_at": 1798111400.228913,
@@ -15101,7 +15109,7 @@
   "score_after": 230
  },
  {
-  "function": "sub_0800530C",
+  "function": "actorOnHit",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: both resolves have the inner beq landing on the lone then-arm b (the known unsolved branch shape), so left unmatched.",
   "by": "manual-baad09e35c1f4a47",
   "created_at": 1798111693.187529,
@@ -15206,7 +15214,7 @@
   "score_after": 110
  },
  {
-  "function": "sub_08017228",
+  "function": "actorTrackHitCb",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: not worked; lone-b class.",
   "by": "manual-f333709413f14294",
   "created_at": 1798111965.009215,
@@ -15327,7 +15335,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "Joint per-site handle-resolve spelling search (2 sites, 14x14 exhaustive): no gain over 235; cannot get closer by resolve spelling.",
   "by": "manual-0863b178c707446f",
   "created_at": 1798112537.2300532,
@@ -15638,7 +15646,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
  },
  {
-  "function": "sub_0800D804",
+  "function": "actorUpdatePartner",
   "text": "jc-mi: typed faithful rewrite 1690->1280 (b = a copy; resolve inline; x/y/z locals from b; bitfield for the 0xD8 bit 1). Left: only the guarded handle re-test (docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md).",
   "by": "manual-0e173d798e5e4b1b",
   "created_at": 1798114369.518518,
@@ -15647,7 +15655,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:48799aa113924cbff85aeb437021fcd6e705551e489c8602491ac20f8db77cc7"
  },
  {
-  "function": "sub_0800530C",
+  "function": "actorOnHit",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mi: saved 1855 source is faithful (no unset reads). Typed rewrite with p->sprite->b4 bitfield and fn local scored 2735, not submitted; both handle re-tests are the known unsolved shape.",
   "by": "manual-0e173d798e5e4b1b",
   "created_at": 1798114418.858469,
@@ -15749,7 +15757,7 @@
   "score_after": 10
  },
  {
-  "function": "sub_0800D804",
+  "function": "actorUpdatePartner",
   "text": "jc-mi: faithful typed rewrite with resolve(&a->partner,&gRelocBase): u16 *h=*slot; do{base=*anchor}while(0); if((u16)(u32)h & 0x10000) h=0 (never true, scaffolding); if(h) h=*h+base. That keeps the guarded re-test and the lone b (the 'unsolved' shape). Only left: target copies the handle before the re-test (adds rN,rM).",
   "by": "manual-0e173d798e5e4b1b",
   "created_at": 1798114798.17583,
@@ -15758,7 +15766,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:48799aa113924cbff85aeb437021fcd6e705551e489c8602491ac20f8db77cc7"
  },
  {
-  "function": "sub_0800530C",
+  "function": "actorOnHit",
   "text": "jc-mi: faithful typed rewrite with resolve(&a->partner,&gRelocBase): u16 *h=*slot; do{base=*anchor}while(0); if((u16)(u32)h & 0x10000) h=0 (never true, scaffolding); if(h) h=*h+base. That keeps the guarded re-test and the lone b (the 'unsolved' shape). Only left: target copies the handle before the re-test (adds rN,rM).",
   "by": "manual-0e173d798e5e4b1b",
   "created_at": 1798114798.529935,
@@ -15905,7 +15913,7 @@
   "score_after": 340
  },
  {
-  "function": "sub_0800D804",
+  "function": "actorUpdatePartner",
   "text": "jc-ms: 230 -> 10. Write the handle resolve inline in the if arm with the result variable itself (other = (Actor*)a->partner; do{base=*bank;}while(0); dead bit16 test; if(other){other=(Actor*)(u32)*(u16*)other; dead test; other=(u32)other+base}). The new claim (static inline helper gives beq-to-lone-b) is wrong: its beq lands on the inline return copy. Only row left is the lone-b branch target.",
   "by": "manual-221a52e367924d9a",
   "created_at": 1798115234.91573,
@@ -15914,7 +15922,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:48799aa113924cbff85aeb437021fcd6e705551e489c8602491ac20f8db77cc7"
  },
  {
-  "function": "sub_0800530C",
+  "function": "actorOnHit",
   "text": "jc-ms: 460 -> 20. Both handle resolves written inline in their if arms with the result variable itself (other/p = (Actor*)a->partner; do{base=*bank;}while(0); dead bit16 tests; *h + base), then fence_solver: nested do{}while(0) around a->step = fn gives the registers. Only the two lone-b branch targets remain. The static-inline-helper claim is wrong: its beq lands on the inline return copy.",
   "by": "manual-221a52e367924d9a",
   "created_at": 1798115286.606913,
@@ -15932,7 +15940,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
  },
  {
-  "function": "sub_0800530C",
+  "function": "actorOnHit",
   "text": "jc-mq: cannot get closer than 20: the only two differing rows are the inner beq landing on the lone b, which only inline asm produces (gba-handle-resolve-beq-to-b-is-inline-asm; the judge refuses asm). Saved C fix: call s32 objSetAnimTier(u32) as objSetAnimTier(0), same code; it is in my latest attempt.",
   "by": "manual-3812a3248b3d48f5",
   "created_at": 1798115318.955065,
@@ -15959,7 +15967,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
  },
  {
-  "function": "sub_0800D804",
+  "function": "actorUpdatePartner",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mw (no compiles): saved is 10 (jc-ms), the handle copy gap is solved. The one row left is the beq onto a lone b, documented as inline-asm only (learnings gba-handle-resolve-beq-to-b-is-inline-asm). Do not grind.",
   "by": "manual-16bfb80a76b145b3",
   "created_at": 1798115409.934448,
@@ -16058,7 +16066,7 @@
   "score_after": 10
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "jc-mw: saved 235 is UNFAITHFUL: out += base_ on a Pool* scales the base by 0x40. Faithful (u32 handles, byte add) is 1025: missing one dead movs r7,#0 in the loop preheader (shifts the pool), and ldrh r0/adds r5,r0,r1 where target does both in r5. Writing the resolves out per site (128 forms) and 0x3F store spellings did not get below 1025.",
   "by": "manual-16bfb80a76b145b3",
   "created_at": 1798115590.655554,
@@ -16141,7 +16149,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
  },
  {
-  "function": "sub_0800530C",
+  "function": "actorOnHit",
   "text": "Cannot get closer: the only 2 rows (20) are beq onto a lone b at the two resolve joins, confirmed not reachable without inline asm, which is refused.",
   "by": "manual-9a9feebff9ab4046",
   "created_at": 1798115945.495696,
@@ -16201,7 +16209,7 @@
   "score_after": 340
  },
  {
-  "function": "sub_0801812C",
+  "function": "actorSweepHitsAndItems",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mz: WARNING saved 235 is not faithful: RESOLVE(pool,...) does Pool* += base, scaling base by sizeof(Pool) (the extra lsls #6). Fix: pool = (Pool *)resolve(&D_030050D4, &gRelocBase); scores 240 (isolated judge). Left: actor resolve in r0 not r5, and target hoists two zeros movs r7,#0 / movs r6,#0 (ours one). do-while(0) around the or gives neither hoisted (625).",
   "by": "manual-1571ce821b874a16",
   "created_at": 1798115963.051499,
@@ -16209,7 +16217,7 @@
   "score_after": 235
  },
  {
-  "function": "sub_08017228",
+  "function": "actorTrackHitCb",
   "text": "jc-mr: 80 -> 10 (saved). Second resolve open-coded in the body with a caller-level u32 bank = (u32)&D_03000000 assigned after loading o->f5C and limit = self->f5C, then bank = *(u32*)bank inside if (entry). Only row left: the inner beq must land on the lone b (ours skips it). Untried: goto/else/loop/switch forms of the inner if on this new base.",
   "by": "manual-fa51d0aa67194b1f",
   "created_at": 1798115968.580744,
@@ -16320,7 +16328,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
  },
  {
-  "function": "sub_08003BC4",
+  "function": "menuCursorHandleKeys",
   "text": "op-3: 710 to 20 (faithful). What did it: e no longer prefers r0 when the index product is in k,q variables shared by both halves; first anim byte goes in b (reuses r2); mask m=0xF7 then m &= s2->flags; zero in z shared by both halves; second base read reuses bp (ldr r4,[r4]); dead (o & 0x10000) only in the SECOND resolve; select() fence depths from fence_solver. Left: combine folds the first resolve ldrh into the adds (reload register r3, target ldrh r0,[r0]), which also shifts the reload round-robin (movs r2,#0). A dead test in the first resolve fixes that row but the table constant then loads in r0 and the index registers swap: best 770 with the table in a local from bp= onward (tb) and k2 index form. Tried: about 30 resolve spellings, fences on table/resolve, late-folded zero terms. The twins 08003ADC/08003BC4 take the same select().",
   "by": "manual-032db5fab89d4d2f",
   "created_at": 1798121035.549497,
@@ -16674,11 +16682,156 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c37ec12e5869cb9655b672c2c90a557df68f54cfe03778bd832ac0013f58fa07"
  },
  {
-  "function": "func_0800ABE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lh (read, not compiled): WRONG BOUNDARY, real compiled agbcc C (not data or asm). The function runs 0x0800ABE8..0x0800AE90 (push {r4-r7,lr}; mov r7,r9; mov r6,r8 ... pop {r3,r4}; pop {r4-r7}; pop {r0}; bx r0; pool 0x0800AB5D) but the extent is 4 bytes. Move the end to 0x0800AE90 before writing C.",
-  "by": "manual-1b9ac6b832cf471a",
-  "created_at": 1798110781.2656,
+  "function": "sub_080007A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-19: hand-written, confirmed by a whole-program scan plus compiles (nothing beat 2170 under the project profile, so nothing submitted). (1) It saves r8 with `mov r4, r8; push {r4}` and restores with `pop {r4}; mov r8, r4`. Every matched function here that saves high registers (119 of 119) copies them down from the highest pushed low register (`mov r7, r8`), and 103 of 103 restore r8 through r3; the r4 form is only in open engine code. (2) `subs r6, #1; bne` with no cmp: agbcc always writes the cmp. (3) `cmp r0, #2; bcc`: `n < 2` comes out as `cmp r0, #1; bls`. Faithful C (insertion sort of {key, pointer} records) without interworking: 725 at -O1/-Os, 2040 at -O2, same with agbcc and old_agbcc; earlier best such trial 315. Those three rows cannot be reached. Don't spend more on it.",
+  "by": "manual-a46735548c834a44",
+  "created_at": 1798129867.6578481,
+  "score_before": 1495,
+  "score_after": 1495
+ },
+ {
+  "function": "sub_080004DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-19: hand-written, read in full, not compiled. push {r0-r3}, then r1 = sp BEFORE pushing lr and r4-r7; r0 and r1 are still used after `bl sub_080003D8` and `bl sub_0800049E` (compiled code treats them as lost), which works only because those two push and pop r0-r3 themselves; `movs r3, #2; lsrs r2, r3` shifts by a register holding a constant (0 of 940 matched functions); 0x200, 0x100 and 0x06000000 are pool words where agbcc writes movs+lsls; returns `pop {r0}; add sp, #0x10; mov pc, r0` with no interworking.",
+  "by": "manual-a46735548c834a44",
+  "created_at": 1798129869.5765939,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "sub_080001D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-19: hand-written, read in full, not compiled. First block of one routine running 080001D0-08000366: saves r8-r11 through r4-r7 in ascending order (agbcc goes down from r7), pushes r0 round a bl, reads r3 as a second result of sub_0801C30A, and leaves by `ldr r6; bx r6` to the shared exit inside sub_08000258 (0800035C). 080001F8 pushes a 20-byte record per loop pass (`sub sp, #0x14` in a loop) and undoes it with `muls; add sp, r0`. No C shape makes a stack that grows in a loop like that with registers live across the split.",
+  "by": "manual-a46735548c834a44",
+  "created_at": 1798129870.174984,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080003A6",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-19: hand-written, read in full, not compiled. Tail of the routine at 08000368 (push {r0, lr} ... pop {r0, pc} at 080003B8): `pop {r3}` takes back the second callback pointer pushed at 0800039C, arguments come from the CALLER's frame ([sp, #0xC], [sp, #0x10]), and the call is `mov r2, pc; adds r2, #5; mov lr, r2; bx r3`, where agbcc calls through _call_via_rN. ARM mode does not decode it either. Joining 08000368-080003BA would tidy the extent but not make it C.",
+  "by": "manual-a46735548c834a44",
+  "created_at": 1798129870.698981,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_08000664",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-19: the five instructions (`push {lr}; ldr; ldr; bl sub_0801CF30; pop {pc}`) alone could be C without interworking, but its extent holds the 20-word literal pool of the four routines before it (080005C0, 080005F8, 0800063A) as well as its own word, in order of use with repeats. agbcc writes each function's pool inside that function, so this file was assembled by hand; those neighbours return `mov pc, lr` and close loops with `subs; bne`. The one-line C scores 4510, all of it the foreign pool. Not matchable as C at any extent the judge would accept with its pool word at 080006C0.",
+  "by": "manual-a46735548c834a44",
+  "created_at": 1798129871.231779,
+  "score_before": 4155,
+  "score_after": 4155
+ },
+ {
+  "function": "sub_08020654",
+  "text": "op-20: blocked twice, not by the C. (1) Boundary: real extent is 0x08020654-0x080206A4. (2) The call into RAM code is mov r2,pc; adds r2,#5; mov lr,r2; bx r1; nop. agbcc cannot write it: thumb.md's only indirect call patterns emit bl _call_via_rN, whatever the C. It is inline asm in the sound library, with the argument in a stack word and the function in a register. Saved C (1355) is typed and faithful; a memcpy link name (memCopy at 0x0802145C) and the size product's shift order also remain.",
+  "by": "manual-fab859ca53a44b76",
+  "created_at": 1798130123.964132,
+  "score_before": 1735,
+  "score_after": 1355,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6d7572588270f59d70b5840f6881106be95b35439959f2853ce0ac2f988183a1"
+ },
+ {
+  "function": "sub_080206A4",
+  "text": "op-20: blocked twice, not by the C. (1) Boundary: real extent is 0x080206A4-0x08020700. (2) The call into RAM code is mov r2,pc; adds r2,#5; mov lr,r2; bx r1; nop. agbcc cannot write it: thumb.md's only indirect call patterns emit bl _call_via_rN, whatever the C. It is inline asm in the sound library, with the argument in a stack word and the function in a register. Saved C (1250) is typed and faithful; the size product's shift order and a memcpy link name (memCopy at 0x0802145C) also remain.",
+  "by": "manual-fab859ca53a44b76",
+  "created_at": 1798130132.188654,
+  "score_before": 2090,
+  "score_after": 1250,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:e449506bec444a8a4543d4373e28f4b39eeee338cfaee10c5681d9bd8033d3e5"
+ },
+ {
+  "function": "sub_08020984",
+  "text": "op-20: blocked twice, not by the C. (1) Boundary: real extent is 0x08020984-0x08020A04. (2) The call into RAM code is mov r2,pc; adds r2,#5; mov lr,r2; bx r1; nop. agbcc cannot write it: thumb.md's only indirect call patterns emit bl _call_via_rN, whatever the C. It is inline asm in the sound library, with the argument in a stack word and the function in a register. The bytes from 0x08020A06 on are ARM code for RAM. Saved C (1920) is typed and faithful; the first call, through obj->head->m8, is an ordinary _call_via_r3 and matches. Its else arm and epilogue are in the piece listed as sub_080209E6.",
+  "by": "manual-fab859ca53a44b76",
+  "created_at": 1798130133.089938,
+  "score_before": 1920,
+  "score_after": 1920,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:15789d1c817680d013d4d8559f79e9c0fd10de3e76387121140169f305ef2624"
+ },
+ {
+  "function": "sub_0801EBF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-18: checked the asm claim against the agbcc source (learnings: agbcc-hi-register-nops-and-mid-body-push-need-asm). It holds. The nop pattern prints nothing (final.c skips CLOBBER), a self move such as mov r8, r8 or adds r3, r3, #0 is deleted above -O0 (reload_cse_regs, delete_noop_moves), and at -O0 it would need a read of an unset r8. Not alignment padding. agbcc is the same; agbcc_arm refuses -mthumb. The rest is plain C already (see the op-16 note). No new C submitted; do not spend more attempts unless asm is allowed.",
+  "by": "manual-3df46399735443da",
+  "created_at": 1798130283.231235,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "sub_0801F80C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-18: checked the asm claim against the agbcc source (learnings: agbcc-hi-register-nops-and-mid-body-push-need-asm). It holds. The nop pattern prints nothing (final.c skips CLOBBER), a self move such as mov r8, r8 or adds r3, r3, #0 is deleted above -O0 (reload_cse_regs, delete_noop_moves), and at -O0 it would need a read of an unset r8. Not alignment padding. agbcc is the same; agbcc_arm refuses -mthumb. The rest is plain C already (see the op-16 note). No new C submitted; do not spend more attempts unless asm is allowed.",
+  "by": "manual-3df46399735443da",
+  "created_at": 1798130283.734111,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "sub_0801F228",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-18: checked the asm claim against the agbcc source (learnings: agbcc-hi-register-nops-and-mid-body-push-need-asm). It holds. The nop pattern prints nothing (final.c skips CLOBBER), a self move such as mov r8, r8 or adds r3, r3, #0 is deleted above -O0 (reload_cse_regs, delete_noop_moves), and at -O0 it would need a read of an unset r8. Not alignment padding. agbcc is the same; agbcc_arm refuses -mthumb. The rest is plain C already (see the op-16 note). No new C submitted; do not spend more attempts unless asm is allowed.",
+  "by": "manual-3df46399735443da",
+  "created_at": 1798130284.1512241,
+  "score_before": 1545,
+  "score_after": 1545
+ },
+ {
+  "function": "sub_08018ED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-18: checked the asm claim against the agbcc source (learnings: agbcc-hi-register-nops-and-mid-body-push-need-asm). It holds. No thumb.md pattern prints push or pop: only the prologue and epilogue do, and call saves and stack arguments use str/ldr on sp. The callee does not touch r12. The byte pairs occur once in the ROM. The saved C (710) gives every other instruction. No new C submitted; do not spend more attempts unless asm is allowed.",
+  "by": "manual-3df46399735443da",
+  "created_at": 1798130284.5901911,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sub_0800B370",
+  "text": "op-14: C is finished; it cannot get closer because the extent ends at 0x0800B66A, before the epilogue. Linked at 0x0800B370 it is byte-exact for 0x0800B370-0x0800B672 (last halfword 0x0800B672 is 0000 padding). Do not search the C: move the end to 0x0800B674 (or 0x0800B672) and check it again.",
+  "by": "manual-d8b56e10fbb44498",
+  "created_at": 1798130545.331457,
+  "score_before": 8640,
+  "score_after": 400,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:da782253ebf795af834544b42b74a161c7fc0a5186621d63d2b00c8a92e9c8d2"
+ },
+ {
+  "function": "sub_08007CAC",
+  "text": "op-14: C is finished. Linked at 0x08007CAC it is byte-exact for 0x08007CAC-0x08007CF4 (code to the bx r0 plus five pool words). The current extent ends inside the first bl, so no score below about 2000 is possible. Do not search the C: move the end to 0x08007CF4 and check it again.",
+  "by": "manual-d8b56e10fbb44498",
+  "created_at": 1798130625.125105,
+  "score_before": 2240,
+  "score_after": 2000,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:54cd33bc20f266e3cd301611e75bce32a2e8e98340a8ec74f9bc7749263c9a3e"
+ },
+ {
+  "function": "func_0801A768",
+  "text": "op-14: C is finished. Linked at 0x0801A768 it is byte-exact for 0x0801A768-0x0801A79C. The current extent holds only the first two instructions. Do not search the C: move the end to 0x0801A79C and check it again.",
+  "by": "manual-d8b56e10fbb44498",
+  "created_at": 1798130628.0989661,
+  "score_before": 2200,
+  "score_after": 2200,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:90d5c0ea5fc8a9e077fa933d62f79687b9e2e6def830b8a96c5f16b3b1fb3b4f"
+ },
+ {
+  "function": "sub_0800099C",
+  "text": "op-14: C is finished and saved (two named globals D_03000A24 and D_03000A28). Linked at 0x0800099C it is byte-exact for 0x0800099C-0x080009B0; sub_080009A8 is its literal pool. Move the end there and check again. Do not write the addresses as constants: that gives adds r0, #4 for the second one and does not match.",
+  "by": "manual-d8b56e10fbb44498",
+  "created_at": 1798130745.479917,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f8a054c186221cb13543dddf202a0b0b1cd9410a586cb9b89278390f19a0242f"
+ },
+ {
+  "function": "sub_0800099C",
+  "text": "op-14 correction: the C the app offers is the older constant-address version, which will NOT match after the boundary fix. Use: extern s32 D_03000A24; extern s32 D_03000A28; void sub_0800099C(void) { D_03000A24 = 0; D_03000A28 = 0; }",
+  "by": "manual-d8b56e10fbb44498",
+  "created_at": 1798130809.433742,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f8a054c186221cb13543dddf202a0b0b1cd9410a586cb9b89278390f19a0242f"
+ },
+ {
+  "function": "func_0801A768",
+  "text": "op-14: C is finished and saved. Linked at 0x0801A768 it is byte-exact for 0x0801A768-0x0801A79C. The current extent holds only the first two instructions: move the end to 0x0801A79C and check again.",
+  "by": "manual-d8b56e10fbb44498",
+  "created_at": 1798130833.605807,
+  "score_before": 2200,
+  "score_after": 2200,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:90d5c0ea5fc8a9e077fa933d62f79687b9e2e6def830b8a96c5f16b3b1fb3b4f"
  }
 ]

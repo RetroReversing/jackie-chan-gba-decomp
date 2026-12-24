@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
+M2C_UNK actorOnHit(void *, void *, u8);           /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 
 /**
@@ -27,7 +27,7 @@ M2C_UNK objTryAllocSlot(s32);                          /* extern */
 void actorTryLinkSource(void *actor, void *source) {
     if (M2C_FIELD(source, u8 *, 1) == 3) {
         if ((M2C_FIELD(actor, s32 *, 0x44) == 0) && ((M2C_FIELD(source, u8 *, 0xD8) << 0x1F) == 0)) {
-            sub_0800530C(source, actor, M2C_FIELD(actor, u8 *, 0x2B));
+            actorOnHit(source, actor, M2C_FIELD(actor, u8 *, 0x2B));
             objTryAllocSlot(0x24);
         }
         M2C_FIELD(actor, s32 *, 0x44) = 2;

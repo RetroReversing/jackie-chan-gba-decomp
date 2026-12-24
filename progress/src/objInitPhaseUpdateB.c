@@ -1,5 +1,5 @@
 /* identical to objInitPhaseUpdate (matched), with its names changed by decompdecomp */
-extern void sub_08012034(void);
+extern void actorUpdatePhase(void);
 
 /**
  * Init routine for object kinds 0x56, 0x59 and 0x5C (called from objSetAnimByKind). It does the same
@@ -9,7 +9,7 @@ extern void sub_08012034(void);
 void objInitPhaseUpdateB(u8 *obj) {
     int mask;
     int flags;
-    *(void **)(obj + 0x20) = sub_08012034;
+    *(void **)(obj + 0x20) = actorUpdatePhase;
     mask = -0x11;
     flags = *obj;
     *obj = mask & flags;

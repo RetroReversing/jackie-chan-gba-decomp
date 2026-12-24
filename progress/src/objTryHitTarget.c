@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
+M2C_UNK actorOnHit(void *, void *, u8);           /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 
 /**
  * Contact-hit callback installed at +0x3C by objBeginCooldown. If the target has kind 3 and bit 7 of
  * its byte at 0xD8 is clear, it applies the attacker's damage (byte at +0x2B) to the target through
- * sub_0800530C and then calls objTryAllocSlot(0x11).
+ * actorOnHit and then calls objTryAllocSlot(0x11).
  */
 void objTryHitTarget(void *attacker, void *target) {
     if ((M2C_FIELD(target, u8 *, 1) == 3) && ((M2C_FIELD(target, u8 *, 0xD8) << 0x1F) == 0)) {
-        sub_0800530C(target, attacker, M2C_FIELD(attacker, u8 *, 0x2B));
+        actorOnHit(target, attacker, M2C_FIELD(attacker, u8 *, 0x2B));
         objTryAllocSlot(0x11);
     }
 }

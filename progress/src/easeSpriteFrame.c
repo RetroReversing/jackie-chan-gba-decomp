@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 
 M2C_UNK easeCurrentTowardTarget();                             /* extern */
 M2C_UNK hudEaseCounter();                             /* extern */
-M2C_UNK sub_080026BC();                             /* extern */
+M2C_UNK actorStartHeldAnim();                             /* extern */
 
 /**
  * Runs one frame of the sprite ease: calls hudEaseCounter, then easeCurrentTowardTarget, then
- * sub_080026BC, in that order. Called from actorBeginSpriteSetup. The two sub_ helpers are not yet
+ * actorStartHeldAnim, in that order. Called from actorBeginSpriteSetup. The two sub_ helpers are not yet
  * named, so only the ease step is documented.
  */
 void easeSpriteFrame(void) {
     hudEaseCounter();
     easeCurrentTowardTarget();
-    sub_080026BC();
+    actorStartHeldAnim();
 }

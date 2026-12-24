@@ -34,9 +34,9 @@ s32 spriteOffscreenX(Actor *);
 s32 randNext(void);
 u32 randModulo(s32, s32);
 u32 motionPositionOutOfRange(Actor *);
-s32 sub_08014298(Actor *, void *);
-s32 sub_08014354(Actor *, void *);
-extern u8 sub_08013A0C[];
+s32 actorStartLinkedAnim(Actor *, void *);
+s32 actorRestartLinkedAnim(Actor *, void *);
+extern u8 actorPickIdleVelocity[];
 extern u8 actorTickStepTimer[];
 extern u8 objStartTimedAnim[];
 extern u8 actorStepTowardTarget[];
@@ -87,7 +87,7 @@ void actorTargetUpdate(Actor *self) {
         self->m70 = 0;
         self->f7 = 0;
         self->f0 = 1;
-        self->m24 = sub_08013A0C;
+        self->m24 = actorPickIdleVelocity;
         self->step = actorTickStepTimer;
         self->m50 = 0xA0;
         return;
@@ -112,14 +112,14 @@ void actorTargetUpdate(Actor *self) {
                 actor->m68 = 0;
                 actor->m6C = 0;
                 actor->m70 = 0;
-                if (sub_08014298(self, actorStepTowardTarget))
+                if (actorStartLinkedAnim(self, actorStepTowardTarget))
                     return;
                 actor->m68 = actor->m44;
             } else if ((flags & 8) && !(actor->m58 & 0x202)) {
                 actor->m68 = 0;
                 actor->m6C = 0;
                 actor->m70 = 0;
-                if (sub_08014354(self, actorStepTowardTarget))
+                if (actorRestartLinkedAnim(self, actorStepTowardTarget))
                     return;
                 actor->m68 = actor->m44;
             } else {

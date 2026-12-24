@@ -22,7 +22,7 @@ M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK resetComboArm();                             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-s32 sub_08019090(s32, u16, u16);                    /* extern */
+s32 comboCheckInput(s32, u16, u16);                    /* extern */
 s32 allocZeroedBlock108();                                 /* extern */
 M2C_UNK releaseListNodeAlias2(s32);                          /* extern */
 M2C_UNK listAppendSeq(s32, s32);                     /* extern */
@@ -107,7 +107,7 @@ char *__repair_addr;
         if (idleFrames == 0) {
             result = 9;
         }
-        choice = sub_08019090(menuList, gKeysPressed, gKeysHeld);
+        choice = comboCheckInput(menuList, gKeysPressed, gKeysHeld);
         if (choice == 0x083C51FC) {
             objTryAllocSlot(0x36);
             result = 5;

@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 struct FixedRec_030031A0 { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; s32 m14; s32 m18; u8 pad1C[0x18]; s32 m34; u8 pad38[0x8]; s32 m40; };
-extern s32 D_030031EC;
-extern s32 D_030031F0;
-extern s32 D_030031F4;
+extern s32 gShakeActive;
+extern s32 gShakeOffsetX;
+extern s32 gShakeOffsetY;
 
 /**
  * Resets the scene's fixed record at 0x030031A0 to its start-of-scene values (flag set to 1, offsets
@@ -35,9 +35,9 @@ void resetSceneState(void) {
     (((struct FixedRec_030031A0 *)0x030031A0)->m10) = 0;
     (((struct FixedRec_030031A0 *)0x030031A0)->m14) = 0;
     (((struct FixedRec_030031A0 *)0x030031A0)->m18) = 0;
-    D_030031F0 = D_030031F4 = 0;
+    gShakeOffsetX = gShakeOffsetY = 0;
     (((struct FixedRec_030031A0 *)0x030031A0)->m0) = 0x28;
     (((struct FixedRec_030031A0 *)0x030031A0)->m4) = 0x32;
     (((struct FixedRec_030031A0 *)0x030031A0)->m8) = 0;
-    D_030031EC = 0;
+    gShakeActive = 0;
 }

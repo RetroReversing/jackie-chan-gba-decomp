@@ -1,4 +1,4 @@
-void *sub_0801CE9C(s32);
+void *blockPoolAlloc(s32);
 
 /**
  * Allocates a 16-byte block from the heap and clears it with a fixed-source DMA3 transfer from a zero
@@ -6,7 +6,7 @@ void *sub_0801CE9C(s32);
  * scratch buffer.
  */
 void *allocZeroedBlock16(void) {
-    void *block = sub_0801CE9C(0x10);
+    void *block = blockPoolAlloc(0x10);
     vu16 zero = 0;
     vu32 *dmaRegs = (vu32 *)0x040000D4;
 

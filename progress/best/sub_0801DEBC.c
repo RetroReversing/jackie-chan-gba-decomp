@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0801CE9C();                                 /* extern */
+s32 blockPoolAlloc();                                 /* extern */
 s32 sub_0801DB90(s32);                              /* extern */
 M2C_UNK sub_0801DB9E();                             /* extern */
 M2C_UNK sub_0801DBAC(s32);                          /* extern */
@@ -65,7 +65,7 @@ block_5:
                 *var_r2 = var_r5;
                 sp0 += 1;
                 sub_0801DB9E();
-                temp_r5 = sub_0801CE9C();
+                temp_r5 = blockPoolAlloc();
                 do { sub_0801DBAC(var_r5); } while (0);
                 M2C_FIELD(unset_r2, s32 *, 4) = temp_r5;
             }

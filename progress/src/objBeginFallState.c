@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_080109D4;
+extern M2C_UNK objResetStateCommon;
 extern M2C_UNK objBeginFallTimer;
 
 typedef struct {
@@ -37,7 +37,7 @@ typedef struct {
 
 /**
  * Switches an object into the falling state. It sets the sub-record's state to 9, clears its counters
- * and flag bit 0x08, then installs objBeginFallTimer and sub_080109D4 as the object's update
+ * and flag bit 0x08, then installs objBeginFallTimer and objResetStateCommon as the object's update
  * callbacks. Called from objBeginRunState.
  */
 void objBeginFallState(void *obj) {
@@ -50,6 +50,6 @@ void objBeginFallState(void *obj) {
     (((Rec_sub_08011C78_temp_r2 *) sub)->m9) = 0;
     (((Rec_sub_08011C78_temp_r2 *) sub)->mB) = 0;
     (((Rec_sub_08011C78_temp_r2 *) sub)->mC) = (u8) (0xF7 & (((Rec_sub_08011C78_temp_r2 *) sub)->mC));
-    (((Rec_sub_08011C78_arg0 *) obj)->m24) = &sub_080109D4;
+    (((Rec_sub_08011C78_arg0 *) obj)->m24) = &objResetStateCommon;
     (((Rec_sub_08011C78_arg0 *) obj)->m20) = &objBeginFallTimer;
 }

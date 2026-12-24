@@ -53,7 +53,7 @@ typedef struct {
 
 extern u32 sub_080098B0(void *, s32, s32);
 extern void sub_08009A3C(void);
-extern void sub_08013A0C(void);
+extern void actorPickIdleVelocity(void);
 extern void sub_08014AE0(void);
 
 #define BIT3(p) ((u32)((p)->flags28 << 28) >> 31)
@@ -149,7 +149,7 @@ void pursuitUpdateState(Obj146FC *obj)
         obj->x70 = 0;
         ((struct { u8 b0 : 1; u8 b1 : 6; u8 b7 : 1; } *)&obj->flags28)->b7 = 0;
         ((struct { u8 b0 : 1; u8 b1 : 6; u8 b7 : 1; } *)&obj->flags28)->b0 = 1;
-        obj->cb24 = sub_08013A0C;
+        obj->cb24 = actorPickIdleVelocity;
         obj->state = sub_08009A3C;
         obj->x50 = 0xA0;
     }

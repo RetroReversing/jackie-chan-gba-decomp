@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
+M2C_UNK actorOnHit(void *, void *, u8);           /* extern */
 extern M2C_UNK objSetDoneStateCopy;
 
 extern u8 D_083C52CC[];
 
 /**
  * Finishes an object and tells its owner. If the owner is a type-3 object whose flag bit 0 at +0xD8 is
- * clear, it calls sub_0800530C with a byte from table D_083C52CC, indexed by the RAM byte at
+ * clear, it calls actorOnHit with a byte from table D_083C52CC, indexed by the RAM byte at
  * 0x03003C88. The object then moves to objSetDoneState.
  */
 void objNotifyOwnerDone(void *arg0, void *arg1) {
@@ -31,7 +31,7 @@ void objNotifyOwnerDone(void *arg0, void *arg1) {
     void *actor = arg0;
 
     if ((M2C_FIELD(owner, u8 *, 1) == 3) && ((M2C_FIELD(owner, u8 *, 0xD8) << 0x1F) == 0)) {
-        sub_0800530C(owner, actor, D_083C52CC[*(u8 *)0x03003C88]);
+        actorOnHit(owner, actor, D_083C52CC[*(u8 *)0x03003C88]);
     }
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &objSetDoneStateCopy;
 }

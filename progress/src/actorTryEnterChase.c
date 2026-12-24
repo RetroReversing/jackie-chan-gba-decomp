@@ -16,24 +16,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800530C(void *, void *, u8);           /* extern */
+M2C_UNK actorOnHit(void *, void *, u8);           /* extern */
 extern M2C_UNK sub_08019668;
-extern M2C_UNK sub_080196EC;
+extern M2C_UNK actorChaseTargetTick;
 extern M2C_UNK objSetupTowardActor;
 extern M2C_UNK actorJumpCooldownCb;
 
 /**
  * Moves an actor into its toward-actor state when another object of type 3 reports a hit. It does
  * nothing if the actor is already in one of the chase or jump states. The hit check runs through
- * sub_0800530C first.
+ * actorOnHit first.
  */
 void actorTryEnterChase(void *actor, void *other) {
     M2C_UNK *state;
 
     if ((M2C_FIELD(other, u8 *, 1) == 3) && ((M2C_FIELD(other, u8 *, 0xD8) << 0x1F) == 0)) {
         state = M2C_FIELD(actor, M2C_UNK **, 0x20);
-        if ((state != &objSetupTowardActor) && (state != &sub_080196EC) && (state != &actorJumpCooldownCb) && (state != &sub_08019668)) {
-            sub_0800530C(other, actor, M2C_FIELD(actor, u8 *, 0x2B));
+        if ((state != &objSetupTowardActor) && (state != &actorChaseTargetTick) && (state != &actorJumpCooldownCb) && (state != &sub_08019668)) {
+            actorOnHit(other, actor, M2C_FIELD(actor, u8 *, 0x2B));
             if (M2C_FIELD(other, u8 *, 0x2C) != 0) {
                 M2C_FIELD(actor, M2C_UNK **, 0x20) = &objSetupTowardActor;
             }

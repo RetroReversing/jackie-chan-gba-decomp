@@ -2,7 +2,7 @@ typedef struct { u16 m0; u16 w; u16 h; u16 mapOfs; s32 x8; u16 gfxOfs; } Res;
 typedef struct { u16 m0; u16 w; u16 h; u16 palOfs; s32 mapOfs; u16 gfxOfs; } Hdr;
 typedef struct { const void *src; void *dst; u32 cnt; } Dma;
 Hdr *romEntryLookup(u16);
-u16 *sub_0801CE9C(s32);
+u16 *blockPoolAlloc(s32);
 void sub_0801CF30(u16 *);
 u8 sub_0801DB90(void *);
 void sub_0801DBAC(void *, void *);
@@ -51,7 +51,7 @@ do {
         u16 i;
         if (sub_0801DB90(map)) {
             if (hdr->w != 0x20) {
-                u16 *buf = sub_0801CE9C(n * 2);
+                u16 *buf = blockPoolAlloc(n * 2);
                 u16 *src;
                 u16 *dst;
                 u16 x, y;
@@ -78,7 +78,7 @@ do {
     }
     if (pal) {
         if (sub_0801DB90(pal)) {
-            u8 *buf = (u8 *)sub_0801CE9C(0x200);
+            u8 *buf = (u8 *)blockPoolAlloc(0x200);
             sub_0801DBAC(pal, buf);
             DmaCopy32(buf + (palBank << 5), palDst, palCount << 5);
             sub_0801CF30((u16 *)buf);

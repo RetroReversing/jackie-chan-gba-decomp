@@ -11,9 +11,9 @@ typedef struct {
     s32 x;
     s32 y;
     s32 z;
-    s32 dx;
-    s32 dy;
-    s32 dz;
+    s32 stepX;
+    s32 stepY;
+    s32 stepZ;
     u8 pad74[0x68];
     u8 moving:1;
     u8 fDC:7;
@@ -24,6 +24,12 @@ typedef struct {
     s32 tz;
 } Obj;
 
+/**
+ * Starts a move from the object's current position to the target (x, y, z), in 8.8 fixed point. Negative
+ * targets are clamped to zero. The target is also stored in tile units (value >> 8). The per-axis step
+ * is the distance divided by the frame count, and the sign flags record the direction. Sets the moving
+ * flag. Called by objStartMoveBy.
+ */
 void objStartMoveTo(Obj *obj, s32 x, s32 y, s32 z, u16 frames) {
     s32 ox = obj->x;
     s32 oy = obj->y;
@@ -62,9 +68,9 @@ void objStartMoveTo(Obj *obj, s32 x, s32 y, s32 z, u16 frames) {
         distZ = z - oz;
         obj->zNeg = 1;
     }
-    obj->dx = uDivide(distX, frames);
-    obj->dy = uDivide(distY, frames);
-    obj->dz = uDivide(distZ, frames);
+    obj->stepX = uDivide(distX, frames);
+    obj->stepY = uDivide(distY, frames);
+    obj->stepZ = uDivide(distZ, frames);
     obj->frames = frames;
     obj->moving = 1;
 }
