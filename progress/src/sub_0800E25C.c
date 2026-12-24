@@ -36,17 +36,18 @@ void sub_0800E25C(u32 value, u8 tile, u8 palette)
     unit = 100000;
     for (i = 0; i < 6; i++) {
         slot = D_03000C38;
-        bank = &gRelocBase;
         count = &D_03000C30;
         if (i == 5)
             show = -1;
-        obj = (DigitObj *)slot[i]; base = *bank; if (obj != 0) { obj = (DigitObj *)(u32)*(u16 *)obj; if ((u32)obj & 0x10000) obj = 0; obj = (DigitObj *)((u8 *)obj + base); }
+        obj = (DigitObj *)slot[i]; base = (u32)&gRelocBase; base = *(u32 *)base; if (obj != 0) { obj = (DigitObj *)(u32)*(u16 *)obj; if ((u32)obj & 0x10000) obj = 0; obj = (DigitObj *)((u8 *)obj + base); }
         obj->sprite->tile = tile;
         *count = 0;
         while (value >= unit) {
             value -= unit;
-            D_03000C30++;
+            base = (u32)&D_03000C30;
+            (*(u8 *)base)++;
         }
+        if ((u16)base & 0x10000) base = 0;
         if (*count != 0 || show != 0) {
             obj->sprite->flags &= ~0x10;
             { u8 d = *count; obj->sprite->frame = d; }

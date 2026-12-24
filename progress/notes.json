@@ -8653,15 +8653,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
  },
  {
-  "function": "sub_0800E25C",
-  "text": "Saved best 10: only the bank value register differs (r0 for r3 in ldr/ldr/adds). What got there from the m2c draft (2325): in-place handle resolve with dead bit16 test, obj carrying the handle; loop-top locals slot=D_03000C38; bank=&gRelocBase; count=&D_03000C30 in that order (hoisted unallocated, so reload matches r1/r3); D_03000C30++ in the while; u8 d=*count before frame store. Tried base reuse, helpers (obj copy, 390+), flags -fno-*, prove_chain all (713 children): none give r3.",
-  "by": "manual-b5b1eec679db4a32",
-  "created_at": 1798059213.769286,
-  "score_before": 270,
-  "score_after": 10,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d2bffa33b656f21afead3c6833fe4c4782cde65082e65ca597f85dd2a74dc276"
- },
- {
   "function": "sub_0801A320",
   "text": "saved best 425: DmaFill32 as macro with count s->m0*2; ORs written { u16 h=s->m8; s16 w=h; w|=all; } with s32 all=0xFFFF after the DMA, m8 volatile. Only the first |= still folds (target keeps ldrh; orrs r0,r7 with r7=HI copy of pool 0xFFFF; combine folds it). A volatile-stack mask gives the exact shape plus one str, so the mask must be unknown to combine at the first OR. 2000+ variants of mask/temp types, copies, loop fences did not keep it.",
   "by": "manual-77eb897e358a4208",
@@ -8697,14 +8688,6 @@
   "score_after": 1700
  },
  {
-  "function": "sub_0800E25C",
-  "text": "10 (jc-fz): only the gRelocBase value register differs (target ldr r3,[r3]; adds r2,r2,r3; ours r0). Thousands of local variants of the resolve (temps, orders, wraps in do-while(0), helpers, flags-byte reuse of base) never put base in r3 while keeping the rest. old_agbcc dumps: base is a global pseudo with no r0/r1 conflict.",
-  "by": "manual-d113fee972654377",
-  "created_at": 1798061792.705271,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "sub_080015C4",
   "text": "Saved best at 25 (old_agbcc -O2): 5 register rows, all in the offset-resolve helper sites. Target: site0 base in r2 with ldrh r0 in place, site1 base in r4 (reuses the &gRelocBase register); ours r1/ldrh r2 and r2. prove_chain all families (max-judged 0, 1906 children): nothing below 25. Tried: helper with args (125), ternary return (110), ~500 per-site helper shape combinations (best 25), call nested/macro forms (25), volatile u16 load in the helper (fixes ldrh r0 but not the base registers, 40; not submitted), anchor spellings, -O1/-O3/-fno-gcse/-g/agbcc (no gain).",
   "by": "manual-f7d23b24496e41c6",
@@ -8719,14 +8702,6 @@
   "created_at": 1798062147.325304,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "sub_0800E25C",
-  "text": "Saved best 10 (old_agbcc -O2): only the base load register differs (target ldr r3,[r3] reusing the 0x03000000 anchor; ours r0). prove_chain all families (713 children): none below 10. ~300 variants tried (inline resolve helpers, macros, load order, base types, reusing base for flags/frame: that moves it r0->r1 only). Not solved.",
-  "by": "manual-f7d23b24496e41c6",
-  "created_at": 1798062617.053577,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "sub_080015C4",
@@ -9521,14 +9496,6 @@
   "score_after": 2035
  },
  {
-  "function": "sub_0800E25C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Read the notes; did not retry.",
-  "by": "manual-76a8351e6d6e4bda",
-  "created_at": 1798083152.125182,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "sub_0801D08E",
   "text": "[Released without compiling it once; notes not checked by a compile.] non-word-aligned register-setting stub that calls into the next function: looks hand-written",
   "by": "manual-76a8351e6d6e4bda",
@@ -9765,14 +9732,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0800E25C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 10",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798084100.355722,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "sub_0801A124",
   "text": "jc-hs: best 115, register-only (reload scratch registers). Details in my earlier note.",
   "by": "manual-aabd2109cef74353",
@@ -9813,14 +9772,6 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 10",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798084210.860816,
-  "score_before": 10,
-  "score_after": 10
- },
- {
-  "function": "sub_0800E25C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: dead-bit16-test body grid (23 bodies x 9 pre-load forms incl. bank=(u32*)*bank) on the 10: all 10 or worse",
-  "by": "manual-303df24fe82b4992",
-  "created_at": 1798084397.13199,
   "score_before": 10,
   "score_after": 10
  },
@@ -12439,5 +12390,89 @@
   "created_at": 1798115968.773092,
   "score_before": 15,
   "score_after": 15
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "Saved best 10: only the bank value register differs (r0 for r3 in ldr/ldr/adds). What got there from the m2c draft (2325): in-place handle resolve with dead bit16 test, obj carrying the handle; loop-top locals slot=D_03000C38; bank=&gRelocBase; count=&D_03000C30 in that order (hoisted unallocated, so reload matches r1/r3); D_03000C30++ in the while; u8 d=*count before frame store. Tried base reuse, helpers (obj copy, 390+), flags -fno-*, prove_chain all (713 children): none give r3.",
+  "by": "manual-b5b1eec679db4a32",
+  "created_at": 1798059213.769286,
+  "score_before": 270,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d2bffa33b656f21afead3c6833fe4c4782cde65082e65ca597f85dd2a74dc276"
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "10 (jc-fz): only the gRelocBase value register differs (target ldr r3,[r3]; adds r2,r2,r3; ours r0). Thousands of local variants of the resolve (temps, orders, wraps in do-while(0), helpers, flags-byte reuse of base) never put base in r3 while keeping the rest. old_agbcc dumps: base is a global pseudo with no r0/r1 conflict.",
+  "by": "manual-d113fee972654377",
+  "created_at": 1798061792.705271,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "Saved best 10 (old_agbcc -O2): only the base load register differs (target ldr r3,[r3] reusing the 0x03000000 anchor; ours r0). prove_chain all families (713 children): none below 10. ~300 variants tried (inline resolve helpers, macros, load order, base types, reusing base for flags/frame: that moves it r0->r1 only). Not solved.",
+  "by": "manual-f7d23b24496e41c6",
+  "created_at": 1798062617.053577,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Read the notes; did not retry.",
+  "by": "manual-76a8351e6d6e4bda",
+  "created_at": 1798083152.125182,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 10",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798084100.355722,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: dead-bit16-test body grid (23 bodies x 9 pre-load forms incl. bank=(u32*)*bank) on the 10: all 10 or worse",
+  "by": "manual-303df24fe82b4992",
+  "created_at": 1798084397.13199,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "jc-ja: 10 = register rows only (base value in r3 in target, r0 ours, in the offset-resolve before obj). ~300 decl-order/resolve-helper/constant-address variants and prove_chain (also from a 50 variant) stay at 10.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798093464.440362,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d2bffa33b656f21afead3c6833fe4c4782cde65082e65ca597f85dd2a74dc276"
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "jc-jn: base r3 needs base live past the adds (dumps). Diagnostic `if (base) *count = 0; else *count = 0;` gives r3 but adds code; dead-arm/store-bit sweeps (~1000) found no exact form. See learnings gba-reloc-base-register-allocation.",
+  "by": "manual-31f54e1343c24fa2",
+  "created_at": 1798097039.8458,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d2bffa33b656f21afead3c6833fe4c4782cde65082e65ca597f85dd2a74dc276"
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "jc-kd: 15 -> 10 by reading the base as *(volatile u32 *)bank. Left: ldr r3 vs r0 for base. Coordinator: needs an asm resolve per study.",
+  "by": "manual-543da66591884933",
+  "created_at": 1798103383.952769,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d2bffa33b656f21afead3c6833fe4c4782cde65082e65ca597f85dd2a74dc276"
+ },
+ {
+  "function": "sub_0800E25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (10): only the gRelocBase value loads into r0 where the target uses r3 (the same reg as its address). Tried about 30 forms (result local holding slot address, base holding address then value = 50 with both in r0, do-while(0) fences, inline resolver 415): no gain.",
+  "by": "manual-24ca6c898a29432d",
+  "created_at": 1798114254.096395,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
