@@ -756,15 +756,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4b2457f00a0862cab3b33b6fe6c7954807e7f3d119666c0b62ebdf1eb06ef9c"
  },
  {
-  "function": "sub_0800A800",
-  "text": "Profile probe: this saved C scores 18265 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 21665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338745.0526888,
-  "score_before": 21665,
-  "score_after": 18265,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8673e6f6c047164738fadc94660372f078ea19da73ecb66a42e0e28e4f077b6b"
- },
- {
   "function": "sub_080123EC",
   "text": "Profile probe: this saved C scores 45645 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 52960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14205,5 +14196,58 @@
   "created_at": 1798115962.84331,
   "score_before": 340,
   "score_after": 340
+ },
+ {
+  "function": "sub_0800A800",
+  "text": "Profile probe: this saved C scores 18265 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 21665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338745.0526888,
+  "score_before": 21665,
+  "score_after": 18265,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8673e6f6c047164738fadc94660372f078ea19da73ecb66a42e0e28e4f077b6b"
+ },
+ {
+  "function": "sub_0800A800",
+  "text": "jc-kc: typed rewrite from the assembly, saved best 830 (was 9465; 424 insns, 29 differing rows, mostly register/order). Out of session time, so no closer in this run. Structure: resolve_entry idiom (from actorStartPairedAnim), Obj bit-fields at 0x28 (dirX bit3, dirY bit5) and 0xD8, speed blocks tested as sign shifts, speedDown inline with u16 locals, one-shot fences (fence_solver). Left: block 1 loads the constant 1 before data->flags in the target; the dirY=1 store loads the value before the mask; pool-load order in the last speed block; register of the handles. Grids over types, inline forms and fences and prove_chain --families all found nothing more. The unused inline accel() can be deleted. Repair request 1798104892-69ac.",
+  "by": "manual-cc4b96ab644746d4",
+  "created_at": 1798104929.0581691,
+  "score_before": 830,
+  "score_after": 830,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8673e6f6c047164738fadc94660372f078ea19da73ecb66a42e0e28e4f077b6b"
+ },
+ {
+  "function": "sub_0800A800",
+  "text": "jc-kc (supersedes the 830 note): saved best 330 (was 9465), released only because the session time limit is up. Remaining: the dirY=1 bit-field store in the last speed block (target loads 0x20 before the ~0x20 mask) and register choice. Keys: dirX toggle as `dir ^ one` with a `u8 one = 1` local in that arm; D_08022668 read into locals before use; sign-shift bit tests; resolve_entry idiom; fences. Do NOT take prove_chain arm_call_veneer_indirect (320): it replaces sub_08020D3C(self) with a call through self->cb. Repair requests 1798104892-69ac and 1798106132-5686.",
+  "by": "manual-eb85158962cc4886",
+  "created_at": 1798106137.85382,
+  "score_before": 830,
+  "score_after": 330,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8673e6f6c047164738fadc94660372f078ea19da73ecb66a42e0e28e4f077b6b"
+ },
+ {
+  "function": "sub_0800A800",
+  "text": "jc-kj: saved best 40 (from 330), 424=424, faithful. Keys: 1-bit field stores as value-first masked byte ops (s32 v/m), down block reads D_08022664 then D_08022668 directly, partner resolve gets the second dead bit16 test, and self->cb(self) IS faithful (sub_08020D3C is _call_via_r1, r1 holds self->cb) - the earlier warning against it was mistaken. Left: speedDown step copy r7/r1 (reading D_64 first in the up block costs an extra address load, 240) and a partner guard beq to the pool-skip b. Grids over speedDown signature/locals/s-vs-step uses/read order and fence_solver found nothing below 40. Repair request 1798108939-d48f.",
+  "by": "manual-4c9fe474e76845f2",
+  "created_at": 1798108952.844838,
+  "score_before": 330,
+  "score_after": 40,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8673e6f6c047164738fadc94660372f078ea19da73ecb66a42e0e28e4f077b6b"
+ },
+ {
+  "function": "sub_0800A800",
+  "text": "jc-lb: saved best 10 (424=424, faithful). Only row left: inner partner-resolve beq goes to the join instead of the pool-skip b (docs/learnings/finding/gba-handle-resolve-beq-to-b-unsolved.md). Fixed: 0x40 block written out (s32 a,b read from D_08022664/68; u16 s=a, m=b each in do-while(0); flip path uses a and b), dirY=1 as {s32 v=0x20; do{s32 k=-0x21; k&=byte; k|=v; byte=k;}while(0);}. Tried for the beq: do/while placements, loop forms of the inner if, extra dead bit16 tests. jump1 already threads it (only a BLOCK_END note between label and jump).",
+  "by": "manual-55509d102b524c63",
+  "created_at": 1798110493.824389,
+  "score_before": 40,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8673e6f6c047164738fadc94660372f078ea19da73ecb66a42e0e28e4f077b6b"
+ },
+ {
+  "function": "sub_0800A800",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115430.623296,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
