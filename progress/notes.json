@@ -3814,15 +3814,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2c467ee42040255cda5a706a18e08c02a8e5eb836b4addf855945d6911ca6468"
  },
  {
-  "function": "objActorOutOfRange",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1285 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383617.928363,
-  "score_before": 2650,
-  "score_after": 1285,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:80584b925ad5079ea724d26079ae89b3252717f13c2b42c855e93505e7d19ff0"
- },
- {
   "function": "spawnNumberDigits",
   "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, local_weight_ladder), score 1380 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -7694,15 +7685,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:296087b9b63a3d1a88c83b586231f5438bf37ae2da1db3f03e706b503bbb4a3e"
  },
  {
-  "function": "objActorOutOfRange",
-  "text": "jc-du: saved best 55 (was 1120). Only rows left: the resolved handle is r5 and arg2/hi2 r7 where target has handle r7, arg2 r5. Shape: u32 bp=&D_03000000, slot=&D_03003E1C, p=*slot, base=*bp, staged p resolve, x/y clamps written as (arg0->x & 0xFFFFFF00) +/- (argN << 8), ((Obj *)p)->y / ->x reads. do-while depth and -f flags did not move it.",
-  "by": "manual-a684fe0754784dad",
-  "created_at": 1798034790.160633,
-  "score_before": 1285,
-  "score_after": 55,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:80584b925ad5079ea724d26079ae89b3252717f13c2b42c855e93505e7d19ff0"
- },
- {
   "function": "swapActorBank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Matches, but it works on two banks through a global G struct (D_03005474) and calls sub_08020984, which does not compile yet (unresolved branch target _080209EC). I can't yet say what the banks hold, so I have no defensible descriptive name. Next step: fix sub_08020984 first, then name this one.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: depends on sub_08020984, which does not compile (unresolved branch target). Claim keeps returning this function. Needs sub_08020984 to be fixed or named before it can be named.",
   "by": "claude-haiku-14",
@@ -7785,22 +7767,6 @@
   "score_before": 935,
   "score_after": 775,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0a19c8515736475b1071667a822084b042317dbe4aee014c1aadb220a6c31d77"
- },
- {
-  "function": "objActorOutOfRange",
-  "text": "jc-ea: still 55. Priority analysis (old_agbcc -dl -dg): p .324 > const(0xFFFFFF00) .30, so p takes r5; target needs order lo(r4), hi2(r5), const(r6), p(r7), i.e. hi2 above const and p below it. Tried: do-while depth on every line, 4 handle-resolve forms, inline resolver (1260), arg2 reused as hi2 (595+), mask/shift temps, statement order hill-climb (~9000 variants): none below 55. agbcc gives 75 (p in r4), no gain.",
-  "by": "manual-e67353445f054746",
-  "created_at": 1798038514.936088,
-  "score_before": 55,
-  "score_after": 55
- },
- {
-  "function": "objActorOutOfRange",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: stalled on register swap for 30 minutes; see note.",
-  "by": "manual-e67353445f054746",
-  "created_at": 1798038558.902509,
-  "score_before": 55,
-  "score_after": 55
  },
  {
   "function": "actorStartFollowState",
@@ -8526,14 +8492,6 @@
   "created_at": 1798084835.633647,
   "score_before": 2110,
   "score_after": 2110
- },
- {
-  "function": "objActorOutOfRange",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 55",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798085054.568283,
-  "score_before": 55,
-  "score_after": 55
  },
  {
   "function": "sub_080015C4",
@@ -14249,5 +14207,113 @@
   "created_at": 1798115430.623296,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1285 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383617.928363,
+  "score_before": 2650,
+  "score_after": 1285,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:80584b925ad5079ea724d26079ae89b3252717f13c2b42c855e93505e7d19ff0"
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "jc-du: saved best 55 (was 1120). Only rows left: the resolved handle is r5 and arg2/hi2 r7 where target has handle r7, arg2 r5. Shape: u32 bp=&D_03000000, slot=&D_03003E1C, p=*slot, base=*bp, staged p resolve, x/y clamps written as (arg0->x & 0xFFFFFF00) +/- (argN << 8), ((Obj *)p)->y / ->x reads. do-while depth and -f flags did not move it.",
+  "by": "manual-a684fe0754784dad",
+  "created_at": 1798034790.160633,
+  "score_before": 1285,
+  "score_after": 55,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:80584b925ad5079ea724d26079ae89b3252717f13c2b42c855e93505e7d19ff0"
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "jc-ea: still 55. Priority analysis (old_agbcc -dl -dg): p .324 > const(0xFFFFFF00) .30, so p takes r5; target needs order lo(r4), hi2(r5), const(r6), p(r7), i.e. hi2 above const and p below it. Tried: do-while depth on every line, 4 handle-resolve forms, inline resolver (1260), arg2 reused as hi2 (595+), mask/shift temps, statement order hill-climb (~9000 variants): none below 55. agbcc gives 75 (p in r4), no gain.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798038514.936088,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: stalled on register swap for 30 minutes; see note.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798038558.902509,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 55",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798085054.568283,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 55 = same register swap as the other handle-resolve near misses (target resolved pointer in r7, ours r5); not worked further.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798095629.718591,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ju: 55 = allocation only (p wants r7, arg2/hi2 r5). fence_solver no plan, prove_chain all (998 children) none, ~120 resolve variants none.",
+  "by": "manual-bd7011ed5b5244be",
+  "created_at": 1798101033.436477,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kf: 11 register rows (arg2 wants r5, p wants r7); 1785 random fence variants + hand inline-resolve shapes: no gain",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798102148.60948,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lo: tried inline helpers for the flag test, the >=5 clamp and the resolve from a fresh typed form (24 generated, ~13 judged: best 285, helper forms 630-2240); nothing under the saved 55.",
+  "by": "manual-baad09e35c1f4a47",
+  "created_at": 1798112039.619478,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (55): arg2 copy r7 vs r5, p r5 vs r7, base r2 vs r0 at the curActorPtr resolve. Tried slot-address-first p (565), base-address-then-value (55, no change), do-while(0) fences (55-270), no argument copy (75): no gain.",
+  "by": "manual-24ca6c898a29432d",
+  "created_at": 1798114726.066758,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mx: tried the long long pass-through (sub_0800E5B4 finding) on the handle, base, result, arg2 and arg0 (12 forms): all worse (835-2300); volatile slot read stays 55. No gain.",
+  "by": "manual-61a6c7aea0224125",
+  "created_at": 1798115726.935684,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "op-1: 55 stays. sub_080098B0's winning resolver (address parameter reused for the handle, zero-seeded result) gives 290: the target has one value and no copies after the join. Slot r2 and base r0 together only came when the handle also took r2 (610). arg2 merged with hi2 plus fences: 85 to 115.",
+  "by": "manual-9e0ffa689deb4df8",
+  "created_at": 1798119990.771498,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:80584b925ad5079ea724d26079ae89b3252717f13c2b42c855e93505e7d19ff0"
+ },
+ {
+  "function": "objActorOutOfRange",
+  "text": "Still 55. `p = *(u16 *)p; if ((s32)p < 0) p = 0; p += base;` gives the in-place halfword load but 75 overall: p then gets r4, the target has p r7, arg2's copy r5, base r0. 1152 forms of the arm, its fences and a later test on base/arg2/p tried; none below 55.",
+  "by": "manual-69de3fd550234a40",
+  "created_at": 1798125946.542572,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:80584b925ad5079ea724d26079ae89b3252717f13c2b42c855e93505e7d19ff0"
  }
 ]
