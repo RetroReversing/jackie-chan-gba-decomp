@@ -4324,15 +4324,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:59e4d240961404cbc864f8e0e6ad40ebeb2ff287c805c682cd3ffa6b9dc48edc"
  },
  {
-  "function": "sub_08002B78",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 15760 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383657.8059251,
-  "score_before": 20010,
-  "score_after": 15760,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1a9136222af4b0ea3c16f1a13a1b6e49b5ddc4b14022f1a8fd68909d1f481271"
- },
- {
   "function": "sub_0800FDFC",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 16695 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8535,15 +8526,6 @@
   "score_after": 4015
  },
  {
-  "function": "sub_08002B78",
-  "text": "Saved 110 (was 9800), registers only. Fresh C: 14 calls (A68 as u16*[6] indexed, unrolled) of inline hide(Obj *h,u32 *bank) -> resolve out-param: h=(Obj*)(u32)*(volatile u16*)h; h=(Obj*)((u32)h+base); then o->m18->mC|=0x10; D_03000A9C=0. Left: target loads base into r4 (ours r1) for calls 2-6,12,13 and r2 for 14; ~1500 helper variants unchanged.",
-  "by": "manual-bc1095cd268c4784",
-  "created_at": 1798076488.530919,
-  "score_before": 430,
-  "score_after": 110,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:1a9136222af4b0ea3c16f1a13a1b6e49b5ddc4b14022f1a8fd68909d1f481271"
- },
- {
   "function": "sub_0800F630",
   "text": "jc-ha: rewritten from target, 6760->485 (230/230 insns). switch 0x6A/default sets f5=0; second pointer b=a for f2B/f2C/b1/child test; randRange(u16,u16) inline with d=hi-lo local; spawn result resolve. Only resolve allocation left (o copied to r1, target keeps r0; base should be r1) and first spawn arg asr vs lsl/lsr. Const base and many inline spellings tried.",
   "by": "manual-9906984121f24d07",
@@ -8602,14 +8584,6 @@
   "score_after": 1055
  },
  {
-  "function": "sub_08002B78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] resolve(u16 **slot,u32 *anchor) sibling forms give 1410-2355, not better than saved 110",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798078859.68062,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "sub_08001B50",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: prove_chain all (1406 children) no gain at 10. Volatile halfword load (*(vu16*)entry) keeps the load separate (15: base then in r2, load r0); u32 p/dead-bit16 forms lose OR sites. Only reload scratch r2 vs r1 left (greg: reload insn for the subreg mem add). Consider it reload round-robin state, not the C of the resolve.",
   "by": "manual-041360c42abf469f",
@@ -8660,14 +8634,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
  },
  {
-  "function": "sub_08002B78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: prove_chain gives nothing; shared Obj* local + volatile halfword forms reach 120-130, not below saved 110. Base should be in r4 (calls 2-6,12,13): r1 must be occupied there.",
-  "by": "manual-041360c42abf469f",
-  "created_at": 1798079926.4272,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "sub_0801F228",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: not matchable without asm: target has .inst 0x1C1B (mov r3,r3) + 3 nops DMA wait after the first DMA control write, and a trailing blob with other code. Likely SDK sound code.",
   "by": "manual-041360c42abf469f",
@@ -8682,14 +8648,6 @@
   "created_at": 1798079950.003698,
   "score_before": 3120,
   "score_after": 3120
- },
- {
-  "function": "sub_08002B78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: 80 helper forms (bit16 test, volatile ldrh, fenced base, return/out, 5 OR spellings) floor at 110. Target base in r4 for calls 2-5,12,13 means r1 and r3 are busy at the base load.",
-  "by": "manual-437fbb8b480f447e",
-  "created_at": 1798080448.865315,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "sub_080015C4",
@@ -8732,14 +8690,6 @@
   "score_before": 2205,
   "score_after": 20,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
- },
- {
-  "function": "sub_08002B78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted beyond judging; 3 agents floor at 110.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798081586.581045,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "sub_0800C820",
@@ -9045,14 +8995,6 @@
   "score_after": 2110
  },
  {
-  "function": "sub_08002B78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: 234 resolve test bodies/out forms + 224 shared-base-variable groupings: floor 110. explain_regs can't run old_agbcc; old_agbcc -dg -dl shows base pseudo allocated r1; grouping of base variables across sites changes nothing",
-  "by": "manual-303df24fe82b4992",
-  "created_at": 1798084861.615512,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "objActorOutOfRange",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 55",
   "by": "manual-2536097668d74ba7",
@@ -9099,14 +9041,6 @@
   "created_at": 1798085246.650269,
   "score_before": 105,
   "score_after": 105
- },
- {
-  "function": "sub_08002B78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 110",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798085301.154632,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "sub_0801D60C",
@@ -9335,14 +9269,6 @@
   "created_at": 1798087426.532929,
   "score_before": 325,
   "score_after": 325
- },
- {
-  "function": "sub_08002B78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ik: prove_chain all families no child beats 110. No new hand variants (others floored at 110).",
-  "by": "manual-710a01285ec34990",
-  "created_at": 1798087461.736294,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "sub_0801BE48",
@@ -13506,5 +13432,144 @@
   "created_at": 1798115186.637918,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 15760 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383657.8059251,
+  "score_before": 20010,
+  "score_after": 15760,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1a9136222af4b0ea3c16f1a13a1b6e49b5ddc4b14022f1a8fd68909d1f481271"
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "Saved 110 (was 9800), registers only. Fresh C: 14 calls (A68 as u16*[6] indexed, unrolled) of inline hide(Obj *h,u32 *bank) -> resolve out-param: h=(Obj*)(u32)*(volatile u16*)h; h=(Obj*)((u32)h+base); then o->m18->mC|=0x10; D_03000A9C=0. Left: target loads base into r4 (ours r1) for calls 2-6,12,13 and r2 for 14; ~1500 helper variants unchanged.",
+  "by": "manual-bc1095cd268c4784",
+  "created_at": 1798076488.530919,
+  "score_before": 430,
+  "score_after": 110,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:1a9136222af4b0ea3c16f1a13a1b6e49b5ddc4b14022f1a8fd68909d1f481271"
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] resolve(u16 **slot,u32 *anchor) sibling forms give 1410-2355, not better than saved 110",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798078859.68062,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: prove_chain gives nothing; shared Obj* local + volatile halfword forms reach 120-130, not below saved 110. Base should be in r4 (calls 2-6,12,13): r1 must be occupied there.",
+  "by": "manual-041360c42abf469f",
+  "created_at": 1798079926.4272,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: 80 helper forms (bit16 test, volatile ldrh, fenced base, return/out, 5 OR spellings) floor at 110. Target base in r4 for calls 2-5,12,13 means r1 and r3 are busy at the base load.",
+  "by": "manual-437fbb8b480f447e",
+  "created_at": 1798080448.865315,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted beyond judging; 3 agents floor at 110.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798081586.581045,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: 234 resolve test bodies/out forms + 224 shared-base-variable groupings: floor 110. explain_regs can't run old_agbcc; old_agbcc -dg -dl shows base pseudo allocated r1; grouping of base variables across sites changes nothing",
+  "by": "manual-303df24fe82b4992",
+  "created_at": 1798084861.615512,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 110",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798085301.154632,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ik: prove_chain all families no child beats 110. No new hand variants (others floored at 110).",
+  "by": "manual-710a01285ec34990",
+  "created_at": 1798087461.736294,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jh 110 (22 reg rows), prove_chain all: no child. Analysis (old_agbcc -da): target ldrb is a reload reg = r3 unless r3 live (array hides 6-10 use r4); ours round-robins r3/r4. Target base in r4 at hides 2-6,12,13 (r2 at 14), r1 at 1,7-11: looks like base live across the store in those hides (or a shared base variable). Dead tests in resolve vanish (110); a surviving (u16)base&0x10000 test after the store makes base outrank &gRelocBase so it takes r2 (305). A function-level shared base for hides 2-6,12,13 without dead test = 140-145.",
+  "by": "manual-de528e7272bd417e",
+  "created_at": 1798094423.14969,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 110 = register rows only (base value r4 in target, r1 ours, loaded once per bank access); not worked further.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798095630.516606,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jt: saved 110 stands. New 120 form: every site opened on function-level u32 h/base (anchor=&gRelocBase; h=(u32)D; base=*anchor; if(h){h=*(volatile u16*)h; h+=base;} o=(Obj*)h; if(o)...) has handle in r0 everywhere; only ONE pseudo is wrong: the shared base gets r1, target r4 (14 operands, plus ldrb r3). fence_solver: no plan. ~2900 hill-climb variants of per-site scope/forms: no lower. Needs the shared base live across the 0x10 mask (r1).",
+  "by": "manual-d7df33a999a140dd",
+  "created_at": 1798100735.16024,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kd: sub_08014580 resolve shape (u32 handle, u16** slot, do-while base, mask, volatile) is far worse here (2215-19000); volatile/staging edits and 1635 fence variants stay at 110.",
+  "by": "manual-543da66591884933",
+  "created_at": 1798104018.418503,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kf: 22 register rows (base wants r4, mC byte r3); 1749 random fences + 10 inline spellings no gain",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798104262.709632,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ky: still 110. ~1000 hill-climb spellings of the inline resolve/hide, fences, and shared-base macro forms (best 120). Target: base in r1 for the first and A68[1..5] instances but r4 for A58..A68[0] and A80..A88; ldrb in r3 there where ours takes r4. fence_solver finds no plan.",
+  "by": "manual-ea3484ba9bb34283",
+  "created_at": 1798109587.163668,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "Joint per-site handle-resolve spelling search (14 sites, 13 spellings, 893 children): no gain over 110.",
+  "by": "manual-0863b178c707446f",
+  "created_at": 1798112200.51231,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:1a9136222af4b0ea3c16f1a13a1b6e49b5ddc4b14022f1a8fd68909d1f481271"
+ },
+ {
+  "function": "sub_08002B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 110. The target's bank base (r1 first, then r4, r2 last) and the mask's operand (r3) follow reload's round robin (r3, r4, r3, r4), ours give r1 and r4. Random search over scopes and dead bit tests on the 110 source: no gain in 467 compiles. One function-level base local written open: 1585. Integer handles in the inline resolve with a dead bit-16 test: 9900.",
+  "by": "manual-a7d0b36c5d874df0",
+  "created_at": 1798125956.263699,
+  "score_before": 110,
+  "score_after": 110
  }
 ]
