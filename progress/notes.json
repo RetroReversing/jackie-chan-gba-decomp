@@ -8946,5 +8946,14 @@
   "created_at": 1798073034.897641,
   "score_before": 2670,
   "score_after": 2670
+ },
+ {
+  "function": "sub_0801A320",
+  "text": "saved best 425: DmaFill32 as macro with count s->m0*2; ORs written { u16 h=s->m8; s16 w=h; w|=all; } with s32 all=0xFFFF after the DMA, m8 volatile. Only the first |= still folds (target keeps ldrh; orrs r0,r7 with r7=HI copy of pool 0xFFFF; combine folds it). A volatile-stack mask gives the exact shape plus one str, so the mask must be unknown to combine at the first OR. 2000+ variants of mask/temp types, copies, loop fences did not keep it.",
+  "by": "manual-77eb897e358a4208",
+  "created_at": 1798059948.390449,
+  "score_before": 425,
+  "score_after": 425,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d3372136d3ab6e899f9a40b75a8f4917e189415c6e0f1f9da0721602aba93ac2"
  }
 ]
