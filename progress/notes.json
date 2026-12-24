@@ -8560,23 +8560,6 @@
   "score_after": 75
  },
  {
-  "function": "sub_08002858",
-  "text": "Down to 990 with inline setup(D = spriteCreateAt(), frame, &gRelocBase) doing handle resolve + u8 flags |=. Left: target keeps the handle in r0 and base in r1; every source form copies r0 first (global h loses r0 to local temps).",
-  "by": "manual-9255edb3b03f484b",
-  "created_at": 1798046533.257866,
-  "score_before": 990,
-  "score_after": 990,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8438e3737cd2c6bd3cfc3d48de9c90be41f97d3cfb37615f8c09d5d7de16cae3"
- },
- {
-  "function": "sub_08002858",
-  "text": "jc-eo: tried helper/setter/seed-0/do-while grids: register-only stall (target keeps handle in r0 and temps avoid r0; ours copies it). Seeding Obj *o=0 puts the helper result in r0 but keeps a copy to o. Saved best 990 stays.",
-  "by": "manual-64f7f092c0ab45e0",
-  "created_at": 1798047309.744796,
-  "score_before": 990,
-  "score_after": 990
- },
- {
   "function": "sub_0801EBF8",
   "text": "jc-eo: target has .inst 0x1C1B and three nops after the first DMA1 control write (a delay only inline asm can spell); likely SDK sound init. Not attempted.",
   "by": "manual-64f7f092c0ab45e0",
@@ -12474,5 +12457,57 @@
   "created_at": 1798114254.096395,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "sub_08002858",
+  "text": "Down to 990 with inline setup(D = spriteCreateAt(), frame, &gRelocBase) doing handle resolve + u8 flags |=. Left: target keeps the handle in r0 and base in r1; every source form copies r0 first (global h loses r0 to local temps).",
+  "by": "manual-9255edb3b03f484b",
+  "created_at": 1798046533.257866,
+  "score_before": 990,
+  "score_after": 990,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8438e3737cd2c6bd3cfc3d48de9c90be41f97d3cfb37615f8c09d5d7de16cae3"
+ },
+ {
+  "function": "sub_08002858",
+  "text": "jc-eo: tried helper/setter/seed-0/do-while grids: register-only stall (target keeps handle in r0 and temps avoid r0; ours copies it). Seeding Obj *o=0 puts the helper result in r0 but keeps a copy to o. Saved best 990 stays.",
+  "by": "manual-64f7f092c0ab45e0",
+  "created_at": 1798047309.744796,
+  "score_before": 990,
+  "score_after": 990
+ },
+ {
+  "function": "sub_08002858",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 990 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798095129.582835,
+  "score_before": 990,
+  "score_after": 990,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8438e3737cd2c6bd3cfc3d48de9c90be41f97d3cfb37615f8c09d5d7de16cae3"
+ },
+ {
+  "function": "sub_08002858",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jm: no gain on 990. prove_chain all: 35 children, none lower. ~3000 standalone forms of setup()/resolve (helper shapes, field styles, types, never-true guards x load/if spellings) min 990; single -f flags and agbcc no better. Still the h copy out of r0 (target keeps handle in r0, first base in r1).",
+  "by": "manual-85a09fac2613444f",
+  "created_at": 1798097435.268252,
+  "score_before": 990,
+  "score_after": 990
+ },
+ {
+  "function": "sub_08002858",
+  "text": "jc-kh: 990 -> 965 (submitted), faithful; scaffolding = random nested do{}while(0) ranges. Shape: static inline setup(u16 *h, u32 fr) with base = gRelocBase inside, caller h = D = spriteCreateAt(..) (chain form alone 975). prove_chain --families all on 990, 975, 965: no child. Still: the first handle is copied r0->r2 and frame 0 is loaded before the bank (push r4-r7). No gain from: function-level base/handle locals (1270), macro or returning resolvers (1285+), address-taken slot resolver like spawnStaticSprite (1285+), dead bit16 tests, z=fr placement, fence_solver (no plan). Existing queue requests 1798103407-f695 (fence depths) and 1798077291-b86e (handle in r0) cover the gap.",
+  "by": "manual-0d8590b8bc2f42bc",
+  "created_at": 1798103923.441619,
+  "score_before": 990,
+  "score_after": 965,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8438e3737cd2c6bd3cfc3d48de9c90be41f97d3cfb37615f8c09d5d7de16cae3"
+ },
+ {
+  "function": "sub_08002858",
+  "text": "Joint per-site handle-resolve spelling search: see attempt; no other lever tried.",
+  "by": "manual-0863b178c707446f",
+  "created_at": 1798112756.5643039,
+  "score_before": 965,
+  "score_after": 965,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8438e3737cd2c6bd3cfc3d48de9c90be41f97d3cfb37615f8c09d5d7de16cae3"
  }
 ]
