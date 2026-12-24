@@ -3767,15 +3767,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:739ae110eb8f64b8187d2e54516146718e879c4fcf722e23cff304ff7bd9dadf"
  },
  {
-  "function": "sub_0800B96C",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1025 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383607.399981,
-  "score_before": 2025,
-  "score_after": 1025,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fc0c7a69247e3778ef7e3b1c611f214bf9f289241dc769a57a66a9286871b199"
- },
- {
   "function": "easeCurrentTowardTarget",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1050 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -7777,15 +7768,6 @@
   "score_after": 10
  },
  {
-  "function": "sub_0800B96C",
-  "text": "Only the inner handle beq is left: trial 44734d47e38e9d7ba131 scores 10 under old_agbcc -mthumb-interwork -O2 -fno-rerun-cse-after-loop -fno-gcse (target beq lands on the b, ours goes past it); 15 without -fno-gcse, 955 under the default. Source: handle read once, outer if (h), p=(u32)h before do{base=*anchor}, dead bit16 test, self copy for the anim writes, a u8:1 bitfield for the bit0 clear. No control-flow spelling tried moves the beq. Not matched; profile unchanged.",
-  "by": "manual-6817e1bc87664796",
-  "created_at": 1798017870.480158,
-  "score_before": 1025,
-  "score_after": 955,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fc0c7a69247e3778ef7e3b1c611f214bf9f289241dc769a57a66a9286871b199"
- },
- {
   "function": "sub_0800C218",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released at once without edits: the last row is the resolved-handle family (cmp r1,#0 before and after the base load, ours branches past ldrh/adds differently), which other matchers hold. Saved best is 10.",
   "by": "manual-51709ddee2364546",
@@ -8196,14 +8178,6 @@
   "created_at": 1798045643.172814,
   "score_before": 75,
   "score_after": 75
- },
- {
-  "function": "sub_0800B96C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Recorded unsolved shape (docs/learnings finding gba-handle-resolve-beq-to-b-unsolved, experiment gba-guarded-handle-retest-needs-no-cse-rerun): closer profile scores 10, only the inner beq threading past the b differs. prove_chain all on saved best: 1115 children, none below 945.",
-  "by": "manual-53560f14356a4d91",
-  "created_at": 1798045980.895891,
-  "score_before": 945,
-  "score_after": 945
  },
  {
   "function": "sub_08014298",
@@ -13571,5 +13545,73 @@
   "created_at": 1798125956.263699,
   "score_before": 110,
   "score_after": 110
+ },
+ {
+  "function": "sub_0800B96C",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1025 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383607.399981,
+  "score_before": 2025,
+  "score_after": 1025,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fc0c7a69247e3778ef7e3b1c611f214bf9f289241dc769a57a66a9286871b199"
+ },
+ {
+  "function": "sub_0800B96C",
+  "text": "Only the inner handle beq is left: trial 44734d47e38e9d7ba131 scores 10 under old_agbcc -mthumb-interwork -O2 -fno-rerun-cse-after-loop -fno-gcse (target beq lands on the b, ours goes past it); 15 without -fno-gcse, 955 under the default. Source: handle read once, outer if (h), p=(u32)h before do{base=*anchor}, dead bit16 test, self copy for the anim writes, a u8:1 bitfield for the bit0 clear. No control-flow spelling tried moves the beq. Not matched; profile unchanged.",
+  "by": "manual-6817e1bc87664796",
+  "created_at": 1798017870.480158,
+  "score_before": 1025,
+  "score_after": 955,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fc0c7a69247e3778ef7e3b1c611f214bf9f289241dc769a57a66a9286871b199"
+ },
+ {
+  "function": "sub_0800B96C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Recorded unsolved shape (docs/learnings finding gba-handle-resolve-beq-to-b-unsolved, experiment gba-guarded-handle-retest-needs-no-cse-rerun): closer profile scores 10, only the inner beq threading past the b differs. prove_chain all on saved best: 1115 children, none below 945.",
+  "by": "manual-53560f14356a4d91",
+  "created_at": 1798045980.895891,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "sub_0800B96C",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 945 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798095003.0330508,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fc0c7a69247e3778ef7e3b1c611f214bf9f289241dc769a57a66a9286871b199"
+ },
+ {
+  "function": "sub_0800B96C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ka: reconfirmed 10 under -fno-rerun-cse-after-loop -fno-gcse; only the lone-b beq (known unsolved). Nothing new.",
+  "by": "manual-6e3ca26c42f84b50",
+  "created_at": 1798102025.554855,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "sub_0800B96C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lv: not worked. Read finding gba-handle-resolve-beq-to-b-unsolved: the inner beq-to-b needs an empty insn plain C does not make, so do not pick this one.",
+  "by": "manual-6300164aff944791",
+  "created_at": 1798112740.856216,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "sub_0800B96C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mb: profile sweep only (saved best 955 under default -O2, 595 under old_agbcc -O1, an artefact of no rerun-cse). Not worked: the -fno-rerun-cse-after-loop -fno-gcse trial at 10 with the known unsolved beq-to-b remains the closest.",
+  "by": "manual-c63bd19dd405404f",
+  "created_at": 1798113518.786384,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "sub_0800B96C",
+  "text": "955 to 10: a never-true (u16)p & 0x10000 test before the inner if keeps the copy and its second compare. What is left is the beq that lands on the b of the arm (gba-handle-resolve-beq-to-b-is-inline-asm): no C known.",
+  "by": "manual-63937e16dd26410d",
+  "created_at": 1798119777.403303,
+  "score_before": 945,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fc0c7a69247e3778ef7e3b1c611f214bf9f289241dc769a57a66a9286871b199"
  }
 ]
