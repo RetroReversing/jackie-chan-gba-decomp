@@ -23,7 +23,7 @@ typedef struct SlotBuf {
     u8 slots[1];
 } SlotBuf;
 
-u32 uDivide(u32, u32);
+u32 __udivsi3(u32, u32);
 
 /**
  * Sets up a slot buffer: stores the slot size, works out how many slots
@@ -33,7 +33,7 @@ u32 uDivide(u32, u32);
 void slotBufInit(SlotBuf *buf, u32 size, u32 chunkSize, u32 extra) {
     u32 i;
     buf->chunkSize = chunkSize;
-    buf->count = uDivide(size + chunkSize - 1, chunkSize);
+    buf->count = __udivsi3(size + chunkSize - 1, chunkSize);
     buf->extra = extra;
     for (i = 0; i < buf->count + extra; i++)
         { vu8 *d = buf->slots; u16 v = d[i]; v |= 0xFF; d[i] = v; }

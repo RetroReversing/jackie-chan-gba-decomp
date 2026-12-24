@@ -23,12 +23,12 @@ M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 s32 textSpawnString(s32, s32, s32, s32);               /* extern */
-M2C_UNK sub_0801AD20();                             /* extern */
-M2C_UNK sub_0801BB0C(s32, s32, s32, s32);           /* extern */
-M2C_UNK sub_0801BB7C(s32);                          /* extern */
-M2C_UNK sub_0801BBBA(s32);                          /* extern */
-M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
-M2C_UNK sub_0801BF1A(s32, M2C_UNK *);               /* extern */
+M2C_UNK textResetAll();                             /* extern */
+M2C_UNK spriteSystemInit(s32, s32, s32, s32);           /* extern */
+M2C_UNK spriteSystemStop(s32);                          /* extern */
+M2C_UNK spritePaletteResetSlots(s32);                          /* extern */
+M2C_UNK spriteUpdateAll(s32, s32);                     /* extern */
+M2C_UNK poolForEachRecord(s32, M2C_UNK *);               /* extern */
 extern M2C_UNK objSetFlagBit4;
 
 extern s32 gTextType;
@@ -46,7 +46,7 @@ void screenRunUntilBPressed(s32 entryId) {
     u8 flagBuf[0x100];
 
     updateEntryFlags(flagBuf, 1);
-    sub_0801BB0C(0x1C, 0x03003160, 0x03004AE0, 0);
+    spriteSystemInit(0x1C, 0x03003160, 0x03004AE0, 0);
     setSharedWord(0x03003160);
     { s32 v = 0x15; gTextType = v; }
     gTextCount = 0;
@@ -56,12 +56,12 @@ void screenRunUntilBPressed(s32 entryId) {
         waitFrames(1);
         keyPollInput();
         objUpdateAll();
-        sub_0801BE90(0x03003160, 0x03003E30);
+        spriteUpdateAll(0x03003160, 0x03003E30);
     } while (!(2 & gKeysPressed));
-    sub_0801AD20();
+    textResetAll();
     setSharedWord(0x03004B20);
-    sub_0801BB7C(0x03003160);
-    sub_0801BF1A(0x03004B20, &objSetFlagBit4);
-    sub_0801BBBA(0x03004B20);
+    spriteSystemStop(0x03003160);
+    poolForEachRecord(0x03004B20, &objSetFlagBit4);
+    spritePaletteResetSlots(0x03004B20);
     objClearUnkeptFlags(flagBuf);
 }

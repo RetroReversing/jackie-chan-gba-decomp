@@ -4,9 +4,9 @@ extern u8 D_03003DF8;
 extern s32 gNewScore;
 extern u8 gSequenceStage;
 extern s32 gSequenceJumpPending;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
-/* Copies two per-stage values into the current actor (curActorPtr, at the fixed address 0x03003E1C).
+/* Copies two per-stage values into the current actor (gCurActorRef, at the fixed address 0x03003E1C).
    The first value (gNewScore) is cleared unless the sequence is on a stage that keeps it:
    1, 3, 6 or 0xD, or stage 0 with a jump pending. */
 void curActorCopyStageVars(void) {

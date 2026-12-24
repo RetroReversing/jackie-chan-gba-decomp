@@ -2,7 +2,7 @@ typedef struct { u8 pad0[8]; u8 anim; u8 frame; u8 padA; u8 timer; u8 flags; u8 
 typedef struct Obj { u8 pad0[5]; u8 m5; u8 pad6[0x12]; Anim *sprite; u8 pad1C[4]; void (*func)(struct Obj *);
  u8 pad24[4]; u8 b28_lo:3; u8 b28_3:1; u8 b28_hi:4; u8 pad29[0x33]; u32 m5C; u8 pad60[0x24]; u16 *child; } Obj;
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u8 gObjAnimTable[][12];
 extern void pursuitUpdateState(Obj *);
 
@@ -31,7 +31,7 @@ void objStartPursuit(Obj *obj) {
     u8 *cursor;
 do { do {
 do {
-    cursor = (u8 *)&curActorPtr;
+    cursor = (u8 *)&gCurActorRef;
     dataBase = gRelocBase;} while (0);} while (0);} while (0);
     targetObj = *(u32 *)cursor;
     if (targetObj) {

@@ -22,7 +22,7 @@ void actorJumpStep(Obj *);
 s8 actorCompareTarget(Obj *, Obj *, s32, s32, s32, s32);
 void addStepClamped(u32 *, s32, s32);
 extern void actorJumpCooldownCb(void);
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern s32 gRelocBase;
 /**
  * Per-frame chase step for an actor: it moves the actor one jump step, and when the actor is out of
@@ -30,7 +30,7 @@ extern s32 gRelocBase;
  * speed values from the distance between the two actors.
  */
 void actorChaseTargetTick(Obj *self) {
-    u16 **slot = &curActorPtr;
+    u16 **slot = &gCurActorRef;
     s32 *bp = &gRelocBase;
     u32 e = (u32)*slot;
     u32 base = *bp;

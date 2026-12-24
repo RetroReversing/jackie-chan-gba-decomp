@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
+M2C_UNK actorInitFromDef(void *, s32);                  /* extern */
 M2C_UNK counterStart(s32, M2C_UNK *);               /* extern */
 extern M2C_UNK actorBeginTrackState;
 extern M2C_UNK actorDispatchInit;
@@ -27,7 +27,7 @@ extern M2C_UNK sceneStartIfEnabled;
 
 /**
  * Sets up an object's callbacks: it installs the handler pointers at +0x20 to +0x40 and +0x90, loads
- * sprite data 0x083C526C through sub_08017F1C, and clears bit 4 of the flag byte at +0. The routine
+ * sprite data 0x083C526C through actorInitFromDef, and clears bit 4 of the flag byte at +0. The routine
  * runs once when the object is created.
  */
 void objInitHandlers(void *obj) {
@@ -37,7 +37,7 @@ void objInitHandlers(void *obj) {
     M2C_FIELD(obj, M2C_UNK **, 0x3C) = &objNoopHandler;
     M2C_FIELD(obj, M2C_UNK **, 0x40) = &objNoopCallbackD;
     M2C_FIELD(obj, M2C_UNK **, 0x90) = &actorDispatchInit;
-    sub_08017F1C(obj, 0x083C526C);
+    actorInitFromDef(obj, 0x083C526C);
     counterStart(7, &sceneStartIfEnabled);
     flags = -0x11 & M2C_FIELD(obj, u8 *, 0);
     M2C_FIELD(obj, u8 *, 0) = (u8) flags;

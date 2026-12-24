@@ -9,7 +9,7 @@ void nameEntryScreen(void);
 void captureSaveSnapshot(void);
 void insertHighScore(void);
 s32 stageTimeExpired(void);
-void sub_0801BE90(void *, s32);
+void spriteUpdateAll(void *, s32);
 extern u32 gRelocBase;
 extern u8 gRecordPool;
 extern u16 gKeysPressed;
@@ -27,7 +27,7 @@ static inline void tick(void) {
     waitFrames(1);
     keyPollInput();
     objUpdateAll();
-    sub_0801BE90(&gRecordPool, 0);
+    spriteUpdateAll(&gRecordPool, 0);
 }
 
 /**

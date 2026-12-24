@@ -3,7 +3,7 @@ u32 sub_0800397C(u32, u32);
 static inline u32 RandN(u32 n) { return sub_0800397C(sub_08003964(), n); }
 u8 sub_080181F4(void *, void *, s32, s32, s32, s32);
 void sub_08015010(void);
-void sub_08015200(void);
+void actorEnterWaitState(void);
 void sub_08014E9C(void);
 typedef struct { u8 pad0[0xC]; u8 flags; } Anim;
 typedef struct {
@@ -26,12 +26,12 @@ typedef struct {
     u8 pad74[0xE0 - 0x74];
     u32 busy;
 } Obj;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 
 /**
  * State handler for an actor chasing the current target. Turns around when the target is on the side it faces away
- * from. Otherwise it may switch to sub_08015200 (1 in 5 chance, if the target is busy), or it steps in the direction
+ * from. Otherwise it may switch to actorEnterWaitState (1 in 5 chance, if the target is busy), or it steps in the direction
  * that sub_080181F4 returns. It falls back to sub_08014E9C when that returns nothing.
  */
 void actorChaseTarget(Obj *actor) {
@@ -41,7 +41,7 @@ void actorChaseTarget(Obj *actor) {
     u32 *anchor;
     u32 base;
 
-    slot = (u32 *)&curActorPtr;
+    slot = (u32 *)&gCurActorRef;
     anchor = &gRelocBase;
     targetAddr = *slot;
     do { base = *anchor; } while (0);
@@ -59,7 +59,7 @@ void actorChaseTarget(Obj *actor) {
     }
     if (((Obj *)targetAddr)->busy != 0) {
         if (RandN(5) == 0 && sub_080181F4(actor, (void *)targetAddr, 0x46, 5, 0, 0) == 0) {
-            actor->state = sub_08015200;
+            actor->state = actorEnterWaitState;
             return;
         }
     }

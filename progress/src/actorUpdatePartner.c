@@ -28,7 +28,7 @@ typedef struct Actor {
 } Actor;
 extern u32 gRelocBase;
 void objInitCallbackState(Actor *);
-Record *sub_0801C2F8(void *, Sprite *);
+Record *spriteGetFrameData(void *, Sprite *);
 void actorFollowLink(Actor *);
 void actorLaunchLinkedPartner(Actor *, s32, s32);
 
@@ -45,7 +45,7 @@ static inline Actor *resolve(u16 **slot, u32 *anchor) {
 
 /**
  * Updates an actor that is linked to a partner actor. With no partner it resets the actor's callback
- * state. If the lookup sub_0801C2F8 on the sprite reports a drop, the partner is released and the
+ * state. If the lookup spriteGetFrameData on the sprite reports a drop, the partner is released and the
  * actor follows its link. If the partner has movement flags set, the partner is moved to the actor's
  * position and launched. Otherwise, if the sprite has flag 8 set, the actor is reset to its callback
  * state. Called by actorStartPairedAnim.
@@ -66,7 +66,7 @@ void actorUpdatePartner(Actor *actor) {
         return;
     }
     partner->flags = 0;
-    if (sub_0801C2F8((void *)0x03004B20, actor->sprite)->f3) {
+    if (spriteGetFrameData((void *)0x03004B20, actor->sprite)->f3) {
         partner->step = 0;
         if (partner->onDrop)
             partner->onDrop(partner);

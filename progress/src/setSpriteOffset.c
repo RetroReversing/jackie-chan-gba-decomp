@@ -13,7 +13,7 @@ extern struct Voice gSpriteTable;
 /**
  * Stores a signed fixed-point x/y offset in gSpriteTable. Each value is split into a sign flag and a
  * whole-pixel magnitude rounded to the nearest pixel (the +0x7F before the >>8 shift), and the two
- * unused bytes are cleared. sub_08000AA8 calls it to update the sprite's offset.
+ * unused bytes are cleared. cameraUpdateScroll calls it to update the sprite's offset.
  */
 void setSpriteOffset(s32 offX, s32 offY) {
 

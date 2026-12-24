@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 void *poolAllocRecord(s32, s32);                       /* extern */
-extern M2C_UNK sub_080087D8;
+extern M2C_UNK actorUpdateAnimTiming;
 
 /**
  * Allocates a 0x54-byte anim record from the shared pool and stores it at offset 0x18 of the object.
  * It sets the record's fields at offsets 2 and 0x15, sets flag bit 0x40 in byte 0xC, and installs
- * sub_080087D8 as the object's per-frame callback.
+ * actorUpdateAnimTiming as the object's per-frame callback.
  */
 void objAllocAnimRecord(void *obj) {
     void *rec;
@@ -34,5 +34,5 @@ void objAllocAnimRecord(void *obj) {
     M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0x18), s8 *, 0x15) = 2;
     recAgain = M2C_FIELD(obj, M2C_UNK **, 0x18);
     M2C_FIELD(recAgain, u8 *, 0xC) = (u8) (0x40 | M2C_FIELD(recAgain, u8 *, 0xC));
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_080087D8;
+    M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorUpdateAnimTiming;
 }

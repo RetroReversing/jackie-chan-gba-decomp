@@ -17,17 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08020D3C();                             /* extern */
-
 /**
- * If the word at +0x20 of obj is set, it is passed to sub_08020D3C together with obj. The function
- * always returns -1. It has the same shape as objDispatchHandler, which calls the pointer at +0x24 instead.
+ * Calls the handler at +0x20 of obj, if one is set, with obj as its argument. The function always
+ * returns -1. It has the same shape as objDispatchHandler, which calls the pointer at +0x24 instead.
  */
 s32 objCallHandlerAt20(void *obj) {
-    s32 handler = M2C_FIELD(obj, s32 *, 0x20);
+    void (*handler)(void *) = M2C_FIELD(obj, void (**)(void *), 0x20);
 
     if (handler != 0) {
-        sub_08020D3C(obj, handler);
+        handler(obj);
     }
     return -1;
 }

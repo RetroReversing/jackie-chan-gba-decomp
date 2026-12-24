@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 /**
- * Reads the camera position from the current sprite record (gCurSprite) and returns it through
+ * Reads the camera position from the current sprite record (gCurSpriteRecord) and returns it through
  * outX and outY. Each coordinate is a 24-bit value assembled from three bytes of the record, and
  * objClampXToCamera uses the X value to keep objects inside a window.
  */

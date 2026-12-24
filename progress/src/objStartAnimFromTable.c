@@ -1,4 +1,3 @@
-/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,9 +15,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08020D3C();                             /* extern */
-extern M2C_UNK objRunAltCallback;
-extern M2C_UNK actorIdleStep;
+void objRunAltCallback(void *obj);
+void actorIdleStep(void *obj);
 
 typedef struct {
     char pad0[0x8];
@@ -29,12 +27,12 @@ typedef struct {
     u8 mC;
 } Rec_sub_0801498C_temp_r2;
 
-extern s32 gObjAnimTable[][3];
+extern u8 gObjAnimTable[][12];
 
 /**
  * Starts an object's animation from gObjAnimTable: it sets the sprite's frame from the table entry for
  * the object's current animation index, clears the sprite's flags, installs actorIdleStep and
- * objRunAltCallback as callbacks, then calls sub_08020D3C. Called by objEnterKindIdle.
+ * objRunAltCallback as callbacks, then runs objRunAltCallback once on the object. Called by objEnterKindIdle.
  */
 void objStartAnimFromTable(void *obj) {
   s32 frame;
@@ -47,7 +45,7 @@ void objStartAnimFromTable(void *obj) {
     do { (((Rec_sub_0801498C_temp_r2 *) sprite)->m9) = 0;
     (((Rec_sub_0801498C_temp_r2 *) sprite)->mB) = 0;
     (((Rec_sub_0801498C_temp_r2 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_0801498C_temp_r2 *) sprite)->mC));
-    M2C_FIELD(obj, M2C_UNK **, 0x24) = &actorIdleStep;
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objRunAltCallback; } while (0);
-    sub_08020D3C();
+    M2C_FIELD(obj, void (**)(void *), 0x24) = actorIdleStep;
+    M2C_FIELD(obj, void (**)(void *), 0x20) = objRunAltCallback; } while (0);
+    M2C_FIELD(obj, void (**)(void *), 0x20)(obj);
 }

@@ -36,7 +36,7 @@ typedef struct {
 /**
  * Switches the object to its animation-6 step: sets its sprite's animation state to 6, clears the
  * sprite's flags, and installs objArmCallbackIfFlag8 as the object's next step callback at +0x20. Called from
- * sub_08016F20.
+ * objPickNextAnimStep.
  */
 void objEnterAnimStep6(void *arg0) {
     s32 animState;

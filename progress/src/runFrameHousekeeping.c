@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08000664();                             /* extern */
-M2C_UNK sub_0800071E();                             /* extern */
+M2C_UNK entityPoolRelease();                             /* extern */
+M2C_UNK handleTableRelease();                             /* extern */
 
 /**
  * Per-frame housekeeping: gameMainLoop calls it once at the end of each pass, and it runs the two
  * frame helpers in order. Takes no arguments and returns nothing.
  */
 void runFrameHousekeeping(void) {
-    sub_08000664();
-    sub_0800071E();
+    entityPoolRelease();
+    handleTableRelease();
 }

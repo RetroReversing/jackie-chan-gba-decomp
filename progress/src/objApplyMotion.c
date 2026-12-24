@@ -11,8 +11,8 @@ typedef struct {
     u8 pad74[8];
     s32 m7C;
 } Obj;
-void sub_080001D0(Obj *);
-void sub_08005EA0(Obj *, s32 *);
+void objCheckCollisions(Obj *);
+void objMoveAndSettle(Obj *, s32 *);
 
 /**
  * Advances an object's motion by one frame. Counts down the m2E timer, then
@@ -59,8 +59,8 @@ void objApplyMotion(Obj *obj) {
         obj->m58 &= ~2;
     }
     if ((s32)(obj->m28 << 30) < 0)
-        sub_08005EA0(obj, &obj->m58);
+        objMoveAndSettle(obj, &obj->m58);
     obj->m7C = 0;
     if ((obj->m29 << 31) != 0)
-        sub_080001D0(obj);
+        objCheckCollisions(obj);
 }

@@ -20,7 +20,7 @@ extern s32 gRelocBase;
 extern u8 gEaseCurrent;
 extern u8 gEaseTarget;
 
-extern u8 gEaseCurve[];
+extern u8 gEaseCurveTable[];
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -68,7 +68,7 @@ void easeCurrentTowardTarget(void) {
             gEaseCurrent = (cur + 1);
         }
         rec = resolve_entry((u16 **)&(D_03000A54), (u32 *)&gRelocBase);
-        __repair_narrow_0 = (u8) gEaseCurve[gEaseCurrent];
+        __repair_narrow_0 = (u8) gEaseCurveTable[gEaseCurrent];
         M2C_FIELD(M2C_FIELD(rec, M2C_UNK **, 0x18), u8 *, 9) = __repair_narrow_0;
     } } while (0);
 }

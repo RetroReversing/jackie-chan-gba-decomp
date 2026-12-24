@@ -11,7 +11,7 @@ extern u8 idleChanceTable[];
 extern u8 D_083C5260[];
 extern u32 gRelocBase;
 extern u8 idleRateShift;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 static inline void *resolveO(u16 **slot, u32 base) {
     u16 *entry = *slot;
@@ -36,7 +36,7 @@ void actorLinkedIdleTick(Actor *self) {
     u32 b0 = gRelocBase;
         Actor *other = resolveO(link, b0);
     Cur *cur = 0;
-    cur = resolve(&curActorPtr, b0);
+    cur = resolve(&gCurActorRef, b0);
     do {
 
     self->vx = 0;

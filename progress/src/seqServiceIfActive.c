@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK seqTickCounter();                             /* extern */
-M2C_UNK sub_0801F228();                             /* extern */
+M2C_UNK soundUpdateDma();                             /* extern */
 
 /**
  * Per-frame sequence service. When the seqActive flag at 0x03002C50 is set, it runs the unmatched
- * helper sub_0801F228 and then seqTickCounter. It is called from serviceSeqAndSetFlag.
+ * helper soundUpdateDma and then seqTickCounter. It is called from serviceSeqAndSetFlag.
  */
 void seqServiceIfActive(void) {
     if (*(s32 *)0x03002C50 != 0) {
-        sub_0801F228();
+        soundUpdateDma();
         seqTickCounter();
     }
 }

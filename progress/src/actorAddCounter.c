@@ -1,4 +1,4 @@
-extern u32 curActorPtr;
+extern u32 gCurActorRef;
 extern u32 gRelocBase;
 void setEaseTarget(u8);
 
@@ -8,7 +8,7 @@ void setEaseTarget(u8);
  */
 void actorAddCounter(s32 amount) {
     u32 p, base;
-    p = (u32)&curActorPtr;
+    p = (u32)&gCurActorRef;
     base = (u32)&gRelocBase;
     p = *(u32 *)p;
     base = *(u32 *)base;

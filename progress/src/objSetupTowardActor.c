@@ -1,7 +1,7 @@
 typedef struct { u8 pad0[8]; u8 anim; u8 frame; u8 padA[2]; u8 flags; } Sprite;
 typedef struct { u8 pad0[0x18]; Sprite *sprite; u8 pad1C[4]; s32 update; u8 pad24[4]; u8 bitsA:1; u8 bitsB:3; u8 active:1; u8 pad29[0x33]; u32 x; u8 pad60[8]; s32 unk68; s32 unk6C; s32 unk70; } Enemy;
 typedef struct { u8 pad0[0x20]; void *update; u8 pad24[0x20]; s32 started; u8 pad48[0x14]; u32 x; } Arg80;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 void actorJumpStep(Arg80 *);
 void actorChaseTargetTick(void);
@@ -12,7 +12,7 @@ void actorChaseTargetTick(void);
  * at animation 0x15, and installs actorChaseTargetTick as its update.
  */
 void objSetupTowardActor(Arg80 *arg0) {
-    u16 **slot = &curActorPtr;
+    u16 **slot = &gCurActorRef;
     u32 *bp = &gRelocBase;
     u32 obj = (u32) *slot;
     u32 base = *bp;

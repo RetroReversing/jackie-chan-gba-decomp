@@ -1,5 +1,5 @@
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 typedef struct { u8 pad0[0xC]; u8 flags; } Spr;
 typedef struct { u8 pad0[0x18]; Spr *sprite; u8 pad1C[0x40]; u32 m5C; } Obj;
 
@@ -20,7 +20,7 @@ static inline void *resolve_entry(u16 **slot, u32 *anchor) {
  */
 void actorSetFacingFromTarget(Obj *actor) {
     Obj *target = 0;
-    target = resolve_entry(&curActorPtr, &gRelocBase);
+    target = resolve_entry(&gCurActorRef, &gRelocBase);
     if (actor->m5C < ((volatile Obj *)target)->m5C)
         actor->sprite->flags &= 0xFE;
     else

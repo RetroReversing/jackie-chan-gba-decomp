@@ -19,7 +19,7 @@ typedef struct Actor {
     s32 unkE0;
 } Actor;
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 s32 randNext(void);
 s32 randModulo(s32, s32);
@@ -36,7 +36,7 @@ void actorStartStateSeven(Actor *);
  * actor->state.
  */
 void actorChooseNextState(Actor *actor) {
-    u16 **targetSlot = &curActorPtr;
+    u16 **targetSlot = &gCurActorRef;
     u32 *relocBaseRef = &gRelocBase;
     Actor *target = (Actor *)*targetSlot;
     u32 relocBase;

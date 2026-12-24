@@ -1,5 +1,5 @@
 extern s32 gRelocBase;
-extern s32 curActorPtr;
+extern s32 gCurActorRef;
 extern u8 D_08022985;
 struct Obj { u8 pad[0xF8]; s32 f8; };
 void resolveHitEffect(void *, void *, void *, u8, s32);
@@ -25,7 +25,7 @@ void objLinkChildToActor(void *parent, void *child) {
             target = 0;
         target += relocBase;
     }
-    value = curActorPtr;
+    value = gCurActorRef;
     if (value != 0) {
         value = *(u16 *)value;
         if (value & 0x10000)

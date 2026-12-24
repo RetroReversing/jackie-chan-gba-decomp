@@ -10,7 +10,7 @@ typedef struct { u8 pad[0x5C]; u32 m5C; } Other;
 void actorSweepHitsAndItems(void);
 void actorUpdateFacing(Obj *, Other *);
 void actorWaitForTimer(Obj *);
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 extern u8 gPhaseStarted;
 
@@ -35,7 +35,7 @@ static inline void *resolve(u16 **slot, u32 *bp) {
  * starts a new behaviour step.
  */
 void actorBeginWait(Obj *actor) {
-    Other *target = resolve(&curActorPtr, &gRelocBase);
+    Other *target = resolve(&gCurActorRef, &gRelocBase);
     Obj *me = actor;
 
     actorUpdateFacing(actor, target);

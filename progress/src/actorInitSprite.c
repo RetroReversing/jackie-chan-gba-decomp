@@ -5,7 +5,7 @@ void objNoopHookH(void);
 void actorSetSpriteDelay(void);
 void actorNoopState(void);
 void setCmdByte(s32);
-void sub_08017F1C(void *, const void *);
+void actorInitFromDef(void *, const void *);
 extern u8 D_083C5298[];
 
 typedef struct {
@@ -35,7 +35,7 @@ void actorInitSprite(Obj *actor) {
     actor->m38 = objNoopHookH;
     actor->m3C = actorSetSpriteDelay;
     actor->m40 = actorNoopState;
-    sub_08017F1C(actor, D_083C5298);
+    actorInitFromDef(actor, D_083C5298);
     actor->m0_4 = 0;
     actor->m29 |= 4;
     actor->m90 = actorAnimCountdownTick;

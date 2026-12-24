@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-u8 sub_0801C34E(s32, void *);                       /* extern */
+u8 spriteGetFrameCount(s32, void *);                       /* extern */
 
 /**
  * Advances an actor's repeat-spawn sequence one step when its wait counter has run out. It records the
- * current repeat count, steps the count up while it is below the limit from sub_0801C34E, and
+ * current repeat count, steps the count up while it is below the limit from spriteGetFrameCount, and
  * otherwise clears the actor's callback to end the sequence. It then reloads the spawn timer to 10 and
  * tries to allocate an object slot. It is installed by actorStartRepeatSpawn.
  */
@@ -36,7 +36,7 @@ void actorRepeatSpawnTick(void *actor) {
             __repair_narrow_0 = (u8) M2C_FIELD(actor, u8 *, 5);
             M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 9) = __repair_narrow_0;
             nextCount = M2C_FIELD(actor, u8 *, 5) + 1;
-            if (nextCount < (s32) sub_0801C34E(0x03004B20, M2C_FIELD(actor, M2C_UNK **, 0x18))) {
+            if (nextCount < (s32) spriteGetFrameCount(0x03004B20, M2C_FIELD(actor, M2C_UNK **, 0x18))) {
                 M2C_FIELD(actor, u8 *, 5) = (u8) (M2C_FIELD(actor, u8 *, 5) + 1);
             } else {
                 M2C_FIELD(actor, s32 *, 0x90) = timer;

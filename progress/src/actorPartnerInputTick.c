@@ -24,7 +24,7 @@ void actorStartPartnerLink(Obj *, s32);
 void objTryAllocSlot(s32);
 void objRunAltCallback(Obj *);
 void objInitCallbackState(Obj *);
-void sub_0800AB5C(Obj *);
+void actorEnterLinkedState(Obj *);
 extern const u16 D_08022660;
 
 static __inline__ u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -112,7 +112,7 @@ static __inline__ void speedDown(Obj *o, s32 step, s32 top) {
  * Runs once per frame for an actor that can be linked to a partner. Pressing B starts a partner link,
  * or a timed anim if there is no partner. Held left/right and up/down keys accelerate the actor on
  * that axis, and the flip key toggles the sprite flip on the actor and its partner. Friction then
- * slows the horizontal speed, and the actor's callback is set to sub_0800AB5C unless R is held while
+ * slows the horizontal speed, and the actor's callback is set to actorEnterLinkedState unless R is held while
  * speed remains.
  */
 void actorPartnerInputTick(Obj *obj) {
@@ -223,6 +223,6 @@ u16 down = D_08022664;
                 }
             }
         }
-        obj->cb = sub_0800AB5C;
+        obj->cb = actorEnterLinkedState;
     }
 }

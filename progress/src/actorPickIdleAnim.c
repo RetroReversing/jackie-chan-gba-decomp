@@ -50,7 +50,7 @@ static inline void setAnim(Obj *obj, int id)
  * Idle step callback. Sets the object's facing from the idle-rate table, then rolls 0-149 and picks an
  * idle animation: a low roll uses base+2, a middle roll uses base+1, and a high roll uses base+0xE when
  * the type's flag bit 0 is set. The chosen animation's callbacks are installed and the first step runs
- * at once. Installed by sub_08012F88.
+ * at once. Installed by actorPickRandomAction.
  */
 void actorPickIdleAnim(Obj *obj)
 {

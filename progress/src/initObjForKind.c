@@ -45,7 +45,7 @@ void objNoopCallbackK(Obj *);
 void objNoopCallbackL(Obj *);
 void objQueueFallTimer(Obj *);
 void objStartKindEvent(Obj *);
-void sub_08011A68(Obj *);
+void actorClearLink(Obj *);
 
 static inline void SetB9(Handle *h, u8 v) {
     h->f9 = v;
@@ -71,7 +71,7 @@ void initObjForKind(Obj *arg0) {
     arg0->f88 = objQueueFallTimer;
     arg0->f8C = 0;
     arg0->f90 = objStartKindEvent;
-    arg0->f94 = sub_08011A68;
+    arg0->f94 = actorClearLink;
     switch (arg0->kind) {
     case 0x2E:
         anim = 0x14;

@@ -34,7 +34,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03005040;
+extern u16 *gCurEntryRef;
 
 /**
  * Per-frame handler for the object's kind value at offset 0x14. It copies the sprite's animation index
@@ -58,7 +58,7 @@ void objHandleKindEvent(void *obj) {
         flagBits &= ~0x10;
         M2C_FIELD(obj, u8 *, 0) = (u8) (flagBits);
         M2C_FIELD(obj, s32 *, 0x48) = 1;
-        target = resolve_entry((u16 **)&(D_03005040), (u32 *)&gRelocBase);
+        target = resolve_entry((u16 **)&(gCurEntryRef), (u32 *)&gRelocBase);
         if (M2C_FIELD(target, s32 *, 0x428) == 0xE) {
             M2C_FIELD(target, M2C_UNK **, 0x20) = &objStartTrackedPos;
         }

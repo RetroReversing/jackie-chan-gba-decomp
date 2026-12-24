@@ -34,7 +34,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03005040;
+extern u16 *gCurEntryRef;
 
 /**
  * Sends msg to the relocated entry stored at 0x03005040, unless the global flag at 0x03003E74 is set.
@@ -45,7 +45,7 @@ void notifyEntryUnlessDisabled(u8 *msg) {
     u16 *target;
 
     if (gType3ActorCount == 0) {
-        target = resolve_entry((u16 **)&(D_03005040), (u32 *)&gRelocBase);
+        target = resolve_entry((u16 **)&(gCurEntryRef), (u32 *)&gRelocBase);
         objHandleMsg(target, msg);
         *msg |= 4;
     }

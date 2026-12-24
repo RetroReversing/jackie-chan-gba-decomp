@@ -1,6 +1,6 @@
 /* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
-u32 uDivide(u8, s32);                           /* extern */
-u8 uModulo(u8, s32);                           /* extern */
+u32 __udivsi3(u8, s32);                           /* extern */
+u8 __umodsi3(u8, s32);                           /* extern */
 
 typedef struct {
     char pad0[0x18];
@@ -72,16 +72,16 @@ void actorUpdateAnimPhase(void *actor) {
             (((SpriteState *) sprite)->m5) = flag1;
             (((SpriteState *) sprite)->m4) = flag1;
             frame = (((SpriteState *) sprite)->m8);
-            quotient = uDivide(frame, 3);
+            quotient = __udivsi3(frame, 3);
             if ((u8)quotient == *(u8 *)0x03000BE8) {
-                if (uModulo(frame, 3) != 1) {
+                if (__umodsi3(frame, 3) != 1) {
                     (((SpriteState *) sprite)->m8) = (u8) (((u8)quotient * 3) + 1);
                     (((SpriteState *) sprite)->m9) = flag1;
                     (((SpriteState *) sprite)->mB) = flag1;
                     newMC = 0xF7 & (((SpriteState *) sprite)->mC);
                     goto block_11;
                 }
-            } else if (uModulo(frame, 3) == 1) {
+            } else if (__umodsi3(frame, 3) == 1) {
                 (((SpriteState *) sprite)->m8) = (u8) (((u8)quotient * 3) + 2);
                 (((SpriteState *) sprite)->m9) = flag1;
                 (((SpriteState *) sprite)->mB) = flag1;

@@ -23,9 +23,9 @@ typedef struct Obj {
     s32 state;
 } Obj;
 extern void actorSetFacingFromTarget(Obj *);
-extern s32 sub_08009AA0(Obj *);
+extern s32 actorTargetSensor(Obj *);
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern s32 D_03002C60;
 extern u8 sub_080181F4(Obj *, void *, s32, s32, s32, s32);
 extern void actorSpawnAttackSprites(Obj *, s32);
@@ -56,7 +56,7 @@ static inline void *resolve(u16 **slot, u32 *anchor) {
  */
 void actorAttackTick(Obj *obj) {
     Obj *self = obj;
-    void *targetHandle = resolve(&curActorPtr, &gRelocBase);
+    void *targetHandle = resolve(&gCurActorRef, &gRelocBase);
     s32 sensor;
 
     if (obj->state == 0) {
@@ -75,7 +75,7 @@ void actorAttackTick(Obj *obj) {
         obj->state = 4;
         return;
     }
-    sensor = sub_08009AA0(obj);
+    sensor = actorTargetSensor(obj);
     if (sensor == 0) {
         Sprite *sprite = obj->sprite;
         sprite->m8 = 8;

@@ -9,7 +9,7 @@ typedef struct { u8 pad[0x28]; u8 f; } Raw;
 typedef struct { u8 lo:3; u8 flip:1; u8 b4:1; u8 b56:2; u8 b7:1; } Bits;
 typedef struct { u8 pad[0x28]; u32 lo:3; s32 s:1; } Sg;
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 void sub_080182B4(Ent *a, Ent *b);
 void objUpdateLinkedChild(void);
 
@@ -27,7 +27,7 @@ static inline void setAnim(Spr *s, int n) {
     s->mC &= 0xF7;
 }
 
-static inline Ent *get0(void) { Ent *r = 0; r = resolve(&curActorPtr, &gRelocBase); return r; }
+static inline Ent *get0(void) { Ent *r = 0; r = resolve(&gCurActorRef, &gRelocBase); return r; }
 static inline Ent *get(void) { Ent *r = 0; r = get0(); return r; }
 
 /**

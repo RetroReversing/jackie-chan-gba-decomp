@@ -27,7 +27,7 @@ extern M2C_UNK objInitCallbackState;
  * Starts the second scripted sequence on an actor. It zeroes the actor's fields at +0x68, +0x6C and
  * +0x70, clears the script cursor at 0x03005240, and sets its length, duration, count and per-frame
  * step callback. It then allocates a slot, links the cursor into scriptCursor, and calls scriptCursorApplyUncounted
- * with the actor. Called by sub_0800B370 and sub_0800CA7C.
+ * with the actor. Called by actorHandleInput and actorHandleScriptInput.
  */
 void actorStartScriptB(void *actor) {
 char *__repair_addr;

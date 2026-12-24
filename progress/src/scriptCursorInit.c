@@ -5,8 +5,8 @@ s32 objTryAllocSlot(s32);
 s32 memFill(void *, s32, s32);
 /**
  * Initialises the script cursor state for an actor: clears its timers and flags, sets up the two
- * gScriptCursors records (cursor and cursorLink) and their callbacks, publishes the cursor through
- * scriptCursor, and allocates a follow-up slot. Its caller is sub_0800B370, which is not yet named.
+ * gScriptCursor records (cursor and cursorLink) and their callbacks, publishes the cursor through
+ * scriptCursor, and allocates a follow-up slot. Its caller is actorHandleInput, which is not yet named.
  */
 void scriptCursorInit(void *arg0) {
     Rec *cursor;

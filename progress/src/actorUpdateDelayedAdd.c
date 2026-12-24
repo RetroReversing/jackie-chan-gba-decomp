@@ -1,4 +1,3 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setPendingValue();                             /* extern */
+void setPendingValue(s32 value);
 
 typedef struct {
     u8 m0;
@@ -37,7 +36,7 @@ typedef struct {
 
 extern s32 gRelocBase;
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 static inline u16 *__resolve(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
@@ -53,7 +52,7 @@ static inline u16 *__resolve(u16 **slot, u32 *anchor) {
 /**
  * Per-frame callback for a delayed add. It sets a flag on the pool record and counts the actor's
  * countdown down by one. When the countdown reaches zero it adds the stored amount to the current
- * actor's +0xE8 field, calls setPendingValue, and marks the actor done.
+ * actor's +0xE8 field, passes the new total to setPendingValue, and marks the actor done.
  */
 void actorUpdateDelayedAdd(void *actor) {
     s32 amount;
@@ -69,9 +68,9 @@ void actorUpdateDelayedAdd(void *actor) {
         amount = (((Rec_sub_08018D54_arg0 *) actor)->m1C);
         if (amount != 0) {
             
-            curActor = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+            curActor = __resolve((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
             (((Rec_sub_08018D54_var_r1 *) curActor)->mE8) = (s32) ((((Rec_sub_08018D54_var_r1 *) curActor)->mE8) + amount);
-            setPendingValue();
+            setPendingValue(((Rec_sub_08018D54_var_r1 *) curActor)->mE8);
         }
         (((Rec_sub_08018D54_arg0 *) actor)->m0) = (u8) (4 | (((Rec_sub_08018D54_arg0 *) actor)->m0));
     }

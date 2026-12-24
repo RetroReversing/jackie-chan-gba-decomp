@@ -23,8 +23,8 @@ extern s32 D_03000A54;
 extern s32 gHeldActorHandle;
 extern s32 D_03000A5C;
 extern s32 gCurObjRef;
-extern s32 D_03000A84;
-extern s32 D_03000A88;
+extern s32 gActorSpriteA;
+extern s32 gActorSpriteB;
 
 /**
  * Releases the stage's saved object references: each slot is passed to objDestroy (which ignores
@@ -39,10 +39,10 @@ void releaseStageObjRefs(void) {
     D_03000A5C = 0;
     objDestroy(gCurObjRef);
     gCurObjRef = 0;
-    objDestroy(D_03000A84);
-    D_03000A84 = 0;
-    objDestroy(D_03000A88);
-    D_03000A88 = 0;
+    objDestroy(gActorSpriteA);
+    gActorSpriteA = 0;
+    objDestroy(gActorSpriteB);
+    gActorSpriteB = 0;
     objDestroy(D_03000A50);
     D_03000A50 = 0;
 }

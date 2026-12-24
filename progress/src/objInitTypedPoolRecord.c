@@ -30,7 +30,7 @@ extern void objSetFlag4C(void);
 extern void objNoopCallbackJ(void);
 extern void objInstallFallCallbacks(void);
 extern void actorStartRepeatSpawn(void);
-extern void sub_08011A68(void);
+extern void actorClearLink(void);
 extern void objCountdownTick(void);
 extern Sub *poolAllocRecord(s32, void *);
 extern u8 gRecordPool[];
@@ -55,7 +55,7 @@ void objInitTypedPoolRecord(Obj *obj) {
     obj->f88 = objInstallFallCallbacks;
     obj->f8C = 0;
     obj->f90 = actorStartRepeatSpawn;
-    obj->f94 = sub_08011A68;
+    obj->f94 = actorClearLink;
     switch (obj->m14) {
     case 0x46:
         recKind = 0x58;

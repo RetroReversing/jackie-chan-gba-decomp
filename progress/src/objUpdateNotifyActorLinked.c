@@ -1,6 +1,6 @@
 /* identical to objLinkChildToActor (matched), with its names changed by decompdecomp */
 extern s32 gRelocBase;
-extern s32 curActorPtr;
+extern s32 gCurActorRef;
 extern u8 D_08022985;
 struct Obj { u8 pad[0xF8]; s32 f8; };
 void resolveHitEffect(void *, void *, void *, u8, s32);
@@ -26,7 +26,7 @@ void objUpdateNotifyActorLinked(void *obj, void *other) {
             linked = 0;
         linked += relocBase;
     }
-    curRef = curActorPtr;
+    curRef = gCurActorRef;
     if (curRef != 0) {
         curRef = *(u16 *)curRef;
         if (curRef & 0x10000)

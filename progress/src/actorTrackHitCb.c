@@ -28,7 +28,7 @@ s32 actorLaunchLinkedPartner(Obj *, s16, s16);
 extern void actorChaseTargetCb(Obj *);
 
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 static inline void *resolve(u16 **slot, u32 *anchor)
 {
@@ -57,7 +57,7 @@ void actorTrackHitCb(Obj *self)
     u32 entry;
 
     {
-        u16 **slot = &curActorPtr;
+        u16 **slot = &gCurActorRef;
         u32 *anchor = &gRelocBase;
         target = (Obj *)*slot;
         base = *anchor;

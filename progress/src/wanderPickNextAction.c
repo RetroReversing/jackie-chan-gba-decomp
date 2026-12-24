@@ -20,7 +20,7 @@ extern u8 D_03005124;
 s32 randNext(void);
 s32 randModulo(s32, s32);
 void wanderStartMove(Actor *, s32, s32);
-s32 sub_080098B0(Actor *, s32, s32);
+s32 actorInTargetBox(Actor *, s32, s32);
 s32 sub_08009834(Actor *, s32, s32);
 s32 sub_08009798(Actor *);
 void sub_08011AC8(Actor *);
@@ -98,8 +98,8 @@ void wanderPickNextAction(Actor *actor) {
         wanderStartMove(actor, x, y);
         return;
     }
-    if (self->child) overlap = sub_080098B0(self, 0x20, 3);
-    else overlap = sub_080098B0(self, 0x18, 3);
+    if (self->child) overlap = actorInTargetBox(self, 0x20, 3);
+    else overlap = actorInTargetBox(self, 0x18, 3);
     if ((overlap & 4) && sub_08009798(actor)) {
         sub_08011AC8(actor);
         return;

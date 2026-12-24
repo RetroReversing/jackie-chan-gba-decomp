@@ -5,7 +5,7 @@ typedef struct { u8 head[0x100]; u8 next[0x100]; Src src[1]; } Level;
 typedef struct { s32 kind; s32 unk4; s32 unk8; } TypeInfo;
 typedef struct { void (*init)(Obj *, Mgr *); u8 pad4[0x18]; } KindInfo;
 extern TypeInfo objTypeTable[];
-extern KindInfo objKindTable[];
+extern KindInfo gObjKindTable[];
 void objSetupFromRecord(Obj *, Src *, u32, s32);
 
 /**
@@ -31,8 +31,8 @@ s32 levelSpawnObjects(Level *level, Mgr *mgr, s32 arg2) {
             objSetupFromRecord(obj, src, bucket, arg2);
             kind = objTypeTable[obj->unkC].kind;
             obj->unk8 = -1;
-            if (objKindTable[kind].init != 0) {
-                objKindTable[kind].init(obj, mgr);
+            if (gObjKindTable[kind].init != 0) {
+                gObjKindTable[kind].init(obj, mgr);
             }
         }
     }

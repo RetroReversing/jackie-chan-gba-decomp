@@ -1,4 +1,3 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,16 +15,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08020D3C();                             /* extern */
-extern M2C_UNK objRunAltCallback;
-extern M2C_UNK objUpdateWander;
+void objRunAltCallback(void *obj);
+void objUpdateWander(void *obj);
 
 typedef struct {
     char pad0[0x18];
     void *m18;
     char pad1C[0x4];
-    void *m20;
-    void *m24;
+    void (*m20)(void *);
+    void (*m24)(void *);
     char pad28[0x3];
     s8 m2B;
 } Rec_sub_08016484_arg0;
@@ -41,7 +39,7 @@ typedef struct {
 /**
  * Puts an object into its wander state. It sets the state byte at 0x2B to 5, clears the record's
  * flags, sets the record's fields at 0x08 to 4 and then installs objRunAltCallback and objUpdateWander
- * as the object's callbacks before calling sub_08020D3C. It is called from actorChooseNextAction.
+ * as the object's callbacks and runs objRunAltCallback once. It is called from actorChooseNextAction.
  */
 void objEnterWanderState(void *obj) {
     void *rec;
@@ -52,7 +50,7 @@ void objEnterWanderState(void *obj) {
     (((Rec_sub_08016484_temp_r2 *) rec)->m9) = 0;
     (((Rec_sub_08016484_temp_r2 *) rec)->mB) = 0;
     (((Rec_sub_08016484_temp_r2 *) rec)->mC) = (u8) (0xF7 & (((Rec_sub_08016484_temp_r2 *) rec)->mC));
-    (((Rec_sub_08016484_arg0 *) obj)->m24) = &objUpdateWander;
-    (((Rec_sub_08016484_arg0 *) obj)->m20) = &objRunAltCallback;
-    sub_08020D3C();
+    (((Rec_sub_08016484_arg0 *) obj)->m24) = objUpdateWander;
+    (((Rec_sub_08016484_arg0 *) obj)->m20) = objRunAltCallback;
+    (((Rec_sub_08016484_arg0 *) obj)->m20)(obj);
 }

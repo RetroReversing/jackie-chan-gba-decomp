@@ -25,7 +25,7 @@ extern M2C_UNK objBeginFade;
 
 extern s32 gRelocBase;
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 static inline u16 *__resolve(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
@@ -50,7 +50,7 @@ void spawnTripleSprite(void *obj) {
     u32 posX;
 
     
-    actor = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    actor = __resolve((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     posX = (u32) (M2C_FIELD(actor, s32 *, 0x5C) << 8) >> 0x10;
     posY = (u32) (M2C_FIELD(actor, s32 *, 0x60) << 8) >> 0x10;
     posZ = (u32) (M2C_FIELD(actor, s32 *, 0x64) << 8) >> 0x10;

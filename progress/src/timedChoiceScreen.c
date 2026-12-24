@@ -22,7 +22,7 @@ u16 *spriteCreateAt(s32, s32, s32);
 void waitFrames(s32);
 void keyPollInput(void);
 void objTryAllocSlot(s32);
-void sub_0801BE90(void *, s32);
+void spriteUpdateAll(void *, s32);
 
 #define AR(x, k, S) if ((u16)(u32)(x) & (0x10000 << (k))) { S }
 #define ZB(x, k, v) if ((u16)(u32)(x) & (0x10000 << (k))) v = 0;
@@ -82,7 +82,7 @@ s32 timedChoiceScreen(void) {
         waitFrames(1);
         keyPollInput();
         objUpdateAll();
-        sub_0801BE90((void *)0x03004B20, 0);
+        spriteUpdateAll((void *)0x03004B20, 0);
         if (*(u16 *)0x03004FD0 & 0x30) {
             sel = !sel;
             if (sel) {
@@ -113,7 +113,7 @@ s32 timedChoiceScreen(void) {
     objDestroy(h2);
     objDestroy(h4);
     objClearUnkeptFlags(&work);
-    sub_0801BE90((void *)0x03004B20, 0);
+    spriteUpdateAll((void *)0x03004B20, 0);
     dead = dead2 + (u32)p1; dead2 = dead;
     dead = dead2 + (u32)p2; dead2 = dead;
     dead = dead2 + (u32)p3; dead2 = dead;

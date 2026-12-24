@@ -1,5 +1,5 @@
 u32 checkCollisionAt(s32, s32, s32, s32);
-s32 lookupObjCell();
+s32 lookupObjCell(void *, s32, s32, s32);
 /**
  * Tries one move step for an object over the grid cells, using lookupObjCell and checkCollisionAt to test
  * the cells it would enter. It writes the new position and the outFlag bit, and returns a step code
@@ -23,7 +23,7 @@ s32 tryObjMoveStep(void *obj, s32 *posX, s32 *posY, s32 *posZ, u32 *outFlag)
   while (0);
   if (flagBit != 0)
   {
-    if (lookupObjCell(obj, x, y) != 0)
+    if (lookupObjCell(obj, x, y, z) != 0)
     {
       *outFlag = 0;
       *posY = (y & 0xFFFFF800) + 0xFFFFFF00;

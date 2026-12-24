@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801CF30();                             /* extern */
+M2C_UNK blockPoolFree();                             /* extern */
 
 /**
  * Releases one list entry: node points 0xC bytes into the entry, and the work is done by the unmatched
- * helper sub_0801CF30. Called from stageTeardown. The name is a guess from the pointer arithmetic.
+ * helper blockPoolFree. Called from stageTeardown. The name is a guess from the pointer arithmetic.
  */
 void releaseListNode(s32 node) {
-    sub_0801CF30(node);
+    blockPoolFree(node);
 }

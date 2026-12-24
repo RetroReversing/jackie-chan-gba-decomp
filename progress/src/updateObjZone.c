@@ -9,7 +9,7 @@ extern u16 stageHeightMap2;
 extern u16 stageHeightMap3;
 extern u8 stageFloorBase;
 
-Table *sub_0801C2F8(void *, void *);
+Table *spriteGetFrameData(void *, void *);
 s32 romEntryLookup(u16);
 s32 heightMapProbe(s32, s32, s32, s32, s32);
 
@@ -35,14 +35,14 @@ static inline Slot *findIdleSlot(Table *t)
 /**
  * Sets the object's zone code (Sub.zone) from three probe tests made at its
  * position, with the height taken from the first idle slot of the table
- * sub_0801C2F8 returns. Each test that passes moves the zone up or down from
+ * spriteGetFrameData returns. Each test that passes moves the zone up or down from
  * the base value in stageFloorBase.
  */
 void updateObjZone(Obj *self)
 {
     s32 probeY;
     Sub *sub = self->m18;
-    Table *table = sub_0801C2F8(gRecordPool, sub);
+    Table *table = spriteGetFrameData(gRecordPool, sub);
 
     probeY = self->m60 + ((findIdleSlot(table)->value - 1) << 8);
     if (heightMapProbe(romEntryLookup(stageHeightMap), self->m5C, self->m60, self->m64, probeY))

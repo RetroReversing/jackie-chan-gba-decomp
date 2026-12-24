@@ -37,43 +37,48 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-s32 blendSlotStep(Slot *s) {
-    u32 *anchor = &gRelocBase;
-    Obj *obj = (Obj *)s->link;
-    u32 base = *anchor;
-    s32 done;
+/**
+ * Advances one blend slot by one frame. The slot's level moves by its step, clamped to 0..0x1000, and
+ * is written to BLDALPHA (0x04000052). When the fade ends it returns the sprite to normal, hands the
+ * slot's state back to the linked object, and returns -1; otherwise it returns 0.
+ */
+s32 blendSlotStep(Slot *slot) {
+    u32 *relocPtr = &gRelocBase;
+    Obj *target = (Obj *)slot->link;
+    u32 relocBase = *relocPtr;
+    s32 finished;
     u16 amount;
-    if (obj) {
-        obj = (Obj *)(u32)*(u16 *)obj;
-        if ((u16)(u32)obj & 0x10000) obj = 0;
-        obj = (Obj *)((u32)obj + base);
+    if (target) {
+        target = (Obj *)(u32)*(u16 *)target;
+        if ((u16)(u32)target & 0x10000) target = 0;
+        target = (Obj *)((u32)target + relocBase);
     }
 
-    do { done = 0; } while (0);
-    if (s->step > 0) {
-        amount = (u16)s->step;
-        if (s->level != 0x1000) {
-            s->level = amount + s->level;
-            if (s->level > 0x1000)
-                s->level = 0x1000;
+    do { finished = 0; } while (0);
+    if (slot->step > 0) {
+        amount = (u16)slot->step;
+        if (slot->level != 0x1000) {
+            slot->level = amount + slot->level;
+            if (slot->level > 0x1000)
+                slot->level = 0x1000;
         } else
-            do { do { do { done = -1; } while (0); } while (0); } while (0);
+            do { do { do { finished = -1; } while (0); } while (0); } while (0);
     } else {
-        amount = (u16)-s->step;
-        if (s->level == 0)
-            do { do { do { done = -1; } while (0); } while (0); } while (0);
-        else if (s->level > amount)
-            { amount = s->level - amount;
-            s->level = amount; }
+        amount = (u16)-slot->step;
+        if (slot->level == 0)
+            do { do { do { finished = -1; } while (0); } while (0); } while (0);
+        else if (slot->level > amount)
+            { amount = slot->level - amount;
+            slot->level = amount; }
         else
-            s->level = done;
+            slot->level = finished;
     }
-    *(volatile u16 *)0x04000052 = (s->level >> 8) | 0x900;
-    if (done) {
+    *(volatile u16 *)0x04000052 = (slot->level >> 8) | 0x900;
+    if (finished) {
         *(volatile u16 *)0x04000052 = 0x908;
-        obj->sprite->flags &= 0xBF;
-        obj->state = s->state;
-        s->link = 0;
+        target->sprite->flags &= 0xBF;
+        target->state = slot->state;
+        slot->link = 0;
         return -1;
     }
     return 0;

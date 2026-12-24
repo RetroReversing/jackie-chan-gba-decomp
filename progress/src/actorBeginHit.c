@@ -17,7 +17,7 @@ typedef struct {
 extern u8 D_083C5290[];
 extern u32 gRelocBase;
 extern u8 idleRateShift;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 u8 objApplyHit(u16 *, u8);
 void objAttachChildIfFlag8(void);
 
@@ -43,7 +43,7 @@ static inline void SetAnim(Spr *spr, s32 n) {
  */
 void actorBeginHit(Task *task) {
     u16 *curActor = (u16 *)task;
-    curActor = resolve_entry(&curActorPtr, &gRelocBase);
+    curActor = resolve_entry(&gCurActorRef, &gRelocBase);
     SetAnim(task->spr, 5);
     objApplyHit(curActor, D_083C5290[idleRateShift]);
     task->callback = objAttachChildIfFlag8;

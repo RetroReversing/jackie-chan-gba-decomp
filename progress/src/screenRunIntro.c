@@ -20,10 +20,10 @@ typedef struct Screen {
 
 extern void loadRomEntryToBg(s32, s32, s32, s32, s32, s32);
 extern void waitFramesOrKeyPress(s32);
-extern void sub_08018ED0(s32);
+extern void sequenceStartScript(s32);
 extern void counterStart(s32, s32);
 extern void seqSetCueId(s32);
-extern void sub_0801CCD6(Screen *);
+extern void paletteFadeStart(Screen *);
 
 #define dmaFill32(value, dst, count) \
 { \
@@ -55,7 +55,7 @@ s32 screenRunIntro(void) {
     loadRomEntryToBg(0xC, 0, 8, 0, 0, screen->m2C);
     if (*(s32 *)0x03003E60 != 0) {
         seqSetCueId(0xFF);
-        sub_08018ED0(0x08376D94);
+        sequenceStartScript(0x08376D94);
     }
     x = 0x1F;
     if (screen->m2C != 0) {
@@ -65,7 +65,7 @@ s32 screenRunIntro(void) {
     screen->m2 = x;
     screen->m3 = x;
     screen->m6 = 1;
-    sub_0801CCD6(screen);
+    paletteFadeStart(screen);
     waitFramesOrKeyPress(0xF0);
     counterStart(7, 0);
     screen->m10 = 0;
@@ -74,7 +74,7 @@ s32 screenRunIntro(void) {
     screen->mC |= 0xFFFF;
     screen->mE |= 0xFFFF;
     screen->m6 = 9;
-    sub_0801CCD6(screen);
+    paletteFadeStart(screen);
     return 1;
 }
 

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK objInitMotionDefaults();                             /* extern */
+void objInitMotionDefaults(void *obj);
 
 typedef struct {
     char pad0[0x10];
@@ -32,7 +31,7 @@ typedef struct {
  * is not confirmed.
  */
 void objInitMotionState(void *obj) {
-    objInitMotionDefaults();
+    objInitMotionDefaults(obj);
     (((Rec_sub_0801F8A8_arg0 *) obj)->m1B) = 2;
     (((Rec_sub_0801F8A8_arg0 *) obj)->m10) = 0;
     (((Rec_sub_0801F8A8_arg0 *) obj)->m1A) = 1;

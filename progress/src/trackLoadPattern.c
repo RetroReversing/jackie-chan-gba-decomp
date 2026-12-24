@@ -1,4 +1,3 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -50,7 +49,7 @@ typedef struct {
  * from the table at arg3+0x10 and resets the player's row timers and counters. It is called by
  * tickTrackPlayer when a pending track starts.
  */
-void trackLoadPattern(void *arg0, f32 unused_parameter, s32 arg2, void *arg3) {
+void trackLoadPattern(void *arg0, void *unused_parameter, s32 arg2, void *arg3) {
     void *temp_r1;
 
     if (arg2 != 0) {

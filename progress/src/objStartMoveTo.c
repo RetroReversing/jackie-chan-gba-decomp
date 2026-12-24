@@ -1,4 +1,4 @@
-s32 uDivide(s32, u16);
+s32 __udivsi3(s32, u16);
 
 typedef struct {
     u8 pad0[0x28];
@@ -68,9 +68,9 @@ void objStartMoveTo(Obj *obj, s32 x, s32 y, s32 z, u16 frames) {
         distZ = z - oz;
         obj->zNeg = 1;
     }
-    obj->stepX = uDivide(distX, frames);
-    obj->stepY = uDivide(distY, frames);
-    obj->stepZ = uDivide(distZ, frames);
+    obj->stepX = __udivsi3(distX, frames);
+    obj->stepY = __udivsi3(distY, frames);
+    obj->stepZ = __udivsi3(distZ, frames);
     obj->frames = frames;
     obj->moving = 1;
 }

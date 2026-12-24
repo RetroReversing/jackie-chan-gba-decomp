@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08005EA0(void *, void *);               /* extern */
+M2C_UNK objMoveAndSettle(void *, void *);               /* extern */
 
 /**
- * Per-frame tick for an object: it runs the probe at sub_08005EA0, then either handles the state flags
+ * Per-frame tick for an object: it runs the probe at objMoveAndSettle, then either handles the state flags
  * set by that probe or counts down the state timer at +0x50 and loads the reload state when it reaches
  * zero. It returns -1 when the object has finished its fall, and 0 otherwise.
  */
@@ -34,7 +34,7 @@ s32 tickObjStateTimer(void *obj) {
 
     posX = (u32) M2C_FIELD(obj, u32 *, 0x6C) >> 1;
     posY = (u32) M2C_FIELD(obj, u32 *, 0x68) >> 1;
-    sub_08005EA0(obj, obj + 0x58);
+    objMoveAndSettle(obj, obj + 0x58);
     if (M2C_FIELD(obj, s32 *, 0x58) & 1) {
         M2C_FIELD(obj, u8 *, 0x28) = (u8) (0x10 | M2C_FIELD(obj, u8 *, 0x28));
         posX &= 0xFFFFFF00;

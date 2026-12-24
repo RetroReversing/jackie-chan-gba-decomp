@@ -19,7 +19,7 @@ struct Obj {
     u32 kind;
     Handle *handle;
     u8 pad1C[4];
-    s32 f20;
+    Func f20;
     u8 pad24[5];
     u8 b29_0:3;
     u8 b29_3:1;
@@ -44,8 +44,9 @@ void objSetFlag4Hook(Obj *);
 void actorSetFlag4C(Obj *);
 void objNoopHookG(Obj *);
 void objSetFallState(Obj *);
-void sub_08016E38(Obj *);
-void sub_08011A68(Obj *);
+void objTickSequence(Obj *);
+void actorClearLink(Obj *);
+void objFallTick(Obj *);
 
 static inline void SetB9(Handle *h, u8 v) {
     h->f9 = v;
@@ -72,8 +73,8 @@ void objSetupKindHooks(Obj *self) {
     self->f40 = objNoopHookG;
     self->f88 = objSetFallState;
     self->f8C = 0;
-    self->f90 = sub_08016E38;
-    self->f94 = sub_08011A68;
+    self->f90 = objTickSequence;
+    self->f94 = actorClearLink;
     switch (self->kind) {
     case 0x20:
         anim = 0x12;
@@ -101,5 +102,5 @@ void objSetupKindHooks(Obj *self) {
     SetB9(self->handle, self->b5);
     self->handle->f10 |= 2;
     obj->f48 = 0;
-    self->f20 = 0x08016EC1;
+    self->f20 = objFallTick;
 }

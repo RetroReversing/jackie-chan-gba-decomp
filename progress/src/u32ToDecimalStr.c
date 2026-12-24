@@ -1,4 +1,4 @@
-extern u32 uDivide(u32, u32);
+extern u32 __udivsi3(u32, u32);
 
 /**
  * Writes an unsigned 32-bit value as a NUL-terminated decimal string into the caller's buffer. It
@@ -14,8 +14,8 @@ u16 u32ToDecimalStr(u32 value, u8 *out) {
     do {
         u8 digit;
 
-        place = uDivide(place, 10);
-        digit = uDivide(value, place);
+        place = __udivsi3(place, 10);
+        digit = __udivsi3(value, place);
         out[len++] = digit + '0';
         value -= digit * place;
     } while (place > 1);

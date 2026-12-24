@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801F80C();                             /* extern */
+M2C_UNK soundStop();                             /* extern */
 
 /**
- * Stops the current sound sequence when one is active. If seqActive is nonzero it calls sub_0801F80C
+ * Stops the current sound sequence when one is active. If seqActive is nonzero it calls soundStop
  * to stop the playback and then clears the flag. It is called from three places (stageLoadLevel,
  * saveSlotTransfer, menuMoveCursor) and is a guess from the names of the flag and the callee.
  */
 void seqStopIfActive(void) {
     if (*(s32 *)0x03002C50 != 0) {
-        sub_0801F80C();
+        soundStop();
         *(s32 *)0x03002C50 = 0;
     }
 }

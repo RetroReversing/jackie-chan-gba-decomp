@@ -20,27 +20,27 @@ M2C_UNK setSharedWord(s32);                          /* extern */
 M2C_UNK updateEntryFlags(M2C_UNK *, s32);               /* extern */
 M2C_UNK objClearUnkeptFlags(M2C_UNK *);                    /* extern */
 M2C_UNK menuRunLoop();                             /* extern */
-M2C_UNK sub_0801BB0C(s32, s32, s32, s32);           /* extern */
-M2C_UNK sub_0801BB7C(s32);                          /* extern */
-M2C_UNK sub_0801BBBA(s32);                          /* extern */
-M2C_UNK sub_0801BF1A(s32, M2C_UNK *);               /* extern */
+M2C_UNK spriteSystemInit(s32, s32, s32, s32);           /* extern */
+M2C_UNK spriteSystemStop(s32);                          /* extern */
+M2C_UNK spritePaletteResetSlots(s32);                          /* extern */
+M2C_UNK poolForEachRecord(s32, M2C_UNK *);               /* extern */
 extern M2C_UNK objSetFlagBit4;
 
 /**
  * Runs the menu screen from start to finish. It fills a flag buffer with updateEntryFlags, sets up the
- * screen tables with sub_0801BB0C, runs the menu loop in menuRunLoop, and clears the unkept flags
+ * screen tables with spriteSystemInit, runs the menu loop in menuRunLoop, and clears the unkept flags
  * before returning.
  */
 void screenRunMenu(void) {
     u8 flagBuf[0x100];
 
     updateEntryFlags((M2C_UNK *)flagBuf, 1);
-    sub_0801BB0C(0x1C, 0x03003160, 0x03004AE0, 0);
+    spriteSystemInit(0x1C, 0x03003160, 0x03004AE0, 0);
     setSharedWord(0x03003160);
     menuRunLoop();
     setSharedWord(0x03004B20);
-    sub_0801BB7C(0x03003160);
-    sub_0801BF1A(0x03004B20, &objSetFlagBit4);
-    sub_0801BBBA(0x03004B20);
+    spriteSystemStop(0x03003160);
+    poolForEachRecord(0x03004B20, &objSetFlagBit4);
+    spritePaletteResetSlots(0x03004B20);
     objClearUnkeptFlags((M2C_UNK *)flagBuf);
 }

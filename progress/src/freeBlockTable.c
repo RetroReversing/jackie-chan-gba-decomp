@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801CF30(s32);                          /* extern */
+M2C_UNK blockPoolFree(s32);                          /* extern */
 
 /**
  * Releases every entry of the 32-slot block table at 0x03005050 by passing each stored pointer to
- * sub_0801CF30. Called by stageTeardown when a stage ends.
+ * blockPoolFree. Called by stageTeardown when a stage ends.
  */
 void freeBlockTable(void) {
     s32 *entry;
@@ -30,7 +30,7 @@ void freeBlockTable(void) {
     i = 0;
     entry = (s32 *)0x03005050;
     do {
-        sub_0801CF30((*entry));
+        blockPoolFree((*entry));
         (s8 *)entry += 4;
         i += 1;
     } while (i <= 0x1FU);

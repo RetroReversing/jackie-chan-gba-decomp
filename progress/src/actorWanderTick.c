@@ -2,7 +2,7 @@ typedef struct { u8 pad[4]; u8 timer; u8 pad5[0x1B]; void (*m20)(void *); u8 pad
     u8 f28; u8 pad29[0x1B]; s32 m44; s32 m48; u8 pad4C[0xC]; s32 m58; u8 pad5C[0xC]; s32 m68; s32 m6C; s32 m70; } Obj;
 void objEnterPausedState(Obj *, void (*)(void));
 void actorSetupWanderDefaults(Obj *);
-s32 sub_080098B0(Obj *, s32, s32);
+s32 actorInTargetBox(Obj *, s32, s32);
 void actorSetFacingFromTarget(Obj *);
 void actorChooseNextAction(void);
 void objStartWander(void *);
@@ -46,7 +46,7 @@ void actorWanderTick(Obj *actor) {
     } else if (!(obj->m58 & 1)) {
         actorSetupWanderDefaults(actor);
     } else {
-        result = sub_080098B0(obj, 0x32, 5);
+        result = actorInTargetBox(obj, 0x32, 5);
         if (result) {
             if (result & 1)
                 obj->m70 = obj->m48;

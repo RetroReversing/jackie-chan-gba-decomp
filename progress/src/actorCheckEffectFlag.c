@@ -1,5 +1,5 @@
 extern u8 *gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern void *actorSpawnChildSprite(s32, void *, s32, s32, s32);
 extern void actorUpdateOrderFlag(void *, u16 *);
 extern void actorBeginTargetCheck(void);
@@ -19,7 +19,7 @@ void actorCheckEffectFlag(struct Obj *obj) {
     u32 actorRec;
     u8 *relocBase;
     struct New *effect;
-    actorSlot = &curActorPtr;
+    actorSlot = &gCurActorRef;
     relocBasePtr = &gRelocBase;
     actorRec = (u32)*actorSlot;
     do { relocBase = *relocBasePtr; } while (0);

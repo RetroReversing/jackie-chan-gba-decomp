@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08016F20;
+extern M2C_UNK objPickNextAnimStep;
 
 /**
  * Puts an actor into a timed wait state. It clears the sub-record's counters and flag bit 0x08, sets
- * the wait timer at offset 0x122 to 200, and installs sub_08016F20 as the actor's update callback.
+ * the wait timer at offset 0x122 to 200, and installs objPickNextAnimStep as the actor's update callback.
  * Called from objUpdateLinkedChild and actorCheckRecordFlag. The purpose is inferred from the code shape.
  */
 void actorStartWaitState(void *actor) {
@@ -32,5 +32,5 @@ void actorStartWaitState(void *actor) {
     M2C_FIELD(sub, s8 *, 0xB) = 0;
     M2C_FIELD(sub, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sub, u8 *, 0xC));
     M2C_FIELD(actor, s16 *, 0x122) = 0xC8;
-    M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_08016F20;
+    M2C_FIELD(actor, M2C_UNK **, 0x20) = &objPickNextAnimStep;
 }

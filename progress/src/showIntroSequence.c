@@ -6,9 +6,9 @@ extern Screen gScreen;
 extern s32 D_03003E60;
 void loadRomEntryToBg(s32, s32, s32, s32, s32, s32);
 void waitVBlankSeconds(s32);
-void sub_08018ED0(const void *);
+void sequenceStartScript(const void *);
 void counterStart(s32, s32);
-void sub_0801CCD6(Screen *);
+void paletteFadeStart(Screen *);
 
 static inline void clearMap(Screen *f) {
     vu32 zero = 0;
@@ -24,7 +24,7 @@ static inline void fadeOut(Screen *s) {
     if (s->m2C != 0) { s->m14 = s->m2C; s->mC |= 0xFFFF; }
     setColour(s, color);
     s->mode = 1;
-    sub_0801CCD6(s);
+    paletteFadeStart(s);
     waitVBlankSeconds(3);
 }
 static inline void fadeIn(Screen *s) {
@@ -33,7 +33,7 @@ static inline void fadeIn(Screen *s) {
     s->mC |= 0xFFFF;
     s->mE = 0;
     s->mode = 9;
-    sub_0801CCD6(s);
+    paletteFadeStart(s);
 }
 static inline void setKeys(Screen *s, u16 m) { s->m8 |= m; }
 
@@ -48,7 +48,7 @@ s32 showIntroSequence(void) {
     *(u16 *)0x04000008 = 0x1D00;
     *(u16 *)0x04000000 = 0x100;
     if (D_03003E60 != 0) {
-        sub_08018ED0((const void *)0x08377D18);
+        sequenceStartScript((const void *)0x08377D18);
     }
     loadRomEntryToBg(0xD, 0, 8, 0, 0, gScreen.m2C);
     fadeOut(&gScreen);

@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0xE0]; s32 mE0; } Def;
 typedef struct { u8 m0; u8 pad[11]; } Anim;
 extern u32 gRelocBase;
 extern u8 idleRateShift;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern Anim gObjAnimTable[];
 extern u8 idleAltChanceTable[];
 s32 randNext(void);
@@ -56,7 +56,7 @@ void actorIdleStep(Obj *o)
     do { self = o; } while (0);
     childSlot = &self->m84;
     child = (Obj *)resolve(childSlot, &gRelocBase);
-    actorDef = (Def *)curActorPtr;
+    actorDef = (Def *)gCurActorRef;
     if (actorDef) {
         actorDef = (Def *)(u32)*(u16 *)actorDef;
         if ((u32)actorDef & 0x10000)

@@ -14,7 +14,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 /**
  * Same as objStartEaseCallback: starts an ease on the current actor by setting its ease value from the
@@ -26,7 +26,7 @@ void objStartEaseCallbackAlt(s32 obj) {
     s32 actor;
 
     actor = 0;
-    actor = (s32)resolve_entry((u16 **)&(curActorPtr), (u32 *)&gRelocBase);
+    actor = (s32)resolve_entry((u16 **)&(gCurActorRef), (u32 *)&gRelocBase);
     actorSetEaseValue((u16 *)actor, D_03003C84);
     objInstallStepCallback(obj);
 }

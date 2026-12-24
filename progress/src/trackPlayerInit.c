@@ -28,7 +28,7 @@ typedef struct {
     u8 pad[0x42];
     u8 flag;
 } Glob4e0;
-extern Glob4e0 *D_03005474;
+extern Glob4e0 *gBankState;
 
 /**
  * Initialises a track player to its starting state: it clears the counters and pattern pointers and
@@ -49,5 +49,5 @@ void trackPlayerInit(Obj4e0 *obj) {
     obj->fld_24 = 0;
     obj->fld_25 = 0;
     obj->fld_4C = 0x80000000;
-    obj->fld_52 = D_03005474->flag ? 2 : 1;
+    obj->fld_52 = gBankState->flag ? 2 : 1;
 }

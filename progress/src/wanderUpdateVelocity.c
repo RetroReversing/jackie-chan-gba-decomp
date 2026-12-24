@@ -40,7 +40,7 @@ s32 sub_08009834(Actor *, s32, s32);
 s32 sub_08003964(void);
 s32 sub_0800397C(s32, s32);
 void wanderStartRandomMove(Actor *);
-void sub_080110A8(Actor *);
+void actorInitCreature(Actor *);
 void sub_080118E0(Actor *);
 
 extern const u8 gActorWanderAnims[];
@@ -119,7 +119,7 @@ void wanderUpdateVelocity(Actor *actor) {
         }
         if (isAttacking) {
             if (sub_0800397C(sub_08003964(), 0xFF) == 0)
-                self->state = sub_080110A8;
+                self->state = actorInitCreature;
             return;
         }
         if (actor->velX || actor->velZ || actor->velY) {
@@ -141,7 +141,7 @@ void wanderUpdateVelocity(Actor *actor) {
         }
     } else {
         if (isAttacking) {
-            self->state = sub_080110A8;
+            self->state = actorInitCreature;
             return;
         }
         self->state = sub_080118E0;

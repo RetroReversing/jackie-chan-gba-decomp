@@ -36,7 +36,7 @@ typedef struct {
 /**
  * Switches the object to its animation-9 step: sets its sprite's animation state to 9, clears the
  * sprite's flags, and installs actorFlipOnAnimEnd as the object's next step callback at +0x20. Called
- * from sub_08016F20 and objCheckAgainstLinked.
+ * from objPickNextAnimStep and objCheckAgainstLinked.
  */
 void objEnterAnimStep9(void *arg0) {
     s32 animState;

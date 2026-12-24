@@ -6,13 +6,13 @@ struct Obj {
     u8 pad29[0x1B]; s32 m44; s32 m48; u8 pad4C[0x1C]; s32 m68; s32 m6C; s32 m70;
 };
 extern void sub_080199B4(void);
-extern void sub_080193A4(void);
+extern void objHopWaitStep(void);
 u32 objActorOutOfRange(Obj *, s32, s32);
 
 /**
  * Per-frame step for an object that is pausing before a hop. While the pause timer at +0x44 runs, it
  * counts down and installs objEnterLandedState as the callback. When the timer ends it checks the
- * screen edges, turns and sets the hop speed toward the open side, then switches to sub_080193A4 for
+ * screen edges, turns and sets the hop speed toward the open side, then switches to objHopWaitStep for
  * the next phase.
  */
 void objHopStep(Obj *obj) {
@@ -43,7 +43,7 @@ void objHopStep(Obj *obj) {
                     obj->m48 = 8;
                 }
                 objAlias->m68 = 0x200;
-                obj->m20 = sub_080193A4;
+                obj->m20 = objHopWaitStep;
             }
         }
     }

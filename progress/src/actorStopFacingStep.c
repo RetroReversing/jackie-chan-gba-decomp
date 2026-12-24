@@ -16,7 +16,7 @@ typedef struct {
 
 /**
  * Ends an actor's facing step: sets the state of its facing record to 0x4C, clears bit 0x08 of the
- * record flags, and sets the actor's callback to NULL. Called by spawnTripleSprite and sub_08007334.
+ * record flags, and sets the actor's callback to NULL. Called by spawnTripleSprite and actorSpawnSideSprites.
  */
 void actorStopFacingStep(void *actor) {
     s32 state;

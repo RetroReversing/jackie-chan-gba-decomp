@@ -22,13 +22,13 @@ extern s32 gSequenceJumpPending;
 extern s32 D_03004FC0;
 extern Entry D_080223C0[];
 
-void sub_080047FC(void);
+void systemHardwareInit(void);
 void initTableAndTimerChannel(void);
 void saveSlotCheckIfEnabled(void);
 s32 vcountIrqSetup(void);
 void screenRunUntilBPressed(void *);
-void sub_0801C9E8(S *);
-void sub_0801BB0C(s32, void *, S *, s32);
+void paletteFadeInit(S *);
+void spriteSystemInit(s32, void *, S *, s32);
 void setSharedWord(void *);
 void initMainSlotBuf(void);
 void resetObjListAndInit(void);
@@ -36,9 +36,9 @@ void runFrameHousekeeping(void);
 u16 runSequenceFromStart(void);
 s32 titleMenuLoop(void);
 s32 showIntroSequence(void);
-s32 sub_0800DD68(void);
+s32 menuRunSelectScreen(void);
 s32 advanceSequenceStage(void);
-s32 sub_080015C4(void *, s32);
+s32 stageRun(void *, s32);
 s32 sequenceRunAttractScene(void);
 s32 screenRunIntro(void);
 void *romEntryLookup(u16);
@@ -52,7 +52,7 @@ void gameMainLoop(void) {
     u8 savedValue;
     void *entryData;
 
-    sub_080047FC();
+    systemHardwareInit();
     for (idx = 0; idx < 3; idx++) {
         nameLetters[idx] = 0;
     }
@@ -67,8 +67,8 @@ void gameMainLoop(void) {
     gScreen.b1 = 0x10;
     gScreen.f14 = (void *)0x05000000;
     gScreen.f18 = (void *)0x05000200;
-    sub_0801C9E8(&gScreen);
-    sub_0801BB0C(0x1C, gRecordPool, &gScreen, 0);
+    paletteFadeInit(&gScreen);
+    spriteSystemInit(0x1C, gRecordPool, &gScreen, 0);
     setSharedWord(gRecordPool);
     initMainSlotBuf();
     D_03000B30 = 0;
@@ -89,19 +89,19 @@ void gameMainLoop(void) {
             D_03000B32 = showIntroSequence();
             break;
         case 5:
-            D_03000B32 = sub_0800DD68();
+            D_03000B32 = menuRunSelectScreen();
             break;
         case 6:
             D_03000B32 = advanceSequenceStage();
             break;
         case 2:
-            D_03000B32 = sub_080015C4(0, 0);
+            D_03000B32 = stageRun(0, 0);
             break;
         case 9:
             savedValue = gSequenceStage;
             entryData = romEntryLookup(D_080223C0[D_03000B30].id);
             gSequenceStage = D_080223C0[D_03000B30].value;
-            sub_080015C4(entryData, 0);
+            stageRun(entryData, 0);
             gSequenceStage = savedValue;
             D_03000B32 = 1;
             D_03000B30++;
@@ -113,7 +113,7 @@ void gameMainLoop(void) {
             savedValue = gSequenceStage;
             D_03004FC0 = -1;
             gSequenceStage = 0xE;
-            D_03000B32 = sub_080015C4(0, 0);
+            D_03000B32 = stageRun(0, 0);
             D_03004FC0 = 0;
             gSequenceStage = savedValue;
             break;

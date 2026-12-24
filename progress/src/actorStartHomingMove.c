@@ -1,4 +1,4 @@
-extern u32 uDivide(u32, u32);
+extern u32 __udivsi3(u32, u32);
 extern void objTickDelayThenDone(void);
 
 typedef struct Obj {
@@ -23,7 +23,7 @@ typedef struct Obj {
 } Obj;
 
 extern void actorUpdateOrderFlag(Obj *, Obj *);
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u8 *gRelocBase;
 
 /**
@@ -34,7 +34,7 @@ extern u8 *gRelocBase;
  * and switches the actor to objTickDelayThenDone.
  */
 void actorStartHomingMove(Obj *actor) {
-    u32 *slotPtr = (u32 *)&curActorPtr;
+    u32 *slotPtr = (u32 *)&gCurActorRef;
     u32 *anchorPtr = (u32 *)&gRelocBase;
     u32 target = *slotPtr;
     u32 base;
@@ -63,10 +63,10 @@ void actorStartHomingMove(Obj *actor) {
     if (actor->m5C > ((Obj *)target)->m5C)
         dx = actor->m5C - ((Obj *)target)->m5C;
     if (dx > dy) {
-        actor->m70 = uDivide(dy, uDivide(dx >> 8, 3));
+        actor->m70 = __udivsi3(dy, __udivsi3(dx >> 8, 3));
         actor->m68 = 0x300;
     } else {
-        actor->m68 = uDivide(dx, uDivide(dy >> 8, 3));
+        actor->m68 = __udivsi3(dx, __udivsi3(dy >> 8, 3));
         actor->m70 = 0x300;
     }
     actor->m44 = 0xA0;

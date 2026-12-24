@@ -4,7 +4,7 @@ typedef struct Obj Obj;
 struct Obj { u8 pad0[0x18]; Spr *spr; u8 pad1C[0x40]; s32 x, y, z; u8 pad68[0x30]; Floor cache[8]; u8 padD8[1]; };
 typedef struct { u8 pad0[0x18]; Spr *spr; u8 pad1C[0x40]; s32 x, y, z; u8 pad68[0x70]; u8 d8lo : 3; u8 airborne : 1; u8 d8hi : 4; } Def;
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u8 stageFloorBase;
 extern u16 stageHeightMap, stageHeightMap2, stageHeightMap3;
 s32 romEntryLookup(u16);
@@ -31,7 +31,7 @@ void objSnapToFloor(Obj *actor)
 
     self = actor;
     {
-        u16 **slot = &curActorPtr;
+        u16 **slot = &gCurActorRef;
         u32 *anchor = &gRelocBase;
         spawnDef = (Def *)*slot;
         do { relocBase = *anchor; } while (0);

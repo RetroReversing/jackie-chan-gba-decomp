@@ -1,4 +1,3 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK actorShiftPosHistory();                             /* extern */
+void actorShiftPosHistory(void *actor);
 
 typedef struct {
     char pad0[0xEC];
@@ -28,6 +27,6 @@ typedef struct {
  * at +0xEC. The flag is set once a new position has been recorded for motion interpolation.
  */
 void actorShiftPosAndFlag(void *actor) {
-    actorShiftPosHistory();
+    actorShiftPosHistory(actor);
     (((Rec_sub_080183EC_arg0 *) actor)->mEC) = (u8) (1 | (((Rec_sub_080183EC_arg0 *) actor)->mEC));
 }

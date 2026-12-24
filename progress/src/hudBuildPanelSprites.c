@@ -37,8 +37,8 @@ typedef struct { u32 min[4]; u8 anim; } Tier;
 extern Tier sTierThresholds[];
 u16 *objSpawnEntity(s32);
 u32 tierForValue(s32, u32);
-u32 uDivide(u32, u32);
-u32 uModulo(u32, u32);
+u32 __udivsi3(u32, u32);
+u32 __umodsi3(u32, u32);
 
 #define RA(o, h) { o = (Obj *)(h); { u32 base = gRelocBase; if (o) { o = (Obj *)(u32)*(u16 *)o; o = (Obj *)((u8 *)o + base); } } }
 #define RAF(o, h) { o = (Obj *)(h); { base = gRelocBase; if (o) { o = (Obj *)(u32)*(u16 *)o; o = (Obj *)((u8 *)o + base); } } }
@@ -129,7 +129,7 @@ void hudBuildPanelSprites(u8 id, Pos *pos) {
         t7 = 1; do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { i = 0; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);  bank = sv;
         while (1) { t0 = t7 << 2; t0 += t7; t7 = t0 << 1; i = (u8)(i + 1); if (i > 5) break; }
         t0 = ix; t0 += b8; if ((u16)t0 & (0x10000 << 7)) { i = 0; t0 = 0; } else i = (u32)&gSaveSnapshot[0][0].value; t0 += i; t0 = *(u32 *)t0; t1 = t7; ZB(t0, 13, t1) sv = bank; ZB(t1, 12, sv)
-        t6 = uModulo(t0, t1);
+        t6 = __umodsi3(t0, t1);
         i = 0; bank = sv;
         t1 = b2; ZB(t6, 15, t1) t0 = t1 + bank; t0 <<= 3; row = t0;
         do {
@@ -139,7 +139,7 @@ void hudBuildPanelSprites(u8 id, Pos *pos) {
             if (obj) { obj = (Obj *)(u32)*(u16 *)obj; ZB(obj, 10, obj) obj = (Obj *)((u32)obj + t1); }
             t1 = (u32)obj->spr; t0 = i << 3; bank = (u32)pos; ZB(t6, 13, bank) bank = ((Pos *)bank)->x4; t0 = bank + t0; ((Spr *)t1)->x = t0;
             obj->spr->y = pos->y + b16;
-            t7 = uDivide(t7, 10);
+            t7 = __udivsi3(t7, 10);
             t0 = 0; t1 = i + 1;
             while (t6 >= t7) { t6 -= t7; t0 = (u8)(t0 + 1); }
             { Spr *s = obj->spr; if (t0) s->frame = t0 + 0x19; else s->frame = 0x23; }

@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 s32 poolAllocRecord(s32, s32);                         /* extern */
+void objTickRepeatTimer(void *);
 
 /**
  * Sets up an object's pool record. It allocates a record with id 0x7C from the shared pool at
- * 0x03004B20 and stores it in the object's handle at +0x18, then stores a constant at +0x20. The
- * meaning of that constant is not yet confirmed, and the function has no direct callers in the C
- * source.
+ * 0x03004B20 and stores it in the object's handle at +0x18, then installs objTickRepeatTimer as the per-frame
+ * callback at +0x20. The function has no direct callers in the C source.
  */
 void objSetupPoolRecord(void *obj) {
     M2C_FIELD(obj, s32 *, 0x18) = poolAllocRecord(0x7C, 0x03004B20);
-    M2C_FIELD(obj, s32 *, 0x20) = 0x08002029;
+    M2C_FIELD(obj, void (**)(void *), 0x20) = objTickRepeatTimer;
 }

@@ -54,7 +54,7 @@ typedef struct {
     u16 m6;
 } Range;
 
-void sub_080123EC(void);
+void objInitKindTables(void);
 s32 randNext(void);
 u32 randModulo(u32, u32);
 u16 *spawnSpriteAt(s32, int, u16, u16);
@@ -113,7 +113,7 @@ void objInitByKind(Obj *arg0) {
     s32 posX;
     s32 posY;
 
-    sub_080123EC();
+    objInitKindTables();
     arg0->f34 = objUpdateNotifyActor;
     arg0->f38 = objNoopInitHook;
     arg0->f3C = objNoopInitHandler;

@@ -24,14 +24,14 @@ extern u32 gRelocBase;
 void objApplyHit(Actor *, u8);
 void actorLaunchLinkedPartner(Actor *, s32, s32);
 void objClearSubState(Actor *);
-void objSetAnimTier(void);
+s32 objSetAnimTier(u32);
 void actorInitState(Actor *);
-void sub_0800C524(Actor *);
+void actorFinishLinkedSprite(Actor *);
 
 /**
  * Handles a hit on an actor. Resolves its linked partner (the second partner is checked for a
  * 0x20000 flag and the trap runs if it is set). Applies the hit, stores hitParam, and picks the next
- * step: sub_0800C524 for the idle states 0, 0x21 and 0x42, otherwise actorInitState. A partner that
+ * step: actorFinishLinkedSprite for the idle states 0, 0x21 and 0x42, otherwise actorInitState. A partner that
  * is in state 4 gets its sprite flag 0x10 set and its sub-state cleared. If the actor had a partner
  * that is not in state 4, the partner is launched. Called from several actor hit and target routines.
  */
@@ -44,7 +44,7 @@ void actorOnHit(Actor *self, s32 hitParam, u8 hitKind) {
     objApplyHit(self, hitKind);
     self->f7C = hitParam;
     if (self->f2C == 0 || self->f2C == 0x21 || self->f2C == 0x42) {
-        self->step = sub_0800C524;
+        self->step = actorFinishLinkedSprite;
     } else {
         void (*nextStep)(Actor *) = actorInitState;
         Actor *partner;
@@ -61,5 +61,5 @@ void actorOnHit(Actor *self, s32 hitParam, u8 hitKind) {
             actorLaunchLinkedPartner(self, 0, 0);
     }
     self->fFC = 0;
-    objSetAnimTier();
+    objSetAnimTier(0);
 }

@@ -19,10 +19,10 @@ extern u32 gRelocBase;
 extern void *gHeldObj;
 extern u8 gCmdByte;
 void objClearUnkeptFlags(void *);
-void sub_0801CF30(void *);
+void blockPoolFree(void *);
 
 /**
- * Releases the object in gHeldObj if one is held: it clears the object's flags, calls sub_0801CF30 on
+ * Releases the object in gHeldObj if one is held: it clears the object's flags, calls blockPoolFree on
  * it, and sets gHeldObj to NULL. It then marks the current actor's record with flag 0x10 and sets
  * gCmdByte to 0xFF. It is called by actorRepeatCountdownCb.
  */
@@ -32,7 +32,7 @@ void actorClearHeld(void) {
     actor = (Obj *)resolve_entry(&gHeldActorHandle, &gRelocBase);
     do { if (gHeldObj) {
         objClearUnkeptFlags(gHeldObj);
-        sub_0801CF30(gHeldObj);
+        blockPoolFree(gHeldObj);
         gHeldObj = 0;
     }
     actor->m18->mC |= 0x10; } while (0);

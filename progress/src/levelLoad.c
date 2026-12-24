@@ -24,18 +24,18 @@ typedef struct LevelTable {
     u32 ofs[1];
 } LevelTable;
 extern void *blockPoolAlloc(s32);
-extern void sub_0801CF30(void *);
+extern void blockPoolFree(void *);
 extern void poolReset(void *);
-extern void sub_0800A3F0(void *);
+extern void levelMapNamesToKinds(void *);
 extern u8 *romEntryLookup(s32);
-extern u8 sub_0801DB90(void *);
-extern void sub_0801DBAC(void *, void *);
+extern u8 lzwIsCompressed(void *);
+extern void lzwDecompress(void *, void *);
 extern void levelSpawnObjects(void *, void *, void *);
 extern void spatialGridBuild(void *);
 
 static inline void loadBlock(u32 *src, void *dst) {
-    if (sub_0801DB90(src)) {
-        sub_0801DBAC(src, dst);
+    if (lzwIsCompressed(src)) {
+        lzwDecompress(src, dst);
     } else {
         vu32 *dma = (vu32 *)0x040000D4;
         dma[0] = (u32)(src + 1);
@@ -74,7 +74,7 @@ void *levelLoad(u8 id, Level *level) {
     poolReset(grid);
     objs = blockPoolAlloc(0xA00);
     names = blockPoolAlloc(0x100);
-    sub_0800A3F0(names);
+    levelMapNamesToKinds(names);
     base = romEntryLookup(0x1B);
     data = getData(base, getEntry(base, id)->nameOfs);
     if (data) {
@@ -86,7 +86,7 @@ void *levelLoad(u8 id, Level *level) {
     spatialGridBuild(grid);
     grid->width = level->maps[grid->level]->width >> 5;
     grid->height = level->maps[grid->level]->height >> 5;
-    sub_0801CF30(names);
-    sub_0801CF30(objs);
+    blockPoolFree(names);
+    blockPoolFree(objs);
     return grid;
 }

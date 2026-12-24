@@ -17,8 +17,8 @@ typedef struct State {
     s32 m17C;
     u32 m180;
 } State;
-extern State *D_03005474;
-#define gState D_03005474
+extern State *gBankState;
+#define gState gBankState
 struct Child;
 typedef struct ChildVt { u32 m0, m4; u8 (*draw)(struct Child *, u32 *, u32); } ChildVt;
 typedef struct Child { ChildVt *vt; u8 pad4[9]; u8 mD; } Child;
@@ -32,8 +32,8 @@ typedef struct Obj {
     u8 padC[8];
     s32 m14;
 } Obj;
-void sub_08020654(Obj *, u32 *);
-void sub_080206A4(Obj *, u32 *, u32, u32);
+void soundApplyEcho(Obj *, u32 *);
+void soundApplyFilter(Obj *, u32 *, u32, u32);
 
 /**
  * Draws this object's child sprites into the frame buffer, in the layer order the game needs.
@@ -88,7 +88,7 @@ u8 objDrawChildren(Obj *obj, u32 *frameBuf, u32 drawParam) {
             }
         }
         if (groupVisible == 0)
-            sub_08020654(obj, frameBuf);
+            soundApplyEcho(obj, frameBuf);
     }
     if (gState->m41 == 0) {
         for (idx = obj->h->sub->count; idx < obj->h->m0C; idx++) {
@@ -103,7 +103,7 @@ u8 objDrawChildren(Obj *obj, u32 *frameBuf, u32 drawParam) {
             clamped = 0x55;
         state->m180 = clamped;
         if (state->m17C != 0 && clamped != 0)
-            sub_080206A4(obj, frameBuf, clamped, obj->h->m0C);
+            soundApplyFilter(obj, frameBuf, clamped, obj->h->m0C);
     }
     if (gState->m40 == 0) {
         if (drawn == 0 && (gState->ctx->m30->m8->m18->m1B != 0 || (gState->ctx->mC & 0x20))) {

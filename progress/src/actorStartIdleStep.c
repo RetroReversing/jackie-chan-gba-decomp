@@ -5,7 +5,7 @@ struct Obj { u8 pad0[0x18]; Spr *sprite; u8 pad1C[4]; void (*update)(Obj *); voi
 void objResetStateCommon(Obj *);
 void sub_08009A3C(Obj *);
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 static inline void sprSetAnim(Spr *s, u8 anim) {
     s->anim = anim;
@@ -14,24 +14,29 @@ static inline void sprSetAnim(Spr *s, u8 anim) {
     s->flags &= 0xF7;
 }
 
+/**
+ * Starts an actor's idle step: sets the idle animation, then faces the sprite toward the current actor
+ * based on their positions. It also sets the update callbacks and the step timer. Called when an actor
+ * starts its motion phase.
+ */
 void actorStartIdleStep(Obj *arg0) {
     Obj *obj = arg0;
-    u32 p;
-    u32 base;
-    u32 *anchor;
-    u16 **slot;
+    u32 target;
+    u32 relocBase;
+    u32 *relocPtr;
+    u16 **targetSlot;
 
-    slot = &curActorPtr;
-    anchor = &gRelocBase;
-    p = (u32)*slot;
-    do { base = *anchor; } while (0);
-    if (p) {
-        p = *(u16 *)p;
-        if (p & 0x10000) base = 0;
-        p += base;
+    targetSlot = &gCurActorRef;
+    relocPtr = &gRelocBase;
+    target = (u32)*targetSlot;
+    do { relocBase = *relocPtr; } while (0);
+    if (target) {
+        target = *(u16 *)target;
+        if (target & 0x10000) relocBase = 0;
+        target += relocBase;
     }
     sprSetAnim(arg0->sprite, 9);
-    if (arg0->m5C < ((Obj *)p)->m5C) {
+    if (arg0->m5C < ((Obj *)target)->m5C) {
         arg0->f3 = 1;
         arg0->sprite->flags &= 0xFE;
     } else {

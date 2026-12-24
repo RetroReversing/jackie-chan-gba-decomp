@@ -15,7 +15,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 /**
  * Starts an ease on the current actor. It sets the actor's ease value from the shared byte at
@@ -27,7 +27,7 @@ void objStartEaseCallback(s32 obj) {
     s32 actor;
 
     actor = 0;
-    actor = (s32)resolve_entry((u16 **)&(curActorPtr), (u32 *)&gRelocBase);
+    actor = (s32)resolve_entry((u16 **)&(gCurActorRef), (u32 *)&gRelocBase);
     actorSetEaseValue((u16 *)actor, D_03003C84);
     objInstallStepCallback(obj);
 }

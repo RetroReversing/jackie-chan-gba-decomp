@@ -17,7 +17,7 @@ void objUpdateAll(void);
 void waitFrames(s32);
 void keyPollInput(void);
 void objTryAllocSlot(s32);
-void sub_0801BE90(void *, void *);
+void spriteUpdateAll(void *, void *);
 
 /**
  * Runs the three-entry option menu until the player confirms or cancels. Up and Down move the cursor
@@ -74,7 +74,7 @@ s32 runOptionMenu(void) {
         if ((D_03004FD0 & 0x40) && gMenuCursor != 0) { objTryAllocSlot(0x32); gMenuCursor--; }
         if ((D_03004FD0 & 0x80) && gMenuCursor == 0) { objTryAllocSlot(0x32); gMenuCursor++; }
         objUpdateAll();
-        sub_0801BE90(gRecordPool, D_03003E30);
+        spriteUpdateAll(gRecordPool, D_03003E30);
         if (D_03004FD0 & 2) { objTryAllocSlot(0x31); gMenuCursor = 1; running = 0; }
     } while (running != 0);
     objDestroy(a);

@@ -1,7 +1,7 @@
 typedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; } Spr;
 typedef struct Obj Obj;
 struct Obj { u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); u8 pad24[4]; u8 m28; u8 pad29[0x2F]; u32 m58; u8 pad5C[0xC]; s32 m68; };
-void sub_0800AB5C(Obj *);
+void actorEnterLinkedState(Obj *);
 void actorStartScript(Obj *);
 void scriptCursorReset(Obj *);
 void objInitCallbackState(Obj *);
@@ -24,7 +24,7 @@ void playerBackFlipLoop(Obj *obj) {
     Obj *self = obj;
 
     if (!(obj->m58 & 1))
-        obj->m20 = sub_0800AB5C;
+        obj->m20 = actorEnterLinkedState;
     if (gKeysPressed & 2)
         D_03000C18 = -1;
     else if (gKeysPressed & 1)

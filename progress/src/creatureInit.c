@@ -35,11 +35,11 @@ void sub_08011C34(void);
 void actorRestartWander(void);
 void sub_08011C38(void);
 void sub_08011CA0(void);
-void sub_08011A68(void);
+void actorClearLink(void);
 s32 poolAllocRecord(s32, void *);
 u16 *spawnSpriteAt(s32, u16, u16, u16);
 void objSpawnInRange(Actor *);
-void glyphSetFont(void *, s32, u8);
+void spriteSetPaletteTable(void *, s32, u8);
 s32 randNext(void);
 s32 randModulo(s32, s32);
 void objSetLinkedAnimGate(Actor *, s32, s32);
@@ -74,7 +74,7 @@ void creatureInit(Actor *actor) {
     actor->f90 = actorRestartWander;
     actor->f8C = sub_08011C38;
     actor->f88 = sub_08011CA0;
-    actor->f94 = sub_08011A68;
+    actor->f94 = actorClearLink;
     actor->b3 = 1;
     actor->b4 = 0;
     actor->f18 = poolAllocRecord(0x60, (void *)0x03004B20);
@@ -104,7 +104,7 @@ void creatureInit(Actor *actor) {
         objSpawnInRange(actor);
         return;
     }
-    glyphSetFont((void *)0x03004B20, actor->f18, creatureVariantTable[0x7F & actor->f5].b0);
+    spriteSetPaletteTable((void *)0x03004B20, actor->f18, creatureVariantTable[0x7F & actor->f5].b0);
     {
         Range *wander = (Range *)0x030053A8;
         wanderX = randRange(wander->lo, wander->hi);

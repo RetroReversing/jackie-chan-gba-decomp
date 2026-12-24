@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08018ED0(s32);                          /* extern */
+M2C_UNK sequenceStartScript(s32);                          /* extern */
 M2C_UNK seqSetCueId(s32);                          /* extern */
 
 /**
- * Restarts the current scene: it clears the sequence cue with seqSetCueId, then calls sub_08018ED0
- * with the scene pointer stored at 0x03003E00. Called from the scene-change path at sub_080015C4.
+ * Restarts the current scene: it clears the sequence cue with seqSetCueId, then calls sequenceStartScript
+ * with the scene pointer stored at 0x03003E00. Called from the scene-change path at stageRun.
  */
 void sceneRestartCurrent(void) {
     seqSetCueId(0xFF);
-    sub_08018ED0(*(s32 *)0x03003E00);
+    sequenceStartScript(*(s32 *)0x03003E00);
 }

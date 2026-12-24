@@ -29,7 +29,7 @@ void objNoopAnimHook(Obj *);
 void objHandleHit(Obj *);
 void objNoopAnimHandler2(Obj *);
 void objStartFall(Obj *);
-void sub_08011A68(Obj *);
+void actorClearLink(Obj *);
 void objInitRecordState(Obj *);
 void objBeginPhaseWait(Obj *);
 void objInitPhaseUpdate(Obj *);
@@ -57,7 +57,7 @@ void objSetAnimByKind(Obj *arg0) {
     arg0->f40 = objNoopAnimHandler2;
     arg0->f88 = objStartFall;
     arg0->f8C = 0;
-    arg0->f94 = sub_08011A68;
+    arg0->f94 = actorClearLink;
     D_03000C50 = 0;
     switch (arg0->kind) {
     case 0x56:

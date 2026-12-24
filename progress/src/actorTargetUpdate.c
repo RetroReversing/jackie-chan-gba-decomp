@@ -28,7 +28,7 @@ typedef struct Actor {
 typedef struct { u8 anim; u8 pad[11]; } AnimRow;
 
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern AnimRow gObjAnimTable[];
 s32 spriteOffscreenX(Actor *);
 s32 randNext(void);
@@ -74,7 +74,7 @@ void actorTargetUpdate(Actor *self) {
             child = 0;
         child = (Actor *)((u32)child + base);
     }
-    target = (Actor *)curActorPtr;
+    target = (Actor *)gCurActorRef;
     if (target) {
         target = (Actor *)(u32)*(u16 *)target;
         if ((u32)target & 0x10000)

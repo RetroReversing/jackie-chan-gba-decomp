@@ -17,7 +17,7 @@ void actorToggleSideAndRearmAlt(Obj *);
 void actorBeginTurn(Obj *);
 void actorLaunchLinkedPartner(Obj *, s32, s32);
 extern u32 gRelocBase;
-extern s32 scriptCountEnabled;
+extern s32 gScriptCountEnabled;
 extern u8 gLastSpriteFrame;
 extern ScriptNode *scriptCursor;
 extern u16 gKeysPressed;
@@ -53,7 +53,7 @@ if ((u16)(u32)v & 0x10000) v++;
 void actorStepScriptCursor(Obj *obj) {
     Obj *cur;
     cur = obj;
-    scriptCountEnabled = -1;
+    gScriptCountEnabled = -1;
     if (scriptCursor->trackFrame != 0) {
         do { if (gLastSpriteFrame != obj->sprite->animFrame) { obj->frameChanges++; gLastSpriteFrame = obj->sprite->animFrame; } } while (0);
         if ((u16)(u32)cur & 0x10000) cur = 0;
@@ -70,7 +70,7 @@ void actorStepScriptCursor(Obj *obj) {
             Obj *entry;
             self = obj;
             obj->onUpdate = scriptCursor->update;
-            if (scriptCountEnabled == 0) {
+            if (gScriptCountEnabled == 0) {
 lab:
                 goto end;
             }

@@ -1,4 +1,4 @@
-void objDestroy();
+void objDestroy(u32);
 
 /**
  * Destroys the four child objects stored at offset 0x0C of the given object. Each non-null slot is
@@ -11,7 +11,7 @@ void objDestroyChildSlots(s32 obj) {
     slot = (s32 *)(obj + 0xC);
     for (i = 0; i < 4; i++) {
         if (*slot != 0) {
-            objDestroy();
+            objDestroy(*slot);
             *slot = 0;
         }
         slot++;

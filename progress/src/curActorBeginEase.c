@@ -2,7 +2,7 @@ extern void actorSetEaseValue(u16 *p, u8 b);
 extern void objInstallStepCallback(s32 a);
 extern void setCmdByte(s32 a);
 extern u8 D_03003C84;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 static inline u16 *ResolveEntry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -20,7 +20,7 @@ static inline u16 *ResolveEntry(u16 **slot, u32 *anchor) {
 void curActorBeginEase(s32 obj) {
     u16 *actor;
 
-    actor = ResolveEntry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    actor = ResolveEntry((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     setCmdByte(0x2A);
     actorSetEaseValue(actor, D_03003C84);
     objInstallStepCallback(obj);

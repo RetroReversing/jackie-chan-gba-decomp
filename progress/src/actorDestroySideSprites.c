@@ -33,10 +33,10 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 /**
- * Cleans up the actor's two side sprites, which were spawned by sub_08007334. It resolves the current
+ * Cleans up the actor's two side sprites, which were spawned by actorSpawnSideSprites. It resolves the current
  * actor, runs objInitCallbackState on it, destroys gSideSpriteLeft and gSideSpriteRight, and then finishes the
  * actor through objInstallStepCallback.
  */
@@ -46,7 +46,7 @@ void actorDestroySideSprites(s32 actor) {
     u16 *temp;
 
 
-    target = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    target = resolve_entry((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     objInitCallbackState(target);
     { const s32 *D_0300503C_ptr = &gSideSpriteLeft; objDestroy(*D_0300503C_ptr); }
     objDestroy(gSideSpriteRight);

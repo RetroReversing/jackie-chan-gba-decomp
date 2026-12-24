@@ -30,10 +30,10 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 /**
- * Per-frame step for an actor that turns toward the current target entry (curActorPtr, resolved
+ * Per-frame step for an actor that turns toward the current target entry (gCurActorRef, resolved
  * through the relocation base). Once the actor's 0x08 sprite flag is set, it hands over to
  * actorResetSubRecord as the next callback.
  */
@@ -44,7 +44,7 @@ void actorStepFacingTarget(void *actor) {
 
 
     target = 0;
-    target = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    target = resolve_entry((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     actorUpdateFacing(actor, target);
     if (8 & M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 0xC)) {
         M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorResetSubRecord;

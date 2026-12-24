@@ -1,7 +1,7 @@
 extern u8 D_03005030[];
 extern s16 D_08022648[];
 extern s16 D_0802264A[];
-void sub_08005654(void *, s16, s16);
+void actorSetupLinkedSprite(void *, s16, s16);
 void objInitCallbackState(void *);
 
 struct S {
@@ -24,7 +24,7 @@ void actorResetToStart(struct S *obj) {
 
     obj->m68 = 0;
     obj->m70 = 0;
-    sub_08005654(obj, D_08022648[0], D_0802264A[0]);
+    actorSetupLinkedSprite(obj, D_08022648[0], D_0802264A[0]);
     obj->m2B = ram[1];
     objInitCallbackState(obj);
 }

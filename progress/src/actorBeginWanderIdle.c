@@ -4,7 +4,6 @@ struct Obj { u8 pad[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24
 
 void actorWanderPickTick(Obj *);
 void objRunAltCallback(Obj *);
-void sub_08020D3C(void);
 
 static inline void set_anim(Spr *s, u8 v) {
     s->m8 = v;
@@ -13,7 +12,7 @@ static inline void set_anim(Spr *s, u8 v) {
     s->mC &= 0xF7;
 }
 
-/* Enters the wander idle state: clears the motion fields, sets flag bits (bit 7 on, bit 0 off), plays anim 6 and starts a 0x30-tick timer before handing off to actorWanderPickTick. */
+/* Enters the wander idle state: clears the motion fields, sets flag bits (bit 7 on, bit 0 off), plays anim 6 and starts a 0x30-tick timer before handing off to actorWanderPickTick. The per-frame callback, objRunAltCallback, runs once immediately. */
 void actorBeginWanderIdle(Obj *actor) {
     int flags;
 
@@ -26,5 +25,5 @@ void actorBeginWanderIdle(Obj *actor) {
     actor->m44 = 0x30;
     actor->m24 = actorWanderPickTick;
     actor->m20 = objRunAltCallback;
-    sub_08020D3C();
+    actor->m20(actor);
 }

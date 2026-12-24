@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 /**
  * Copies a snapshot of an actor's motion state into a small output record. It stores the flag bytes,
- * the position bytes, the 8.8 fixed-point position and the distance left to gMotionLimit, and packs
+ * the position bytes, the 8.8 fixed-point position and the distance left to gRoomMotionLimit, and packs
  * two flag bits into the record's flag byte. No caller is known yet; the purpose of the output record
  * is a guess.
  */

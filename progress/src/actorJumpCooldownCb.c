@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK actorJumpStep(void *);                       /* extern */
-extern M2C_UNK sub_08019668;
+extern M2C_UNK actorJumpAndHold;
 extern M2C_UNK actorTryEnterChase;
 
 extern s32 gRelocBase;
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 static inline u16 *__resolve(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
@@ -46,7 +46,7 @@ void actorJumpCooldownCb(void *actor) {
     void *sprite;
 
     
-    target = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    target = __resolve((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     actorJumpStep(actor);
     if (M2C_FIELD(actor, s32 *, 0x44) == 0) {
         M2C_FIELD(actor, s32 *, 0x44) = 1;
@@ -55,7 +55,7 @@ void actorJumpCooldownCb(void *actor) {
         timer = M2C_FIELD(actor, u16 *, 0x32) - 1;
         M2C_FIELD(actor, u16 *, 0x32) = timer;
         if ((timer << 0x10) == 0) {
-            M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_08019668;
+            M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorJumpAndHold;
             sprite = M2C_FIELD(target, M2C_UNK **, 0x18);
             M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xEF & M2C_FIELD(sprite, u8 *, 0xC));
             M2C_FIELD(actor, M2C_UNK **, 0x3C) = &actorTryEnterChase;

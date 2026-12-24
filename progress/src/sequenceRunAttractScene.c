@@ -17,23 +17,23 @@ typedef struct {
     s32 m30;
 } Screen;
 
-extern void sub_0801CFE0(Pos *, Screen *, int, int);
+extern void mapLoad(Pos *, Screen *, int, int);
 extern void sceneSelectTable(void);
 extern void objSpawnEntity(int);
-extern void sub_0800099C(void);
+extern void cameraReset(void);
 extern void setCurrentEntryValue(void *);
 extern void spriteSelectSlot(int);
-extern void sub_0801CCD6(Screen *);
+extern void paletteFadeStart(Screen *);
 extern void waitFrames(int);
 extern void keyPollInput(void);
-extern void sub_0801D60C(Pos *);
+extern void mapUpdateScroll(Pos *);
 extern int spriteBeyondLimit(void);
 extern void counterStart(int, int);
 extern void objUpdateAll(void);
 extern void objDestroyAll(void);
 extern void sub_0801D044(Pos *);
 extern void spriteTableRelease(Pos *);
-extern void sub_080009B0(void);
+extern void attractScrollStep(void);
 
 extern u8 gSequenceStage;
 extern Pos gSpriteTable;
@@ -79,15 +79,15 @@ int sequenceRunAttractScene(void)
     gSequenceStage = 0xF;
     gSpriteTable.x = 0;
     gSpriteTable.y = 0;
-    sub_0801CFE0(&gSpriteTable, &gScreen, 0x1B, 0xF);
+    mapLoad(&gSpriteTable, &gScreen, 0x1B, 0xF);
     sceneSelectTable();
     objSpawnEntity(0x96);
-    sub_0800099C();
-    setCurrentEntryValue(sub_080009B0);
+    cameraReset();
+    setCurrentEntryValue(attractScrollStep);
     spriteSelectSlot(0);
     restore(&gScreen, 0x1F, gScreen.m2C, gScreen.m30);
     gScreen.mode = 1;
-    sub_0801CCD6(&gScreen);
+    paletteFadeStart(&gScreen);
     running = -1;
     do {
             waitFrames(1);
@@ -95,7 +95,7 @@ int sequenceRunAttractScene(void)
         if (gKeysPressed & 0xC || gKeysPressed & 1 || gKeysPressed & 2)
             running = 0;
         objUpdateAll();
-        sub_0801D60C(&gSpriteTable);
+        mapUpdateScroll(&gSpriteTable);
         if (spriteBeyondLimit() != 0)
             running = 0;
     } while (running != 0);
@@ -106,7 +106,7 @@ int sequenceRunAttractScene(void)
     gScreen.mC |= 0xFFFF;
     gScreen.mE |= 0xFFFF;
     gScreen.mode = 9;
-    sub_0801CCD6(&gScreen);
+    paletteFadeStart(&gScreen);
     objDestroyAll();
     sub_0801D044(&gSpriteTable);
     gSequenceStage = savedStage;

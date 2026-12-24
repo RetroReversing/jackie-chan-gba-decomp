@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern u8 gRelocBase;
-extern s32 gCurSprite;
+extern s32 gCurSpriteRecord;
 extern u8 gCurSpriteSlot;
 
 struct __at_D_03003E30_C { u8 pad[0xC]; s32 table[1]; };
@@ -37,7 +37,7 @@ extern u16 *D_03000A2C;
 /**
  * Caches the sprite slot of an actor for later use. It stores the actor's entry pointer in D_03000A2C,
  * resolves it, reads the sprite index at +0x23 of the actor's sprite record, then saves that sprite's
- * table entry in gCurSprite and the index in gCurSpriteSlot.
+ * table entry in gCurSpriteRecord and the index in gCurSpriteSlot.
  */
 void actorCacheSpriteSlot(u16 *actorEntry) {
     u16 *actor;
@@ -46,6 +46,6 @@ void actorCacheSpriteSlot(u16 *actorEntry) {
     D_03000A2C = (actor = actorEntry);
     actor = resolve_entry((u16 **)&actor, (u32 *)&gRelocBase);
     spriteIndex = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 0x23);
-    gCurSprite = gSpriteTable.table[spriteIndex];
+    gCurSpriteRecord = gSpriteTable.table[spriteIndex];
     gCurSpriteSlot = spriteIndex;
 }

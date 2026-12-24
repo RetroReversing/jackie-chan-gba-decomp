@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[2]; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u8 pad8[4]; u16 mC; u16 mE; u16 m10; u8 pad12[2]; s32 m14; s32 m18; u8 pad1C[0x10]; s32 m2C; s32 m30; } Ctl;
 typedef struct { u8 pad0[0x2C]; u8 ease; u8 pad2D[0x2F]; s32 x; s32 y; s32 z; u8 pad68[0x71]; u8 step; u8 padDA[0xE]; s32 pending; } Stage;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 extern u8 D_03005124;
 extern u8 gType3ActorCount;
@@ -13,10 +13,10 @@ extern u16 gKeysPressed;
 extern u16 gKeysHeld;
 extern s32 gSequenceEnabled;
 void sub_08007D54(void);
-void sub_0801CCD6(Ctl *);
-void sub_0801CCBC(Ctl *);
-void sub_0801BBBA(u8 *);
-void sub_0801BE90(u8 *, s32);
+void paletteFadeStart(Ctl *);
+void paletteObjCopyBuffer(Ctl *);
+void spritePaletteResetSlots(u8 *);
+void spriteUpdateAll(u8 *, s32);
 void stageLoadLevel(u8);
 void objSpawnEntity(s32);
 void flagSavedObjRefs(void);
@@ -27,7 +27,7 @@ s32 spawnSpriteAt(s32, u16, u16, u16);
 void setCurrentEntryValue(s32);
 void spriteSelectSlot(s32);
 void actorCacheSpriteSlot(u16 *);
-void sub_08000800(void);
+void cameraHandleInput(void);
 void updateTrackedObjPos(void);
 
 static inline Stage *resolveStage(u16 **slot, u32 *anchor) {
@@ -67,18 +67,18 @@ void stageSetup(void) {
     ctl->mC |= (allBits = 0xFFFF);
     ctl->mE = 0;
     ctl->m6 = 9;
-    sub_0801CCD6(ctl);
+    paletteFadeStart(ctl);
     *(vu16 *)0x04000050 = 0x1F40;
     *(vu16 *)0x04000052 = 0x908;
     gType3ActorCount = zero;
-    sub_0801BBBA(gRecordPool);
-    sub_0801BE90(gRecordPool, 0);
-    sub_0801CCBC(ctl);
+    spritePaletteResetSlots(gRecordPool);
+    spriteUpdateAll(gRecordPool, 0);
+    paletteObjCopyBuffer(ctl);
     stageLoadLevel(gSequenceStage);
     objSpawnEntity(0x96);
     objSpawnEntity(0x97);
     flagSavedObjRefs();
-    stageSlot = &curActorPtr;
+    stageSlot = &gCurActorRef;
     *&stage = resolveStage(stageSlot, &gRelocBase);
     setEaseTarget(stage->ease);
     setEntryStepLevel(stage->step);
@@ -96,10 +96,10 @@ void stageSetup(void) {
     ctl->m2 = fullLevel;
     ctl->m3 = fullLevel;
     ctl->m6 = 1;
-    sub_0801CCD6(ctl);
+    paletteFadeStart(ctl);
     D_03003E58 = spawnSpriteAt(0x11, stage->x, stage->y, stage->z);
     if (D_03003E84 != 0) {
-        setCurrentEntryValue((s32)sub_08000800);
+        setCurrentEntryValue((s32)cameraHandleInput);
         spriteSelectSlot(1);
     } else {
         setCurrentEntryValue((s32)updateTrackedObjPos);

@@ -8,7 +8,7 @@ struct Obj { Src *src; Info *info; Obj **m8; };
 typedef struct { s32 count; Src *e[1]; } Hdr;
 typedef struct { s32 a; s32 b; } Pair;
 typedef struct { s32 pad0; s32 pad4; Obj **banks[2]; s32 cur; Info *m14; s32 pad18[3]; Pair *m24; } G;
-extern G *D_03005474;
+extern G *gBankState;
 extern u32 sub_08021324(u32, u32) __attribute__((const));
 
 /**
@@ -21,7 +21,7 @@ u8 bankBuildObjects(Hdr *hdr, Src **extra, s32 extraCount, u8 **data, u32 *size)
     s32 i;
 
     count = hdr->count;
-    if (extra != 0 && D_03005474->cur == 0)
+    if (extra != 0 && gBankState->cur == 0)
         count += extraCount;
 
     for (i = 0; i < count; i++) {
@@ -43,7 +43,7 @@ u8 bankBuildObjects(Hdr *hdr, Src **extra, s32 extraCount, u8 **data, u32 *size)
             { u32 t = bytes + 0xC; ofs = src->m14; need = t + ofs; }
             if (*size < need)
                 return 0;
-            g = D_03005474;
+            g = gBankState;
             g->banks[g->cur][i] = obj;
             obj->src = src;
             obj->info = g->m14;
@@ -54,7 +54,7 @@ u8 bankBuildObjects(Hdr *hdr, Src **extra, s32 extraCount, u8 **data, u32 *size)
     }
 
     for (i = 0; i < count; i++) {
-        Obj *obj = D_03005474->banks[D_03005474->cur][i];
+        Obj *obj = gBankState->banks[gBankState->cur][i];
         Src *src;
         u32 j;
         if (i < hdr->count)
@@ -66,7 +66,7 @@ u8 bankBuildObjects(Hdr *hdr, Src **extra, s32 extraCount, u8 **data, u32 *size)
                 if (src->m10[j] != 0) {
                     u32 k;
                     for (k = 0; k < count; k++) {
-                        Obj *o = D_03005474->banks[D_03005474->cur][k];
+                        Obj *o = gBankState->banks[gBankState->cur][k];
                         if (o->src == src->m10[j]) {
                             obj->m8[j] = o;
                             break;
@@ -77,28 +77,28 @@ u8 bankBuildObjects(Hdr *hdr, Src **extra, s32 extraCount, u8 **data, u32 *size)
         }
     }
 
-    if (D_03005474->cur == 1) {
+    if (gBankState->cur == 1) {
         if (extra != 0) {
             for (i = 0; i < extraCount; i++) {
-                D_03005474->banks[D_03005474->cur][hdr->count + i] =
-                    D_03005474->banks[0][0]->m8[D_03005474->banks[0][0]->src->mC + i];
+                gBankState->banks[gBankState->cur][hdr->count + i] =
+                    gBankState->banks[0][0]->m8[gBankState->banks[0][0]->src->mC + i];
             }
         }
     }
     if (extra != 0) {
         for (i = 0; i < extraCount; i++) {
-            D_03005474->banks[D_03005474->cur][hdr->count + i]->m8[0] = D_03005474->banks[D_03005474->cur][1];
-            D_03005474->banks[D_03005474->cur][0]->m8[D_03005474->banks[D_03005474->cur][0]->src->mC + i] =
-                D_03005474->banks[D_03005474->cur][hdr->count + i];
+            gBankState->banks[gBankState->cur][hdr->count + i]->m8[0] = gBankState->banks[gBankState->cur][1];
+            gBankState->banks[gBankState->cur][0]->m8[gBankState->banks[gBankState->cur][0]->src->mC + i] =
+                gBankState->banks[gBankState->cur][hdr->count + i];
         }
     }
 
-    if (D_03005474->m24 != 0) {
+    if (gBankState->m24 != 0) {
         Src *first;
         for (i = 0, first = hdr->e[0]; i <= 2; i++) {
-            Pair *m = D_03005474->m24;
+            Pair *m = gBankState->m24;
             Pair *out = (Pair *)(i * 8 + (s32)m);
-            out->a = sub_08021324(((Step *)first->m18)[i].b * D_03005474->m14->m2, 1000) * 2;
+            out->a = sub_08021324(((Step *)first->m18)[i].b * gBankState->m14->m2, 1000) * 2;
             out->b = *(s32 *)((u8 *)first->m18 + i * 8 + 8);
         }
     }

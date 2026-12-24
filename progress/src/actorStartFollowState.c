@@ -13,7 +13,7 @@ struct Obj {
     s32 m6C;
 };
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern void sub_08012170(void);
 extern void sub_08009A3C(void);
 
@@ -26,7 +26,7 @@ void actorStartFollowState(Obj *arg0) {
     Obj *self = arg0;
     Obj *curActor;
     u32 h; u32 base; u16 **s; u32 *b;
-    do { do { s = &curActorPtr; } while (0); } while (0);
+    do { do { s = &gCurActorRef; } while (0); } while (0);
     h = (u32)s;
     b = &gRelocBase;
     h = *(u32 *)h;

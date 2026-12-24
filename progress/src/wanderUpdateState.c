@@ -8,9 +8,9 @@ extern u16 *D_03003E1C;
 struct LvlTab { u8 pad0[0xC]; Lvl *e[1]; };
 extern struct LvlTab D_03003E30;
 extern u8 D_083C5260[];
-s32 sub_080098B0(Obj *, s32, s32);
+s32 actorInTargetBox(Obj *, s32, s32);
 void sub_080118E0(Obj *);
-void sub_08010B24(Obj *);
+void wanderPickNewTarget(Obj *);
 void sub_08009A3C(Obj *);
 
 static inline void set_anim(Spr *s, u8 v) {
@@ -58,9 +58,9 @@ void wanderUpdateState(Obj *o) {
         else q = (Obj *)((u32)q + base);
     }
     if (t)
-        res = sub_080098B0(o, 0x20, 3);
+        res = actorInTargetBox(o, 0x20, 3);
     else
-        res = sub_080098B0(o, 0x18, 3);
+        res = actorInTargetBox(o, 0x18, 3);
     if (res) {
         if (res & 1) {
             a->m70 = a->m48;
@@ -98,7 +98,7 @@ void wanderUpdateState(Obj *o) {
         o->m6C = 0;
         o->m70 = 0;
         o->m28 = (o->m28 & 0x7F) | 1;
-        o->m24 = sub_08010B24;
+        o->m24 = wanderPickNewTarget;
         o->m20 = sub_08009A3C;
         o->m50 = 0xA0;
     }

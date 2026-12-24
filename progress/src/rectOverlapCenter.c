@@ -1,5 +1,5 @@
 typedef struct { u16 x, y, w, h; } Rect;
-s32 uDivide(s32, s32);
+s32 __udivsi3(s32, s32);
 /**
  * Finds the centre of the overlap between rectangle a and rectangle b. It collects the points where
  * the edges of the two rectangles cross and writes the average of those points to *px and *py. Hit
@@ -66,8 +66,8 @@ void rectOverlapCenter(Rect *a, Rect *b, u16 *px, u16 *py) {
         sx += xs[i];
         sy += ys[i];
     }
-    sx = uDivide(sx, n);
-    sy = uDivide(sy, n);
+    sx = __udivsi3(sx, n);
+    sy = __udivsi3(sy, n);
     *px = sx;
     *py = sy;
     if ((u16)(u32)(n) & (0x10000 << 6)) { u32 v0, v1, v2, v3, v4, v5, v6; t = (*(volatile u32 *)xs); v0 = (*(volatile u32 *)xs); v1 = (*(volatile u32 *)xs); v2 = (*(volatile u32 *)xs); v3 = (*(volatile u32 *)xs); v4 = (*(volatile u32 *)xs); v5 = (*(volatile u32 *)xs); v6 = (*(volatile u32 *)xs); (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v0; (*(volatile u32 *)xs) = v1; (*(volatile u32 *)xs) = v2; (*(volatile u32 *)xs) = v3; (*(volatile u32 *)xs) = v4; (*(volatile u32 *)xs) = v5; (*(volatile u32 *)xs) = v6; (*(volatile u32 *)xs) = t; }

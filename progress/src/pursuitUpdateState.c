@@ -51,7 +51,7 @@ typedef struct {
     char pad1[0xB];
 } AnimRow146FC;
 
-extern u32 sub_080098B0(void *, s32, s32);
+extern u32 actorInTargetBox(void *, s32, s32);
 extern void sub_08009A3C(void);
 extern void actorPickIdleVelocity(void);
 extern void sub_08014AE0(void);
@@ -63,7 +63,7 @@ extern void sub_08014AE0(void);
 extern u32 gRelocBase;
 extern Table146FC D_03003E30;
 extern AnimRow146FC D_030053C0[];
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 static inline void SetAnim(Obj146FC *o, u8 anim)
 {
@@ -100,7 +100,7 @@ void pursuitUpdateState(Obj146FC *obj)
             other = 0;
         other = (Obj146FC *)((u32)other + base);
     }
-    { u32 o = (u32)curActorPtr;
+    { u32 o = (u32)gCurActorRef;
     if (o) {
         o = *(u16 *)o;
         if (o & 0x10000)
@@ -109,9 +109,9 @@ void pursuitUpdateState(Obj146FC *obj)
     }
     player = (Obj146FC *)o; }
     if (link != NULL)
-        keys = sub_080098B0(obj, 0x20, 3);
+        keys = actorInTargetBox(obj, 0x20, 3);
     else
-        keys = sub_080098B0(obj, 0x18, 3);
+        keys = actorInTargetBox(obj, 0x18, 3);
     if (keys != 0) {
         if (keys & 1) {
             p->x70 = p->x48;

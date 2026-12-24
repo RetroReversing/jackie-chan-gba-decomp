@@ -1,10 +1,10 @@
 void waitFrames(s32);
 void keyPollInput(void);
 void objUpdateAll(void);
-void sub_0801AD20(void);
+void textResetAll(void);
 void menuDrawObjectList(u8, u8, u8);
-void sub_0801AE8C(s32);
-void sub_0801BE90(s32, s32);
+void objShowInfoPanel(s32);
+void spriteUpdateAll(s32, s32);
 
 extern s32 gTextType;
 extern u8 gTextCount;
@@ -33,7 +33,7 @@ void menuRunLoop(void) {
         waitFrames(1);
         keyPollInput();
         objUpdateAll();
-        sub_0801BE90(0x03003160, 0x03003E30);
+        spriteUpdateAll(0x03003160, 0x03003E30);
         if (gKeysPressed & 0x40) {
             if (cursor == firstVisible) {
                 if (cursor == 0)
@@ -55,8 +55,8 @@ void menuRunLoop(void) {
         } else {
             if (gKeysPressed & 1) {
                 s32 chosen = gObjList[cursor];
-                sub_0801AD20();
-                sub_0801AE8C(chosen);
+                textResetAll();
+                objShowInfoPanel(chosen);
             } else if (gKeysPressed & 2) {
                 break;
             }
@@ -64,10 +64,10 @@ check:
             if (redraw == 0)
                 continue;
         }
-        sub_0801AD20();
+        textResetAll();
         setN(0x15);
         menuDrawObjectList(firstVisible, visibleEnd, cursor);
         redraw = 0;
     }
-    sub_0801AD20();
+    textResetAll();
 }

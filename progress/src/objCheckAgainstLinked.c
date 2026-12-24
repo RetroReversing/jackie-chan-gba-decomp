@@ -1,6 +1,6 @@
 typedef struct { u8 p0[8]; u8 type; u8 f9; u8 pA; u8 fB; u8 flags; } M18;
 typedef struct Obj { u8 p0[0x18]; M18 *m18; u8 p1[4]; void (*m20)(void); u8 p2[0x20]; s32 m44; u8 p3[0x14]; u32 m5C; } Obj;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 extern void objEnterAnimStep9(void);
 extern void objPickLinkedCallback(void);
@@ -21,7 +21,7 @@ void objCheckAgainstLinked(Obj *obj) {
     Obj *linked;
     M18 *rec;
 
-    linkSlot = &curActorPtr;
+    linkSlot = &gCurActorRef;
     anchorPtr = &gRelocBase;
     linked = (Obj *)*linkSlot;
     do { base = *anchorPtr; } while (0);

@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080005C0();                             /* extern */
-M2C_UNK sub_080006C4();                             /* extern */
+M2C_UNK entityPoolInit();                             /* extern */
+M2C_UNK handleTableInit();                             /* extern */
 
 /**
  * Runs at the top of each main-loop pass. It clears gObjListCount to zero and then calls two setup
- * routines (sub_080005C0 and sub_080006C4), whose purpose is not yet known.
+ * routines (entityPoolInit and handleTableInit), whose purpose is not yet known.
  */
 void resetObjListAndInit(void) {
     *(s16 *)0x03004BB0 = 0;
-    sub_080005C0();
-    sub_080006C4();
+    entityPoolInit();
+    handleTableInit();
 }

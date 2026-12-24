@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setCmdByte(s32);                          /* extern */
-M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
+M2C_UNK actorInitFromDef(void *, s32);                  /* extern */
 extern M2C_UNK actorBeginTargetCheck;
 extern M2C_UNK objChooseSendState;
 extern M2C_UNK actorNoopStateAlt;
@@ -35,7 +35,7 @@ void actorInitSpriteAlt(void *actor) {
     M2C_FIELD(actor, M2C_UNK **, 0x3C) = &actorNoopStateAlt2;
     M2C_FIELD(actor, M2C_UNK **, 0x40) = &actorNoopStateAlt3;
     M2C_FIELD(actor, M2C_UNK **, 0x90) = &objChooseSendState;
-    sub_08017F1C(actor, 0x083C52A8);
+    actorInitFromDef(actor, 0x083C52A8);
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorBeginTargetCheck;
     setCmdByte(0x2E);
 }

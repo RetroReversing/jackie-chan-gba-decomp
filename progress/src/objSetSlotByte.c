@@ -27,16 +27,21 @@ typedef struct {
 
 #define SLOT_STATE (*(SlotState **)0x03005474)
 
-void objSetSlotByte(s32 objIndex, u32 value) {
+/**
+ * Sets the byte at offset 0x18 of an object in the current slot group, clamping the value to 0xFF. An
+ * index of -1 applies it to every object in the group, and an index past the group's count is ignored.
+ * Called by objSetAllSlotBytes.
+ */
+void objSetSlotByte(s32 slotIndex, u32 value) {
     u32 i;
 
     if (value > 0xFF) value = 0xFF;
-    if (objIndex == -1) {
+    if (slotIndex == -1) {
         for (i = 0; i < SLOT_STATE->banks[SLOT_STATE->cur]->bank->hdr->count; i++) {
             ((SlotGroup *)((ObjByte **)SLOT_STATE->banks[SLOT_STATE->cur] + i))->objs[0]->byte18 = value;
         }
-    } else if (objIndex > -2) {
+    } else if (slotIndex > -2) {
         SlotGroup *group = SLOT_STATE->banks[SLOT_STATE->cur];
-        if ((u32)objIndex < group->bank->hdr->count) ((SlotGroup *)((ObjByte **)group + objIndex))->objs[0]->byte18 = value;
+        if ((u32)slotIndex < group->bank->hdr->count) ((SlotGroup *)((ObjByte **)group + slotIndex))->objs[0]->byte18 = value;
     }
 }

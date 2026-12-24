@@ -20,18 +20,18 @@ M2C_UNK releaseStageObjRefs();                             /* extern */
 M2C_UNK objDestroyAll();                             /* extern */
 M2C_UNK freeBlockTable();                             /* extern */
 M2C_UNK releaseListNode(s32);                          /* extern */
-M2C_UNK sub_0801BE90(s32, s32);                     /* extern */
+M2C_UNK spriteUpdateAll(s32, s32);                     /* extern */
 M2C_UNK spriteTableRelease(s32);                          /* extern */
 
 /**
  * Tears down the current stage: it releases the stage's object references, resets the sprite table and
  * the pool at 0x03004B20, and clears the state held at 0x03003E08. The name is a best guess from the
- * calls; sub_0801BE90 and releaseListNode are still unnamed.
+ * calls; spriteUpdateAll and releaseListNode are still unnamed.
  */
 void stageTeardown(void) {
     releaseStageObjRefs();
     objDestroyAll();
-    sub_0801BE90(0x03004B20, 0x03003E30);
+    spriteUpdateAll(0x03004B20, 0x03003E30);
     spriteTableRelease(0x03003E30);
     releaseListNode(*(s32 *)0x03003E08);
     freeBlockTable();

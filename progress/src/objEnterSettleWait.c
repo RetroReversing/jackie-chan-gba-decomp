@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK objInitCallbackState();                             /* extern */
-extern M2C_UNK actorWaitSettled;
+void objInitCallbackState(void *);                             /* extern */
+void actorWaitSettled(void *);
 
 /**
  * Puts an object into the settle-wait state: it resets the callback state, sets flag bit 0x10 at
  * +0xD8, and points the object's callback at actorWaitSettled. Called from actorCountdownTick.
  */
 void objEnterSettleWait(void *obj) {
-    objInitCallbackState();
+    objInitCallbackState(obj);
     M2C_FIELD(obj, u8 *, 0xD8) = (u8) (0x10 | M2C_FIELD(obj, u8 *, 0xD8));
-    M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorWaitSettled;
+    M2C_FIELD(obj, void (**)(void *), 0x20) = actorWaitSettled;
 }

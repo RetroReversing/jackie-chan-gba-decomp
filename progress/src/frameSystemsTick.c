@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK checkResetCombo();                             /* extern */
-M2C_UNK sub_0801C3AE(s32);                          /* extern */
-M2C_UNK sub_0801CA66(s32);                          /* extern */
-M2C_UNK sub_0801DB36(s32);                          /* extern */
+M2C_UNK spriteVblankUpdate(s32);                          /* extern */
+M2C_UNK paletteVblankUpload(s32);                          /* extern */
+M2C_UNK mapWriteScrollRegs(s32);                          /* extern */
 
 /**
  * Runs once per frame: updates three subsystems (the one at 0x03004AE0 and the sprite table at
@@ -28,9 +28,9 @@ M2C_UNK sub_0801DB36(s32);                          /* extern */
  * is reached through a function pointer, so no direct caller exists.
  */
 void frameSystemsTick(void) {
-    sub_0801CA66(0x03004AE0);
-    sub_0801C3AE(*(s32 *)0x03000B2C);
-    sub_0801DB36(0x03003E30);
+    paletteVblankUpload(0x03004AE0);
+    spriteVblankUpdate(*(s32 *)0x03000B2C);
+    mapWriteScrollRegs(0x03003E30);
     checkResetCombo();
     *(u16 *)0x03007FF8 |= 1;
 }

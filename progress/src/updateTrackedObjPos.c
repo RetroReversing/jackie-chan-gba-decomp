@@ -3,10 +3,10 @@ typedef struct { u8 pad[0x18]; Spr *spr; } Obj;
 typedef struct { s32 x; s32 y; } Pos;
 Obj *getRelocatedEntry(void);
 void clampPosToBounds(s32 *, s32 *);
-void sub_08000AA8(s32, s32, s32);
-s32 objFindMatchingSlot(u16 *, s32, s32);
-void sub_08007CAC(void);
-extern u16 *D_03005040;
+void cameraUpdateScroll(s32, s32, s32);
+u16 *objFindMatchingSlot(u16 *, s32, s32);
+void trackedObjStartSync(u16 *);
+extern u16 *gCurEntryRef;
 extern u32 gRelocBase;
 
 static inline u32 resolve(u16 **slot, u32 *anchor) {
@@ -29,20 +29,22 @@ static inline void get_pos(Obj *obj, s32 *x, s32 *y) {
 
 /**
  * Runs once per frame for the tracked object. It reads the object's sprite position, offsets it,
- * passes it to sub_08000AA8, and if the object matches an entry in the list at D_03005040 it calls
- * sub_08007CAC.
+ * passes it to cameraUpdateScroll, and if the object matches an entry in the list at gCurEntryRef it passes
+ * that entry to trackedObjStartSync.
  */
 void updateTrackedObjPos(void) {
     Obj *obj = getRelocatedEntry();
     Pos p;
     u16 *h;
+    u16 *match;
 
     if (obj != NULL) {
         get_pos(obj, &p.x, &p.y);
         clampPosToBounds(&p.x, &p.y);
-        sub_08000AA8(p.x, p.y, 3);
-        h = (u16 *)resolve(&D_03005040, &gRelocBase);
-        if (objFindMatchingSlot(h, p.x, p.y) != 0)
-            sub_08007CAC();
+        cameraUpdateScroll(p.x, p.y, 3);
+        h = (u16 *)resolve(&gCurEntryRef, &gRelocBase);
+        match = objFindMatchingSlot(h, p.x, p.y);
+        if (match != 0)
+            trackedObjStartSync(match);
     }
 }

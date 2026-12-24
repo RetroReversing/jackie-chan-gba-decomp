@@ -3,18 +3,18 @@ typedef struct { u8 pad0[2]; u8 count; u8 pad3[9]; Box boxes[1]; } BoxHdr;
 typedef struct { u8 pad0[2]; u8 m2; u8 pad3[5]; u8 m8; u8 m9; u8 mA; u8 mB; u8 mC; u8 padD[8]; u8 m15; u8 pad16[0xD]; u8 m23; } Spr;
 typedef struct { u8 pad0[0x10]; s32 m10; u8 pad14[4]; Spr *m18; u8 pad1C[0xC]; u8 b0_2 : 3; u8 b3 : 1; u8 b4 : 4; u8 pad29[2]; u8 m2B; u8 pad2C[0x30]; s32 m5C; u8 pad60[8]; s32 m68; u8 pad6C[0x14]; s32 m80; u8 pad84[0x54]; u8 d8; } Obj;
 typedef struct { s32 a; s32 b; } Rect;
-BoxHdr *sub_0801C2F8(void *, Spr *);
+BoxHdr *spriteGetFrameData(void *, Spr *);
 void sub_08005720(Spr *, Box *, Rect *);
 void rectOverlapCenter(Rect *, Rect *, u16 *, u16 *);
 u16 *sub_08004550(s32, u16, u16);
 void actorOnHit(Obj *, Obj *, u8);
-void glyphSetFont(void *, Spr *, s32);
+void spriteSetPaletteTable(void *, Spr *, s32);
 void sub_08018F94(s32);
 extern u32 gRelocBase;
 extern u8 gRecordPool;
 
 static inline Box *findBox(Spr *s, s32 type) {
-    BoxHdr *h = sub_0801C2F8(&gRecordPool, s);
+    BoxHdr *h = spriteGetFrameData(&gRecordPool, s);
     u8 i;
     u8 n;
     Box *p;
@@ -130,7 +130,7 @@ void actorResolveHit(Obj *a, Obj *b) {
         if ((u32)h & 0x10000) h = 0;
         h = (u16 *)((u32)h + (u32)anchor);
     }
-        glyphSetFont(&gRecordPool, ((Obj *)h)->m18, 0x31);
+        spriteSetPaletteTable(&gRecordPool, ((Obj *)h)->m18, 0x31);
         dead_count_0 = (u8)(u32)o;
         sub_08018F94(0x21);
     }

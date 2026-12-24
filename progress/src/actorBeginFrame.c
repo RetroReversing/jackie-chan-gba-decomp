@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK objInitCreature();                             /* extern */
+void objInitCreature(void *, s32);                             /* extern */
 M2C_UNK actorClearScratch(void *);                       /* extern */
 
 typedef struct {
@@ -28,18 +28,18 @@ typedef struct {
 } Rec_sub_08009E4C_arg0;
 
 extern u8 D_03003E10;
-extern s32 curActorPtr;
+extern s32 gCurActorRef;
 
 /**
- * Prepares an actor for the frame. It calls objInitCreature, copies the shared byte at 0x03003E10 into
+ * Prepares an actor for the frame. It sets it up as a creature of the given kind through objInitCreature, copies the shared byte at 0x03003E10 into
  * the actor's +0xD9 field, makes the actor the current one, clears its scratch buffer through
  * actorClearScratch, and clears bit 4 of its flags byte.
  */
-void actorBeginFrame(void *actor) {
+void actorBeginFrame(void *actor, s32 kind) {
     s32 opk0_;
-    objInitCreature();
+    objInitCreature(actor, kind);
     (((Rec_sub_08009E4C_arg0 *) actor)->mD9) = (u8) D_03003E10;
-    curActorPtr = (((Rec_sub_08009E4C_arg0 *) actor)->m10);
+    gCurActorRef = (((Rec_sub_08009E4C_arg0 *) actor)->m10);
     actorClearScratch(actor);
     (((Rec_sub_08009E4C_arg0 *) actor)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_08009E4C_arg0 *) actor)->m0));
 }

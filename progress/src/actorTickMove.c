@@ -11,10 +11,10 @@ typedef struct {
 } Actor;
 
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u8 gActorStepTimers[][5];
 s32 objActorOutOfRange(Actor *, s32, s32);
-s32 uModulo(s32, s32);
+s32 __umodsi3(s32, s32);
 
 static inline void *Resolve(u16 **slot, u32 *bank)
 {
@@ -39,13 +39,13 @@ static inline void *Resolve(u16 **slot, u32 *bank)
  */
 s32 actorTickMove(Actor *self)
 {
-    Actor *target = Resolve(&curActorPtr, &gRelocBase);
+    Actor *target = Resolve(&gCurActorRef, &gRelocBase);
 
     switch (self->state) {
     case 0x37:
         if (self->timer == 0) {
             self->step++;
-            self->step = uModulo(self->step, 5);
+            self->step = __umodsi3(self->step, 5);
             self->timer = gActorStepTimers[self->kind][self->step];
             return -1;
         }

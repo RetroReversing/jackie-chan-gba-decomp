@@ -1,4 +1,3 @@
-/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,8 +15,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 tickObjStateTimer();                                 /* extern */
-extern M2C_UNK objLandWaitTick;
+s32 tickObjStateTimer(void *obj);
+void objLandWaitTick(void *obj);
 
 /**
  * Per-frame state callback for a falling object. It ticks the object's state timer; once the fall has
@@ -31,7 +30,7 @@ void objFallStateUpdate(void *obj) {
     void *anim;
     void *animLand;
 
-    if (tickObjStateTimer() != 0) {
+    if (tickObjStateTimer(obj) != 0) {
         anim = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
         lit0_ = 0xC;
         M2C_FIELD(anim, s8 *, 8) = lit0_;
@@ -47,7 +46,7 @@ void objFallStateUpdate(void *obj) {
             M2C_FIELD(__repair_hdr_arg0, s32 *, 0x44) = 0x3C;
             animLand = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x18);
             M2C_FIELD(animLand, u8 *, 0xC) = (u8) (0x40 | M2C_FIELD(animLand, u8 *, 0xC));
-            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &objLandWaitTick;
+            M2C_FIELD(__repair_hdr_arg0, void (**)(void *), 0x20) = objLandWaitTick;
             M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28) = (u8) (0x7F & M2C_FIELD(__repair_hdr_arg0, u8 *, 0x28));
         }
     }

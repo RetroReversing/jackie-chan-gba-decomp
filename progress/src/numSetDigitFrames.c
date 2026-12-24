@@ -9,8 +9,8 @@ typedef struct {
     Digit *digits[1];
 } Num;
 
-u32 uDivide(u32, u32);
-u32 uModulo(u32, u32);
+u32 __udivsi3(u32, u32);
+u32 __umodsi3(u32, u32);
 
 /**
  * Sets the frame of each digit in a number display. If flags bit 0 is set, each digit takes the low
@@ -28,8 +28,8 @@ void numSetDigitFrames(Num *num, u32 value) {
                 value >>= 4;
             } else {
                 Digit *digit = digits[i];
-                digit->frame = uModulo(value, 10);
-                value = uDivide(value, 10);
+                digit->frame = __umodsi3(value, 10);
+                value = __udivsi3(value, 10);
             }
         }
     }

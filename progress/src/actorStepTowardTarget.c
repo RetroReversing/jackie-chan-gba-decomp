@@ -28,7 +28,7 @@ typedef struct { u32 pad[3]; Info *tab[1]; } InfoBank;
 extern InfoBank D_03003E30;
 extern u8 gObjAnimTable[][12];
 extern u32 gRelocBase;
-u32 sub_080098B0(Actor *, s32, s32);
+u32 actorInTargetBox(Actor *, s32, s32);
 u32 sub_08009834(Actor *, s32, s32);
 s32 actorStartLinkedAnim(Actor *, void *);
 s32 actorRestartLinkedAnim(Actor *, void *);

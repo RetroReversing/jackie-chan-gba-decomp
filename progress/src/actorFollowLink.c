@@ -25,8 +25,8 @@ typedef struct {
 } Actor;
 extern u32 gRelocBase;
 extern u8 gRecordPool[];
-u8 *sub_0801C2F8(u8 *, u8 *);
-void sub_08005EA0(Actor *, s32 *);
+u8 *spriteGetFrameData(u8 *, u8 *);
+void objMoveAndSettle(Actor *, s32 *);
 void actorLaunchLinkedPartner(Actor *, s32, s32);
 void objInitCallbackState(Actor *);
 
@@ -85,7 +85,7 @@ void actorFollowLink(Actor *parent) {
         return;
     }
     obj->m58 = 0;
-    rec = sub_0801C2F8(gRecordPool, parent->m18);
+    rec = spriteGetFrameData(gRecordPool, parent->m18);
     if (rec[3] != 0)
     {
         u8 *p = rec + rec[4];
@@ -138,7 +138,7 @@ void actorFollowLink(Actor *parent) {
             obj->dx = oldX - obj->x;
             obj->xNeg = 1;
         }
-        sub_08005EA0(obj, &obj->m58);
+        objMoveAndSettle(obj, &obj->m58);
         obj->dz = 0;
         obj->dy = 0;
         obj->dx = 0;

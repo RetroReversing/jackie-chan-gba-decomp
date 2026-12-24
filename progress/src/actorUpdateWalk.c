@@ -28,7 +28,7 @@ typedef struct { u32 pad[3]; Info *tab[1]; } InfoBank;
 extern InfoBank D_03003E30;
 extern u8 gObjAnimTable[][12];
 extern u32 gRelocBase;
-u32 sub_080098B0(Actor *, s32, s32);
+u32 actorInTargetBox(Actor *, s32, s32);
 void sub_08014B34(Actor *, void *);
 void sub_080149D8(Actor *);
 void sub_080132B8(Actor *);
@@ -54,7 +54,7 @@ if (s_c1->m8 != v) { s_c1->m8 = v; s_c1->m9 = z; s_c1->mB = z; s_c1->mC &= 0xF7;
 }
 
 /**
- * Per-frame update while an actor walks. It probes the path ahead with sub_080098B0 and either sets
+ * Per-frame update while an actor walks. It probes the path ahead with actorInTargetBox and either sets
  * the walk animation or stops the actor. The walk ends when the step count runs out, the actor
  * leaves the screen, or its velocities reach zero; then it switches to the idle animation and
  * installs sub_08014AE0. Otherwise it keeps the walk going.
@@ -66,7 +66,7 @@ u16 **slot = &actor->m84;
 u32 flags = 0;
 Actor *partner = resolveLink(slot, &gRelocBase);
 int hit; u32 bank; u32 offset; u32 bottomLimit; u32 spriteHeight; s32 anim; s32 idleAnim; Spr *spr;
-hit = sub_080098B0(actor, 0x3C, 0xA);
+hit = actorInTargetBox(actor, 0x3C, 0xA);
 flags = hit; if ((u16)flags & 0x20000) { hit = 0; } if (hit) { flags &= 1; if (flags) { actor->m70 = actor->m48; hit &= ~1;   } { u32 bit = 4; bit &= hit; if (bit) actor->m68 = actor->m44; }   { anim = gObjAnimTable[actor->m5][0] + 4; spr = actor->m18; if (spr->m8 != anim) { spr->m8 = anim; spr->m9 = edgeHit; spr->mB = edgeHit; spr->mC &= 0xF7;   }  } if (*slot) set_anim0(partner->m18, 1, edgeHit);   } else { actor->m68 = edgeHit; actor->m6C = edgeHit; actor->m70 = edgeHit;  sub_08014B34(actor, sub_080132B8); return;  }
 bank = (u32)&D_03003E30; spr = actor->m18; offset = spr->m23 * 4; bank += 12; spriteHeight = (*(Info **)(offset + bank))->m16 << 8;
 if ((u16)spriteHeight & 0x10000) { bank++; } bottomLimit = spriteHeight + 0xD000; if ((u16)bank & 0x10000) { do { spriteHeight = bank; } while (0); } if (self->m5C > bottomLimit && !self->b3) edgeHit = -1; else if (self->m5C < spriteHeight + 0x2000 && self->b3) edgeHit = -1;

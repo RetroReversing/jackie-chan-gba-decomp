@@ -28,7 +28,7 @@ typedef struct {
 
 /**
  * Copies the slot byte from the object's info block (+0x18, offset 9) into obj+5, sets flag 0x10 in
- * obj+0, and clears the word at +0x20. Used as the callback installed by sub_08016E38 once a slot step
+ * obj+0, and clears the word at +0x20. Used as the callback installed by objTickSequence once a slot step
  * ends.
  */
 void objSnapSlotFromInfo(void *obj) {

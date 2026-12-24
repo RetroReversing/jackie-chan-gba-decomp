@@ -11,31 +11,36 @@ typedef struct ObjType {
     void (*destroy)(Obj *);
     u8 pad10[0xC];
 } ObjType;
-extern s32 D_03000000;
-extern u16 D_03004BB0;
+extern s32 gRelocBase;
+extern u16 gObjListCount;
 extern s32 gObjList[];
-extern const ObjType D_080229A8[];
-void sub_0800063A(Obj *);
-void sub_080006FC(u16 *);
+extern const ObjType gEntityTypes[];
+void entityPoolFree(Obj *);
+void handleFree(u16 *);
 
-void objDestroy(u32 arg0) {
-    u32 h = arg0;
-    s32 base = D_03000000;
+/**
+ * Destroys the object named by a relocated slot reference. Runs the object's
+ * type destroy hook, returns its slot to the free list, moves the last entry
+ * of gObjList into the freed slot, and clears the 0x80 flag on its link owner.
+ */
+void objDestroy(u32 objRef) {
+    u32 refPtr = objRef;
+    s32 base = gRelocBase;
     Obj *obj;
     Obj *last;
 
-    if (arg0) { arg0 = *(u16 *)arg0; if (arg0 & 0x10000) arg0 = 0; arg0 += base; }
-    do { obj = (Obj *)arg0; } while (0);
-    if (D_080229A8[((Obj *)arg0)->kind].destroy != 0) {
-        D_080229A8[((Obj *)arg0)->kind].destroy((Obj *)arg0);
+    if (objRef) { objRef = *(u16 *)objRef; if (objRef & 0x10000) objRef = 0; objRef += base; }
+    do { obj = (Obj *)objRef; } while (0);
+    if (gEntityTypes[((Obj *)objRef)->kind].destroy != 0) {
+        gEntityTypes[((Obj *)objRef)->kind].destroy((Obj *)objRef);
     }
-    do { sub_080006FC((u16 *)h); } while (0);
-    D_03004BB0 -= 1;
-    last = (Obj *)gObjList[D_03004BB0];
-    gObjList[((Obj *)arg0)->slot] = (s32)last;
-    last->slot = ((Obj *)arg0)->slot;
-    if (((Obj *)arg0)->link != NULL) {
-        ((Obj *)arg0)->link[0xC] |= 0x80;
+    do { handleFree((u16 *)refPtr); } while (0);
+    gObjListCount -= 1;
+    last = (Obj *)gObjList[gObjListCount];
+    gObjList[((Obj *)objRef)->slot] = (s32)last;
+    last->slot = ((Obj *)objRef)->slot;
+    if (((Obj *)objRef)->link != NULL) {
+        ((Obj *)objRef)->link[0xC] |= 0x80;
     }
-    sub_0800063A(obj);
+    entityPoolFree(obj);
 }

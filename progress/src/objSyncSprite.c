@@ -18,7 +18,7 @@ typedef struct Obj {
     u8 mD8;
 } Obj;
 extern u32 gRelocBase;
-extern u32 gMotionLimit;
+extern u32 gRoomMotionLimit;
 extern u8 gSpriteTable[];
 s32 objOutsideCamera(Obj *, void *);
 
@@ -36,7 +36,7 @@ void objSyncSprite(Obj *o) {
 
     spr->mE = o->m5C >> 8;
     spr->mD = o->m5C;
-    motionLimit = gMotionLimit;
+    motionLimit = gRoomMotionLimit;
     spr->m12 = (motionLimit - o->m64 - o->m60) >> 8;
     spr->m11 = motionLimit - o->m64 - o->m60;
     o->c2 = 0;

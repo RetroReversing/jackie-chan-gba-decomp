@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK objUpdateActiveState();                             /* extern */
+void objUpdateActiveState(void *);                             /* extern */
 M2C_UNK queuePush(s32, void *);                  /* extern */
 M2C_UNK objSetWord08(s32, u8);                      /* extern */
-s16 sub_0801D08E(s32, u8, u16, u8);                 /* extern */
-s16 sub_0801D098(s32, u8, u32, u8);                 /* extern */
+s16 mapScaleScrollX(s32, u8, u16, u8);                 /* extern */
+s16 mapScaleScrollY(s32, u8, u32, u8);                 /* extern */
 
 extern u8 gSequenceStage;
 
@@ -37,7 +37,7 @@ void objUpdateSpritePos(void *obj, s32 queueValue) {
     s32 clampX;
     u32 clampY;
 
-    objUpdateActiveState();
+    objUpdateActiveState(obj);
     do { queuePush(queueValue, obj);
     objSetWord08(queueValue, M2C_FIELD(obj, u8 *, 0xD));
     do { offX = M2C_FIELD(obj, u16 *, 0x10) - 0x78; } while (0);
@@ -50,8 +50,8 @@ void objUpdateSpritePos(void *obj, s32 queueValue) {
         clampY = 0;
     }
 
-    (((struct FixedRec_03003E30 *)0x03003E30)->m0) = sub_0801D08E(0x1B, gSequenceStage, clampX, M2C_FIELD(obj, u8 *, 0xD));
+    (((struct FixedRec_03003E30 *)0x03003E30)->m0) = mapScaleScrollX(0x1B, gSequenceStage, clampX, M2C_FIELD(obj, u8 *, 0xD));
     zero = 0;
-    (((struct FixedRec_03003E30 *)0x03003E30)->m2) = sub_0801D098(0x1B, gSequenceStage, (u16) clampY, M2C_FIELD(obj, u8 *, 0xD));
+    (((struct FixedRec_03003E30 *)0x03003E30)->m2) = mapScaleScrollY(0x1B, gSequenceStage, (u16) clampY, M2C_FIELD(obj, u8 *, 0xD));
     M2C_FIELD(obj, s32 *, 8) = zero; } while (0);
 }

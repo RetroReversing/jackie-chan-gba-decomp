@@ -9,7 +9,7 @@ struct Obj {
     u8 pad74[0x1C]; void (*m90)(Obj *);
 };
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u8 D_03004FF8[];
 void objTryAllocSlot(s32);
 void resolveHitEffect(u16 *, u16 *, Obj *, u8, s32);
@@ -43,7 +43,7 @@ static inline void sprSetAnim(Spr *s, u8 anim) {
 void objResetStateCommon(Obj *obj) {
     u16 *actorPtr;
 
-    actorPtr = resolve_entry(&curActorPtr, &gRelocBase);
+    actorPtr = resolve_entry(&gCurActorRef, &gRelocBase);
     obj->m68 = 0;
     obj->m6C = 0;
     obj->m70 = 0;

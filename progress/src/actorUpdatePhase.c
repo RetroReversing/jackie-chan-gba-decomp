@@ -27,7 +27,7 @@ typedef struct {
     s32 m6C;
 } Obj;
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 extern void actorTickStepTimer(void);
 extern void actorStartFlashState(void);
@@ -38,7 +38,7 @@ static inline void actorBeginFollow(Obj *arg0)
     Obj *self = arg0;
     Obj *curActor;
     u32 h; u32 base; u16 **s; u32 *b;
-    s = &curActorPtr;
+    s = &gCurActorRef;
     h = (u32)s;
     b = &gRelocBase;
     h = *(u32 *)h;

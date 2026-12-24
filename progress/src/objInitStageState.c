@@ -3,14 +3,15 @@ extern void objStageNoopSlot38(void);
 extern void objStageNoopState2(void);
 extern void objStageNoopSlot40(void);
 extern void objEnterRandomAnimState(void);
-void sub_08017F1C(void *, const void *);
+void actorStartChoosePhase(void *obj);
+void actorInitFromDef(void *, const void *);
 void setCmdByte(s32);
 
 typedef struct {
     u8 f0 : 4;
     u8 f4 : 1;
     u8 pad1[0x1F];
-    s32 f20;
+    void (*f20)(void *);
     u8 pad24[0x10];
     void (*f34)(void);
     void (*f38)(void);
@@ -31,12 +32,12 @@ void objInitStageState(Obj *obj) {
     obj->f38 = objStageNoopSlot38;
     obj->f3C = objStageNoopState2;
     obj->f40 = objStageNoopSlot40;
-    sub_08017F1C(obj, (const void *)0x083C56EC);
+    actorInitFromDef(obj, (const void *)0x083C56EC);
     if (*(u8 *)0x03003E80 == 7)
         setCmdByte(0x22);
     else
         setCmdByte(0x1B);
     obj->f4 = 0;
     *(void (**)(void))(bytes + 0x90) = objEnterRandomAnimState;
-    obj->f20 = 0x0801A769;
+    obj->f20 = actorStartChoosePhase;
 }

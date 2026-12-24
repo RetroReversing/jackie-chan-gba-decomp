@@ -21,7 +21,7 @@ extern M2C_UNK actorCountdownTick;
 
 extern s32 gRelocBase;
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 static inline u16 *__resolve(u16 **slot, u32 *anchor) {
     u16 *entry;
     u32 base;
@@ -39,7 +39,7 @@ void actorInstallCallback(void) {
     u16 *actor;
 
     
-    actor = __resolve((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    actor = __resolve((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     actorStartInit(actor);
     M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorCountdownTick;
 }

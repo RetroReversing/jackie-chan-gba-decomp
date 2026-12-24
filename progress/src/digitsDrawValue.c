@@ -17,7 +17,7 @@ extern u8 digitQuotient;
 extern u32 gRelocBase;
 
 s32 spriteCreateAt(s32, s32, u8);
-u32 uDivide(u32, s32);
+u32 __udivsi3(u32, s32);
 
 /**
  * Draws a decimal value as six digit sprites, one per place value (100000 down to 1). Each digit is
@@ -71,6 +71,6 @@ void digitsDrawValue(u32 value, u8 firstTile, u8 palette)
         } else {
             digitObj->sprite->flags |= 0x10;
         }
-        place = uDivide(place, 10);
+        place = __udivsi3(place, 10);
     }
 }

@@ -23,7 +23,7 @@ typedef struct {
 u32 stringLength(u8 *s);
 s32 objSpawnEntity(s32);
 Glyph *poolAllocRecord(s32, void *);
-void glyphSetFont(void *, Glyph *, u8);
+void spriteSetPaletteTable(void *, Glyph *, u8);
 u8 glyphGetWidth(void *, Glyph *);
 
 extern u32 gRelocBase;
@@ -80,7 +80,7 @@ do {
         g->unk15 = 0;
         base |= 0x20; g->flags = base;
         g->unk2 = 0;
-        glyphSetFont(gGlyphPool, g, gFont);
+        spriteSetPaletteTable(gGlyphPool, g, gFont);
         width = glyphGetWidth(gGlyphPool, g);
         if (width == 0)
             width = 8;

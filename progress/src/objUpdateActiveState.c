@@ -13,7 +13,7 @@ struct Obj {
     s8 low;
 };
 extern struct Ent gEntityKinds[];
-u32 sub_08005DEC(s32, s32, u8);
+u32 stageHeightAt(s32, s32, u8);
 void objListAppend(struct Obj *);
 
 /**
@@ -31,7 +31,7 @@ void objUpdateActiveState(struct Obj *obj) {
     } else {
         obj->state = -1;
     }
-    probe = sub_08005DEC(obj->x << 8, obj->y << 8, obj->d) >> 8;
+    probe = stageHeightAt(obj->x << 8, obj->y << 8, obj->d) >> 8;
     obj->low = probe;
     obj->flags = (obj->flags & 0x3F) | ((probe >> 2) & 0xC0);
 }

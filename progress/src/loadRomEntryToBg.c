@@ -3,14 +3,14 @@ typedef struct { u16 m0; u16 w; u16 h; u16 palOfs; s32 mapOfs; u16 gfxOfs; } Hdr
 typedef struct { const void *src; void *dst; u32 cnt; } Dma;
 Hdr *romEntryLookup(u16);
 u16 *blockPoolAlloc(s32);
-void sub_0801CF30(u16 *);
-u8 sub_0801DB90(void *);
-void sub_0801DBAC(void *, void *);
+void blockPoolFree(u16 *);
+u8 lzwIsCompressed(void *);
+void lzwDecompress(void *, void *);
 #define DmaCopy32(src_, dst_, size_) { vu32 *dmaRegs = (vu32 *)0x040000D4; dmaRegs[0] = (vu32)(src_); dmaRegs[1] = (vu32)(dst_); dmaRegs[2] = (vu32)(0x84000000 | ((size_) / 4)); dmaRegs[2]; }
 /**
  * Loads a ROM graphics entry into a background layer. It copies the entry's tiles into character VRAM
  * and its map into screen-base VRAM (tile numbers offset by tileBase), and copies its palette into the
- * palette bank. Data that sub_0801DB90 reports as packed is unpacked first.
+ * palette bank. Data that lzwIsCompressed reports as packed is unpacked first.
  */
 void loadRomEntryToBg(u16 id, u8 bg, u8 palCount, u8 palBank, u16 tileBase, u8 *palDst) {
     Hdr *hdr;
@@ -41,21 +41,21 @@ do {
     mapDst = (u16 *)((cnt & 0x1F00) << 3); mapDst = (u16 *)((u8 *)mapDst + 0x06000000); } while (0);
     palDst += palBank << 5;
     if (gfx) {
-        if (sub_0801DB90(gfx))
-            sub_0801DBAC(gfx, gfxDst);
+        if (lzwIsCompressed(gfx))
+            lzwDecompress(gfx, gfxDst);
         else
             DmaCopy32(gfx, gfxDst, hdr->m0 << 5);
     }
     if (map) {
         u16 n = hdr->w * hdr->h;
         u16 i;
-        if (sub_0801DB90(map)) {
+        if (lzwIsCompressed(map)) {
             if (hdr->w != 0x20) {
                 u16 *buf = blockPoolAlloc(n * 2);
                 u16 *src;
                 u16 *dst;
                 u16 x, y;
-                sub_0801DBAC(map, buf);
+                lzwDecompress(map, buf);
                 src = buf;
                 dst = mapDst;
                 for (y = 0; y < hdr->h; y++) {
@@ -67,9 +67,9 @@ do {
                     }
                     dst += 0x20 - x;
                 }
-                sub_0801CF30(buf);
+                blockPoolFree(buf);
             } else {
-                sub_0801DBAC(map, mapDst);
+                lzwDecompress(map, mapDst);
             }
             map = mapDst;
         }
@@ -77,11 +77,11 @@ do {
             mapDst[i] = map[i] + tileBase; } while (0);
     }
     if (pal) {
-        if (sub_0801DB90(pal)) {
+        if (lzwIsCompressed(pal)) {
             u8 *buf = (u8 *)blockPoolAlloc(0x200);
-            sub_0801DBAC(pal, buf);
+            lzwDecompress(pal, buf);
             DmaCopy32(buf + (palBank << 5), palDst, palCount << 5);
-            sub_0801CF30((u16 *)buf);
+            blockPoolFree((u16 *)buf);
         } else {
             DmaCopy32(pal + (palBank << 5), palDst, palCount << 5);
         }

@@ -27,7 +27,7 @@ extern M2C_UNK objInitCallbackState;
  * Resets an actor's script fields and the shared script cursor block at 0x03005240, points the global
  * scriptCursor at that block, and allocates an object slot. It is a close sibling of
  * actorInitScriptCursor, with different start values and without its -1 field. It is installed by
- * sub_0800B370 and finishes by calling scriptCursorApplyUncounted on the actor.
+ * actorHandleInput and finishes by calling scriptCursorApplyUncounted on the actor.
  */
 void actorInitScriptCursorB(void *actor) {
 char *__repair_addr;

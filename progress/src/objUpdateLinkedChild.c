@@ -21,7 +21,7 @@ M2C_UNK addStepClamped(void *, s32, s32);             /* extern */
 M2C_UNK decayCounterToFloor(void *, s32, s32);             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 extern M2C_UNK actorHoldCallback;
-extern M2C_UNK sub_0800C488;
+extern M2C_UNK actorStartHoldWait;
 extern M2C_UNK actorStartWaitState;
 
 extern s32 gRelocBase;
@@ -39,7 +39,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 /**
  * Per-frame update for an object that is attached to a linked object. It runs the linked object's step
@@ -55,7 +55,7 @@ void objUpdateLinkedChild(void *obj) {
     u16 *temp;
 
     {
-        u16 **slot = &curActorPtr;
+        u16 **slot = &gCurActorRef;
         u32 *anchor = (u32 *)&gRelocBase;
         linked = *slot;/*__repair_loop_weight*/do {
         base = *anchor;} while (0);
@@ -75,7 +75,7 @@ void objUpdateLinkedChild(void *obj) {
         return;
     }
     if (M2C_FIELD(linked, u8 *, 0x2C) == 0) {
-        M2C_FIELD(linked, M2C_UNK **, 0x20) = &sub_0800C488;
+        M2C_FIELD(linked, M2C_UNK **, 0x20) = &actorStartHoldWait;
     } else {
         s32 toggleBit;
         s32 toggleBits;

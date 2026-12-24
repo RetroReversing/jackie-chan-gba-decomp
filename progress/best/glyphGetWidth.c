@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801C30A();                             /* extern */
+M2C_UNK spriteGetFrame();                             /* extern */
 
 u16 glyphGetWidth(s32 arg0, f32 unused_parameter, s32 arg1) {
-    sub_0801C30A(arg0, arg1);
+    spriteGetFrame(arg0, arg1);
     return M2C_FIELD(arg0, u16 *, 8);
 }

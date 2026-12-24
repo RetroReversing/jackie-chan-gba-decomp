@@ -1,4 +1,3 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,16 +15,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08020D3C();                             /* extern */
-extern M2C_UNK objRunAltCallback;
-extern M2C_UNK objResetWander;
+void objRunAltCallback(void *obj);
+void objResetWander(void *obj);
 
 typedef struct {
     char pad0[0x18];
     void *m18;
     char pad1C[0x4];
-    void *m20;
-    void *m24;
+    void (*m20)(void *);
+    void (*m24)(void *);
 } Rec_sub_080164EC_arg0;
 typedef struct {
     char pad0[0x10];
@@ -35,14 +33,14 @@ typedef struct {
 /**
  * Hands an object over to the wander routines: sets bit 0x08 of the
  * flags byte in the sub-record at 0x18, installs objResetWander as the
- * callback at 0x24 and objRunAltCallback at 0x20, then calls sub_08020D3C.
+ * callback at 0x24 and objRunAltCallback at 0x20, then runs objRunAltCallback once.
  */
-void objBeginWanderHandoff(const void *obj) {
+void objBeginWanderHandoff(void *obj) {
     void *sub;
 
     do { sub = (((Rec_sub_080164EC_arg0 *) obj)->m18); } while (0);
     (((Rec_sub_080164EC_temp_r2 *) sub)->m10) = (u8) (8 | (((Rec_sub_080164EC_temp_r2 *) sub)->m10));
-    (((Rec_sub_080164EC_arg0 *) obj)->m24) = &objResetWander;
-    (((Rec_sub_080164EC_arg0 *) obj)->m20) = &objRunAltCallback;
-    sub_08020D3C();
+    (((Rec_sub_080164EC_arg0 *) obj)->m24) = objResetWander;
+    (((Rec_sub_080164EC_arg0 *) obj)->m20) = objRunAltCallback;
+    (((Rec_sub_080164EC_arg0 *) obj)->m20)(obj);
 }

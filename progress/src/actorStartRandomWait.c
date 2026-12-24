@@ -6,7 +6,7 @@ extern u8 randomStateTable[];
 /**
  * Resets an actor's timers and gives its shared record a random start state chosen from
  * randomStateTable. It clears the record's flag bit 0x08, and sets the actor's per-frame callback to
- * actorCheckHandOff. Called by sub_0800B9D0, which is not yet named.
+ * actorCheckHandOff. Called by actorUpdateInputState, which is not yet named.
  */
 void actorStartRandomWait(u8 *actor) {
     u8 *rec;

@@ -1,5 +1,5 @@
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern void objEnterAltState(void);
 extern void objHeldStateTick(void);
 

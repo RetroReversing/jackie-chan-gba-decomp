@@ -1,6 +1,6 @@
 void screenRunUntilBPressed(const void *);
 extern u8 D_08022B20[];
-void sub_0800D9E8(void);
+void actorTickTimersAndInput(void);
 typedef struct { u8 pad0[8]; u8 m8; u8 m9; u8 padA; u8 mB; u8 mC; } Anim;
 typedef struct { u8 pad0[0x18]; Anim *anim; u8 pad1C[4]; void (*func)(void); } Obj;
 static inline void SetAnim(Obj *o, u8 n) {
@@ -12,7 +12,7 @@ static inline void SetAnim(Obj *o, u8 n) {
 }
 /**
  * Advances the player's block animation from its current state to the next one in the 0x33/0x35/0x37
- * chain, then sets the object's per-frame callback to sub_0800D9E8. Any other state shows the
+ * chain, then sets the object's per-frame callback to actorTickTimersAndInput. Any other state shows the
  * "Player_Block(): Unknown sequence" message on screen and halts.
  */
 void playerBlockNextAnim(Obj *o) {
@@ -33,5 +33,5 @@ void playerBlockNextAnim(Obj *o) {
         }
     }
     SetAnim(o, n);
-    o->func = sub_0800D9E8;
+    o->func = actorTickTimersAndInput;
 }

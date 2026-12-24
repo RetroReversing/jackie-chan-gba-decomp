@@ -1,6 +1,6 @@
 
 u32 findThresholdIndex(u16);
-u32 uDivide(u32, u32) __attribute__((const));
+u32 __udivsi3(u32, u32) __attribute__((const));
 
 typedef struct { u32 a; u32 len; } Entry;
 typedef struct {
@@ -125,7 +125,7 @@ void soundCalcBufferSize(Player *p) {
         }
     }
     if (longest != 0) {
-        size += uDivide(longest * hz, 1000) * 2;
+        size += __udivsi3(longest * hz, 1000) * 2;
         size += 0x18;
     }
     if (((Header *)p->song->chunk[1])->info->flag != 0 || (p->flags & 0x20))
@@ -133,7 +133,7 @@ void soundCalcBufferSize(Player *p) {
     else
         size += 0xDC;
     {
-        u32 x = uDivide(hz * 1000, 0xE94F) * 2;
+        u32 x = __udivsi3(hz * 1000, 0xE94F) * 2;
         size += x;
         size += x;
     }

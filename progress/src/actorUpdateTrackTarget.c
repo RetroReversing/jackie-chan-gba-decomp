@@ -6,7 +6,7 @@ struct Obj {
     u8 f0:1; u8 f1:2; u8 f3:1; u8 f4:1; u8 f5:1;
     u8 pad29[0x3F]; s32 m68; s32 m6C; s32 m70;
 };
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 extern struct { u8 pad0[0xC]; Ent *t[1]; } gSpriteTable;
 extern u8 gSequenceStage;
@@ -29,7 +29,7 @@ void actorInitTrackAnim(Obj *);
  * target is on, and the facing and velocity fields are set to follow it.
  */
 void actorUpdateTrackTarget(Obj *actor) {
-    u16 **entrySlot = &curActorPtr;
+    u16 **entrySlot = &gCurActorRef;
     u32 *baseAnchor = &gRelocBase;
     u16 *target = *entrySlot;
     u32 base;

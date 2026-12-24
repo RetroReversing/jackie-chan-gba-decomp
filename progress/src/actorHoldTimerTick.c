@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0800C488;
+extern M2C_UNK actorStartHoldWait;
 extern M2C_UNK actorStartHoldRelease;
 
 /**
  * Per-frame tick for an actor's hold timer, which counts down the shared timer at 0x03000C20. When it
- * reaches zero, the object switches to sub_0800C488 if its byte at offset 0x2C is zero, or to
+ * reaches zero, the object switches to actorStartHoldWait if its byte at offset 0x2C is zero, or to
  * actorStartHoldRelease otherwise. actorHoldCallback calls it.
  */
 void actorHoldTimerTick(void *obj) {
@@ -34,7 +34,7 @@ void actorHoldTimerTick(void *obj) {
     *(s32 *)0x03000C20 = left;
     if (left == 0) {
         if (M2C_FIELD(__repair_hdr_arg0, u8 *, 0x2C) == 0) {
-            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &sub_0800C488;
+            M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorStartHoldWait;
             return;
         }
         M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x20) = &actorStartHoldRelease;

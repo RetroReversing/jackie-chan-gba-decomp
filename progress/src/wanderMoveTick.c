@@ -19,7 +19,7 @@ struct Obj {
     s32 m6C;
     s32 m70;
 };
-extern s32 sub_080098B0(Obj *, s32, s32);
+extern s32 actorInTargetBox(Obj *, s32, s32);
 extern void sub_080117D0(Obj *);
 extern void sub_080118E0(void);
 extern void sub_080118FC(void);
@@ -48,7 +48,7 @@ void wanderMoveTick(Obj *obj) {
     s32 flags;
     s32 bit;
 
-    if (sub_080098B0(obj, 0x46, 0xA) && (obj->m68 || obj->m6C || obj->m70)) {
+    if (actorInTargetBox(obj, 0x46, 0xA) && (obj->m68 || obj->m6C || obj->m70)) {
         if (--obj->count == 0) {
             obj->state = sub_080118E0;
             return;

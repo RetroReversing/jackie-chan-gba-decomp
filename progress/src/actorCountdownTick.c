@@ -38,7 +38,7 @@ extern const u16 D_0802267A;
 extern const u16 D_0802267C;
 void objSetAnimTier(s32);
 s32 timedChoiceScreen(void);
-void sub_0801CBDA(Fade *);
+void paletteFadeSetupToColor(Fade *);
 void sub_0800C638(Obj *);
 void actorBeginEase(Obj *);
 void setEaseTarget(u8);
@@ -72,7 +72,7 @@ void actorCountdownTick(Obj *obj)
                 gScreen.volume = D_0802267A;
                 D_03000C20 = D_0802267A;
                 gScreen.flags |= 3;
-                sub_0801CBDA(&gScreen);
+                paletteFadeSetupToColor(&gScreen);
                 obj->callback = sub_0800C638;
             }
         } else {

@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
+M2C_UNK actorInitFromDef(void *, s32);                  /* extern */
 extern M2C_UNK actorSpawnSidePair;
-extern M2C_UNK sub_080187F0;
+extern M2C_UNK actorSetupWaitState;
 extern M2C_UNK actorSpawnerNoopState0;
 extern M2C_UNK actorSpawnerNoopSlot3C;
 extern M2C_UNK actorSpawnerNoopSlot40;
@@ -50,8 +50,8 @@ void actorInitSpawner(void *actor) {
     (((Rec_sub_08018A38_arg0 *) actor)->m38) = 0;
     (((Rec_sub_08018A38_arg0 *) actor)->m3C) = &actorSpawnerNoopSlot3C;
     (((Rec_sub_08018A38_arg0 *) actor)->m40) = &actorSpawnerNoopSlot40;
-    (((Rec_sub_08018A38_arg0 *) actor)->m90) = &sub_080187F0;
-    sub_08017F1C(actor, 0x083C52BC);
+    (((Rec_sub_08018A38_arg0 *) actor)->m90) = &actorSetupWaitState;
+    actorInitFromDef(actor, 0x083C52BC);
     (((Rec_sub_08018A38_arg0 *) actor)->m0) = (u8) (opk0_ = -0x11, opk0_ &= (((Rec_sub_08018A38_arg0 *) actor)->m0));
     (((Rec_sub_08018A38_arg0 *) actor)->m29) = (u8) (4 | (((Rec_sub_08018A38_arg0 *) actor)->m29));
     (((Rec_sub_08018A38_arg0 *) actor)->m20) = &actorSpawnSidePair;

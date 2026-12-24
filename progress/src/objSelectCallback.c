@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_0800AB5C;
+extern M2C_UNK actorEnterLinkedState;
 
 /**
  * Picks the object's per-frame callback (field 0x20). If sprite flag 0x08 is set it
- * uses the alternate callback in field 0x24. Otherwise it uses sub_0800AB5C, unless
+ * uses the alternate callback in field 0x24. Otherwise it uses actorEnterLinkedState, unless
  * bit 0 of field 0x58 is set, in which case it keeps the current callback.
  */
 void objSelectCallback(void *obj) {
@@ -31,7 +31,7 @@ void objSelectCallback(void *obj) {
         goto block_4;
     }
     if (!(M2C_FIELD(obj, s32 *, 0x58) & 1)) {
-        var_r0 = &sub_0800AB5C;
+        var_r0 = &actorEnterLinkedState;
 block_4:
         M2C_FIELD(obj, M2C_UNK **, 0x20) = var_r0;
     }

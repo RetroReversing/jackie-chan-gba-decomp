@@ -8,7 +8,7 @@ struct Obj { u8 pad[0x18]; Sprite *sprite; u8 pad1C[4]; void (*onUpdate)(Obj *);
 void objInitCallbackState(Obj *);
 void objRunAltCallback(Obj *);
 void objInitFacingTarget(Obj *);
-void sub_0800C488(Obj *);
+void actorStartHoldWait(Obj *);
 s32 randNext(void);
 u8 randModulo(s32, s32);
 void objTryAllocSlot(s32);
@@ -24,7 +24,7 @@ static inline void set_anim(Sprite *s, u8 v) {
 
 /**
  * Sets up an actor's state after it spawns. Resolves its entry reference and clears the per-actor counters, then
- * picks a start path from kind and targetFlags. Kind 0 uses sub_0800C488 as its update. Otherwise it either faces
+ * picks a start path from kind and targetFlags. Kind 0 uses actorStartHoldWait as its update. Otherwise it either faces
  * the target or starts an idle animation (0x13 or 0x14, picked at random) and runs the state callback.
  */
 void actorInitState(Obj *obj) {
@@ -54,7 +54,7 @@ void actorInitState(Obj *obj) {
     self->m70 = 0;
     obj->sprite->unk10 &= 0xFD;
     if (self->kind == 0) {
-        self->onUpdate = sub_0800C488;
+        self->onUpdate = actorStartHoldWait;
     } else if (!(self->targetFlags & 1)) {
         objInitFacingTarget(self);
     } else {

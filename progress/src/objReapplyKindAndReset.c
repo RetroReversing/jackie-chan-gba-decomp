@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK objApplyEntityKind();                             /* extern */
+void objApplyEntityKind(void *, s32);                             /* extern */
 
 /**
- * Reapplies the object's entity kind through objApplyEntityKind, then clears the word at +0x38. It is
- * reached through a function pointer, so the caller is not known yet.
+ * Applies the given entity kind to the object through objApplyEntityKind, then clears the word at +0x38.
+ * It is the init handler of an object class: createObjRecord calls it through the class table.
  */
-void objReapplyKindAndReset(void *obj) {
-    objApplyEntityKind();
+void objReapplyKindAndReset(void *obj, s32 kind) {
+    objApplyEntityKind(obj, kind);
     M2C_FIELD(obj, s32 *, 0x38) = 0;
 }

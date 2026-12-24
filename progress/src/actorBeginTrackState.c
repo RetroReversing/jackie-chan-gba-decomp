@@ -45,7 +45,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 /**
  * Starts the tracking state for an actor: it turns the actor toward its current target, sets the
@@ -60,7 +60,7 @@ void actorBeginTrackState(void *actor) {
     u16 *temp;
 
 
-    target = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    target = resolve_entry((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     actorUpdateFacing(actor, target);
     rec = (((Rec_sub_08014F68_arg0 *) actor)->m18);
     lit0_ = 1;

@@ -9,7 +9,7 @@ void actorApplyScriptCursor(Obj *);
 void actorTickScriptCounter(Obj *);
 extern Rec *scriptCursor;
 extern u32 gRelocBase;
-extern s32 scriptCountEnabled;
+extern s32 gScriptCountEnabled;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -57,7 +57,7 @@ void actorRunScriptStep(Obj *actor) {
             actor->m20(actor); } while (0);
         } else {
             actor->m20 = cursor->m28;
-            if (scriptCountEnabled != 0 && cursor->m20 != 0) {
+            if (gScriptCountEnabled != 0 && cursor->m20 != 0) {
                 if (actor->m84)
                     ent = (Ent *)resolve_entry(&actor->m84, &gRelocBase);
                 else

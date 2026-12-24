@@ -16,9 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK objApplyMotion();                             /* extern */
+void objApplyMotion(void *);                             /* extern */
 M2C_UNK objSyncSprite(void *);                       /* extern */
-M2C_UNK sub_08020D3C(void *);                       /* extern */
 
 /**
  * Runs one frame of an actor's update. It applies the object's motion, calls the actor's per-frame
@@ -27,9 +26,9 @@ M2C_UNK sub_08020D3C(void *);                       /* extern */
 s32 actorUpdateFrame(void *actorIn) {
   void * actor;
   actor = actorIn;
-    objApplyMotion();
+    objApplyMotion(actor);
     if (M2C_FIELD(actor, s32 *, 0x20) != 0) {
-        ((void (*)()) (M2C_FIELD(actor, s32 *, 0x20)))(actor);
+        ((void (*)(void *)) (M2C_FIELD(actor, s32 *, 0x20)))(actor);
     }
     objSyncSprite(actor);
     return -1;

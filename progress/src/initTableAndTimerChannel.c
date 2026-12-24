@@ -17,13 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setActiveTableForKind(s32);                          /* extern */
-M2C_UNK timerSetChannel(s32, s32);                     /* extern */
+s32 timerSetChannel(u8, void *);                     /* extern */
+void timerNoopCallback(void);
 
 /**
  * Boot-time setup called once from gameMainLoop. It selects table kind 4 and then starts timer channel
- * 2 with the callback at 0x08003569. The names of the two callees are inferred from how they are used.
+ * 2 with the callback timerNoopCallback. The names of the two callees are inferred from how they are used.
  */
 void initTableAndTimerChannel(void) {
     setActiveTableForKind(4);
-    timerSetChannel(2, 0x08003569);
+    timerSetChannel(2, timerNoopCallback);
 }

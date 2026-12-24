@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK loadRomEntryToBg(s32, s32, s32, s32, s32, s16 *); /* extern */
-M2C_UNK sub_08003524();                             /* extern */
+M2C_UNK irqSetupHandler();                             /* extern */
 
 /* Resets the LCD control registers to the game's standard layout: DISPCNT,
  * BG0/BG1 control, blend control and alpha, and the BG scroll registers.
  * Then clears the 16-bit value at arg0. */
 void videoResetRegs(s16 *arg0) {
 
-    sub_08003524();
+    irqSetupHandler();
     *(vu16 *)0x04000000 = 0x1340;   /* DISPCNT */
     *(vu16 *)0x04000008 = 0x1A01;   /* BG0CNT */
     *(vu16 *)0x0400000A = 0x1D06;   /* BG1CNT */

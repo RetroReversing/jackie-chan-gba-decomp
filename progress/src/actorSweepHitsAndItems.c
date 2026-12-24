@@ -14,7 +14,7 @@ typedef struct { u8 pad0[0x14]; struct { u8 bits : 6; } e[1]; } Item;
 extern void resolveHitEffect(void *, void *, void *, int, int);
 extern Obj *gObjList[];
 extern int gRelocBase;
-extern Handle *curActorPtr;
+extern Handle *gCurActorRef;
 extern u16 gObjListCount;
 extern Handle *gItemPool;
 extern const u8 D_0802273C[];
@@ -35,7 +35,7 @@ void actorSweepHitsAndItems(void)
     u32 idx;
     u32 pool;
 
-    { Handle **s_ = &curActorPtr; int *b_ = &gRelocBase; u32 base_; cur = (u32)*s_; base_ = *b_; if (cur) { cur = *(u16 *)cur; if (cur & 0x10000) base_ = 0; cur += base_; } }
+    { Handle **s_ = &gCurActorRef; int *b_ = &gRelocBase; u32 base_; cur = (u32)*s_; base_ = *b_; if (cur) { cur = *(u16 *)cur; if (cur & 0x10000) base_ = 0; cur += base_; } }
 
     for (idx = 0; idx < gObjListCount; idx = (u16)(idx + 1)) {
         Obj *obj = gObjList[idx];

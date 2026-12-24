@@ -22,7 +22,7 @@ s32 *blockPoolAlloc(s32);                             /* extern */
 /**
  * Allocates a 0x1774-byte work buffer for an object and stores its pointer at +0x08. It clears the
  * words at +0x04 and +0x0C, then stores the value of the global at 0x03000B34 in the buffer's first
- * word. Called from sub_080015C4.
+ * word. Called from stageRun.
  */
 void objInitWorkBuffer(void *obj) {
     M2C_FIELD(obj, s32 **, 8) = blockPoolAlloc(0x1774);

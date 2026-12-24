@@ -7,16 +7,16 @@ extern Obj D_030050E0;
 extern Disp gScreen;
 extern Rec4B20 gRecordPool;
 extern u8 D_03000BE7;
-extern u8 D_03000BE8;
+extern u8 gAnimPhase;
 void sub_08008CF0(Obj *, s32);
 void sub_08008C60(u16 *);
 void sub_08008548(u16, u8, u16 *);
 void sub_08008D44(Obj *);
-void sub_080085F0(Obj *);
-void sub_0801BE90(Rec4B20 *, s32);
-void sub_0801CCBC(Disp *);
-void sub_0801CCD6(Disp *);
-void sub_0801BBBA(Rec4B20 *);
+void menuSpawnItemSprites(Obj *);
+void spriteUpdateAll(Rec4B20 *, s32);
+void paletteObjCopyBuffer(Disp *);
+void paletteFadeStart(Disp *);
+void spritePaletteResetSlots(Rec4B20 *);
 void sub_080048A4(s32);
 void sub_08004980(void);
 void sub_0800446C(void);
@@ -42,13 +42,13 @@ u16 runMenuScreen(s32 arg0) {
         if (D_030050E0.m4->m34)
             D_030050E0.m4->m34(&D_030050E0);
         sub_08008548(D_030050E0.m4->m0, D_030050E0.m8, pal);
-        D_03000BE8 = 0;
+        gAnimPhase = 0;
         sub_08008D44(&D_030050E0);
-        sub_080085F0(&D_030050E0);
+        menuSpawnItemSprites(&D_030050E0);
         k = &gRecordPool;
-        sub_0801BE90(k, 0);
+        spriteUpdateAll(k, 0);
         d = &gScreen;
-        sub_0801CCBC(d);
+        paletteObjCopyBuffer(d);
         do { } while (0);
         {
             u8 level = 0x1F;
@@ -63,15 +63,15 @@ u16 runMenuScreen(s32 arg0) {
             d->m3 = level;
             d->m6 = 1;
         }
-        sub_0801CCD6(d);
-        sub_0801BBBA(k);
+        paletteFadeStart(d);
+        spritePaletteResetSlots(k);
         D_03000BE7 = 2;
         flag = 1;
         do {
             sub_080048A4(1);
             sub_08004980();
             sub_0800446C();
-            sub_0801BE90(&gRecordPool, 0);
+            spriteUpdateAll(&gRecordPool, 0);
             if (D_030050E0.m4->m38) {
                 s32 r = (s8)D_030050E0.m4->m38(&D_030050E0);
                 if (r != D_030050E0.m0) {
@@ -84,7 +84,7 @@ u16 runMenuScreen(s32 arg0) {
         do {
             sub_080048A4(1);
             sub_0800446C();
-            sub_0801BE90(&gRecordPool, 0);
+            spriteUpdateAll(&gRecordPool, 0);
         } while (1 & D_03000BE7);
         sub_08008D44(&D_030050E0);
         if (D_030050E0.m0 == -1)
@@ -99,12 +99,12 @@ u16 runMenuScreen(s32 arg0) {
             gScreen.m3 = level;
             gScreen.m6 = 1;
         }
-        sub_0801CCD6(&gScreen);
+        paletteFadeStart(&gScreen);
     }
     setLv(&gScreen, 0x1F);
     gScreen.mC = 0xFFFF;
     gScreen.mE = 0;
     gScreen.m6 = 9;
-    sub_0801CCD6(&gScreen);
+    paletteFadeStart(&gScreen);
     return D_030050E0.m1C;
 }

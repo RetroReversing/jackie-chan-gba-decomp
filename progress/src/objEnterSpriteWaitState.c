@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setCmdByte(s32);                          /* extern */
-M2C_UNK sub_08017F1C(void *, s32);                  /* extern */
+M2C_UNK actorInitFromDef(void *, s32);                  /* extern */
 extern M2C_UNK actorAttackTick;
 extern M2C_UNK objArmPhase3Callback;
 extern M2C_UNK objEnterPhase3IfClear;
@@ -33,7 +33,7 @@ void objEnterSpriteWaitState(void *obj) {
     u8 flags;
     int newFlags;
 
-    sub_08017F1C(obj, 0x083C56D4);
+    actorInitFromDef(obj, 0x083C56D4);
     flags = (u8) (2 | M2C_FIELD(obj, u8 *, 0x28));
     M2C_FIELD(obj, u8 *, 0x28) = flags;
     M2C_FIELD(obj, M2C_UNK **, 0x34) = &objArmPhase3Callback;

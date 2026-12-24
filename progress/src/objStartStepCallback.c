@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK objInstallStepCallback();                             /* extern */
+void objInstallStepCallback(void *);                             /* extern */
 
 /**
  * Passes its object argument straight to objInstallStepCallback, so it can be stored in a callback
  * table and used as a step entry. It is reached only through a pointer, so the caller is not known.
  */
-void objStartStepCallback(void) {
-    objInstallStepCallback();
+void objStartStepCallback(void *obj) {
+    objInstallStepCallback(obj);
 }

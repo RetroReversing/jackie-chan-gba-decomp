@@ -5,5 +5,5 @@
  * decodePackedRecord.
  */
 u8 bitReverseByte(u8 value) {
-    return *(s32 *)(0x08021FD4 + value);
+    return *(u8 *)(0x08021FD4 + value);
 }

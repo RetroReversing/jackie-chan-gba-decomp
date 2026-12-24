@@ -27,13 +27,13 @@ typedef struct {
     void *m90;
     void *m94;
 } Obj;
-extern void sub_08016A64();
-extern void sub_08016A70();
+extern void objUpdateNotifyActorLinkedHandler();
+extern void actorSetSoundFlag();
 extern void actorSetFlag4B();
 extern void objNoopHookF();
 extern void objArmFallTimerAlt();
 extern void actorStartAltSpawn();
-extern void sub_08011A68();
+extern void actorClearLink();
 Snd *poolAllocRecord(u8, void *);
 extern u8 gRecordPool[];
 
@@ -47,14 +47,14 @@ void actorInitSound(Obj *obj)
     s32 soundId;
     Snd *sound;
 
-    obj->m34 = sub_08016A64;
-    obj->m38 = (void *)0x08016A71;
+    obj->m34 = objUpdateNotifyActorLinkedHandler;
+    obj->m38 = actorSetSoundFlag;
     obj->m3C = actorSetFlag4B;
     obj->m40 = objNoopHookF;
     obj->m88 = objArmFallTimerAlt;
     obj->m8C = 0;
     obj->m90 = actorStartAltSpawn;
-    obj->m94 = sub_08011A68;
+    obj->m94 = actorClearLink;
     switch (obj->m14) {
     case 0x43:
         soundId = 0x2B;

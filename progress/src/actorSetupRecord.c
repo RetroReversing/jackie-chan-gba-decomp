@@ -37,8 +37,8 @@ void sub_08015A48(void);
 void sub_08015A54(void);
 void sub_08015A60(void);
 void objArmFallTimer(void);
-void sub_08011A68(void);
-void func_0801581C(void);
+void actorClearLink(void);
+void objEnterActorState(void);
 
 /**
  * Sets up a freshly spawned actor: installs its handler table, sets the shadow flag from its
@@ -56,8 +56,8 @@ void actorSetupRecord(Actor *actor)
     actor->onKick = sub_08015A60;
     actor->handler88 = objArmFallTimer;
     actor->field8C = 0;
-    actor->handler90 = func_0801581C;
-    actor->handler94 = sub_08011A68;
+    actor->handler90 = objEnterActorState;
+    actor->handler94 = actorClearLink;
     if (actor->type == 3) {
         gType3ActorCount++;
         actor->airborne = 0;

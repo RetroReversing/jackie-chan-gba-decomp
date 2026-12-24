@@ -5,10 +5,10 @@ void loadRomEntryToBg(u16, s32, s32, s32, s32, s32);
 u16 romEntryPixelWidth(u16);
 void waitSecondsOrKeyPress(s32);
 void bgAddPaletteBank(s32, s32);
-void sub_08018ED0(s32);
+void sequenceStartScript(s32);
 void counterStart(s32, s32);
 void seqSetCueId(s32);
-void sub_0801CCD6(Rec *);
+void paletteFadeStart(Rec *);
 
 extern Rec gScreen;
 extern Pair D_08022CBC[];
@@ -57,7 +57,7 @@ void creatureListScreen(void) {
     *(volatile u16 *)0x04000016 = 0;
     if (D_03003E60 != 0) {
         seqSetCueId(0xFF);
-        sub_08018ED0(0x083778F8);
+        sequenceStartScript(0x083778F8);
     }
     zz = i = 0;
     neg = -0x78;
@@ -81,7 +81,7 @@ void creatureListScreen(void) {
             gScreen.m2 = pal;
             gScreen.m3 = pal;
             gScreen.m6 = 1;
-            sub_0801CCD6(&gScreen);
+            paletteFadeStart(&gScreen);
             width = romEntryPixelWidth(id);
             done = 0;
         wait:
@@ -114,7 +114,7 @@ if ((u32)gScreen.m6 & 0x10000) { lit0_ = 0; }
         gScreen.mC |= 0xFFFF;
         gScreen.mE = lit0_;
         gScreen.m6 = 9;
-        sub_0801CCD6(&gScreen);
+        paletteFadeStart(&gScreen);
         i++;
         if (running != 0 && i < 5)
             goto loop;

@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08018ED0(s32);                          /* extern */
+M2C_UNK sequenceStartScript(s32);                          /* extern */
 M2C_UNK seqSetCueId(s32);                          /* extern */
 
 /**
  * Runs a reset step when the global flag at 0x03003E60 is nonzero. It calls seqSetCueId with 0xFF,
- * then sub_08018ED0 with the data table at 0x08377D18. The callees' roles are not confirmed yet.
+ * then sequenceStartScript with the data table at 0x08377D18. The callees' roles are not confirmed yet.
  */
 void maybeRunSceneReset(void) {
     if (*(s32 *)0x03003E60 != 0) {
         seqSetCueId(0xFF);
-        sub_08018ED0(0x08377D18);
+        sequenceStartScript(0x08377D18);
     }
 }

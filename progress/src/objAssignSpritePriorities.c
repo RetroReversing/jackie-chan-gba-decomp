@@ -2,7 +2,7 @@ typedef struct { u8 pad0[2]; u8 m2; } Spr;
 typedef struct Obj Obj;
 struct Obj { u8 pad0[0x14]; s32 m14; Spr *m18; u8 pad1C[0x68]; u16 *m84; };
 typedef struct { u16 *m0; u8 pad4[4]; } Slot;
-void sub_080007A8(void);
+void creatureTableSort(void);
 void *memCopy(void *, const void *, u32);
 void *memFill(void *, s32, u32);
 extern u32 gRelocBase;
@@ -24,7 +24,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
  * Assigns each active object a sprite priority from its slot index (slot + 2, capped at 15), then
  * sorts the priorities of the three tracked objects (kinds 0x10 and 0x11, and the object linked to the
  * first) into ascending order and writes them back. It runs once per frame from the phase loop in
- * sub_080015C4.
+ * stageRun.
  */
 void objAssignSpritePriorities(void) {
     u32 pos;
@@ -40,7 +40,7 @@ void objAssignSpritePriorities(void) {
 
     memFill(tracked, 0, 0xC);
     memCopy(prios, (void *)0x080229A0, 3);
-    sub_080007A8();
+    creatureTableSort();
     i = 0;
     if (i < gCreatureCount) do {
         { u16 **sl = &D_03005134[i].m0; obj = (Obj *)*sl; k = D_03000000; if (obj) { obj = (Obj *)(u32)*(u16 *)obj; obj = (Obj *)((u32)obj + k); } }

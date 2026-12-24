@@ -31,10 +31,10 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 /**
- * Turns the actor to face the current target actor (curActorPtr), then, when the actor's flag bit 3 is
+ * Turns the actor to face the current target actor (gCurActorRef), then, when the actor's flag bit 3 is
  * set, spawns a child sprite with actorSpawnChildSprite and switches the actor's callback to
  * actorStartFacingStep. It is called by objStartSpawnState.
  */
@@ -44,7 +44,7 @@ void actorFaceAndSpawnChild(void *actor) {
 
 
     target = 0;
-    target = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    target = resolve_entry((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     actorUpdateFacing(actor, target);
     if (8 & M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 0xC)) {
         actorSpawnChildSprite(0x78, actor, 0x25, 0x37, 0);

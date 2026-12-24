@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801CF30();                             /* extern */
+M2C_UNK blockPoolFree();                             /* extern */
 
 /**
- * Second copy of releaseListNode: same body, calling the unmatched helper sub_0801CF30 with the entry
+ * Second copy of releaseListNode: same body, calling the unmatched helper blockPoolFree with the entry
  * pointer. It has no direct callers, so it is probably reached through a function table.
  */
 void releaseListNodeAlias(s32 node) {
-    sub_0801CF30(node);
+    blockPoolFree(node);
 }

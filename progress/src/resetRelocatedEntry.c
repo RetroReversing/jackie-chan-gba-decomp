@@ -34,18 +34,18 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     return entry;
 }
 
-extern u16 *D_03005040;
+extern u16 *gCurEntryRef;
 
 struct Flags { u8 a : 1; };
 /**
- * Resets the current relocated entry. It looks up the entry through D_03005040, calls
+ * Resets the current relocated entry. It looks up the entry through gCurEntryRef, calls
  * markRelocatedEntryFlags, zeroes the counter at D_03005468 and clears the entry's low flag bit. It is
  * called from objRemoveFromTable.
  */
 void resetRelocatedEntry(void) {
     u16 *relocEntry;
 
-    relocEntry = resolve_entry((u16 **)&(D_03005040), (u32 *)&gRelocBase);
+    relocEntry = resolve_entry((u16 **)&(gCurEntryRef), (u32 *)&gRelocBase);
     markRelocatedEntryFlags();
     D_03005468 = 0;
     ((struct Flags *)relocEntry)->a = 0;

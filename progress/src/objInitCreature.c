@@ -11,17 +11,17 @@ extern u8 gCreatureCount;
 extern Entry gCreatureTable[];
 extern u32 gSlotDefaults;
 extern u8 gMaxCreaturesMsg[];
-void sub_080044F4(Obj *);
+void objApplyEntityKind(Obj *, s32);
 void sub_0801B518(void *);
 
 /**
- * Initializes an object as a creature and adds it to gCreatureTable. If the table already holds 32
+ * Initializes an object as a creature of the given entity kind and adds it to gCreatureTable. If the table already holds 32
  * creatures, it shows gMaxCreaturesMsg and halts. Sets the object's default slots to 0xFF.
  */
-void objInitCreature(Obj *obj) {
+void objInitCreature(Obj *obj, s32 kind) {
     u32 i;
 
-    sub_080044F4(obj);
+    objApplyEntityKind(obj, kind);
     obj->f5C = 0;
     obj->f60 = 0;
     obj->f64 = 0;

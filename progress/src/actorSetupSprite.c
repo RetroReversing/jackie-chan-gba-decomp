@@ -1,7 +1,7 @@
 struct Obj;
 struct Sub18 { u8 pad0[0xC]; u8 mC; u8 padD; u16 mE; u8 pad10[2]; u16 m12; };
 struct Arg { u8 pad0[0x10]; u16 *m10; u8 pad14[4]; struct Sub18 *m18; u8 pad1C[4]; s32 m20; u8 pad24[4]; u16 m28; u16 m2A; u8 pad2C[8]; s32 m34; u8 pad38[4]; s32 m3C; u8 m40; };
-extern u16 *D_03005040;
+extern u16 *gCurEntryRef;
 extern u32 gRelocBase;
 extern s32 gBlockTable[];
 extern u8 gRecordPool;
@@ -20,7 +20,7 @@ void actorSetupSprite(struct Arg *actor) {
     u32 *bp;
     u16 **pp;
 
-    pp = &D_03005040;
+    pp = &gCurEntryRef;
     bp = &gRelocBase;
     p = (u32)*pp;
     do { base = *bp; } while (0);

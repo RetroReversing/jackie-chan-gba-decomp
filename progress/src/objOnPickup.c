@@ -8,7 +8,7 @@ void objTryAllocSlot(s32);
 void objRunAltCallback(Obj *);
 void objSetDoneState(Obj *);
 extern u32 gRelocBase;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 static inline void sprSetAnim(Spr *s, u8 anim) {
     s->anim = anim;
@@ -30,7 +30,7 @@ void objOnPickup(Obj *arg) {
     u32 *anchor;
     u16 **slot;
     do { do { do { o = arg; } while (0); } while (0); } while (0);
-    slot = &curActorPtr;
+    slot = &gCurActorRef;
     anchor = &gRelocBase;
     p = (u32)*slot;
     do { base = *anchor; } while (0);

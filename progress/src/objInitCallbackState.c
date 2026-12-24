@@ -42,14 +42,14 @@ typedef struct Actor {
 extern u32 gRelocBase;
 extern s32 D_03000C14;
 extern s32 D_03005230;
-void sub_0800B9D0(void *);
+void actorUpdateInputState(void *);
 
 #define other ((Actor *)linkedAddr)
 /**
  * Puts an actor into its callback state after the sprite and flip setup. It resets the motion fields
  * and sets the sprite's animation id by its linked actor: 0x18 with no linked actor, 0x26 when the
  * linked actor is type 4 (which also clears that actor's sprite), and 0x43 otherwise. It then makes
- * the linked actor's flip match this one, and sets the callback to sub_0800B9D0.
+ * the linked actor's flip match this one, and sets the callback to actorUpdateInputState.
  */
 void objInitCallbackState(Actor *actor)
 {
@@ -127,5 +127,5 @@ void objInitCallbackState(Actor *actor)
         }
         other->c0 = 0;
     }
-    actor->callback = sub_0800B9D0;
+    actor->callback = actorUpdateInputState;
 }

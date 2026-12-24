@@ -6,13 +6,13 @@ typedef struct {
 } Screen;
 
 void loadRomEntryToBg(s32, s32, s32, s32, s32, u32);
-void sub_0801BBBA(void *);
+void spritePaletteResetSlots(void *);
 void digitsDrawValue(u32, s32, s32);
 u16 *objSpawnEntity(s32);
 u8 tierForValue(u8, u32);
-void sub_0801BE90(void *, s32);
-void sub_0801CCBC(Screen *);
-void sub_0801CCD6(Screen *);
+void spriteUpdateAll(void *, s32);
+void paletteObjCopyBuffer(Screen *);
+void paletteFadeStart(Screen *);
 void runChoicePrompt(void);
 void objDestroyAll(void);
 
@@ -64,7 +64,7 @@ zero = 0;
 loadRomEntryToBg(0x17, 0, 1, 0, zero, (*(__base_D_03004AE0 = &gScreen)).m2C);
 loadRomEntryToBg(0x19, 1, 7, 1, zero, (*__base_D_03004AE0).m2C);
 lk = &gRecordPool;
-sub_0801BBBA(lk);
+spritePaletteResetSlots(lk);
 do { do { do { do { do { sc = &gNewScore; } while (0); } while (0); } while (0); } while (0); } while (0);
 do { do { digitsDrawValue(*sc, 0x98, 0x35); } while (0); } while (0);
 {
@@ -79,8 +79,8 @@ obj->m18->m12 = 0x55;
 }
 do { if (tierForValue(*tp, *sc) == 4)
 D_03003E10++; } while (0);
-sub_0801BE90(lk, 0);
-sub_0801CCBC(__base_D_03004AE0);
+spriteUpdateAll(lk, 0);
+paletteObjCopyBuffer(__base_D_03004AE0);
 pos = 0x1F;
 do
 {
@@ -100,7 +100,7 @@ if (b)
 (*__base_D_03004AE0).m2 = pos;
 (*__base_D_03004AE0).m3 = pos;
 (*__base_D_03004AE0).m6 = 1;
-sub_0801CCD6(__base_D_03004AE0);
+paletteFadeStart(__base_D_03004AE0);
 runChoicePrompt();
 (*__base_D_03004AE0).m10 = zero;
 (*__base_D_03004AE0).m2 = pos;
@@ -108,9 +108,9 @@ runChoicePrompt();
 (*__base_D_03004AE0).mC |= 0xFFFF;
 (*__base_D_03004AE0).mE |= 0xFFFF;
 (*__base_D_03004AE0).m6 = 9;
-sub_0801CCD6(__base_D_03004AE0);
+paletteFadeStart(__base_D_03004AE0);
 objDestroyAll();
-sub_0801BE90(lk, 0);
+spriteUpdateAll(lk, 0);
 }
 
 

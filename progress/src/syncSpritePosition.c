@@ -18,7 +18,7 @@ typedef struct {
 
 /**
  * Copies the actor's fixed-point position at +0x5C into its sprite record, the whole part into +0xE
- * and the fraction byte into +0xD. It also writes gMotionLimit minus the actor's +0x60 and +0x64
+ * and the fraction byte into +0xD. It also writes gRoomMotionLimit minus the actor's +0x60 and +0x64
  * values into the sprite's +0x11 and +0x12 fields. spawnSpriteAt calls it when it places a sprite.
  */
 void syncSpritePosition(void *actor) {

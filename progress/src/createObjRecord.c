@@ -34,8 +34,8 @@ typedef struct ClassInfo {
     u8 pad14[8];
 } ClassInfo;
 
-extern Obj *sub_080005F8(s32);
-extern s32 sub_080006DC(Obj *);
+extern Obj *entityPoolAlloc(s32);
+extern s32 handleCreate(Obj *);
 
 extern TypeInfo gEntityKinds[];
 extern Obj *gObjList[];
@@ -62,13 +62,13 @@ s32 createObjRecord(Spawn *spawn) {
     u8 type = spawn->type;
     TypeInfo *info = &gEntityKinds[type];
     s32 classId = gEntityKinds[type].classId;
-    Obj *obj = sub_080005F8(classId);
+    Obj *obj = entityPoolAlloc(classId);
 
     gObjList[gObjListCount] = obj;
     dmaFill16(0, obj, gEntityTypes[classId].size >> 1);
     obj->slot = gObjListCount;
     gObjListCount = obj->slot + 1;
-    obj->handle = sub_080006DC(obj);
+    obj->handle = handleCreate(obj);
     obj->flags |= 0x10;
     obj->b2 = *(u8 *)0x08022A97;
     gEntityTypes[classId].init(obj, type);

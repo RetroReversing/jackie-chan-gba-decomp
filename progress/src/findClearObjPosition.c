@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 lookupObjCell();            /* extern */
+s32 lookupObjCell(void *, s32, s32, s32);            /* extern */
 
 /**
- * Checks whether a proposed object position (x, y, z, passed by pointer) is clear of occupied grid cells. If the spot is blocked it nudges the position onto a clear 0x800 boundary and stores the result flag at +0x68 of the object. Returns 0 when the spot was already clear.
+ * Checks whether a proposed object position (x, y, z, passed by pointer) is clear of occupied grid cells. If the spot is blocked it either steps up onto the next 0x800 or 0x1000 boundary and returns 0, or, when the cell 0x1000 above is blocked too, moves x back to the cell's edge, clears the object's x speed at +0x68 and returns 4 or 2 for the side that was hit. Returns 0 when the spot was already clear.
  */
 s32 findClearObjPosition(void *obj, s32 *px, s32 *py, s32 *pz) {
     s32 x;
@@ -27,20 +27,12 @@ s32 findClearObjPosition(void *obj, s32 *px, s32 *py, s32 *pz) {
     s32 z;
     u32 flag;
 
-    do {
     y = *py;
     z = *pz;
     flag = (u32) (M2C_FIELD(obj, u8 *, 0x28) << 0x1C) >> 0x1F;
-    } while (0);
     if (flag != 0) {
-        unsigned int temp;
-        unsigned int temp2;
-        unsigned int temp3;
-        temp3 = *px + 0xFFFFFF00;
-        temp2 = temp3;
-        temp = temp2;
-        x = temp;
-        if (lookupObjCell(obj, x, y) != 0) {
+        x = *px + 0xFFFFFF00;
+        if (lookupObjCell(obj, x, y, z) != 0) {
             if (lookupObjCell(obj, x, y + 0x1000, z) != 0) {
                 M2C_FIELD(obj, u32 *, 0x68) = 0U;
                 *px = (x & 0xFFFFF800) + 0x800;
@@ -57,7 +49,7 @@ s32 findClearObjPosition(void *obj, s32 *px, s32 *py, s32 *pz) {
         x = *px + 0x100;
         if (lookupObjCell(obj, x, y, z) != 0) {
             if (lookupObjCell(obj, x, y + 0x1000, z) != 0) {
-                M2C_FIELD(obj, u32 *, 0x68) = flag;
+                M2C_FIELD(obj, u32 *, 0x68) = 0;
                 *px = (x & 0xFFFFF800) + 0xFFFFFF00;
                 return 2;
             }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK loadRomEntryToBg(s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK sub_08002004();                             /* extern */
+M2C_UNK startIntroIfPending();                             /* extern */
 M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
 M2C_UNK resetComboArm();                             /* extern */
@@ -26,7 +26,7 @@ s32 comboCheckInput(s32, u16, u16);                    /* extern */
 s32 allocZeroedBlock108();                                 /* extern */
 M2C_UNK releaseListNodeAlias2(s32);                          /* extern */
 M2C_UNK listAppendSeq(s32, s32);                     /* extern */
-M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
+M2C_UNK paletteFadeStart(M2C_UNK);                      /* extern */
 
 struct FixedRec_03004AE0 { u8 m0; u8 pad1[0x1]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u16 m8; u8 padA[0x2]; u16 mC; s16 mE; s16 m10; u8 pad12[0x2]; s32 m14; u8 pad18[0x4]; s32 m1C; u8 pad20[0xC]; s32 m2C; };
 extern s8 D_03003C84;
@@ -34,7 +34,7 @@ extern s8 D_03003DF8;
 extern s32 gNewScore;
 extern s32 D_03004FC0;
 extern s32 D_03004FC4;
-extern s32 D_03004FC8;
+extern s32 gSndMuteFlag;
 extern s32 D_03004FCC;
 extern u16 gKeysPressed;
 extern u16 gKeysHeld;
@@ -74,11 +74,11 @@ char *__repair_addr;
     M2C_FIELD((void *)0x04000010, s16 *, 0) = 0;
     M2C_FIELD((void *)0x04000010, s16 *, 2) = 0;
     D_03004FC0 = 0;
-    D_03004FC8 = 0;
+    gSndMuteFlag = 0;
     D_03004FCC = 0;
     D_03004FC4 = 0;
     D_03003C84 = 0x64;
-    sub_08002004();
+    startIntroIfPending();
     loadRomEntryToBg(0xB, 0, 8, 0, 0, (gScreen.m2C));
     {
         s32 level = 0x1F;
@@ -90,7 +90,7 @@ char *__repair_addr;
         (gScreen.m3) = level;
         (gScreen.m6) = 1;
     }
-    sub_0801CCD6(&gScreen);
+    paletteFadeStart(&gScreen);
     menuList = allocZeroedBlock108();
     listAppendSeq(menuList, 0x083C51FC);
     listAppendSeq(menuList, 0x083C521E);
@@ -145,7 +145,7 @@ block_17: ;
     (gScreen.mC) |= 0xFFFF;
     (gScreen.mE) = 0;
     (gScreen.m6) = 9;
-    sub_0801CCD6(&gScreen);
+    paletteFadeStart(&gScreen);
     {
         vu32 tmp = 0;
         vu32 *dma = (vu32 *)0x040000D4;

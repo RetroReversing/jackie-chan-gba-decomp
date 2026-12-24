@@ -23,19 +23,19 @@ typedef struct { u8 id; u8 pad; u16 val; } Entry;
 extern u32 gRelocBase;
 extern Entry D_03004FE0[];
 extern u8 gRecordPool[];
-extern u8 D_080226E8[];
-Info *sub_0801C2F8(void *, Sprite *);
+extern u8 muzzleFlashAssertMsg[];
+Info *spriteGetFrameData(void *, Sprite *);
 void rectOverlapCenter(Rect *, Rect *, u16 *, u16 *);
 u16 *sub_08004550(s32, u16, u16);
 u8 sub_08002960(u32);
 void sub_08018CA0(Actor *, u16);
 void sub_08003074(u8);
-void sub_08008F0C(Actor *, u32);
+void sndChannelFade(Actor *, u32);
 void sub_08018F94(s32);
 void sub_0801B518(void *);
 
 static inline Box *findBox(Sprite *s, s32 id) {
-    Info *info = sub_0801C2F8(gRecordPool, s);
+    Info *info = spriteGetFrameData(gRecordPool, s);
     u8 n = info->count;
     Box *p;
     u8 i;
@@ -79,7 +79,7 @@ static inline void setAnim(Sprite *s, u8 anim) {
 
 static inline Obj *spawnEffect(u16 x, u16 y, u32 kind) {
     if (kind > 3) {
-        sub_0801B518(D_080226E8);
+        sub_0801B518(muzzleFlashAssertMsg);
         while (1) {}
     }
     return resolve(sub_08004550(0x17, x, y));
@@ -138,7 +138,7 @@ void resolveHitEffect(Actor *a, Actor *b, Actor *c, u8 d, s32 e) {
             }
             sub_08003074(D_03004FE0[e].id);
         }
-        sub_08008F0C(c, d);
+        sndChannelFade(c, d);
         if (c->f90) c->f90(c);
     }
 }

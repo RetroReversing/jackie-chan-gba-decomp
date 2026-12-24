@@ -3,7 +3,7 @@ extern u32 D_03003E00;
 extern s32 gSequenceJumpPending;
 extern s32 D_03003E60;
 void seqSetCueId(s32);
-void sub_08018ED0(u32);
+void sequenceStartScript(u32);
 
 /**
  * Picks the data table for the current game mode (stored in gSequenceStage) and stores its address in
@@ -56,6 +56,6 @@ void sceneSelectTable(void) {
     }
     if (D_03003E60 != 0) {
         seqSetCueId(0xFF);
-        sub_08018ED0(D_03003E00);
+        sequenceStartScript(D_03003E00);
     }
 }

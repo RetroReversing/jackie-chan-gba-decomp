@@ -26,7 +26,7 @@ extern s32 objInitCallbackState;
 /**
  * Resets an actor's script fields and the shared script cursor block at 0x03005240, points the global
  * scriptCursor at that block, and allocates an object slot. It is installed as a state callback by
- * sub_0800B370, and it finishes by calling scriptCursorApplyUncounted on the actor.
+ * actorHandleInput, and it finishes by calling scriptCursorApplyUncounted on the actor.
  */
 void actorInitScriptCursorAlt(void *actor) {
     (*(s32 *)((s8 *)actor + 0x68)) = 0;

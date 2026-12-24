@@ -20,8 +20,8 @@ typedef struct {
     InitFn init;
     u8 pad8[0x14];
 } Type;
-Obj *sub_080005F8(s32);
-s32 sub_080006DC(Obj *);
+Obj *entityPoolAlloc(s32);
+s32 handleCreate(Obj *);
 
 extern Obj *gObjList[];
 extern u16 gObjListCount;
@@ -40,7 +40,7 @@ s32 objSpawnEntity(s32 entryIndex) {
 
     entry = &gEntityKinds[entryIndex];
     typeIndex = gEntityKinds[entryIndex].type;
-    obj = sub_080005F8(typeIndex);
+    obj = entityPoolAlloc(typeIndex);
     gObjList[gObjListCount] = obj;
     {
         vu16 zero = 0;
@@ -52,7 +52,7 @@ s32 objSpawnEntity(s32 entryIndex) {
     }
     obj->id = gObjListCount;
     gObjListCount++;
-    obj->handle = sub_080006DC(obj);
+    obj->handle = handleCreate(obj);
     obj->flags |= 0x10;
     obj->kind = *(u8 *)0x08022A97;
     gEntityTypes[typeIndex].init(obj, entryIndex);

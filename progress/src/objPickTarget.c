@@ -8,7 +8,7 @@ extern struct Level gSpriteTable;
 
 struct Obj { u8 pad[0x18]; struct Anim *anim; u8 pad1C[0x30]; s32 targetX; s32 targetY; u8 pad54[8]; s32 posX; };
 struct Other { u8 pad[0x64]; s32 posY; };
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern u32 gRelocBase;
 
 static inline void *Resolve(u16 **slot, u32 *anchor)
@@ -30,7 +30,7 @@ static inline void *Resolve(u16 **slot, u32 *anchor)
  * target lands above or below the partner at random. Stores the result in targetX and targetY.
  */
 void objPickTarget(struct Obj *obj) {
-    struct Other *linked = Resolve(&curActorPtr, &gRelocBase);
+    struct Other *linked = Resolve(&gCurActorRef, &gRelocBase);
     s32 tx = gSpriteTable.info[obj->anim->kind]->height << 8;
     s32 curX = obj->posX & 0xFFFFFF00;
     s32 ty;

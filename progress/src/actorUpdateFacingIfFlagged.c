@@ -1,6 +1,6 @@
 extern void actorUpdateFacing(void *, u16 *);
-extern void sub_08015200(void);
-extern u16 *curActorPtr;
+extern void actorEnterWaitState(void);
+extern u16 *gCurActorRef;
 extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -18,7 +18,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
 
 /**
  * Refreshes an actor's facing when its sprite has flag bit 8 set: it marks the actor's facing flag,
- * calls actorUpdateFacing with the current actor target, and installs sub_08015200 as the actor's
+ * calls actorUpdateFacing with the current actor target, and installs actorEnterWaitState as the actor's
  * callback. Otherwise it does nothing. Called by actorDispatchInit.
  */
 void actorUpdateFacingIfFlagged(void *arg0_in) {
@@ -29,11 +29,11 @@ void actorUpdateFacingIfFlagged(void *arg0_in) {
 
   arg0 = arg0_in;
   arg0_in = 0;
-    target = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    target = resolve_entry((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     if (8 & *(u8 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0xC)) {
         facingFlags = (u8 *)arg0 + 0x28;
         *facingFlags = (u8)(0x80 | *facingFlags);
         actorUpdateFacing(arg0, target);
-        *(void (**)(void))((u8 *)arg0 + 0x20) = sub_08015200;
+        *(void (**)(void))((u8 *)arg0 + 0x20) = actorEnterWaitState;
     }
 }

@@ -1,7 +1,7 @@
 /* identical to actorUpdateFacingIfFlagged (matched), with its names changed by decompdecomp */
 extern void actorUpdateFacing(void *, u16 *);
 extern void actorStartStateSeven(void);
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 extern s32 gRelocBase;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
@@ -30,7 +30,7 @@ void actorUpdateFacingIfFlaggedAlt(void *arg0_in) {
 
   actor = arg0_in;
   arg0_in = 0;
-    target = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);
+    target = resolve_entry((u16 **)&gCurActorRef, (u32 *)&gRelocBase);
     if (8 & *(u8 *)(*(u8 **)((u8 *)actor + 0x18) + 0xC)) {
         facingFlags = (u8 *)actor + 0x28;
         *facingFlags = (u8)(0x80 | *facingFlags);

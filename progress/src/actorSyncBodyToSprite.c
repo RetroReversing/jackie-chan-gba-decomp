@@ -34,9 +34,9 @@ extern u32 gRelocBase;
 extern u8 gRecordPool[];
 extern s16 D_0802264C[];
 extern s16 D_0802264E[];
-void sub_08005654(void *, s32, s32);
-void sub_08005EA0(void *, void *);
-Info *sub_0801C2F8(void *, Spr *);
+void actorSetupLinkedSprite(void *, s32, s32);
+void objMoveAndSettle(void *, void *);
+Info *spriteGetFrameData(void *, Spr *);
 
 /**
  * Moves an actor's collision body to match its sprite. The body goes to the actor's position offset by
@@ -69,7 +69,7 @@ s32 actorSyncBodyToSprite(Actor *actor) {
         } if ((u16)relocBase & 0x20000) ((DeadEnd *)relocBase)();
     } else
         body = 0;
-    info = sub_0801C2F8(gRecordPool, self->spr);
+    info = spriteGetFrameData(gRecordPool, self->spr);
     if (info->count) {
         box = (u8 *)info + info->off;
         if (!(actor->spr->flags & 1))
@@ -121,7 +121,7 @@ s32 actorSyncBodyToSprite(Actor *actor) {
             f |= *flagsPtr;
             *flagsPtr = f;
         }
-        sub_08005EA0(body, &body->f58);
+        objMoveAndSettle(body, &body->f58);
         body->dz = 0;
         body->dy = 0;
         body->dx = 0;
@@ -130,7 +130,7 @@ s32 actorSyncBodyToSprite(Actor *actor) {
             body->y = oldy;
             body->z = oldz;
         }
-        sub_08005654(actor, D_0802264C[0], D_0802264E[0]);
+        actorSetupLinkedSprite(actor, D_0802264C[0], D_0802264E[0]);
         *(volatile u8 *)&actor->f2B = *(volatile u8 *)&actor->f2B;
         actor->d1 = 0;
         return -1;

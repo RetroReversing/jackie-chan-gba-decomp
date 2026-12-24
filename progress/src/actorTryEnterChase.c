@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK actorOnHit(void *, void *, u8);           /* extern */
-extern M2C_UNK sub_08019668;
+extern M2C_UNK actorJumpAndHold;
 extern M2C_UNK actorChaseTargetTick;
 extern M2C_UNK objSetupTowardActor;
 extern M2C_UNK actorJumpCooldownCb;
@@ -32,7 +32,7 @@ void actorTryEnterChase(void *actor, void *other) {
 
     if ((M2C_FIELD(other, u8 *, 1) == 3) && ((M2C_FIELD(other, u8 *, 0xD8) << 0x1F) == 0)) {
         state = M2C_FIELD(actor, M2C_UNK **, 0x20);
-        if ((state != &objSetupTowardActor) && (state != &actorChaseTargetTick) && (state != &actorJumpCooldownCb) && (state != &sub_08019668)) {
+        if ((state != &objSetupTowardActor) && (state != &actorChaseTargetTick) && (state != &actorJumpCooldownCb) && (state != &actorJumpAndHold)) {
             actorOnHit(other, actor, M2C_FIELD(actor, u8 *, 0x2B));
             if (M2C_FIELD(other, u8 *, 0x2C) != 0) {
                 M2C_FIELD(actor, M2C_UNK **, 0x20) = &objSetupTowardActor;

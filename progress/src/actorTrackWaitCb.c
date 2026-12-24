@@ -8,7 +8,7 @@ void actorTrackHitCb(void);
 void objEnterRecordWaitC(void);
 extern u32 gRelocBase;
 extern u8 gTrackWaitTimer;
-extern u16 *curActorPtr;
+extern u16 *gCurActorRef;
 
 static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
     u16 *entry;
@@ -31,7 +31,7 @@ static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
 void actorTrackWaitCb(Obj *actor) {
     Obj *self = actor;
 
-    if ((actorCompareTarget(actor, resolve_entry(&curActorPtr, &gRelocBase), 0x37, 0x14, 0x2D, 0) << 0x18) == 0) {
+    if ((actorCompareTarget(actor, resolve_entry(&gCurActorRef, &gRelocBase), 0x37, 0x14, 0x2D, 0) << 0x18) == 0) {
         actor->cb = actorTrackHitCb;
     }
     if (gTrackWaitTimer != 0) {

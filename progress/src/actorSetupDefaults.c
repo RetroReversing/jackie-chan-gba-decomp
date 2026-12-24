@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK actorTickStepTimer;
-extern M2C_UNK sub_08010B24;
+extern M2C_UNK wanderPickNewTarget;
 
 typedef struct {
     u8 pad0[0x20];
@@ -42,7 +42,7 @@ void actorSetupDefaults(ActorBase *actor) {
     actor->field6C = 0;
     actor->field70 = 0;
     actor->flags = (u8) ((0x7F & actor->flags) | 1);
-    actor->nextCallback = &sub_08010B24;
+    actor->nextCallback = &wanderPickNewTarget;
     actor->stepCallback = &actorTickStepTimer;
     actor->timer = 0xA0;
 }

@@ -10,7 +10,7 @@ void memCopy(void *, const void *, s32);
 u16 *spriteCreateAt(s32, u8, u8);
 void waitFrames(s32);
 void keyPollInput(void);
-void sub_0801BE90(void *, void *);
+void spriteUpdateAll(void *, void *);
 void objDestroy(u16 *);
 void objClearUnkeptFlags(void *);
 
@@ -37,7 +37,7 @@ static inline void setAnim(Obj *o, u8 anim) {
  * Runs the title screen's selection. It spawns the title sprite and three menu entries from the table
  * at gMenuItems (copied from ROM), runs each entry's callback once per frame until one returns a
  * result, then removes the sprites. It returns 0 when the result is 2 and -1 otherwise. Called by
- * sub_080015C4.
+ * stageRun.
  */
 s32 runTitleSelect(void) {
     u32 t4;
@@ -88,7 +88,7 @@ s32 runTitleSelect(void) {
         keyPollInput();
         t1 = 0x03000B38; t2 = *(u8 *)t1; ZB(t2, 6, t2) t0 = t2 << 2; t0 += t2; t0 <<= 2; t4 = i; ZB(t0, 7, t4) t4 += 0xC; t1 = t0 + t4; t0 += i; t1 = *(u32 *)t1;
         t6 = ((u8 (*)(u32))t1)(t0);
-        sub_0801BE90((void *)0x03004B20, (void *)0x03003E30);
+        spriteUpdateAll((void *)0x03004B20, (void *)0x03003E30);
     } while (t6 == 0);
     objDestroy(title);
     t4 -= 4;
@@ -97,7 +97,7 @@ s32 runTitleSelect(void) {
         t4 += 0x14;
     }
     objClearUnkeptFlags(buf);
-    sub_0801BE90((void *)0x03004B20, (void *)0x03003E30);
+    spriteUpdateAll((void *)0x03004B20, (void *)0x03003E30);
     KEEP(t0) KEEP(t1) KEEP(t2) KEEP(t3) KEEP(t4) KEEP(t6) KEEP(t7) KEEP(i) KEEP(off)
     return t6 == 2 ? 0 : -1;
 }

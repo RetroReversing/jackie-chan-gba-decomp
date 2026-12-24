@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK actorInstallCallback();                             /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
-extern M2C_UNK sub_0800C488;
+extern M2C_UNK actorStartHoldWait;
 extern M2C_UNK actorHoldTimerTick;
 
 typedef struct {
@@ -53,7 +53,7 @@ typedef struct {
 /**
  * Per-frame callback for a holding actor. While the hold timer is negative and bit 3 of the flag byte
  * is set it runs actorInstallCallback; when bit 0 of flags is set it resets the anim to id 0x16, clears the
- * counters and installs the next callback (sub_0800C488, or objRunAltCallback when mode is non-zero).
+ * counters and installs the next callback (actorStartHoldWait, or objRunAltCallback when mode is non-zero).
  */
 void actorHoldCallback(void *obj) {
     s32 animId;
@@ -75,7 +75,7 @@ void actorHoldCallback(void *obj) {
         (((Rec_sub_0800C108___repair_hdr_arg0 *) __repair_hdr_arg0)->m70) = 0;
         *(s32 *)0x03000C20 = (s32) *(u16 *)0x08022684;
         if ((((Rec_sub_0800C108___repair_hdr_arg0 *) __repair_hdr_arg0)->m2C) == 0) {
-            (((Rec_sub_0800C108___repair_hdr_arg0 *) __repair_hdr_arg0)->m20) = &sub_0800C488;
+            (((Rec_sub_0800C108___repair_hdr_arg0 *) __repair_hdr_arg0)->m20) = &actorStartHoldWait;
             return;
         }
         (((Rec_sub_0800C108___repair_hdr_arg0 *) obj)->m24) = &actorHoldTimerTick;
