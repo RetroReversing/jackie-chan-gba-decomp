@@ -53480,6 +53480,78 @@
    "vram": 134321768,
    "unit": "rom",
    "mode": "rom"
+  },
+  "sub_08017828": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "d2c2f7593269c702687575e1a0207a3f7ace914ca07efb89cf6bfebe64212795",
+   "recorded_at": 1798097603.620069,
+   "attempt_id": 17179881488,
+   "source_sha256": "aeb9ba29afda78c643a1c4e07171e406b96fd871879a723c9b29963914e1d237",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "70496dd802539750e89aefd154851819f73e67394c9a905e34318f59e85d61bd",
+   "relocations_sha256": "ae81f62851ac84626787c40ab3e64c49fcb284c94c09c55e8ce9f6a4957bfbff",
+   "vram": 134314024,
+   "unit": "rom",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -54350,7 +54422,8 @@
   "2676d00c5c2eef8f2ef061f1b470b55bb003c2cd291262764331cced35edb0a3": "typedef struct { u8 pad[0xC]; u8 flags; } M18;\ntypedef struct { u8 pad[0x18]; M18 *m18; } Rec;\ntypedef struct { u16 *handle; u8 pad[4]; u16 value; } Obj;\nextern u32 gRelocBase;\nvoid sub_08003394(Obj *arg0) { u32 h; u32 base; u32 c; base = (u32)&gRelocBase; h = (u32)arg0->handle; base = *(u32 *)base; if (h) { c = *(u16 *)h; if (c & 0x10000) base = 0; h = c + base; } base = h;  h = *(volatile u32 *)(base + 0x18);  base = 0x40; base |= ((M18 *)h)->flags; ((M18 *)h)->flags = base; h = 0x04000052; *(u16 *)h = ((arg0->value >> 8) << 8) | (arg0->value >> 8); arg0 += base; }",
   "18fc6f30c89553ce7f02e13c1a4739a1877d6ab1142000171e31eea967606ae1": "#define D_03003E64 (*(u16 *)0x03003E64)\n#define D_03003DF4 (*(u16 *)0x03003DF4)\n#define D_03003DEC (*(u16 *)0x03003DEC)\n#define D_03003E5C (*(u16 *)0x03003E5C)\nu8 *sub_0801C9C6(u16);\n\nstatic inline s32 hitFirst(u16 id, s32 off, s32 left, s32 right, u32 y, s32 bottom, s32 top) {\n    u8 *base;\n    u8 *p;\n    u8 x;\n    s32 flags; u8 cf;\n    u8 e;\n    u8 a;\n    u8 b;\n    s32 lo; s32 hi; s32 v;\n\n    base = sub_0801C9C6(id);\n    base += *(s16 *)(base + off);\n    if ((u16)(s32)base & 0x10000) base++;\n    p = base;\n    x = *p;\n    if (x != 0xFF) do {\n        cf = p[1]; flags = cf;\n        if (flags & 1) {\n            if (x > top)\n                return 0;\n            if (cf & 2) {\n                e = p[4];\n                a = p[2];\n                b = p[3];\n                if (b & 0x100) b++;\n                v = x - a;\n                hi = e - a - 1;\n                if (bottom <= e && y >= a && left <= hi && right >= v && y <= b)\n                return -1;\n            }\n        } else {\n            if (x > top + 1)\n                return 0;\n            if (cf & 2) {\n                a = p[2];\n                b = p[3];\n                v = x - a - 1;\n                e = p[4];\n                if (bottom <= e && y >= a && left <= v && right >= v && y <= b)\n                    return -1;\n            }\n        }\ndo {\ndo {\ndo {\n        p += 4;\n} while (0);\n        x = *p;\n} while (0);\n} while (0);\n    } while (x != 0xFF);\n    base = 0; return (s32)base;\n}\n\nstatic inline s32 hitLayer(u16 id, s32 off, s32 left, s32 right, u32 y, s32 bottom, s32 top) {\n    u8 *base;\n    u8 *p;\n    u8 x;\n    s32 flags; u8 cf;\n    u8 e;\n    u8 a;\n    u8 b;\n    s32 lo; s32 hi; s32 v;\n\n    base = sub_0801C9C6(id);\n    base += *(s16 *)(base + off);\n    if ((u16)(s32)base & 0x10000) base++;\n    p = base;\n    x = *p;\n    if (x != 0xFF) do {\n        cf = p[1]; flags = cf;\n        if (flags & 1) {\n            if (x > top)\n                return 0;\n            if (cf & 2) {\n                e = p[4];\n                a = p[2];\n                b = p[3];\n                v = x - a;\n                hi = e - a - 1;\n                if (bottom <= e && y >= a && left <= hi && right >= v && y <= b)\n                return -1;\n            }\n        } else {\n            if (x > top + 1)\n                return 0;\n            if (cf & 2) {\n                a = p[2];\n                b = p[3];\n                v = x - a - 1;\n                e = p[4];\n                if (bottom <= e && y >= a && left <= v && right >= v && y <= b)\n                    return -1;\n            }\n        }\ndo {\ndo {\ndo {\n        p += 4;\n} while (0);\n        x = *p;\n} while (0);\n} while (0);\n    } while (x != 0xFF);\n    base = 0; return (s32)base;\n}\n\nstatic inline s32 hitLast(u16 id, s32 off, s32 left, s32 right, u32 y, s32 bottom, s32 top) {\n    u8 *base;\n    u8 *p;\n    u8 x;\n    s32 flags; u8 cf;\n    u8 e;\n    u8 a;\n    u8 b;\n    s32 lo; s32 hi; s32 v;\n\n    base = sub_0801C9C6(id);\n    if ((u16)(s32)base & 0x10000) base++;\n    p = base + *(s16 *)(base + off);\n    x = *p;\n    if (x != 0xFF) do {\n        cf = p[1]; flags = cf;\n        if (flags & 1) {\n            if (x > top)\n                return 0;\n            if (cf & 2) {\n                e = p[4];\n                a = p[2];\n                b = p[3];\n                v = x - a;\n                hi = e - a - 1;\n                if (bottom <= e && y >= a && left <= hi && right >= v && y <= b)\n                return -1;\n            }\n        } else {\n            if (x > top + 1)\n                return 0;\n            if (cf & 2) {\n                a = p[2];\n                b = p[3];\n                v = x - a - 1;\n                e = p[4];\n                if (bottom <= e && y >= a && left <= v && right >= v && y <= b)\n                    return -1;\n            }\n        }\ndo {\ndo {\ndo {\n        p += 4;\n} while (0);\n        x = *p;\n} while (0);\n} while (0);\n    } while (x != 0xFF);\n    base = 0; return (s32)base;\n}\n\ns32 sub_080059B4(u32 pos, s32 dx, s32 py, s32 dz) {\n    s32 opk0_;\n    s32 left = (s32)(dx << 5) >> 16;\n    s32 right = (s32)(dz << 5) >> 16;\n    u32 y = (s32)(py << 5) >> 16;\n    u32 pm = py & ~0xFF;\n    s32 bottom = (s32)((pm + (dx &= ~0xFF)) << 8) >> 19;\n    s32 top = (s32)((pm + (dz &= ~0xFF)) << 5) >> 16;\n    s32 off = ((pos >> 11) << 1) + 2;\n    s32 hit;\n\n    do { do { hit = hitFirst(D_03003E64, off, left, right, y, bottom, top); } while (0); } while (0);\n    if (hit == 0 && D_03003DF4 != 0) {\n        hit = hitLayer(D_03003DF4, off, left, right, y, bottom, top);\n        if (hit == 0) {\n            if (D_03003DEC != 0) hit = hitLayer(D_03003DEC, off, left, right, y, bottom, top);\n            if (hit == 0 && D_03003E5C != 0)\n                return hitLast(D_03003E5C, off, left, right, y, bottom, top);\n        }\n    }\n    return hit;\n}\n",
   "2e924082e9f4652c9565fb5dbda6f1ed420550b529c0b034d3d13d40574b6ada": "u16 *releaseItemHandle(void *, s32);\nextern u32 gRelocBase;\ntypedef struct { u8 pad0[0x14]; u8 f14; } Item;\ntypedef struct { u32 n; Item *items[1]; } List;\ntypedef struct { u8 pad0[0x10]; s32 f10; u8 pad14[0x24]; u32 f38; List *list; u8 b40 : 1; u8 b41 : 1; } Obj;\nstatic inline Item **Slot(List *l, u32 i) { return &l->items[i]; }\nstatic inline u16 *Rel(void *p, s32 v) { return releaseItemHandle(p, v); }\nstatic inline u32 Rel2(void *p) { return (u32)releaseItemHandle(p, 0x03003E30); }\nstatic inline Item **At(Item **p, u32 o) { return (Item **)((u32)p + o); }\nvoid sub_08007E20(Obj *arg0) {\n    u32 i;\n    Item *it;\n    u32 e;\n    u32 o;\n    u32 x;\n    u32 base;\n    i = 0;\n    goto test;\nbody:\n    do {\n        o = i * 4; it = *At(arg0->list->items, o);\n        if (it != NULL && (it->f14 & 0x3F) <= arg0->f38) {\n e = (u32)Rel(it, 0x03003E30);\n x = (u32)&gRelocBase; x = *(u32 *)x; base = x;\n if (e != 0) { e = *(vu16 *)e; e += base; }\n x = arg0->f10; *(s32 *)(e + 0x78) = x;\n *At(arg0->list->items, o) = 0;\n        }\n    } while (0);\n    i++;\ntest:\n    if (i < arg0->list->n) goto body;\n    arg0->b41 = 0;\n}\n",
-  "aa37a49793120df69a2f913c6f880498658807a227522ca9e34319d286fb6771": "typedef struct Handle { u8 pad0[0xC]; union { u8 fC; struct { u8 b0:1; u8 b1:2; u8 b3:1; u8 b4:4; } b; } u; } Handle;\ntypedef struct Obj {\n    u8 pad0[0x18];\n    Handle *handle;\n    u8 pad1C[4];\n    void *cb;\n    u8 pad24[4];\n    u8 b28_0:1; u8 b28_1:2; u8 b28_3:1; u8 b28_4:1; u8 b28_5:3;\n    u8 pad29[3];\n    u8 b2C;\n    u8 pad2D[0x17];\n    s32 f44;\n    u8 pad48[0x20];\n    s32 f68;\n    s32 f6C;\n    s32 f70;\n} Obj;\nvoid actorJumpStep(Obj *);\nextern void sub_0800C488(void);\nextern void objEnterAnimHold(void);\nextern u16 *curActorPtr;\nextern s32 gRelocBase;\nstatic inline Obj * resolve(u16 **slot, s32 *base) {\n    u16 *e;\n    u32 b;\n    e = *slot;\n    b = *base;\n    if (e) { e = (u16 *)(u32)*e; if ((u32)e & 0x10000) e++; e = (u16 *)((u32)e + b); }\n    return (Obj *)e;\n}\nstatic inline Obj *get0(void) { Obj *r = 0; r = resolve(&curActorPtr, &gRelocBase); return r; }\nvoid sub_08019668(Obj *arg0) {\n    Obj *o;\n    Obj *self;\n    do { o = get0();\n    do { self = o; } while (0);\n    if ((u16)(u32)self & 0x10000) self++;\n    actorJumpStep(arg0);\n    if (arg0->f44 == 0)\n        arg0->f44 = 1;\n    if (o->b2C == 0) {\n        o->cb = sub_0800C488;\n    } else {\n        Handle *h = self->handle;\n        s32 z;\n        h->u.fC |= 1;\n        z = 0;\n    do {\n        self->f68 = z;\n    do {\n        self->f6C = z;\n        self->f70 = z;\n        self->b28_0 = 1;\n    } while (0);\n    } while (0);\n        self->b28_3 = 1;\n        self->f68 = 0xC0;\n        self->f6C = 0x300;\n        self->b28_4 = 1;\n    } } while (0);\n    arg0->cb = objEnterAnimHold;\n}\n"
+  "aa37a49793120df69a2f913c6f880498658807a227522ca9e34319d286fb6771": "typedef struct Handle { u8 pad0[0xC]; union { u8 fC; struct { u8 b0:1; u8 b1:2; u8 b3:1; u8 b4:4; } b; } u; } Handle;\ntypedef struct Obj {\n    u8 pad0[0x18];\n    Handle *handle;\n    u8 pad1C[4];\n    void *cb;\n    u8 pad24[4];\n    u8 b28_0:1; u8 b28_1:2; u8 b28_3:1; u8 b28_4:1; u8 b28_5:3;\n    u8 pad29[3];\n    u8 b2C;\n    u8 pad2D[0x17];\n    s32 f44;\n    u8 pad48[0x20];\n    s32 f68;\n    s32 f6C;\n    s32 f70;\n} Obj;\nvoid actorJumpStep(Obj *);\nextern void sub_0800C488(void);\nextern void objEnterAnimHold(void);\nextern u16 *curActorPtr;\nextern s32 gRelocBase;\nstatic inline Obj * resolve(u16 **slot, s32 *base) {\n    u16 *e;\n    u32 b;\n    e = *slot;\n    b = *base;\n    if (e) { e = (u16 *)(u32)*e; if ((u32)e & 0x10000) e++; e = (u16 *)((u32)e + b); }\n    return (Obj *)e;\n}\nstatic inline Obj *get0(void) { Obj *r = 0; r = resolve(&curActorPtr, &gRelocBase); return r; }\nvoid sub_08019668(Obj *arg0) {\n    Obj *o;\n    Obj *self;\n    do { o = get0();\n    do { self = o; } while (0);\n    if ((u16)(u32)self & 0x10000) self++;\n    actorJumpStep(arg0);\n    if (arg0->f44 == 0)\n        arg0->f44 = 1;\n    if (o->b2C == 0) {\n        o->cb = sub_0800C488;\n    } else {\n        Handle *h = self->handle;\n        s32 z;\n        h->u.fC |= 1;\n        z = 0;\n    do {\n        self->f68 = z;\n    do {\n        self->f6C = z;\n        self->f70 = z;\n        self->b28_0 = 1;\n    } while (0);\n    } while (0);\n        self->b28_3 = 1;\n        self->f68 = 0xC0;\n        self->f6C = 0x300;\n        self->b28_4 = 1;\n    } } while (0);\n    arg0->cb = objEnterAnimHold;\n}\n",
+  "aeb9ba29afda78c643a1c4e07171e406b96fd871879a723c9b29963914e1d237": "typedef struct { u8 pad[0xC]; u8 b0:4; u8 b4:1; u8 b5:3; } M18;\ntypedef struct { u8 b0:2; u8 b2:1; u8 b3:1; u8 b4:4; u8 p1[0x17]; M18 *m18; u8 p2[4]; s32 m20; } Obj;\ntypedef struct { u8 p0[0x18]; M18 *m18; u8 p1[0xC]; u8 c0:1; u8 c1:1; u8 c2:6; u8 p2[0x37]; s32 m60; u8 p3[4]; s32 m68; s32 m6C; } Rec;\nextern u16 *curActorPtr;\nextern u32 gRelocBase;\nvoid sub_08017828(Obj *o) {\n    u32 p;\n    u32 k;\n    u32 h;\n    u32 z;\n    p = (u32)&curActorPtr;\n    k = (u32)&gRelocBase;\n    h = *(u32 *)p;\n    k = *(u32 *)k;\n    if (h) { h = *(u16 *)h; if (h & 0x10000) h = 0; h += k; z = 0; } else { z = 0; }\n    ((Rec *)h)->m68 = z;\n    ((Rec *)h)->m6C = z;\n    p = h + 0x28;\n    k = 2;\n    do { do { do { do { k |= *(u8 *)p; } while (0); } while (0); } while (0); } while (0);\n    *(u8 *)p = k;\n    p = (u32)((Rec *)h)->m18;\n    k = 0x10;\n    k |= *(u8 *)(p + 0xC);\n    *(u8 *)(p + 0xC) = k;\n    k = 0x4100;\n    ((Rec *)h)->m60 = k;\n    k = 4;\n    p = *(u8 *)o;\n    k |= p;\n    o->m20 = z;\n    p = 8;\n    k |= p;\n    *(u8 *)o = k;\n}\n"
  },
  "headers": {
   "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Script cursor record at 0x03005240: a scripted sequence's per-frame state. */\ntypedef struct ScriptCursor {\n    s8 length;      /* 0x00 */\n    s8 index;       /* 0x01 */\n    s8 flags;       /* 0x02 */\n    u8 pad03;\n    s32 duration;   /* 0x04 */\n    u8 pad08[4];\n    s32 target;     /* 0x0C */\n    u8 pad10[8];\n    s32 next;       /* 0x18 */\n    u8 pad1C[8];\n    s32 count;      /* 0x24 */\n    void *step;     /* 0x28: per-frame callback */\n} ScriptCursor;\n",

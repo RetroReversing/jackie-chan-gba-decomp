@@ -3769,15 +3769,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5968cc4f511f5242cef7d74b48a3b6bce6b976f58260a8dc6e1f4343cf2a0ddf"
  },
  {
-  "function": "sub_08017828",
-  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, local_weight_ladder), score 920 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383598.5058088,
-  "score_before": 1615,
-  "score_after": 920,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1e14f9d4babacd6b3967fc50310e4c4a1acfca6124c7e0422235644da3b34454"
- },
- {
   "function": "actorBeginWait",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 935 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8185,22 +8176,6 @@
   "score_after": 2620
  },
  {
-  "function": "sub_08017828",
-  "text": "best 760 (typed rewrite, resolve with p/base locals). Only difference class: target keeps the Task* param in r0 across the handle-resolve branch (constants in r1, addr r2, zero r4); old_agbcc and agbcc copy it to r4 under every spelling tried (inline resolve/kill helpers, bit16 guard, do/while fences, dead stores, int/pointer return). register asm(r0) is refused by the judge. sub_08003394 shows the same kept-r0 shape, unsolved.",
-  "by": "manual-836771cbdc1d4292",
-  "created_at": 1798012184.605694,
-  "score_before": 920,
-  "score_after": 920
- },
- {
-  "function": "sub_08017828",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Tried typed rewrite plus ~40 local spellings (resolve helpers, bit16 guard, do/while fences, dead stores, return types, flags -O1/-O3/agbcc); best 760. Stuck: target keeps the Task* param in r0 across the handle resolve; both agbccs copy it to r4.",
-  "by": "manual-836771cbdc1d4292",
-  "created_at": 1798012190.291345,
-  "score_before": 920,
-  "score_after": 920
- },
- {
   "function": "actorSetAnimState",
   "text": "jc-bp: all instructions are the typed resolve + SetAnim shape, but every C resolve (helpers, u8/u32/K&R args, agbcc and old_agbcc, -O1/-O3/-fno-*, reused u32 locals) copies arg0 from r0 to r4 and gives the entry r3 (~835). Writing only the `if (p) p = *(u16*)p + base;` as one asm block (no C branch, so the function is one basic block) makes old_agbcc -O2 emit the exact instructions: asm(\"cmp %0, #0\\n\\tbeq 1f\\n\\tldrh %0, [%0]\\n\\tadd %0, %0, %1\\n1:\" : \"+l\"(p) : \"l\"(base)). Not submitted: no matched function uses inline asm, so this is a project decision.",
   "by": "manual-521756637b2b437f",
@@ -8465,14 +8440,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
  },
  {
-  "function": "sub_08017828",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Typed source with a resolve helper reaches 755; left: obj stays in r0 in the target while the handle address takes r2 (ours copies obj to r4).",
-  "by": "manual-7c3f121f11ef489c",
-  "created_at": 1798027611.668281,
-  "score_before": 920,
-  "score_after": 920
- },
- {
   "function": "sub_0801E4C4",
   "text": "Profile probe: this saved C scores 1028 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2422 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8514,15 +8481,6 @@
   "score_before": 1840,
   "score_after": 1290,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
- },
- {
-  "function": "sub_08017828",
-  "text": "jc-ds: faithful best from static inline resolve(slot,anchor); o->m0 |= 4; m20 = 0; |= 8. Only registers differ: ours copies the argument to r4 because the zero shared by m68/m6C/m20 takes r0 (target r4). Do NOT use the permuter child that writes k |= p before p = o->m0: it changes the program.",
-  "by": "manual-eadd9c1962e04e3c",
-  "created_at": 1798032045.818033,
-  "score_before": 920,
-  "score_after": 790,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1e14f9d4babacd6b3967fc50310e4c4a1acfca6124c7e0422235644da3b34454"
  },
  {
   "function": "sub_08009AA0",
@@ -10388,14 +10346,6 @@
   "score_after": 10
  },
  {
-  "function": "sub_08017828",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ib: no new work; earlier notes already cover the kept-r0 wall.",
-  "by": "manual-567743657de0462f",
-  "created_at": 1798084285.059556,
-  "score_before": 790,
-  "score_after": 790
- },
- {
   "function": "sub_080098B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 15",
   "by": "manual-2536097668d74ba7",
@@ -11262,14 +11212,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:70051364bd3d3dc03e137d38f43d0edaa50aee98da9c2cb03efabbfa7f9651e5"
  },
  {
-  "function": "sub_08017828",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 790. Target keeps obj in r0 throughout (slot address goes to r2, zero in r4); ours loads the slot address into r0 and copies obj away. Tried: swapped resolve args, load order, do-while anchor, single zero local, struct |= spellings, prove_chain all (parameter_second_copy 680 but it adds r6, not faithful to the target shape).",
-  "by": "manual-f467d7cb189544f6",
-  "created_at": 1798091404.856173,
-  "score_before": 790,
-  "score_after": 790
- },
- {
   "function": "sub_08003524",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem: the saved best (DmaSet macro) is exact for the first function; the only 2 differing rows are a trailing bx lr; movs r0,r0 (bytes 70 47 00 00), a separate empty function. Split it off and the saved best matches.",
   "by": "manual-f467d7cb189544f6",
@@ -11592,5 +11534,72 @@
   "created_at": 1798093870.557335,
   "score_before": 25,
   "score_after": 25
+ },
+ {
+  "function": "sub_08017828",
+  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, local_weight_ladder), score 920 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383598.5058088,
+  "score_before": 1615,
+  "score_after": 920,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1e14f9d4babacd6b3967fc50310e4c4a1acfca6124c7e0422235644da3b34454"
+ },
+ {
+  "function": "sub_08017828",
+  "text": "best 760 (typed rewrite, resolve with p/base locals). Only difference class: target keeps the Task* param in r0 across the handle-resolve branch (constants in r1, addr r2, zero r4); old_agbcc and agbcc copy it to r4 under every spelling tried (inline resolve/kill helpers, bit16 guard, do/while fences, dead stores, int/pointer return). register asm(r0) is refused by the judge. sub_08003394 shows the same kept-r0 shape, unsolved.",
+  "by": "manual-836771cbdc1d4292",
+  "created_at": 1798012184.605694,
+  "score_before": 920,
+  "score_after": 920
+ },
+ {
+  "function": "sub_08017828",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried typed rewrite plus ~40 local spellings (resolve helpers, bit16 guard, do/while fences, dead stores, return types, flags -O1/-O3/agbcc); best 760. Stuck: target keeps the Task* param in r0 across the handle resolve; both agbccs copy it to r4.",
+  "by": "manual-836771cbdc1d4292",
+  "created_at": 1798012190.291345,
+  "score_before": 920,
+  "score_after": 920
+ },
+ {
+  "function": "sub_08017828",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Typed source with a resolve helper reaches 755; left: obj stays in r0 in the target while the handle address takes r2 (ours copies obj to r4).",
+  "by": "manual-7c3f121f11ef489c",
+  "created_at": 1798027611.668281,
+  "score_before": 920,
+  "score_after": 920
+ },
+ {
+  "function": "sub_08017828",
+  "text": "jc-ds: faithful best from static inline resolve(slot,anchor); o->m0 |= 4; m20 = 0; |= 8. Only registers differ: ours copies the argument to r4 because the zero shared by m68/m6C/m20 takes r0 (target r4). Do NOT use the permuter child that writes k |= p before p = o->m0: it changes the program.",
+  "by": "manual-eadd9c1962e04e3c",
+  "created_at": 1798032045.818033,
+  "score_before": 920,
+  "score_after": 790,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1e14f9d4babacd6b3967fc50310e4c4a1acfca6124c7e0422235644da3b34454"
+ },
+ {
+  "function": "sub_08017828",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ib: no new work; earlier notes already cover the kept-r0 wall.",
+  "by": "manual-567743657de0462f",
+  "created_at": 1798084285.059556,
+  "score_before": 790,
+  "score_after": 790
+ },
+ {
+  "function": "sub_08017828",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 790. Target keeps obj in r0 throughout (slot address goes to r2, zero in r4); ours loads the slot address into r0 and copies obj away. Tried: swapped resolve args, load order, do-while anchor, single zero local, struct |= spellings, prove_chain all (parameter_second_copy 680 but it adds r6, not faithful to the target shape).",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798091404.856173,
+  "score_before": 790,
+  "score_after": 790
+ },
+ {
+  "function": "sub_08017828",
+  "text": "jc-jd sweep: parameter_second_copy took 790 to 680 (Obj *o_2 = o for the m20 store; same program). Not a shape fix: target keeps o in r0 with push {r4,r5,lr}. Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798094377.5768352,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:1e14f9d4babacd6b3967fc50310e4c4a1acfca6124c7e0422235644da3b34454"
  }
 ]
