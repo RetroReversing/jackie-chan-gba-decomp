@@ -747,15 +747,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:98578a8b1470bb78cb5bb9bf4808c35198fe65f944e0b1d55ef74e7479f7a768"
  },
  {
-  "function": "sub_08004D28",
-  "text": "Profile probe: this saved C scores 18617 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 25410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338743.074379,
-  "score_before": 25410,
-  "score_after": 18617,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
- },
- {
   "function": "objPickBehavior",
   "text": "Profile probe: this saved C scores 10500 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 12015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -2524,14 +2515,6 @@
   "score_after": 11240
  },
  {
-  "function": "sub_08004D28",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 15460); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796348614.826449,
-  "score_before": 15460,
-  "score_after": 18612
- },
- {
   "function": "sub_0801E720",
   "text": "Profile probe: this saved C scores 8102 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 9285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2900,14 +2883,6 @@
   "created_at": 1796366526.500035,
   "score_before": 4405,
   "score_after": 11205
- },
- {
-  "function": "sub_08004D28",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 13494); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796368539.488698,
-  "score_before": 13494,
-  "score_after": 18612
  },
  {
   "function": "sub_080123EC",
@@ -6484,15 +6459,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4b2457f00a0862cab3b33b6fe6c7954807e7f3d119666c0b62ebdf1eb06ef9c"
  },
  {
-  "function": "sub_08004D28",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 13314); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284738.688492,
-  "score_before": 13314,
-  "score_after": 18612,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
- },
- {
   "function": "sub_0800F630",
   "text": "Profile probe: this saved C scores 6760 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 7765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7132,15 +7098,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4b2457f00a0862cab3b33b6fe6c7954807e7f3d119666c0b62ebdf1eb06ef9c"
  },
  {
-  "function": "sub_08004D28",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 10659); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797987885.6695838,
-  "score_before": 10659,
-  "score_after": 18612,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
- },
- {
   "function": "sub_0801E720",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8247 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 9585 under its own settings (the saved C: 6052); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7463,14 +7420,6 @@
   "created_at": 1797996746.852752,
   "score_before": 1410,
   "score_after": 1410
- },
- {
-  "function": "sub_08004D28",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 10614); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797997566.1206982,
-  "score_before": 10614,
-  "score_after": 18612
  },
  {
   "function": "spriteReadOffset",
@@ -8192,15 +8141,6 @@
   "score_after": 2670
  },
  {
-  "function": "sub_08004D28",
-  "text": "jc-ha: rewrote from target (rect intersection average: Rect{u16 x,y,w,h}; u16 xs[4],ys[4]; u8 n; four corner blocks; uDivide). 10659->410. Plain typed C with y reusing u16 x scores 610 and is register-exact except b->y: target keeps it PRE'd in ip from block1 and zero-extends it in y blocks (mov r6,ip; lsls; lsrs). Writing b->y >= a->y in block1 fixes the r8/ip swap (bhi/blo left).",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798074847.4930959,
-  "score_before": 705,
-  "score_after": 410,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
- },
- {
   "function": "sub_08001B50",
   "text": "Saved 10 (was 20): resolve through a void helper gs(u16 **slot, u32 *anchor, Stage **out){...slot=(u16**)entry; *out=(Stage*)slot;} fixes the r0/r4 copy order. Only `ldrh r2,[r1]; adds r1,r2,r0` vs target `ldrh r1,[r1]; adds r1,r1,r0` left; ~2000 helper/type/statement variants unchanged.",
   "by": "manual-bc1095cd268c4784",
@@ -8242,14 +8182,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ffd7c80562b58d5673f10d158f3d8d65717ecea15e5f49b81f89f26be2b8f8cd"
- },
- {
-  "function": "sub_08004D28",
-  "text": "jc-hj: prove_chain all families on saved 410: 0 of 898 children. Also tried: clean u16 `by` local for b->y in block 1 (980), cond orientations (610 min), `ys[0]=by` with plain tests (445). Still only register choice around b->y in ip.",
-  "by": "manual-748571d90d55483c",
-  "created_at": 1798077904.94727,
-  "score_before": 410,
-  "score_after": 410
  },
  {
   "function": "sub_08001B50",
@@ -8879,14 +8811,6 @@
   "created_at": 1798087567.179623,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "sub_08004D28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 410",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798087686.700731,
-  "score_before": 410,
-  "score_after": 410
  },
  {
   "function": "sub_0801DF9A",
@@ -14147,5 +14071,139 @@
   "created_at": 1798115968.580744,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "Profile probe: this saved C scores 18617 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 25410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338743.074379,
+  "score_before": 25410,
+  "score_after": 18617,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 15460); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796348614.826449,
+  "score_before": 15460,
+  "score_after": 18612
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 13494); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796368539.488698,
+  "score_before": 13494,
+  "score_after": 18612
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 13314); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284738.688492,
+  "score_before": 13314,
+  "score_after": 18612,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 10659); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797987885.6695838,
+  "score_before": 10659,
+  "score_after": 18612,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 10614); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797997566.1206982,
+  "score_before": 10614,
+  "score_after": 18612
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "jc-ha: rewrote from target (rect intersection average: Rect{u16 x,y,w,h}; u16 xs[4],ys[4]; u8 n; four corner blocks; uDivide). 10659->410. Plain typed C with y reusing u16 x scores 610 and is register-exact except b->y: target keeps it PRE'd in ip from block1 and zero-extends it in y blocks (mov r6,ip; lsls; lsrs). Writing b->y >= a->y in block1 fixes the r8/ip swap (bhi/blo left).",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798074847.4930959,
+  "score_before": 705,
+  "score_after": 410,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "jc-hj: prove_chain all families on saved 410: 0 of 898 children. Also tried: clean u16 `by` local for b->y in block 1 (980), cond orientations (610 min), `ys[0]=by` with plain tests (445). Still only register choice around b->y in ip.",
+  "by": "manual-748571d90d55483c",
+  "created_at": 1798077904.94727,
+  "score_before": 410,
+  "score_after": 410
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 410",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798087686.700731,
+  "score_before": 410,
+  "score_after": 410
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "jc-jr: saved 410 -> 340 with fence_solver (ys[n] = b->y in the second block two one-shot loops deep). Left: first block, target ldrh r0,[r4,#2]; mov ip,r0 before loading a->y. 300 local-variable spellings of that block without the volatile reread: 920; volatile-read spellings floor at 340.",
+  "by": "manual-d07c703b25ab4e1e",
+  "created_at": 1798100482.505836,
+  "score_before": 410,
+  "score_after": 340,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-km: 340 floor stands; prove_chain all --max-judged 0 finds nothing (906 children); from plain C (610) it reaches 410. Plain C has block1 exact (PRE ip from a->y<=b->y) and only misses the lsls/lsrs on b->y in blocks 3/4; volatile reread (or static inline put(u16*p,u16 v) on the block1 ys store, same score, no volatile) gets the shifts but loses block1 PRE. ~1500 forms: conds, temp/by locals, inline helpers, struct types (all compile identically), fences: none <340.",
+  "by": "manual-99f58dc2a27d4025",
+  "created_at": 1798106132.726132,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "jc-ku: 340: target loads b->y into ip before a->y and stores ys[n] from it; by-variable spellings 610-920, random search from several seeds flat.",
+  "by": "manual-5fda1dcea4104d3a",
+  "created_at": 1798110160.423891,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "jc-lx: 340 stays. Block grids (about 1,500 forms) from plain C (610): temp/volatile reads in block 1, do-while depth in block 2, inline/statement-expr/s16-cast reads of b->y in each compare (casts all fold to 610); fence_solver on a 345 form: no plan. Reading: in the target the value kept in ip is an HImode load (blocks 3/4 zero-extend it), in plain C it is already extended (no lsls); only a volatile read in block 1 gets the lsls, and that breaks block 1's load order.",
+  "by": "manual-3eb1cf73aeeb48c7",
+  "created_at": 1798113301.913008,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lx: 340 stays. Block grids (about 1,500 forms) from plain C (610): temp/volatile reads in block 1, do-while depth in block 2, inline/statement-expr/s16-cast reads of b->y in each compare (casts all fold to 610); fence_solver on a 345 form: no plan. Reading: in the target the value kept in ip is an HImode load (blocks 3/4 zero-extend it), in plain C it is already extended (no lsls); only a volatile read in block 1 gets the lsls, and that breaks block 1's load order.",
+  "by": "manual-3eb1cf73aeeb48c7",
+  "created_at": 1798113302.064856,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried 72 spellings of the two a->y <= b->y blocks (target keeps b->y in ip and reuses it for ys[n]) and fence_solver; none beat the saved 340.",
+  "by": "manual-3db73a2bb1e9453c",
+  "created_at": 1798115219.922087,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_08004D28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mz: saved 340 stays; only block 1 differs (b->y loaded first into ip). Plain block 1+2 forms: 610 best, fence_solver finds no plan. Note saved best rereads b->y through volatile.",
+  "by": "manual-1571ce821b874a16",
+  "created_at": 1798115962.84331,
+  "score_before": 340,
+  "score_after": 340
  }
 ]
