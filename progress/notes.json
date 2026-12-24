@@ -8997,24 +8997,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
  },
  {
-  "function": "sub_08002174",
-  "text": "jc-gz: typed rewrite saved at 10445 (was 12670). Structure right: step = diff>>4 with u32 x=diff+15 (x<=30 -> 1), value=D_03000A8C+=step, u16 **slots=D_03000A68, per digit: resolve handle (macro, u32 *a=&gRelocBase), D_03000A4n=0; while(value>div-1){value-=div;D++}; if(D||shown){flags&=0xEF; frame=D via inline setFrame; shown=-1}else flags|=0x10; last: flags&=0xEF, frame=value. Left: register assignment only (target shown=r7, obj=r4, &A48 copy r2; ours ip/r2/r6) and -100000 pool load inside loop.",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798076308.518539,
-  "score_before": 10445,
-  "score_after": 10445,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5be1a92c8b3701b210802a67c76372a2945f00d1c18186c8762947db53d69b8d"
- },
- {
-  "function": "sub_08002174",
-  "text": "register stall, see note",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798076309.190964,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5be1a92c8b3701b210802a67c76372a2945f00d1c18186c8762947db53d69b8d"
- },
- {
   "function": "sub_08012D80",
   "text": "Register-only at 140 (saved). Tried resolve rewrites, do-while wrappers, shared anim variables; see note.",
   "by": "manual-6d9f7b8213f94292",
@@ -9178,14 +9160,6 @@
   "created_at": 1798078761.152827,
   "score_before": 1055,
   "score_after": 1055
- },
- {
-  "function": "sub_08002174",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; twin of sub_08002D34, same register stall.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798078772.197127,
-  "score_before": 10445,
-  "score_after": 10445
  },
  {
   "function": "sub_08012D80",
@@ -9547,15 +9521,6 @@
   "score_after": 1105
  },
  {
-  "function": "sub_08002174",
-  "text": "10445->1780 (prove_chain all, then grid). Saved best: digit macro resolving a handle via a=&gRelocBase; o=*p; base=*a, shown reused for diff>>4, one do-while(0) from diff to shown=0, D_03000A48 as literal (others extern). Remaining: obj lands in r2, target r4, because the &D_03000A48 copy (adds r2,r1,#0 before the first loop) loses its register and the address is reloaded from the pool, so digit 0 hoists the -100000 constant. Tried without gain: outer obj, inline resolve helpers (5850+), all five digits extern (4390), slots used directly, counter locals.",
-  "by": "manual-cb6d21b9bdc344f7",
-  "created_at": 1798083382.050356,
-  "score_before": 10445,
-  "score_after": 1780,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5be1a92c8b3701b210802a67c76372a2945f00d1c18186c8762947db53d69b8d"
- },
- {
   "function": "sub_0801A124",
   "text": "jc-hs 2026-12-24: saved best 115 (was 595), faithful, register-only (13 rows: reload scratch r0/r1/r2 one step behind the target, at tmp2=zz, the zz argument, running=0 and 0x78-scroll). What gave it: an `ofs = (volatile u16*)0x04000016` local set in the loop, a plain `gKeysPressed & 8` (no local pointer), an else arm `done = -1;` on the scroll test (deleted by flow, but its label stops cse skip-blocks from reusing the &gKeysPressed load), `do { } while (0)` around that if (raises ofs priority so it gets r7), and `k = 0x78; if (k - scroll < ...)` (loop_minuend_constant_local). ~1400 edit combinations and prove_chain (800 judged) find nothing further.",
   "by": "manual-aabd2109cef74353",
@@ -9588,15 +9553,6 @@
   "created_at": 1798083756.323486,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "sub_08002174",
-  "text": "jc-hx: saved best 1780; obj register (r2 vs r4) remains, see note. Time limit reached.",
-  "by": "manual-cb6d21b9bdc344f7",
-  "created_at": 1798083757.321266,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5be1a92c8b3701b210802a67c76372a2945f00d1c18186c8762947db53d69b8d"
  },
  {
   "function": "sub_080007A8",
@@ -12663,5 +12619,82 @@
   "score_before": 1465,
   "score_after": 1465,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
+ },
+ {
+  "function": "sub_08002174",
+  "text": "jc-gz: typed rewrite saved at 10445 (was 12670). Structure right: step = diff>>4 with u32 x=diff+15 (x<=30 -> 1), value=D_03000A8C+=step, u16 **slots=D_03000A68, per digit: resolve handle (macro, u32 *a=&gRelocBase), D_03000A4n=0; while(value>div-1){value-=div;D++}; if(D||shown){flags&=0xEF; frame=D via inline setFrame; shown=-1}else flags|=0x10; last: flags&=0xEF, frame=value. Left: register assignment only (target shown=r7, obj=r4, &A48 copy r2; ours ip/r2/r6) and -100000 pool load inside loop.",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798076308.518539,
+  "score_before": 10445,
+  "score_after": 10445,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5be1a92c8b3701b210802a67c76372a2945f00d1c18186c8762947db53d69b8d"
+ },
+ {
+  "function": "sub_08002174",
+  "text": "register stall, see note",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798076309.190964,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5be1a92c8b3701b210802a67c76372a2945f00d1c18186c8762947db53d69b8d"
+ },
+ {
+  "function": "sub_08002174",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; twin of sub_08002D34, same register stall.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798078772.197127,
+  "score_before": 10445,
+  "score_after": 10445
+ },
+ {
+  "function": "sub_08002174",
+  "text": "10445->1780 (prove_chain all, then grid). Saved best: digit macro resolving a handle via a=&gRelocBase; o=*p; base=*a, shown reused for diff>>4, one do-while(0) from diff to shown=0, D_03000A48 as literal (others extern). Remaining: obj lands in r2, target r4, because the &D_03000A48 copy (adds r2,r1,#0 before the first loop) loses its register and the address is reloaded from the pool, so digit 0 hoists the -100000 constant. Tried without gain: outer obj, inline resolve helpers (5850+), all five digits extern (4390), slots used directly, counter locals.",
+  "by": "manual-cb6d21b9bdc344f7",
+  "created_at": 1798083382.050356,
+  "score_before": 10445,
+  "score_after": 1780,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5be1a92c8b3701b210802a67c76372a2945f00d1c18186c8762947db53d69b8d"
+ },
+ {
+  "function": "sub_08002174",
+  "text": "jc-hx: saved best 1780; obj register (r2 vs r4) remains, see note. Time limit reached.",
+  "by": "manual-cb6d21b9bdc344f7",
+  "created_at": 1798083757.321266,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5be1a92c8b3701b210802a67c76372a2945f00d1c18186c8762947db53d69b8d"
+ },
+ {
+  "function": "sub_08002174",
+  "text": "Saved best 1420 (from 1780): five nested do-while(0) on 'if (u32x <= 30) shown = 1;' (fence_solver). Left: register roles (digit obj wants r4, shown r7, step r1: separating step from shown alone is 2285). Sibling sub_080023F8 is the same digit code.",
+  "by": "manual-95c26203769a47f1",
+  "created_at": 1798103407.740897,
+  "score_before": 1780,
+  "score_after": 1420,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5be1a92c8b3701b210802a67c76372a2945f00d1c18186c8762947db53d69b8d"
+ },
+ {
+  "function": "sub_08002174",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kx: 1420 stays. Swept the 6 resolve spellings jointly (9 forms per site), about 1400 combinations: floor 1420, unlike the siblings 080023F8 and 08002D34 which gained.",
+  "by": "manual-a8b209fd82534225",
+  "created_at": 1798111398.057248,
+  "score_before": 1420,
+  "score_after": 1420
+ },
+ {
+  "function": "sub_08002174",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lf: read the saved source for a sibling comparison; no attempt.",
+  "by": "manual-3f052a818c33438a",
+  "created_at": 1798111562.353074,
+  "score_before": 1420,
+  "score_after": 1420
+ },
+ {
+  "function": "sub_08002174",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mv: 1420 stays, nothing submitted. Typed rewrite from the asm with the target step shape (u32x=diff+15; diff>>=4; if(u32x<=30) diff=1; plain gRelocBase in digits) judged 1825-2285 locally, with obj in r2 not r4 and fence_solver no plan. Inline-function digit bodies 2490+. Only D_03000A48 as a constant-address macro with the others extern keeps the right literal loads (all-extern 5900+). prove_chain all on the 1825 seed: no child. Several hundred combos of resolve/step/declaration spellings: nothing under 1420.",
+  "by": "manual-adfac16e1eae4a9d",
+  "created_at": 1798115744.147269,
+  "score_before": 1420,
+  "score_after": 1420
  }
 ]
