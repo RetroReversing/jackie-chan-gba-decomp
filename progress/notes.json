@@ -9029,24 +9029,6 @@
   "score_after": 710
  },
  {
-  "function": "sub_0801812C",
-  "text": "jc-gg: typed rewrite reached 240 (saved; per-field structs, two handle resolves). A 3-row-from-exact variant (score 1025 only by length) is: second resolve written inline on a Pool* (pool=*slot; base=*&gRelocBase; if(pool){pool=(Pool*)(u32)pool->off; if((u32)pool&0x10000)pool=0; pool+=base}), single u32 i (first loop i=(u16)(i+1)), load/store as *(Item**)((u32)list->items + off) with off=i*4 and static inline list_items(), body int s=0; p=(u8*)item+0x14; p+=D_0802273C[0]; *p|=0x3F<<s. Left: target has a second dead 'movs r7,#0' before 'movs r6,#0' in loop 2's preheader, first resolve wants ldrh r5,[r5] (ours r0), and obj->type in r0 (ours r7). Tried s types/positions, inline params, bitfields, s8 pointers, guard+do-while, agbcc: none gives both zeros. Seeds under -fno-rerun-cse-after-loop give 225.",
-  "by": "manual-fd43306864ef464e",
-  "created_at": 1798064881.335517,
-  "score_before": 2250,
-  "score_after": 240,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ba913e4bd7921370494a0c955199e472ae79271bb419cd4fe3cbc42ffb19e34"
- },
- {
-  "function": "sub_0801812C",
-  "text": "Best 240 saved. Target has a second dead movs r7,#0 in loop 2 preheader with no source shape found; typed rewrite notes are in the function notes.",
-  "by": "manual-fd43306864ef464e",
-  "created_at": 1798064891.184645,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ba913e4bd7921370494a0c955199e472ae79271bb419cd4fe3cbc42ffb19e34"
- },
- {
   "function": "sub_080134A0",
   "text": "Saved best 25 (from 3360), only 5 rows left: child/copy registers swapped (target reads child->sprite from r5 = the resolve result and writes state4/+0x80 through the copy r6). Everything else exact. Key facts: the end call 'bl sub_08020D3C' is _call_via_r1, so it is ((void(*)(Obj*))obj->cb20)(obj), not a named function; flags at +0x28/+0x29 are u8 bit-fields declared directly in the record; b3 = (info->flags >> 2) % 2 (12-byte info at 0x030053C0, byte +0xA); handle resolve with slot/bp locals and dead bit16 test; do{child=o; c2=child;}while(0); Obj *self = obj; slot and count2C through self. Tried: ~5000 variants of which variable each read uses, dead late assignments, barriers.",
   "by": "manual-9eecf4255a564244",
@@ -10509,14 +10491,6 @@
   "score_after": 230
  },
  {
-  "function": "sub_0801812C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 240",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798086792.267772,
-  "score_before": 240,
-  "score_after": 240
- },
- {
   "function": "sub_080098B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic lead: resolve as static inline gs(u32*slot,u32*anchor) that ends `slot=(u32*)e; e=(u32)slot; return (Obj*)e;` called h=(u32)gs(...); o=(Obj*)h with arg0 used directly (no param copy) gives arg0 in r7 and both handle copies (the two shapes the saved 15 lacked); only resolve registers differ then (35-40; target e in r2, base r0). ~10k forms: no exact",
   "by": "manual-303df24fe82b4992",
@@ -11904,5 +11878,106 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "jc-gg: typed rewrite reached 240 (saved; per-field structs, two handle resolves). A 3-row-from-exact variant (score 1025 only by length) is: second resolve written inline on a Pool* (pool=*slot; base=*&gRelocBase; if(pool){pool=(Pool*)(u32)pool->off; if((u32)pool&0x10000)pool=0; pool+=base}), single u32 i (first loop i=(u16)(i+1)), load/store as *(Item**)((u32)list->items + off) with off=i*4 and static inline list_items(), body int s=0; p=(u8*)item+0x14; p+=D_0802273C[0]; *p|=0x3F<<s. Left: target has a second dead 'movs r7,#0' before 'movs r6,#0' in loop 2's preheader, first resolve wants ldrh r5,[r5] (ours r0), and obj->type in r0 (ours r7). Tried s types/positions, inline params, bitfields, s8 pointers, guard+do-while, agbcc: none gives both zeros. Seeds under -fno-rerun-cse-after-loop give 225.",
+  "by": "manual-fd43306864ef464e",
+  "created_at": 1798064881.335517,
+  "score_before": 2250,
+  "score_after": 240,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ba913e4bd7921370494a0c955199e472ae79271bb419cd4fe3cbc42ffb19e34"
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "Best 240 saved. Target has a second dead movs r7,#0 in loop 2 preheader with no source shape found; typed rewrite notes are in the function notes.",
+  "by": "manual-fd43306864ef464e",
+  "created_at": 1798064891.184645,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ba913e4bd7921370494a0c955199e472ae79271bb419cd4fe3cbc42ffb19e34"
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 240",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798086792.267772,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-io: not worked; earlier notes stand (240).",
+  "by": "manual-93aa8a950bb94233",
+  "created_at": 1798092704.333801,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "jc-jj: at 240 the dead movs r7,#0: several hundred zero-variable forms (types, do{}while(0) fences, compare/shift/index/add uses of a zero) never gave two hoisted zeros; a fenced zero in the item compare gives one shared movs rX,#0 (410). prove_chain all on saved best: none of 235.",
+  "by": "manual-aa4f3d6423ac4924",
+  "created_at": 1798094905.570126,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jj: no match, 240 stays; see note.",
+  "by": "manual-aa4f3d6423ac4924",
+  "created_at": 1798094905.896046,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kd: sub_08014580 resolve shape (static inline u32, do-while base, zero-seeded pool) 255, volatile base/handle 240; nothing under 240.",
+  "by": "manual-543da66591884933",
+  "created_at": 1798104696.959995,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kn: not worked (earlier notes stand, 240); only re-read the saved best diff.",
+  "by": "manual-e4efbd2c2aa34555",
+  "created_at": 1798104811.610932,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "jc-ku: random fence search did not reach a match from the saved best.",
+  "by": "manual-5fda1dcea4104d3a",
+  "created_at": 1798109485.318804,
+  "score_before": 240,
+  "score_after": 235,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ba913e4bd7921370494a0c955199e472ae79271bb419cd4fe3cbc42ffb19e34"
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "Joint per-site handle-resolve spelling search (2 sites, 14x14 exhaustive): no gain over 235; cannot get closer by resolve spelling.",
+  "by": "manual-0863b178c707446f",
+  "created_at": 1798112537.2300532,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ba913e4bd7921370494a0c955199e472ae79271bb419cd4fe3cbc42ffb19e34"
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "jc-mw: saved 235 is UNFAITHFUL: out += base_ on a Pool* scales the base by 0x40. Faithful (u32 handles, byte add) is 1025: missing one dead movs r7,#0 in the loop preheader (shifts the pool), and ldrh r0/adds r5,r0,r1 where target does both in r5. Writing the resolves out per site (128 forms) and 0x3F store spellings did not get below 1025.",
+  "by": "manual-16bfb80a76b145b3",
+  "created_at": 1798115590.655554,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ba913e4bd7921370494a0c955199e472ae79271bb419cd4fe3cbc42ffb19e34"
+ },
+ {
+  "function": "sub_0801812C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mz: WARNING saved 235 is not faithful: RESOLVE(pool,...) does Pool* += base, scaling base by sizeof(Pool) (the extra lsls #6). Fix: pool = (Pool *)resolve(&D_030050D4, &gRelocBase); scores 240 (isolated judge). Left: actor resolve in r0 not r5, and target hoists two zeros movs r7,#0 / movs r6,#0 (ours one). do-while(0) around the or gives neither hoisted (625).",
+  "by": "manual-1571ce821b874a16",
+  "created_at": 1798115963.051499,
+  "score_before": 235,
+  "score_after": 235
  }
 ]
