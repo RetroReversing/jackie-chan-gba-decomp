@@ -8903,5 +8903,14 @@
   "score_before": 5540,
   "score_after": 5370,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fcf534b7775ec5d1656383b517bda9c4cc0c51b7addd9660a063828b33688996"
+ },
+ {
+  "function": "sub_080045F8",
+  "text": "1105 (old_agbcc). Only left: first tail OR `mC |= 0xFFFF` (target ldr =0xffff; adds r6,r0; ldrh [r4,#0xc]; orrs r0,r6) is folded away in every direct-member spelling (volatile, bitfield, inline param mask, do-while(0)); a separate pointer `u16 *q=&f->mC` in an inline helper keeps both orrs with one shared r6 but loads its own address instead of [r4,#0xc]. Also movs r0,#0x1f before ldr r4. Globals order 4FC0,4FC8,4FCC,4FC4; releaseListNodeAlias2(obj); temp2=(u16)mC|0xFFFF form; DMA is DmaFill32 (vu32 dma regs, 0x040000D4).",
+  "by": "manual-d8cbd80a16fb4709",
+  "created_at": 1798071640.396067,
+  "score_before": 1105,
+  "score_after": 1105,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d98e95437d89389357e2a425adf29c7c0b20e499772a070a0810b600c1c7239b"
  }
 ]

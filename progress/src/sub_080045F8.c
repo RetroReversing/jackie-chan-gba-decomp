@@ -24,7 +24,7 @@ M2C_UNK resetComboArm();                             /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
 s32 sub_08019090(s32, u16, u16);                    /* extern */
 s32 allocZeroedBlock108();                                 /* extern */
-M2C_UNK releaseListNodeAlias2(void);                          /* extern */
+M2C_UNK releaseListNodeAlias2(s32);                          /* extern */
 M2C_UNK listAppendSeq(s32, s32);                     /* extern */
 M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
 
@@ -38,7 +38,14 @@ extern s32 D_03004FC8;
 extern s32 D_03004FCC;
 extern u16 gKeysPressed;
 extern u16 gKeysHeld;
+typedef struct { u8 m0; u8 pad1; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u16 m8; u8 padA[2]; u16 mC; u16 mE; u16 m10; u8 pad12[2]; u32 m14; u8 pad18[4]; u32 m1C; u8 pad20[0xC]; u32 m2C; } Screen;
+extern Screen D_03004AE0;
 
+static inline void setLevel(Screen *p, u8 level) {
+    p->m10 = 0;
+    p->m2 = level;
+    p->m3 = level;
+}
 s32 sub_080045F8(void) {
 char *__repair_addr;
 
@@ -50,6 +57,7 @@ char *__repair_addr;
     s32 var_r8;
     s32 temp;
     u16 temp2;
+    u16 t8;
 
     var_r7 = 0;
     var_r8 = 0x258;
@@ -60,23 +68,24 @@ char *__repair_addr;
     *(s16 *)0x04000000 = 0x100;
     M2C_FIELD((void *)0x04000010, s16 *, 0) = 0;
     M2C_FIELD((void *)0x04000010, s16 *, 2) = 0;
-    D_03004FC4 = 0;
-    D_03004FCC = 0;
-    D_03004FC8 = 0;
     D_03004FC0 = 0;
+    D_03004FC8 = 0;
+    D_03004FCC = 0;
+    D_03004FC4 = 0;
     D_03003C84 = 0x64;
     sub_08002004();
-    sub_08001088(0xB, 0, 8, 0, 0, (((struct FixedRec_03004AE0 *)0x03004AE0)->m2C));
-    temp = (((struct FixedRec_03004AE0 *)0x03004AE0)->m2C);
-    temp_r0 = temp;
-    if (temp_r0 != 0) {
-        (((struct FixedRec_03004AE0 *)0x03004AE0)->m14) = temp_r0;
-        (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = 0xFFFFU;
+    sub_08001088(0xB, 0, 8, 0, 0, (D_03004AE0.m2C));
+    {
+        s32 level = 0x1F;
+        if ((D_03004AE0.m2C) != 0) {
+            (D_03004AE0.m14) = (D_03004AE0.m2C);
+            (D_03004AE0.mC) = 0xFFFF;
+        }
+        (D_03004AE0.m2) = level;
+        (D_03004AE0.m3) = level;
+        (D_03004AE0.m6) = 1;
     }
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 1;
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
-    sub_0801CCD6(0x03004AE0);
+    sub_0801CCD6(&D_03004AE0);
     temp_r0_2 = allocZeroedBlock108();
     listAppendSeq(temp_r0_2, 0x083C51FC);
     listAppendSeq(temp_r0_2, 0x083C521E);
@@ -95,8 +104,8 @@ char *__repair_addr;
         }
         temp_r0_3 = sub_08019090(temp_r0_2, gKeysPressed, gKeysHeld);
         if (temp_r0_3 == 0x083C51FC) {
-            var_r7 = 5;
             objTryAllocSlot(0x36);
+            var_r7 = 5;
         } else if (temp_r0_3 == 0x083C5240) {
             objTryAllocSlot(0x30);
             var_r7 = 4;
@@ -126,21 +135,22 @@ block_17: ;
         }
         break;
     }
-    releaseListNodeAlias2();
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m2) = 0x1F;
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m3) = 0x1F;
-    temp2 = (u16) ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC) | 0xFFFF);
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m10) = 0;
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->mC) = temp2;
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->mE) = 0;
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m6) = 9;
-    sub_0801CCD6(0x03004AE0);
-    sp8 = 0;
-    M2C_FIELD((void *)0x040000D4, s32 **, 0) = &sp8;
-__repair_addr = (char *)((void *)0x040000D4);
-
-    M2C_FIELD(__repair_addr, s32 *, 4) = (s32) (((struct FixedRec_03004AE0 *)0x03004AE0)->m1C);
-    M2C_FIELD((void *)0x040000D4, s32 *, 8) = (s32) (((((struct FixedRec_03004AE0 *)0x03004AE0)->m0) * 2) | 0x85000000);
-    (((struct FixedRec_03004AE0 *)0x03004AE0)->m8) = (u16) (0xFFFF | (((struct FixedRec_03004AE0 *)0x03004AE0)->m8));
+    releaseListNodeAlias2(temp_r0_2);
+    setLevel(&D_03004AE0, 0x1F);
+    (D_03004AE0.mC) |= 0xFFFF;
+    (D_03004AE0.mE) = 0;
+    (D_03004AE0.m6) = 9;
+    sub_0801CCD6(&D_03004AE0);
+    {
+        vu32 tmp = 0;
+        vu32 *dma = (vu32 *)0x040000D4;
+        dma[0] = (u32)&tmp;
+        dma[1] = (D_03004AE0.m1C);
+        dma[2] = ((D_03004AE0.m0) * 2) | 0x85000000;
+        dma[2];
+    }
+    (D_03004AE0.m8) |= 0xFFFF;
     return var_r7;
 }
+
+
