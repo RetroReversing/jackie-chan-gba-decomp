@@ -7898,14 +7898,6 @@
   "score_after": 2270
  },
  {
-  "function": "sub_08003FAC",
-  "text": "Profile probe: this saved C scores 7545 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 8500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797990227.263925,
-  "score_before": 8500,
-  "score_after": 7545
- },
- {
   "function": "sub_0800C820",
   "text": "Profile probe: this saved C scores 6660 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 7440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8169,14 +8161,6 @@
   "created_at": 1798001295.970946,
   "score_before": 955,
   "score_after": 2435
- },
- {
-  "function": "sub_08003FAC",
-  "text": "Profile probe: this saved C scores 7530 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 8500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1798007521.840186,
-  "score_before": 8500,
-  "score_after": 7530
  },
  {
   "function": "sub_0800DD68",
@@ -9953,24 +9937,6 @@
   "created_at": 1798079561.70385,
   "score_before": 45,
   "score_after": 45
- },
- {
-  "function": "sub_08003FAC",
-  "text": "jc-hl: saved 1170 (was 7050), registers only. Fresh typed C (inline resolve(u16*h) with base read, s->flags |= 0x10 on u8, Spr* local for anim setup); 0x3000000 base loaded per loop into reused handle vars. Left: &D_03004B64 lands in r7 not ip, loop1 handle copy, loop2 r6/r7 swap. old_agbcc only (agbcc loads byte before constant). ~8000 structural variants tried.",
-  "by": "manual-4d9b0a7213354e41",
-  "created_at": 1798079673.064008,
-  "score_before": 1420,
-  "score_after": 1170,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
- },
- {
-  "function": "sub_08003FAC",
-  "text": "jc-hl: register-only at 1170; see note.",
-  "by": "manual-4d9b0a7213354e41",
-  "created_at": 1798079677.497834,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
  },
  {
   "function": "flagSavedObjRefs",
@@ -12634,24 +12600,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7f69bc53b11815ba91fc3fac323d5be32c04cf8b6cc47f881d414ed8e5f8b05d"
  },
  {
-  "function": "sub_08003FAC",
-  "text": "jc-jj: 1170->585 (saved; faithful, do{}while(0) fences are scaffolding). Gains: prove_chain all (1170->675), vu16 read in the inline resolve (->630), random fence/declaration-order search (->585). With resolve(D_03004B70[v].h) written inline (no b local) the first loop is exact but the rest scores ~1550-4900 by register names; z=0/z=1 local for the zero/one stores gets 1550. Left: &D_03004B64 wants ip; a/b/c want sb/r6/r7.",
-  "by": "manual-aa4f3d6423ac4924",
-  "created_at": 1798096674.302547,
-  "score_before": 1170,
-  "score_after": 585,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
- },
- {
-  "function": "sub_08003FAC",
-  "text": "jc-jj: 585, register assignment left; see note.",
-  "by": "manual-aa4f3d6423ac4924",
-  "created_at": 1798096674.908428,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
- },
- {
   "function": "sub_080106C4",
   "text": "jc-ji: saved best 500. Missing: the target copies the resolved linked object twice (mov sb,r1; mov r5,sb) - two variables (linked, then child = linked) whose first use was compiled away; fences/inline nesting/identical-arm reads of h did not give it. Scores of 500/505 come from moving o->m68=0 above the flag clears (store order, scoring artifact); with stores in target order the typed source is 1450 with just those two rows plus r7/r1 reload rows.",
   "by": "manual-a5a39d7b7c5c4b46",
@@ -13317,14 +13265,6 @@
   "created_at": 1798101449.322243,
   "score_before": 10145,
   "score_after": 10145
- },
- {
-  "function": "sub_08003FAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No gain over 585. Only real gap: target holds &D_03004B64 in ip across loop 1 (hoisted like &D_03000000), so loop 1 references it at loop.c time. Tried ~580 handle/base variable grids (loop1 handle var x loop2 base var x slot pointer): floor 585. Dead tests in loop 1 ((v<<31)>>31==2 giving D_03004B64) hoist it but shift other rows (4270).",
-  "by": "manual-95c26203769a47f1",
-  "created_at": 1798101470.633512,
-  "score_before": 585,
-  "score_after": 585
  },
  {
   "function": "sub_0800578C",
@@ -14035,14 +13975,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
  },
  {
-  "function": "sub_08003FAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kp: saved best stays 585 (not improved, short look). fence_solver: no plan. A separate `u16 **sl = &D_03004B64` before loop 1 yields ip-style hoist but 1090 (r8/ip order swapped, fence_solver no plan); loop-1 handle in its own local instead of reusing b: 3380+.",
-  "by": "manual-c1a558a7d0944d30",
-  "created_at": 1798107103.093078,
-  "score_before": 585,
-  "score_after": 585
- },
- {
   "function": "hudBuildPanelSprites",
   "text": "jc-kp: 2035->1605 (saved, faithful; scaffolding: per-site resolve macros, a never-true bit-16 test, function-scope base, declaration order). Resolve spellings must change at all four sites together (RU,RP,RU,RP); any one alone is 2035-6652. prove_chain all: only block_local_function_scope. Left: bank (r3) caller-save is restored at the inner loop's end in the target, before the resolve's beq in ours (agbcc caller-save.c restores before any JUMP_INSN, so the cause is unexplained); tierForValue returning u8 gives the target's tier+2 shape but scores ~3000 until the saves match. Repair request 1798107091-628c.",
   "by": "manual-c1a558a7d0944d30",
@@ -14282,14 +14214,6 @@
   "score_after": 60
  },
  {
-  "function": "sub_08003FAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kx: 585 stays. Swept the 5 resolve sites jointly (7 spellings each: inline/slot+bank/fenced base/bit16/one-statement/vu16, plus a D_03004B64 pointer local), about 2400 scores: floor 585.",
-  "by": "manual-a8b209fd82534225",
-  "created_at": 1798109801.200175,
-  "score_before": 585,
-  "score_after": 585
- },
- {
   "function": "sub_0800B370",
   "text": "jc-ld: stays 8640; removed m2c prelude and 11 of 18 do-while fences (the other 7, opk0_ and actor_2 change the score if removed). BOUNDARY: a second function (push at ~0x0800B670, ~0x390 bytes, shown as .byte) is inside this extent, so it cannot match until split; do not grind. Tried: sequential else-if for the 0x182 test (structurally closer, scores 10395-11660), u16 mask inlines/locals, macro SetState, relocation-helper bodies: none better.",
   "by": "manual-cc4ff33bcd5e4def",
@@ -14411,14 +14335,6 @@
   "score_before": 40,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8673e6f6c047164738fadc94660372f078ea19da73ecb66a42e0e28e4f077b6b"
- },
- {
-  "function": "sub_08003FAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ku: 585 flat under ~1500 random variants and resolver spellings.",
-  "by": "manual-5fda1dcea4104d3a",
-  "created_at": 1798110529.325956,
-  "score_before": 585,
-  "score_after": 585
  },
  {
   "function": "sub_0800C488",
@@ -15503,14 +15419,6 @@
   "score_after": 1720
  },
  {
-  "function": "sub_08003FAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lv: 585 stays. New structure worth knowing (600, not submitted): write loop1 inline as s=resolve(D_03004B70[v].h)->spr (no b local), then c=D_03004B64; s=resolve(c)->spr, and make loop3 use b=(u16*)D_03000000 for the base. Loop1 then matches except one extra movs r7,#0; left: &D_03004B64 sits in r6 instead of ip, and b/c swap r6/r7. 2600 fence/declaration mutations of it: none under 600. 65 variable-reuse grid and 800 spelling combos: floor 585. Guess, not checked in greg: target reload spilled that address pseudo and moved it to ip.",
-  "by": "manual-6300164aff944791",
-  "created_at": 1798113202.551284,
-  "score_before": 585,
-  "score_after": 585
- },
- {
   "function": "rectOverlapCenter",
   "text": "jc-lx: 340 stays. Block grids (about 1,500 forms) from plain C (610): temp/volatile reads in block 1, do-while depth in block 2, inline/statement-expr/s16-cast reads of b->y in each compare (casts all fold to 610); fence_solver on a 345 form: no plan. Reading: in the target the value kept in ip is an HImode load (blocks 3/4 zero-extend it), in plain C it is already extended (no lsls); only a volatile read in block 1 gets the lsls, and that breaks block 1's load order.",
   "by": "manual-3eb1cf73aeeb48c7",
@@ -16193,14 +16101,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
  },
  {
-  "function": "sub_08003FAC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mz: saved 585 stays (uncompiled-submit; isolated judge only). Retried the inline loop1 + b=(u16*)D_03000000 in loop3 form (600); separate counters, pointer walk, res2 and &D_03004B64 pointer local all worse.",
-  "by": "manual-1571ce821b874a16",
-  "created_at": 1798115962.650482,
-  "score_before": 585,
-  "score_after": 585
- },
- {
   "function": "rectOverlapCenter",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mz: saved 340 stays; only block 1 differs (b->y loaded first into ip). Plain block 1+2 forms: 610 best, fence_solver finds no plan. Note saved best rereads b->y through volatile.",
   "by": "manual-1571ce821b874a16",
@@ -16539,15 +16439,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4394240be3634fc5c692c17ef334f13f06197a81eb32fe71bf6f86e348d47002"
  },
  {
-  "function": "sub_08003FAC",
-  "text": "op-8: saved 585 unchanged. Isolated judge: 288 joint spellings of the four handle resolves, about 1400 random do-while(0)/never-true test placements, and a one-local-per-register transcription (t0-t3; 6040-8580) found nothing below 585. Useful fact: with the first loop resolve on block-local u32 variables (r, bb) that loop is exact, but the total goes to 4870, because the second spriteCreateAt result then has only 2 references and loses its low register: its low register in the 585 version comes from being reused in that loop. do-while(0) depths on objDestroy(b) and objDestroy(a) bring that form back to 1325. A byte zero (movs r7,#0; mov sb,r7) from the byte |= 0x10 in the first loop stays as an extra; writing it as u32 f = 0x10; f |= s->flags; did not beat 585. Next: the block-local form plus computed fence depths for the three sprite handles.",
-  "by": "manual-6546bdc64b51471e",
-  "created_at": 1798128546.272608,
-  "score_before": 585,
-  "score_after": 585,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
- },
- {
   "function": "sub_0801EBF8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1425 under agbcc -mthumb-interwork -O2 (9 functions of this project were built with it), 1820 under its own settings (the saved C: 1000); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16653,5 +16544,114 @@
   "score_before": 1000,
   "score_after": 700,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:9f2e43b53eb2414652d516f2eb7122ae12f6519819920af575c3d1456cccd66c"
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "Profile probe: this saved C scores 7545 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 8500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797990227.263925,
+  "score_before": 8500,
+  "score_after": 7545
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "Profile probe: this saved C scores 7530 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 8500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1798007521.840186,
+  "score_before": 8500,
+  "score_after": 7530
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "jc-hl: saved 1170 (was 7050), registers only. Fresh typed C (inline resolve(u16*h) with base read, s->flags |= 0x10 on u8, Spr* local for anim setup); 0x3000000 base loaded per loop into reused handle vars. Left: &D_03004B64 lands in r7 not ip, loop1 handle copy, loop2 r6/r7 swap. old_agbcc only (agbcc loads byte before constant). ~8000 structural variants tried.",
+  "by": "manual-4d9b0a7213354e41",
+  "created_at": 1798079673.064008,
+  "score_before": 1420,
+  "score_after": 1170,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "jc-hl: register-only at 1170; see note.",
+  "by": "manual-4d9b0a7213354e41",
+  "created_at": 1798079677.497834,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "jc-jj: 1170->585 (saved; faithful, do{}while(0) fences are scaffolding). Gains: prove_chain all (1170->675), vu16 read in the inline resolve (->630), random fence/declaration-order search (->585). With resolve(D_03004B70[v].h) written inline (no b local) the first loop is exact but the rest scores ~1550-4900 by register names; z=0/z=1 local for the zero/one stores gets 1550. Left: &D_03004B64 wants ip; a/b/c want sb/r6/r7.",
+  "by": "manual-aa4f3d6423ac4924",
+  "created_at": 1798096674.302547,
+  "score_before": 1170,
+  "score_after": 585,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "jc-jj: 585, register assignment left; see note.",
+  "by": "manual-aa4f3d6423ac4924",
+  "created_at": 1798096674.908428,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No gain over 585. Only real gap: target holds &D_03004B64 in ip across loop 1 (hoisted like &D_03000000), so loop 1 references it at loop.c time. Tried ~580 handle/base variable grids (loop1 handle var x loop2 base var x slot pointer): floor 585. Dead tests in loop 1 ((v<<31)>>31==2 giving D_03004B64) hoist it but shift other rows (4270).",
+  "by": "manual-95c26203769a47f1",
+  "created_at": 1798101470.633512,
+  "score_before": 585,
+  "score_after": 585
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kp: saved best stays 585 (not improved, short look). fence_solver: no plan. A separate `u16 **sl = &D_03004B64` before loop 1 yields ip-style hoist but 1090 (r8/ip order swapped, fence_solver no plan); loop-1 handle in its own local instead of reusing b: 3380+.",
+  "by": "manual-c1a558a7d0944d30",
+  "created_at": 1798107103.093078,
+  "score_before": 585,
+  "score_after": 585
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kx: 585 stays. Swept the 5 resolve sites jointly (7 spellings each: inline/slot+bank/fenced base/bit16/one-statement/vu16, plus a D_03004B64 pointer local), about 2400 scores: floor 585.",
+  "by": "manual-a8b209fd82534225",
+  "created_at": 1798109801.200175,
+  "score_before": 585,
+  "score_after": 585
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ku: 585 flat under ~1500 random variants and resolver spellings.",
+  "by": "manual-5fda1dcea4104d3a",
+  "created_at": 1798110529.325956,
+  "score_before": 585,
+  "score_after": 585
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lv: 585 stays. New structure worth knowing (600, not submitted): write loop1 inline as s=resolve(D_03004B70[v].h)->spr (no b local), then c=D_03004B64; s=resolve(c)->spr, and make loop3 use b=(u16*)D_03000000 for the base. Loop1 then matches except one extra movs r7,#0; left: &D_03004B64 sits in r6 instead of ip, and b/c swap r6/r7. 2600 fence/declaration mutations of it: none under 600. 65 variable-reuse grid and 800 spelling combos: floor 585. Guess, not checked in greg: target reload spilled that address pseudo and moved it to ip.",
+  "by": "manual-6300164aff944791",
+  "created_at": 1798113202.551284,
+  "score_before": 585,
+  "score_after": 585
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mz: saved 585 stays (uncompiled-submit; isolated judge only). Retried the inline loop1 + b=(u16*)D_03000000 in loop3 form (600); separate counters, pointer walk, res2 and &D_03004B64 pointer local all worse.",
+  "by": "manual-1571ce821b874a16",
+  "created_at": 1798115962.650482,
+  "score_before": 585,
+  "score_after": 585
+ },
+ {
+  "function": "sub_08003FAC",
+  "text": "op-8: saved 585 unchanged. Isolated judge: 288 joint spellings of the four handle resolves, about 1400 random do-while(0)/never-true test placements, and a one-local-per-register transcription (t0-t3; 6040-8580) found nothing below 585. Useful fact: with the first loop resolve on block-local u32 variables (r, bb) that loop is exact, but the total goes to 4870, because the second spriteCreateAt result then has only 2 references and loses its low register: its low register in the 585 version comes from being reused in that loop. do-while(0) depths on objDestroy(b) and objDestroy(a) bring that form back to 1325. A byte zero (movs r7,#0; mov sb,r7) from the byte |= 0x10 in the first loop stays as an extra; writing it as u32 f = 0x10; f |= s->flags; did not beat 585. Next: the block-local form plus computed fence depths for the three sprite handles.",
+  "by": "manual-6546bdc64b51471e",
+  "created_at": 1798128546.272608,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
  }
 ]
