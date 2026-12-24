@@ -756,15 +756,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:98578a8b1470bb78cb5bb9bf4808c35198fe65f944e0b1d55ef74e7479f7a768"
  },
  {
-  "function": "sub_08008964",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7857 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338743.060171,
-  "score_before": 11942,
-  "score_after": 7857,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
- },
- {
   "function": "sub_08004D28",
   "text": "Profile probe: this saved C scores 18617 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 25410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -887,14 +878,6 @@
   "created_at": 1796340759.2746391,
   "score_before": 5715,
   "score_after": 5120
- },
- {
-  "function": "sub_08008964",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7857 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 12272 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796341380.3335109,
-  "score_before": 12272,
-  "score_after": 7857
  },
  {
   "function": "objEnterAnimStep9",
@@ -2556,14 +2539,6 @@
   "created_at": 1796348614.826449,
   "score_before": 15460,
   "score_after": 18612
- },
- {
-  "function": "sub_08008964",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7182 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 11623 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796348718.660457,
-  "score_before": 11623,
-  "score_after": 7182
  },
  {
   "function": "sub_0801E720",
@@ -4347,15 +4322,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:30af355bb37d1313cb28526244f03174d27286957d779ba688a480657e35e7ea"
  },
  {
-  "function": "sub_08008964",
-  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call), score 7887 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383653.3114371,
-  "score_before": 11143,
-  "score_after": 7887,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
- },
- {
   "function": "initTaskChainAlt",
   "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call), score 7915 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4630,14 +4596,6 @@
   "created_at": 1796388674.265155,
   "score_before": 3387,
   "score_after": 3727
- },
- {
-  "function": "sub_08008964",
-  "text": "Profile probe: this saved C scores 6927 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 7887 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796389415.9179652,
-  "score_before": 7887,
-  "score_after": 6927
  },
  {
   "function": "sub_0800DD68",
@@ -6775,15 +6733,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
  },
  {
-  "function": "sub_08008964",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7182 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 11623 under its own settings (the saved C: 7612); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284740.258225,
-  "score_before": 7612,
-  "score_after": 7182,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
- },
- {
   "function": "sub_0801E720",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8247 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 9585 under its own settings (the saved C: 8712); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7432,15 +7381,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
  },
  {
-  "function": "sub_08008964",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7182 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 11623 under its own settings (the saved C: 7162); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797987892.038507,
-  "score_before": 7162,
-  "score_after": 7182,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
- },
- {
   "function": "sub_0801E720",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8247 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 9585 under its own settings (the saved C: 6052); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7748,14 +7688,6 @@
   "created_at": 1797995883.335312,
   "score_before": 1410,
   "score_after": 1410
- },
- {
-  "function": "sub_08008964",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7182 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 11623 under its own settings (the saved C: 7002); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797996640.8177438,
-  "score_before": 7002,
-  "score_after": 7182
  },
  {
   "function": "sub_080123EC",
@@ -8822,24 +8754,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ddeafc4ea89a7b8618301fd499997291065bbfadc4cdebdd3f506806c909beec"
  },
  {
-  "function": "sub_08008964",
-  "text": "jc-gz: typed rewrite saved at 3005 (was 6637). Structure exact: u16 handle arrays D_03000B60[3][3]/B88[3]/B98[3][6], Spr{u8 anim@8,frame@9,b@0xB,flags@0xC; u16 x@0xE,y@0x12}, gSaveSnapshot[id][3]{u8 frames[4];u32 value}, sTierThresholds rec {u32 min[4]; u8 anim}; initSpr inline; ternary written as if/else into a Spr local. Only left: the handle resolve at the later 3 sites (target: ldr =base; adds r4,r0; ldr r1,[r]; adds r4,r4,r1; ours copies first), and the one bank caller-save restore that follows. Site 0 exact with u32 *pb=&gRelocBase; o=q; base=*pb; dead bit16 test. Grids of inline/macro resolve spellings (slot+anchor, dead tests) did not give the order at sites 1-3.",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798075394.482051,
-  "score_before": 3090,
-  "score_after": 3005,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
- },
- {
-  "function": "sub_08008964",
-  "text": "register/copy-order stall on handle resolve; see note",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798075394.880665,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
- },
- {
   "function": "sub_08003E1C",
   "text": "jc-gt: saved best 190 is register-only. prove_chain all (929 children) from it finds nothing. Tried ~70 variants of the resolve/setAnim helpers, dead bit16 test per call site (worse), the debug flags: none below 190.",
   "by": "manual-30838bdac0ab4c8c",
@@ -8938,15 +8852,6 @@
   "created_at": 1798076686.101685,
   "score_before": 6258,
   "score_after": 6258
- },
- {
-  "function": "sub_08008964",
-  "text": "Saved 2035. Remaining: tierForValue should return u8 (lsls/adds 0x02000000 shape, only pays once resolves line up); inner-loop resolve needs base in r1 (ldr r6,=reloc; adds r4,r0; ldr r1,[r6]) and ldrh r4 into itself; bank r3 caller-save restore sits at loop end in target. Pointer-param resolve helpers and dead-test macros at each site do not help.",
-  "by": "manual-6d9f7b8213f94292",
-  "created_at": 1798076888.189976,
-  "score_before": 3005,
-  "score_after": 2035,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
  },
  {
   "function": "loadSequenceStage",
@@ -9235,14 +9140,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:152b95d7a2af08cba34519b8214d6b2c960caac7ee7a038b60bec7c24d8c822e"
- },
- {
-  "function": "sub_08008964",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Rows: bank counter caller-save restore is placed before the handle beq in ours, at the block end after the join in the target; D_03000B88 resolve wants ldr r6,[r6]. prove_chain all families (180 s cap, ~1100 of 1313 judged) found nothing from saved best 2035.",
-  "by": "manual-76a8351e6d6e4bda",
-  "created_at": 1798083131.064565,
-  "score_before": 2035,
-  "score_after": 2035
  },
  {
   "function": "sub_0801D08E",
@@ -12934,5 +12831,158 @@
   "score_before": 280,
   "score_after": 265,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7857 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 11942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338743.060171,
+  "score_before": 11942,
+  "score_after": 7857,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7857 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 12272 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796341380.3335109,
+  "score_before": 12272,
+  "score_after": 7857
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7182 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 11623 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796348718.660457,
+  "score_before": 11623,
+  "score_after": 7182
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call), score 7887 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383653.3114371,
+  "score_before": 11143,
+  "score_after": 7887,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Profile probe: this saved C scores 6927 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 7887 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796389415.9179652,
+  "score_before": 7887,
+  "score_after": 6927
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7182 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 11623 under its own settings (the saved C: 7612); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284740.258225,
+  "score_before": 7612,
+  "score_after": 7182,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7182 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 11623 under its own settings (the saved C: 7162); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797987892.038507,
+  "score_before": 7162,
+  "score_after": 7182,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7182 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 11623 under its own settings (the saved C: 7002); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797996640.8177438,
+  "score_before": 7002,
+  "score_after": 7182
+ },
+ {
+  "function": "sub_08008964",
+  "text": "jc-gz: typed rewrite saved at 3005 (was 6637). Structure exact: u16 handle arrays D_03000B60[3][3]/B88[3]/B98[3][6], Spr{u8 anim@8,frame@9,b@0xB,flags@0xC; u16 x@0xE,y@0x12}, gSaveSnapshot[id][3]{u8 frames[4];u32 value}, sTierThresholds rec {u32 min[4]; u8 anim}; initSpr inline; ternary written as if/else into a Spr local. Only left: the handle resolve at the later 3 sites (target: ldr =base; adds r4,r0; ldr r1,[r]; adds r4,r4,r1; ours copies first), and the one bank caller-save restore that follows. Site 0 exact with u32 *pb=&gRelocBase; o=q; base=*pb; dead bit16 test. Grids of inline/macro resolve spellings (slot+anchor, dead tests) did not give the order at sites 1-3.",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798075394.482051,
+  "score_before": 3090,
+  "score_after": 3005,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
+ },
+ {
+  "function": "sub_08008964",
+  "text": "register/copy-order stall on handle resolve; see note",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798075394.880665,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Saved 2035. Remaining: tierForValue should return u8 (lsls/adds 0x02000000 shape, only pays once resolves line up); inner-loop resolve needs base in r1 (ldr r6,=reloc; adds r4,r0; ldr r1,[r6]) and ldrh r4 into itself; bank r3 caller-save restore sits at loop end in target. Pointer-param resolve helpers and dead-test macros at each site do not help.",
+  "by": "manual-6d9f7b8213f94292",
+  "created_at": 1798076888.189976,
+  "score_before": 3005,
+  "score_after": 2035,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
+ },
+ {
+  "function": "sub_08008964",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rows: bank counter caller-save restore is placed before the handle beq in ours, at the block end after the join in the target; D_03000B88 resolve wants ldr r6,[r6]. prove_chain all families (180 s cap, ~1100 of 1313 judged) found nothing from saved best 2035.",
+  "by": "manual-76a8351e6d6e4bda",
+  "created_at": 1798083131.064565,
+  "score_before": 2035,
+  "score_after": 2035
+ },
+ {
+  "function": "sub_08008964",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new best (2035). But the saved C is wrong about one thing: the target computes tier+2 as u8 ((x<<24)+0x2000000>>24), so declare 'u8 tier' (not s32). That alone shows 3005 only because of literal-pool shifts; with macros RP/RU/RP/RU on the four resolve sites only 30 rows differ (2890): left is caller-save placement of bank (r3 reloaded at loop-1 end in the target) and base register r6 vs r0. Work from that structure.",
+  "by": "manual-95c26203769a47f1",
+  "created_at": 1798104096.27904,
+  "score_before": 2035,
+  "score_after": 2035
+ },
+ {
+  "function": "sub_08008964",
+  "text": "jc-kp: 2035->1605 (saved, faithful; scaffolding: per-site resolve macros, a never-true bit-16 test, function-scope base, declaration order). Resolve spellings must change at all four sites together (RU,RP,RU,RP); any one alone is 2035-6652. prove_chain all: only block_local_function_scope. Left: bank (r3) caller-save is restored at the inner loop's end in the target, before the resolve's beq in ours (agbcc caller-save.c restores before any JUMP_INSN, so the cause is unexplained); tierForValue returning u8 gives the target's tier+2 shape but scores ~3000 until the saves match. Repair request 1798107091-628c.",
+  "by": "manual-c1a558a7d0944d30",
+  "created_at": 1798107103.22632,
+  "score_before": 2035,
+  "score_after": 1605,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
+ },
+ {
+  "function": "sub_08008964",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kx: 1605 stays. Swept the four resolve macros jointly with tier type, tierForValue return, base type and pb init (about 2600 scores): floor 1605. Target asm clue: the caller-save of bank (r3, [sp,#0x14]) is restored only at the END of inner loop 1, across that resolve beq and its label; every form of ours restores it before the beq.",
+  "by": "manual-a8b209fd82534225",
+  "created_at": 1798110236.641905,
+  "score_before": 1605,
+  "score_after": 1605
+ },
+ {
+  "function": "sub_08008964",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lf: read notes only, no new attempt.",
+  "by": "manual-3f052a818c33438a",
+  "created_at": 1798111407.433869,
+  "score_before": 1605,
+  "score_after": 1605
+ },
+ {
+  "function": "sub_08008964",
+  "text": "jc-nd: no new source tried (stopped early); saved 1605 unchanged. Rechecked: old_agbcc 1605, agbcc -mthumb-interwork -O2 1935. Read agbcc-source/gcc/caller-save.c (save_call_clobbered_regs): it restores before every JUMP_INSN, yet the target has no r3 restore before the resolve branches from inner loop 1 to the digit pow loop. Untested idea: bank is not in r3 as an ordinary caller-saved pseudo there, or the compiler differs; thumb.md has no compare-and-load pattern that would hide the branch.",
+  "by": "manual-c72e6bfc734045ae",
+  "created_at": 1798115957.534179,
+  "score_before": 1605,
+  "score_after": 1605
+ },
+ {
+  "function": "sub_08008964",
+  "text": "Saved best 1605 is typed C; op-2's last attempt (1840, submitted) is a register transcription whose allocation is right everywhere and is the better start: 35 rows left, about half of them pool offsets shifted by one extra pointer copy. Method: docs/learnings/finding/agbcc-register-transcription.md.\nDecisive: the target does not restore r3 at the resolve's beq, so [sp,#0x14] is a C variable (sv = bank before a call, bank = sv after), not a caller-save slot. Variables in slot order: idx*24, bank+1, bank*2, bank*4, sv, bank*12. pos r8, bank*8 then bank*24 r9, bank*16 r10, i r5, t6 r6, t7 r7, bank r3.\nLeft: (1) &snapshot.value for uModulo is hoisted above the power loop by the loop pass (ldr r1; adds r5,r1) where the target loads r5 after it; goto, fences and a literal address did not stop it, (2) id read through r5 (i = id) in the head, flags in r7, (3) reload picks r3 for [sp,#0xc], [sp,#0x18], pos->y and 0x80<<18 where the target has r1, r2, r7, r7: give each a statement through t1, t2, t7.",
+  "by": "manual-63937e16dd26410d",
+  "created_at": 1798122226.213545,
+  "score_before": 1605,
+  "score_after": 1605,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
  }
 ]
