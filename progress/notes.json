@@ -8950,15 +8950,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ac5ad5de1f6ea67341e87fcb0c853f013bd536beb5097331e6fbde1b1b7880ef"
  },
  {
-  "function": "sub_08019668",
-  "text": "jc-et: saved best is 25 (1485 -> 25), only r4/r5 differ between the resolved pointer and its copy (target computes it in r5 and copies to r4; else arm uses the copy). Shape that got there: union byte on the handle flag (u.fC |= 1; z = 0; stores of z), static inline resolve + get0 with Obj *r = 0, `do { self = o; } while (0)`, resolve body with the u32 address and the neighbour-style `if (e & 0x10000) e = 0;` (folded away). Dead ends: do-while weights anywhere, copy/check/else variable swaps, get() nesting, inline body taking the pointer, prove_chain all families, agbcc / -O1. Allocation (old_agbcc -dg -dl): the computing pseudo gets refs 15 and r4, the check copy 3 refs and r5; cse collapses the copy.",
-  "by": "manual-685763d1659f491f",
-  "created_at": 1798049825.98119,
-  "score_before": 270,
-  "score_after": 25,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:1d595e2158ceb0c360c8972d1f104eb96269ff715592164b4dcf76df14a56e83"
- },
- {
   "function": "sub_080028D0",
   "text": "jc-eq: best 700 (old_agbcc -O2), saved. Remaining rows are register allocation only: one u8 volume splits into two pseudos (r7/r8) where the target keeps one in r4, D96 address should be r5, anchor r6, D88 slot r8. Structure: two handle resolves of D_03000A88 sharing slot address, ldrh+add obj=*(u16*)obj+base, zero reused from the base var (base=0 before unk8 store keeps anim in r0), flags&=0xEF mask in a variable, D_96=lvl=sub_08020D74(0x3F00,volume) (signed divide), unk9=(volume*lvl)>>8. Seen but not solved: u32 volume with shifts gives one pseudo but D96 address takes r4.",
   "by": "manual-f3f116a2ba904d6e",
@@ -9952,14 +9943,6 @@
   "score_after": 25
  },
  {
-  "function": "sub_08019668",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: 240 resolve/get0 forms, floor 25",
-  "by": "manual-437fbb8b480f447e",
-  "created_at": 1798080596.101421,
-  "score_before": 25,
-  "score_after": 25
- },
- {
   "function": "sub_08014580",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: ~900 resolve forms (out-param, return copies, operand order), floor 230; target keeps a copy adds r0,r1 of the resolved handle",
   "by": "manual-437fbb8b480f447e",
@@ -10429,28 +10412,12 @@
   "score_after": 10
  },
  {
-  "function": "sub_08019668",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: grid of 144 dead-test bodies in resolve and 396 o/self copy orderings (incl. do-while, chained assignment): floor 25",
-  "by": "manual-303df24fe82b4992",
-  "created_at": 1798084522.612462,
-  "score_before": 25,
-  "score_after": 25
- },
- {
   "function": "sub_080015C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 15 (3 min timeout)",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798084530.964371,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "sub_08019668",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 25",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798084631.077443,
-  "score_before": 25,
-  "score_after": 25
  },
  {
   "function": "sub_0801AD20",
@@ -11584,5 +11551,46 @@
   "created_at": 1798092168.30083,
   "score_before": 310,
   "score_after": 310
+ },
+ {
+  "function": "sub_08019668",
+  "text": "jc-et: saved best is 25 (1485 -> 25), only r4/r5 differ between the resolved pointer and its copy (target computes it in r5 and copies to r4; else arm uses the copy). Shape that got there: union byte on the handle flag (u.fC |= 1; z = 0; stores of z), static inline resolve + get0 with Obj *r = 0, `do { self = o; } while (0)`, resolve body with the u32 address and the neighbour-style `if (e & 0x10000) e = 0;` (folded away). Dead ends: do-while weights anywhere, copy/check/else variable swaps, get() nesting, inline body taking the pointer, prove_chain all families, agbcc / -O1. Allocation (old_agbcc -dg -dl): the computing pseudo gets refs 15 and r4, the check copy 3 refs and r5; cse collapses the copy.",
+  "by": "manual-685763d1659f491f",
+  "created_at": 1798049825.98119,
+  "score_before": 270,
+  "score_after": 25,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:1d595e2158ceb0c360c8972d1f104eb96269ff715592164b4dcf76df14a56e83"
+ },
+ {
+  "function": "sub_08019668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: 240 resolve/get0 forms, floor 25",
+  "by": "manual-437fbb8b480f447e",
+  "created_at": 1798080596.101421,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_08019668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: grid of 144 dead-test bodies in resolve and 396 o/self copy orderings (incl. do-while, chained assignment): floor 25",
+  "by": "manual-303df24fe82b4992",
+  "created_at": 1798084522.612462,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_08019668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 25",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798084631.077443,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_08019668",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 25 = resolve pointer p and its copy self in swapped registers (target p r5, self r4). Inline-form grids (~140 variants) and prove_chain stay at 25.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798093870.557335,
+  "score_before": 25,
+  "score_after": 25
  }
 ]

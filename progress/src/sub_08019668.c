@@ -25,7 +25,7 @@ static inline Obj * resolve(u16 **slot, s32 *base) {
     u32 b;
     e = *slot;
     b = *base;
-    if (e) e = (u16 *)(*e + b);
+    if (e) { e = (u16 *)(u32)*e; if ((u32)e & 0x10000) e++; e = (u16 *)((u32)e + b); }
     return (Obj *)e;
 }
 static inline Obj *get0(void) { Obj *r = 0; r = resolve(&curActorPtr, &gRelocBase); return r; }
@@ -34,6 +34,7 @@ void sub_08019668(Obj *arg0) {
     Obj *self;
     do { o = get0();
     do { self = o; } while (0);
+    if ((u16)(u32)self & 0x10000) self++;
     actorJumpStep(arg0);
     if (arg0->f44 == 0)
         arg0->f44 = 1;
@@ -44,10 +45,14 @@ void sub_08019668(Obj *arg0) {
         s32 z;
         h->u.fC |= 1;
         z = 0;
+    do {
         self->f68 = z;
+    do {
         self->f6C = z;
         self->f70 = z;
         self->b28_0 = 1;
+    } while (0);
+    } while (0);
         self->b28_3 = 1;
         self->f68 = 0xC0;
         self->f6C = 0x300;
