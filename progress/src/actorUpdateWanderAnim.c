@@ -10,7 +10,13 @@ extern u8 D_083C5260[];
 extern void sub_080116FC(void);
 
 
-void sub_08010388(Act_388 *a)
+/**
+ * Runs the per-frame wander check for an actor. It returns early through sub_080117D0 when the actor
+ * is inactive. Otherwise it clears the wander timers that have expired and, once the countdown reaches
+ * zero or all timers are clear, sets the wander animation from gActorWanderAnims. If the actor has a
+ * linked partner, the partner is put into animation 5, and the update callback is set to sub_080116FC.
+ */
+void actorUpdateWanderAnim(Act_388 *a)
 {
     Act_388 *p = a;
     u16 **slot = &a->other;

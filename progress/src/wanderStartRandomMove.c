@@ -36,7 +36,7 @@ extern u32 gRelocBase;
 extern const u8 gActorWanderAnims[];
 s32 randNext(void);
 s32 randModulo(s32, s32);
-void sub_08010388(Obj *);
+void actorUpdateWanderAnim(Obj *);
 
 static inline void SetAnim(Anim *anim, u8 id)
 {
@@ -100,6 +100,6 @@ void wanderStartRandomMove(Obj *obj)
         }
         if (self->handle != 0 && linked->anim->id != 3)
             SetAnim(linked->anim, 3);
-        obj->callback = sub_08010388;
+        obj->callback = actorUpdateWanderAnim;
     }
 }

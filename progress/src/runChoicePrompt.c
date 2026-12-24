@@ -7,7 +7,7 @@ void waitFrames(s32);
 void keyPollInput(void);
 void nameEntryScreen(void);
 void captureSaveSnapshot(void);
-void sub_0800ECC4(void);
+void insertHighScore(void);
 s32 stageTimeExpired(void);
 void sub_0801BE90(void *, s32);
 extern u32 gRelocBase;
@@ -58,7 +58,7 @@ void runChoicePrompt(void) {
         } while (stillHeld);
         set_anim(promptObj->m18, 0);
         nameEntryScreen();
-        sub_0800ECC4();
+        insertHighScore();
     }
     if (gSequenceStage == 0xD)
         return;

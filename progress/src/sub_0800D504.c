@@ -8,7 +8,7 @@ typedef struct Obj {
 extern u32 gRelocBase;
 extern void objRunAltCallback(Obj *);
 extern void objStartAltCallback(Obj *);
-extern void sub_0800D284(Obj *);
+extern void actorMoveBody(Obj *);
 extern void sub_08020D3C(Obj *);
 
 static inline void setAnim(Data *d, int anim) {
@@ -53,7 +53,7 @@ void sub_0800D504(Obj *obj, s32 mode) {
         partner->cb(partner);
     } else {
         setAnim(obj->data, 0x3F);
-        obj->cb = sub_0800D284;
+        obj->cb = actorMoveBody;
         partner->f28_7 = 1;
         partner->f29_0 = 1;
         obj->fD8_1 = 0;

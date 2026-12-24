@@ -3,10 +3,10 @@ typedef struct { u8 pad[0x18]; Spr *spr; } Obj;
 typedef struct { u32 a; u32 b; u16 *h; u32 c; u32 d; } Slot;
 
 extern u32 D_03000000;
-extern u8 D_03000B38;
+extern u8 gMenuCursor;
 extern u8 D_03004B60;
 extern u16 *D_03004B64;
-extern Slot D_03004B70[];
+extern Slot gMenuItems[];
 extern u16 D_03004FD0;
 extern u8 D_03004B20[];
 extern u8 D_03003E30[];
@@ -19,8 +19,13 @@ void keyPollInput(void);
 void objTryAllocSlot(s32);
 void sub_0801BE90(void *, void *);
 
-s32 sub_08003FAC(void) {
-    u8 old = D_03000B38;
+/**
+ * Runs the three-entry option menu until the player confirms or cancels. Up and Down move the cursor
+ * (gMenuCursor), A or Start confirms, and B moves the cursor to entry 1 and exits. Returns -1 when the
+ * cursor ends on entry 0, otherwise 0.
+ */
+s32 runOptionMenu(void) {
+    u8 old = gMenuCursor;
     u16 *a; u16 *b; u16 *c;
     u32 i;
     s32 ret; s32 running;
@@ -29,7 +34,7 @@ s32 sub_08003FAC(void) {
     for (i = 0; i <= 2; i++)
     {
         u32 r; u32 bb;
-        r = (u32)D_03004B70[i].h; do { bb = D_03000000; } while (0);
+        r = (u32)gMenuItems[i].h; do { bb = D_03000000; } while (0);
         if (r) { r = *(u16 *)r; if ((s32)r < 0) r = 0; r += bb; }
         q = ((Obj *)r)->spr;
         do { q->flags |= 0x10; } while (0);
@@ -60,17 +65,17 @@ s32 sub_08003FAC(void) {
     D_03004B60 = 1;
     c = spriteCreateAt(0xC, 0x78, 0x50);
     running = -1;
-    do { D_03000B38 = 1; } while (0);
+    do { gMenuCursor = 1; } while (0);
     do
     {
         waitFrames(1);
         keyPollInput();
         if (D_03004FD0 & 9) { objTryAllocSlot(0x30); running = 0; }
-        if ((D_03004FD0 & 0x40) && D_03000B38 != 0) { objTryAllocSlot(0x32); D_03000B38--; }
-        if ((D_03004FD0 & 0x80) && D_03000B38 == 0) { objTryAllocSlot(0x32); D_03000B38++; }
+        if ((D_03004FD0 & 0x40) && gMenuCursor != 0) { objTryAllocSlot(0x32); gMenuCursor--; }
+        if ((D_03004FD0 & 0x80) && gMenuCursor == 0) { objTryAllocSlot(0x32); gMenuCursor++; }
         objUpdateAll();
         sub_0801BE90(D_03004B20, D_03003E30);
-        if (D_03004FD0 & 2) { objTryAllocSlot(0x31); D_03000B38 = 1; running = 0; }
+        if (D_03004FD0 & 2) { objTryAllocSlot(0x31); gMenuCursor = 1; running = 0; }
     } while (running != 0);
     objDestroy(a);
     objDestroy(b);
@@ -78,7 +83,7 @@ s32 sub_08003FAC(void) {
     for (i = 0; i <= 2; i++)
     {
         u32 r;
-        r = (u32)D_03004B70[i].h; an = (u32)&D_03000000; b = (u16 *)*(vu32 *)an;
+        r = (u32)gMenuItems[i].h; an = (u32)&D_03000000; b = (u16 *)*(vu32 *)an;
         if (r) { r = *(u16 *)r; if ((s32)r < 0) r = *(u32 *)an; r += (u32)b; }
         q = ((Obj *)r)->spr;
         do { do { q->flags &= ~0x10; } while (0); } while (0);
@@ -90,8 +95,8 @@ s32 sub_08003FAC(void) {
         q = ((Obj *)r)->spr;
         q->flags &= ~0x10;
     }
-    if (D_03000B38 == 0) ret = -1; else ret = 0;
-    D_03000B38 = old;
+    if (gMenuCursor == 0) ret = -1; else ret = 0;
+    gMenuCursor = old;
     i += ba + bf; 
     return ret;
 }

@@ -32,7 +32,7 @@ typedef struct Obj {
 
 extern s32 D_03000C20;
 extern s32 D_03003E6C;
-extern s32 D_03003E14;
+extern s32 gNewScore;
 extern Fade D_03004AE0;
 extern const u16 D_0802267A;
 extern const u16 D_0802267C;
@@ -59,7 +59,7 @@ void sub_0800C390(Obj *obj)
             done = timedChoiceScreen();
             if (done != 0) {
                 D_03003E6C = -1;
-                D_03003E14 = 0;
+                gNewScore = 0;
             } else {
                 D_03004AE0.pos = z(); D_03004AE0.volume = D_0802267A; D_03000C20 = D_0802267A; D_03004AE0.flags |= 3; sub_0801CBDA(&D_03004AE0);
                 obj->callback = sub_0800C638;

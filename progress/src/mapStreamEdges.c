@@ -30,7 +30,12 @@ static inline s32 Min(s32 a, s32 b) { if (a < b) return a; else return b; }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-void sub_0800A098(MapCam *cam, MapInfo *map) {
+/**
+ * Checks whether the camera has crossed a 32-pixel tile boundary on either axis. When it has, it calls
+ * sub_0800A340 for each tile in the newly exposed edge row or column, wrapping at the map edge if that
+ * axis wraps. It then records the new tile position in the camera.
+ */
+void mapStreamEdges(MapCam *cam, MapInfo *map) {
     s32 tileY = LAYER->y >> 5;
     s32 tileX = LAYER->x >> 5;
 

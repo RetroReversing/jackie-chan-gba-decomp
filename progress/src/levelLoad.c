@@ -59,7 +59,12 @@ static inline u32 *getData(u8 *base, u32 ofs) {
     return (u32 *)(base + ofs);
 }
 
-void *sub_08009F78(u8 id, Level *level) {
+/**
+ * Loads level number id. It resets the grid pool, reads the level's name and object blocks from the
+ * level table in ROM, spawns the level's objects into a spatial grid, and sets the grid size from the
+ * map's width and height in 32-pixel tiles. It frees the temporary buffers and returns the grid.
+ */
+void *levelLoad(u8 id, Level *level) {
     Grid *grid = sub_0801CE9C(0x2214);
     u8 *objs;
     void *names;

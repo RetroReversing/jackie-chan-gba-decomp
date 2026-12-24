@@ -9,7 +9,7 @@ typedef struct {
 
 void sceneSelectTable(void);
 void objSpawnEntity(s32);
-s32 sub_08009F78(u8, void *);
+s32 levelLoad(u8, void *);
 void sub_0800A1C8(s32, void *);
 void forEachItemHandle(s32, void *);
 void clearPendingNumber(void);
@@ -44,7 +44,7 @@ stageHeightMap3 = stages[arg0].m6;
 m8 = stages[arg0].m8;
 { u8 *e = romEntryLookup(stageHeightMap); gMotionLimit = (*e << 11) - 0x100; }
 stageFloorBase = m8;
-D_03003E08 = sub_08009F78(arg0, (void *)0x03003E30);
+D_03003E08 = levelLoad(arg0, (void *)0x03003E30);
 seqStopIfActive();
 sub_0801CFE0((void *)0x03003E30, (void *)0x03004AE0, 0x1B, arg0);
 if (D_03003E84 == 0) { objSpawnEntity(stages[arg0].entity); }

@@ -31,7 +31,7 @@ M2C_UNK sub_0801CCD6(M2C_UNK);                      /* extern */
 struct FixedRec_03004AE0 { u8 m0; u8 pad1[0x1]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u16 m8; u8 padA[0x2]; u16 mC; s16 mE; s16 m10; u8 pad12[0x2]; s32 m14; u8 pad18[0x4]; s32 m1C; u8 pad20[0xC]; s32 m2C; };
 extern s8 D_03003C84;
 extern s8 D_03003DF8;
-extern s32 D_03003E14;
+extern s32 gNewScore;
 extern s32 D_03004FC0;
 extern s32 D_03004FC4;
 extern s32 D_03004FC8;
@@ -67,7 +67,7 @@ char *__repair_addr;
     result = 0;
     idleFrames = 0x258;
     resetComboArm();
-    D_03003E14 = 0;
+    gNewScore = 0;
     D_03003DF8 = 0;
     *(s16 *)0x04000008 = 0x1D00;
     *(s16 *)0x04000000 = 0x100;

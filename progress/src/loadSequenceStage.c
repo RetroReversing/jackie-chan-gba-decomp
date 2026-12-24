@@ -18,7 +18,7 @@ void objDestroyAll(void);
 
 extern u8 D_03004B20;
 extern Screen D_03004AE0;
-extern u32 D_03003E14;
+extern u32 gNewScore;
 extern u8 D_03003E80;
 extern u8 D_03003E10;
 extern u32 gRelocBase;
@@ -65,7 +65,7 @@ loadRomEntryToBg(0x17, 0, 1, 0, zero, (*(__base_D_03004AE0 = &D_03004AE0)).m2C);
 loadRomEntryToBg(0x19, 1, 7, 1, zero, (*__base_D_03004AE0).m2C);
 lk = &D_03004B20;
 sub_0801BBBA(lk);
-do { do { do { do { do { sc = &D_03003E14; } while (0); } while (0); } while (0); } while (0); } while (0);
+do { do { do { do { do { sc = &gNewScore; } while (0); } while (0); } while (0); } while (0); } while (0);
 do { do { sub_0800E25C(*sc, 0x98, 0x35); } while (0); } while (0);
 {
 u32 s;

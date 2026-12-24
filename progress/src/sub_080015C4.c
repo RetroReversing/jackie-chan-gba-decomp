@@ -14,7 +14,7 @@ M2C_UNK waitFrames(u8);
 M2C_UNK keyPollInput();
 s32 objGetFlag43C(u16 *);
 M2C_UNK objAssignSpritePriorities();
-M2C_UNK sub_0800A098(s32, s32);
+M2C_UNK mapStreamEdges(s32, s32);
 s32 recordInputFrame(s32);
 s32 allocZeroedBlock16();
 M2C_UNK demoPlaybackInit(s32, s32);
@@ -45,7 +45,7 @@ extern s32 gSequenceEnabled;
 extern s32 D_03003E08;
 extern s32 D_03003E0C;
 extern u8 D_03003E10;
-extern s32 D_03003E14;
+extern s32 gNewScore;
 extern s32 D_03003E6C;
 extern s32 D_03003E78;
 extern u8 gSequenceStage;
@@ -193,7 +193,7 @@ D_03000A40 = k;
 }
 }
 }
-sub_0800A098(D_03003E08, 0x03003E30);
+mapStreamEdges(D_03003E08, 0x03003E30);
 objUpdateAll();
 objAssignSpritePriorities();
 flushPendingNumber();
@@ -258,7 +258,7 @@ D_03003E0C = recordAppendEntry(sp0);
 s32 *flagp = &D_03003E6C;
 if (*flagp == 0) {
 do { do { var_r2 = res2(&curActorPtr, (u32 *)&gRelocBase); } while (0); } while (0);
-D_03003E14 = (((struct { __typeof__(*(s32 *)0) v; } *)((s8 *)(var_r2) + (0xE8)))->v);
+gNewScore = (((struct { __typeof__(*(s32 *)0) v; } *)((s8 *)(var_r2) + (0xE8)))->v);
 D_03003E10 = (((struct { __typeof__(*(u8 *)0) v; } *)((s8 *)(var_r2) + (0xD9)))->v);
 D_03003C84 = (((struct { __typeof__(*(u8 *)0) v; } *)((s8 *)(var_r2) + (0x2C)))->v);
 D_03003DF8 = (s8) (((struct { __typeof__(*(s32 *)0) v; } *)((s8 *)(var_r2) + (0xFC)))->v);

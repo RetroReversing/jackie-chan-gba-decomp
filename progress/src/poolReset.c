@@ -13,7 +13,7 @@ typedef struct {
 /**
  * Resets a 256-slot object pool to its empty state. It refills the id table with identity values,
  * marks every slot's flags as set, zeroes the used count, and sets the two trailing fields to their
- * empty values. It is called by sub_08009F78 during setup.
+ * empty values. It is called by levelLoad during setup.
  */
 void poolReset(Pool *pool) {
     u32 idx;

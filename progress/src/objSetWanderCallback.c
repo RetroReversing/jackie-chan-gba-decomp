@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-extern M2C_UNK sub_080106C4;
+extern M2C_UNK actorRestartWander;
 
 /**
- * Step callback that points the object's next-step pointer at the wander step (sub_080106C4). If the
+ * Step callback that points the object's next-step pointer at the wander step (actorRestartWander). If the
  * object's state byte at +0x2C is clear, it also requests object slot 0x15 first. It is installed as
  * the next step by sub_080109D4.
  */
 void objSetWanderCallback(void *obj) {
-    M2C_FIELD(obj, M2C_UNK **, 0x90) = &sub_080106C4;
+    M2C_FIELD(obj, M2C_UNK **, 0x90) = &actorRestartWander;
     if (M2C_FIELD(obj, u8 *, 0x2C) == 0) {
         objTryAllocSlot(0x15);
     }

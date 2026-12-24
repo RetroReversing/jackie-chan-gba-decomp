@@ -6,8 +6,8 @@ void sub_08018F94(s32);
 void sub_0800418C(void);
 void sub_08018EB4(void);
 extern u16 gKeysPressed;
-extern u8 D_03000B38;
-extern Entry D_03004B70[];
+extern u8 gMenuCursor;
+extern Entry gMenuItems[];
 extern s32 D_03003E60;
 extern u32 gRelocBase;
 #define ZX(v) if ((u16)(u32)(v) & 0x10000) v = 0;
@@ -25,17 +25,17 @@ s32 menuMoveCursor(Menu *m) {
     u32 dead, dead2 = 0x5A5A;
     k = gKeysPressed;
     if (k & 0x40) {
-        r0 = (u32)&D_03000B38; r1 = *(u8 *)r0; r6 = r0;
+        r0 = (u32)&gMenuCursor; r1 = *(u8 *)r0; r6 = r0;
         if (r1 == 0) r0 = 2; else r0 = (u8)(r1 - 1);
         ip = r0;
         r1 = *(u8 *)r6; ZX(r1) r0 = r1 << 2;
     } else if (k & 0x80) {
-        r0 = (u32)&D_03000B38; r1 = *(u8 *)r0; r6 = r0;
+        r0 = (u32)&gMenuCursor; r1 = *(u8 *)r0; r6 = r0;
         do { do { do { do { do { if (r1 == 2) { r2 = 0; if ((u16)(u32)m & 0x80000) r2 = 1; else if ((u8)(u32)m & 0x100000) r2 = 1; do { ip = r2; } while (0); } else { r0 = (u8)(r1 + 1); ip = r0; } } while (0); } while (0); } while (0); } while (0); } while (0);
         r7 = *(u8 *)r6; ZX(r7) r0 = r7 << 2; r1 = r7;
     } else goto next;
     r0 += r1; r0 <<= 2;
-    do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { r5 = (u32)D_03004B70; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); r1 = r0 + r5;
+    do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { r5 = (u32)gMenuItems; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); r1 = r0 + r5;
     do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { r4 = (u32)&gRelocBase; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
     r0 = ((Entry *)r1)->m8; do { r2 = *(u32 *)r4; } while (0);
     do { do { do { if (r0) { r0 = *(u16 *)r0; ZX(r0) r0 += r2; } } while (0); } while (0); } while (0);

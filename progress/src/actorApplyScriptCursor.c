@@ -31,6 +31,12 @@ static inline void set_anim(Spr *s, u8 v) {
     s->mC &= 0xF7;
 }
 
+/**
+ * Applies the current script cursor entry to an actor. If the actor's body is in state 4, it gets the
+ * cursor's animation. When the cursor's condition is met, the actor takes the cursor's animation,
+ * script count and sound entry, and its callback becomes sub_0800CA7C; otherwise its callback becomes
+ * the cursor's step function, and with script counting enabled it counts down the body's counter.
+ */
 void actorApplyScriptCursor(Actor *o) {
     Actor *a;
     Body *body;

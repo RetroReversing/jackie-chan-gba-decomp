@@ -2,7 +2,7 @@ typedef struct { u8 pad0[8]; u8 anim; u8 frame; u8 padA; u8 timer; u8 flags; } S
 typedef struct Obj { u8 pad0[0x18]; Sprite *sprite; } Obj;
 typedef struct Entry { s32 kind; u8 m4; u8 m5; u8 m6; u8 m7; u16 *handle; u8 (*fn)(struct Entry *); u8 m10; u8 pad11[3]; } Entry;
 extern u32 gRelocBase;
-extern Entry D_03004B70[];
+extern Entry gMenuItems[];
 void counterStart(s32, void (*)(void));
 void maybeRunSceneReset(void);
 void updateEntryFlags(void *, s32);
@@ -35,7 +35,7 @@ static inline void setAnim(Obj *o, u8 anim) {
 #define KEEP(v) dead = dead2 + (u32)(v); dead2 = dead;
 /**
  * Runs the title screen's selection. It spawns the title sprite and three menu entries from the table
- * at D_03004B70 (copied from ROM), runs each entry's callback once per frame until one returns a
+ * at gMenuItems (copied from ROM), runs each entry's callback once per frame until one returns a
  * result, then removes the sprites. It returns 0 when the result is 2 and -1 otherwise. Called by
  * sub_080015C4.
  */
@@ -50,7 +50,7 @@ s32 runTitleSelect(void) {
     t0 = 0x03000B38; t4 = 0; *(u8 *)t0 = t4;
     counterStart(7, maybeRunSceneReset);
     updateEntryFlags(buf, 9);
-    memCopy(D_03004B70, (const void *)0x08022400, 0x3C);
+    memCopy(gMenuItems, (const void *)0x08022400, 0x3C);
     title = spriteCreateAt(0x19, 0x78, 0x14);
     t0 = (u32)&gRelocBase; ZB(title, 0, t0) t2 = (u32)title; t0 = *(u32 *)t0;
     if (t2) { t2 = *(u16 *)t2; ZB(t2, 1, t2) t2 += t0; }
@@ -61,7 +61,7 @@ s32 runTitleSelect(void) {
     i = 0; t1 = 0; ZB(title, 12, t1) ZB(t3, 13, t1) off = t1;
     do {
         z = 0;
-        t0 = (u32)D_03004B70; ZB(t3, 12, t0) t2 = off; ZB(t4, 13, t2) t4 = t2 + t0;
+        t0 = (u32)gMenuItems; ZB(t3, 12, t0) t2 = off; ZB(t4, 13, t2) t4 = t2 + t0;
         if (*(s32 *)0x03003E60 == 0 && i == 0) {
             ((Entry *)t4)->m4 = 3;
             ((Entry *)t4)->m5 = 4;
@@ -77,7 +77,7 @@ s32 runTitleSelect(void) {
         t0 = 0x14 | z; ZB(t4, 14, t0) off += t0;
         i++;
     } while (i < 3);
-    t1 = 0x03000B38; t2 = *(u8 *)t1; ZB(t2, 1, t2) t0 = t2 << 2; t0 += t2; t0 <<= 2; t2 = (u32)D_03004B70; ZB(t0, 2, t2) t0 += t2;
+    t1 = 0x03000B38; t2 = *(u8 *)t1; ZB(t2, 1, t2) t0 = t2 << 2; t0 += t2; t0 <<= 2; t2 = (u32)gMenuItems; ZB(t0, 2, t2) t0 += t2;
     t3 = (u32)((Entry *)t0)->handle; t7 = *(u32 *)t7;
     if (t3) { t3 = *(u16 *)t3; ZB(t3, 3, t3) t3 += t7; }
     t0 = ((Entry *)t0)->m5; t1 = SPR(t3); SP(t1)->anim = t0; SP(t1)->frame = t4; SP(t1)->timer = t4;

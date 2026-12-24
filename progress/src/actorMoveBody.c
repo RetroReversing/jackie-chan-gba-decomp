@@ -45,8 +45,14 @@ static inline Body *resolveBody(u16 *h) {
  if (h) h = (u16 *)(*h + base);
  return (Body *)h;
 }
-void sub_0800D284(Actor *o) {
-    Actor *a = o;
+/**
+ * Moves the actor's physics body to the actor's current position, recording the per-axis change and
+ * direction flags in the body. It then runs collision resolution and, if the body is blocked, restores
+ * the previous position. With no body it calls objInitCallbackState; if the actor has no collision box
+ * it sets its callback to actorResetToStart.
+ */
+void actorMoveBody(Actor *actor) {
+    Actor *a = actor;
     Body *body;
     u16 *h;
     Info *info;
@@ -75,7 +81,7 @@ void sub_0800D284(Actor *o) {
     a->dy = 0;
     a->dz = 0;
     if (body) {
-        info = sub_0801C2F8(D_03004B20, o->spr);
+        info = sub_0801C2F8(D_03004B20, actor->spr);
         if (info->count) {
             box = (u8 *)info + info->off;
             if (!(a->spr->flags & 1))
@@ -141,7 +147,7 @@ void sub_0800D284(Actor *o) {
             a->cb = actorResetToStart;
         }
     } else {
-        objInitCallbackState(o);
+        objInitCallbackState(actor);
     }
 }
 

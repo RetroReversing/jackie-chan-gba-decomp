@@ -32,7 +32,7 @@ void sub_08011BA0(void);
 void sub_08011C2C(void);
 void sub_08011C30(void);
 void sub_08011C34(void);
-void sub_080106C4(void);
+void actorRestartWander(void);
 void sub_08011C38(void);
 void sub_08011CA0(void);
 void sub_08011A68(void);
@@ -71,7 +71,7 @@ void creatureInit(Actor *actor) {
     actor->f38 = sub_08011C2C;
     actor->f3C = sub_08011C30;
     actor->f40 = sub_08011C34;
-    actor->f90 = sub_080106C4;
+    actor->f90 = actorRestartWander;
     actor->f8C = sub_08011C38;
     actor->f88 = sub_08011CA0;
     actor->f94 = sub_08011A68;
