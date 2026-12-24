@@ -8955,5 +8955,22 @@
   "score_before": 425,
   "score_after": 425,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d3372136d3ab6e899f9a40b75a8f4917e189415c6e0f1f9da0721602aba93ac2"
+ },
+ {
+  "function": "sub_08012B5C",
+  "text": "Saved 10 (was 7530), only `ldrh r2,[r1]; adds r1,r2,r0` vs target r1 left (same as sub_08001B50). Fresh C copying sub_08012D80 shape; handle resolved by inline void gs(u16 **slot,u32 *bank,Actor **out); first set_anim forms via static inline helper; child=0 then gs; self=a alias; first branch uses a->, later self->.",
+  "by": "manual-bc1095cd268c4784",
+  "created_at": 1798077441.951061,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ffd7c80562b58d5673f10d158f3d8d65717ecea15e5f49b81f89f26be2b8f8cd"
+ },
+ {
+  "function": "sub_08012B5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: prove_chain all (755) no gain at 10. Dead bit16 + return-value resolve scores 470 (h lands in r6, child copy lost); volatile load 15. Only reload scratch r2/r1 left, same as sub_08001B50.",
+  "by": "manual-041360c42abf469f",
+  "created_at": 1798079532.353277,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
