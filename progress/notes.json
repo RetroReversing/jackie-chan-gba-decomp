@@ -8452,14 +8452,6 @@
   "score_after": null
  },
  {
-  "function": "sub_08015540",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: listing runs to 08015820 and includes push {r4,lr}; adds r4,r0,#0 of the function at 0801581c (its address+1 is stored into f90). Trim to 0801581c. 0x35-case jump table: anim id, then obj->b29_3 = 1/0 per arm.",
-  "by": "manual-7c3f121f11ef489c",
-  "created_at": 1798024996.860517,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08005EA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Jump-table dispatcher, 1172 insns, no draft: a collision movement step calling sub_08006BD8/sub_08006B08/sub_080067C8 per axis. Not compiled; left for a large-function pass.",
   "by": "manual-7c3f121f11ef489c",
@@ -13369,15 +13361,6 @@
   "score_after": 80
  },
  {
-  "function": "sub_08015540",
-  "text": "C is finished; only a boundary fix is missing. Saved best (score 200) is exact for 0x08015540-0x0801581C: a switch on actor->state (+0x14) with cases written in order of the sprite id they pick (0xA..0x8C), each `kind=N; o->shadow(bit3 of +0x29)=0 or 1`, o = a second pointer to the actor, then rec = poolAllocRecord(kind, D_03004B20) with a u16 kind prototype. The only 2 rows left are push {r4,lr}; adds r4,r0 at 0x0801581C: that is the start of the NEXT function (the first stores its Thumb address 0x0801581D into +0x90). It is a second switch state machine running 0x0801581C-0x0801596C; the extent holds its first 4 bytes and the rest is a .byte blob. Needs a boundary fix at 0x0801581C by the user, then resubmit the saved best.",
-  "by": "manual-b0ac2115b0cb41d0",
-  "created_at": 1798101937.83789,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:520e32f8cc328843a02e4014acfd52aeb91563bd1baacc3f1a87ce164f2cf554"
- },
- {
   "function": "sub_0800B96C",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ka: reconfirmed 10 under -fno-rerun-cse-after-loop -fno-gcse; only the lone-b beq (known unsolved). Nothing new.",
   "by": "manual-6e3ca26c42f84b50",
@@ -13763,14 +13746,6 @@
   "score_before": 205,
   "score_after": 190,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
- },
- {
-  "function": "sub_08015540",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ki: not compiled. Agree with the earlier note: only the boundary at 0x0801581C is left (user decision); the saved 200 needs no C work.",
-  "by": "manual-caa3767c7ec54416",
-  "created_at": 1798104610.206077,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "sub_080206A4",
@@ -14238,15 +14213,6 @@
   "score_before": 450,
   "score_after": 450,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
- },
- {
-  "function": "sub_08015540",
-  "text": "jc-ku: random fence search did not reach a match from the saved best.",
-  "by": "manual-5fda1dcea4104d3a",
-  "created_at": 1798109485.02322,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:520e32f8cc328843a02e4014acfd52aeb91563bd1baacc3f1a87ce164f2cf554"
  },
  {
   "function": "sub_0801812C",
@@ -16671,5 +16637,39 @@
   "score_before": 1545,
   "score_after": 1545,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f02c6c6881f52f1cd9dcc4ce5690b961677192a01fc54d61224c1e2aed5f87f1"
+ },
+ {
+  "function": "sub_08015540",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: listing runs to 08015820 and includes push {r4,lr}; adds r4,r0,#0 of the function at 0801581c (its address+1 is stored into f90). Trim to 0801581c. 0x35-case jump table: anim id, then obj->b29_3 = 1/0 per arm.",
+  "by": "manual-7c3f121f11ef489c",
+  "created_at": 1798024996.860517,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_08015540",
+  "text": "C is finished; only a boundary fix is missing. Saved best (score 200) is exact for 0x08015540-0x0801581C: a switch on actor->state (+0x14) with cases written in order of the sprite id they pick (0xA..0x8C), each `kind=N; o->shadow(bit3 of +0x29)=0 or 1`, o = a second pointer to the actor, then rec = poolAllocRecord(kind, D_03004B20) with a u16 kind prototype. The only 2 rows left are push {r4,lr}; adds r4,r0 at 0x0801581C: that is the start of the NEXT function (the first stores its Thumb address 0x0801581D into +0x90). It is a second switch state machine running 0x0801581C-0x0801596C; the extent holds its first 4 bytes and the rest is a .byte blob. Needs a boundary fix at 0x0801581C by the user, then resubmit the saved best.",
+  "by": "manual-b0ac2115b0cb41d0",
+  "created_at": 1798101937.83789,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:520e32f8cc328843a02e4014acfd52aeb91563bd1baacc3f1a87ce164f2cf554"
+ },
+ {
+  "function": "sub_08015540",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ki: not compiled. Agree with the earlier note: only the boundary at 0x0801581C is left (user decision); the saved 200 needs no C work.",
+  "by": "manual-caa3767c7ec54416",
+  "created_at": 1798104610.206077,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "sub_08015540",
+  "text": "jc-ku: random fence search did not reach a match from the saved best.",
+  "by": "manual-5fda1dcea4104d3a",
+  "created_at": 1798109485.02322,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:520e32f8cc328843a02e4014acfd52aeb91563bd1baacc3f1a87ce164f2cf554"
  }
 ]
