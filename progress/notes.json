@@ -4048,15 +4048,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:80584b925ad5079ea724d26079ae89b3252717f13c2b42c855e93505e7d19ff0"
  },
  {
-  "function": "sub_08007E20",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1300 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383618.558641,
-  "score_before": 2940,
-  "score_after": 1300,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:959a8afb04ecc95b4d5ae7ca92becdcfe09de68e271fe40a7644ac8659e8bbae"
- },
- {
   "function": "spawnNumberDigits",
   "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, local_weight_ladder), score 1380 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8306,24 +8297,6 @@
   "score_after": 770
  },
  {
-  "function": "sub_08007E20",
-  "text": "jc-cc: typed rewrite reached ~310-390 (from 935). Items address (list+4)+i*4 needs `{u32 o=i*4; u32 t=(u32)list->items; *(Item**)(t+o)}`; for loop (no inline funcs in the loop body, they make jump.c duplicate the exit test). Only remaining: the resolved handle `e=call; base=D_03000000; if(e) e=*(u16*)e+base; e->0x78=obj->0x10` keeps e in r0 and base/temps in r1 in the target; every C spelling tried copies r0 to r1/r2 (global e conflicts with local temps in r0).",
-  "by": "manual-9283bec0e7bf44c1",
-  "created_at": 1798017132.818182,
-  "score_before": 1300,
-  "score_after": 330,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:959a8afb04ecc95b4d5ae7ca92becdcfe09de68e271fe40a7644ac8659e8bbae"
- },
- {
-  "function": "sub_08007E20",
-  "text": "see note: only the resolved handle register (e stays in r0) left",
-  "by": "manual-9283bec0e7bf44c1",
-  "created_at": 1798017135.586098,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:959a8afb04ecc95b4d5ae7ca92becdcfe09de68e271fe40a7644ac8659e8bbae"
- },
- {
   "function": "sub_0800C218",
   "text": "Saved C at 10: only the inner handle beq differs (target lands on the then-arm b over the else arm; ours goes past it). Typed struct, resolve_entry inline, set_anim helper, *((u8*)o+0xD8) |= 2. Many spellings and -fno-rerun-cse-after-loop leave the row; prove_chain all finds nothing.",
   "by": "manual-abd05d3dda5048e8",
@@ -8481,14 +8454,6 @@
   "created_at": 1798025043.710305,
   "score_before": 1410,
   "score_after": 1410
- },
- {
-  "function": "sub_08007E20",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not improved (saved 310). Findings: items address is (u8*)l->items + o with o=i*4 computed first; a static inline wrapper around the sub_0800A5C8 call gives adds r0 before ldr r1. Left: the resolved handle copies r0 to r1 and base lands in r0.",
-  "by": "manual-7c3f121f11ef489c",
-  "created_at": 1798027007.489369,
-  "score_before": 310,
-  "score_after": 310
  },
  {
   "function": "sub_080015C4",
@@ -8876,14 +8841,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6ee8a856d00f305d936276cfb70036a251714a32fbda9009bfd6d2515a3595ba"
- },
- {
-  "function": "sub_08007E20",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 310 stays. Items[i] matches the target (lsls r5; adds r0,r1,#4; adds r0,r5) with inline Slot: u32 o=i*4; t=l->items; (u32)t+o. Left: target loads r0 before r1=0x03003E30 before bl, and keeps the call result in r0 with base in r1 (ours copies r0->r1). Tried many inline resolve orders/return types; agbcc is worse (900).",
-  "by": "manual-9255edb3b03f484b",
-  "created_at": 1798045174.022011,
-  "score_before": 310,
-  "score_after": 310
  },
  {
   "function": "sub_080004DC",
@@ -10963,14 +10920,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
  },
  {
-  "function": "sub_08007E20",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 310",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798087292.822721,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "sub_0801C4A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 320",
   "by": "manual-2536097668d74ba7",
@@ -11304,14 +11253,6 @@
   "score_after": null
  },
  {
-  "function": "sub_08007E20",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved goto shape 310: only register use of i*4 vs i*4+4 at loop top (target keeps lsls r5 then list+4 then add). for-loops and Items/At/Get inline spellings (50 variants) are worse.",
-  "by": "manual-504763fb60394212",
-  "created_at": 1798090765.029029,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "sub_08015200",
   "text": "Boundary problem: the extent holds two functions. The first 22 instructions (through bx lr and pool 0x0801522D) are actorStartStateSeven with 7->9 and pointer 0x0801522D; the bytes after it (02 1C 0B 49 ...) are a second function. Split the function there, then the port of actorStartStateSeven should match.",
   "by": "manual-f467d7cb189544f6",
@@ -11469,14 +11410,6 @@
   "score_after": 15
  },
  {
-  "function": "sub_08007E20",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 310, rows are registers around i*4 and list+4. Tried Slot() helper variants and explicit offset/byte-pointer forms (780-955), prove_chain all: nothing.",
-  "by": "manual-f467d7cb189544f6",
-  "created_at": 1798092168.30083,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "sub_08008F0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Plain typed rewrites 1785-2500, saved 1180 remains best; amount is re-zero-extended for min(), thresholds are reread (ldrb r2,[r2]).",
   "by": "manual-504763fb60394212",
@@ -11584,5 +11517,72 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4618f0b62a1170209f5d058cb702280c2a527b020c298767ee4ab6edf9953991"
+ },
+ {
+  "function": "sub_08007E20",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1300 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383618.558641,
+  "score_before": 2940,
+  "score_after": 1300,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:959a8afb04ecc95b4d5ae7ca92becdcfe09de68e271fe40a7644ac8659e8bbae"
+ },
+ {
+  "function": "sub_08007E20",
+  "text": "jc-cc: typed rewrite reached ~310-390 (from 935). Items address (list+4)+i*4 needs `{u32 o=i*4; u32 t=(u32)list->items; *(Item**)(t+o)}`; for loop (no inline funcs in the loop body, they make jump.c duplicate the exit test). Only remaining: the resolved handle `e=call; base=D_03000000; if(e) e=*(u16*)e+base; e->0x78=obj->0x10` keeps e in r0 and base/temps in r1 in the target; every C spelling tried copies r0 to r1/r2 (global e conflicts with local temps in r0).",
+  "by": "manual-9283bec0e7bf44c1",
+  "created_at": 1798017132.818182,
+  "score_before": 1300,
+  "score_after": 330,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:959a8afb04ecc95b4d5ae7ca92becdcfe09de68e271fe40a7644ac8659e8bbae"
+ },
+ {
+  "function": "sub_08007E20",
+  "text": "see note: only the resolved handle register (e stays in r0) left",
+  "by": "manual-9283bec0e7bf44c1",
+  "created_at": 1798017135.586098,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:959a8afb04ecc95b4d5ae7ca92becdcfe09de68e271fe40a7644ac8659e8bbae"
+ },
+ {
+  "function": "sub_08007E20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not improved (saved 310). Findings: items address is (u8*)l->items + o with o=i*4 computed first; a static inline wrapper around the sub_0800A5C8 call gives adds r0 before ldr r1. Left: the resolved handle copies r0 to r1 and base lands in r0.",
+  "by": "manual-7c3f121f11ef489c",
+  "created_at": 1798027007.489369,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "sub_08007E20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 310 stays. Items[i] matches the target (lsls r5; adds r0,r1,#4; adds r0,r5) with inline Slot: u32 o=i*4; t=l->items; (u32)t+o. Left: target loads r0 before r1=0x03003E30 before bl, and keeps the call result in r0 with base in r1 (ours copies r0->r1). Tried many inline resolve orders/return types; agbcc is worse (900).",
+  "by": "manual-9255edb3b03f484b",
+  "created_at": 1798045174.022011,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "sub_08007E20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 310",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798087292.822721,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "sub_08007E20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved goto shape 310: only register use of i*4 vs i*4+4 at loop top (target keeps lsls r5 then list+4 then add). for-loops and Items/At/Get inline spellings (50 variants) are worse.",
+  "by": "manual-504763fb60394212",
+  "created_at": 1798090765.029029,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "sub_08007E20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 310, rows are registers around i*4 and list+4. Tried Slot() helper variants and explicit offset/byte-pointer forms (780-955), prove_chain all: nothing.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798092168.30083,
+  "score_before": 310,
+  "score_after": 310
  }
 ]
