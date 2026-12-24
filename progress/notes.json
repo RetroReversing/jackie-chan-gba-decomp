@@ -8824,15 +8824,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ddeafc4ea89a7b8618301fd499997291065bbfadc4cdebdd3f506806c909beec"
  },
  {
-  "function": "sub_08003998",
-  "text": "4265 saved: typed rewrite (20-byte entry table at 0x03004B70, set_anim, resolve, moveCursor inline). Open: target keeps the UP arm separate through ldrb/lsls (DOWN loads the index into r7 and copies to r1), ours cross-jumps earlier. ternary/inline/u8-s32 variants did not change it.",
-  "by": "manual-bc1095cd268c4784",
-  "created_at": 1798070799.175533,
-  "score_before": 4265,
-  "score_after": 4265,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
- },
- {
   "function": "sub_080045F8",
   "text": "1105 (old_agbcc). Only left: first tail OR `mC |= 0xFFFF` (target ldr =0xffff; adds r6,r0; ldrh [r4,#0xc]; orrs r0,r6) is folded away in every direct-member spelling (volatile, bitfield, inline param mask, do-while(0)); a separate pointer `u16 *q=&f->mC` in an inline helper keeps both orrs with one shared r6 but loads its own address instead of [r4,#0xc]. Also movs r0,#0x1f before ldr r4. Globals order 4FC0,4FC8,4FCC,4FC4; releaseListNodeAlias2(obj); temp2=(u16)mC|0xFFFF form; DMA is DmaFill32 (vu32 dma regs, 0x040000D4).",
   "by": "manual-d8cbd80a16fb4709",
@@ -8934,15 +8925,6 @@
   "score_before": 170,
   "score_after": 155,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
- },
- {
-  "function": "sub_08003998",
-  "text": "jc-gt WARNING: the saved best at 2320 is UNFAITHFUL (my submission of a prove_chain result: decomp-repair return_zero_to_zero_local turned return 0 into return D_03003E60, which is -1 in one branch). Do not continue from it: use the same source with return 0 (score 2620): resolve(&e->m8,&gRelocBase) inline with do{base=*anchor}while(0), first branch s32 n, do{moveCursor(n);}while(0). Left: register allocation only (target keeps n in ip, table in r5).",
-  "by": "manual-30838bdac0ab4c8c",
-  "created_at": 1798074608.187665,
-  "score_before": 4265,
-  "score_after": 2320,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
  },
  {
   "function": "sub_08004D28",
@@ -9158,28 +9140,12 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ffd7c80562b58d5673f10d158f3d8d65717ecea15e5f49b81f89f26be2b8f8cd"
  },
  {
-  "function": "sub_08003998",
-  "text": "jc-hk: from the faithful return-0 source (2620), ~900 variants of n type, up/down ternary or if, moveCursor param type, do-while fences, index forms give no gain (ternary/inlined argument is worse). old_agbcc greg: n is pseudo with 4 refs/27 insns, takes r5 before the table address (gcse pseudo) so table goes to r12; target needs the reverse. prove_chain all on the unfaithful 2320 best: no child improves.",
-  "by": "manual-c1017faa41dd474e",
-  "created_at": 1798077586.249512,
-  "score_before": 2320,
-  "score_after": 2320
- },
- {
   "function": "sub_08003E1C",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: ran prove_chain all (1007 children) from the 190 best, nothing below; no new variants.",
   "by": "manual-c1017faa41dd474e",
   "created_at": 1798077776.502396,
   "score_before": 190,
   "score_after": 190
- },
- {
-  "function": "sub_08003998",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: ~900 variants from the return-0 source (2620) no gain; n (4 refs/27 insns) outranks the gcse table pseudo in old_agbcc.",
-  "by": "manual-c1017faa41dd474e",
-  "created_at": 1798077776.807089,
-  "score_before": 2320,
-  "score_after": 2320
  },
  {
   "function": "sub_08004D28",
@@ -9426,14 +9392,6 @@
   "created_at": 1798081756.256068,
   "score_before": 205,
   "score_after": 205
- },
- {
-  "function": "sub_08003998",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted beyond reading; saved 2320 is unfaithful (returns D_03003E60, target returns 0), see jc-gt/jc-hk notes.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798082083.629947,
-  "score_before": 2320,
-  "score_after": 2320
  },
  {
   "function": "sub_08003524",
@@ -12619,5 +12577,91 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8fafca8c0160cf384becd6697d47a570ca50e4065c97f373d8aa19acfefcab1c"
+ },
+ {
+  "function": "sub_08003998",
+  "text": "4265 saved: typed rewrite (20-byte entry table at 0x03004B70, set_anim, resolve, moveCursor inline). Open: target keeps the UP arm separate through ldrb/lsls (DOWN loads the index into r7 and copies to r1), ours cross-jumps earlier. ternary/inline/u8-s32 variants did not change it.",
+  "by": "manual-bc1095cd268c4784",
+  "created_at": 1798070799.175533,
+  "score_before": 4265,
+  "score_after": 4265,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
+ },
+ {
+  "function": "sub_08003998",
+  "text": "jc-gt WARNING: the saved best at 2320 is UNFAITHFUL (my submission of a prove_chain result: decomp-repair return_zero_to_zero_local turned return 0 into return D_03003E60, which is -1 in one branch). Do not continue from it: use the same source with return 0 (score 2620): resolve(&e->m8,&gRelocBase) inline with do{base=*anchor}while(0), first branch s32 n, do{moveCursor(n);}while(0). Left: register allocation only (target keeps n in ip, table in r5).",
+  "by": "manual-30838bdac0ab4c8c",
+  "created_at": 1798074608.187665,
+  "score_before": 4265,
+  "score_after": 2320,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
+ },
+ {
+  "function": "sub_08003998",
+  "text": "jc-hk: from the faithful return-0 source (2620), ~900 variants of n type, up/down ternary or if, moveCursor param type, do-while fences, index forms give no gain (ternary/inlined argument is worse). old_agbcc greg: n is pseudo with 4 refs/27 insns, takes r5 before the table address (gcse pseudo) so table goes to r12; target needs the reverse. prove_chain all on the unfaithful 2320 best: no child improves.",
+  "by": "manual-c1017faa41dd474e",
+  "created_at": 1798077586.249512,
+  "score_before": 2320,
+  "score_after": 2320
+ },
+ {
+  "function": "sub_08003998",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: ~900 variants from the return-0 source (2620) no gain; n (4 refs/27 insns) outranks the gcse table pseudo in old_agbcc.",
+  "by": "manual-c1017faa41dd474e",
+  "created_at": 1798077776.807089,
+  "score_before": 2320,
+  "score_after": 2320
+ },
+ {
+  "function": "sub_08003998",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted beyond reading; saved 2320 is unfaithful (returns D_03003E60, target returns 0), see jc-gt/jc-hk notes.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798082083.629947,
+  "score_before": 2320,
+  "score_after": 2320
+ },
+ {
+  "function": "sub_08003998",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ke: no gain. Faithful source with 'return 0' scores 2620; prove_chain return_zero_to_zero_local gives 2320. Staged/dead-bit16 resolve forms in moveCursor stop the two arm tails cross-jumping (8000+); n type combinations 3200-5400; fence_solver 2605. Wanted by target: n in ip, D_03004B70 in r5, &gRelocBase in r4, &D_03000B38 in r6.",
+  "by": "manual-b0ac2115b0cb41d0",
+  "created_at": 1798102980.537113,
+  "score_before": 2320,
+  "score_after": 2320
+ },
+ {
+  "function": "sub_08003998",
+  "text": "jc-kl: saved best (2320) is NOT faithful (returns D_03003E60; target returns 0). Faithful = same C with return 0, 2620, revision e29c1828698c1fa68d92. No gain from: table/cursor pointer locals in moveCursor, s32 param, n as one u8 local, goto-shared moveCursor; fence_solver best 2605 (fences only).",
+  "by": "manual-33ac3cb841dc467e",
+  "created_at": 1798104741.776639,
+  "score_before": 2320,
+  "score_after": 2320,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
+ },
+ {
+  "function": "sub_08003998",
+  "text": "jc-kl: saved best is now 2175 and FAITHFUL (returns 0; the old 2320 returned D_03003E60 and was wrong). Shape ported from twin sub_08003ADC: volatile u8 D_03000B38[] + per-arm u8 cur + plain resolve(e->m8). Left: registers only (target next=ip, table=r5). prove_chain's return_zero_to_zero_local child is unfaithful here (request 1798105452-1608).",
+  "by": "manual-33ac3cb841dc467e",
+  "created_at": 1798105461.328585,
+  "score_before": 2320,
+  "score_after": 2175,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
+ },
+ {
+  "function": "sub_08003998",
+  "text": "jc-lf: 2175 -> 1465 submitted (faithful). Ported the twin sub_08003BC4 moveCursor/select helper (u32 o/b resolve through bp pointer, D_03000B38 as plain u8, not volatile array), third arm written inline the same way. Left is the same register gap as sub_08003BC4/3ADC (710 each) plus the third arm's adds r0,r7,#0.",
+  "by": "manual-3f052a818c33438a",
+  "created_at": 1798111555.247884,
+  "score_before": 2175,
+  "score_after": 1465,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
+ },
+ {
+  "function": "sub_08003998",
+  "text": "Joint per-site handle-resolve spelling search (3 sites, 14 spellings, 1334 children): no gain over 1465; cannot get closer by resolve spelling.",
+  "by": "manual-0863b178c707446f",
+  "created_at": 1798112533.985441,
+  "score_before": 1465,
+  "score_after": 1465,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f533fc1be6153d46123bd993a08e6fe6390a7573f157c0a197c1a4948036762"
  }
 ]
