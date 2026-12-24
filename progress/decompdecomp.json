@@ -1678,6 +1678,16 @@
     "-mthumb-interwork",
     "-O2"
    ]
+  },
+  "93752:134311480": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "sub_08016E38",
+   "vram": 134311480
   }
  },
  "instructions": "",
@@ -1840,7 +1850,8 @@
   "local_source_17179870305": "common_local_source_17179870305.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h"
+  "local_source_17179870341": "common_local_source_17179870341.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_08000258": {

@@ -2845,15 +2845,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:51d58462e21b1d5eabe0e649994e916eb5332673dd6e59d7263596ed884bc6ec"
  },
  {
-  "function": "sub_08016E38",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363663.2261271,
-  "score_before": 1430,
-  "score_after": 700,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:25772cb283eab9485386d5321db951d5a566937f5f1596a5a2168c571ab5b28d"
- },
- {
   "function": "sub_08014354",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -8235,14 +8226,6 @@
   "score_after": 940
  },
  {
-  "function": "sub_08016E38",
-  "text": "Boundary problem, not a C problem: the saved best (700) already matches the function itself; the only rows left are a second function glued into this extent at 0x08016EC0..0x08016ECF (if (p->0x48) p->0x48--; referenced as 0x08016EC1 from 0x08016E34 and 0x08016F18). The app has no ARM boundary repair (split_end refuses non-MIPS), so this needs an extent adapter for GBA.",
-  "by": "manual-20cfe58a0d9e4d94",
-  "created_at": 1798012823.836455,
-  "score_before": 700,
-  "score_after": 700
- },
- {
   "function": "isRelocObjFlag10Clear",
   "text": "jc-bp: with `struct Spr{u8 pad[0xC]; u8 lo:4; u8 b4:1; u8 hi:3;}` and `return !o->m18->b4;` everything matches except the `adds r0, r1, #0` copy after the resolve (705 vs saved 415). No C form of the resolve kept that copy (helpers, unions, dead inits, register vars are refused: the judge rejects any asm). Same shape of problem as sub_08003074 (arg kept in r0): a single-block resolve would give both, C branches don't.",
   "by": "manual-521756637b2b437f",
@@ -8265,14 +8248,6 @@
   "created_at": 1798012959.962848,
   "score_before": 940,
   "score_after": 940
- },
- {
-  "function": "sub_08016E38",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem: the saved best already matches the function; the only missing rows are a second function inside the extent at 0x08016EC0..0x08016ECF. ARM has no boundary repair (split_end is MIPS only). Needs a GBA extent adapter.",
-  "by": "manual-20cfe58a0d9e4d94",
-  "created_at": 1798013588.784036,
-  "score_before": 700,
-  "score_after": 700
  },
  {
   "function": "sub_0800C524",
@@ -11512,5 +11487,30 @@
   "created_at": 1798091872.08061,
   "score_before": 230,
   "score_after": 230
+ },
+ {
+  "function": "sub_08016E38",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363663.2261271,
+  "score_before": 1430,
+  "score_after": 700,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:25772cb283eab9485386d5321db951d5a566937f5f1596a5a2168c571ab5b28d"
+ },
+ {
+  "function": "sub_08016E38",
+  "text": "Boundary problem, not a C problem: the saved best (700) already matches the function itself; the only rows left are a second function glued into this extent at 0x08016EC0..0x08016ECF (if (p->0x48) p->0x48--; referenced as 0x08016EC1 from 0x08016E34 and 0x08016F18). The app has no ARM boundary repair (split_end refuses non-MIPS), so this needs an extent adapter for GBA.",
+  "by": "manual-20cfe58a0d9e4d94",
+  "created_at": 1798012823.836455,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "sub_08016E38",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem: the saved best already matches the function; the only missing rows are a second function inside the extent at 0x08016EC0..0x08016ECF. ARM has no boundary repair (split_end is MIPS only). Needs a GBA extent adapter.",
+  "by": "manual-20cfe58a0d9e4d94",
+  "created_at": 1798013588.784036,
+  "score_before": 700,
+  "score_after": 700
  }
 ]
