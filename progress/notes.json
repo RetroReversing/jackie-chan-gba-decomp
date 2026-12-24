@@ -8579,24 +8579,6 @@
   "score_after": 205
  },
  {
-  "function": "sub_08003E1C",
-  "text": "jc-go: typed C now 2015-2540 (from 5515): Entry[3] at 0x03004B70 size 20, resolve+setAnim inlines, _call_via_r1 is e->fn(e), do-loop calls D_03004B70[sel].fn(&D_03004B70[sel]). Rest is register allocation (target saves r10 unused; zero reg r4 vs r3).",
-  "by": "manual-b1d49623b01f42b4",
-  "created_at": 1798070594.101028,
-  "score_before": 3380,
-  "score_after": 2540,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c3ffe2e1633b1cea16a328b3bf3d6c5d95ab24e57712ac26ed99d50ad1dd6c4"
- },
- {
-  "function": "sub_08003E1C",
-  "text": "register allocation only left",
-  "by": "manual-b1d49623b01f42b4",
-  "created_at": 1798070594.484882,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c3ffe2e1633b1cea16a328b3bf3d6c5d95ab24e57712ac26ed99d50ad1dd6c4"
- },
- {
   "function": "loadSequenceStage",
   "text": "Saved 690 (172/172 insns): typed rewrite, only register allocation differs. Target: r4 obj, r5 &D_03003E14, r6 score, r7 &D_03004AE0, r8 &D_03003E80; ours r5 obj, r7 &score, r8 score, r6 screen, r4 &stage. Use extern symbols (not literal casts) so |= 0xFFFF keeps orrs; an inline spawn helper taking score, u8 pos = 0x1F, do{}while(0) around sub_0800E25C. prove_chain families all: nothing.",
   "by": "manual-bc1095cd268c4784",
@@ -8683,15 +8665,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:b1dbe84dedeeb6ab09f436601c958b44c6dfd396f717102a2e5c2c6807828e3b"
  },
  {
-  "function": "sub_08003E1C",
-  "text": "jc-ha: 2540->190, only register rows left. Keys: resolve() inline with u32 *bp=&gRelocBase; u32 o=h; u32 base=*bp; u8 anim param in setAnim; chain h = e->handle = spriteCreateAt(); do{o=resolve(h);}while(0) in loop; separate vars first/o/o_b1; drop entries local. 190 invariant to decl order (100 perms) and inline spellings.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798072995.776407,
-  "score_before": 2540,
-  "score_after": 190,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c3ffe2e1633b1cea16a328b3bf3d6c5d95ab24e57712ac26ed99d50ad1dd6c4"
- },
- {
   "function": "sub_08004B2C",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; excluded shape (handle null-tested again after deref).",
   "by": "manual-9906984121f24d07",
@@ -8734,14 +8707,6 @@
   "score_before": 690,
   "score_after": 470,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ddeafc4ea89a7b8618301fd499997291065bbfadc4cdebdd3f506806c909beec"
- },
- {
-  "function": "sub_08003E1C",
-  "text": "jc-gt: saved best 190 is register-only. prove_chain all (929 children) from it finds nothing. Tried ~70 variants of the resolve/setAnim helpers, dead bit16 test per call site (worse), the debug flags: none below 190.",
-  "by": "manual-30838bdac0ab4c8c",
-  "created_at": 1798075689.415819,
-  "score_before": 190,
-  "score_after": 190
  },
  {
   "function": "sub_0800C820",
@@ -8836,14 +8801,6 @@
   "score_after": 470
  },
  {
-  "function": "sub_08003E1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-gt: register-only stall at 190; see add_note.",
-  "by": "manual-30838bdac0ab4c8c",
-  "created_at": 1798077144.621895,
-  "score_before": 190,
-  "score_after": 190
- },
- {
   "function": "loadSequenceStage",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-gt: stall at 470; see add_note.",
   "by": "manual-30838bdac0ab4c8c",
@@ -8867,14 +8824,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ffd7c80562b58d5673f10d158f3d8d65717ecea15e5f49b81f89f26be2b8f8cd"
- },
- {
-  "function": "sub_08003E1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: ran prove_chain all (1007 children) from the 190 best, nothing below; no new variants.",
-  "by": "manual-c1017faa41dd474e",
-  "created_at": 1798077776.502396,
-  "score_before": 190,
-  "score_after": 190
  },
  {
   "function": "sub_08004D28",
@@ -9472,14 +9421,6 @@
   "score_after": 140
  },
  {
-  "function": "sub_08003E1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 190",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798085570.781479,
-  "score_before": 190,
-  "score_after": 190
- },
- {
   "function": "sub_08003524",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 200",
   "by": "manual-2536097668d74ba7",
@@ -9788,14 +9729,6 @@
   "created_at": 1798087844.145032,
   "score_before": 450,
   "score_after": 450
- },
- {
-  "function": "sub_08003E1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ik: literals in locals (incl. zero/mask inside setAnim) plus never-true u16 tests at ~20 positions, 2000+ variants: nothing below 190.",
-  "by": "manual-710a01285ec34990",
-  "created_at": 1798087880.908831,
-  "score_before": 190,
-  "score_after": 190
  },
  {
   "function": "loadSequenceStage",
@@ -13116,5 +13049,114 @@
   "score_before": 345,
   "score_after": 315,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "jc-go: typed C now 2015-2540 (from 5515): Entry[3] at 0x03004B70 size 20, resolve+setAnim inlines, _call_via_r1 is e->fn(e), do-loop calls D_03004B70[sel].fn(&D_03004B70[sel]). Rest is register allocation (target saves r10 unused; zero reg r4 vs r3).",
+  "by": "manual-b1d49623b01f42b4",
+  "created_at": 1798070594.101028,
+  "score_before": 3380,
+  "score_after": 2540,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c3ffe2e1633b1cea16a328b3bf3d6c5d95ab24e57712ac26ed99d50ad1dd6c4"
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "register allocation only left",
+  "by": "manual-b1d49623b01f42b4",
+  "created_at": 1798070594.484882,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c3ffe2e1633b1cea16a328b3bf3d6c5d95ab24e57712ac26ed99d50ad1dd6c4"
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "jc-ha: 2540->190, only register rows left. Keys: resolve() inline with u32 *bp=&gRelocBase; u32 o=h; u32 base=*bp; u8 anim param in setAnim; chain h = e->handle = spriteCreateAt(); do{o=resolve(h);}while(0) in loop; separate vars first/o/o_b1; drop entries local. 190 invariant to decl order (100 perms) and inline spellings.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798072995.776407,
+  "score_before": 2540,
+  "score_after": 190,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c3ffe2e1633b1cea16a328b3bf3d6c5d95ab24e57712ac26ed99d50ad1dd6c4"
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "jc-gt: saved best 190 is register-only. prove_chain all (929 children) from it finds nothing. Tried ~70 variants of the resolve/setAnim helpers, dead bit16 test per call site (worse), the debug flags: none below 190.",
+  "by": "manual-30838bdac0ab4c8c",
+  "created_at": 1798075689.415819,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-gt: register-only stall at 190; see add_note.",
+  "by": "manual-30838bdac0ab4c8c",
+  "created_at": 1798077144.621895,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: ran prove_chain all (1007 children) from the 190 best, nothing below; no new variants.",
+  "by": "manual-c1017faa41dd474e",
+  "created_at": 1798077776.502396,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 190",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798085570.781479,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ik: literals in locals (incl. zero/mask inside setAnim) plus never-true u16 tests at ~20 positions, 2000+ variants: nothing below 190.",
+  "by": "manual-710a01285ec34990",
+  "created_at": 1798087880.908831,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "jc-jh 190->165: never-true if ((u16)(u32)o & 0x10000) o++; after the create loop (faithful). Left: register rows; target reload regs look like r2/r3 only (ours also spills r4). prove_chain all: none of 1010. Cloned resolve per site variants: no gain.",
+  "by": "manual-de528e7272bd417e",
+  "created_at": 1798095675.781555,
+  "score_before": 190,
+  "score_after": 165,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c3ffe2e1633b1cea16a328b3bf3d6c5d95ab24e57712ac26ed99d50ad1dd6c4"
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kd: handle-load spellings, volatile base/handle, zero-seeded results and 2572 fence variants: nothing under 165.",
+  "by": "manual-543da66591884933",
+  "created_at": 1798104566.4111,
+  "score_before": 165,
+  "score_after": 165
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kf: 165, 33 register rows; 3016 random fences no gain",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798104805.823918,
+  "score_before": 165,
+  "score_after": 165
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 165: register rows only. Resolve-helper spellings, declaration orders (all), fence_solver, prove_chain 400 children and new rules to 2026-12-24 11:00 did not move it.",
+  "by": "manual-55fc35d3abb84458",
+  "created_at": 1798110555.580421,
+  "score_before": 165,
+  "score_after": 165
+ },
+ {
+  "function": "sub_08003E1C",
+  "text": "Joint per-site handle-resolve spelling search (3 resolve sites, 14 spellings, 1105 children): no gain over 165.",
+  "by": "manual-0863b178c707446f",
+  "created_at": 1798112278.544793,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c3ffe2e1633b1cea16a328b3bf3d6c5d95ab24e57712ac26ed99d50ad1dd6c4"
  }
 ]
