@@ -4354,15 +4354,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5702c167131836f069e593fc7b27340b5851c6d40d8949495e8d8cbf207c8e8e"
  },
  {
-  "function": "sub_08011268",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2880 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383640.3081942,
-  "score_before": 4315,
-  "score_after": 2880,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
- },
- {
   "function": "sub_0800C390",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2925 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -10817,15 +10808,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
  },
  {
-  "function": "sub_08011268",
-  "text": "jc-ib: 2230 -> 450 (saved best, old_agbcc -O2 project flags; no flag or agbcc helps). Typed rewrite: static inline setAnim(anim,id), resolve(h,base) returning base+*h, u8 f3:1 bitfield for flags28 bit 3, ((Actor*)h) for the first partner access. do{}while(0) wrappers placed by a hill climb did most of the drop (scaffolding). Only register allocation left: target keeps &self->other in ip, the partner copy in sb, p in sl, zeros r7/r6, 8 in r8, and ldrh r3,[r3] in place; 576 order/wrapper grid + ~4000 hill-climb variants did not move those.",
-  "by": "manual-567743657de0462f",
-  "created_at": 1798086258.56214,
-  "score_before": 1850,
-  "score_after": 450,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
- },
- {
   "function": "sub_0800B9D0",
   "text": "Best 75 saved (459/459 insns). Only the 5 null-handle beq targets and the sprite|=0x10 register swap remain; see the earlier note.",
   "by": "manual-7aefa6c0b245483f",
@@ -10873,15 +10855,6 @@
   "created_at": 1798086493.552644,
   "score_before": 1375,
   "score_after": 1375
- },
- {
-  "function": "sub_08011268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ib final: saved best 450, register allocation only. prove_chain on that best: no child of 168 improves. From a clean typed seed (resolve(self->other, gRelocBase), inline setAnim, f3 bitfield, 2700) prove_chain --families all --max-judged 0 reaches 565 within 3 min; the do-while(0) depth search (repair queue 1798012569-3abf) is the same gap.",
-  "by": "manual-567743657de0462f",
-  "created_at": 1798086545.18728,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
  },
  {
   "function": "sub_0801C36A",
@@ -11134,14 +11107,6 @@
   "created_at": 1798087799.012599,
   "score_before": 435,
   "score_after": 435
- },
- {
-  "function": "sub_08011268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 450",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798087844.145032,
-  "score_before": 450,
-  "score_after": 450
  },
  {
   "function": "sub_08003E1C",
@@ -14231,15 +14196,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
  },
  {
-  "function": "sub_08011268",
-  "text": "jc-ku: random fence search did not reach a match from the saved best.",
-  "by": "manual-5fda1dcea4104d3a",
-  "created_at": 1798109484.717607,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
- },
- {
   "function": "sub_08015540",
   "text": "jc-ku: random fence search did not reach a match from the saved best.",
   "by": "manual-5fda1dcea4104d3a",
@@ -14378,14 +14334,6 @@
   "created_at": 1798110337.206183,
   "score_before": 550,
   "score_after": 550
- },
- {
-  "function": "sub_08011268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lf: saved 450 unchanged. Swapping which of h/o the two partner accesses use scores 3075; typed resolve-inline forms without the hill-climbed fences 2955-4145; setAnim(o->anim,3) 490, p resolved before o=h 645.",
-  "by": "manual-3f052a818c33438a",
-  "created_at": 1798110337.38003,
-  "score_before": 450,
-  "score_after": 450
  },
  {
   "function": "sub_0800F2B0",
@@ -15378,15 +15326,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
  },
  {
-  "function": "sub_08011268",
-  "text": "Joint per-site handle-resolve spelling search: see attempt; no other lever tried.",
-  "by": "manual-0863b178c707446f",
-  "created_at": 1798112681.912711,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
- },
- {
   "function": "sub_0800AB5C",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-la: looked only, not worked. Saved 10 still has the one threaded-branch row (no register rows), already tried widely by jc-io/jc-ja/jc-lc.",
   "by": "manual-77067092551b4ada",
@@ -15585,14 +15524,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ac5ad5de1f6ea67341e87fcb0c853f013bd536beb5097331e6fbde1b1b7880ef"
- },
- {
-  "function": "sub_08011268",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mc: ported objStartPursuit SetBits/SetAnim onto saved 450; only register rows remain; no gain.",
-  "by": "manual-1162b62b309242eb",
-  "created_at": 1798113988.998909,
-  "score_before": 450,
-  "score_after": 450
  },
  {
   "function": "actorUpdateWalk",
@@ -16441,15 +16372,6 @@
   "score_after": 60
  },
  {
-  "function": "sub_08011268",
-  "text": "op-9: 450 -> 205 (saved), every row left is a register. Structure solved: (1) raw = *slot; h = raw; and a never-true if ((u16)(u32)h & 0x10000) h = 0; right after o = (Actor *)h stops copy propagation, so the first partner access uses h (r3) and the second o (sb); (2) the second setAnim written open with its own Anim *a and a literal 3 (loads the 3 after the compare). Then do-while(0) depths by random search. Two register sets were reached separately: h r3/self r4/me r5/slot ip/o sb/anim r0/orr r1 right with p in r6 (510: only p r6 -> sl, the dead zero sl -> r7, the mB/m9 zero r2 -> r6, second a r1 -> r2 left), and the 205. Plan not reached: the dead QI zero must outrank the m9/mB zero and take r2 first (reload evicts it to r7), the m9/mB zero r6, and p last so it lands in sl; fences on m9/mB raise only the second, self->anim->m10 |= 8 only the first (and the 8), slot = / raw = the slot, self->x tests p and me.",
-  "by": "manual-98a6902f0a8d42c9",
-  "created_at": 1798128339.912093,
-  "score_before": 450,
-  "score_after": 205,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
- },
- {
   "function": "sub_0800C820",
   "text": "[Released without compiling it once; notes not checked by a compile.] op-10: still 60, no new C judged. Read thumb.md for a pattern that counts 2 bytes more than it writes: only a DImode load (6 for 4), adddi3/subdi3 (8 for 4), extendhisi2/extendqisi2 and an empty asm do; the target's span has none of the instructions they write. Redundant compares are not dropped in final either (cc_status is never set). So bne;b fits an asm resolve only. Do not retry with C spellings.",
   "by": "manual-5b46157021484556",
@@ -16626,5 +16548,83 @@
   "created_at": 1798128763.461017,
   "score_before": 60,
   "score_after": 60
+ },
+ {
+  "function": "sub_08011268",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2880 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383640.3081942,
+  "score_before": 4315,
+  "score_after": 2880,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
+ },
+ {
+  "function": "sub_08011268",
+  "text": "jc-ib: 2230 -> 450 (saved best, old_agbcc -O2 project flags; no flag or agbcc helps). Typed rewrite: static inline setAnim(anim,id), resolve(h,base) returning base+*h, u8 f3:1 bitfield for flags28 bit 3, ((Actor*)h) for the first partner access. do{}while(0) wrappers placed by a hill climb did most of the drop (scaffolding). Only register allocation left: target keeps &self->other in ip, the partner copy in sb, p in sl, zeros r7/r6, 8 in r8, and ldrh r3,[r3] in place; 576 order/wrapper grid + ~4000 hill-climb variants did not move those.",
+  "by": "manual-567743657de0462f",
+  "created_at": 1798086258.56214,
+  "score_before": 1850,
+  "score_after": 450,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
+ },
+ {
+  "function": "sub_08011268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ib final: saved best 450, register allocation only. prove_chain on that best: no child of 168 improves. From a clean typed seed (resolve(self->other, gRelocBase), inline setAnim, f3 bitfield, 2700) prove_chain --families all --max-judged 0 reaches 565 within 3 min; the do-while(0) depth search (repair queue 1798012569-3abf) is the same gap.",
+  "by": "manual-567743657de0462f",
+  "created_at": 1798086545.18728,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
+ },
+ {
+  "function": "sub_08011268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 450",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798087844.145032,
+  "score_before": 450,
+  "score_after": 450
+ },
+ {
+  "function": "sub_08011268",
+  "text": "jc-ku: random fence search did not reach a match from the saved best.",
+  "by": "manual-5fda1dcea4104d3a",
+  "created_at": 1798109484.717607,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
+ },
+ {
+  "function": "sub_08011268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lf: saved 450 unchanged. Swapping which of h/o the two partner accesses use scores 3075; typed resolve-inline forms without the hill-climbed fences 2955-4145; setAnim(o->anim,3) 490, p resolved before o=h 645.",
+  "by": "manual-3f052a818c33438a",
+  "created_at": 1798110337.38003,
+  "score_before": 450,
+  "score_after": 450
+ },
+ {
+  "function": "sub_08011268",
+  "text": "Joint per-site handle-resolve spelling search: see attempt; no other lever tried.",
+  "by": "manual-0863b178c707446f",
+  "created_at": 1798112681.912711,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
+ },
+ {
+  "function": "sub_08011268",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mc: ported objStartPursuit SetBits/SetAnim onto saved 450; only register rows remain; no gain.",
+  "by": "manual-1162b62b309242eb",
+  "created_at": 1798113988.998909,
+  "score_before": 450,
+  "score_after": 450
+ },
+ {
+  "function": "sub_08011268",
+  "text": "op-9: 450 -> 205 (saved), every row left is a register. Structure solved: (1) raw = *slot; h = raw; and a never-true if ((u16)(u32)h & 0x10000) h = 0; right after o = (Actor *)h stops copy propagation, so the first partner access uses h (r3) and the second o (sb); (2) the second setAnim written open with its own Anim *a and a literal 3 (loads the 3 after the compare). Then do-while(0) depths by random search. Two register sets were reached separately: h r3/self r4/me r5/slot ip/o sb/anim r0/orr r1 right with p in r6 (510: only p r6 -> sl, the dead zero sl -> r7, the mB/m9 zero r2 -> r6, second a r1 -> r2 left), and the 205. Plan not reached: the dead QI zero must outrank the m9/mB zero and take r2 first (reload evicts it to r7), the m9/mB zero r6, and p last so it lands in sl; fences on m9/mB raise only the second, self->anim->m10 |= 8 only the first (and the 8), slot = / raw = the slot, self->x tests p and me.",
+  "by": "manual-98a6902f0a8d42c9",
+  "created_at": 1798128339.912093,
+  "score_before": 450,
+  "score_after": 205,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
  }
 ]
