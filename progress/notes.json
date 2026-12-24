@@ -3475,15 +3475,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a0253bc24bebaf44341469f12de0ea4fd45ee820dc5a6c226ff5ceb2b68f2f64"
  },
  {
-  "function": "sub_08014298",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1060 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383609.259179,
-  "score_before": 2000,
-  "score_after": 1060,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ee8a856d00f305d936276cfb70036a251714a32fbda9009bfd6d2515a3595ba"
- },
- {
   "function": "markRelocatedEntryFlags",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1070 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5069,15 +5060,6 @@
   "score_before": 8965,
   "score_after": 5095,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2f1d638c13c09e8a7a19c9c9da3a28e52b9c16cc91b22b1009fc79b48fa86632"
- },
- {
-  "function": "sub_08014298",
-  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
-  "by": "manual-9e7e8e3f96214ace",
-  "created_at": 1796501931.5183601,
-  "score_before": 1060,
-  "score_after": 975,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ee8a856d00f305d936276cfb70036a251714a32fbda9009bfd6d2515a3595ba"
  },
  {
   "function": "objEnterLinkedState",
@@ -9067,5 +9049,65 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59e4d240961404cbc864f8e0e6ad40ebeb2ff287c805c682cd3ffa6b9dc48edc"
+ },
+ {
+  "function": "sub_08014298",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1060 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383609.259179,
+  "score_before": 2000,
+  "score_after": 1060,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ee8a856d00f305d936276cfb70036a251714a32fbda9009bfd6d2515a3595ba"
+ },
+ {
+  "function": "sub_08014298",
+  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
+  "by": "manual-9e7e8e3f96214ace",
+  "created_at": 1796501931.5183601,
+  "score_before": 1060,
+  "score_after": 975,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ee8a856d00f305d936276cfb70036a251714a32fbda9009bfd6d2515a3595ba"
+ },
+ {
+  "function": "sub_08014298",
+  "text": "jc-ei: 975->75, only register rows (saved best). Shape: inline setAnim(sprite,anim){anim; frame=0; timer=0; flags&=0xF7}; obj+0x28 bit3 as 1-bit bitfield (union, then pad to link at 0x84); inline resolve(&obj->link,&gRelocBase). Stuck: target keeps &obj->link in r4 and other in r7, ours r7/r4; other outranks the slot pseudo in global alloc (6 refs vs 3); do-while weighting did not reproduce it.",
+  "by": "manual-a62c6faf539e41b3",
+  "created_at": 1798045164.891169,
+  "score_before": 1240,
+  "score_after": 75,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6ee8a856d00f305d936276cfb70036a251714a32fbda9009bfd6d2515a3595ba"
+ },
+ {
+  "function": "sub_08014298",
+  "text": "jc-ei: 75, register-only; see note",
+  "by": "manual-a62c6faf539e41b3",
+  "created_at": 1798045170.366803,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6ee8a856d00f305d936276cfb70036a251714a32fbda9009bfd6d2515a3595ba"
+ },
+ {
+  "function": "sub_08014298",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 75 is pure rotation: target &obj->link in r4 and resolved other in r7; ours swapped. do-while weighting link def/load/check moves link to r4 but other to r5 (110). Dead bit16 test, resolve return shapes and prove_chain add nothing.",
+  "by": "manual-9255edb3b03f484b",
+  "created_at": 1798045643.172814,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "sub_08014298",
+  "text": "jc-el (greg dumps, old_agbcc -dg): stays 75. do-while(0)x3 on a `lk = obj->link` read before the if gets slot into r4 (110); then other is r5 and reload takes r6/r7 instead of r5. do-while around one setAnim &=0xF7 also gets slot r4, 0xF7 r6 (805 only from size drift). Target needs other in r7 at global time (lowest priority, ~3 refs); resolve() spellings, dead reads and statement wraps do not get there. Target also has ldrh r7,[r7] (same pseudo), ours ldrh r1.",
+  "by": "manual-a2e4b7e35a424fea",
+  "created_at": 1798046286.488589,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "sub_08014298",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 75",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798085113.045065,
+  "score_before": 75,
+  "score_after": 75
  }
 ]
