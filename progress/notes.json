@@ -3969,15 +3969,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1a9136222af4b0ea3c16f1a13a1b6e49b5ddc4b14022f1a8fd68909d1f481271"
  },
  {
-  "function": "sub_0800FDFC",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 16695 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383658.465663,
-  "score_before": 18060,
-  "score_after": 16695,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
- },
- {
   "function": "sub_08002D34",
   "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, constant_store_local), score 18220 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -9022,5 +9013,23 @@
   "created_at": 1798079218.034548,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "sub_0800FDFC",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 16695 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383658.465663,
+  "score_before": 18060,
+  "score_after": 16695,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
+ },
+ {
+  "function": "sub_0800FDFC",
+  "text": "jc-ha: 17720->20 (typed C saved). Only ldrh r1/r2 for target's ldrh r6/r5 in the two handle resolves. Keys: D_03005370 as 12-byte records v[DC88] at +7; player via slot local (u16**s=&D_03003E1C; base; o=*s); r=0 zero reused for sub_080098B0 result, a->dz=a->dy=a->dx=r=0; separate x2,y2 in last block; do{} around first setAnim. Tried ~80 resolve spellings, volatile, bit16 guard, out-param helpers (repair requests 1798077759-5a2b, 1798079462-18cc).",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798081301.196996,
+  "score_before": 2205,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
  }
 ]
