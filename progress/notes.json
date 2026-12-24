@@ -10808,15 +10808,6 @@
   "score_after": 225
  },
  {
-  "function": "sub_0800B9D0",
-  "text": "Best 75 (459/459 insns; was 14380 m2c draft). Typed rewrite + resolve-handle macro (always-false (u16)p & 0x10000 and >>16 masks around the deref keep the copy), inline key/condition helpers, or_arm_split on the last two key tests. Left: (1) 5 `beq` rows: each inner null-handle test should jump to the `b` after the deref (the null path likely ends in a register copy deleted late, i.e. an inline whose entry pseudo gets the result register); every inline-return form tried gave the entry r1 plus an extra copy, every macro form threads past. (2) other->sprite->flags |= 0x10 uses r1 for the sprite and r0 for 0x10 (target swaps them). Tried: many resolve/inline/ternary/goto/loop/else forms, -fno-thread-jumps (same 75), agbcc (worse).",
-  "by": "manual-7aefa6c0b245483f",
-  "created_at": 1798086246.17892,
-  "score_before": 7070,
-  "score_after": 75,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
- },
- {
   "function": "sub_08011268",
   "text": "jc-ib: 2230 -> 450 (saved best, old_agbcc -O2 project flags; no flag or agbcc helps). Typed rewrite: static inline setAnim(anim,id), resolve(h,base) returning base+*h, u8 f3:1 bitfield for flags28 bit 3, ((Actor*)h) for the first partner access. do{}while(0) wrappers placed by a hill climb did most of the drop (scaffolding). Only register allocation left: target keeps &self->other in ip, the partner copy in sb, p in sl, zeros r7/r6, 8 in r8, and ldrh r3,[r3] in place; 576 order/wrapper grid + ~4000 hill-climb variants did not move those.",
   "by": "manual-567743657de0462f",
@@ -10824,15 +10815,6 @@
   "score_before": 1850,
   "score_after": 450,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
- },
- {
-  "function": "sub_0800B9D0",
-  "text": "Best 75 saved (459/459 insns). Only the 5 null-handle beq targets and the sprite|=0x10 register swap remain; see the earlier note.",
-  "by": "manual-7aefa6c0b245483f",
-  "created_at": 1798086258.743628,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
  },
  {
   "function": "sub_0801D08E",
@@ -11183,14 +11165,6 @@
   "created_at": 1798088112.661192,
   "score_before": 45,
   "score_after": 45
- },
- {
-  "function": "sub_0800B9D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 75",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798088172.636662,
-  "score_before": 75,
-  "score_after": 75
  },
  {
   "function": "resolveHitEffect",
@@ -13543,14 +13517,6 @@
   "score_after": 710
  },
  {
-  "function": "sub_0800B9D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jv: lone-b shape at the handle tests, not worked.",
-  "by": "manual-95c26203769a47f1",
-  "created_at": 1798103006.202124,
-  "score_before": 75,
-  "score_after": 75
- },
- {
   "function": "func_08016A70",
   "text": "Boundary problem: recorded extent is 4 bytes (2 insns) but the code runs 12 bytes (adds r0,#0x28; movs r1,#4; ldrb r2,[r0]; orrs r1,r2; strb r1,[r0]; bx lr), so no C can match. Needs a user boundary review; not changed.",
   "by": "manual-0d8590b8bc2f42bc",
@@ -13662,14 +13628,6 @@
   "score_after": 110
  },
  {
-  "function": "sub_0800B9D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kd: the 5 rows are the lone beq-onto-b shape (coordinator: that family needs an asm resolve). Zero-seeded static inline u32 resolve in place of the macros scores 6655-14000.",
-  "by": "manual-543da66591884933",
-  "created_at": 1798104273.906669,
-  "score_before": 75,
-  "score_after": 75
- },
- {
   "function": "sub_0801D346",
   "text": "prove_chain sweep: thumb_guard_condition_fences 3570 -> 3555; nothing further with all families.",
   "by": "manual-91c1dcad189941fb",
@@ -13721,14 +13679,6 @@
   "score_before": 1990,
   "score_after": 1990,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6a69fc73c9a5b560dd96c8a73d3d112d03205551c57fb7fc849217fecdf47dd8"
- },
- {
-  "function": "sub_0800B9D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kj: tried dead bit16/hi16 tests at end of the first resolve arm, after it and after the if/else (75 unchanged or 8000+). jump2 follows beq->b unless an insn survives there; no source form found.",
-  "by": "manual-4c9fe474e76845f2",
-  "created_at": 1798104555.799185,
-  "score_before": 75,
-  "score_after": 75
  },
  {
   "function": "sub_08003E1C",
@@ -14211,15 +14161,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7084c0fef3fd8067b96c9bc854d2cee1b4e14d42c54f7c07f42ec317b44b7a8d"
- },
- {
-  "function": "sub_0800B9D0",
-  "text": "jc-ku: random fence search did not reach a match from the saved best.",
-  "by": "manual-5fda1dcea4104d3a",
-  "created_at": 1798109484.103431,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
  },
  {
   "function": "sub_080106C4",
@@ -15611,15 +15552,6 @@
   "score_after": 40
  },
  {
-  "function": "sub_0800B9D0",
-  "text": "jc-mk: 75 -> 50 (saved). The sprite |= 0x10 register swap is fixed by writing through a struct member in a static inline: ((struct { u8 pad[0xC]; u8 mC; } *)e->sprite)->mC |= 0x10 (byte casts and the bitfield all stayed at 75). Only the 5 inner guard beqs remain: each lands on the join b (a few bytes away, not the long-branch form). See docs/learnings/finding/gba-handle-resolve-beq-to-b-is-inline-asm.md. agbcc -O2 is far worse (15475).",
-  "by": "manual-3597a1d62c924c05",
-  "created_at": 1798114181.021491,
-  "score_before": 75,
-  "score_after": 50,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
- },
- {
   "function": "sub_0800D9E8",
   "text": "jc-mi: saved 1645 source reads var_r6 uninitialised (unfaithful). Faithful typed rewrite = 3035 (revision dc45383fb3aa0a756671: Actor step@0x20 flags@0x58 f68 f70 f7C partner@0x84; b = a copy; subClamp(u32,u16) inline; resolve inline). Only remaining big gap is the known guarded handle re-test (docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md).",
   "by": "manual-0e173d798e5e4b1b",
@@ -16618,5 +16550,73 @@
   "score_before": 8940,
   "score_after": 12006,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bca18b8cfbfd1917a1bd1ef2cda9913b484cc6a3af0e1b7cc8e514ebffbf7d3e"
+ },
+ {
+  "function": "sub_0800B9D0",
+  "text": "Best 75 (459/459 insns; was 14380 m2c draft). Typed rewrite + resolve-handle macro (always-false (u16)p & 0x10000 and >>16 masks around the deref keep the copy), inline key/condition helpers, or_arm_split on the last two key tests. Left: (1) 5 `beq` rows: each inner null-handle test should jump to the `b` after the deref (the null path likely ends in a register copy deleted late, i.e. an inline whose entry pseudo gets the result register); every inline-return form tried gave the entry r1 plus an extra copy, every macro form threads past. (2) other->sprite->flags |= 0x10 uses r1 for the sprite and r0 for 0x10 (target swaps them). Tried: many resolve/inline/ternary/goto/loop/else forms, -fno-thread-jumps (same 75), agbcc (worse).",
+  "by": "manual-7aefa6c0b245483f",
+  "created_at": 1798086246.17892,
+  "score_before": 7070,
+  "score_after": 75,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
+ },
+ {
+  "function": "sub_0800B9D0",
+  "text": "Best 75 saved (459/459 insns). Only the 5 null-handle beq targets and the sprite|=0x10 register swap remain; see the earlier note.",
+  "by": "manual-7aefa6c0b245483f",
+  "created_at": 1798086258.743628,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
+ },
+ {
+  "function": "sub_0800B9D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 75",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798088172.636662,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "sub_0800B9D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jv: lone-b shape at the handle tests, not worked.",
+  "by": "manual-95c26203769a47f1",
+  "created_at": 1798103006.202124,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "sub_0800B9D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kd: the 5 rows are the lone beq-onto-b shape (coordinator: that family needs an asm resolve). Zero-seeded static inline u32 resolve in place of the macros scores 6655-14000.",
+  "by": "manual-543da66591884933",
+  "created_at": 1798104273.906669,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "sub_0800B9D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kj: tried dead bit16/hi16 tests at end of the first resolve arm, after it and after the if/else (75 unchanged or 8000+). jump2 follows beq->b unless an insn survives there; no source form found.",
+  "by": "manual-4c9fe474e76845f2",
+  "created_at": 1798104555.799185,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "sub_0800B9D0",
+  "text": "jc-ku: random fence search did not reach a match from the saved best.",
+  "by": "manual-5fda1dcea4104d3a",
+  "created_at": 1798109484.103431,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
+ },
+ {
+  "function": "sub_0800B9D0",
+  "text": "jc-mk: 75 -> 50 (saved). The sprite |= 0x10 register swap is fixed by writing through a struct member in a static inline: ((struct { u8 pad[0xC]; u8 mC; } *)e->sprite)->mC |= 0x10 (byte casts and the bitfield all stayed at 75). Only the 5 inner guard beqs remain: each lands on the join b (a few bytes away, not the long-branch form). See docs/learnings/finding/gba-handle-resolve-beq-to-b-is-inline-asm.md. agbcc -O2 is far worse (15475).",
+  "by": "manual-3597a1d62c924c05",
+  "created_at": 1798114181.021491,
+  "score_before": 75,
+  "score_after": 50,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:dc4a24887b38d5c15459c8fa673e036ce9c242a4fddf9ad8bd04a1071fa2c30b"
  }
 ]
