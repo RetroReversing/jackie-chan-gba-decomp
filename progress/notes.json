@@ -9109,5 +9109,13 @@
   "created_at": 1798085113.045065,
   "score_before": 75,
   "score_after": 75
+ },
+ {
+  "function": "sub_08016F20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Screened by jc-ir (not compiled): wrong boundary, bytes after the literal pool hold a second function inside this extent.",
+  "by": "manual-33a0a30557cc4113",
+  "created_at": 1798090024.65313,
+  "score_before": 1610,
+  "score_after": 1610
  }
 ]
