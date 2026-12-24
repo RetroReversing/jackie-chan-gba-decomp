@@ -56807,6 +56807,78 @@
    "vram": 134262416,
    "unit": "rom",
    "mode": "rom"
+  },
+  "sub_0800D804": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "d2c2f7593269c702687575e1a0207a3f7ace914ca07efb89cf6bfebe64212795",
+   "recorded_at": 1798127457.785747,
+   "attempt_id": 17179881817,
+   "source_sha256": "218426c06e30b2cba5aaad8822e044e421a95b4b1bcd5d7dab499137b304dfcd",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "2779c9608baff4c7b6686e7dbbe4f1c9b7aa18da3a5048be9150e88c82bc4da1",
+   "relocations_sha256": "f7448ae5ca2377f42edf9f591587dd08680b86db54fbddd6edc23cd68b78964b",
+   "vram": 134273028,
+   "unit": "rom",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -57723,7 +57795,8 @@
   "32f7f6bc62477d836da5dd74353177dc5f20e446517cab99efb30302f451b85b": "typedef u32 DeadFn(void);\ntypedef const volatile DeadFn DeadEnd;\ntypedef struct { u8 pad0[8]; u8 b8; u8 b9; u8 bA; u8 bB; u8 flags; } Anim;\ntypedef struct Obj { u8 pad0[0x18]; Anim *anim; u8 pad1C[4]; u32 state; u8 pad24[4]; u8 b0:1; u8 rest:7; u8 pad29[0x43]; u32 unk6C; u8 pad70[0x14]; u16 *handle; u8 pad88[0x54]; u8 unkDC; } Obj;\nextern u32 D_03000000;\n\nvoid sub_0800B96C(Obj *obj) {\n    Obj *self = obj;\n    u32 p;\n    { u16 *h = obj->handle; if (h) { u32 base; u32 *anchor = &D_03000000; p = (u32)h; do { base = *anchor; } while (0); if ((u16)p & 0x10000) p = 0; if (p) { p = *(u16 *)p; if ((u16)p & 0x10000) p = 0; p += base; } if ((u16)base & 0x20000) ((DeadEnd *)base)(); } else { p = 0; } }\n    obj->b0 = 0;\n    obj->unk6C = 0;\n    obj->unkDC = 0xFF;\n    if (!p) {\n        Anim *a = self->anim;\n        a->b8 = 4;\n        a->b9 = 0;\n        a->bB = 0;\n        a->flags &= 0xF7;\n    }\n    obj->state = 0x0800B675;\n}\n\n",
   "bf024e69f8c353f99cf28e92de06554f91f3acc76c5091eb7cc2adfbc85c44e9": "typedef u32 DeadFn(void);\ntypedef const volatile DeadFn DeadEnd;\nvoid sub_0800522C(void *, s16, s16);\nextern u32 gRelocBase;\ntypedef struct {\n    u8 m0; u8 m1; u8 pad2[0x26];\n    u8 f0:1; u8 f1:1; u8 f2:1; u8 f3:1; u8 f4:1; u8 f5:1; u8 f6:1; u8 f7:1;\n    u8 g0:1; u8 g1:1; u8 g2:1; u8 g3:1; u8 g4:1; u8 g5:3;\n} Spr;\ntypedef struct { u8 pad0[0x84]; u16 *h; } Obj;\nvoid sub_08005654(Obj *obj, u16 x, u16 y) {\n    Spr *s;\n\n    if (obj->h) { u32 *bank = &gRelocBase; u32 base; s = (Spr *)obj->h; do { base = *bank; } while (0); if ((u16)(u32)s & 0x10000) s = 0; if (s) { s = (Spr *)(u32)*(u16 *)s; if ((u16)(u32)s & 0x10000) s = 0; s = (Spr *)((u32)s + base); } if ((u16)base & 0x20000) ((DeadEnd *)base)(); }\n    else\n        s = 0;\n    sub_0800522C(obj, x, y);\n    s->f7 = 1;\n    s->g0 = 1;\n    if (s->m1 == 1) {\n        s->f1 = 1;\n        s->g4 = 1;\n    } else {\n        s->f1 = 0;\n    }\n}\n\n",
   "4ed54942fca8ca16c30dc950416cff995cc00ebd225f77b02199edb35a8b8487": "typedef u32 DeadFn(void);\ntypedef const volatile DeadFn DeadEnd;\n/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK sub_0800522C(void *, s32, s32);             /* extern */\nextern M2C_UNK sub_0800A800;\n\nextern u32 gRelocBase;\n\nvoid sub_0800AB5C(void *arg0) {\n    s32 lit0_;\n    s32 lit1_;\n    s32 temp_r0;\n    u16 *temp_r1;\n    u16 *var_r2;\n    void *temp_r0_2;\n    void *temp_r1_2;\n    u16 *temp;\n\n    temp_r1 = M2C_FIELD(arg0, u16 **, 0x84);\n    if (temp_r1) { u32 *bank = &gRelocBase; u32 base; u16 *link; link = temp_r1; var_r2 = link; do { base = *bank; } while (0); if ((u16)(u32)var_r2 & 0x10000) var_r2 = 0; if (var_r2) { var_r2 = (u16 *)(u32)*var_r2; if ((u16)(u32)var_r2 & 0x10000) var_r2 = 0; var_r2 = (u16 *)((u32)var_r2 + base); } if ((u16)base & 0x20000) ((DeadEnd *)base)();  } else { var_r2 = NULL; }\n    M2C_FIELD(arg0, u8 *, 0x28) = (u8) (1 | M2C_FIELD(arg0, u8 *, 0x28));\n    temp_r0 = M2C_FIELD((arg0 + 0x28), s32 *, 0xB8);\n    if ((temp_r0 == 0) || (temp_r0 == 0x16) || (temp_r0 == 0x11)) {\n        temp_r0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x18);\n        lit0_ = 0xC;\n        lit1_ = 0;\n        M2C_FIELD(temp_r0_2, s8 *, 8) = lit0_;\n        M2C_FIELD(temp_r0_2, s8 *, 0xB) = M2C_FIELD(temp_r0_2, s8 *, 9) = lit1_;\n        M2C_FIELD(temp_r0_2, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r0_2, u8 *, 0xC));\n        if (var_r2 != NULL) {\n            if (M2C_FIELD(var_r2, u8 *, 1) == 4) {\n                temp_r1_2 = M2C_FIELD(var_r2, M2C_UNK **, 0x18);\n                M2C_FIELD(temp_r1_2, s8 *, 8) = 7;\n                M2C_FIELD(temp_r1_2, s8 *, 0xB) = M2C_FIELD(temp_r1_2, s8 *, 9) = lit1_;\n                M2C_FIELD(temp_r1_2, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(temp_r1_2, u8 *, 0xC));\n            } else {\n                sub_0800522C(arg0, 0, 0);\n            }\n        }\n    }\n    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &sub_0800A800;\n}\n\n",
-  "35f22db75e30026e8c3bf5e4a844e8dc1681c9715d728490b747739aea24805a": "typedef u32 DeadFn(void);\ntypedef const volatile DeadFn DeadEnd;\ntypedef struct { u8 pad0[8]; s8 m8; s8 m9; u8 padA; s8 mB; u8 mC; } Spr;\ntypedef struct Obj Obj;\nstruct Obj { u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(void); u8 pad24[4]; u8 m28_0:1; u8 m28_1:3; u8 m28_4:1; u8 m28_5:3; u8 pad29[0x43]; s32 m6C; u8 pad70[0x14]; u16 *m84; u8 pad88[0x58]; s32 mE0; };\nextern u32 gRelocBase;\nvoid objTryAllocSlot(s32);\n\nstatic inline void set(Spr *s, s32 n) { s->m8 = n; s->m9 = 0; s->mB = 0; s->mC &= 0xF7; }\n\nvoid sub_0800AE90(Obj *arg0) {\n    Obj *other;\n    Spr *s;\n\nif (arg0->m84) { u32 base; u32 *an = &gRelocBase; other = (Obj *)arg0->m84; do { base = *an; } while (0); if ((u16)(u32)other & 0x10000) other = 0; if (other) { other = (Obj *)(u32)*(u16 *)other; if ((u16)(u32)other & 0x10000) other = 0; other = (Obj *)((u32)other + base); } if ((u16)base & 0x20000) ((DeadEnd *)base)(); } else other = 0;\n    set(arg0->m18, 0xB);\n    if (other) set(other->m18, 6);\n    arg0->m6C = *(u16 *)0x0802265A;\n    arg0->m28_4 = 1;\n    arg0->m28_0 = 0;\n    arg0->mE0 = 0;\n    objTryAllocSlot(0x2B);\n    arg0->m20 = (void (*)(void))0x0800ABE9;\n}\n\n"
+  "35f22db75e30026e8c3bf5e4a844e8dc1681c9715d728490b747739aea24805a": "typedef u32 DeadFn(void);\ntypedef const volatile DeadFn DeadEnd;\ntypedef struct { u8 pad0[8]; s8 m8; s8 m9; u8 padA; s8 mB; u8 mC; } Spr;\ntypedef struct Obj Obj;\nstruct Obj { u8 pad0[0x18]; Spr *m18; u8 pad1C[4]; void (*m20)(void); u8 pad24[4]; u8 m28_0:1; u8 m28_1:3; u8 m28_4:1; u8 m28_5:3; u8 pad29[0x43]; s32 m6C; u8 pad70[0x14]; u16 *m84; u8 pad88[0x58]; s32 mE0; };\nextern u32 gRelocBase;\nvoid objTryAllocSlot(s32);\n\nstatic inline void set(Spr *s, s32 n) { s->m8 = n; s->m9 = 0; s->mB = 0; s->mC &= 0xF7; }\n\nvoid sub_0800AE90(Obj *arg0) {\n    Obj *other;\n    Spr *s;\n\nif (arg0->m84) { u32 base; u32 *an = &gRelocBase; other = (Obj *)arg0->m84; do { base = *an; } while (0); if ((u16)(u32)other & 0x10000) other = 0; if (other) { other = (Obj *)(u32)*(u16 *)other; if ((u16)(u32)other & 0x10000) other = 0; other = (Obj *)((u32)other + base); } if ((u16)base & 0x20000) ((DeadEnd *)base)(); } else other = 0;\n    set(arg0->m18, 0xB);\n    if (other) set(other->m18, 6);\n    arg0->m6C = *(u16 *)0x0802265A;\n    arg0->m28_4 = 1;\n    arg0->m28_0 = 0;\n    arg0->mE0 = 0;\n    objTryAllocSlot(0x2B);\n    arg0->m20 = (void (*)(void))0x0800ABE9;\n}\n\n",
+  "218426c06e30b2cba5aaad8822e044e421a95b4b1bcd5d7dab499137b304dfcd": "typedef u32 DeadFn(void);\ntypedef const volatile DeadFn DeadEnd;\ntypedef struct {\n    u8 pad00[3];\n    u8 f3;\n} Record;\ntypedef struct {\n    u8 pad00[0xC];\n    u8 flags;\n} Sprite;\ntypedef struct Actor {\n    u8 pad00[0x18];\n    Sprite *sprite;\n    u8 pad1C[4];\n    void (*step)(struct Actor *);\n    u8 pad24[0x34];\n    u32 flags;\n    u32 x;\n    u32 y;\n    u32 z;\n    u8 pad68[0x1C];\n    u16 *partner;\n    u8 pad88[4];\n    void (*onDrop)(struct Actor *);\n    u8 pad90[0x48];\n    u8 fD8_0 : 1;\n    u8 fD8_1 : 1;\n} Actor;\nextern u32 gRelocBase;\nvoid objInitCallbackState(Actor *);\nRecord *sub_0801C2F8(void *, Sprite *);\nvoid sub_0800D698(Actor *);\nvoid sub_0800522C(Actor *, s32, s32);\n\nstatic inline Actor *resolve(u16 **slot, u32 *anchor) {\n    u16 *h;\n    u32 base;\n\n    h = *slot;\n    do { base = *anchor; } while (0);\n    if ((u16)(u32)h & 0x10000) h = 0;\n    if (h) h = (u16 *)(*h + base);\n    return (Actor *)h;\n}\n\nvoid sub_0800D804(Actor *a) {\n    Actor *b = a;\n    Actor *other;\n    u32 x, y, z;\n\n    if (a->partner) { u32 *bank = &gRelocBase; u32 base; other = (Actor *)a->partner; do { base = *bank; } while (0); if ((u16)(u32)other & 0x10000) other = 0; if (other) { other = (Actor *)(u32)*(u16 *)other; if ((u16)(u32)other & 0x10000) other = 0; other = (Actor *)((u32)other + base); } if ((u16)base & 0x20000) ((DeadEnd *)base)(); }\n    else\n        other = 0;\n    x = b->x;\n    y = b->y;\n    z = b->z;\n    if (!other) {\n        objInitCallbackState(a);\n        return;\n    }\n    other->flags = 0;\n    if (sub_0801C2F8((void *)0x03004B20, a->sprite)->f3) {\n        other->step = 0;\n        if (other->onDrop)\n            other->onDrop(other);\n        sub_0800D698(a);\n        b->step = sub_0800D698;\n    } else if (other->flags & 6) {\n        other->x = x;\n        other->y = y;\n        other->z = z;\n        sub_0800522C(b, 0, 0);\n    } else if (a->sprite->flags & 8) {\n        b->fD8_1 = 1;\n        objInitCallbackState(a);\n    }\n}\n\n\n"
  },
  "headers": {
   "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Script cursor record at 0x03005240: a scripted sequence's per-frame state. */\ntypedef struct ScriptCursor {\n    s8 length;      /* 0x00 */\n    s8 index;       /* 0x01 */\n    s8 flags;       /* 0x02 */\n    u8 pad03;\n    s32 duration;   /* 0x04 */\n    u8 pad08[4];\n    s32 target;     /* 0x0C */\n    u8 pad10[8];\n    s32 next;       /* 0x18 */\n    u8 pad1C[8];\n    s32 count;      /* 0x24 */\n    void *step;     /* 0x28: per-frame callback */\n} ScriptCursor;\n",

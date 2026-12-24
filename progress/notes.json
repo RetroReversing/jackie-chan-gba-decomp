@@ -2912,15 +2912,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:efe6edd5574d99898fb61bc176340cb4fd7c145c255873b1c35aebdf9641991b"
  },
  {
-  "function": "sub_0800D804",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363680.5572102,
-  "score_before": 2180,
-  "score_after": 1700,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:48799aa113924cbff85aeb437021fcd6e705551e489c8602491ac20f8db77cc7"
- },
- {
   "function": "objPickBehavior",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 11205 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 13065 under its own settings (the saved C: 4405); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8963,14 +8954,6 @@
   "score_after": 225
  },
  {
-  "function": "sub_0800D804",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-if: excluded shape (beq _0800D828 lands on a lone b in the handle resolve); prove_chain all reached only 1685, not submitted.",
-  "by": "manual-ee69595d490948ea",
-  "created_at": 1798086156.566843,
-  "score_before": 1695,
-  "score_after": 1695
- },
- {
   "function": "sub_0801DDB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 225",
   "by": "manual-2536097668d74ba7",
@@ -13708,6 +13691,67 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tested the claimed static-inline resolve helper on sibling functions: its beq lands on the inline return copy, not on a lone b (230 instead of 10). Saved score 10 unchanged.",
   "by": "manual-221a52e367924d9a",
   "created_at": 1798115446.996059,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800D804",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363680.5572102,
+  "score_before": 2180,
+  "score_after": 1700,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:48799aa113924cbff85aeb437021fcd6e705551e489c8602491ac20f8db77cc7"
+ },
+ {
+  "function": "sub_0800D804",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-if: excluded shape (beq _0800D828 lands on a lone b in the handle resolve); prove_chain all reached only 1685, not submitted.",
+  "by": "manual-ee69595d490948ea",
+  "created_at": 1798086156.566843,
+  "score_before": 1695,
+  "score_after": 1695
+ },
+ {
+  "function": "sub_0800D804",
+  "text": "jc-jd sweep: parameter_second_copy_more 1695 to 1690 (parameter copy used at one more call); same program. Search cut by the 3 min cap. Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798098464.625724,
+  "score_before": 1690,
+  "score_after": 1690,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:48799aa113924cbff85aeb437021fcd6e705551e489c8602491ac20f8db77cc7"
+ },
+ {
+  "function": "sub_0800D804",
+  "text": "jc-mi: typed faithful rewrite 1690->1280 (b = a copy; resolve inline; x/y/z locals from b; bitfield for the 0xD8 bit 1). Left: only the guarded handle re-test (docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md).",
+  "by": "manual-0e173d798e5e4b1b",
+  "created_at": 1798114369.518518,
+  "score_before": 1690,
+  "score_after": 1280,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:48799aa113924cbff85aeb437021fcd6e705551e489c8602491ac20f8db77cc7"
+ },
+ {
+  "function": "sub_0800D804",
+  "text": "jc-mi: faithful typed rewrite with resolve(&a->partner,&gRelocBase): u16 *h=*slot; do{base=*anchor}while(0); if((u16)(u32)h & 0x10000) h=0 (never true, scaffolding); if(h) h=*h+base. That keeps the guarded re-test and the lone b (the 'unsolved' shape). Only left: target copies the handle before the re-test (adds rN,rM).",
+  "by": "manual-0e173d798e5e4b1b",
+  "created_at": 1798114798.17583,
+  "score_before": 1280,
+  "score_after": 230,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:48799aa113924cbff85aeb437021fcd6e705551e489c8602491ac20f8db77cc7"
+ },
+ {
+  "function": "sub_0800D804",
+  "text": "jc-ms: 230 -> 10. Write the handle resolve inline in the if arm with the result variable itself (other = (Actor*)a->partner; do{base=*bank;}while(0); dead bit16 test; if(other){other=(Actor*)(u32)*(u16*)other; dead test; other=(u32)other+base}). The new claim (static inline helper gives beq-to-lone-b) is wrong: its beq lands on the inline return copy. Only row left is the lone-b branch target.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115234.91573,
+  "score_before": 230,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:48799aa113924cbff85aeb437021fcd6e705551e489c8602491ac20f8db77cc7"
+ },
+ {
+  "function": "sub_0800D804",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mw (no compiles): saved is 10 (jc-ms), the handle copy gap is solved. The one row left is the beq onto a lone b, documented as inline-asm only (learnings gba-handle-resolve-beq-to-b-is-inline-asm). Do not grind.",
+  "by": "manual-16bfb80a76b145b3",
+  "created_at": 1798115409.934448,
   "score_before": 10,
   "score_after": 10
  }

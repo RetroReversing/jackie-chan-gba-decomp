@@ -2233,6 +2233,16 @@
    "timeout": 20,
    "function": "sub_0800AE90",
    "vram": 134262416
+  },
+  "55300:134273028": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "sub_0800D804",
+   "vram": 134273028
   }
  },
  "instructions": "",
@@ -4327,8 +4337,8 @@
   },
   "sub_0800D804": {
    "vram": 134273028,
-   "best_score": 1695,
-   "best_by": ""
+   "matched_by": "manual-4f66d1f21a644f96",
+   "readable": false
   },
   "actorStartPairedAnim": {
    "vram": 134273236,
