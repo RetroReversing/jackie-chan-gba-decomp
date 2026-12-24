@@ -4255,15 +4255,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:321ba832ca2a4405cf4704c824eeb47cb6419d930ebd8d968554e1b60b9ca89b"
  },
  {
-  "function": "sub_080028D0",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2450 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383636.2225862,
-  "score_before": 3780,
-  "score_after": 2450,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a05da34e917db01344b6b8120b04c9011c0f5d6681bcccb92f3f2ae5acf0690a"
- },
- {
   "function": "sub_08013874",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2505 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8813,15 +8804,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ac5ad5de1f6ea67341e87fcb0c853f013bd536beb5097331e6fbde1b1b7880ef"
  },
  {
-  "function": "sub_080028D0",
-  "text": "jc-eq: best 700 (old_agbcc -O2), saved. Remaining rows are register allocation only: one u8 volume splits into two pseudos (r7/r8) where the target keeps one in r4, D96 address should be r5, anchor r6, D88 slot r8. Structure: two handle resolves of D_03000A88 sharing slot address, ldrh+add obj=*(u16*)obj+base, zero reused from the base var (base=0 before unk8 store keeps anim in r0), flags&=0xEF mask in a variable, D_96=lvl=sub_08020D74(0x3F00,volume) (signed divide), unk9=(volume*lvl)>>8. Seen but not solved: u32 volume with shifts gives one pseudo but D96 address takes r4.",
-  "by": "manual-f3f116a2ba904d6e",
-  "created_at": 1798050959.16038,
-  "score_before": 1300,
-  "score_after": 700,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:a05da34e917db01344b6b8120b04c9011c0f5d6681bcccb92f3f2ae5acf0690a"
- },
- {
   "function": "sub_0801EBF8",
   "text": "jc-ez: target has a delay of .inst 0x1C1B plus three nops between two DMA1CNT_H writes (asm in the original macro). Plain C cannot emit it; not worked further.",
   "by": "manual-7c7fb2eca41b434c",
@@ -10515,14 +10497,6 @@
   "score_after": 140
  },
  {
-  "function": "sub_080028D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-if: prove_chain all on 700 no child; ~500 spellings (split in-place ldrh/add, u8 volume forms, bit16 test, z() zero, callee prototypes, inline resolve/setAnim) none below 700.",
-  "by": "manual-ee69595d490948ea",
-  "created_at": 1798086948.432511,
-  "score_before": 700,
-  "score_after": 700
- },
- {
   "function": "sub_0801D182",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 300",
   "by": "manual-2536097668d74ba7",
@@ -10904,22 +10878,6 @@
   "score_before": 3000,
   "score_after": 3000,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8d0adebe1bf85eb89a3c65865f298c41a0cf0c2ffc4007e477388396dda0b101"
- },
- {
-  "function": "sub_080028D0",
-  "text": "jc-io: saved best stays 700 (old_agbcc; agbcc is 1900). Tried: prove_chain all (no child of 375), single and two-site do-while(0) fences (none below 700), 1000 type/prototype forms (none below 700), inline resolve rewrite (1310). Lead: the D96 address is block-local so local-alloc gives it r4 first and volume falls to r8; making it a global pseudo (u16 *vp = &D_03000A96 set before the last flags resolve) plus fences on the last store moves it to r8 but still leaves volume in r7 (810). Splitting the reused o2a into two vars gives base r5 and D88 r6.",
-  "by": "manual-93aa8a950bb94233",
-  "created_at": 1798090794.59912,
-  "score_before": 700,
-  "score_after": 700
- },
- {
-  "function": "sub_080028D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-io: no improvement on 700; see my note.",
-  "by": "manual-93aa8a950bb94233",
-  "created_at": 1798090798.268526,
-  "score_before": 700,
-  "score_after": 700
  },
  {
   "function": "sub_08005654",
@@ -11979,5 +11937,114 @@
   "created_at": 1798115963.051499,
   "score_before": 235,
   "score_after": 235
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2450 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383636.2225862,
+  "score_before": 3780,
+  "score_after": 2450,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a05da34e917db01344b6b8120b04c9011c0f5d6681bcccb92f3f2ae5acf0690a"
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "jc-eq: best 700 (old_agbcc -O2), saved. Remaining rows are register allocation only: one u8 volume splits into two pseudos (r7/r8) where the target keeps one in r4, D96 address should be r5, anchor r6, D88 slot r8. Structure: two handle resolves of D_03000A88 sharing slot address, ldrh+add obj=*(u16*)obj+base, zero reused from the base var (base=0 before unk8 store keeps anim in r0), flags&=0xEF mask in a variable, D_96=lvl=sub_08020D74(0x3F00,volume) (signed divide), unk9=(volume*lvl)>>8. Seen but not solved: u32 volume with shifts gives one pseudo but D96 address takes r4.",
+  "by": "manual-f3f116a2ba904d6e",
+  "created_at": 1798050959.16038,
+  "score_before": 1300,
+  "score_after": 700,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:a05da34e917db01344b6b8120b04c9011c0f5d6681bcccb92f3f2ae5acf0690a"
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-if: prove_chain all on 700 no child; ~500 spellings (split in-place ldrh/add, u8 volume forms, bit16 test, z() zero, callee prototypes, inline resolve/setAnim) none below 700.",
+  "by": "manual-ee69595d490948ea",
+  "created_at": 1798086948.432511,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "jc-io: saved best stays 700 (old_agbcc; agbcc is 1900). Tried: prove_chain all (no child of 375), single and two-site do-while(0) fences (none below 700), 1000 type/prototype forms (none below 700), inline resolve rewrite (1310). Lead: the D96 address is block-local so local-alloc gives it r4 first and volume falls to r8; making it a global pseudo (u16 *vp = &D_03000A96 set before the last flags resolve) plus fences on the last store moves it to r8 but still leaves volume in r7 (810). Splitting the reused o2a into two vars gives base r5 and D88 r6.",
+  "by": "manual-93aa8a950bb94233",
+  "created_at": 1798090794.59912,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-io: no improvement on 700; see my note.",
+  "by": "manual-93aa8a950bb94233",
+  "created_at": 1798090798.268526,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 700 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798094005.2074711,
+  "score_before": 700,
+  "score_after": 700,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:a05da34e917db01344b6b8120b04c9011c0f5d6681bcccb92f3f2ae5acf0690a"
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "jc-jm: saved 700 not improved (665 standalone: do{}while(0) before mkv=0xEF, not a real gain). Writing the divide as / compiles to identical instructions but __divsi3 does not resolve on GBA. A const attribute changes nothing. Random search over d.c (~6000 forms: splits, guards, decl order, types) found nothing below 665/700. Target: volume r4, &A96 r5, &gRelocBase r6, &A88 r8; ours puts volume in r8. do not retry plain inline resolve (1310) .",
+  "by": "manual-85a09fac2613444f",
+  "created_at": 1798097435.497009,
+  "score_before": 700,
+  "score_after": 665,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:a05da34e917db01344b6b8120b04c9011c0f5d6681bcccb92f3f2ae5acf0690a"
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kb: STOP respelling. r8 without r7 = one basic block: local-alloc never uses r7; a C `if` resolve always splits the block. This source (handle resolve as inline asm holding its own branch) is instruction-identical to the ROM under the stock old_agbcc -O2, relocation targets checked by hand. NOT submitted: the judge refuses asm; needs a user decision. Not a compiler setting (-ffixed-r7 is not it). docs/learnings/finding/agbcc-r8-without-r7-is-one-basic-block.md. Diagnostic source:\nextern u32 gRelocBase;\nstatic inline void *res2(u16 **slot, u32 *anchor) { u16 *h = *slot; u32 base = *anchor; asm(\"cmp %0, #0\\n\\tbeq 1f\\n\\tldrh %0, [%0]\\n\\tadd %0, %0, %1\\n1:\" : \"=l\"(h) : \"l\"(base), \"0\"(h)); return h; }\ntypedef struct { u8 pad0[8]; u8 unk8; u8 unk9; u8 padA; u8 unkB; u8 flags; } AnimRec;\ntypedef struct { u8 pad0[0x18]; AnimRec *anim; } ObjRec;\nextern u16 D_03000A96; extern u16 *D_03000A84; extern u16 *D_03000A88; s32 sub_08020D74(s32, s32);\nvoid sub_080028D0(u8 anim, u8 volume) {\n    ObjRec *o; AnimRec *t; u32 lvl;\n    o = res2(&D_03000A84, &gRelocBase);\n    t = o->anim;\n    t->unk8 = anim;\n    t->unk9 = 0;\n    t->unkB = 0;\n    t->flags &= 0xF7;\n    o->anim->flags &= 0xEF;\n    ((ObjRec *)res2(&D_03000A88, &gRelocBase))->anim->flags &= 0xEF;\n    D_03000A96 = lvl = sub_08020D74(0x3F00, volume);\n    o = res2(&D_03000A88, &gRelocBase);\n    lvl *= volume;\n    lvl >>= 8;\n    o->anim->unk9 = lvl;\n}",
+  "by": "manual-83abe768c05f47b0",
+  "created_at": 1798102478.258621,
+  "score_before": 665,
+  "score_after": 665
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "jc-kx: 665 -> 550 saved (still no match). Gains: u32 volume with volume=(u8)volume; ResD inline resolve (bit16 test) for the SECOND D_03000A88 resolve only, first and third open (0); vp=&D_03000A96 set before the flag writes; A88 slot through reused o2a; then fences around the last resolve. Now volume is r4; left: anim copied to r7 (target keeps r0), &D_03000A96 in r8 (target r5) and A88 slot in r5 (target r8). About 6000 joint spellings plus fence_solver found nothing under 550.",
+  "by": "manual-a8b209fd82534225",
+  "created_at": 1798109447.411938,
+  "score_before": 665,
+  "score_after": 550,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:a05da34e917db01344b6b8120b04c9011c0f5d6681bcccb92f3f2ae5acf0690a"
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ku: 550 flat under random search; natural spellings (static inline resolver, no address locals) score 1300+.",
+  "by": "manual-5fda1dcea4104d3a",
+  "created_at": 1798110337.206183,
+  "score_before": 550,
+  "score_after": 550
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lg: jc-kb's typed source with C resolve variants under reserved sets none/r7/r7r9/r7r9r10/all: best 1965, worse than saved 550. No profile change.",
+  "by": "manual-036ffb80acab4ab4",
+  "created_at": 1798111401.585035,
+  "score_before": 550,
+  "score_after": 550
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: not worked (read notes).",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111931.692669,
+  "score_before": 550,
+  "score_after": 550
+ },
+ {
+  "function": "sub_080028D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-4: plain C now reaches r4,r5,r6,r8 with no r7 here too: after the second resolve copy volume, &gRelocBase and &D_03000A88 into second locals used by the call block, then overwrite the originals (h2) so CSE keeps the copies; local-alloc gives them r4,r6,r8 (docs/learnings: agbcc-block-local-copies-r8-without-r7). Judged 575 locally (saved 550 kept). Left, precisely: (1) &D_03000A88 is loaded BEFORE the second resolve and lives across its branch, so it is a global allocno: global.c tries the LO class (r7) before the alternate class (r8), so it lands in r3 or r7 and is then moved to r8; (2) adds r4,r1,#0 of the volume parameter is combined into lsls r4,r1. Do not retry fences for (1): it is the class order in find_reg.",
+  "by": "manual-07bea6f589a44709",
+  "created_at": 1798117309.900737,
+  "score_before": 550,
+  "score_after": 550
  }
 ]
