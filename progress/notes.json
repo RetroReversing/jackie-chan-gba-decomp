@@ -4267,15 +4267,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:98578a8b1470bb78cb5bb9bf4808c35198fe65f944e0b1d55ef74e7479f7a768"
  },
  {
-  "function": "sub_08003BC4",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3500 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383645.0615082,
-  "score_before": 3995,
-  "score_after": 3500,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
- },
- {
   "function": "sub_08000664",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 4155 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8618,24 +8609,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
  },
  {
-  "function": "sub_08003BC4",
-  "text": "Best 710 (from 1955), saved as best. Menu cursor up/down: each arm computes u8 next, sets the old entry's sprite anim (entry = 20-byte record at 0x03004B70: u8 +4 off anim, +5 on anim, u16* handle +8; sprite at obj+0x18: +8 anim, +9 frame, +0xB timer, +0xC flags &= ~8), stores D_03000B38, sets the new entry, sound 0x32. Two whole copies of the body (one per arm; a shared tail scores 3500+); clean form is an inline select(u8 next) called in both arms; resolve reads &e->handle then *bp (u32 *bp=&gRelocBase), do{}while(0) around the second half fixes &cursor in r6 and bp in r4. Left: register choice only (table r7 vs r5, 0xF7 r5 vs r2, second base r2 vs r4 (target ldr r4,[r4])). Tried: ~6000 variants of do-while placement, declaration order, dead bit16 test, types, inline helpers; prove_chain all stops.",
-  "by": "manual-9eecf4255a564244",
-  "created_at": 1798064494.523271,
-  "score_before": 720,
-  "score_after": 710,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
- },
- {
-  "function": "sub_08003BC4",
-  "text": "Stalled on register choice only at 710 (table/0xF7/second base registers) after 30 minutes; see the note.",
-  "by": "manual-9eecf4255a564244",
-  "created_at": 1798064502.134145,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
- },
- {
   "function": "sub_08017228",
   "text": "1950 -> 105 (saved). Typed structs; first resolve written out (u16 **slot, u32 *anchor = &D_03000000; o = *slot; base = *anchor; if (o) {o = *(u16*)o; if (o & 0x10000) base = 0; o += base}), then bank = &D_03000000 after it; second resolve with an inner test entry != 0 && o != NULL. Left: handle-tested-twice (target cmp r0 twice; every spelling tried folds the inner test, ours tests r4) and base in r2 vs r0.",
   "by": "manual-fb398628a47b445c",
@@ -8643,14 +8616,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
- },
- {
-  "function": "sub_08003BC4",
-  "text": "Saved 710 is register choice only: target keeps the 0xF7 mask in r2 across both setAnim calls and loads the second bank base into r4; ours r5/r2. ~300 spellings of setAnim/mask/base variables found nothing lower.",
-  "by": "manual-fb398628a47b445c",
-  "created_at": 1798064876.661537,
-  "score_before": 710,
-  "score_after": 710
  },
  {
   "function": "objInitCallbackState",
@@ -12809,5 +12774,98 @@
   "score_before": 710,
   "score_after": 20,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3500 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383645.0615082,
+  "score_before": 3995,
+  "score_after": 3500,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "Best 710 (from 1955), saved as best. Menu cursor up/down: each arm computes u8 next, sets the old entry's sprite anim (entry = 20-byte record at 0x03004B70: u8 +4 off anim, +5 on anim, u16* handle +8; sprite at obj+0x18: +8 anim, +9 frame, +0xB timer, +0xC flags &= ~8), stores D_03000B38, sets the new entry, sound 0x32. Two whole copies of the body (one per arm; a shared tail scores 3500+); clean form is an inline select(u8 next) called in both arms; resolve reads &e->handle then *bp (u32 *bp=&gRelocBase), do{}while(0) around the second half fixes &cursor in r6 and bp in r4. Left: register choice only (table r7 vs r5, 0xF7 r5 vs r2, second base r2 vs r4 (target ldr r4,[r4])). Tried: ~6000 variants of do-while placement, declaration order, dead bit16 test, types, inline helpers; prove_chain all stops.",
+  "by": "manual-9eecf4255a564244",
+  "created_at": 1798064494.523271,
+  "score_before": 720,
+  "score_after": 710,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "Stalled on register choice only at 710 (table/0xF7/second base registers) after 30 minutes; see the note.",
+  "by": "manual-9eecf4255a564244",
+  "created_at": 1798064502.134145,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "Saved 710 is register choice only: target keeps the 0xF7 mask in r2 across both setAnim calls and loads the second bank base into r4; ours r5/r2. ~300 spellings of setAnim/mask/base variables found nothing lower.",
+  "by": "manual-fb398628a47b445c",
+  "created_at": 1798064876.661537,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 710 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798094101.042092,
+  "score_before": 710,
+  "score_after": 710,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 710 (typed, old_agbcc -O2). Register-only gap: target keeps D_03004B70 base in r5 (ours r7), second-arm index byte loaded in r7 then copied to r1 before the shared tail (ours r4, so the tail merges one insn later). prove_chain --families all: no child. About 45 hand variants of select/resolve (table pointer, shared locals, u8 index local, casts, resolve_entry-style inline, ternaries, volatile, keys local) none below 710; declaration/statement order changes are very sensitive (2440-4730).",
+  "by": "manual-3451dba8b1ba46c0",
+  "created_at": 1798095158.485221,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jt: fence_solver on the saved 710: 10 values wrong (4 local), 32 places, no plan better; a value is missing from the C.",
+  "by": "manual-d7df33a999a140dd",
+  "created_at": 1798098859.326133,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kn: 710 stays. Only register/copy rows (target: entry pointer r1, handle r0, table r5, &D_03000B38 r6, arm2 index in r7 then copied to r1). Tried: prove_chain all (nothing), fence_solver (no plan), ~300 resolve/inline spellings, 3000-step fence/dead-bit16/order hill climb from the saved best (nothing under 710), unfenced inline resolve gives 1550.",
+  "by": "manual-e4efbd2c2aa34555",
+  "created_at": 1798105611.498192,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 710 is register-only-ish; prove_chain and fence_solver found nothing.",
+  "by": "manual-0ff83b9c5b61425c",
+  "created_at": 1798108296.6101189,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lf: 710 stays. ~1300 random combos of setAnim/resolve-inline/entry spellings (all above 1000) and 696 one-to-three edit mutations of the saved best (same o/b local for both halves, second entry pointer, flag mask spellings, next type): none under 710.",
+  "by": "manual-3f052a818c33438a",
+  "created_at": 1798111400.228913,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sub_08003BC4",
+  "text": "op-3: 710 to 20 (faithful). What did it: e no longer prefers r0 when the index product is in k,q variables shared by both halves; first anim byte goes in b (reuses r2); mask m=0xF7 then m &= s2->flags; zero in z shared by both halves; second base read reuses bp (ldr r4,[r4]); dead (o & 0x10000) only in the SECOND resolve; select() fence depths from fence_solver. Left: combine folds the first resolve ldrh into the adds (reload register r3, target ldrh r0,[r0]), which also shifts the reload round-robin (movs r2,#0). A dead test in the first resolve fixes that row but the table constant then loads in r0 and the index registers swap: best 770 with the table in a local from bp= onward (tb) and k2 index form. Tried: about 30 resolve spellings, fences on table/resolve, late-folded zero terms. The twins 08003ADC/08003BC4 take the same select().",
+  "by": "manual-032db5fab89d4d2f",
+  "created_at": 1798121035.549497,
+  "score_before": 710,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
  }
 ]
