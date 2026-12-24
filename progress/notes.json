@@ -4183,15 +4183,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
  },
  {
-  "function": "actorSpawnChildSprite",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2205 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383632.522781,
-  "score_before": 3410,
-  "score_after": 2205,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8ea2d5a7b0bafc438f2daa418d2318c4af453134a513bb0a8a8896661118ec1f"
- },
- {
   "function": "sub_080053C4",
   "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield), score 2355 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8714,14 +8705,6 @@
   "score_after": 1000
  },
  {
-  "function": "actorSpawnChildSprite",
-  "text": "jc-ez: boundary: the listing ends in a .byte blob that is a second function (push {r4,r5,r6,lr} at 0x08017E28). Not worked.",
-  "by": "manual-7c7fb2eca41b434c",
-  "created_at": 1798051620.404569,
-  "score_before": 1070,
-  "score_after": 1070
- },
- {
   "function": "sub_080026BC",
   "text": "4400->510 (saved best). Left: a copy adds r6,r0 after the ldrb of the command byte, and the second resolve (target ldr r2,[r2]; ldrh r4,[r4]; adds r4,r4,r2). What worked: cmd s32 reused to hold 0x03000A98 (do{}while(0) around the assignment) so the address is loaded before the bl; one mask variable = 0xEF with the last clear as mask &= *p; setState-like block with flag=1, size=flag<<8; constant-address reads *(s32*)0x03003E8C etc.",
   "by": "manual-81fc920b072d4580",
@@ -9814,14 +9797,6 @@
   "created_at": 1798083338.310428,
   "score_before": 1250,
   "score_after": 1250
- },
- {
-  "function": "actorSpawnChildSprite",
-  "text": "[Released without compiling it once; notes not checked by a compile.] trailing blob holds code",
-  "by": "manual-17fe9511741f4556",
-  "created_at": 1798083340.447121,
-  "score_before": 1070,
-  "score_after": 1070
  },
  {
   "function": "sub_0801BF3E",
@@ -12188,5 +12163,66 @@
   "created_at": 1798115760.834111,
   "score_before": 1365,
   "score_after": 1365
+ },
+ {
+  "function": "actorSpawnChildSprite",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2205 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383632.522781,
+  "score_before": 3410,
+  "score_after": 2205,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8ea2d5a7b0bafc438f2daa418d2318c4af453134a513bb0a8a8896661118ec1f"
+ },
+ {
+  "function": "actorSpawnChildSprite",
+  "text": "jc-ez: boundary: the listing ends in a .byte blob that is a second function (push {r4,r5,r6,lr} at 0x08017E28). Not worked.",
+  "by": "manual-7c7fb2eca41b434c",
+  "created_at": 1798051620.404569,
+  "score_before": 1070,
+  "score_after": 1070
+ },
+ {
+  "function": "actorSpawnChildSprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] trailing blob holds code",
+  "by": "manual-17fe9511741f4556",
+  "created_at": 1798083340.447121,
+  "score_before": 1070,
+  "score_after": 1070
+ },
+ {
+  "function": "actorSpawnChildSprite",
+  "text": "jc-jd sweep: scalar_storage_reuse + run_weight_scope took 1070 to 1050 (arg2 kept in the reloc local; one more do/while(0)); same program, allocation only. Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798095614.54601,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8ea2d5a7b0bafc438f2daa418d2318c4af453134a513bb0a8a8896661118ec1f"
+ },
+ {
+  "function": "actorSpawnChildSprite",
+  "text": "jc-jd: 1050 source resubmitted and kept; releasing, no hand matching.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798099662.775438,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8ea2d5a7b0bafc438f2daa418d2318c4af453134a513bb0a8a8896661118ec1f"
+ },
+ {
+  "function": "actorSpawnChildSprite",
+  "text": "661 (was 1830). Typed structs: Actor{spr@0x18, bitfields lo:3,b3,b4,b5 @0x28, u32 x,y,z @0x5C}, Spr{flags@0xC, unk15}; child = h ? (Actor*)(*h + base) : (Actor*)h with base = gRelocBase; non-void with NO return statement (pop {r1}); then fence_solver. Only residue: child lands in r7 (push has r7); target keeps it in r0 so tail locals use r1-r3. Tried: inline resolvers/tails, c2 copy, dead bit16, u32 handle, return child (1046), flag sweeps. The old 1050 source casts parent to u16 (truncates a pointer): unfaithful, do not reuse.",
+  "by": "manual-14d27517311643d5",
+  "created_at": 1798114691.963749,
+  "score_before": 1050,
+  "score_after": 661,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8ea2d5a7b0bafc438f2daa418d2318c4af453134a513bb0a8a8896661118ec1f"
+ },
+ {
+  "function": "actorSpawnChildSprite",
+  "text": "jc-mp: 661 unchanged. old_agbcc: inline resolver, two-statement child, single-var, h-reuse all 661-or-worse; return child = 1011 (correct except child in r7 and final adds r0,r7; fence_solver finds no plan); tail duplicated in both arms 2786+. agbcc (new) keeps r0 off the tail temps like the target but child still r7 and tail schedule differs (best 1526 with h reused): not the compiler. -ffixed-r7 2246+. Reasoning: target tail temps use r1-r3 only, so child got r0 ahead of the block-local temps; need child block-local, or a hard r0 live in the tail.",
+  "by": "manual-f76a911a700342ac",
+  "created_at": 1798114999.444127,
+  "score_before": 661,
+  "score_after": 661,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8ea2d5a7b0bafc438f2daa418d2318c4af453134a513bb0a8a8896661118ec1f"
  }
 ]
