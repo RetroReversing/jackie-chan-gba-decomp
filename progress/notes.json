@@ -3992,15 +3992,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:410d47c38ba0c512770fc923a3da9cf8938998902c46711bb7d272e26dc6b719"
  },
  {
-  "function": "sub_0800F630",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 8750 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383654.549293,
-  "score_before": 14055,
-  "score_after": 8750,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
- },
- {
   "function": "actorTargetUpdate",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 9845 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5101,15 +5092,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
  },
  {
-  "function": "sub_0800F630",
-  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:8065,constant_operand_local:7765 from 8570; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495604.712435,
-  "score_before": 8750,
-  "score_after": 7765,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
- },
- {
   "function": "sub_0800DD68",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:27740 from 30650; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -5998,15 +5980,6 @@
   "score_before": 13314,
   "score_after": 18612,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6e0c7961ab5d8e1481da680e57900d618a65ebfabf841f31078cb81ef3bcfda2"
- },
- {
-  "function": "sub_0800F630",
-  "text": "Profile probe: this saved C scores 6760 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 7765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797284739.273935,
-  "score_before": 7765,
-  "score_after": 6760,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
  },
  {
   "function": "sub_08008964",
@@ -8921,5 +8894,41 @@
   "score_before": 640,
   "score_after": 440,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:98578a8b1470bb78cb5bb9bf4808c35198fe65f944e0b1d55ef74e7479f7a768"
+ },
+ {
+  "function": "sub_0800F630",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 8750 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383654.549293,
+  "score_before": 14055,
+  "score_after": 8750,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
+ },
+ {
+  "function": "sub_0800F630",
+  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:8065,constant_operand_local:7765 from 8570; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495604.712435,
+  "score_before": 8750,
+  "score_after": 7765,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
+ },
+ {
+  "function": "sub_0800F630",
+  "text": "Profile probe: this saved C scores 6760 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 7765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797284739.273935,
+  "score_before": 7765,
+  "score_after": 6760,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
+ },
+ {
+  "function": "sub_0800F630",
+  "text": "jc-ha: rewritten from target, 6760->485 (230/230 insns). switch 0x6A/default sets f5=0; second pointer b=a for f2B/f2C/b1/child test; randRange(u16,u16) inline with d=hi-lo local; spawn result resolve. Only resolve allocation left (o copied to r1, target keeps r0; base should be r1) and first spawn arg asr vs lsl/lsr. Const base and many inline spellings tried.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798076577.518158,
+  "score_before": 1400,
+  "score_after": 485,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
  }
 ]
