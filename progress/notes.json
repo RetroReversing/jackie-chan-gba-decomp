@@ -5780,15 +5780,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e9c8afa8096f5162cccf43623c2ef9625bd80944ef3258751d7b8cecefed5ec6"
  },
  {
-  "function": "sub_0800A1C8",
-  "text": "Library sweep (decomp-repair main): statement_slide:2665 from 2770; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495329.18734,
-  "score_before": 4125,
-  "score_after": 2665,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
- },
- {
   "function": "sub_08000800",
   "text": "Library sweep (decomp-repair main): constant_store_local:2785,constant_operand_local:2775,constant_operand_local:2770 from 2875; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -9910,15 +9901,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
  },
  {
-  "function": "sub_0800A1C8",
-  "text": "jc-hp: 1470->1335 (prove_chain local_weight_ladder). Left: target computes (map+0xC)+idx*4 in the first read and reloads idx+layer ptr after the x0 if/else; typed rewrites reach only 3215.",
-  "by": "manual-437fbb8b480f447e",
-  "created_at": 1798081475.862081,
-  "score_before": 1335,
-  "score_after": 1335,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
- },
- {
   "function": "sub_0800E5B4",
   "text": "jc-hp: fresh typed rewrite 7474 vs saved 6258; second/third sprite handles land in r4/r5, target r10/r9.",
   "by": "manual-437fbb8b480f447e",
@@ -10505,15 +10487,6 @@
   "score_after": 205
  },
  {
-  "function": "sub_0800A1C8",
-  "text": "jc-ia: saved best 2015 (from 3870 typed rewrite, then prove_chain: pointer_param_scalar_reuse, scoped_pointer_capture, local_weight_ladder; no unused-param inserts, those change the ABI). Typed core: x0=Max((L->sx>>5)-1,0); x1=Min(((L->sx+0xF0)>>5)+1,L->w); y0, y1 likewise with L=map->layers[obj->layer]; for x in x0..x1, y in y0..y1 total+=sub_0800A340(obj,x,y,map). Saved source holds scaffolding (volatile re-read of obj->layer, do{}while(0), s16 param in Max). Left: target keeps two arms for x0 (ble; adds r5,r0; b; movs r5,0) and reloads obj->layer after that join; every spelling tried (ternary, if/else, inline, do-while arms) is hoisted to movs r,#0 first by old_agbcc.",
-  "by": "manual-fa411b4091ec4b6f",
-  "created_at": 1798085887.572494,
-  "score_before": 1335,
-  "score_after": 1335,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
- },
- {
   "function": "sub_0800C820",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 205",
   "by": "manual-2536097668d74ba7",
@@ -10654,15 +10627,6 @@
   "created_at": 1798086558.340468,
   "score_before": 230,
   "score_after": 230
- },
- {
-  "function": "sub_0800A1C8",
-  "text": "jc-id: saved best 2015 -> 1520 (prove_chain thumb_member_read_volatile_typeof_one on an explicit temp/if form of x1). Not matched: target keeps map in r10 (ours r8) and adds a fresh map+0xC for the x0 read, reloads obj from sp for the layer only once; x1/y1 minima built in r4 then copied.",
-  "by": "manual-607745aaeeea4e00",
-  "created_at": 1798086598.494182,
-  "score_before": 1335,
-  "score_after": 1335,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
  },
  {
   "function": "sub_08008F0C",
@@ -11644,5 +11608,50 @@
   "score_before": 1315,
   "score_after": 1315,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f8a950f5e9ade7682c6a9c22997590be7e3d51df2cfd695dce680e8f38e6d08d"
+ },
+ {
+  "function": "sub_0800A1C8",
+  "text": "Library sweep (decomp-repair main): statement_slide:2665 from 2770; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495329.18734,
+  "score_before": 4125,
+  "score_after": 2665,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
+ },
+ {
+  "function": "sub_0800A1C8",
+  "text": "jc-hp: 1470->1335 (prove_chain local_weight_ladder). Left: target computes (map+0xC)+idx*4 in the first read and reloads idx+layer ptr after the x0 if/else; typed rewrites reach only 3215.",
+  "by": "manual-437fbb8b480f447e",
+  "created_at": 1798081475.862081,
+  "score_before": 1335,
+  "score_after": 1335,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
+ },
+ {
+  "function": "sub_0800A1C8",
+  "text": "jc-ia: saved best 2015 (from 3870 typed rewrite, then prove_chain: pointer_param_scalar_reuse, scoped_pointer_capture, local_weight_ladder; no unused-param inserts, those change the ABI). Typed core: x0=Max((L->sx>>5)-1,0); x1=Min(((L->sx+0xF0)>>5)+1,L->w); y0, y1 likewise with L=map->layers[obj->layer]; for x in x0..x1, y in y0..y1 total+=sub_0800A340(obj,x,y,map). Saved source holds scaffolding (volatile re-read of obj->layer, do{}while(0), s16 param in Max). Left: target keeps two arms for x0 (ble; adds r5,r0; b; movs r5,0) and reloads obj->layer after that join; every spelling tried (ternary, if/else, inline, do-while arms) is hoisted to movs r,#0 first by old_agbcc.",
+  "by": "manual-fa411b4091ec4b6f",
+  "created_at": 1798085887.572494,
+  "score_before": 1335,
+  "score_after": 1335,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
+ },
+ {
+  "function": "sub_0800A1C8",
+  "text": "jc-id: saved best 2015 -> 1520 (prove_chain thumb_member_read_volatile_typeof_one on an explicit temp/if form of x1). Not matched: target keeps map in r10 (ours r8) and adds a fresh map+0xC for the x0 read, reloads obj from sp for the layer only once; x1/y1 minima built in r4 then copied.",
+  "by": "manual-607745aaeeea4e00",
+  "created_at": 1798086598.494182,
+  "score_before": 1335,
+  "score_after": 1335,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
+ },
+ {
+  "function": "sub_0800A1C8",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1520 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798097591.2402182,
+  "score_before": 1335,
+  "score_after": 1335,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
  }
 ]
