@@ -2872,15 +2872,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:84332b6b1a36d76175eca4f8dba52e63a86c75ed40264b229d1a1960fc9807f9"
  },
  {
-  "function": "sub_0800F2B0",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363665.930384,
-  "score_before": 3205,
-  "score_after": 1905,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:28ee0bedde716d731ce52db33e5cc1d4ec1df760237ee162d35b816e7deb6661"
- },
- {
   "function": "sub_0800D504",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -4963,14 +4954,6 @@
   "score_after": 1925
  },
  {
-  "function": "sub_0800F2B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
-  "by": "manual-4dfd40faa3b942b6",
-  "created_at": 1796479091.974014,
-  "score_before": 1805,
-  "score_after": 1805
- },
- {
   "function": "actorTargetUpdate",
   "text": "[Released without compiling it once; notes not checked by a compile.] Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
   "by": "manual-4dfd40faa3b942b6",
@@ -5004,15 +4987,6 @@
   "score_before": 1925,
   "score_after": 1775,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4a1ad385612cfaca07c32fe2841b7d2325efb8192876a8d951670fe3e7e46833"
- },
- {
-  "function": "sub_0800F2B0",
-  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
-  "by": "manual-f89883bd6bb0486f",
-  "created_at": 1796479131.6140878,
-  "score_before": 1905,
-  "score_after": 1800,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:28ee0bedde716d731ce52db33e5cc1d4ec1df760237ee162d35b816e7deb6661"
  },
  {
   "function": "actorTargetUpdate",
@@ -11781,5 +11755,88 @@
   "score_before": 1005,
   "score_after": 1005,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:aafd7c51e26d77b89e372759f9c1b43f08f5a892dec1d5a7cc26908cfc455db5"
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363665.930384,
+  "score_before": 3205,
+  "score_after": 1905,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:28ee0bedde716d731ce52db33e5cc1d4ec1df760237ee162d35b816e7deb6661"
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
+  "by": "manual-4dfd40faa3b942b6",
+  "created_at": 1796479091.974014,
+  "score_before": 1805,
+  "score_after": 1805
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796479131.6140878,
+  "score_before": 1905,
+  "score_after": 1800,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:28ee0bedde716d731ce52db33e5cc1d4ec1df760237ee162d35b816e7deb6661"
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "jc-jj: saved best 1290 is NOT faithful (var_r1 = *var_r1 + gRelocBase reads an unset variable). Faithful typed C (resolve(curActorPtr,gRelocBase), u8 b4:1 clear for m0, arg0->m20(arg0) call) scores 2740; rows: the resolved pointer lands in r7, target keeps it in r8 (mov r8,r1) and never uses r7. prove_chain all on saved best: nothing.",
+  "by": "manual-aa4f3d6423ac4924",
+  "created_at": 1798094325.943451,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jj: no match; see note (saved 1290 is unfaithful; faithful 2740, r8 vs r7).",
+  "by": "manual-aa4f3d6423ac4924",
+  "created_at": 1798094329.832519,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1290 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798096138.682913,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:28ee0bedde716d731ce52db33e5cc1d4ec1df760237ee162d35b816e7deb6661"
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kb: STOP respelling. r8 without r7 = one basic block: local-alloc never uses r7; a C `if` resolve always splits the block. This source (handle resolve as inline asm holding its own branch) is instruction-identical to the ROM under the stock old_agbcc -O2, relocation targets checked by hand. NOT submitted: the judge refuses asm; needs a user decision. Not a compiler setting (-ffixed-r7 is not it). docs/learnings/finding/agbcc-r8-without-r7-is-one-basic-block.md. Diagnostic source:\nextern u32 gRelocBase;\nstatic inline void *res2(u16 **slot, u32 *anchor) { u16 *h = *slot; u32 base = *anchor; asm(\"cmp %0, #0\\n\\tbeq 1f\\n\\tldrh %0, [%0]\\n\\tadd %0, %0, %1\\n1:\" : \"=l\"(h) : \"l\"(base), \"0\"(h)); return h; }\nvoid setCmdByte(u8); void objTryAllocSlot(s32);\nvoid objRunAltCallback(void); void sub_0800F344(void);\nextern u16 *curActorPtr; extern u8 D_083C5258[];\ntypedef struct { u8 pad[8]; u8 m8, m9, mA, mB, mC; } An;\ntypedef struct Ob { u8 m0; u8 p1[4]; u8 m5; u8 p6[0x12]; An *m18; u8 p1c[4]; void (*m20)(struct Ob *); void (*m24)(void); u8 p28[0x1C]; s32 m44; } Ob;\nvoid sub_0800F2B0(Ob *o) {\n    u8 *a; u8 i; An *an;\n    a = res2(&curActorPtr, &gRelocBase);\n    objTryAllocSlot(0x3B);\n    { s32 m = -0x11; m &= o->m0; o->m0 = m; }\n    do { an = o->m18; } while (0);\n    { int k = 3; an->m8 = k; } an->m9 = 0; an->mB = 0; an->mC &= 0xF7;\n    o->m44 = 1;\n    i = o->m5 - 1;\n    setCmdByte(D_083C5258[i]);\n    *(u16 *)(a + 0xE4) |= 1 << (i + 1);\n    o->m24 = sub_0800F344;\n    o->m20 = (void (*)(Ob *))objRunAltCallback;\n    o->m20(o);\n}",
+  "by": "manual-83abe768c05f47b0",
+  "created_at": 1798102479.7787452,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "Tried -ffixed-r7 with a typed rewrite and the u16-handle resolve: not exact, best 1335 judged locally (saved best 1290 under default -O2). The plain resolve beat the dead o=0 form here. self->m0 = via s32 m = -0x11 gives the movs/rsbs; D_083C5258[u8 idx = self->m5 - 1]; callback stored as 0x0800F345. Open rows: resolve register order, add r8,#0xE4 in place. Profile not changed.",
+  "by": "manual-903aa4a251bd4fb6",
+  "created_at": 1798110360.578401,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lg: typed source with C resolve variants under reserved sets: best 1790 (-ffixed-r7), worse than saved 1290. No profile change.",
+  "by": "manual-036ffb80acab4ab4",
+  "created_at": 1798111402.069341,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_0800F2B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ly: confirmed jc-kb (r8 without r7); 10 faithful respellings stayed at r7 (about 2990-3300 judged locally). Nothing submitted. Do not spend more on it without a decision about inline asm.",
+  "by": "manual-d477365470a3403d",
+  "created_at": 1798113862.322956,
+  "score_before": 1290,
+  "score_after": 1290
  }
 ]
