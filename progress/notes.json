@@ -4273,15 +4273,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a05da34e917db01344b6b8120b04c9011c0f5d6681bcccb92f3f2ae5acf0690a"
  },
  {
-  "function": "sub_08001A3C",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2488 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383636.8635058,
-  "score_before": 4648,
-  "score_after": 2488,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7b49b157f8d2a6b87766626abc0aae4c006c2da9428370746e440b31295227f5"
- },
- {
   "function": "sub_08013874",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2505 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8978,15 +8969,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d3372136d3ab6e899f9a40b75a8f4917e189415c6e0f1f9da0721602aba93ac2"
  },
  {
-  "function": "sub_08001A3C",
-  "text": "Saved best 45: only r0/r1 swapped in the last block. Table is StageDef stages[15] {u16 map,m2,m4,m6; u8 m8; s32 entity} memCopy-ed from 0x080220D4. Tail: resolve(&curActorPtr,&gRelocBase) static inline (slot/anchor pointers) then ((Obj*)p)+0xE4 = 0xFFFF. Variant exact except one extra ldrh: inline resolve with do{base=*anchor;}while(0), h=(u16*)(u32)*h, then ((volatile Obj*)p)->mE4=0xFFFF (score 350, 2 rows: volatile read-back and padding). Non-volatile member store gives everything but the adds r0,r1,#0 address copy; pointer-local stores give the copy but load 0xFFFF via a HImode reg. Tried ~400 spellings + prove_chain.",
-  "by": "manual-22d0e3eebca14592",
-  "created_at": 1798060181.956465,
-  "score_before": 60,
-  "score_after": 45,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7b49b157f8d2a6b87766626abc0aae4c006c2da9428370746e440b31295227f5"
- },
- {
   "function": "sub_08000F04",
   "text": "Saved best 205: typed rewrite (Packed{u8 bits,len,extra,data[0x20]}); only the first loop latch differs (cmp r2,r4; bgt vs cmp r4,r2; blt). Loop 1 written for (i=0; total-1>i; i++) with `u8 x = src->data[i] ^ src->data[total-1]; buf[i]=x;`. With i < total-1 everything but the entry guard matches (350: cmp r4,r2;bge vs cmp r2,#0;ble). Tried do-while+if guard (load_mems hoists data[total-1], 265), s32/u8 counters, many loop/guard spellings.",
   "by": "manual-5b2ed7df99e14638",
@@ -10347,14 +10329,6 @@
   "created_at": 1798084861.615512,
   "score_before": 110,
   "score_after": 110
- },
- {
-  "function": "sub_08001A3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 45",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798084929.613388,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "objActorOutOfRange",
@@ -11720,5 +11694,56 @@
   "score_before": 1365,
   "score_after": 1365,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:b7eb7aff6a7c7a81b29a887bf287b16cd4f1046e849ba0c4a42a143e2baa7ab5"
+ },
+ {
+  "function": "sub_08001A3C",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2488 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383636.8635058,
+  "score_before": 4648,
+  "score_after": 2488,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7b49b157f8d2a6b87766626abc0aae4c006c2da9428370746e440b31295227f5"
+ },
+ {
+  "function": "sub_08001A3C",
+  "text": "Saved best 45: only r0/r1 swapped in the last block. Table is StageDef stages[15] {u16 map,m2,m4,m6; u8 m8; s32 entity} memCopy-ed from 0x080220D4. Tail: resolve(&curActorPtr,&gRelocBase) static inline (slot/anchor pointers) then ((Obj*)p)+0xE4 = 0xFFFF. Variant exact except one extra ldrh: inline resolve with do{base=*anchor;}while(0), h=(u16*)(u32)*h, then ((volatile Obj*)p)->mE4=0xFFFF (score 350, 2 rows: volatile read-back and padding). Non-volatile member store gives everything but the adds r0,r1,#0 address copy; pointer-local stores give the copy but load 0xFFFF via a HImode reg. Tried ~400 spellings + prove_chain.",
+  "by": "manual-22d0e3eebca14592",
+  "created_at": 1798060181.956465,
+  "score_before": 60,
+  "score_after": 45,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7b49b157f8d2a6b87766626abc0aae4c006c2da9428370746e440b31295227f5"
+ },
+ {
+  "function": "sub_08001A3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 45",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798084929.613388,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "sub_08001A3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 45 = resolve p/base in swapped registers (target p r1, base r0). ~150 resolve-form and temp-lever variants and prove_chain stay at 45.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798094847.525732,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "sub_08001A3C",
+  "text": "45 -> 35: do{}while(0) around clearPendingNumber() and around the last resolve, plus a never-true (u16)p & 0x10000 test before it (scaffolding, random fence search). Rest is register rows.",
+  "by": "manual-545fdd3e86cf4a90",
+  "created_at": 1798099572.870737,
+  "score_before": 45,
+  "score_after": 35,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7b49b157f8d2a6b87766626abc0aae4c006c2da9428370746e440b31295227f5"
+ },
+ {
+  "function": "sub_08001A3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-le: still 35. Tail variants (pp/bp order, inline resolve with slot/anchor, dead bit16) give 45-55 at best; fence_solver on the 45/55 forms finds no plan.",
+  "by": "manual-2dc976a834fa439d",
+  "created_at": 1798110424.143505,
+  "score_before": 35,
+  "score_after": 35
  }
 ]
