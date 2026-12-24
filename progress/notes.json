@@ -10197,14 +10197,6 @@
   "score_after": 10
  },
  {
-  "function": "sub_080009B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] trailing blob holds code",
-  "by": "manual-76a8351e6d6e4bda",
-  "created_at": 1798083171.079649,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0801D08E",
   "text": "[Released without compiling it once; notes not checked by a compile.] non-word-aligned register-setting stub that calls into the next function: looks hand-written",
   "by": "manual-76a8351e6d6e4bda",
@@ -11584,5 +11576,13 @@
   "created_at": 1798090026.563898,
   "score_before": 4500,
   "score_after": 4500
+ },
+ {
+  "function": "sub_080009B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] trailing blob holds code",
+  "by": "manual-76a8351e6d6e4bda",
+  "created_at": 1798083171.079649,
+  "score_before": null,
+  "score_after": null
  }
 ]
