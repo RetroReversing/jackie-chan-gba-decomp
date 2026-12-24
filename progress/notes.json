@@ -7633,15 +7633,6 @@
   "score_after": 1410
  },
  {
-  "function": "sub_080015C4",
-  "text": "jc-cq: saved 95, only registers differ (2110 before): first resolve base r1 (target r2, ldrh in place), loop flags resolve base r2 (target r4, tied to &D_03000000), fade block struct base r1 (target r0). What got it there: flags byte read as *(u8*) after a plain resolve; fade through struct pointer f with u8 lv = 0x1F, u16 z = 0 locals; s32 *flagp = &D_03003E6C shared by the last two tests; sub_080154E8 takes the handle; do{do{ }} around the store of the zero hit; dead bit16 test only on the 2nd and 3rd resolves.",
-  "by": "manual-f1a926d63568419f",
-  "created_at": 1798027596.83929,
-  "score_before": 14270,
-  "score_after": 95,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
- },
- {
   "function": "sub_0801E4C4",
   "text": "Profile probe: this saved C scores 1028 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2422 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7938,31 +7929,6 @@
   "score_after": 1700
  },
  {
-  "function": "sub_080015C4",
-  "text": "Saved best at 25 (old_agbcc -O2): 5 register rows, all in the offset-resolve helper sites. Target: site0 base in r2 with ldrh r0 in place, site1 base in r4 (reuses the &gRelocBase register); ours r1/ldrh r2 and r2. prove_chain all families (max-judged 0, 1906 children): nothing below 25. Tried: helper with args (125), ternary return (110), ~500 per-site helper shape combinations (best 25), call nested/macro forms (25), volatile u16 load in the helper (fixes ldrh r0 but not the base registers, 40; not submitted), anchor spellings, -O1/-O3/-fno-gcse/-g/agbcc (no gain).",
-  "by": "manual-f7d23b24496e41c6",
-  "created_at": 1798062144.764943,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "sub_080015C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Register-only stall at 25; see note.",
-  "by": "manual-f7d23b24496e41c6",
-  "created_at": 1798062147.325304,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "sub_080015C4",
-  "text": "jc-gd: saved 25 -> 15 (old_agbcc -O2), only site0 rows left (target ldr r2,[r4]; ldrh r0,[r0]; adds r0,r0,r2; ours r1/ldrh r2). What fixed site1 (r4): resolve written in the body with a shared u32 *bank = &gRelocBase, then at the 2nd resolve bank = (u32 *)*bank; and e = (u16 *)((u32)bank + (u32)e) after the dead bit16 test. Site0 ldrh in place: volatile u16 read or dead-tst form, but base stays r1 (30). Tried ~300 site0 spellings and prove_chain all families on the 15 (1984 children): nothing lower.",
-  "by": "manual-1831c773c5324457",
-  "created_at": 1798063011.460929,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
- },
- {
   "function": "sub_0800C820",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-gn read the saved best and the notes of jc-cq and jc-ce, which tried the remaining branch-length and copy-register rows at length; no new attempt made, moving to an untried function.",
   "by": "manual-1c1ba2a355b14b95",
@@ -8207,14 +8173,6 @@
   "score_after": 3120
  },
  {
-  "function": "sub_080015C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: 20 more site0 forms, floor 15",
-  "by": "manual-437fbb8b480f447e",
-  "created_at": 1798080520.793407,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "sub_0801A124",
   "text": "jc-hj 2026-12-24: saved best 595 (from 6202), faithful: goto outer+wait loops, `zz = i = 0`, `s32 k = 8; k &= keys;` for the first A-button test (stops the constant 8 being shared), lit0_ zero shared by m10/mE/final tmp. Remaining: target keeps 0x04000016 in r7 (ofs pointer) and reloads &gKeysPressed (ldr r1, later ldr r4) from ONE pool word. With `ofs` set before the first write and gKeysPressed used in both tests, gcse shares &gKeysPressed into r7 and ofs goes to r8. Writing the first test as *(u16*)0x03004FD0 and the later pointer as &gKeysPressed (or the reverse) gives the right registers and only small order diffs (675) but two pool words, so it cannot match; cast in both is shared like the symbol. Next: find a spelling that gives the pointer priority over the key address. Do not set lit0_ after tmp2 = lit0_ (read before set).",
   "by": "manual-748571d90d55483c",
@@ -8395,22 +8353,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59e4d240961404cbc864f8e0e6ad40ebeb2ff287c805c682cd3ffa6b9dc48edc"
  },
  {
-  "function": "sub_080015C4",
-  "text": "jc-hx: floor 15 again. Site0 resolve written with temp/u32/held/var_r0 as entry or base, one-expression base, u16 offset local: all 25 or worse.",
-  "by": "manual-cb6d21b9bdc344f7",
-  "created_at": 1798083459.638799,
-  "score_before": 15,
-  "score_after": 15
- },
- {
-  "function": "sub_080015C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hx: site0 entry/base spellings in the isolated judge, floor 15. Time limit reached.",
-  "by": "manual-cb6d21b9bdc344f7",
-  "created_at": 1798083756.323486,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "sub_080007A8",
   "text": "jc-hv: likely NOT agbcc output. Target ends pop {r4-r7,pc} (no interworking) and has `subs r6,#1; bne` with no cmp; old_agbcc/agbcc kept `cmp rX,#0` after subs in every test loop (-O1, -O2) and in ~1500 variants. Neighbours 0x080003B8-0x0800071E look hand-written (args in r0-r3 pushed/popped), so this may be hand asm too. Closest C (315 with old_agbcc -O1 -mno-thumb-interwork, register rows + that cmp; 1495 saved best stays in the app; profile not changed):\ntypedef struct { u32 key; void *p; } Entry;\nvoid *sub_08000710(void *);\n\nvoid sub_080007A8(void) {\n    u32 i;\n    u32 j;\n    u32 n;\n    u32 two = 2;\n    if (*(u8 *)0x03005128 >= two) {\n        Entry *e;\n        n = *(u8 *)0x03005128;\n        i = 0;\n        e = (Entry *)0x03005130;\n        do {\n            u32 k; void *p;\n            Entry *q;\n            k = *(u32 *)((u8 *)sub_08000710(e->p) + 0x64);\n e->key = k; p = e->p;\n            if (i != 0) {\n                j = i; q = e - 1;\n do { u32 uk = q->key; void *up = q->p; if (k >= uk) break; q[1].key = uk; q[1].p = up; q->key = k; q->p = p; q--; j--; } while (j != 0);\n            }\n            e++;\n            i++;\n        } while (i < n);\n    }\n}",
   "by": "manual-c392d98d7c564851",
@@ -8478,28 +8420,12 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
  },
  {
-  "function": "sub_080015C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 15 (3 min timeout)",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798084530.964371,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "sub_0801E006",
   "text": "jc-id: hand-written assembly: takes state in r4/r5/r8 from its caller, push {r6,lr}/pop {r6,pc}. Twin sub_0801E04E. Not C.",
   "by": "manual-607745aaeeea4e00",
   "created_at": 1798084835.633647,
   "score_before": 2110,
   "score_after": 2110
- },
- {
-  "function": "sub_080015C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: ~560 site0 dead-test bodies / base-variable forms: floor 15 (anchor=0 body gives in-place ldrh, base r1: 30)",
-  "by": "manual-303df24fe82b4992",
-  "created_at": 1798085065.753903,
-  "score_before": 15,
-  "score_after": 15
  },
  {
   "function": "sub_08020984",
@@ -8996,14 +8922,6 @@
   "created_at": 1798091984.389853,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "sub_080015C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-iy: still 15, no new submission. Cause read from old_agbcc -dg: site0 base pseudo conflicts only with e (r0) and high/long-lived pseudos, so global.c gives it r1. For r2 it needs r1 excluded: a conflicting, non-call-crossing pseudo that prefers r1 (regs_someone_prefers), or a hard r1 conflict.",
-  "by": "manual-c7ae36f0268a43ca",
-  "created_at": 1798092084.392041,
-  "score_before": 15,
-  "score_after": 15
  },
  {
   "function": "sub_08002004",
@@ -14315,5 +14233,194 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:80584b925ad5079ea724d26079ae89b3252717f13c2b42c855e93505e7d19ff0"
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "jc-cq: saved 95, only registers differ (2110 before): first resolve base r1 (target r2, ldrh in place), loop flags resolve base r2 (target r4, tied to &D_03000000), fade block struct base r1 (target r0). What got it there: flags byte read as *(u8*) after a plain resolve; fade through struct pointer f with u8 lv = 0x1F, u16 z = 0 locals; s32 *flagp = &D_03003E6C shared by the last two tests; sub_080154E8 takes the handle; do{do{ }} around the store of the zero hit; dead bit16 test only on the 2nd and 3rd resolves.",
+  "by": "manual-f1a926d63568419f",
+  "created_at": 1798027596.83929,
+  "score_before": 14270,
+  "score_after": 95,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "Saved best at 25 (old_agbcc -O2): 5 register rows, all in the offset-resolve helper sites. Target: site0 base in r2 with ldrh r0 in place, site1 base in r4 (reuses the &gRelocBase register); ours r1/ldrh r2 and r2. prove_chain all families (max-judged 0, 1906 children): nothing below 25. Tried: helper with args (125), ternary return (110), ~500 per-site helper shape combinations (best 25), call nested/macro forms (25), volatile u16 load in the helper (fixes ldrh r0 but not the base registers, 40; not submitted), anchor spellings, -O1/-O3/-fno-gcse/-g/agbcc (no gain).",
+  "by": "manual-f7d23b24496e41c6",
+  "created_at": 1798062144.764943,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Register-only stall at 25; see note.",
+  "by": "manual-f7d23b24496e41c6",
+  "created_at": 1798062147.325304,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "jc-gd: saved 25 -> 15 (old_agbcc -O2), only site0 rows left (target ldr r2,[r4]; ldrh r0,[r0]; adds r0,r0,r2; ours r1/ldrh r2). What fixed site1 (r4): resolve written in the body with a shared u32 *bank = &gRelocBase, then at the 2nd resolve bank = (u32 *)*bank; and e = (u16 *)((u32)bank + (u32)e) after the dead bit16 test. Site0 ldrh in place: volatile u16 read or dead-tst form, but base stays r1 (30). Tried ~300 site0 spellings and prove_chain all families on the 15 (1984 children): nothing lower.",
+  "by": "manual-1831c773c5324457",
+  "created_at": 1798063011.460929,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: 20 more site0 forms, floor 15",
+  "by": "manual-437fbb8b480f447e",
+  "created_at": 1798080520.793407,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "jc-hx: floor 15 again. Site0 resolve written with temp/u32/held/var_r0 as entry or base, one-expression base, u16 offset local: all 25 or worse.",
+  "by": "manual-cb6d21b9bdc344f7",
+  "created_at": 1798083459.638799,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hx: site0 entry/base spellings in the isolated judge, floor 15. Time limit reached.",
+  "by": "manual-cb6d21b9bdc344f7",
+  "created_at": 1798083756.323486,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 15 (3 min timeout)",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798084530.964371,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: ~560 site0 dead-test bodies / base-variable forms: floor 15 (anchor=0 body gives in-place ldrh, base r1: 30)",
+  "by": "manual-303df24fe82b4992",
+  "created_at": 1798085065.753903,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-iy: still 15, no new submission. Cause read from old_agbcc -dg: site0 base pseudo conflicts only with e (r0) and high/long-lived pseudos, so global.c gives it r1. For r2 it needs r1 excluded: a conflicting, non-call-crossing pseudo that prefers r1 (regs_someone_prefers), or a hard r1 conflict.",
+  "by": "manual-c7ae36f0268a43ca",
+  "created_at": 1798092084.392041,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 15 = base r1 vs r2 and loaded handle r2 vs r0 in the objGetFlag43C resolve. The dead 0x10000 test fixes the ldrh register but shifts later rows (30). ~170 variants of both resolve blocks stay >= 15.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798096024.884126,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "jc-ji: 15 = one resolve site before objGetFlag43C: target keeps the reloc base in r2 and does adds r0,r0,r2; ~70 local spellings of that site did not move it.",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798097721.415645,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 15: three register rows at the objGetFlag43C resolve.",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798097722.618465,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Request 1798063016-66b6 after.c (rule thumb_resolve_pair_last_base_in_bank_pointer) re-judged: 15, same as saved best; not exact. 3 register rows at the first resolve (target base in r2 via ldr r2,[r4], ours r1). prove_chain from after.c: first 400 of 2014 children, none below 15.",
+  "by": "manual-1e041bb5d6d5482b",
+  "created_at": 1798101409.545612,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jv: not attempted beyond reading the diff and notes (already swept by many sessions).",
+  "by": "manual-95c26203769a47f1",
+  "created_at": 1798102816.389387,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-le: still 15. 30 more resolve-helper forms: inline rv(handle, &base) with handle read first compiles identically (15); base pool loaded first gives 25. objGetFlag43C takes one argument.",
+  "by": "manual-2dc976a834fa439d",
+  "created_at": 1798110237.299151,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: looked only.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798112016.123144,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (15): base r1 vs r2 at the D_03005040 resolve. Writing that resolve like the line-216 one (&0x10000 clear, o=(u32)*(u16*)o) fixes the halfword register but scores 30 (shifts later registers); slot-address-first result local alone: no gain.",
+  "by": "manual-24ca6c898a29432d",
+  "created_at": 1798114451.14412,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "Fixed unfaithful objInitWorkBuffer() (now objInitWorkBuffer(sp0), r0 still holds it): still 15, 3 register rows in the curActorPtr resolve before the flags test. counterStart(7) is prototype-less with r1 untouched in the target (left as is).",
+  "by": "manual-9674025e7b8e4a92",
+  "created_at": 1798114697.313629,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (15): only the reloc base load before objGetFlag43C is in r1, target r2. About 25 spellings of that block stayed 15 or worse.",
+  "by": "manual-3db73a2bb1e9453c",
+  "created_at": 1798114956.376217,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mx: long long pass-through (sub_0800E5B4 finding) on the handle, base and loaded halfword of the D_03005040 resolve (~40 forms) and at every assignment/param in the function (65 places, pairs): best stays 15.",
+  "by": "manual-61a6c7aea0224125",
+  "created_at": 1798115816.306341,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "op-1: 15 stays; only the reloc base before objGetFlag43C is in r1, target r2. Diff and fence_solver only. Untried here: the resolver shapes that matched sub_080098B0 (address parameter reused for the handle, zero-seeded result) and sub_080134A0 (copy, then overwrite the original).",
+  "by": "manual-9e0ffa689deb4df8",
+  "created_at": 1798119990.1661189,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "Still 15 (3 registers in the first handle resolve). A never-true `if ((s32)o < 0) o = 0;` after the halfword load gives `ldrh r0,[r0]` (30 overall): the base is still r1 and the target has r2, and three later reload registers move by one. So the target's halfword load is probably a reload, not a kept local. 1110 forms tried (test constant, arm, fences, test on the base after the join); none below 15.",
+  "by": "manual-69de3fd550234a40",
+  "created_at": 1798125946.279829,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
  }
 ]
