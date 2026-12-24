@@ -495,15 +495,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3cf1223d08b0181d1c3ddaee331a94ff2c99cde7f8bc868d6357649c97a45905"
  },
  {
-  "function": "sub_0800C488",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3210 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3665 under its own settings (the saved C: 3500); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338713.667101,
-  "score_before": 3500,
-  "score_after": 3210,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:93ca43f58157a014294c92250f6a55ad105ceaed4cae875dbd6c741edfafee50"
- },
- {
   "function": "objFindMatchingSlot",
   "text": "Profile probe: this saved C scores 2537 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3162 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7998,14 +7989,6 @@
   "score_after": 1000
  },
  {
-  "function": "sub_0800C488",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released: handle-resolve shape where the inner beq lands on a lone b (see docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md).",
-  "by": "manual-81fc920b072d4580",
-  "created_at": 1798048234.271914,
-  "score_before": 1645,
-  "score_after": 1645
- },
- {
   "function": "sub_0801EBF8",
   "text": "jc-ez: target has a delay of .inst 0x1C1B plus three nops between two DMA1CNT_H writes (asm in the original macro). Plain C cannot emit it; not worked further.",
   "by": "manual-7c7fb2eca41b434c",
@@ -14064,5 +14047,64 @@
   "score_before": 50,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
+ },
+ {
+  "function": "sub_0800C488",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3210 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3665 under its own settings (the saved C: 3500); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338713.667101,
+  "score_before": 3500,
+  "score_after": 3210,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:93ca43f58157a014294c92250f6a55ad105ceaed4cae875dbd6c741edfafee50"
+ },
+ {
+  "function": "sub_0800C488",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released: handle-resolve shape where the inner beq lands on a lone b (see docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md).",
+  "by": "manual-81fc920b072d4580",
+  "created_at": 1798048234.271914,
+  "score_before": 1645,
+  "score_after": 1645
+ },
+ {
+  "function": "sub_0800C488",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1645 within 3 min Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798098011.843202,
+  "score_before": 1645,
+  "score_after": 1645,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:93ca43f58157a014294c92250f6a55ad105ceaed4cae875dbd6c741edfafee50"
+ },
+ {
+  "function": "sub_0800C488",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lb: looked only; saved best 10 is the lone inner-resolve beq-to-b row (docs/learnings/finding/gba-handle-resolve-beq-to-b-unsolved.md); not attempted further.",
+  "by": "manual-55509d102b524c63",
+  "created_at": 1798110529.653761,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C488",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: not worked; lone inner-resolve beq-to-b row.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111659.704715,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C488",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115431.196695,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C488",
+  "text": "Claimed by accident; saved best rechecked at 10 (beq onto the b of the null arm, see gba-handle-resolve-beq-to-b-is-inline-asm). Nothing new tried.",
+  "by": "manual-63937e16dd26410d",
+  "created_at": 1798119552.850154,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:93ca43f58157a014294c92250f6a55ad105ceaed4cae875dbd6c741edfafee50"
  }
 ]
