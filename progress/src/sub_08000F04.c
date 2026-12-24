@@ -13,10 +13,8 @@ void sub_08000F04(Packed *src, u8 *dst)
     u8 out;
 
     total = src->len + src->extra;
-    for (i = 0; total - 1 > i; i++) {
-            u8 x = src->data[i] ^ src->data[total - 1];
-            buf[i] = x;
-    }
+    i = 0;
+    { int n = total - 1; if (n > i) { do { int k; do { k = n; } while (0); { u8 x = src->data[i] ^ src->data[k]; buf[i] = x; } do { n = k; } while (0); } while (++i < n); } }
     buf[total - 1] = src->data[total - 1];
     key = 0x17;
     mask = (1 << src->bits) - 1;
@@ -39,3 +37,5 @@ void sub_08000F04(Packed *src, u8 *dst)
     }
     dst[out] = bitReverseByte(acc >> 8);
 }
+
+

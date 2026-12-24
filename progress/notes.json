@@ -7142,14 +7142,6 @@
   "score_after": 1090
  },
  {
-  "function": "sub_08000F04",
-  "text": "Profile probe: this saved C scores 3705 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 6097 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797288866.698626,
-  "score_before": 6097,
-  "score_after": 3705
- },
- {
   "function": "sub_0801CB5E",
   "text": "Profile probe: this saved C scores 4830 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 5715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8926,15 +8918,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d3372136d3ab6e899f9a40b75a8f4917e189415c6e0f1f9da0721602aba93ac2"
  },
  {
-  "function": "sub_08000F04",
-  "text": "Saved best 205: typed rewrite (Packed{u8 bits,len,extra,data[0x20]}); only the first loop latch differs (cmp r2,r4; bgt vs cmp r4,r2; blt). Loop 1 written for (i=0; total-1>i; i++) with `u8 x = src->data[i] ^ src->data[total-1]; buf[i]=x;`. With i < total-1 everything but the entry guard matches (350: cmp r4,r2;bge vs cmp r2,#0;ble). Tried do-while+if guard (load_mems hoists data[total-1], 265), s32/u8 counters, many loop/guard spellings.",
-  "by": "manual-5b2ed7df99e14638",
-  "created_at": 1798060380.828533,
-  "score_before": 350,
-  "score_after": 205,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
- },
- {
   "function": "sub_08003ADC",
   "text": "Typed shape reaches ~2025-2315 (saved 1765): gKeysPressed & 0x40/0x80/1 arms; 20-byte records D_03004B70 {u8 animA@4, animB@5; u16* handle@8}; static inline Resolve(handle,&gRelocBase) + SetAnim (id, frame=0, timer=0, byte0xC &= 0xF7); shared tail by goto; item=&table[D_03000B38] per arm, again after D_03000B38=next. Left: target keeps next in r12, table r5, bank r4, &D_03000B38 r6; ours gets next in r5 and table in ip.",
   "by": "manual-b5b1eec679db4a32",
@@ -8942,15 +8925,6 @@
   "score_before": 2555,
   "score_after": 2555,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c0009a9e81c88fff302360cc2c529ea855b78b584cbc94f53463c2e0f32452f"
- },
- {
-  "function": "sub_08000F04",
-  "text": "Sibling sub_08000E44 is matched (same first XOR loop, for (i=0;i<total-1;i++) { u8 x = data[i] ^ data[total-1]; buf[i] = x; } over Packed{u8 bits,len,extra,data[0x20]}); start from its saved C. In 0F04 the loop guard is cmp r2,#0 instead.",
-  "by": "manual-5b2ed7df99e14638",
-  "created_at": 1798060551.799121,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
  },
  {
   "function": "sub_0800C390",
@@ -9584,14 +9558,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
  },
  {
-  "function": "sub_08000F04",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: ~200 loop/guard forms on the 205 best; prove_chain all nothing below. i<total-1 gives latch right but guard cmp r4,r2; total-1>i gives guard right, latch swapped; do-while hoists data[total-1].",
-  "by": "manual-c1017faa41dd474e",
-  "created_at": 1798078376.322434,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "sub_0800D9E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: has conditional branch onto a lone b in the handle resolve; not tried.",
   "by": "manual-c1017faa41dd474e",
@@ -10083,22 +10049,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
  },
  {
-  "function": "sub_08000F04",
-  "text": "jc-hx: ~350 more first-loop forms (separate u8..u32 counter, n local, do-while/guard/while variants): 205 floor stands.",
-  "by": "manual-cb6d21b9bdc344f7",
-  "created_at": 1798083724.663427,
-  "score_before": 205,
-  "score_after": 205
- },
- {
-  "function": "sub_08000F04",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hx: tried about 350 first-loop forms in the isolated judge, floor 205 (latch operand order). Time limit reached.",
-  "by": "manual-cb6d21b9bdc344f7",
-  "created_at": 1798083755.087456,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "sub_080015C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hx: site0 entry/base spellings in the isolated judge, floor 15. Time limit reached.",
   "by": "manual-cb6d21b9bdc344f7",
@@ -10380,14 +10330,6 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 205",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798085698.875774,
-  "score_before": 205,
-  "score_after": 205
- },
- {
-  "function": "sub_08000F04",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 205",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798085833.255722,
   "score_before": 205,
   "score_after": 205
  },
@@ -11838,5 +11780,129 @@
   "created_at": 1798113862.322956,
   "score_before": 1290,
   "score_after": 1290
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "Profile probe: this saved C scores 3705 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 6097 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797288866.698626,
+  "score_before": 6097,
+  "score_after": 3705
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "Saved best 205: typed rewrite (Packed{u8 bits,len,extra,data[0x20]}); only the first loop latch differs (cmp r2,r4; bgt vs cmp r4,r2; blt). Loop 1 written for (i=0; total-1>i; i++) with `u8 x = src->data[i] ^ src->data[total-1]; buf[i]=x;`. With i < total-1 everything but the entry guard matches (350: cmp r4,r2;bge vs cmp r2,#0;ble). Tried do-while+if guard (load_mems hoists data[total-1], 265), s32/u8 counters, many loop/guard spellings.",
+  "by": "manual-5b2ed7df99e14638",
+  "created_at": 1798060380.828533,
+  "score_before": 350,
+  "score_after": 205,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "Sibling sub_08000E44 is matched (same first XOR loop, for (i=0;i<total-1;i++) { u8 x = data[i] ^ data[total-1]; buf[i] = x; } over Packed{u8 bits,len,extra,data[0x20]}); start from its saved C. In 0F04 the loop guard is cmp r2,#0 instead.",
+  "by": "manual-5b2ed7df99e14638",
+  "created_at": 1798060551.799121,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: ~200 loop/guard forms on the 205 best; prove_chain all nothing below. i<total-1 gives latch right but guard cmp r4,r2; total-1>i gives guard right, latch swapped; do-while hoists data[total-1].",
+  "by": "manual-c1017faa41dd474e",
+  "created_at": 1798078376.322434,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "jc-hx: ~350 more first-loop forms (separate u8..u32 counter, n local, do-while/guard/while variants): 205 floor stands.",
+  "by": "manual-cb6d21b9bdc344f7",
+  "created_at": 1798083724.663427,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hx: tried about 350 first-loop forms in the isolated judge, floor 205 (latch operand order). Time limit reached.",
+  "by": "manual-cb6d21b9bdc344f7",
+  "created_at": 1798083755.087456,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 205",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798085833.255722,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 205 = first loop's bottom test: target cmp i,n; blt, ours cmp n,i; bgt. 'i < total - 1' gives the right bottom test but guard cmp i,n instead of cmp n,0. ~500 loop/condition/body spellings and prove_chain stay at 205.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798095631.766437,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kf: 205 is only loop-bottom operand order (target cmp r4,r2;blt, top cmp r2,#0;ble). 'i < total-1' fixes bottom but top becomes cmp r4,r2;bge (350); 20 loop spellings + 4500 random fence variants no gain",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798102616.476469,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "jc-ki: 205 -> 190 (submitted). First loop: i=0; if (total-1 > i) { loop: {body} if (++i < total-1) goto loop; } gives the target latch cmp i,n;blt and guard cmp n,0 with no hoisted load (the do-while form scores 265: loop.c hoists data[total-1]). Left: total-1 is recomputed in the loop instead of held in r2, and src+3 is not hoisted into r3; s32 n / u8 *d locals for them push src out of r8 (1712-2082). prove_chain all on the 190 finds nothing. Repair request filed.",
+  "by": "manual-caa3767c7ec54416",
+  "created_at": 1798104604.561066,
+  "score_before": 205,
+  "score_after": 190,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-km: saved 190 is prove_chain all --max-judged 0 clean (938 children). ~350 more forms. Finding: target has a for-loop shape (src+3 hoisted, data[n] load not hoisted) but guard cmp n,0 + latch cmp i,n: for(i=0;total-1>i;i++){u8 x=..;buf[i]=x;}=205 (latch swapped), i<total-1 =350 (guard), guard+do-while =265 (loop.c hoists data[total-1]; do{}while(0)/switch/label/if in body do not stop it). Inline helpers >=500.",
+  "by": "manual-99f58dc2a27d4025",
+  "created_at": 1798105288.516119,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ky: still 190. Lead: `for (i = 0; total - 1 > i; i++) { u8 x = data[i] ^ data[total-1]; buf[i] = x; }` gets total in r5, the single hoisted total-1 and all registers right; only the bottom compare is reversed (cmp r2,r4; bgt vs cmp r4,r2; blt) = 205. With `i < total - 1` only the guard differs (cmp r4,r2; bge vs cmp r2,#0; ble) = 350. Need guard with i second but bottom with i first; ~1500 loop spellings did not get both.",
+  "by": "manual-ea3484ba9bb34283",
+  "created_at": 1798109276.338463,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-le: 190/205 unchanged. ~60 more forms (do-while with 10 store/load spellings and do{}while(0) placements, pointer locals, n locals). cse.c fold_rtx only swaps constants to 2nd operand for EQ/NE/commutative, so guard cmp n,0 must come from a GT test (total-1 > i) and latch blt from i < n: two different source tests; do-while then hoists the data[n] load. fence_solver on the goto form: no plan.",
+  "by": "manual-2dc976a834fa439d",
+  "created_at": 1798110128.311831,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mc: ported sub_08000CE8 for-loop spelling. A for loop with x=data[i]; x^=data[total-1] puts every register right (350) but guard is cmp r4,r2;bge; target has cmp r2,#0;ble (if (total-1>0) keeps total in r6 or r3, 255-265). Saved 190 not beaten.",
+  "by": "manual-1162b62b309242eb",
+  "created_at": 1798114445.361086,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "sub_08000F04",
+  "text": "jc-mo: 190 unchanged. New: `if (total - 1 > 0) for (; i < total - 1; i++)` = 475 has EVERY target register right; only extra is the for inner guard (cmp r4,r2; bge). So the job is to lose that guard. do-while after the if (265) hoists the data[total-1] load; an always-true test inside the body (if (total > 0)) keeps the load in the loop (maybe_never) but its own cmp survives (480). Int index with (u8)(j+1), for(;;)+break, shift/mask always-true tests, n=total-1 in the condition, agbcc: none better.",
+  "by": "manual-8576346661fc403f",
+  "created_at": 1798115466.241656,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ca14628a35dd041026fe9b0487380941aa9c61c3b60da6324a22b2fe49658513"
  }
 ]
