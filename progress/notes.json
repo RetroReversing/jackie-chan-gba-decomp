@@ -5134,15 +5134,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
  },
  {
-  "function": "sub_08013C48",
-  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:4005,fixed_address_indexed_array:3770 from 5055; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495578.121153,
-  "score_before": 7050,
-  "score_after": 3770,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ba81f4b94d034669b89ee6a64417e8b0b2a532cba9c936ffa99be1d7c94e1d4"
- },
- {
   "function": "objAssignSpritePriorities",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:4948 from 5078; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -8903,5 +8894,14 @@
   "score_before": 2825,
   "score_after": 1395,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0927cb0f769800d05b3dadd40ae5517f01c90724279c0dd9431e1f1138121a5f"
+ },
+ {
+  "function": "sub_08013C48",
+  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:4005,fixed_address_indexed_array:3770 from 5055; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495578.121153,
+  "score_before": 7050,
+  "score_after": 3770,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ba81f4b94d034669b89ee6a64417e8b0b2a532cba9c936ffa99be1d7c94e1d4"
  }
 ]
