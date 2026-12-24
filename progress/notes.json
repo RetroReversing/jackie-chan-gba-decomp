@@ -4623,15 +4623,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ebf2037f3a5e45174ec1f199c7a5a0775a4e682b90144f2a3e37c6650e9d137d"
  },
  {
-  "function": "sub_0800CA7C",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 18330 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383659.793003,
-  "score_before": 28225,
-  "score_after": 18330,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:9da7336a87408209d6d79b95d86f965297d7af500d72d0f0a2c5cc94d1f9fb0f"
- },
- {
   "function": "actorRandomizeTarget",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 18900 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -11380,15 +11371,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4d5de802c94a77c2999ac3720c2aebe1ff7f69fe06405c0f16ccf0abe4300170"
  },
  {
-  "function": "sub_0800CA7C",
-  "text": "Best 40 (saved; from 13670): a typed C rewrite, same compiler and flags. Only 4 rows left, all the same: in the 4 inlined trigger() handle resolves the inner `beq` must land on the then-arm's `b join`, ours goes straight to the join (jump2 follows the jump; a jump2 dump shows only loop notes between label and `b`). Tried without gain: do/while, for, while, switch, statement-expression and returning-inline forms, extra dead masks, -fno-thread-jumps (80), prove_chain --families all from 40 (no child). What moved it: argument_weight_scope (7760 to 950); leaving a dead bit-8 byte mask instead of the bit-16 one after the load (950 to 40, decomp-repair rule thumb_dead_handle_mask_byte_width, PR 5336). Scaffolding: the dead masks and `do {} while (0)` in resolve_entry()/trigger().",
-  "by": "manual-56fe40401f5048f9",
-  "created_at": 1798090551.704697,
-  "score_before": 8175,
-  "score_after": 40,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:9da7336a87408209d6d79b95d86f965297d7af500d72d0f0a2c5cc94d1f9fb0f"
- },
- {
   "function": "sub_0801DBAC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Looks hand-written assembly, not agbcc: loads r2/r3 before push, beq to 0x0801DBA2 (before the function start, into the previous code), mov r5,sp; subs r5,#0x20; mov sp,r5 frame, unused literal 0x2E575A4C. LZW-style (9..12 bit codes) decompressor. Not attempted in C.",
   "by": "manual-c7ae36f0268a43ca",
@@ -12528,14 +12510,6 @@
   "score_after": 15
  },
  {
-  "function": "sub_0800CA7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 40 = only four guard beq targets; in the target each lands on a lone b (excluded shape). Not worked.",
-  "by": "manual-1529515b71fc4429",
-  "created_at": 1798096025.486657,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "sub_08007334",
   "text": "jc-jd sweep: children to 1000 pass self as an extra first argument to actorStopFacingStep (passthrough_argument); target passes only the resolved pointer in r0, so NOT submitted. Without it the other edits score 1565. Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
@@ -13525,14 +13499,6 @@
   "created_at": 1798102987.396459,
   "score_before": 10145,
   "score_after": 10145
- },
- {
-  "function": "sub_0800CA7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jv: lone-b shape, not worked.",
-  "by": "manual-95c26203769a47f1",
-  "created_at": 1798102997.549725,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "sub_08018ED0",
@@ -15603,14 +15569,6 @@
   "score_after": 70
  },
  {
-  "function": "sub_0800CA7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mk: 40 = four inner guard beqs that land on the join b. Not the long-branch form (join is a few bytes away). agbcc -O2 is far worse (10570). See docs/learnings/finding/gba-handle-resolve-beq-to-b-is-inline-asm.md.",
-  "by": "manual-3597a1d62c924c05",
-  "created_at": 1798114053.209899,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "sub_0800B9D0",
   "text": "jc-mk: 75 -> 50 (saved). The sprite |= 0x10 register swap is fixed by writing through a struct member in a static inline: ((struct { u8 pad[0xC]; u8 mC; } *)e->sprite)->mC |= 0x10 (byte casts and the bitfield all stayed at 75). Only the 5 inner guard beqs remain: each lands on the join b (a few bytes away, not the long-branch form). See docs/learnings/finding/gba-handle-resolve-beq-to-b-is-inline-asm.md. agbcc -O2 is far worse (15475).",
   "by": "manual-3597a1d62c924c05",
@@ -16626,5 +16584,47 @@
   "created_at": 1798128763.461017,
   "score_before": 60,
   "score_after": 60
+ },
+ {
+  "function": "sub_0800CA7C",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 18330 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383659.793003,
+  "score_before": 28225,
+  "score_after": 18330,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:9da7336a87408209d6d79b95d86f965297d7af500d72d0f0a2c5cc94d1f9fb0f"
+ },
+ {
+  "function": "sub_0800CA7C",
+  "text": "Best 40 (saved; from 13670): a typed C rewrite, same compiler and flags. Only 4 rows left, all the same: in the 4 inlined trigger() handle resolves the inner `beq` must land on the then-arm's `b join`, ours goes straight to the join (jump2 follows the jump; a jump2 dump shows only loop notes between label and `b`). Tried without gain: do/while, for, while, switch, statement-expression and returning-inline forms, extra dead masks, -fno-thread-jumps (80), prove_chain --families all from 40 (no child). What moved it: argument_weight_scope (7760 to 950); leaving a dead bit-8 byte mask instead of the bit-16 one after the load (950 to 40, decomp-repair rule thumb_dead_handle_mask_byte_width, PR 5336). Scaffolding: the dead masks and `do {} while (0)` in resolve_entry()/trigger().",
+  "by": "manual-56fe40401f5048f9",
+  "created_at": 1798090551.704697,
+  "score_before": 8175,
+  "score_after": 40,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:9da7336a87408209d6d79b95d86f965297d7af500d72d0f0a2c5cc94d1f9fb0f"
+ },
+ {
+  "function": "sub_0800CA7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 40 = only four guard beq targets; in the target each lands on a lone b (excluded shape). Not worked.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798096025.486657,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "sub_0800CA7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jv: lone-b shape, not worked.",
+  "by": "manual-95c26203769a47f1",
+  "created_at": 1798102997.549725,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "sub_0800CA7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mk: 40 = four inner guard beqs that land on the join b. Not the long-branch form (join is a few bytes away). agbcc -O2 is far worse (10570). See docs/learnings/finding/gba-handle-resolve-beq-to-b-is-inline-asm.md.",
+  "by": "manual-3597a1d62c924c05",
+  "created_at": 1798114053.209899,
+  "score_before": 40,
+  "score_after": 40
  }
 ]
