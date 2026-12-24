@@ -42,7 +42,7 @@ extern u8 gPhaseStarted;
 extern u8 D_03003C84;
 extern s8 D_03003DF8;
 extern s32 gSequenceEnabled;
-extern s32 D_03003E08;
+extern s32 gLevelHandle;
 extern s32 D_03003E0C;
 extern u8 D_03003E10;
 extern s32 gNewScore;
@@ -193,7 +193,7 @@ D_03000A40 = k;
 }
 }
 }
-mapStreamEdges(D_03003E08, 0x03003E30);
+mapStreamEdges(gLevelHandle, 0x03003E30);
 objUpdateAll();
 objAssignSpritePriorities();
 flushPendingNumber();

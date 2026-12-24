@@ -8,7 +8,7 @@ void sub_08005720(Spr *, Box *, Rect *);
 void rectOverlapCenter(Rect *, Rect *, u16 *, u16 *);
 u16 *sub_08004550(s32, u16, u16);
 void sub_0800530C(Obj *, Obj *, u8);
-void sub_0801BE48(void *, Spr *, s32);
+void glyphSetFont(void *, Spr *, s32);
 void sub_08018F94(s32);
 extern u32 gRelocBase;
 extern u8 D_03004B20;
@@ -130,7 +130,7 @@ void actorResolveHit(Obj *a, Obj *b) {
         if ((u32)h & 0x10000) h = 0;
         h = (u16 *)((u32)h + (u32)anchor);
     }
-        sub_0801BE48(&D_03004B20, ((Obj *)h)->m18, 0x31);
+        glyphSetFont(&D_03004B20, ((Obj *)h)->m18, 0x31);
         dead_count_0 = (u8)(u32)o;
         sub_08018F94(0x21);
     }

@@ -17,7 +17,7 @@ void sub_0801CCD6(Ctl *);
 void sub_0801CCBC(Ctl *);
 void sub_0801BBBA(u8 *);
 void sub_0801BE90(u8 *, s32);
-void sub_08001A3C(u8);
+void stageLoadLevel(u8);
 void objSpawnEntity(s32);
 void flagSavedObjRefs(void);
 void setEaseTarget(u8);
@@ -74,7 +74,7 @@ void stageSetup(void) {
     sub_0801BBBA(D_03004B20);
     sub_0801BE90(D_03004B20, 0);
     sub_0801CCBC(ctl);
-    sub_08001A3C(gSequenceStage);
+    stageLoadLevel(gSequenceStage);
     objSpawnEntity(0x96);
     objSpawnEntity(0x97);
     flagSavedObjRefs();

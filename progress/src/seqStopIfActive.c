@@ -20,7 +20,7 @@ M2C_UNK sub_0801F80C();                             /* extern */
 
 /**
  * Stops the current sound sequence when one is active. If seqActive is nonzero it calls sub_0801F80C
- * to stop the playback and then clears the flag. It is called from three places (sub_08001A3C,
+ * to stop the playback and then clears the flag. It is called from three places (stageLoadLevel,
  * saveSlotTransfer, menuMoveCursor) and is a guess from the names of the flag and the callee.
  */
 void seqStopIfActive(void) {

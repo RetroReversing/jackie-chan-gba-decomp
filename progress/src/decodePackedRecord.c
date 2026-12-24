@@ -1,7 +1,7 @@
 typedef struct { u8 bits; u8 len; u8 extra; u8 data[0x20]; } Packed;
 extern u8 bitReverseByte(u32);
 
-void sub_08000F04(Packed *src, u8 *dst)
+void decodePackedRecord(Packed *src, u8 *dst)
 {
     u8 buf[0x20];
     u8 total;

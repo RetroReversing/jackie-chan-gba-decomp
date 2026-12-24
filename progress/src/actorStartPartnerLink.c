@@ -18,13 +18,19 @@ static inline void setAnim(Data *d, int anim) {
     d->flags &= ~8;
 }
 
-void sub_0800D504(Obj *obj, s32 mode) {
-    u8 *g = (u8 *)0x03005030;
-    u16 **slot = &obj->partner;
+/**
+ * Links obj to its partner actor, found through the obj->partner reference, and gives both a group id
+ * from the byte table at 0x03005030. If the partner is type 4, both take a pairing animation (mode 0
+ * also sets the hold state) and the partner runs its alt callback. Otherwise obj switches to
+ * actorMoveBody and the partner is flagged.
+ */
+void actorStartPartnerLink(Obj *obj, s32 mode) {
+    u8 *groupBytes = (u8 *)0x03005030;
+    u16 **partnerSlot = &obj->partner;
     u32 *anchor = &gRelocBase;
     Obj *partner;
     u32 o, base;
-    o = (u32)*slot;
+    o = (u32)*partnerSlot;
     do { base = *anchor; } while (0);
     if (o != 0) {
         o = *(u16 *)o;
@@ -35,7 +41,7 @@ void sub_0800D504(Obj *obj, s32 mode) {
     o = 0x14;
     obj->timer = o;
     obj->count++;
-    partner->group = obj->group = g[1];
+    partner->group = obj->group = groupBytes[1];
     if (partner->type == 4) {
         if (mode == 0) {
             setAnim(obj->data, 0x2A);

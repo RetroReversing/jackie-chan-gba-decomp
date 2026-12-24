@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 /**
  * Stores a 16-bit mode value at offset 0x0E of the scene record at 0x03002C18. Scene setup in
- * sub_08001A3C calls it with mode 4 while it loads a new scene.
+ * stageLoadLevel calls it with mode 4 while it loads a new scene.
  */
 void setSceneMode(u8 mode) {
 char *__repair_addr;

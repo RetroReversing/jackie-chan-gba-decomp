@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798129220.8282,
- "revision": 6288,
+ "saved_at": 1798129371.578449,
+ "revision": 6303,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1737,16 +1737,6 @@
     "-ffixed-r9",
     "-ffixed-r10"
    ]
-  },
-  "51232:134268960": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "sub_0800C820",
-   "vram": 134268960
   }
  },
  "instructions": "",
@@ -1915,8 +1905,7 @@
   "local_source_17179870336": "common_local_source_17179870336.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -2114,7 +2103,7 @@
    "matched_by": "manual-5b2ed7df99e14638",
    "readable": false
   },
-  "sub_08000F04": {
+  "decodePackedRecord": {
    "vram": 134221572,
    "matched_by": "manual-032db5fab89d4d2f",
    "readable": false
@@ -2174,10 +2163,10 @@
    "matched_by": "manual-180cae8d0b944ae4",
    "readable": true
   },
-  "sub_08001A3C": {
+  "stageLoadLevel": {
    "vram": 134224444,
    "matched_by": "manual-001565c453b1477c",
-   "readable": false
+   "readable": true
   },
   "stageSetup": {
    "vram": 134224720,
@@ -3749,10 +3738,10 @@
    "matched_by": "manual-9e7e8e3f96214ace",
    "readable": true
   },
-  "sub_0800C820": {
+  "actorStepScriptCursor": {
    "vram": 134268960,
    "matched_by": "manual-8c1c16fc6d794116",
-   "readable": false
+   "readable": true
   },
   "actorRunScriptStep": {
    "vram": 134269368,
@@ -3834,10 +3823,10 @@
    "matched_by": "manual-4f66d1f21a644f96",
    "readable": true
   },
-  "sub_0800D504": {
+  "actorStartPartnerLink": {
    "vram": 134272260,
    "matched_by": "manual-4c4e98a96d0b43ae",
-   "readable": false
+   "readable": true
   },
   "scriptCursorInit": {
    "vram": 134272532,
@@ -4744,10 +4733,10 @@
    "matched_by": "manual-3aeac968bf29491f",
    "readable": true
   },
-  "sub_08014D84": {
+  "actorChaseTarget": {
    "vram": 134303108,
    "matched_by": "manual-d4fe6da02eaf44b9",
-   "readable": false
+   "readable": true
   },
   "objStartRandomAnim": {
    "vram": 134303388,
@@ -6399,10 +6388,10 @@
    "matched_by": "manual-7cf612d0418840df",
    "readable": true
   },
-  "sub_0801AC04": {
+  "textSpawnString": {
    "vram": 134327300,
    "matched_by": "manual-23637adc4d784d83",
-   "readable": false
+   "readable": true
   },
   "sub_0801AD20": {
    "vram": 134327584,
@@ -6419,10 +6408,10 @@
    "matched_by": "manual-e1bebd85621449c0",
    "readable": false
   },
-  "sub_0801B410": {
+  "menuRunLoop": {
    "vram": 134329360,
    "matched_by": "manual-f7d23b24496e41c6",
-   "readable": false
+   "readable": true
   },
   "screenRunUntilBPressed": {
    "vram": 134329624,
@@ -6461,8 +6450,8 @@
   },
   "sub_0801B8B4": {
    "vram": 134330548,
-   "best_score": 900,
-   "best_by": "manual-180cae8d0b944ae4"
+   "matched_by": "manual-b14539f9e71a4301",
+   "readable": false
   },
   "resetSceneState": {
    "vram": 134330920,
@@ -6569,7 +6558,7 @@
    "best_score": 900,
    "best_by": "autopilot"
   },
-  "sub_0801BE48": {
+  "glyphSetFont": {
    "vram": 134331976,
    "best_score": 330,
    "best_by": ""
@@ -6639,7 +6628,7 @@
    "best_score": 230,
    "best_by": ""
   },
-  "sub_0801C35C": {
+  "glyphGetWidth": {
    "vram": 134333276,
    "best_score": 230,
    "best_by": ""
@@ -7803,7 +7792,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08000F04",
+   "name": "decodePackedRecord",
    "vram": 134221572,
    "size": 260,
    "status": "open"
@@ -7875,7 +7864,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08001A3C",
+   "name": "stageLoadLevel",
    "vram": 134224444,
    "size": 276,
    "status": "open"
@@ -9771,7 +9760,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800C820",
+   "name": "actorStepScriptCursor",
    "vram": 134268960,
    "size": 408,
    "status": "open"
@@ -9873,7 +9862,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800D504",
+   "name": "actorStartPartnerLink",
    "vram": 134272260,
    "size": 272,
    "status": "open"
@@ -10965,7 +10954,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08014D84",
+   "name": "actorChaseTarget",
    "vram": 134303108,
    "size": 280,
    "status": "open"
@@ -12963,7 +12952,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801AC04",
+   "name": "textSpawnString",
    "vram": 134327300,
    "size": 284,
    "status": "open"
@@ -12987,7 +12976,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801B410",
+   "name": "menuRunLoop",
    "vram": 134329360,
    "size": 262,
    "status": "open"
@@ -13037,7 +13026,7 @@
   {
    "name": "sub_0801B8B4",
    "vram": 134330548,
-   "size": 354,
+   "size": 372,
    "status": "open"
   },
   {
@@ -13173,7 +13162,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801BE48",
+   "name": "glyphSetFont",
    "vram": 134331976,
    "size": 14,
    "status": "open"
@@ -13299,7 +13288,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801C35C",
+   "name": "glyphGetWidth",
    "vram": 134333276,
    "size": 14,
    "status": "open"
@@ -14693,6 +14682,12 @@
    "kind": "data"
   },
   {
+   "name": "gLastSpriteFrame",
+   "address": 50334756,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "scriptCountEnabled",
    "address": 50334760,
    "size": 4,
@@ -14732,6 +14727,36 @@
    "name": "counterCallback",
    "address": 50343004,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gGlyphs",
+   "address": 50343272,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gGlyphCount",
+   "address": 50344272,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gGlyphPool",
+   "address": 50344288,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gFont",
+   "address": 50344344,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gTextWidth",
+   "address": 50344345,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -14779,18 +14804,24 @@
   {
    "name": "stageHeightMap3",
    "address": 50347500,
-   "size": 0,
+   "size": 2,
    "kind": "data"
   },
   {
    "name": "stageHeightMap2",
    "address": 50347508,
-   "size": 0,
+   "size": 2,
    "kind": "data"
   },
   {
    "name": "gSequenceEnabled",
    "address": 50347524,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gLevelHandle",
+   "address": 50347528,
    "size": 4,
    "kind": "data"
   },
@@ -14821,7 +14852,7 @@
   {
    "name": "stageHeightMap",
    "address": 50347620,
-   "size": 0,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -15053,6 +15084,12 @@
    "kind": "func"
   },
   {
+   "name": "decodePackedRecord",
+   "address": 134221572,
+   "size": 260,
+   "kind": "func"
+  },
+  {
    "name": "slotBufInit",
    "address": 134221832,
    "size": 62,
@@ -15104,6 +15141,12 @@
    "name": "sceneSelectTable",
    "address": 134224108,
    "size": 336,
+   "kind": "func"
+  },
+  {
+   "name": "stageLoadLevel",
+   "address": 134224444,
+   "size": 276,
    "kind": "func"
   },
   {
@@ -16739,6 +16782,12 @@
    "kind": "func"
   },
   {
+   "name": "actorStepScriptCursor",
+   "address": 134268960,
+   "size": 408,
+   "kind": "func"
+  },
+  {
    "name": "actorRunScriptStep",
    "address": 134269368,
    "size": 196,
@@ -16826,6 +16875,12 @@
    "name": "actorSyncBodyToSprite",
    "address": 134271932,
    "size": 326,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartPartnerLink",
+   "address": 134272260,
+   "size": 272,
    "kind": "func"
   },
   {
@@ -17780,6 +17835,12 @@
    "name": "actorUpdateTrackTarget",
    "address": 134302856,
    "size": 252,
+   "kind": "func"
+  },
+  {
+   "name": "actorChaseTarget",
+   "address": 134303108,
+   "size": 280,
    "kind": "func"
   },
   {
@@ -19619,6 +19680,18 @@
    "kind": "func"
   },
   {
+   "name": "textSpawnString",
+   "address": 134327300,
+   "size": 284,
+   "kind": "func"
+  },
+  {
+   "name": "menuRunLoop",
+   "address": 134329360,
+   "size": 262,
+   "kind": "func"
+  },
+  {
    "name": "screenRunUntilBPressed",
    "address": 134329624,
    "size": 192,
@@ -19694,6 +19767,18 @@
    "name": "poolAllocRecord",
    "address": 134331884,
    "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "glyphSetFont",
+   "address": 134331976,
+   "size": 14,
+   "kind": "func"
+  },
+  {
+   "name": "glyphGetWidth",
+   "address": 134333276,
+   "size": 14,
    "kind": "func"
   },
   {
@@ -20285,6 +20370,11 @@
    "source": "match"
   },
   {
+   "address": 50334756,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 50334760,
    "type": "s32",
    "source": "match"
@@ -20306,6 +20396,21 @@
   },
   {
    "address": 50342996,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 50343272,
+   "type": "Glyph *[]",
+   "source": "match"
+  },
+  {
+   "address": 50344272,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 50344345,
    "type": "u8",
    "source": "match"
   },
@@ -20340,7 +20445,22 @@
    "source": "match"
   },
   {
+   "address": 50347500,
+   "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 50347508,
+   "type": "u16",
+   "source": "match"
+  },
+  {
    "address": 50347524,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 50347528,
    "type": "s32",
    "source": "match"
   },
@@ -20365,6 +20485,11 @@
    "source": "match"
   },
   {
+   "address": 50347620,
+   "type": "u16",
+   "source": "match"
+  },
+  {
    "address": 50347648,
    "type": "u8",
    "source": "match"
@@ -20386,7 +20511,7 @@
   },
   {
    "address": 50351028,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -20446,7 +20571,7 @@
   },
   {
    "address": 50352924,
-   "type": "Node *",
+   "type": "ScriptNode *",
    "source": "match"
   },
   {

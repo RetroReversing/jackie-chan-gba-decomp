@@ -17,32 +17,32 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x1C];
-    s32 first;
-} Text;
+    s32 firstGlyph;
+} TextObj;
 
 u32 stringLength(u8 *s);
 s32 objSpawnEntity(s32);
 Glyph *poolAllocRecord(s32, void *);
-void sub_0801BE48(void *, Glyph *, u8);
-u8 sub_0801C35C(void *, Glyph *);
+void glyphSetFont(void *, Glyph *, u8);
+u8 glyphGetWidth(void *, Glyph *);
 
-extern u32 D_03000000;
-#define gHeapBase D_03000000
-extern s32 D_03003150;
-#define gGlyphCount D_03003150
-extern Glyph *D_03002D68[];
-#define gGlyphs D_03002D68
-extern u8 D_03003199;
-extern s32 *D_03003150p;
-#define gTextWidth D_03003199
+extern u32 gRelocBase;
+extern s32 gGlyphCount;
+extern Glyph *gGlyphs[];
+extern u8 gTextWidth;
 #define gFont (*(u8 *)0x03003198)
 #define gGlyphPool ((void *)0x03003160)
 
-s32 sub_0801AC04(s32 type, u16 x, u16 y, u8 *str) {
+/**
+ * Spawns a text object for str and lays out one glyph per character at (x, y), advancing x by each glyph's width.
+ * Glyphs are appended to gGlyphs from gGlyphCount on, stopping at 0xFA entries; the text object's firstGlyph
+ * points at the first one. Returns the spawned object's handle. gTextWidth ends up as the string's total advance.
+ */
+s32 textSpawnString(s32 type, u16 x, u16 y, u8 *str) {
     s32 handle;
     u8 len;
     u32 n;
-    u8 *obj;
+    u8 *textObj;
     u32 base;
     u8 i;
     u8 ch;
@@ -57,18 +57,18 @@ s32 sub_0801AC04(s32 type, u16 x, u16 y, u8 *str) {
     len = n;
     gTextWidth = 0;
     handle = objSpawnEntity(type);
-    base = (u32)&D_03000000;
+    base = (u32)&gRelocBase;
     base = *(u32 *)base;
-    obj = (u8 *)handle;
+    textObj = (u8 *)handle;
 do {
-    if (obj != 0)
-        obj = (u8 *)(*(volatile u16 *)obj + base);
+    if (textObj != 0)
+        textObj = (u8 *)(*(volatile u16 *)textObj + base);
 } while (0);
-    ((Text *)obj)->first = D_03003150;
+    ((TextObj *)textObj)->firstGlyph = gGlyphCount;
     do {
     for (i = 0; i < len; i++) {
         ch = str[i];
-        if (D_03003150 == 0xFA)
+        if (gGlyphCount == 0xFA)
             break;
         g = poolAllocRecord(1, gGlyphPool);
         g->x = x;
@@ -80,8 +80,8 @@ do {
         g->unk15 = 0;
         base |= 0x20; g->flags = base;
         g->unk2 = 0;
-        sub_0801BE48(gGlyphPool, g, gFont);
-        width = sub_0801C35C(gGlyphPool, g);
+        glyphSetFont(gGlyphPool, g, gFont);
+        width = glyphGetWidth(gGlyphPool, g);
         if (width == 0)
             width = 8;
         else
@@ -90,8 +90,8 @@ do {
 do {
         gTextWidth += width;
 } while (0);
-        gGlyphs[D_03003150] = g;
-        D_03003150++;
+        gGlyphs[gGlyphCount] = g;
+        gGlyphCount++;
     }
     } while (0);
     return handle;

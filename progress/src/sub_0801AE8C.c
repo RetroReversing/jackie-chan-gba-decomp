@@ -12,13 +12,13 @@ extern const u8 D_08022D34[];
 extern const u8 D_08022D3C[];
 extern u16 D_03004FD0;
 extern u8 D_03003E30[];
-extern u8 D_03003160[];
+extern u8 gGlyphPool[];
 #define gColor (*(u8 *)0x03003198)
 #define gCount (*(u8 *)0x03003158)
 #define gFont (*(s32 *)0x03003154)
 extern s32 D_03002C68[];
-extern u8 D_03003199;
-s32 sub_0801AC04(s32, s32, u8, const u8 *);
+extern u8 gTextWidth;
+s32 textSpawnString(s32, s32, u8, const u8 *);
 void sub_08004A74(s32, u8 *);
 void sub_080048A4(s32);
 void sub_08004980(void);
@@ -36,7 +36,7 @@ typedef struct {
 static inline void addText(s32 x, u8 y, const u8 *str)
 {
     if (gCount < 0x40) {
-        D_03002C68[gCount] = sub_0801AC04(gFont, x, y, str);
+        D_03002C68[gCount] = textSpawnString(gFont, x, y, str);
         gCount++;
     }
 }
@@ -46,7 +46,7 @@ static inline void addNum(s32 x, u8 y, s32 value)
     if (gCount < 0x40) {
         u8 buf[0x10];
         sub_08004A74(value, buf);
-        D_03002C68[gCount] = sub_0801AC04(gFont, x, y, buf);
+        D_03002C68[gCount] = textSpawnString(gFont, x, y, buf);
         gCount++;
     }
 }
@@ -72,7 +72,7 @@ void sub_0801AE8C(Obj *obj)
     gCount = 0;
     { u8 c = 3; gColor = c; }
     addText(0x14, 0x14, obj->name);
-    width = &D_03003199;
+    width = &gTextWidth;
     y = 0x28;
     gColor = 2;
     addText(0x28, y, D_08022CE0);
@@ -122,27 +122,27 @@ void sub_0801AE8C(Obj *obj)
         y += 0x10;
         { u8 c = 2; gColor = c; }
         addText(0x28, y, D_08022D3C);
-        x = D_03003199 + 0x28;
+        x = gTextWidth + 0x28;
         gColor = 5;
         addText(x, y, D_08022CE8);
-        x += D_03003199;
+        x += gTextWidth;
         addNum(x, y, o->unk5C);
-        x += D_03003199;
+        x += gTextWidth;
         addText(x, y, D_08022CEC);
-        x += D_03003199;
+        x += gTextWidth;
         addNum(x, y, o->unk60);
-        x += D_03003199;
+        x += gTextWidth;
         addText(x, y, D_08022CEC);
-        x += D_03003199;
+        x += gTextWidth;
         addNum(x, y, o->unk64);
-        x += D_03003199;
+        x += gTextWidth;
         addText(x, y, D_08022CF0);
     }
 wait:
     sub_080048A4(1);
     sub_08004980();
     sub_0800446C();
-    sub_0801BE90(D_03003160, D_03003E30);
+    sub_0801BE90(gGlyphPool, D_03003E30);
     kind = D_03004FD0;
     if (!(kind & 2))
         goto wait;

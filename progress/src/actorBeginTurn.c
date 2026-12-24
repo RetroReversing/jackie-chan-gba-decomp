@@ -26,7 +26,7 @@ static inline void set_anim(Spr *s, u8 v) {
 /**
  * Starts an actor turning around: it picks the animation from the actor's linked entry (kind 4 gets
  * its own turn animation and also sets that entry's sprite to animation 0xA), then sets the actor's
- * update callback to actorTurnAround. It is called from sub_0800B9D0 and sub_0800C820.
+ * update callback to actorTurnAround. It is called from sub_0800B9D0 and actorStepScriptCursor.
  */
 void actorBeginTurn(Obj *actor) {
     Ent *ent;

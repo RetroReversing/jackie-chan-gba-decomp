@@ -2,7 +2,7 @@
 /**
  * Returns a byte with its bits reversed, looked up in the bit-reversal table at 0x08021FD4 where entry
  * i holds i with its bits reversed. It is used by the bit-packed stream decoder in buildCodeWithCheck and
- * sub_08000F04.
+ * decodePackedRecord.
  */
 u8 bitReverseByte(u8 value) {
     return *(s32 *)(0x08021FD4 + value);

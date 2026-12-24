@@ -39,7 +39,7 @@ void sub_08011A68(void);
 s32 poolAllocRecord(s32, void *);
 u16 *spawnSpriteAt(s32, u16, u16, u16);
 void objSpawnInRange(Actor *);
-void sub_0801BE48(void *, s32, u8);
+void glyphSetFont(void *, s32, u8);
 s32 randNext(void);
 s32 randModulo(s32, s32);
 void objSetLinkedAnimGate(Actor *, s32, s32);
@@ -104,7 +104,7 @@ void creatureInit(Actor *actor) {
         objSpawnInRange(actor);
         return;
     }
-    sub_0801BE48((void *)0x03004B20, actor->f18, creatureVariantTable[0x7F & actor->f5].b0);
+    glyphSetFont((void *)0x03004B20, actor->f18, creatureVariantTable[0x7F & actor->f5].b0);
     {
         Range *wander = (Range *)0x030053A8;
         wanderX = randRange(wander->lo, wander->hi);

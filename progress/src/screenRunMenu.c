@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK setSharedWord(s32);                          /* extern */
 M2C_UNK updateEntryFlags(M2C_UNK *, s32);               /* extern */
 M2C_UNK objClearUnkeptFlags(M2C_UNK *);                    /* extern */
-M2C_UNK sub_0801B410();                             /* extern */
+M2C_UNK menuRunLoop();                             /* extern */
 M2C_UNK sub_0801BB0C(s32, s32, s32, s32);           /* extern */
 M2C_UNK sub_0801BB7C(s32);                          /* extern */
 M2C_UNK sub_0801BBBA(s32);                          /* extern */
@@ -28,7 +28,7 @@ extern M2C_UNK objSetFlagBit4;
 
 /**
  * Runs the menu screen from start to finish. It fills a flag buffer with updateEntryFlags, sets up the
- * screen tables with sub_0801BB0C, runs the menu loop in sub_0801B410, and clears the unkept flags
+ * screen tables with sub_0801BB0C, runs the menu loop in menuRunLoop, and clears the unkept flags
  * before returning.
  */
 void screenRunMenu(void) {
@@ -37,7 +37,7 @@ void screenRunMenu(void) {
     updateEntryFlags((M2C_UNK *)flagBuf, 1);
     sub_0801BB0C(0x1C, 0x03003160, 0x03004AE0, 0);
     setSharedWord(0x03003160);
-    sub_0801B410();
+    menuRunLoop();
     setSharedWord(0x03004B20);
     sub_0801BB7C(0x03003160);
     sub_0801BF1A(0x03004B20, &objSetFlagBit4);

@@ -1,7 +1,7 @@
 /**
  * Returns the length of the NUL-terminated string s, not counting the terminator. When s is 4-byte
  * aligned it skips whole words that contain no zero byte before checking single bytes, which is faster
- * on the GBA. Used by sub_0801AC04 and other string code.
+ * on the GBA. Used by textSpawnString and other string code.
  */
 u32 stringLength(u8 *s) {
     u8 *start = s;

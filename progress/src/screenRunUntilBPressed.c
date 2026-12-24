@@ -22,7 +22,7 @@ M2C_UNK objClearUnkeptFlags(M2C_UNK *);                    /* extern */
 M2C_UNK objUpdateAll();                             /* extern */
 M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
-s32 sub_0801AC04(s32, s32, s32, s32);               /* extern */
+s32 textSpawnString(s32, s32, s32, s32);               /* extern */
 M2C_UNK sub_0801AD20();                             /* extern */
 M2C_UNK sub_0801BB0C(s32, s32, s32, s32);           /* extern */
 M2C_UNK sub_0801BB7C(s32);                          /* extern */
@@ -50,7 +50,7 @@ void screenRunUntilBPressed(s32 entryId) {
     setSharedWord(0x03003160);
     { s32 v = 0x15; D_03003154 = v; }
     D_03003158 = 0;
-    D_03002C68[D_03003158] = sub_0801AC04(0x15, 0x10, 0x14, entryId);
+    D_03002C68[D_03003158] = textSpawnString(0x15, 0x10, 0x14, entryId);
     D_03003158 += 1;
     do {
         waitFrames(1);

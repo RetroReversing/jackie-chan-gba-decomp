@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK sub_08014D84;
+extern M2C_UNK actorChaseTarget;
 
 typedef struct {
     char pad0[0x18];
@@ -35,7 +35,7 @@ typedef struct {
 
 /**
  * Puts the object into its decision state: sets its sprite's animation state to 1, clears the sprite's
- * flags, and installs sub_08014D84 as the object's next step callback at +0x20. Used by several step
+ * flags, and installs actorChaseTarget as the object's next step callback at +0x20. Used by several step
  * callbacks that hand control back to the decision step.
  */
 void objEnterDecisionStep(void *obj) {
@@ -48,5 +48,5 @@ void objEnterDecisionStep(void *obj) {
     (((Rec_sub_08014FF0_temp_r2 *) sprite)->m9) = 0;
     (((Rec_sub_08014FF0_temp_r2 *) sprite)->mB) = 0;
     (((Rec_sub_08014FF0_temp_r2 *) sprite)->mC) = (u8) (0xF7 & (((Rec_sub_08014FF0_temp_r2 *) sprite)->mC));
-    (((Rec_sub_08014FF0_arg0 *) obj)->m20) = &sub_08014D84;
+    (((Rec_sub_08014FF0_arg0 *) obj)->m20) = &actorChaseTarget;
 }

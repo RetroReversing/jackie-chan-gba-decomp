@@ -9,7 +9,7 @@ void sub_0801BE90(s32, s32);
 extern s32 D_03003154;
 extern u8 D_03003158;
 extern u16 gKeysPressed;
-extern u16 D_03004BB0;
+extern u16 gObjListCount;
 extern s32 gObjList[];
 
 static inline void setN(s32 n) {
@@ -17,10 +17,15 @@ static inline void setN(s32 n) {
     D_03003158 = 0;
 }
 
-void sub_0801B410(void) {
-    u8 top = 0;
-    u8 end = 5;
-    u8 cur = 0;
+/**
+ * Runs the object menu until B is pressed. Up and Down move the cursor and scroll a window of up to five rows over
+ * gObjList. A selects the highlighted object, and the menu redraws only when the window or cursor changes. Called
+ * by screenRunMenu.
+ */
+void menuRunLoop(void) {
+    u8 firstVisible = 0;
+    u8 visibleEnd = 5;
+    u8 cursor = 0;
     s32 redraw = -1;
 
     setN(0x15);
@@ -30,28 +35,28 @@ void sub_0801B410(void) {
         objUpdateAll();
         sub_0801BE90(0x03003160, 0x03003E30);
         if (gKeysPressed & 0x40) {
-            if (cur == top) {
-                if (cur == 0)
+            if (cursor == firstVisible) {
+                if (cursor == 0)
                     goto check;
-                top = cur - 1;
-                end--;
-                cur = top;
+                firstVisible = cursor - 1;
+                visibleEnd--;
+                cursor = firstVisible;
             } else {
-                cur--;
+                cursor--;
             }
         } else if (gKeysPressed & 0x80) {
-            if (cur == end - 1) {
-                if (end >= D_03004BB0)
+            if (cursor == visibleEnd - 1) {
+                if (visibleEnd >= gObjListCount)
                     goto check;
-                top++;
-                end++;
+                firstVisible++;
+                visibleEnd++;
             }
-            cur++;
+            cursor++;
         } else {
             if (gKeysPressed & 1) {
-                s32 obj = gObjList[cur];
+                s32 chosen = gObjList[cursor];
                 sub_0801AD20();
-                sub_0801AE8C(obj);
+                sub_0801AE8C(chosen);
             } else if (gKeysPressed & 2) {
                 break;
             }
@@ -61,7 +66,7 @@ check:
         }
         sub_0801AD20();
         setN(0x15);
-        sub_0801ADC0(top, end, cur);
+        sub_0801ADC0(firstVisible, visibleEnd, cursor);
         redraw = 0;
     }
     sub_0801AD20();

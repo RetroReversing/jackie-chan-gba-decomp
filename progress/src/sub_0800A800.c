@@ -20,7 +20,7 @@ extern const u16 D_08022668;
 void actorStartInit(Obj *);
 void actorStartTimedAnim(Obj *);
 s32 actorSyncBodyToSprite(Obj *);
-void sub_0800D504(Obj *, s32);
+void actorStartPartnerLink(Obj *, s32);
 void objTryAllocSlot(s32);
 void objRunAltCallback(Obj *);
 void objInitCallbackState(Obj *);
@@ -117,7 +117,7 @@ void sub_0800A800(Obj *obj) {
     if (timerState(obj) == 0) {
         if (2 & gKeysPressed) {
             if (partner != NULL) {
-                sub_0800D504(obj, -1);
+                actorStartPartnerLink(obj, -1);
             } else {
                 actorStartTimedAnim(self);
             }

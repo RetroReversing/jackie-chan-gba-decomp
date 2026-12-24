@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801C30A();                             /* extern */
+void glyphSetFont(void *arg0, void *arg1, s32 arg2) {
+    void *temp_r2;
 
-u16 sub_0801C35C(s32 arg0, f32 unused_parameter, s32 arg1) {
-    sub_0801C30A(arg0, arg1);
-    return M2C_FIELD(arg0, u16 *, 8);
+    temp_r2 = *(s32 *)(M2C_FIELD(arg0, s32 *, 8) + (arg2 * 4));
+    do { do { do { M2C_FIELD(arg1, M2C_UNK **, 0x1C) = (void *) (temp_r2 + M2C_FIELD(temp_r2, u16 *, 2)); } while (0); } while (0); } while (0);
 }

@@ -7,7 +7,7 @@ struct Node { u8 m0; u8 m1; u8 m2; u8 pad3[9]; s32 mC; s32 m10; u8 pad14[0xC]; u
 struct Obj { u8 pad0; u8 type; u8 pad2[0x16]; Spr *m18; u8 pad1C[4]; void (*m20)(Obj *); void (*m24)(Obj *); u8 f28; u8 pad29; u8 m2A; u8 pad2B[0x2D]; s32 m58; u8 pad5C[0x28]; u16 *m84; u8 pad88[0x5C]; u16 mE4; };
 void objRunAltCallback(Obj *);
 void actorRunScriptStep(Obj *);
-void sub_0800C820(Obj *);
+void actorStepScriptCursor(Obj *);
 void actorTickScriptCounter(Obj *);
 void actorInitScriptCursorB(Obj *);
 void actorInitScriptCursor(Obj *);
@@ -17,10 +17,10 @@ void scriptCursorResetAlt(Obj *);
 void actorInitIdleState(Obj *);
 void objClearSubState(Obj *);
 void sub_0800522C(Obj *, s32, s32);
-void sub_0800D504(Obj *, s32);
+void actorStartPartnerLink(Obj *, s32);
 extern u32 gRelocBase;
 extern s32 scriptCountEnabled;
-extern u8 D_03000C24;
+extern u8 gLastSpriteFrame;
 extern Node *scriptCursor;
 extern u16 gKeysPressed;
 extern u16 gKeysHeld;
@@ -79,8 +79,8 @@ void sub_0800CA7C(Obj *o) {
     a = o;
 
     if ((s32)(o->f28 << 29) < 0) {
-        D_03000C24 = o->m18->m9;
-        o->m20 = sub_0800C820;
+        gLastSpriteFrame = o->m18->m9;
+        o->m20 = actorStepScriptCursor;
         return;
     }
     if (gKeysPressed & scriptCursor->m2) {
@@ -138,7 +138,7 @@ void sub_0800CA7C(Obj *o) {
             e = 0;
         if (e != 0) {
             if (gKeysPressed & 2)
-                sub_0800D504(o, 0);
+                actorStartPartnerLink(o, 0);
         } else if ((gKeysHeld & 1) && (gKeysPressed & 0x40) && (a->mE4 & 4)) {
             { do { do {
             cb = scriptCursorResetAlt; 

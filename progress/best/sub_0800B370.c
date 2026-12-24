@@ -35,7 +35,7 @@ typedef struct {
 } ActorB370;
 
 extern M2C_UNK objClearSubState(void *);
-extern M2C_UNK sub_0800D504(void *, s32);
+extern M2C_UNK actorStartPartnerLink(void *, s32);
 extern M2C_UNK initTaskChain;
 extern M2C_UNK scriptCursorReset;
 extern M2C_UNK actorInitScriptCursorAlt;
@@ -138,14 +138,14 @@ s32 sub_0800B370(ActorB370 *actor_in, s32 arg1, s32 arg2)
                 { ActorB370 *__fence_actor; do { __fence_actor = actor; } while (0); __fence_actor->update = &scriptCursorInit; }
             } else {
                 result = -1;
-                { ActorB370 *__fence_actor; do { __fence_actor = actor; } while (0); sub_0800D504(__fence_actor, 0); }
+                { ActorB370 *__fence_actor; do { __fence_actor = actor; } while (0); actorStartPartnerLink(__fence_actor, 0); }
                 { ActorB370 *__fence_actor; do { __fence_actor = actor; } while (0); __fence_actor->m68 = 0; }
                 { ActorB370 *__fence_actor; do { __fence_actor = actor; } while (0); __fence_actor->m6C = 0; }
                 { ActorB370 *__fence_actor; do { __fence_actor = actor; } while (0); __fence_actor->m70 = 0; }
             }
         } else if (gKeysPressed & 2) {
             result = -1;
-            { ActorB370 *__fence_actor; do { __fence_actor = actor; } while (0); sub_0800D504(__fence_actor, 0); }
+            { ActorB370 *__fence_actor; do { __fence_actor = actor; } while (0); actorStartPartnerLink(__fence_actor, 0); }
         }
     }
     return result;

@@ -8,7 +8,7 @@ typedef struct {
 
 /**
  * Runs the per-item handler releaseItemHandle on every entry of the record's item list, up to its count,
- * passing the same second argument each time. It is called from sub_08001A3C.
+ * passing the same second argument each time. It is called from stageLoadLevel.
  */
 void forEachItemHandle(Rec *rec, s32 param) {
     u8 idx;

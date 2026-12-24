@@ -5,11 +5,11 @@ extern Entry *D_03004BC0[];
 #define gCount (*(u8 *)0x03003158)
 extern s32 D_03002C68[];
 #define gItems D_03002C68
-s32 sub_0801AC04(s32, s32, u8, const u8 *);
+s32 textSpawnString(s32, s32, u8, const u8 *);
 static inline void addText(s32 x, u8 y, const u8 *str)
 {
     if (gCount < 0x40) {
-        gItems[gCount] = sub_0801AC04(*(s32 *)0x03003154, x, y, str);
+        gItems[gCount] = textSpawnString(*(s32 *)0x03003154, x, y, str);
         gCount++;
     }
 }
