@@ -2273,6 +2273,16 @@
    "timeout": 20,
    "function": "sub_0800D3BC",
    "vram": 134271932
+  },
+  "48508:134266236": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "objInitCallbackState",
+   "vram": 134266236
   }
  },
  "instructions": "",
@@ -4147,8 +4157,8 @@
   },
   "objInitCallbackState": {
    "vram": 134266236,
-   "best_score": 1710,
-   "best_by": ""
+   "matched_by": "manual-4f66d1f21a644f96",
+   "readable": false
   },
   "actorInitAnim": {
    "vram": 134266564,

@@ -5306,15 +5306,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a73f1a7d67cbc677f32d0bb7d8fae5b6063de8ba8d8ed7447e6402772f4f5df6"
  },
  {
-  "function": "objInitCallbackState",
-  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:2380 from 2460; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495318.664085,
-  "score_before": 4380,
-  "score_after": 2380,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fcdd875a38a379c5279348edff8572856080551725acbd46e6aa2160095fe59e"
- },
- {
   "function": "sub_080110A8",
   "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:2405,statement_slide:2395 from 2470; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
@@ -8183,14 +8174,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
- },
- {
-  "function": "objInitCallbackState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by mistake: it has a shape this session was told to skip; nothing tried.",
-  "by": "manual-9eecf4255a564244",
-  "created_at": 1798066729.599386,
-  "score_before": 1710,
-  "score_after": 1710
  },
  {
   "function": "sub_0800C820",
@@ -13879,6 +13862,57 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
   "by": "manual-221a52e367924d9a",
   "created_at": 1798115431.970161,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "objInitCallbackState",
+  "text": "Library sweep (decomp-repair main): byte_mask_bitfield:2380 from 2460; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495318.664085,
+  "score_before": 4380,
+  "score_after": 2380,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fcdd875a38a379c5279348edff8572856080551725acbd46e6aa2160095fe59e"
+ },
+ {
+  "function": "objInitCallbackState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by mistake: it has a shape this session was told to skip; nothing tried.",
+  "by": "manual-9eecf4255a564244",
+  "created_at": 1798066729.599386,
+  "score_before": 1710,
+  "score_after": 1710
+ },
+ {
+  "function": "objInitCallbackState",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1710 within 3 min Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798098676.290834,
+  "score_before": 1710,
+  "score_after": 1710,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fcdd875a38a379c5279348edff8572856080551725acbd46e6aa2160095fe59e"
+ },
+ {
+  "function": "objInitCallbackState",
+  "text": "jc-ke: 1710 -> 10 (saved). Only row left: the inner resolve beq must land on the then-arm's b join (unsolved lone-b class, gba-handle-resolve-beq-to-b-unsolved). Source: handle resolve written in place (bank=&gRelocBase; h=(u32)self->linked; base=*bank; two never-true bit16 tests), per-arm Sprite *s locals, do{}while(0) on s->m9 in the null arm (scaffolding). -O1 scores 3445. Request 1798102726-be3a.",
+  "by": "manual-b0ac2115b0cb41d0",
+  "created_at": 1798102733.071809,
+  "score_before": 1710,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:fcdd875a38a379c5279348edff8572856080551725acbd46e6aa2160095fe59e"
+ },
+ {
+  "function": "objInitCallbackState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lb: looked only; saved 10 is the lone inner-resolve beq-to-b row. Tried ~3000 minimal-snippet shapes with old_agbcc alone: none put a cond branch on a b. jump2 skips the (use) notes combine leaves, so dead tests do not help.",
+  "by": "manual-55509d102b524c63",
+  "created_at": 1798110979.64745,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "objInitCallbackState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tested the claimed static-inline resolve helper: 465 against saved 10; its beq lands on the inline return copy, not on a lone b. Saved score 10 unchanged.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115569.509249,
   "score_before": 10,
   "score_after": 10
  }
