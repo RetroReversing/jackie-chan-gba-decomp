@@ -9653,14 +9653,6 @@
   "score_after": 205
  },
  {
-  "function": "sub_08000AA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: extent ends in a .byte blob holding another function (push {r4,r5,lr}): boundary, not tried.",
-  "by": "manual-c1017faa41dd474e",
-  "created_at": 1798078397.693631,
-  "score_before": 1365,
-  "score_after": 1365
- },
- {
   "function": "sub_0800D9E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: has conditional branch onto a lone b in the handle resolve; not tried.",
   "by": "manual-c1017faa41dd474e",
@@ -11711,5 +11703,22 @@
   "score_before": 1290,
   "score_after": 1290,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
+ },
+ {
+  "function": "sub_08000AA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: extent ends in a .byte blob holding another function (push {r4,r5,lr}): boundary, not tried.",
+  "by": "manual-c1017faa41dd474e",
+  "created_at": 1798078397.693631,
+  "score_before": 1365,
+  "score_after": 1365
+ },
+ {
+  "function": "sub_08000AA8",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1365 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798096445.930409,
+  "score_before": 1365,
+  "score_after": 1365,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:b7eb7aff6a7c7a81b29a887bf287b16cd4f1046e849ba0c4a42a143e2baa7ab5"
  }
 ]

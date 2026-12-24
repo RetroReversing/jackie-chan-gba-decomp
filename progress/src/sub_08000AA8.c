@@ -21,12 +21,8 @@ s32 getSpriteBiasX();                                 /* extern */
 s32 getSpriteBiasY();                                 /* extern */
 
 void sub_08000AA8(s32 arg0, s32 arg1, u8 arg2) {
-    s32 opk0_;
-    s32 key;
-    
     s32 var_r0_2;
-    s32 var_r4;
-    s32 var_r5;
+
     s32 temp_r0 ;
     s32 temp_r2 ;
     void *temp_r3;
@@ -38,23 +34,22 @@ void sub_08000AA8(s32 arg0, s32 arg1, u8 arg2) {
   int temp;
         temp = (M2C_FIELD(temp_r3, u16 *, 0x16) << 8) | M2C_FIELD(temp_r3, u8 *, 0x15);
         temp2 = (M2C_FIELD(temp_r3, u16 *, 0x1A) << 8) | M2C_FIELD(temp_r3, u8 *, 0x19);
-        key = (s32) (arg0 - temp);
-        var_r5 = (s32) (arg1 - temp2) >> temp_r2;
-        var_r4 = key >> temp_r2;
-        temp_r0 = *(u8 *)0x03000A3C + 1;
-        *(u8 *)0x03000A3C = temp_r0;
-        if (!(opk0_ = 4, opk0_ &= temp_r0)) {
-            var_r4 += getSpriteBiasX() << 7;
-            var_r5 += getSpriteBiasY() << 7;
-        }
-        arg0 = 0x700;
-        if ((var_r4 > 0x700) || (arg0 = -0x700, (var_r4 < 0xFFFFF900))) {
-            do { var_r4 = arg0; } while (0);
+        arg0 -= temp;
+        arg1 -= temp2;
+        arg0 >>= temp_r2;
+        arg1 >>= temp_r2;
+        if (!(++*(u8 *)0x03000A3C & 4)) {
+            arg0 += getSpriteBiasX() << 7;
+            arg1 += getSpriteBiasY() << 7;
         }
         var_r0_2 = 0x700;
-        if ((var_r5 > 0x700) || (var_r0_2 = -0x700, (var_r5 < 0xFFFFF900))) {
-            var_r5 = var_r0_2;
+        if ((arg0 > 0x700) || (var_r0_2 = -0x700, (arg0 < -0x700))) {
+            arg0 = var_r0_2;
         }
-        setSpriteOffset(var_r4, var_r5);
+        var_r0_2 = 0x700;
+        if ((arg1 > 0x700) || (var_r0_2 = -0x700, (arg1 < -0x700))) {
+            arg1 = var_r0_2;
+        }
+        setSpriteOffset(arg0, arg1);
     }
 }
