@@ -8,10 +8,8 @@ typedef struct Obj2028 {
 
 void func_08002028(Obj2028 *obj)
 {
-    u16 keys;
 
-    keys = *(u16 *)0x03004FD0;
-    if ((keys & 1) || (keys & 0xE)) {
+    if ((*(u16 *)0x03004FD0 & 1) || (*(u16 *)0x03004FD0 & 0xE)) {
         if (obj->callback)
             obj->callback(obj);
     }
