@@ -3560,15 +3560,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ce49d1fc1dfd2f4ae65488a8eb69701e0e84b359cf04a71ef873e8a0b5cece5d"
  },
  {
-  "function": "sub_0800AE90",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, constant_operand_local, constant_store_local), score 830 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383591.806654,
-  "score_before": 1390,
-  "score_after": 830,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
- },
- {
   "function": "allocZeroedBlock16",
   "text": "Screening sweep: submitted a repair-family candidate (constant_store_local), score 835 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -7927,15 +7918,6 @@
   "score_after": 0
  },
  {
-  "function": "sub_0800AE90",
-  "text": "saved best 10: only the inner null branch differs (target beq lands on the if/else's b, old_agbcc threads ours past it). inline set(Spr*,n) for both sprite writes; m84 handle resolve written directly, base via anchor pointer in do-while(0), dead 0x10000 tests",
-  "by": "manual-8837c6480cb741bc",
-  "created_at": 1798035216.498728,
-  "score_before": 830,
-  "score_after": 10,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
- },
- {
   "function": "actorRepeatSpawnTick",
   "text": "[Released without compiling it once; notes not checked by a compile.] Advances a per-actor step counter at +0x5 against a limit from sub_0801C34E(0x03004B20, ...). The fields at +0x48, +0x80 and +0x90 are not yet named, and the limit helper sub_0801C34E is not readable (its C is a 7-instruction stub that does not match its purpose yet). Left for later: name sub_0801C34E and the 0x03004B20 table first, then rewrite this function.",
   "by": "claude-haiku-14",
@@ -8018,14 +8000,6 @@
   "created_at": 1798038558.902509,
   "score_before": 55,
   "score_after": 55
- },
- {
-  "function": "sub_0800AE90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: listing extent ends in a .byte blob that is a second function (starts push {r4,r5,r6,lr}); excluded from matching here.",
-  "by": "manual-e67353445f054746",
-  "created_at": 1798038566.812754,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "actorStartFollowState",
@@ -8640,14 +8614,6 @@
   "score_after": 230
  },
  {
-  "function": "sub_0800AE90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] trailing blob holds code",
-  "by": "manual-76a8351e6d6e4bda",
-  "created_at": 1798083201.746698,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "sub_0801D182",
   "text": "[Released without compiling it once; notes not checked by a compile.] no bx epilogue",
   "by": "manual-17fe9511741f4556",
@@ -8834,14 +8800,6 @@
   "score_after": 5725
  },
  {
-  "function": "sub_0800AE90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 10",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798083984.604853,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "sub_0801D206",
   "text": "[Released without compiling it once; notes not checked by a compile.] Calls the BIOS Div (swi #6) inline: not plain C. Sound-channel stepper.",
   "by": "manual-fa411b4091ec4b6f",
@@ -8857,15 +8815,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59e4d240961404cbc864f8e0e6ad40ebeb2ff287c805c682cd3ffa6b9dc48edc"
- },
- {
-  "function": "sub_0800AE90",
-  "text": "jc-hs: only difference is the guarded handle resolve inner beq onto a lone b (old_agbcc threads it past); the unsolved shape, released without more work.",
-  "by": "manual-aabd2109cef74353",
-  "created_at": 1798084127.9161448,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
  },
  {
   "function": "sub_0800B370",
@@ -13692,6 +13641,73 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
   "by": "manual-221a52e367924d9a",
   "created_at": 1798115430.884546,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800AE90",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, constant_operand_local, constant_store_local), score 830 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383591.806654,
+  "score_before": 1390,
+  "score_after": 830,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
+ },
+ {
+  "function": "sub_0800AE90",
+  "text": "saved best 10: only the inner null branch differs (target beq lands on the if/else's b, old_agbcc threads ours past it). inline set(Spr*,n) for both sprite writes; m84 handle resolve written directly, base via anchor pointer in do-while(0), dead 0x10000 tests",
+  "by": "manual-8837c6480cb741bc",
+  "created_at": 1798035216.498728,
+  "score_before": 830,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
+ },
+ {
+  "function": "sub_0800AE90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ea: listing extent ends in a .byte blob that is a second function (starts push {r4,r5,r6,lr}); excluded from matching here.",
+  "by": "manual-e67353445f054746",
+  "created_at": 1798038566.812754,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800AE90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] trailing blob holds code",
+  "by": "manual-76a8351e6d6e4bda",
+  "created_at": 1798083201.746698,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800AE90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 10",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798083984.604853,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800AE90",
+  "text": "jc-hs: only difference is the guarded handle resolve inner beq onto a lone b (old_agbcc threads it past); the unsolved shape, released without more work.",
+  "by": "manual-aabd2109cef74353",
+  "created_at": 1798084127.9161448,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2e43044e79013854f8a2931f2e9329cbad17119e309dc638aab40709e1565d0d"
+ },
+ {
+  "function": "sub_0800AE90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: not worked; lone-b shape.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111811.974663,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800AE90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tested the claimed static-inline resolve helper on sibling functions: its beq lands on the inline return copy, not on a lone b (230 instead of 10). Saved score 10 unchanged.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115446.996059,
   "score_before": 10,
   "score_after": 10
  }

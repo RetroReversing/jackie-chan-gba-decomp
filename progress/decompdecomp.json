@@ -2223,6 +2223,16 @@
    "timeout": 20,
    "function": "sub_0800AB5C",
    "vram": 134261596
+  },
+  "44688:134262416": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "sub_0800AE90",
+   "vram": 134262416
   }
  },
  "instructions": "",
@@ -4057,8 +4067,8 @@
   },
   "sub_0800AE90": {
    "vram": 134262416,
-   "best_score": 10,
-   "best_by": "manual-8837c6480cb741bc"
+   "matched_by": "manual-4f66d1f21a644f96",
+   "readable": false
   },
   "playerBackFlipLoop": {
    "vram": 134262724,
