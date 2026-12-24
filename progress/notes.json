@@ -3817,15 +3817,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fb133a02fe78274d958dc4efa5404dd3e745afbc7bb1645416f659bba616dfbb"
  },
  {
-  "function": "sub_0800C390",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2925 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383640.972409,
-  "score_before": 3815,
-  "score_after": 2925,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:26baee66d08d9cfef6e1028f839cf8489c83133feb16f300c65704898dc1ce25"
- },
- {
   "function": "sub_0800530C",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2945 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5069,15 +5060,6 @@
   "score_before": 4130,
   "score_after": 2055,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:908f37ac314390be7dd3b04719922e668519789ef105a2f10e543a3e07482b26"
- },
- {
-  "function": "sub_0800C390",
-  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
-  "by": "manual-9e7e8e3f96214ace",
-  "created_at": 1796501923.252491,
-  "score_before": 2925,
-  "score_after": 2220,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:26baee66d08d9cfef6e1028f839cf8489c83133feb16f300c65704898dc1ce25"
  },
  {
   "function": "scriptCursorInit",
@@ -9031,5 +9013,32 @@
   "score_before": 2205,
   "score_after": 20,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
+ },
+ {
+  "function": "sub_0800C390",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2925 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383640.972409,
+  "score_before": 3815,
+  "score_after": 2925,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:26baee66d08d9cfef6e1028f839cf8489c83133feb16f300c65704898dc1ce25"
+ },
+ {
+  "function": "sub_0800C390",
+  "text": "Submitted a repair-family child (fixed_address_record_view or arm_call_veneer_indirect); not hand-worked further.",
+  "by": "manual-9e7e8e3f96214ace",
+  "created_at": 1796501923.252491,
+  "score_before": 2925,
+  "score_after": 2220,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:26baee66d08d9cfef6e1028f839cf8489c83133feb16f300c65704898dc1ce25"
+ },
+ {
+  "function": "sub_0800C390",
+  "text": "Saved ~350: one instruction off (and alignment). Shape: if (--D_03000C20 == 0) { obj->unkFC=0; ...; done=sub_0800E5B4() ...}; sub_0801CBDA takes &D_03004AE0 (not obj). Only left: in the done==0 arm the target has movs r1,#0; strh r1,[r0,#0x10] while ours reuses the known-zero register; do{}while(0) fences, flags -fno-cse-*, inline helpers and zero variables did not change it.",
+  "by": "manual-b5b1eec679db4a32",
+  "created_at": 1798061120.819476,
+  "score_before": 410,
+  "score_after": 350,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:26baee66d08d9cfef6e1028f839cf8489c83133feb16f300c65704898dc1ce25"
  }
 ]
