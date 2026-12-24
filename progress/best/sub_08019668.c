@@ -1,80 +1,57 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK actorJumpStep(void *);                       /* extern */
-extern M2C_UNK sub_0800C488;
-extern M2C_UNK objEnterAnimHold;
-
-typedef struct {
-    char pad0[0x20];
-    void *m20;
-    char pad24[0x20];
-    s32 m44;
-} Rec_sub_08019668_arg0;
-typedef struct {
-    char pad0[0x18];
-    void *m18;
-    char pad1C[0x4];
-    void *m20;
-    char pad24[0x4];
-    u8 m28;
-    char pad29[0x3];
-    u8 m2C;
-    char pad2D[0x3B];
-    s32 m68;
-    s32 m6C;
-    s32 m70;
-} Rec_sub_08019668_var_r5;
-typedef struct {
-    char pad0[0xC];
-    u8 mC;
-} Rec_sub_08019668_temp_r3;
-
-void sub_08019668(void *arg0) {
-    u16 *var_r5;
-    void *temp_r3;
-    u16 *temp;
-    M2C_UNK *__base_sub_08019A28;
-
-    temp = *(u16 **)0x03003E1C;
-
-    __base_sub_08019A28 = &objEnterAnimHold;
-
-    var_r5 = temp;
-    if (var_r5 != NULL) {
-        var_r5 = *var_r5 + *(s32 *)0x03000000;
-    }
+typedef struct Handle { u8 pad0[0xC]; union { u8 fC; struct { u8 b0:1; u8 b1:2; u8 b3:1; u8 b4:4; } b; } u; } Handle;
+typedef struct Obj {
+    u8 pad0[0x18];
+    Handle *handle;
+    u8 pad1C[4];
+    void *cb;
+    u8 pad24[4];
+    u8 b28_0:1; u8 b28_1:2; u8 b28_3:1; u8 b28_4:1; u8 b28_5:3;
+    u8 pad29[3];
+    u8 b2C;
+    u8 pad2D[0x17];
+    s32 f44;
+    u8 pad48[0x20];
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+} Obj;
+void actorJumpStep(Obj *);
+extern void sub_0800C488(void);
+extern void objEnterAnimHold(void);
+extern u16 *curActorPtr;
+extern s32 gRelocBase;
+static inline Obj * resolve(u16 **slot, s32 *base) {
+    u16 *e;
+    u32 b;
+    e = *slot;
+    b = *base;
+    if (e) e = (u16 *)(*e + b);
+    return (Obj *)e;
+}
+static inline Obj *get0(void) { Obj *r = 0; r = resolve(&curActorPtr, &gRelocBase); return r; }
+void sub_08019668(Obj *arg0) {
+    Obj *o;
+    Obj *self;
+    do { o = get0();
+    do { self = o; } while (0);
     actorJumpStep(arg0);
-    if ((((Rec_sub_08019668_arg0 *) arg0)->m44) == 0) {
-        (((Rec_sub_08019668_arg0 *) arg0)->m44) = 1;
-    }
-    if ((((Rec_sub_08019668_var_r5 *) var_r5)->m2C) == 0) {
-        (((Rec_sub_08019668_var_r5 *) var_r5)->m20) = &sub_0800C488;
+    if (arg0->f44 == 0)
+        arg0->f44 = 1;
+    if (o->b2C == 0) {
+        o->cb = sub_0800C488;
     } else {
-        temp_r3 = (((Rec_sub_08019668_var_r5 *) var_r5)->m18);
-        (((Rec_sub_08019668_temp_r3 *) temp_r3)->mC) = (u8) ((((Rec_sub_08019668_temp_r3 *) temp_r3)->mC) | 1);
-        (((Rec_sub_08019668_var_r5 *) var_r5)->m68) = 0;
-        (((Rec_sub_08019668_var_r5 *) var_r5)->m6C) = 0;
-        (((Rec_sub_08019668_var_r5 *) var_r5)->m70) = 0;
-        (((Rec_sub_08019668_var_r5 *) var_r5)->m28) = (u8) (1 | (((Rec_sub_08019668_var_r5 *) var_r5)->m28) | 8);
-        (((Rec_sub_08019668_var_r5 *) var_r5)->m68) = 0xC0;
-        (((Rec_sub_08019668_var_r5 *) var_r5)->m6C) = 0x300;
-        (((Rec_sub_08019668_var_r5 *) var_r5)->m28) = (u8) (0x10 | (((Rec_sub_08019668_var_r5 *) var_r5)->m28));
-    }
-    (((Rec_sub_08019668_arg0 *) arg0)->m20) = __base_sub_08019A28;
+        Handle *h = self->handle;
+        s32 z;
+        h->u.fC |= 1;
+        z = 0;
+        self->f68 = z;
+        self->f6C = z;
+        self->f70 = z;
+        self->b28_0 = 1;
+        self->b28_3 = 1;
+        self->f68 = 0xC0;
+        self->f6C = 0x300;
+        self->b28_4 = 1;
+    } } while (0);
+    arg0->cb = objEnterAnimHold;
 }

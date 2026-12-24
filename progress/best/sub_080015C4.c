@@ -117,6 +117,7 @@ char *__repair_addr;
     
     u16 temp_r1_2;
     int temp;
+    u32 *bank;
 
     var_r7 = 0;
     if (arg0 != 0) {
@@ -208,12 +209,11 @@ __repair_addr = (char *)((void *)0x03003E30);
         sub_0801DDC0(M2C_FIELD(__repair_addr, s32 *, 0x20));
         (((struct FixedRec_03004B20 *)0x03004B20)->m0) = (s8) ((((struct FixedRec_03004B20 *)0x03004B20)->m1) + 1);
         sub_0801BE90(0x03004B20, 0x03003E30);
-        var_r0 = res0((u16 **)&D_03005040, (u32 *)&gRelocBase);
-        temp_r0_4 = objGetFlag43C(var_r0);
+        { u16 *e; u32 base; u16 **anchor = (u16 **)&D_03005040; bank = (u32 *)&gRelocBase; e = *anchor; do { base = *bank; } while (0); if (e) { e = (u16 *)((u32)*e + base); } temp_r0_4 = objGetFlag43C(e); }
         if (temp_r0_4 != 0) {
             gSequenceEnabled = -1;
         } else {
-            var_r0_2 = res1(&curActorPtr, (u32 *)&gRelocBase);
+            { u16 *e; e = curActorPtr; bank = (u32 *)*bank; if (e) { e = (u16 *)(u32)*e; if ((u32)e & 0x10000) e = 0; e = (u16 *)((u32)bank + (u32)e); } var_r0_2 = e; }
             if ((s32) (*(u8 *)var_r0_2 << 0x1C) < 0) {
                 do { do { gSequenceEnabled = temp_r0_4; } while (0); } while (0);
                 var_r5 = 0;
@@ -259,4 +259,5 @@ __repair_addr = (char *)((void *)0x03003E30);
     }
     return var_r9;
 }
+
 

@@ -1,324 +1,141 @@
-/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { u8 pad0[2]; u8 count; u8 pad3[9]; u8 boxes[1]; } Info;
+typedef struct { u8 id; s8 dx; s8 dy; u8 w; u8 h; } __attribute__((packed)) Box;
+typedef struct Sprite {
+    u8 pad0[2]; u8 f2; u8 pad3[5]; u8 anim; u8 frame; u8 padA; u8 mB; u8 flags; u8 padD; u16 x; u8 pad10[2]; u16 y;
+    u8 pad14; u8 f15; u8 pad16[0xD]; u8 f23;
+} Sprite;
+typedef struct Actor Actor;
+struct Actor {
+    u8 pad0; u8 kind; u8 pad2[0x16];
+    Sprite *sprite;
+    u8 pad1C[0xC];
+    u8 b28_0:1; u8 b28_1:1; u8 b28_2:1; u8 b28_3:5;
+    s32 b29_0:1; s32 b29_1:1; s32 b29_2:1; s32 b29_3:5;
+    u8 pad2A[0x52];
+    Actor *f7C;
+    u8 pad80[0x10];
+    void (*f90)(Actor *);
+    u8 pad94[0x68];
+    s32 fFC;
+};
+typedef struct { u16 x, y, w, h; } Rect;
+typedef struct { u8 id; u8 pad; u16 val; } Entry;
+extern u32 gRelocBase;
+extern Entry D_03004FE0[];
+extern u8 D_03004B20[];
+extern u8 D_080226E8[];
+Info *sub_0801C2F8(void *, Sprite *);
+void sub_08004D28(Rect *, Rect *, u16 *, u16 *);
+u16 *spriteCreateAt(s32, u16, u16);
+s32 objSetAnimTier(void);
+void addPendingNumber(Actor *, u16);
+void actorSetAnimState(u8);
+void sub_08008F0C(Actor *, u32);
+void objTryAllocSlot(s32);
+void screenRunUntilBPressed(void *);
 
-u8 objSetAnimTier();                                  /* extern */
-M2C_UNK actorSetAnimState(u8);                           /* extern */
-u16 *spriteCreateAt(s32);                             /* extern */
-M2C_UNK sub_08004D28(M2C_UNK *, M2C_UNK *, u16 *, u16 *); /* extern */
-M2C_UNK sub_08008F0C(void *, u32);                  /* extern */
-M2C_UNK addPendingNumber(void *, u16);                  /* extern */
-M2C_UNK objTryAllocSlot(s32);                          /* extern */
-M2C_UNK screenRunUntilBPressed(s32);                          /* extern */
-void *sub_0801C2F8(s32, void *);                    /* extern */
-M2C_UNK sub_08020D3C(void *);                       /* extern */
-
-typedef struct {
-    char pad0[0x1];
-    u8 m1;
-    char pad2[0x16];
-    void *m18;
-} Rec_sub_08004F10_sp14;
-typedef struct {
-    char pad0[0x18];
-    void *m18;
-    char pad1C[0x60];
-    void *m7C;
-} Rec_sub_08004F10_arg1;
-typedef struct {
-    char pad0[0x2];
-    u8 m2;
-} Rec_sub_08004F10_temp_r0;
-typedef struct {
-    char pad0[0x2];
-    u8 m2;
-} Rec_sub_08004F10_temp_r0_2;
-typedef struct {
-    char pad0[0x1];
-    s8 m1;
-    s8 m2;
-    u8 m3;
-    u8 m4;
-} Rec_sub_08004F10_var_r1;
-typedef struct {
-    char pad0[0x1];
-    u8 m1;
-    char pad2[0x16];
-    void *m18;
-    char pad1C[0x74];
-    s32 m90;
-} Rec_sub_08004F10_arg2;
-typedef struct {
-    char pad0[0x2];
-    u8 m2;
-} Rec_sub_08004F10_temp_r0_3;
-typedef struct {
-    char pad0[0x1];
-    s8 m1;
-    s8 m2;
-    u8 m3;
-    u8 m4;
-} Rec_sub_08004F10_var_r2_2;
-typedef struct {
-    char pad0[0x18];
-    void *m18;
-} Rec_sub_08004F10_var_r0_2;
-typedef struct {
-    char pad0[0x8];
-    s8 m8;
-    s8 m9;
-    char padA[0x1];
-    s8 mB;
-    u8 mC;
-} Rec_sub_08004F10_temp_r2_2;
-typedef struct {
-    char pad0[0x2];
-    u16 m2;
-} Rec_sub_08004F10_temp_r3_3;
-typedef struct {
-    char pad0[0xFC];
-    s32 mFC;
-} Rec_sub_08004F10_sp1C;
-
-void sub_08004F10(void *arg0, void *arg1, void *arg2, u8 arg3, s32 arg4) {
-char *__repair_addr;
-
-    s32 opk0_;
-    u32 lit_3004B20 = 0x3004B20;
-    u16 sp0;
-    M2C_UNK sp4;
-    M2C_UNK spC;
-    
-    u32 sp18;
-    void *sp1C;
-    u16 *sp20;
-    u8 *sp24;
-    u16 *var_r0_2;
-    u16 temp_r4;
-    u16 temp_r4_2;
-    u32 var_r0_3;
-    u32 var_r4;
-    u8 *var_r10;
-    u8 *var_r1;
-    u8 *var_r1_2;
-    u8 *var_r2_2;
-    u8 temp_r2;
-    u8 temp_r2_3;
-    u8 temp_r3;
-    u8 temp_r3_2;
-    u8 var_r0;
-    u8 var_r2;
-    u8 var_r2_3;
-    void *temp_r0;
-    void *temp_r0_2;
-    void *temp_r0_3;
-    void *temp_r2_2;
-    void *temp_r3_3;
-    (void)&sp18;
-    sp18 = (u32) arg3;
-    sp1C = NULL;
-    if ((((Rec_sub_08004F10_sp14 *) arg0)->m1) == 3)
-    {
-        sp1C = arg0;
-    }
-    temp_r0 = sub_0801C2F8(lit_3004B20, (((Rec_sub_08004F10_arg1 *) arg1)->m18));
-    temp_r2 = (((Rec_sub_08004F10_temp_r0 *) temp_r0)->m2);
-    if (temp_r2 == 0)
-    {
-        sp20 = &sp0 + 2;
-        var_r10 = arg1 + 0x28;
-        sp24 = arg2 + 0x29;
-        goto block_9;
-    }
-    var_r1 = temp_r0 + 0xC;
-    var_r0 = 0;
-    sp20 = &sp0 + 2;
-    var_r10 = arg1 + 0x28;
-    sp24 = arg2 + 0x29;
-loop_5:
-    if (*var_r1 != 1)
-    {
-        var_r0 += 1;
-        var_r1 += 5;
-        if ((u32) var_r0 >= (u32) temp_r2)
-        {
-            var_r1 = NULL;
-        }
-        else
-        {
-            goto loop_5;
-        }
-    }
-    if (var_r1 == NULL)
-    {
-block_9:
-        temp_r0_2 = sub_0801C2F8(lit_3004B20, (((Rec_sub_08004F10_arg1 *) arg1)->m18));
-        temp_r3 = (((Rec_sub_08004F10_temp_r0_2 *) temp_r0_2)->m2);
-        if (temp_r3 == 0)
-        {
-            var_r1 = NULL;
-        }
-        else
-        {
-            var_r1 = temp_r0_2 + 0xC;
-            var_r2 = 0;
-loop_12:
-            if (*var_r1 != 0)
-            {
-                var_r2 += 1;
-                var_r1 += 5;
-                if ((u32) var_r2 >= (u32) temp_r3)
-                {
-                    var_r1 = NULL;
-                }
-                else
-                {
-                    goto loop_12;
-                }
-            }
-        }
-    }
-__repair_addr = (char *)((((Rec_sub_08004F10_arg1 *) arg1)->m18));
-
-    if (opk0_ = 1, opk0_ &= M2C_FIELD(__repair_addr, u8 *, 0xC))
-    {
-        sp4 = (s16) (M2C_FIELD((((Rec_sub_08004F10_arg1 *) arg1)->m18), u16 *, 0xE) - ((((Rec_sub_08004F10_var_r1 *) var_r1)->m3) + (((Rec_sub_08004F10_var_r1 *) var_r1)->m1)));
-        M2C_FIELD(&sp4, s16 *, 2) = (s16) (M2C_FIELD((((Rec_sub_08004F10_arg1 *) arg1)->m18), u16 *, 0x12) + (((Rec_sub_08004F10_var_r1 *) var_r1)->m2));
-        M2C_FIELD(&sp4, s16 *, 4) = (s16) (((Rec_sub_08004F10_var_r1 *) var_r1)->m3);
-        do { M2C_FIELD(&sp4, s16 *, 6) = (s16) (((Rec_sub_08004F10_var_r1 *) var_r1)->m4); } while (0);
-    }
-else
-{
-do
-{
-        sp4 = (s16) (M2C_FIELD((((Rec_sub_08004F10_arg1 *) arg1)->m18), u16 *, 0xE) + (((Rec_sub_08004F10_var_r1 *) var_r1)->m1));
-        M2C_FIELD(&sp4, s16 *, 2) = (s16) (M2C_FIELD((((Rec_sub_08004F10_arg1 *) arg1)->m18), u16 *, 0x12) + (((Rec_sub_08004F10_var_r1 *) var_r1)->m2));
-        M2C_FIELD(&sp4, s16 *, 4) = (s16) (((Rec_sub_08004F10_var_r1 *) var_r1)->m3);
-        M2C_FIELD(&sp4, s16 *, 6) = (s16) (((Rec_sub_08004F10_var_r1 *) var_r1)->m4);
-} while (0);
+static inline Box *findBox(Sprite *s, s32 id) {
+    Info *info = sub_0801C2F8(D_03004B20, s);
+    u8 n = info->count;
+    Box *p;
+    u8 i;
+    if (n == 0) return 0;
+    p = (Box *)info->boxes;
+    i = 0;
+    do {
+        if (p->id == id) return p;
+        i++; p++;
+    } while (i < n);
+    return 0;
 }
-    temp_r0_3 = sub_0801C2F8(lit_3004B20, (((Rec_sub_08004F10_arg2 *) arg2)->m18));
-    temp_r3_2 = (((Rec_sub_08004F10_temp_r0_3 *) temp_r0_3)->m2);
-    if (temp_r3_2 == 0)
-    {
-        var_r2_2 = NULL;
-    }
+
+static inline void hitRect(Sprite *s, Box *box, Rect *r) {
+    if (s->flags & 1)
+        r->x = s->x - (box->w + box->dx);
     else
-    {
-        var_r1_2 = temp_r0_3 + 0xC;
-        var_r2_3 = 0;
-        for (;;) {
-            if (*var_r1_2 != 0)
-            {
-                var_r2_3 += 1;
-                var_r1_2 += 5;
-                if ((u32) var_r2_3 >= (u32) temp_r3_2)
-                {
-                    var_r2_2 = NULL;
-                }
-                else
-                {
-                    continue;
-                }
-            }
-            else
-            {
-                var_r2_2 = var_r1_2;
-            }
-            break;
-        }
+        r->x = s->x + box->dx;
+    r->y = s->y + box->dy;
+    r->w = box->w;
+    r->h = box->h;
+}
+
+static inline Sprite *resolveSprite(u16 *h) {
+    u32 base = gRelocBase;
+    u32 o = (u32)h;
+    if (o) { o = *(u16 *)o; o += base; }
+    return (Sprite *)o;
+}
+
+typedef struct { u8 pad0[0x18]; Sprite *sprite; } Obj;
+
+static inline Obj *resolve(u16 *h) {
+    u32 base = gRelocBase;
+    if (h) { u32 o = *h; o += base; h = (u16 *)o; }
+    return (Obj *)h;
+}
+
+static inline void setAnim(Sprite *s, u8 anim) {
+    s->anim = anim;
+    s->frame = 0;
+    s->mB = 0;
+    s->flags &= ~8;
+}
+
+static inline Obj *spawnEffect(u16 x, u16 y, u32 kind) {
+    if (kind > 3) {
+        screenRunUntilBPressed(D_080226E8);
+        while (1) {}
     }
-    if (opk0_ = 1, opk0_ &= M2C_FIELD((((Rec_sub_08004F10_arg2 *) arg2)->m18), u8 *, 0xC))
-    {
-        spC = (s16) (M2C_FIELD((((Rec_sub_08004F10_arg2 *) arg2)->m18), u16 *, 0xE) - ((((Rec_sub_08004F10_var_r2_2 *) var_r2_2)->m3) + (((Rec_sub_08004F10_var_r2_2 *) var_r2_2)->m1)));
-    }
-    else
-    {
-        spC = (s16) (M2C_FIELD((((Rec_sub_08004F10_arg2 *) arg2)->m18), u16 *, 0xE) + (((Rec_sub_08004F10_var_r2_2 *) var_r2_2)->m1));
-    }
-    M2C_FIELD(&spC, s16 *, 2) = (s16) (M2C_FIELD((((Rec_sub_08004F10_arg2 *) arg2)->m18), u16 *, 0x12) + (((Rec_sub_08004F10_var_r2_2 *) var_r2_2)->m2));
-    M2C_FIELD(&spC, s16 *, 4) = (s16) (((Rec_sub_08004F10_var_r2_2 *) var_r2_2)->m3);
-    M2C_FIELD(&spC, s16 *, 6) = (s16) (((Rec_sub_08004F10_var_r2_2 *) var_r2_2)->m4);
-    { u16 *__fence_sp20; do { __fence_sp20 = sp20; } while (0); sub_08004D28(&sp4, &spC, &sp0, __fence_sp20); }
-    ((struct { u8 lo_:2; u8 f_:1; u8 hi_:5; } *) &*var_r10)->f_ = 1;
-    (((Rec_sub_08004F10_arg1 *) arg1)->m7C) = arg2;
-    if ((s32) (*sp24 << 0x1D) < 0)
-    {
-      var_r4 = 3;
-    }
-    else
-    {
-        var_r4 = 2;
-        if (sp18 > 3U)
-        {
-            var_r4 = 0;
-            if (sp18 <= 4U)
-            {
-                var_r4 = 1;
-            }
-        }
-    }
-    if (var_r4 > 3U)
-    {
-        screenRunUntilBPressed(0x080226E8);
-loop_34:
-        goto loop_34;
-    }
-    var_r0_2 = spriteCreateAt(0x17);
-    if (var_r0_2 != NULL)
-    {
-        temp_r2_2 = (void *) *(s32 *)0x03000000; var_r0_2 = *var_r0_2 + (u32) temp_r2_2;
-    }
-    temp_r2_2 = (((Rec_sub_08004F10_var_r0_2 *) var_r0_2)->m18);
-    (((Rec_sub_08004F10_temp_r2_2 *) temp_r2_2)->m8) = (s8) var_r4;
-    (((Rec_sub_08004F10_temp_r2_2 *) temp_r2_2)->m9) = 0;
-    (((Rec_sub_08004F10_temp_r2_2 *) temp_r2_2)->mB) = 0;
-    (((Rec_sub_08004F10_temp_r2_2 *) temp_r2_2)->mC) = (u8) (opk0_ = 0xF7, opk0_ &= (((Rec_sub_08004F10_temp_r2_2 *) temp_r2_2)->mC));
-    M2C_FIELD((((Rec_sub_08004F10_var_r0_2 *) var_r0_2)->m18), s8 *, 2) = 0;
-    M2C_FIELD((((Rec_sub_08004F10_var_r0_2 *) var_r0_2)->m18), u8 *, 0x15) = (u8) M2C_FIELD((((Rec_sub_08004F10_sp14 *) arg0)->m18), u8 *, 0x15);
-    M2C_FIELD((((Rec_sub_08004F10_var_r0_2 *) var_r0_2)->m18), u8 *, 0x23) = (u8) M2C_FIELD((((Rec_sub_08004F10_sp14 *) arg0)->m18), u8 *, 0x23);
-    if ((s32) (*sp24 << 0x1D) < 0)
-    {
+    return resolve(spriteCreateAt(0x17, x, y));
+}
+
+void sub_08004F10(Actor *a, Actor *b, Actor *c, u8 d, s32 e) {
+    Actor *holder = 0;
+    Box *box;
+    Box *box2;
+    Rect r1;
+    Rect r2;
+    u16 x;
+    u16 y;
+    u32 kind;
+    Obj *o;
+
+    if (a->kind == 3) holder = a;
+    box = findBox(b->sprite, 1);
+    if (!box) box = findBox(b->sprite, 0);
+    hitRect(b->sprite, box, &r1);
+    box2 = findBox(c->sprite, 0);
+    hitRect(c->sprite, box2, &r2);
+    sub_08004D28(&r1, &r2, &x, &y);
+    b->b28_2 = 1;
+    b->f7C = c;
+    if (c->b29_2) kind = 3;
+    else { kind = 2; if (d > 3) { kind = 0; if (d <= 4) kind = 1; } }
+    o = spawnEffect(x, y, kind);
+    setAnim(o->sprite, kind);
+    o->sprite->f2 = 0;
+    o->sprite->f15 = a->sprite->f15;
+    o->sprite->f23 = a->sprite->f23;
+    if (c->b29_2) {
         objTryAllocSlot(0x21);
-        return;
-    }
-    objTryAllocSlot(0x22);
-    if ((sp1C != NULL) && (arg4 != 0))
-    {
-        temp_r3_3 = (arg4 * 4) + 0x03004FE0;
-        temp_r4 = (((Rec_sub_08004F10_temp_r3_3 *) temp_r3_3)->m2);
-        var_r0_3 = temp_r4 >> 6;
-        temp_r2_3 = (((Rec_sub_08004F10_arg2 *) arg2)->m1);
-        if ((temp_r2_3 == 1) || (temp_r2_3 == 7))
-        {
-            if ((var_r0_3 == 0) && ((u32) temp_r4 > 0x32U))
-            {
-                var_r0_3 = 1;
+    } else {
+        objTryAllocSlot(0x22);
+        if (holder && e) {
+            Entry *base = D_03004FE0;
+            Entry *ent = (Entry *)(e * sizeof(Entry) + (u32)base);
+            u16 v = ent->val;
+            s32 dec = v >> 6;
+            if (c->kind == 1 || c->kind == 7) {
+                if (dec == 0 && v > 0x32) dec = 1;
+                v -= dec;
+                ent->val = v;
+                holder->fFC++;
+                v *= objSetAnimTier();
+                addPendingNumber(c, v);
             }
-            temp_r4 = temp_r4 - var_r0_3;
-            (((Rec_sub_08004F10_temp_r3_3 *) temp_r3_3)->m2) = temp_r4;
-            (((Rec_sub_08004F10_sp1C *) sp1C)->mFC) = (s32) ((((Rec_sub_08004F10_sp1C *) sp1C)->mFC) + 1);
-            addPendingNumber(arg2, (u16) (objSetAnimTier() * temp_r4));
+            actorSetAnimState(D_03004FE0[e].id);
         }
-        actorSetAnimState(*(s32 *)(0x03004FE0 + (arg4 * 4)));
-    }
-    sub_08008F0C(arg2, sp18);
-    if ((((Rec_sub_08004F10_arg2 *) arg2)->m90) != 0)
-    {
-        sub_08020D3C(arg2);
+        sub_08008F0C(c, d);
+        if (c->f90) c->f90(c);
     }
 }

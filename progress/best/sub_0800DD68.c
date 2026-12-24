@@ -1,374 +1,236 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+struct Slots { u16 *m[15]; };
+typedef struct {
+    u8 pad0[8];
+    u8 id;
+    u8 frame;
+    u8 padA;
+    u8 timer;
+    u8 lo : 3;
+    u8 done : 1;
+    u8 hi : 4;
+} Anim;
 
-s32 sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
-s32 objDestroy(s32);                          /* extern */
-s32 objUpdateAll();                             /* extern */
-u16 *spriteCreateAt(s32, u8, u8);                     /* extern */
-s32 waitFrames(s32);                          /* extern */
-s32 keyPollInput();                             /* extern */
-s32 counterStart(s32, s32);                     /* extern */
-s32 objTryAllocSlot(s32);                          /* extern */
-s32 sub_0801BBBA(s32);                          /* extern */
-s32 sub_0801BE90(s32, s32);                     /* extern */
-s32 sub_0801CCBC(s32);                          /* extern */
-s32 sub_0801CCD6(s32);                      /* extern */
-u8 sub_08020E0C(s32, s32);                          /* extern */
+typedef struct {
+    u8 pad0[0x18];
+    Anim *anim;
+} Obj;
 
+typedef struct { u8 m0; u8 pad1; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u16 m8; u8 padA[2]; u16 mC; u16 mE; u16 m10; u8 pad12[2]; u32 m14; u32 m18; u32 m1C; u8 pad20[0xC]; u32 m2C; u32 m30; } Screen;
+
+extern Screen D_03004AE0;
+extern u8 D_03004B20;
+extern u16 *D_03005330[15];
+extern s32 D_03000000;
+extern u8 D_03003E10;
+extern u8 D_03003C84;
+extern u8 D_03003E80;
+extern s32 D_03003E84;
+extern s32 D_03004FCC;
+extern u16 gKeysPressed;
 extern u8 D_08022B48[];
-static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}
+extern u8 D_08022B64[];
 
+extern void sub_08001088(s32, s32, s32, s32, s32, u32);
+extern u16 *spriteCreateAt(s32, int, int);
+extern void sub_0801BBBA(u8 *);
+extern void sub_0801BE90(u8 *, s32);
+extern void sub_0801CCBC(Screen *);
+extern void sub_0801CCD6(Screen *);
+extern void waitFrames(u16);
+extern void keyPollInput(void);
+extern void objUpdateAll(void);
+extern u8 sub_08020E0C(s32, s32);
+extern void objTryAllocSlot(s32);
+extern void objDestroy(u32);
+extern void counterStart(s32, s32);
 
-struct FixedRec_03004AE0 { u8 m0; u8 pad1[0x1]; s8 m2; s8 m3; u8 pad4[0x2]; s16 m6; u16 m8; u8 padA[0x2]; u16 mC; u16 mE; s16 m10; u8 pad12[0x2]; s32 m14; u8 pad18[0x4]; s32 m1C; u8 pad20[0xC]; s32 m2C; s32 m30; };
-struct FixedRec_03005330 { u16 *m0; u8 pad4[0x34]; u16 *m38; };
+#define TO_OBJ(o, h) do { s32 base; (o) = (Obj *)(h); base = D_03000000; if (o) { (o) = (Obj *)*(u16 *)(o); (o) = (Obj *)((s32)(o) + base); } } while (0)
+
+static inline Obj *Deref(u16 *h) {
+    s32 base = D_03000000;
+    u32 v = (u32)h;
+    if (v) { v = *(u16 *)v; v += base; }
+    return (Obj *)v;
+}
+static inline void ClearPalette(Screen *p) {
+    vu32 tmp = 0;
+    vu32 *dma = (vu32 *)0x040000D4;
+    dma[0] = (u32)&tmp;
+    dma[1] = p->m1C;
+    dma[2] = (p->m0 * 2) | 0x85000000;
+    dma[2];
+}
+
+static inline void SetAnim(Obj *obj, u8 id) {
+    Anim *anim = obj->anim;
+    anim->id = id;
+    anim->frame = 0;
+    anim->timer = 0;
+    ((u8 *)anim)[0xC] &= 0xF7;
+}
+
+#define SetAnimC(obj, v) do { Anim *anim = (obj)->anim; anim->id = (v); anim->frame = 0; anim->timer = 0; ((u8 *)anim)[0xC] &= 0xF7; } while (0)
+
+static inline void SetLevel(Screen *p, u8 level) {
+    p->m10 = 0;
+    p->m2 = level;
+    p->m3 = level;
+}
+
 s32 sub_0800DD68(void) {
-    u8 dead_count_0 = 0;
-    u8 dead_count_1 = 0;
-    u8 dead_count_2 = 0;
-    u8 dead_count_3 = 0;
-    u8 dead_count_4 = 0;
-    s32 lit0_;
-    s32 carry;
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    s32 temp_r0_3;
-    s32 temp_r1_2;
-    s32 temp_r2;
-    s32 temp_r3_2;
-    s32 temp_r3_3;
-    s32 var_r2_4;
-    s8 var_r0_3;
-    s8 var_r0_4;
-    s8 var_r0_6;
-    u16 *temp_r0;
-    u16 *var_r0_7;
-    u16 *var_r1;
-    u16 *var_r1_2;
-    u16 *var_r1_4;
-    u16 *var_r2;
-    u16 *var_r2_2;
-    u16 *var_r2_3;
-    u16 temp_r1_3;
-    u16 temp_r3;
-    u16 temp_r4;
-    u8 var_r0;
-    u8 var_r0_2;
-    u8 var_r0_5;
-    u8 var_r4;
-    u8 var_r4_2;
-    u8 var_r6;
-    u8 var_r7;
-    
-    void *temp_r0_2;
-    void *temp_r1;
-    void *temp_r1_4;
-    void *temp_r1_5;
-    void *temp_r1_6;
-    void *temp_r1_7;
-    void *var_r1_3;
-    s32 temp;
-    s32 temp2;
+    s32 done;
+    s32 result;
+    u8 i;
+    u8 cursor;
+    u8 x;
+    u8 y;
+    Obj *obj;
+    u16 *h;
 
-    sp10 = 1;
-    
-    *(s8 *)0x03003E10 = 3;
-    *(s8 *)0x03003C84 = 0x64;
-    *(s32 *)0x03004FCC = 0;
-    sp8 = *(s32 *)0x03004FCC;
-    (*(s32 **)((s8 *)((void *)0x040000D4) + 0)) = &sp8;
-    temp2 = (s32) ((((struct FixedRec_03004AE0 *)0x03004AE0)->m1C));
-    carry = temp2;
-    temp = carry;
-    (*(s32 *)((s8 *)((void *)0x040000D4) + 4)) = temp;
-    (*(s32 *)((s8 *)((void *)0x040000D4) + 8)) = (s32) ((((((struct FixedRec_03004AE0 *)0x03004AE0)->m0)) * 2) | 0x85000000);
-    lit0_ = 0xFFFFU;
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m8)) = __repair_store_halfword(lit0_);
-    *(volatile s16 *)0x04000008 = 0x1D00;
-    *(volatile s16 *)0x04000000 = 0x1140;
-    *(volatile s16 *)0x04000008 = 0x1D00;
-    (*(u16 *)((s8 *)((void *)0x04000010) + 0)) = 0;
-    (*(s16 *)((s8 *)((void *)0x04000010) + 2)) = (*(u16 *)((s8 *)((void *)0x04000010) + 0));
-    do { sub_08001088((var_r4 = 0, 0x16), 0, 8, 0, 0, ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2C))); } while (0);
-    var_r7 = 0x10;
-    var_r6 = 0x1E;
-    do {
-      s32 var_r4_x4 = var_r4 * 4;
-        do { if (var_r4 == 7) {
-            var_r7 = 0x10;
-            var_r6 += 0x78;
-        } else {
-            dead_count_0++;
+    result = 1;
+    D_03003E10 = 3;
+    D_03003C84 = 0x64;
+    D_03004FCC = 0;
+    ClearPalette(&D_03004AE0);
+    D_03004AE0.m8 = 0xFFFF;
+    *(vu16 *)0x04000008 = 0x1D00;
+    *(vu16 *)0x04000000 = 0x1140;
+    *(vu16 *)0x04000008 = 0x1D00;
+    ((u16 *)0x04000010)[0] = 0;
+    ((u16 *)0x04000010)[1] = 0;
+    sub_08001088(0x16, 0, 8, 0, 0, D_03004AE0.m2C);
+    y = 0x10;
+    x = 0x1E;
+    for (i = 0; i < 15; i++) {
+        if (i == 7) {
+            y = 0x10;
+            x += 0x78;
         }
-        if (var_r4 == 0xF) {
-            var_r6 = 0x1E;
-        }
-        temp_r0 = spriteCreateAt(6, var_r6, var_r7);
-        *(s32 *)(0x03005330 + (var_r4_x4)) = temp_r0;
-        var_r7 += 0x10;
-        var_r2 = temp_r0;
-        if (var_r2 != NULL) {
-            var_r2 = *var_r2 + *(s32 *)0x03000000;
-        }
-        if (var_r4 == 0xE) {
-            var_r0 = 0x1C;
-        } else {
-            var_r0 = D_08022B48[var_r4];
-        }
-        (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r2 + 0x18)) + 8)) = var_r0;
-        (*(s8 *)((s8 *)(*(s32 **)((s8 *)var_r2 + 0x18)) + 0xB)) = (*(s8 *)((s8 *)(*(s32 **)((s8 *)var_r2 + 0x18)) + 9)) = 0;
-        (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r2 + 0x18)) + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r2 + 0x18)) + 0xC)));
-        (*(u8 *)((s8 *)((*(s32 **)((s8 *)var_r2 + 0x18))) + 0xC)) = (u8) (0x20 | (*(u8 *)((s8 *)((*(s32 **)((s8 *)var_r2 + 0x18))) + 0xC)));
-        var_r4 += 1;
-        dead_count_1++;
-        dead_count_2++;
-        dead_count_3++; } while (0);
-        dead_count_4++;
-    } while ((u32) var_r4 <= 0xEU);
-    spC = 0;
-    var_r7 = 0;
-    var_r1 = ((((struct FixedRec_03005330 *)0x03005330)->m0));
-    if (var_r1 != NULL) {
-        var_r1 = *var_r1 + *(s32 *)0x03000000;
+        if (i == 15)
+            x = 0x1E;
+        h = spriteCreateAt(6, x, y);
+        D_03005330[i] = h;
+        y += 0x10;
+        TO_OBJ(obj, h);
+        if (i == 14)
+            SetAnimC(obj, 0x1C);
+        else
+            SetAnim(obj, D_08022B48[i]);
+        ((u8 *)obj->anim)[0xC] |= 0x20;
     }
-    temp_r1 = (*(s32 **)((s8 *)var_r1 + 0x18));
-    (*(u8 *)((s8 *)temp_r1 + 8)) = (u8) (*(u8 *)((s8 *)((void *)0x08022B48) + 0xE));
-    (*(s8 *)((s8 *)temp_r1 + 9)) = 0;
-    ((struct { u8 v_; } *) &(*(s8 *)((s8 *)temp_r1 + 0xB)))->v_ = 0;
-    ((struct { u8 lo_:3; u8 f_:1; u8 hi_:4; } *) &(*(u8 *)((s8 *)temp_r1 + 0xC)))->f_ = 0;
-    sub_0801BBBA(0x03004B20);
-    sub_0801BE90(0x03004B20, ((struct { u8 v_; } *) &(*(s8 *)((s8 *)temp_r1 + 0xB)))->v_);
-    sub_0801CCBC(0x03004AE0);
-    temp_r0_3 = ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2C));
-    temp_r1_2 = ((((struct FixedRec_03004AE0 *)0x03004AE0)->m30));
-    if (temp_r0_3 != 0) {
-        ((((struct FixedRec_03004AE0 *)0x03004AE0)->m14)) = temp_r0_3;
-        ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) = 0xFFFFU;
+    done = 0;
+    cursor = 0;
+    SetAnim(Deref(D_03005330[0]), D_08022B48[14]);
+    sub_0801BBBA(&D_03004B20);
+    sub_0801BE90(&D_03004B20, 0);
+    sub_0801CCBC(&D_03004AE0);
+    {
+        s32 level = 0x1F;
+        u32 a = D_03004AE0.m2C;
+        u32 b = D_03004AE0.m30;
+        if (a != 0) {
+            D_03004AE0.m14 = a;
+            D_03004AE0.mC = 0xFFFF;
+        }
+        if (b != 0) {
+            D_03004AE0.m18 = b;
+            D_03004AE0.mE = 0xFFFF;
+        }
+        D_03004AE0.m2 = level;
+        D_03004AE0.m3 = level;
+        D_03004AE0.m6 = 1;
     }
-    if (temp_r1_2 != 0) {
-        (*(s32 *)((s8 *)((void *)0x03004AE0) + 0x18)) = temp_r1_2;
-        ((((struct FixedRec_03004AE0 *)0x03004AE0)->mE)) = 0xFFFFU;
-    }
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2)) = 0x1F;
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m3)) = ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2));
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m6)) = 1;
-    do {
-sub_0801CCD6(0x03004AE0);
+    sub_0801CCD6(&D_03004AE0);
     do {
         waitFrames(1);
         keyPollInput();
         objUpdateAll();
-        sub_0801BE90(0x03004B20, 0);
-        temp_r3 = 0x80 & (*(u16 *)0x03004FD0);
-        if (temp_r3 != 0) {
-            var_r1_2 = *(s32 *)(0x03005330 + (var_r7 * 4));
-            if (var_r1_2 != NULL) {
-                var_r1_2 = *var_r1_2 + *(s32 *)0x03000000;
-            }
-            if (var_r7 == 0xE) {
-                temp_r2 = *(s32 *)0x03004FCC;
-                if (temp_r2 != 0) {
-                    var_r0_2 = 0x1E;
-                    goto block_26;
-                }
-                temp_r1_4 = (*(s32 **)((s8 *)var_r1_2 + 0x18));
-                (*(s8 *)((s8 *)temp_r1_4 + 8)) = 0x1C;
-                (*(s8 *)((s8 *)temp_r1_4 + 9)) = (s8) temp_r2;
-                (*(s8 *)((s8 *)temp_r1_4 + 0xB)) = (s8) temp_r2;
-                var_r0_3 = 0xF7 & (*(u8 *)((s8 *)temp_r1_4 + 0xC));
+        sub_0801BE90(&D_03004B20, 0);
+        if ((u16)(gKeysPressed & 0x80)) {
+            TO_OBJ(obj, D_03005330[cursor]);
+            if (cursor == 14) {
+                if (D_03004FCC != 0)
+                    SetAnimC(obj, 0x1E);
+                else
+                    SetAnimC(obj, 0x1C);
             } else {
-                var_r0_2 = D_08022B48[var_r7];
-block_26:
-                (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r1_2 + 0x18)) + 8)) = var_r0_2;
-                (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r1_2 + 0x18)) + 9)) = 0;
-                (*(s8 *)((s8 *)(*(s32 **)((s8 *)var_r1_2 + 0x18)) + 0xB)) = (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r1_2 + 0x18)) + 9));
-                var_r0_3 = 0xF7 & (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r1_2 + 0x18)) + 0xC));
+                SetAnim(obj, D_08022B48[cursor]);
             }
-            (*(s8 *)((s8 *)(*(s32 **)((s8 *)var_r1_2 + 0x18)) + 0xC)) = var_r0_3;
+            { u8 *open = D_08022B64;
             do {
-                var_r7 = sub_08020E0C(var_r7 + 1, 0xF);
-            } while (*(s32 *)(0x08022B64 + var_r7) == 0);
-            var_r2_2 = *(s32 *)(0x03005330 + (var_r7 * 4));
-            if (var_r2_2 != NULL) {
-                var_r2_2 = *var_r2_2 + *(s32 *)0x03000000;
-            }
-            if (var_r7 == 0xE) {
-                temp_r3_2 = *(s32 *)0x03004FCC;
-                if (temp_r3_2 != 0) {
-                    var_r1_3 = (*(s32 **)((s8 *)var_r2_2 + 0x18));
-                    (*(u8 *)((s8 *)var_r1_3 + 8)) = 0x1FU;
-                    (*(u8 *)((s8 *)var_r1_3 + 9)) = 0;
-                    (*(s8 *)((s8 *)var_r1_3 + 0xB)) = (*(u8 *)((s8 *)var_r1_3 + 9));
-                    var_r0_4 = 0xF7 & (*(u8 *)((s8 *)var_r1_3 + 0xC));
-                    (*(s8 *)((s8 *)var_r1_3 + 0xC)) = var_r0_4;
-                    objTryAllocSlot(0x32);
-                } else {
-                    var_r1_3 = (*(s32 **)((s8 *)var_r2_2 + 0x18));
-                    (*(u8 *)((s8 *)var_r1_3 + 8)) = 0x1DU;
-                    (*(s8 *)((s8 *)var_r1_3 + 9)) = (s8) temp_r3_2;
-                    (*(s8 *)((s8 *)var_r1_3 + 0xB)) = (s8) temp_r3_2;
-                    var_r0_4 = 0xF7 & (*(u8 *)((s8 *)var_r1_3 + 0xC));
-                    (*(s8 *)((s8 *)var_r1_3 + 0xC)) = var_r0_4;
-                    objTryAllocSlot(0x32);
-                }
+                cursor = (cursor + 1) % 15;
+            } while (open[cursor] == 0); }
+            TO_OBJ(obj, D_03005330[cursor]);
+            if (cursor == 14) {
+                if (D_03004FCC != 0)
+                    SetAnimC(obj, 0x1F);
+                else
+                    SetAnimC(obj, 0x1D);
             } else {
-                var_r1_3 = (*(s32 **)((s8 *)var_r2_2 + 0x18));
-                (*(u8 *)((s8 *)var_r1_3 + 8)) = (u8) D_08022B48[(s32) (var_r7 + 0xE)];
-                (*(u8 *)((s8 *)var_r1_3 + 9)) = 0;
-                (*(s8 *)((s8 *)var_r1_3 + 0xB)) = (*(u8 *)((s8 *)var_r1_3 + 9));
-                var_r0_4 = 0xF7 & (*(u8 *)((s8 *)var_r1_3 + 0xC));
-                (*(s8 *)((s8 *)var_r1_3 + 0xC)) = var_r0_4;
-                objTryAllocSlot(0x32);
+                SetAnim(obj, D_08022B48[cursor + 14]);
             }
-        } else {
-            temp_r4 = 0x40 & (*(u16 *)0x03004FD0);
-            if (temp_r4 != 0) {
-                var_r1_4 = *(s32 *)(0x03005330 + (var_r7 * 4));
-                if (var_r1_4 != NULL) {
-                    var_r1_4 = *var_r1_4 + *(s32 *)0x03000000;
-                }
-                if (var_r7 == 0xE) {
-                    if (*(s32 *)0x03004FCC != 0) {
-                        var_r0_5 = 0x1E;
-                        goto block_44;
-                    }
-                    temp_r1_5 = (*(s32 **)((s8 *)var_r1_4 + 0x18));
-                    (*(s8 *)((s8 *)temp_r1_5 + 8)) = 0x1C;
-                    (*(s8 *)((s8 *)temp_r1_5 + 9)) = (s8) temp_r3;
-                    (*(s8 *)((s8 *)temp_r1_5 + 0xB)) = (s8) temp_r3;
-                    var_r0_6 = 0xF7 & (*(u8 *)((s8 *)temp_r1_5 + 0xC));
-                } else {
-                    var_r0_5 = D_08022B48[var_r7];
-block_44:
-                    (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r1_4 + 0x18)) + 8)) = var_r0_5;
-                    (*(s8 *)((s8 *)(*(s32 **)((s8 *)var_r1_4 + 0x18)) + 9)) = (s8) temp_r3;
-                    (*(s8 *)((s8 *)(*(s32 **)((s8 *)var_r1_4 + 0x18)) + 0xB)) = (s8) temp_r3;
-                    var_r0_6 = 0xF7 & (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r1_4 + 0x18)) + 0xC));
-                }
-                (*(s8 *)((s8 *)(*(s32 **)((s8 *)var_r1_4 + 0x18)) + 0xC)) = var_r0_6;
-                do {
-                    if (var_r7 != 0) {
-                        var_r7 -= 1;
-                    } else {
-                        var_r7 = 0xE;
-                    }
-                } while (*(s32 *)(0x08022B64 + var_r7) == 0);
-                var_r2_3 = *(s32 *)(0x03005330 + (var_r7 * 4));
-                if (var_r2_3 != NULL) {
-                    var_r2_3 = *var_r2_3 + *(s32 *)0x03000000;
-                }
-                if (var_r7 == 0xE) {
-                    temp_r3_3 = *(s32 *)0x03004FCC;
-                    if (temp_r3_3 != 0) {
-                        var_r1_3 = (*(s32 **)((s8 *)var_r2_3 + 0x18));
-                        (*(u8 *)((s8 *)var_r1_3 + 8)) = 0x1FU;
-                        (*(u8 *)((s8 *)var_r1_3 + 9)) = 0;
-                        (*(s8 *)((s8 *)var_r1_3 + 0xB)) = (*(u8 *)((s8 *)var_r1_3 + 9));
-                        (*(s8 *)((s8 *)var_r1_3 + 0xC)) = (0xF7 & (*(u8 *)((s8 *)var_r1_3 + 0xC)));
-                        objTryAllocSlot(0x32);
-                    } else {
-                        var_r1_3 = (*(s32 **)((s8 *)var_r2_3 + 0x18));
-                        (*(u8 *)((s8 *)var_r1_3 + 8)) = 0x1DU;
-                        (*(s8 *)((s8 *)var_r1_3 + 9)) = (s8) temp_r3_3;
-                        (*(s8 *)((s8 *)var_r1_3 + 0xB)) = (s8) temp_r3_3;
-                        (*(s8 *)((s8 *)var_r1_3 + 0xC)) = (0xF7 & (*(u8 *)((s8 *)var_r1_3 + 0xC)));
-                        objTryAllocSlot(0x32);
-                    }
-                } else {
-                    var_r1_3 = (*(s32 **)((s8 *)var_r2_3 + 0x18));
-                    (*(u8 *)((s8 *)var_r1_3 + 9)) = 0;
-                    {
-                      __typeof__(((u8) D_08022B48[(s32) (var_r7 + 0xE)]) + 0) callArg2 = (u8) D_08022B48[(s32) (var_r7 + 0xE)];
-                      (*(s8 *)((s8 *)var_r1_3 + 0xB)) = (*(u8 *)((s8 *)var_r1_3 + 9));
-                      (*(u8 *)((s8 *)var_r1_3 + 8)) = callArg2;
-                    }
-                    (*(s8 *)((s8 *)var_r1_3 + 0xC)) = (0xF7 & (*(u8 *)((s8 *)var_r1_3 + 0xC)));
-                    objTryAllocSlot(0x32);
-                }
-            } else if (1 & (*(u16 *)0x03004FD0)) {
-                if (var_r7 == 0xE) {
-                    var_r0_7 = ((((struct FixedRec_03005330 *)0x03005330)->m38));
-                    if (var_r0_7 != NULL) {
-                        var_r0_7 = *var_r0_7 + *(s32 *)0x03000000;
-                    }
-                    var_r2_4 -= 1;
-                    if (*(s32 *)0x03004FCC == 0) {
-                        var_r2_4 = 1;
-                    }
-                    *(s32 *)0x03004FCC = var_r2_4;
-                    if (var_r2_4 != 0) {
-                        temp_r1_6 = (*(s32 **)((s8 *)var_r0_7 + 0x18));
-                        (*(s8 *)((s8 *)temp_r1_6 + 8)) = 0x1F;
-                        (*(s8 *)((s8 *)temp_r1_6 + 9)) = (s8) temp_r4;
-                        (*(s8 *)((s8 *)temp_r1_6 + 0xB)) = (s8) temp_r4;
-                        (*(u8 *)((s8 *)temp_r1_6 + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)temp_r1_6 + 0xC)));
-                    } else {
-                        temp_r1_7 = (*(s32 **)((s8 *)var_r0_7 + 0x18));
-                        (*(s8 *)((s8 *)temp_r1_7 + 8)) = 0x1D;
-                        (*(s8 *)((s8 *)temp_r1_7 + 9)) = (s8) var_r2_4;
-                        (*(s8 *)((s8 *)temp_r1_7 + 0xB)) = (s8) var_r2_4;
-                        (*(u8 *)((s8 *)temp_r1_7 + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)temp_r1_7 + 0xC)));
-                    }
-                } else {
-                    spC = -1;
-                    sp10 = 2;
-                    *(s32 *)0x03003E84 = 0;
-                    objTryAllocSlot(0x30);
-                }
-            } else if (2 & (*(u16 *)0x03004FD0)) {
-                spC = -1;
-                sp10 = 1;
-                objTryAllocSlot(0x31);
+            objTryAllocSlot(0x32);
+        } else if ((u16)(gKeysPressed & 0x40)) {
+            TO_OBJ(obj, D_03005330[cursor]);
+            if (cursor == 14) {
+                if (D_03004FCC != 0)
+                    SetAnimC(obj, 0x1E);
+                else
+                    SetAnimC(obj, 0x1C);
+            } else {
+                SetAnim(obj, D_08022B48[cursor]);
             }
+            { u8 *open = D_08022B64;
+            do {
+                if (cursor != 0)
+                    cursor--;
+                else
+                    cursor = 14;
+            } while (open[cursor] == 0); }
+            TO_OBJ(obj, D_03005330[cursor]);
+            if (cursor == 14) {
+                if (D_03004FCC != 0)
+                    SetAnimC(obj, 0x1F);
+                else
+                    SetAnimC(obj, 0x1D);
+            } else {
+                SetAnim(obj, D_08022B48[cursor + 14]);
+            }
+            objTryAllocSlot(0x32);
+        } else if (gKeysPressed & 1) {
+            if (cursor == 14) {
+                obj = Deref(((struct Slots *)0x03005330)->m[14]);
+                D_03004FCC = D_03004FCC == 0;
+                if (D_03004FCC != 0)
+                    SetAnimC(obj, 0x1F);
+                else
+                    SetAnimC(obj, 0x1D);
+            } else {
+                done = -1;
+                result = 2;
+                D_03003E84 = 0;
+                objTryAllocSlot(0x30);
+            }
+        } else if (gKeysPressed & 2) {
+            done = -1;
+            result = 1;
+            objTryAllocSlot(0x31);
         }
-    } while (spC == 0);
-    var_r4_2 = 0;
-    do {
-        objDestroy(*(s32 *)(0x03005330 + (var_r4_2 * 4)));
-        var_r4_2 += 1;
-    } while ((u32) var_r4_2 <= 0xEU);
+    } while (done == 0);
+    for (i = 0; i < 15; i++)
+        objDestroy((u32)D_03005330[i]);
     objUpdateAll();
     waitFrames(1);
-    sub_0801BE90(0x03004B20, 0);
-    if (sp10 == 2) {
+    sub_0801BE90(&D_03004B20, 0);
+    if (result == 2)
         counterStart(7, 0);
-    }
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m10)) = 0;
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2)) = 0x1F;
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m3)) = ((((struct FixedRec_03004AE0 *)0x03004AE0)->m2));
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) = (u16) (((((struct FixedRec_03004AE0 *)0x03004AE0)->mC)) | 0xFFFF);
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->mE)) = (u16) (((((struct FixedRec_03004AE0 *)0x03004AE0)->mE)) | 0xFFFF);
-    ((((struct FixedRec_03004AE0 *)0x03004AE0)->m6)) = 9;
-} while (0);
-    do {
-sub_0801CCD6(0x03004AE0);
-    (*(s32 **)((s8 *)((void *)0x040000D4) + 0)) = &sp8;
-    {
-      __typeof__(((s32) ((((struct FixedRec_03004AE0 *)0x03004AE0)->m1C))) + 0) callArg = (s32) ((((struct FixedRec_03004AE0 *)0x03004AE0)->m1C));
-      sp8 = 0;
-      (*(s32 *)((s8 *)((void *)0x040000D4) + 4)) = callArg;
-    }
-    {
-      __typeof__(((u16) (0xFFFF | ((((struct FixedRec_03004AE0 *)0x03004AE0)->m8)))) + 0) callArg1 = (u16) (0xFFFF | ((((struct FixedRec_03004AE0 *)0x03004AE0)->m8)));
-      (*(s32 *)((s8 *)((void *)0x040000D4) + 8)) = (s32) ((((((struct FixedRec_03004AE0 *)0x03004AE0)->m0)) * 2) | 0x85000000);
-      ((((struct FixedRec_03004AE0 *)0x03004AE0)->m8)) = callArg1;
-    }
-    *(s8 *)0x03003E80 = *(s32 *)(0x08022B64 + var_r7) - 1;
-    return sp10;
-} while (0);
+    SetLevel(&D_03004AE0, 0x1F);
+    D_03004AE0.mC |= 0xFFFF;
+    D_03004AE0.mE |= 0xFFFF;
+    D_03004AE0.m6 = 9;
+    sub_0801CCD6(&D_03004AE0);
+    ClearPalette(&D_03004AE0);
+    D_03004AE0.m8 |= 0xFFFF;
+    D_03003E80 = D_08022B64[cursor] - 1;
+    return result;
 }

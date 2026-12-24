@@ -26,7 +26,11 @@ u16 *sub_0800578C(Ent *o, u8 n, u16 x, u16 y) {
     if (e)
         e = (Ent *)(*(u16 *)e + base);
     setAnim(e->m18, n);
+    do { do {
+    do { do {
     e->m18->m2 = 0;
     e->m18->m15 = o->m18->m15;
     e->m18->m23 = o->m18->m23;
+    } while (0); } while (0);
+    } while (0); } while (0);
 }

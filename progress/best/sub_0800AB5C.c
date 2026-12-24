@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
 extern M2C_UNK sub_0800A800;
 
-extern s8 gRelocBase;
+extern u32 gRelocBase;
 
 void sub_0800AB5C(void *arg0) {
     s32 lit0_;
@@ -31,16 +31,8 @@ void sub_0800AB5C(void *arg0) {
     void *temp_r1_2;
     u16 *temp;
 
-    temp = M2C_FIELD(arg0, u16 **, 0x84);
-    temp_r1 = temp;
-    if (temp_r1 != NULL) {
-        var_r2 = temp_r1;
-        if (var_r2 != NULL) {
-            var_r2 = *var_r2 + gRelocBase;
-        }
-    } else {
-        var_r2 = NULL;
-    }
+    temp_r1 = M2C_FIELD(arg0, u16 **, 0x84);
+    if (temp_r1) { u32 *bank = &gRelocBase; u32 base; u16 *link; link = temp_r1; var_r2 = link; do { base = *bank; } while (0); if ((u16)(u32)var_r2 & 0x10000) var_r2 = 0; if (var_r2) { var_r2 = (u16 *)(u32)*var_r2; if ((u16)(u32)var_r2 & 0x10000) var_r2 = 0; var_r2 = (u16 *)((u32)var_r2 + base); }  } else { var_r2 = NULL; }
     M2C_FIELD(arg0, u8 *, 0x28) = (u8) (1 | M2C_FIELD(arg0, u8 *, 0x28));
     temp_r0 = M2C_FIELD((arg0 + 0x28), s32 *, 0xB8);
     if ((temp_r0 == 0) || (temp_r0 == 0x16) || (temp_r0 == 0x11)) {

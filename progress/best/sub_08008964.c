@@ -1,166 +1,108 @@
-/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad0[8];
+    u8 anim;
+    u8 frame;
+    u8 padA;
+    u8 b;
+    u8 flags;
+    u8 padD;
+    u16 x;
+    u16 pad10;
+    u16 y;
+} Spr;
+typedef struct {
+    u8 pad0[0x18];
+    Spr *spr;
+} Obj;
+typedef struct {
+    u16 x0;
+    u16 x2;
+    u16 x4;
+    u16 y;
+    u16 x8;
+    u16 yA;
+} Pos;
+typedef struct {
+    u8 frames[4];
+    u32 value;
+} Snap;
 
-u16 *objSpawnEntity(s32);                             /* extern */
-s32 tierForValue(s32, s32);                         /* extern */
-u32 uDivide(u32, s32);                         /* extern */
-u32 uModulo(s32, u32);                         /* extern */
+extern u32 gRelocBase;
+extern u16 *D_03000BE0;
+extern u16 *D_03000B60[][3];
+extern u16 *D_03000B88[];
+extern u16 *D_03000B98[][6];
+extern Snap gSaveSnapshot[][3];
+typedef struct { u32 min[4]; u8 anim; } Tier;
+extern Tier sTierThresholds[];
+u16 *objSpawnEntity(s32);
+u32 tierForValue(s32, u32);
+u32 uDivide(u32, u32);
+u32 uModulo(u32, u32);
 
-extern s32 gRelocBase;
+#define RA(o, h) { o = (Obj *)(h); { u32 base = gRelocBase; if (o) { o = (Obj *)(u32)*(u16 *)o; o = (Obj *)((u8 *)o + base); } } }
+#define RB(o, h) { o = (Obj *)(h); { u32 base = gRelocBase; if (o) { o = (Obj *)(u32)*(u16 *)o; if ((u32)o & 0x10000) o = 0; o = (Obj *)((u8 *)o + base); } } }
+#define RP(o, h) { u16 *q = (h); { u32 *pb = &gRelocBase; o = (Obj *)q; { u32 base = *pb; if (o) { o = (Obj *)(u32)*(u16 *)o; o = (Obj *)((u8 *)o + base); } } } }
+#define RQ(o, h) { u16 *q = (h); { u32 *pb = &gRelocBase; o = (Obj *)q; { u32 base = *pb; if (o) { o = (Obj *)(u32)*(u16 *)o; if ((u32)o & 0x10000) o = 0; o = (Obj *)((u8 *)o + base); } } } }
+#define RD(o, h) { u32 base; o = (Obj *)(h); do { base = gRelocBase; } while (0); if (o) { o = (Obj *)(u32)*(u16 *)o; o = (Obj *)((u8 *)o + base); } }
+#define RE(o, h) { u32 base; o = (Obj *)(h); do { base = gRelocBase; } while (0); if (o) { o = (Obj *)(u32)*(u16 *)o; if ((u32)o & 0x10000) o = 0; o = (Obj *)((u8 *)o + base); } }
+#define RS(o, h) { u16 *q = (h); { pb = &gRelocBase; o = (Obj *)q; { u32 base = *pb; if (o) { o = (Obj *)(u32)*(u16 *)o; o = (Obj *)((u8 *)o + base); } } } }
+#define RT(o, h) { u16 *q = (h); { o = (Obj *)q; { u32 base = *pb; if (o) { o = (Obj *)(u32)*(u16 *)o; o = (Obj *)((u8 *)o + base); } } } }
+#define RU(o, h) { u16 *q = (h); { pb = &gRelocBase; o = (Obj *)q; { u32 base = *pb; if (o) { o = (Obj *)(u32)*(u16 *)o; if ((u32)o & 0x10000) o = 0; o = (Obj *)((u8 *)o + base); } } } }
+#define RV(o, h) { u16 *q = (h); { o = (Obj *)q; { u32 base = *pb; if (o) { o = (Obj *)(u32)*(u16 *)o; if ((u32)o & 0x10000) o = 0; o = (Obj *)((u8 *)o + base); } } } }
 
-static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
-    u16 *entry;
-    u32 base;
-    entry = *slot;
-    do { base = *anchor; } while (0);
-    if (entry) entry = (u16 *)(*entry + base);
-    return entry;
+static inline void initSpr(Obj *o, u8 anim) {
+    Spr *s = o->spr;
+    s->anim = anim;
+    s->frame = 0;
+    s->b = 0;
+    s->flags = 0xF7 & s->flags;
 }
 
-extern u16 *D_03000BE0;
+void sub_08008964(u8 id, Pos *pos) {
+    u8 bank;
+    u8 i;
+    s32 tier ;
+    u8 digit;
+    u32 power;
+    u32 rem;
+    u16 *h;
+    u32 *pb;
+    Obj *obj;
 
-static inline int repair_nonzero(int value) { return value != 0; }
-struct __rows_sp18_4 { char pad[0x3000b60]; struct { s32 m0; } e[1]; };
-void sub_08008964(u8 arg0, void *arg1, s32 arg3) {
-    u8 __repair_narrow_0;
-    s32 *shared_base;
-    u8 dead_count_0 = 0;
-    u8 dead_count_1 = 0;
-    u8 dead_count_2 = 0;
-    u8 dead_count_3 = 0;
-    s32 sp0;
-    s32 sp4;
-    char sp8;
-    s32 spC;
-    s32 sp10;
-    u32 sp14;
-    s32 sp18;
-    s32 temp_r0_5;
-    s32 temp_r10;
-    s32 temp_r9;
-    u16 *temp_r0_2;
-    u16 *temp_r0_3;
-    u16 *temp_r0_4;
-    u16 *temp_r0_6;
-    u16 *var_r4;
-    u16 *var_r4_2;
-    u16 *var_r4_3;
-    u16 *var_r4_4;
-    u32 var_r3;
-    u32 var_r6;
-    u32 var_r7;
-    u8 temp_r0;
-    u8 var_r0;
-    u8 var_r5;
-    s32 var_r5_2 ;
-    void *temp_r1;
-    void *temp_r1_2;
-
-    temp_r0 = arg0;
-    sp0 = (s32) temp_r0;
-    if ((u32) temp_r0 > 0xDU) {
+    if (id > 13)
         return;
-    }
-    temp_r0_2 = objSpawnEntity(0xF);
-    D_03000BE0 = temp_r0_2;
-    var_r4 = resolve_entry((u16 **)&temp_r0_2, (u32 *)&gRelocBase);
-    (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_r4 + 0xC)) + 0xE)) = (u16) (*(u16 *)((s8 *)arg1 + 8));
-    (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_r4 + 0x18)) + 0x12)) = (u16) (*(u16 *)((s8 *)arg1 + 0xA));
-    temp_r1 = (*(s32 **)((s8 *)var_r4 + 0x18));
-    (*(u8 *)((s8 *)temp_r1 + 8)) = (u8) (*(u8 *)((s8 *)((sp0 * 0x14) + 0x0802283C) + 0x10));
-    (*(s8 *)((s8 *)temp_r1 + 9)) = 0;
-    (*(s8 *)((s8 *)temp_r1 + 0xB)) = 0;
-    (*(u8 *)((s8 *)temp_r1 + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)temp_r1 + 0xC)));
-    var_r3 = 0;
-    sp4 = sp0 * 0x18;
-loop_5:
-    var_r5 = 0;
-    spC = var_r3 * 2;
-    temp_r10 = var_r3 * 0x10;
-    temp_r9 = var_r3 * 8;
-    sp10 = var_r3 * 4;
-    sp8 = var_r3 + 1;
-    sp14 = spC + var_r3;
-    sp18 = sp14 * 4;
-    do {
-        sp14 = var_r3;
-        temp_r0_3 = objSpawnEntity(0xE);
-        (((struct __rows_sp18_4 *)sp18)->e[var_r5].m0) = temp_r0_3;
-        var_r4_2 = resolve_entry((u16 **)&temp_r0_3, (u32 *)&gRelocBase);
-        (*(s16 *)((s8 *)(*(s32 **)((s8 *)var_r4_2 + 0x18)) + 0xE)) = (s16) ((*(u16 *)((s8 *)arg1 + 0)) + (var_r5 * 9));
-        (*(s16 *)((s8 *)(*(s32 **)((s8 *)var_r4_2 + 0x18)) + 0x12)) = (s16) ((*(u16 *)((s8 *)arg1 + 6)) + temp_r10);
-        __repair_narrow_0 = (u8) *(s32 *)(0x03003C90 + (s32) (var_r5 + temp_r9 + sp4));
-        (*(u8 *)((s8 *)(*(s32 **)((s8 *)var_r4_2 + 0x18)) + 9)) = __repair_narrow_0;
-        var_r5 += 1;
-        var_r3 = sp14;
-        dead_count_0++;
-        dead_count_1++;
-        dead_count_2++;
-        dead_count_3++;
-    } while ((u32) var_r5 <= 2U);
-    temp_r0_4 = objSpawnEntity(0xE);
-    *(s32 *)(0x03000B88 + sp10) = temp_r0_4;
-    var_r4_3 = resolve_entry((u16 **)&temp_r0_4, (u32 *)&gRelocBase);
-    temp_r0_5 = tierForValue(sp0, *(s32 *)(0x03003C94 + (s32) (sp4 + temp_r9))) << 0x18;
-    (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_r4_3 + 0x18)) + 0xE)) = (u16) (*(u16 *)((s8 *)arg1 + 2));
-    (*(s16 *)((s8 *)(*(s32 **)((s8 *)var_r4_3 + 0x18)) + 0x12)) = (s16) (((*(u16 *)((s8 *)arg1 + 6)) + temp_r10) - 0x10);
-    temp_r1_2 = (*(s32 **)((s8 *)var_r4_3 + 0x18));
-    (*(s8 *)((s8 *)temp_r1_2 + 8)) = (s8) ((u32) (temp_r0_5 + 0x02000000) >> 0x18);
-    (*(s8 *)((s8 *)temp_r1_2 + 9)) = 0;
-    (*(s8 *)((s8 *)temp_r1_2 + 0xB)) = 0;
-    (*(u8 *)((s8 *)temp_r1_2 + 0xC)) = (u8) (0xF7 & (*(u8 *)((s8 *)temp_r1_2 + 0xC)));
-    var_r7 = 1;
-    var_r5_2 = 0;
-    do {
-        var_r7 *= 0xA;
-        var_r5_2 += 1;
-    } while ((u32) var_r5_2 <= 5U);
-    var_r6 = uModulo(*(s32 *)(0x03003C94 + (s32) (sp4 + temp_r9)), var_r7);
-    var_r5 = 0;
-    temp_r9 = spC + sp14;
-do {
-  s32 var_r5_x4 = var_r5 * 4;
-        temp_r0_6 = objSpawnEntity(0xE);
-        *(s32 *)(0x03000B98 + (s32) ((var_r5_x4) + (temp_r9 * 8))) = temp_r0_6;
-        var_r4_4 = resolve_entry((u16 **)&temp_r0_6, (u32 *)&gRelocBase);
-        shared_base = *(s32 **)((s8 *)var_r4_4 + 0x18); (*(s16 *)((s8 *)(shared_base) + 0xE)) = (s16) ((*(u16 *)((s8 *)arg1 + 4)) + (var_r5 * 8));
-        { u16 *m = var_r4_4;
-        shared_base = *(s32 **)((s8 *)m + 0x18); (*(s16 *)((s8 *)(shared_base) + 0x12)) = (s16) ((*(u16 *)((s8 *)arg1 + 6)) + temp_r10);
-        var_r7 = uDivide(var_r7, 0xA);
-        var_r0 = 0;
-        if (var_r6 >= var_r7) {
-            do {
-                var_r6 -= var_r7;
-                var_r0 += 1;
-            } while (var_r6 >= var_r7);
+    RQ(obj, D_03000BE0 = objSpawnEntity(0xF));
+    obj->spr->x = pos->x8;
+    obj->spr->y = pos->yA;
+    initSpr(obj, sTierThresholds[id].anim);
+    for (bank = 0; bank < 3; bank++) {
+        for (i = 0; i < 3; i++) {
+            RA(obj, D_03000B60[bank][i] = objSpawnEntity(0xE));
+            obj->spr->x = pos->x0 + i * 9;
+            obj->spr->y = pos->y + bank * 16;
+            obj->spr->frame = gSaveSnapshot[id][bank].frames[i];
         }
-        if ((int) (var_r0 != 0)) {
-            s8 var_r0_2_a1;
-            shared_base = *(s32 **)((s8 *)m + 0x18); (*(s8 *)((s8 *)(shared_base) + 9)) = (s8) (var_r0 + 0x19);
-        } else {
-            s8 var_r0_2_a2;
-            shared_base = *(s32 **)((s8 *)m + 0x18); (*(s8 *)((s8 *)(shared_base) + 9)) = (s8) (0x23);
+        RB(obj, D_03000B88[bank] = objSpawnEntity(0xE));
+        tier = tierForValue(id, gSaveSnapshot[id][bank].value);
+        obj->spr->x = pos->x2;
+        obj->spr->y = pos->y + bank * 16 - 16;
+        initSpr(obj, tier + 2);
+        power = 1;
+        for (i = 0; i < 6; i++)
+            power *= 10;
+        rem = uModulo(gSaveSnapshot[id][bank].value, power);
+        for (i = 0; i < 6; i++) {
+            RA(obj, D_03000B98[bank][i] = objSpawnEntity(0xE));
+            obj->spr->x = pos->x4 + i * 8;
+            obj->spr->y = pos->y + bank * 16;
+            power = uDivide(power, 10);
+            digit = 0;
+            while (rem >= power) {
+                rem -= power;
+                digit++;
+            }
+            { Spr *s = obj->spr; if (digit) s->frame = digit + 0x19; else s->frame = 0x23; }
         }
-        }
-        var_r5 += 1;
-    } while ((u32) var_r5 <= 5U);
-    var_r3 = (u32) (u8) sp8;
-    if (var_r3 <= 2U) {
-        goto loop_5;
     }
 }

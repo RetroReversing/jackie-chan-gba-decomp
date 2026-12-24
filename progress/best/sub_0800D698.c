@@ -1,132 +1,125 @@
-/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad0[0x18];
+    u8 *m18;
+    u8 pad1C[0xC];
+    u8 b0 : 3;
+    u8 xNeg : 1;
+    u8 yNeg : 1;
+    u8 zPos : 1;
+    u8 b6 : 2;
+    u8 pad29[0x2F];
+    s32 m58;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    u8 pad74[0x10];
+    u16 *link;
+    u8 pad88[0x50];
+    u8 d0 : 1;
+    u8 d1 : 1;
+} Actor;
+extern u32 gRelocBase;
+extern u8 D_03004B20[];
+u8 *sub_0801C2F8(u8 *, u8 *);
+void sub_08005EA0(Actor *, s32 *);
+void sub_0800522C(Actor *, s32, s32);
+void objInitCallbackState(Actor *);
 
-M2C_UNK sub_0800522C(void *, s32, s32);             /* extern */
-M2C_UNK sub_08005EA0(u16 *, void *);                /* extern */
-M2C_UNK objInitCallbackState(void *);                       /* extern */
-void *sub_0801C2F8(void *, s32, void *);                    /* extern */
+static inline Actor *resolve(u16 *h, u32 *anchor) {
+    u16 *e = h;
+    u32 base = *anchor;
+    if (e)
+        e = (u16 *)(*e + base);
+    return (Actor *)e;
+}
 
-extern s32 gRelocBase;
+static inline Actor *getLink(Actor *a) {
+    Actor *r;
+    if (a->link)
+        r = resolve(a->link, &gRelocBase);
+    else
+        r = NULL;
+    return r;
+}
 
-void sub_0800D698(void *arg0) {
-    void *arg0_2;
-    s32 opk0_;
-    s32 held0_;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r0_4;
-    s32 temp_r1_2;
-    s32 var_r0_2;
-    s32 var_r5;
-    s32 var_r7;
-    s32 var_r8;
-    u16 *temp_r1;
-    u16 *var_r4;
-    u8 *var_r1;
-    u8 var_r0;
-    u8 var_r0_4;
-    u8 var_r0_5;
-    void *temp_r0;
-    void *temp_r2;
-    arg0_2 = arg0;
-    held0_ = 0;
+void sub_0800D698(Actor *arg0) {
+    Actor *self = arg0;
+    Actor *obj;
+    u16 *h;
+    s32 oldX;
+    s32 oldY;
+    s32 oldZ;
+    s32 v;
+    u8 *rec;
 
-    temp_r1 = M2C_FIELD(arg0, u16 **, 0x84);
-    if (temp_r1 != NULL) {
-        var_r4 = temp_r1;
-        if (var_r4 != NULL) {
-            var_r4 = *var_r4 + gRelocBase;
-        }
-    } else {
-        var_r4 = NULL;
-    }
-    var_r8 = M2C_FIELD(arg0, s32 *, 0x5C);
-    var_r5 = M2C_FIELD(arg0, s32 *, 0x60);
-    var_r7 = M2C_FIELD(arg0, s32 *, 0x64);
-    if (var_r4 == NULL) {
+    obj = getLink(arg0);
+    oldX = self->x;
+    oldY = self->y;
+    oldZ = self->z;
+    if (obj == NULL) {
         objInitCallbackState(arg0);
         return;
     }
-    M2C_FIELD(var_r4, s32 *, 0x58) = held0_;
-    temp_r0 = sub_0801C2F8(arg0, 0x03004B20, M2C_FIELD(arg0_2, M2C_UNK **, 0x18));
-    if (M2C_FIELD(temp_r0, u8 *, 3) != 0) {
-        temp_r2 = M2C_FIELD(temp_r0, u8 *, 4) + temp_r0;
-        if (!(1 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC))) {
-            var_r0 = M2C_FIELD(temp_r2, u8 *, 1);
+    obj->m58 = 0;
+    rec = sub_0801C2F8(D_03004B20, arg0->m18);
+    if (rec[3] != 0) {
+        u8 *p = rec + rec[4];
+        u8 ox;
+        s32 oy;
+        if (!(self->m18[0xC] & 1))
+            ox = p[1];
+        else
+            ox = -p[1];
+        oy = -p[2];
+        oldX = obj->x;
+        oldY = obj->y;
+        oldZ = obj->z;
+        obj->x = self->x + (s16)(ox << 8);
+        obj->y = self->y + (s16)(oy << 8);
+        if (obj->y < oldY)
+            obj->y = oldY;
+        v = 0;
+        if (self->z != 0)
+            v = self->z - 1;
+        obj->z = v;
+        if (obj->z >= oldZ) {
+            obj->dz = obj->z - oldZ;
+            obj->zPos = 1;
         } else {
-            var_r0 = 0 - M2C_FIELD(temp_r2, u8 *, 1);
+            obj->dz = oldZ - obj->z;
+            obj->zPos = 0;
         }
-        var_r8 = M2C_FIELD(var_r4, s32 *, 0x5C);
-        do { do { do { var_r5 = M2C_FIELD(var_r4, s32 *, 0x60); } while (0); } while (0); } while (0);
-        var_r7 = M2C_FIELD(var_r4, s32 *, 0x64);
-        M2C_FIELD(var_r4, s32 *, 0x5C) = (s32) (M2C_FIELD(arg0, s32 *, 0x5C) + (s16) (var_r0 << 8));
-        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x60) + (s16) ((0 - M2C_FIELD(temp_r2, u8 *, 2)) << 8);
-        M2C_FIELD(var_r4, s32 *, 0x60) = temp_r0_2;
-        if (temp_r0_2 < var_r5) {
-            do { do { do { M2C_FIELD(var_r4, s32 *, 0x60) = var_r5; } while (0); } while (0); } while (0);
-        }
-        temp_r1_2 = M2C_FIELD(arg0, s32 *, 0x64);
-        var_r0_2 = 0;
-        if (temp_r1_2 != 0) {
-            var_r0_2 = temp_r1_2 - 1;
-        }
-        M2C_FIELD(var_r4, s32 *, 0x64) = var_r0_2;
-        if (var_r0_2 >= var_r7) {
-            M2C_FIELD(var_r4, s32 *, 0x70) = (s32) (var_r0_2 - var_r7);
-            var_r1 = (void *) ((0x28) + (s32) var_r4);
-            *var_r1 = 0x20 | M2C_FIELD(var_r4, u8 *, 0x28);
+        if (obj->y >= oldY) {
+            obj->dy = obj->y - oldY;
+            obj->yNeg = 0;
         } else {
-            M2C_FIELD(var_r4, s32 *, 0x70) = (s32) (var_r7 - var_r0_2);
-            var_r1 = (void *) ((0x28) + (s32) var_r4);
-            *var_r1 = (opk0_ = -0x21, opk0_ &= M2C_FIELD(var_r4, u8 *, 0x28));
+            obj->dy = oldY - obj->y;
+            obj->yNeg = 1;
         }
-        temp_r0_3 = M2C_FIELD(var_r4, s32 *, 0x60);
-        if (temp_r0_3 >= var_r5) {
-            M2C_FIELD(var_r4, s32 *, 0x6C) = (s32) (temp_r0_3 * 0);
-            var_r0_4 = -0x11 & *var_r1;
+        if (obj->x >= oldX) {
+            obj->dx = obj->x - oldX;
+            obj->xNeg = 0;
         } else {
-            do { M2C_FIELD(var_r4, s32 *, 0x6C) = (s32) (var_r5 * 0); } while (0);
-            var_r0_4 = 0x10 | *var_r1;
+            obj->dx = oldX - obj->x;
+            obj->xNeg = 1;
         }
-        *var_r1 = var_r0_4;
-        temp_r0_4 = M2C_FIELD(var_r4, s32 *, 0x5C);
-        if (temp_r0_4 >= var_r8) {
-            M2C_FIELD(var_r4, s32 *, 0x68) = (s32) (temp_r0_4 * 0);
-            var_r0_5 = -9 & *var_r1;
-        } else {
-            M2C_FIELD(var_r4, s32 *, 0x68) = (s32) (var_r8 * 0);
-            var_r0_5 = 8 | *var_r1;
-        }
-        *var_r1 = var_r0_5;
-        sub_08005EA0(var_r4, var_r4 + 0x2C);
-        M2C_FIELD(var_r4, s32 *, 0x70) = held0_;
-        M2C_FIELD(var_r4, s32 *, 0x6C) = held0_;
-        M2C_FIELD(var_r4, s32 *, 0x68) = held0_;
+        sub_08005EA0(obj, &obj->m58);
+        obj->dz = 0;
+        obj->dy = 0;
+        obj->dx = 0;
     }
-    if (M2C_FIELD(var_r4, s32 *, 0x58) & 6) {
-        M2C_FIELD(var_r4, s32 *, 0x5C) = var_r8;
-        do { do { do { M2C_FIELD(var_r4, s32 *, 0x60) = var_r5; } while (0); } while (0); } while (0);
-        M2C_FIELD(var_r4, s32 *, 0x64) = var_r7;
-        sub_0800522C(arg0, 0, 0);
+    if (obj->m58 & 6) {
+        obj->x = oldX;
+        obj->y = oldY;
+        obj->z = oldZ;
+        sub_0800522C(self, 0, 0);
         return;
     }
-    if (8 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), u8 *, 0xC)) {
-        M2C_FIELD(arg0, u8 *, 0xD8) = (u8) (2 | M2C_FIELD(arg0, u8 *, 0xD8));
+    if (arg0->m18[0xC] & 8) {
+        self->d1 = 1;
         objInitCallbackState(arg0);
     }
 }
