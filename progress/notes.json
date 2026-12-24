@@ -3933,15 +3933,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:da782253ebf795af834544b42b74a161c7fc0a5186621d63d2b00c8a92e9c8d2"
  },
  {
-  "function": "sub_0801A124",
-  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, constant_store_local), score 14530 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383657.128609,
-  "score_before": 16225,
-  "score_after": 14530,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:59e4d240961404cbc864f8e0e6ad40ebeb2ff287c805c682cd3ffa6b9dc48edc"
- },
- {
   "function": "sub_08002B78",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 15760 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -9040,5 +9031,41 @@
   "score_before": 2275,
   "score_after": 1930,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3fb47aba9aaff4bf167e7c83cb4c0eb3296d8a8956ab12385f7ea468421edb8e"
+ },
+ {
+  "function": "sub_0801A124",
+  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, constant_store_local), score 14530 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383657.128609,
+  "score_before": 16225,
+  "score_after": 14530,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:59e4d240961404cbc864f8e0e6ad40ebeb2ff287c805c682cd3ffa6b9dc48edc"
+ },
+ {
+  "function": "sub_0801A124",
+  "text": "jc-hj 2026-12-24: saved best 595 (from 6202), faithful: goto outer+wait loops, `zz = i = 0`, `s32 k = 8; k &= keys;` for the first A-button test (stops the constant 8 being shared), lit0_ zero shared by m10/mE/final tmp. Remaining: target keeps 0x04000016 in r7 (ofs pointer) and reloads &gKeysPressed (ldr r1, later ldr r4) from ONE pool word. With `ofs` set before the first write and gKeysPressed used in both tests, gcse shares &gKeysPressed into r7 and ofs goes to r8. Writing the first test as *(u16*)0x03004FD0 and the later pointer as &gKeysPressed (or the reverse) gives the right registers and only small order diffs (675) but two pool words, so it cannot match; cast in both is shared like the symbol. Next: find a spelling that gives the pointer priority over the key address. Do not set lit0_ after tmp2 = lit0_ (read before set).",
+  "by": "manual-748571d90d55483c",
+  "created_at": 1798080763.963546,
+  "score_before": 3095,
+  "score_after": 595,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59e4d240961404cbc864f8e0e6ad40ebeb2ff287c805c682cd3ffa6b9dc48edc"
+ },
+ {
+  "function": "sub_0801A124",
+  "text": "jc-hs 2026-12-24: saved best 115 (was 595), faithful, register-only (13 rows: reload scratch r0/r1/r2 one step behind the target, at tmp2=zz, the zz argument, running=0 and 0x78-scroll). What gave it: an `ofs = (volatile u16*)0x04000016` local set in the loop, a plain `gKeysPressed & 8` (no local pointer), an else arm `done = -1;` on the scroll test (deleted by flow, but its label stops cse skip-blocks from reusing the &gKeysPressed load), `do { } while (0)` around that if (raises ofs priority so it gets r7), and `k = 0x78; if (k - scroll < ...)` (loop_minuend_constant_local). ~1400 edit combinations and prove_chain (800 judged) find nothing further.",
+  "by": "manual-aabd2109cef74353",
+  "created_at": 1798083459.004693,
+  "score_before": 595,
+  "score_after": 115,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59e4d240961404cbc864f8e0e6ad40ebeb2ff287c805c682cd3ffa6b9dc48edc"
+ },
+ {
+  "function": "sub_0801A124",
+  "text": "jc-hs: best 115, register-only (reload scratch registers). Details in my earlier note.",
+  "by": "manual-aabd2109cef74353",
+  "created_at": 1798084125.876072,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59e4d240961404cbc864f8e0e6ad40ebeb2ff287c805c682cd3ffa6b9dc48edc"
  }
 ]
