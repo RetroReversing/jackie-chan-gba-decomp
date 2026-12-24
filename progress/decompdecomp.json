@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798129388.201535,
- "revision": 6310,
+ "saved_at": 1798129407.395602,
+ "revision": 6314,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1737,16 +1737,6 @@
     "-ffixed-r9",
     "-ffixed-r10"
    ]
-  },
-  "87360:134305088": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "sub_08015540",
-   "vram": 134305088
   }
  },
  "instructions": "",
@@ -1915,8 +1905,7 @@
   "local_source_17179870336": "common_local_source_17179870336.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -2421,8 +2410,8 @@
   },
   "func_08003568": {
    "vram": 134231400,
-   "best_score": 100,
-   "best_by": "autopilot"
+   "matched_by": "manual-b14539f9e71a4301",
+   "readable": false
   },
   "frameSystemsTick": {
    "vram": 134231404,
@@ -5186,8 +5175,8 @@
   },
   "sub_08016A64": {
    "vram": 134310500,
-   "best_score": 100,
-   "best_by": "autopilot"
+   "matched_by": "manual-b14539f9e71a4301",
+   "readable": false
   },
   "func_08016A70": {
    "vram": 134310512,
@@ -8171,8 +8160,14 @@
   {
    "name": "func_08003568",
    "vram": 134231400,
-   "size": 4,
+   "size": 2,
    "status": "open"
+  },
+  {
+   "name": "func_0800356A",
+   "vram": 134231402,
+   "size": 2,
+   "status": "asm"
   },
   {
    "name": "frameSystemsTick",
@@ -9575,7 +9570,7 @@
   {
    "name": "func_0800ABE8",
    "vram": 134261736,
-   "size": 4,
+   "size": 680,
    "status": "open"
   },
   {
@@ -11501,13 +11496,13 @@
   {
    "name": "sub_08016A64",
    "vram": 134310500,
-   "size": 8,
+   "size": 10,
    "status": "open"
   },
   {
-   "name": "pad_08016A6C",
-   "vram": 134310508,
-   "size": 4,
+   "name": "func_08016A6E",
+   "vram": 134310510,
+   "size": 2,
    "status": "asm"
   },
   {
@@ -18373,7 +18368,7 @@
   {
    "name": "pad_08016A6C",
    "address": 134310508,
-   "size": 4,
+   "size": 2,
    "kind": "func"
   },
   {
@@ -20752,9 +20747,14 @@
    "asm_code": "3 agents (manual-2ff16b0aa0cc42af, manual-91b138a06e6043b9, manual-eb4b432fdc6c4bec) found no C makes it: Hand-written assembly (known)."
   },
   {
-   "name": "pad_08016A6C",
-   "vram": 134310508,
-   "asm_code": "not code (set aside from sub_08016A64): Code is push{lr}; bl sub_080167E4; pop{r0}; bx r0 (10 bytes, ends at 0x08016A6C). Following bytes 0x0000 (padding) then adds r0,#0x28 / movs r1,#4 belong to the next code, not this stub. The 16-byte extent overruns."
+   "name": "func_0800356A",
+   "vram": 134231402,
+   "asm_code": "alignment padding (all nops)"
+  },
+  {
+   "name": "func_08016A6E",
+   "vram": 134310510,
+   "asm_code": "alignment padding (all nops)"
   },
   {
    "name": "sub_0801C2F8",

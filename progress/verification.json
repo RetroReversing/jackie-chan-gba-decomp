@@ -38563,6 +38563,78 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_08016A64": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "e77ed301f0d16d9078e1c5cd6b5abc101acecffe6b8a268bff28ad3367b89ffc",
+   "recorded_at": 1798129406.5526211,
+   "attempt_id": 17179881950,
+   "source_sha256": "1ad331993faa57fa83a0b1f6caef1c687b9f2d5838645c92e31368e4fe621e17",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "a295f2beebd4cd8da9c7cc6324f16faabf98e3bcf34ae1b4aba360618486c17d",
+   "relocations_sha256": "6242599870b1e68abf59dd53684d85ae2f0daa8ad81d6b14914d984f08bcea02",
+   "vram": 134310500,
+   "unit": "rom",
+   "mode": "rom"
+  },
   "actorSetFlag4B": {
    "format": 1,
    "verdict": "exact",
@@ -57408,6 +57480,78 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "func_08003568": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "e77ed301f0d16d9078e1c5cd6b5abc101acecffe6b8a268bff28ad3367b89ffc",
+   "recorded_at": 1798129407.309012,
+   "attempt_id": 17179881951,
+   "source_sha256": "f930d2e53cc4ec17ccb48ca6a66bf5321279220c95ebd8c7bf9c495e3601aeb7",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 134231400,
+   "unit": "rom",
+   "mode": "rom"
+  },
   "func_0801B76C": {
    "format": 1,
    "verdict": "exact",
@@ -58252,6 +58396,7 @@
   "ecf11599f735e59061caae075c3675d8f0629edcdd528c1cdeea3902bd22890a": "typedef struct {\n    u8 pad0[8];\n    u8 m8;\n    u8 m9;\n    u8 padA;\n    u8 mB;\n    u8 mC;\n} Snd;\ntypedef struct {\n    u8 pad0[4];\n    u8 m4;\n    u8 pad5[0xF];\n    s32 m14;\n    Snd *m18;\n    u8 pad1C[0xD];\n    u8 b0 : 3;\n    u8 b3 : 1;\n    u8 b4 : 4;\n    u8 pad2A[0xA];\n    void *m34;\n    void *m38;\n    void *m3C;\n    void *m40;\n    u8 pad44[0x44];\n    void *m88;\n    void *m8C;\n    void *m90;\n    void *m94;\n} Obj;\nextern void sub_08016A64();\nextern void sub_08016A70();\nextern void sub_08016A7C();\nextern void sub_08016A88();\nextern void sub_08016A8C();\nextern void sub_080169F0();\nextern void sub_08011A68();\nSnd *sub_0801BDEC(u8, void *);\nextern u8 D_03004B20[];\n\n/**\n * Initialises an actor's per-frame callbacks and attaches its sound. The sound id comes from the\n * actor's type (0x43 and 0x3F have their own ids); the new sound takes the actor's channel number and\n * starts with its volume and flags reset.\n */\nvoid actorInitSound(Obj *obj)\n{\n    s32 soundId;\n    Snd *sound;\n\n    obj->m34 = sub_08016A64;\n    obj->m38 = (void *)0x08016A71;\n    obj->m3C = sub_08016A7C;\n    obj->m40 = sub_08016A88;\n    obj->m88 = sub_08016A8C;\n    obj->m8C = 0;\n    obj->m90 = sub_080169F0;\n    obj->m94 = sub_08011A68;\n    switch (obj->m14) {\n    case 0x43:\n        soundId = 0x2B;\n        obj->b3 = 0;\n        break;\n    case 0x3F:\n        soundId = 0x79;\n        obj->b3 = 0;\n        break;\n    default:\n        soundId = 0;\n        obj->b3 = 0;\n        break;\n    }\n    sound = sub_0801BDEC(soundId, D_03004B20);\n    obj->m18 = sound;\n    sound->m8 = obj->m4;\n    sound->m9 = 0;\n    sound->mB = 0;\n    sound->mC &= 0xF7;\n}\n",
   "6679f2ac59d81731527d6fc088f7d6338d807e5c6f84718f73443c05ee4f4ef6": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK objTryAllocSlot(s32);                          /* extern */\nM2C_UNK sub_08020D3C(void *);                       /* extern */\nextern M2C_UNK objRunAltCallback;\nextern M2C_UNK sub_08016A3C;\n\n/**\n * Starts an actor's alternate spawn sequence when its counter at +0x80 is zero: it clears the actor's\n * state bit, resets its sprite, installs sub_08016A3C and objRunAltCallback as callbacks, runs the\n * callback once, and allocates an 8-byte slot. Called by actorInitSound.\n */\nvoid actorStartAltSpawn(void *actor) {\n    s32 opk0_;\n    s32 count;\n    void *sprite;\n    s32 counter;\n\n    counter = M2C_FIELD(actor, s32 *, 0x80);\n    count = counter;\n    if (count == 0) {\n        do { M2C_FIELD(actor, u8 *, 0) = (u8) (opk0_ = -0x11, opk0_ &= M2C_FIELD(actor, u8 *, 0)); } while (0);\n        M2C_FIELD(actor, s8 *, 4) = 1;\n        sprite = M2C_FIELD(actor, M2C_UNK **, 0x18);\n        M2C_FIELD(sprite, s8 *, 8) = 1;\n        M2C_FIELD(sprite, s8 *, 9) = (s8) count;\n        M2C_FIELD(sprite, s8 *, 0xB) = (s8) count;\n        do { M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sprite, u8 *, 0xC)); } while (0);\n        M2C_FIELD(actor, M2C_UNK **, 0x24) = &sub_08016A3C;\n        M2C_FIELD(actor, M2C_UNK **, 0x20) = &objRunAltCallback;\n        ((void (*)()) (M2C_FIELD(actor, M2C_UNK **, 0x20)))(actor);\n        objTryAllocSlot(8);\n    }\n}",
   "01360dc85872c5df105131b9f5fb33972b905af12ca3ff7a242b286447232270": "typedef struct {\n    u8 b0:4;\n    u8 f4:1;\n    u8 b5:3;\n    char pad1[0x3];\n    u8 state;\n    char pad5[0x13];\n    struct ActorSub *sub;\n    char pad1C[0x4];\n    s32 timer;\n} Actor;\n\nstruct ActorSub {\n    char pad0[0x8];\n    u8 m8;\n    u8 m9;\n    char padA[0x1];\n    u8 mB;\n    u8 flags;\n};\n\n/**\n * Puts an actor into its alternate spawn state. It sets the actor's f4 flag and state 2, resets the\n * sub-record's state and counters, clears its flag bit 0x08 and zeroes the actor's timer.\n * Called from actorStartAltSpawn.\n */\nvoid actorStartAltState(Actor *actor) {\n    struct ActorSub *sub;\n    actor->f4 = 1;\n    actor->state = 2;\n    sub = actor->sub;\n    sub->m8 = 2;\n    sub->m9 = 0;\n    sub->mB = 0;\n    sub->flags &= 0xF7;\n    actor->timer = 0;\n}",
+  "1ad331993faa57fa83a0b1f6caef1c687b9f2d5838645c92e31368e4fe621e17": "/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Warning: missing \"bx $lr\" in last block of sub_08016A64 (initial). */\n\nM2C_UNK sub_080167E4();                             /* extern */\n\nvoid sub_08016A64(void) {\n    sub_080167E4();\n}\n",
   "754b88f85bbd474b7ec55f6359f7c712a58b667938f5421ba861f19016fba9ec": "/* identical to objSetFlag4 (matched), with its names changed by decompdecomp */\n/* identical to sub_08017950 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */\ntypedef struct {\n    char pad0[0x28];\n    u8 m28;\n} Rec_sub_08017950_arg0;\n\n/**\n * Sets bit 0x4 in the flag byte at +0x28 of an actor, leaving the other bits alone. actorInitSound\n * calls it while setting up an actor's sound; the flag's meaning is not confirmed.\n */\nvoid actorSetFlag4B(void *actor) {\n    (((Rec_sub_08017950_arg0 *) actor)->m28) = (u8) (4 | (((Rec_sub_08017950_arg0 *) actor)->m28));\n}\n",
   "c8b261cc9189a432b9d786ed45c395bb5bc7d7e7078d71a2a4ab27954b9b6075": "/* machine-generated by m2c: a starting point, not a match */\n/**\n * Empty default hook. actorInitSound stores it in an actor's m40 callback slot, so calling it does\n * nothing and returns immediately.\n */\nvoid objNoopHookF(void) {\n\n}",
   "1ab6306895c8580559b13a9cc77878581a30c89d3dd21a9ff1f8d2ee532727f3": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK objBeginFallTimer;\n\n/**\n * Arms the fall timer on an object, the same as objArmFallTimer: clears the word at +0x24 and installs\n * objBeginFallTimer as the callback at +0x20. Called from actorInitSound.\n */\nvoid objArmFallTimerAlt(void *obj) {\n    M2C_FIELD(obj, s32 *, 0x24) = 0;\n    M2C_FIELD(obj, M2C_UNK **, 0x20) = &objBeginFallTimer;\n}",
@@ -58559,6 +58704,7 @@
   "3ea935c503fbb9194c54454208d52b3dd178b8f01f7fd3fdecbb61a05b52b072": "/**\n * Fills n bytes starting at dst with the low byte of c, like memset, and returns dst. It writes whole\n * 32-bit words when dst is word-aligned and n is at least 4, and falls back to a byte loop for the\n * rest. Used for clearing RAM blocks such as the script cursor block.\n */\nvoid *memFill(void *dst, int c, u32 n) {\n    u8 *s = (u8 *)dst;\n    int i;\n    u32 buffer;\n    u32 *aligned_addr;\n\n    if (n >= 4 && ((u32)dst & 3) == 0) {\n        aligned_addr = (u32 *)dst;\n        c &= 0xFF;\n        buffer = (c << 8) | c;\n        buffer |= buffer << 16;\n        while (n >= 16) {\n            *aligned_addr++ = buffer;\n            *aligned_addr++ = buffer;\n            *aligned_addr++ = buffer;\n            *aligned_addr++ = buffer;\n            n -= 16;\n        }\n        while (n >= 4) {\n            *aligned_addr++ = buffer;\n            n -= 4;\n        }\n        s = (u8 *)aligned_addr;\n    }\n    while (n-- > 0) {\n        *s++ = c;\n    }\n    return dst;\n}\n",
   "7cce3dd69232d86f85fb2a3ab3543bfc8b8be71381a0da53893fdbbeefb4ec7d": "/**\n * Returns the length of the NUL-terminated string s, not counting the terminator. When s is 4-byte\n * aligned it skips whole words that contain no zero byte before checking single bytes, which is faster\n * on the GBA. Used by sub_0801AC04 and other string code.\n */\nu32 stringLength(u8 *s) {\n    u8 *start = s;\n    u32 *wordPtr;\n\n    if (((u32)s & 3) == 0) {\n        wordPtr = (u32 *)s;\n        while (!((*wordPtr - 0x01010101) & ~*wordPtr & 0x80808080)) {\n            wordPtr++;\n        }\n        s = (u8 *)wordPtr;\n    }\n    while (*s) {\n        s++;\n    }\n    return s - start;\n}\n",
   "152b7ed6454c2bb041c05ec5cf09dbbf79f8fe4872b86d12222491205dc32f29": "void func_08016EC0(void *arg0) { u8 *p = arg0; s32 v = *(s32 *)(p + 0x48); if (v != 0) *(s32 *)(p + 0x48) = v - 1; }\n",
+  "f930d2e53cc4ec17ccb48ca6a66bf5321279220c95ebd8c7bf9c495e3601aeb7": "/* machine draft (m2c) for old_agbcc -mthumb-interwork -O2, tried by autopilot */\nvoid func_08003568(void) {\n\n}\n",
   "f1ecb7a754aa8a26f9a9ce4a86f0b04583eb8fbdefd8ba84fbabe52720aa98e3": "extern u8 D_03003160[]; extern u8 D_03004AE0[];\nvoid sub_08003CA4();\nvoid sub_0801BB0C(s32, void *, void *, s32);\nvoid sub_080035BC(void *);\nvoid func_0801B76C(s32 arg0) {\n    sub_08003CA4(arg0, 1);\n    sub_0801BB0C(0x1C, D_03003160, D_03004AE0, 0);\n    sub_080035BC(D_03003160);\n}\n",
   "cbc9609ee20d23859db2cbee530206f71076ad3dcd4d27ebc28dc9d73e447bc7": "typedef struct Obj2028 {\n    u8 pad0[3];\n    u8 timer;\n    u8 repeats;\n    u8 pad5[0x1F];\n    void (*callback)(struct Obj2028 *);\n} Obj2028;\n\nvoid func_08002028(Obj2028 *obj)\n{\n\n    if ((*(u16 *)0x03004FD0 & 1) || (*(u16 *)0x03004FD0 & 0xE)) {\n        if (obj->callback)\n            obj->callback(obj);\n    }\n    if (obj->timer) {\n        if (--obj->timer == 0) {\n            if (obj->repeats == 0) {\n                if (obj->callback)\n                    obj->callback(obj);\n            } else {\n                obj->repeats--;\n                obj->timer |= 0xFF;\n            }\n        }\n    }\n}\n",
   "96ae199665193307794b1106711746fca1c3178d8f8a921a8f8980c2466cbc11": "extern u32 gRelocBase;\nextern u16 *D_03003E1C;\nstatic inline u8 *Resolve(void)\n{\n u32 base; u16 *p; u16 **slot = &D_03003E1C; u32 *bank = &gRelocBase; p = *slot; do { base = *bank; } while (0); if (p) { p = (u16 *)(u32)*p; if ((u16)(u32)p & 0x10000) p = 0; p = (u16 *)((u32)p + base); } return (u8 *)p;\n}\nvoid func_0801522C(void *arg0)\n{\n u8 *self = arg0;\n if (*(s32 *)(Resolve() + 0xE0) == 0) {\n u8 *flags = self + 0x29;\n s32 m = -5; m &= *flags; *flags = m;\n *(s32 *)(self + 0x20) = 0x08014FF1;\n }\n}\n"
