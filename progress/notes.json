@@ -2264,14 +2264,6 @@
   "score_after": 11205
  },
  {
-  "function": "actorTargetUpdate",
-  "text": "Profile probe: this saved C scores 11240 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 20405 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796348574.68749,
-  "score_before": 20405,
-  "score_after": 11240
- },
- {
   "function": "sub_08004D28",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 18612 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 24980 under its own settings (the saved C: 15460); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3958,15 +3950,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:410d47c38ba0c512770fc923a3da9cf8938998902c46711bb7d272e26dc6b719"
  },
  {
-  "function": "actorTargetUpdate",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 9845 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383655.23154,
-  "score_before": 21165,
-  "score_after": 9845,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ec026799948fd913a8babb6f4ca152db9ded6b471c134a8bb59ab2327ff8b39f"
- },
- {
   "function": "sub_0800B370",
   "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, constant_operand_local), score 11915 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -4366,14 +4349,6 @@
   "score_after": 1805
  },
  {
-  "function": "actorTargetUpdate",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
-  "by": "manual-4dfd40faa3b942b6",
-  "created_at": 1796479096.444823,
-  "score_before": 9835,
-  "score_after": 9835
- },
- {
   "function": "cameraUpdateClamped",
   "text": "Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
   "by": "manual-f89883bd6bb0486f",
@@ -4399,15 +4374,6 @@
   "score_before": 1905,
   "score_after": 1800,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:28ee0bedde716d731ce52db33e5cc1d4ec1df760237ee162d35b816e7deb6661"
- },
- {
-  "function": "actorTargetUpdate",
-  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
-  "by": "manual-f89883bd6bb0486f",
-  "created_at": 1796480801.2044458,
-  "score_before": 9845,
-  "score_after": 9635,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ec026799948fd913a8babb6f4ca152db9ded6b471c134a8bb59ab2327ff8b39f"
  },
  {
   "function": "actorUpdateFacingIfFlagged",
@@ -8972,5 +8938,39 @@
   "score_before": 17632,
   "score_after": 13570,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:435d4279190d1ca80d415089b77702b1f5a7122a451443f9f9b951b380632154"
+ },
+ {
+  "function": "actorTargetUpdate",
+  "text": "Profile probe: this saved C scores 11240 under old_agbcc -mthumb-interwork -Os (another optimisation level of its compiler), 20405 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796348574.68749,
+  "score_before": 20405,
+  "score_after": 11240
+ },
+ {
+  "function": "actorTargetUpdate",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 9845 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383655.23154,
+  "score_before": 21165,
+  "score_after": 9845,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ec026799948fd913a8babb6f4ca152db9ded6b471c134a8bb59ab2327ff8b39f"
+ },
+ {
+  "function": "actorTargetUpdate",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Improved with a nullable base+offset resolve written as a static inline helper; four register rows left are the load order of the two literal addresses.",
+  "by": "manual-4dfd40faa3b942b6",
+  "created_at": 1796479096.444823,
+  "score_before": 9835,
+  "score_after": 9835
+ },
+ {
+  "function": "actorTargetUpdate",
+  "text": "Improved by a library repair family; what remains, if anything, is register and load-order rows.",
+  "by": "manual-f89883bd6bb0486f",
+  "created_at": 1796480801.2044458,
+  "score_before": 9845,
+  "score_after": 9635,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ec026799948fd913a8babb6f4ca152db9ded6b471c134a8bb59ab2327ff8b39f"
  }
 ]
