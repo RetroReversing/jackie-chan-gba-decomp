@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798091907.429225,
- "revision": 5420,
+ "saved_at": 1798092120.195967,
+ "revision": 5430,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1678,26 +1678,6 @@
     "-mthumb-interwork",
     "-O2"
    ]
-  },
-  "93752:134311480": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "sub_08016E38",
-   "vram": 134311480
-  },
-  "93888:134311616": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_08016EC0",
-   "vram": 134311616
   }
  },
  "instructions": "",
@@ -1860,8 +1840,7 @@
   "local_source_17179870305": "common_local_source_17179870305.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -2351,8 +2330,13 @@
   },
   "sub_08003524": {
    "vram": 134231332,
-   "best_score": 200,
-   "best_by": "manual-76a8351e6d6e4bda"
+   "matched_by": "manual-93aa8a950bb94233",
+   "readable": false
+  },
+  "func_08003568": {
+   "vram": 134231400,
+   "best_score": 100,
+   "best_by": "autopilot"
   },
   "frameSystemsTick": {
    "vram": 134231404,
@@ -5101,8 +5085,8 @@
   },
   "sub_08016A64": {
    "vram": 134310500,
-   "best_score": 300,
-   "best_by": "autopilot"
+   "best_score": 100,
+   "best_by": "manual-93aa8a950bb94233"
   },
   "actorSetFlag4B": {
    "vram": 134310524,
@@ -5166,6 +5150,11 @@
   },
   "sub_08016E38": {
    "vram": 134311480,
+   "matched_by": "manual-93aa8a950bb94233",
+   "readable": false
+  },
+  "func_08016EC0": {
+   "vram": 134311616,
    "matched_by": "manual-93aa8a950bb94233",
    "readable": false
   },
@@ -6341,8 +6330,13 @@
   },
   "sub_0801B6FC": {
    "vram": 134330108,
-   "best_score": 1900,
-   "best_by": "manual-e4ac6dd9803b4084"
+   "matched_by": "manual-93aa8a950bb94233",
+   "readable": false
+  },
+  "func_0801B76C": {
+   "vram": 134330220,
+   "matched_by": "manual-93aa8a950bb94233",
+   "readable": false
   },
   "screenRunMenu": {
    "vram": 134330320,
@@ -7288,11 +7282,6 @@
    "vram": 134354192,
    "matched_by": "manual-d0223434c6da4bd7",
    "readable": true
-  },
-  "func_08016EC0": {
-   "vram": 134311616,
-   "matched_by": "manual-93aa8a950bb94233",
-   "readable": false
   }
  },
  "function_headers": {
@@ -8058,7 +8047,13 @@
   {
    "name": "sub_08003524",
    "vram": 134231332,
-   "size": 72,
+   "size": 68,
+   "status": "open"
+  },
+  {
+   "name": "func_08003568",
+   "vram": 134231400,
+   "size": 4,
    "status": "open"
   },
   {
@@ -11376,7 +11371,13 @@
   {
    "name": "sub_08016A64",
    "vram": 134310500,
-   "size": 16,
+   "size": 12,
+   "status": "open"
+  },
+  {
+   "name": "func_08016A70",
+   "vram": 134310512,
+   "size": 4,
    "status": "open"
   },
   {
@@ -12876,7 +12877,13 @@
   {
    "name": "sub_0801B6FC",
    "vram": 134330108,
-   "size": 156,
+   "size": 112,
+   "status": "open"
+  },
+  {
+   "name": "func_0801B76C",
+   "vram": 134330220,
+   "size": 44,
    "status": "open"
   },
   {

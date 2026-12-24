@@ -2845,6 +2845,15 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:51d58462e21b1d5eabe0e649994e916eb5332673dd6e59d7263596ed884bc6ec"
  },
  {
+  "function": "sub_08016E38",
+  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
+  "by": "manual-a8cbec044ce34efc",
+  "created_at": 1796363663.2261271,
+  "score_before": 1430,
+  "score_after": 700,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:25772cb283eab9485386d5321db951d5a566937f5f1596a5a2168c571ab5b28d"
+ },
+ {
   "function": "sub_08014354",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
@@ -8226,6 +8235,14 @@
   "score_after": 940
  },
  {
+  "function": "sub_08016E38",
+  "text": "Boundary problem, not a C problem: the saved best (700) already matches the function itself; the only rows left are a second function glued into this extent at 0x08016EC0..0x08016ECF (if (p->0x48) p->0x48--; referenced as 0x08016EC1 from 0x08016E34 and 0x08016F18). The app has no ARM boundary repair (split_end refuses non-MIPS), so this needs an extent adapter for GBA.",
+  "by": "manual-20cfe58a0d9e4d94",
+  "created_at": 1798012823.836455,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
   "function": "isRelocObjFlag10Clear",
   "text": "jc-bp: with `struct Spr{u8 pad[0xC]; u8 lo:4; u8 b4:1; u8 hi:3;}` and `return !o->m18->b4;` everything matches except the `adds r0, r1, #0` copy after the resolve (705 vs saved 415). No C form of the resolve kept that copy (helpers, unions, dead inits, register vars are refused: the judge rejects any asm). Same shape of problem as sub_08003074 (arg kept in r0): a single-block resolve would give both, C branches don't.",
   "by": "manual-521756637b2b437f",
@@ -8248,6 +8265,14 @@
   "created_at": 1798012959.962848,
   "score_before": 940,
   "score_after": 940
+ },
+ {
+  "function": "sub_08016E38",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem: the saved best already matches the function; the only missing rows are a second function inside the extent at 0x08016EC0..0x08016ECF. ARM has no boundary repair (split_end is MIPS only). Needs a GBA extent adapter.",
+  "by": "manual-20cfe58a0d9e4d94",
+  "created_at": 1798013588.784036,
+  "score_before": 700,
+  "score_after": 700
  },
  {
   "function": "sub_0800C524",
@@ -11489,28 +11514,51 @@
   "score_after": 230
  },
  {
-  "function": "sub_08016E38",
-  "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
-  "by": "manual-a8cbec044ce34efc",
-  "created_at": 1796363663.2261271,
-  "score_before": 1430,
-  "score_after": 700,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:25772cb283eab9485386d5321db951d5a566937f5f1596a5a2168c571ab5b28d"
+  "function": "sub_080098B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 15, register rows only; earlier agents tried thousands of forms and prove_chain --families all with no judge cap finds nothing (1061 children). Not pursued further.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798091905.774229,
+  "score_before": 15,
+  "score_after": 15
  },
  {
-  "function": "sub_08016E38",
-  "text": "Boundary problem, not a C problem: the saved best (700) already matches the function itself; the only rows left are a second function glued into this extent at 0x08016EC0..0x08016ECF (if (p->0x48) p->0x48--; referenced as 0x08016EC1 from 0x08016E34 and 0x08016F18). The app has no ARM boundary repair (split_end refuses non-MIPS), so this needs an extent adapter for GBA.",
-  "by": "manual-20cfe58a0d9e4d94",
-  "created_at": 1798012823.836455,
-  "score_before": 700,
-  "score_after": 700
+  "function": "spawnSpriteAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Typed rewrite with inline handle resolve: 2195-2325 (z spills to stack in target; volatile copy of z gives 2195, prove_chain 1885). Saved 1725 best reads an uninitialised var_r4.",
+  "by": "manual-504763fb60394212",
+  "created_at": 1798091914.954245,
+  "score_before": 1785,
+  "score_after": 1785
  },
  {
-  "function": "sub_08016E38",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem: the saved best already matches the function; the only missing rows are a second function inside the extent at 0x08016EC0..0x08016ECF. ARM has no boundary repair (split_end is MIPS only). Needs a GBA extent adapter.",
-  "by": "manual-20cfe58a0d9e4d94",
-  "created_at": 1798013588.784036,
-  "score_before": 700,
-  "score_after": 700
+  "function": "sub_080087D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] boundary: extent is 156 bytes and ends at 0x08008874, before the pop/bx epilogue shown in the listing; saved C differs only by those 3 rows (score 300).",
+  "by": "manual-504763fb60394212",
+  "created_at": 1798091984.389853,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-iy: saved best is 30 under old_agbcc -O2 -fno-rerun-cse-after-loop (trial e1659a45ec95b2237d02; 1585 default). Rows: flag address needs reload reg r2 (ours r0), later mov rX,ip r7 (ours r1). Reload picks per insn the lowest-numbered reg with no live pseudo, so target has pseudos live in r0,r1 at the add, r1 at the strb. No gain: prove_chain all on saved, typed-helper and a->f0 (225) seeds; ~6000 wrap/dead-statement/helper variants; -f flags.",
+  "by": "manual-c7ae36f0268a43ca",
+  "created_at": 1798091995.334901,
+  "score_before": 1585,
+  "score_after": 1585
+ },
+ {
+  "function": "sub_08002778",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 340. Rows: target keeps the handle in r0 (no adds r2,r0) and has a second zero in r7 used for m2 and gHeldObj=0. Tried sibling spawnStaticSprite shape (~2000), zero locals (500), value-forwarding resolves (340-720): no gain.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798092078.617658,
+  "score_before": 340,
+  "score_after": 340
+ },
+ {
+  "function": "sub_080015C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-iy: still 15, no new submission. Cause read from old_agbcc -dg: site0 base pseudo conflicts only with e (r0) and high/long-lived pseudos, so global.c gives it r1. For r2 it needs r1 excluded: a conflicting, non-call-crossing pseudo that prefers r1 (regs_someone_prefers), or a hard r1 conflict.",
+  "by": "manual-c7ae36f0268a43ca",
+  "created_at": 1798092084.392041,
+  "score_before": 15,
+  "score_after": 15
  }
 ]
