@@ -3691,15 +3691,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
  },
  {
-  "function": "sub_080075EC",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1930 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383627.128771,
-  "score_before": 2275,
-  "score_after": 1930,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3fb47aba9aaff4bf167e7c83cb4c0eb3296d8a8956ab12385f7ea468421edb8e"
- },
- {
   "function": "objStartLinkedAnim",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1945 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -9040,5 +9031,14 @@
   "score_before": 410,
   "score_after": 350,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:26baee66d08d9cfef6e1028f839cf8489c83133feb16f300c65704898dc1ce25"
+ },
+ {
+  "function": "sub_080075EC",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1930 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383627.128771,
+  "score_before": 2275,
+  "score_after": 1930,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3fb47aba9aaff4bf167e7c83cb4c0eb3296d8a8956ab12385f7ea468421edb8e"
  }
 ]
