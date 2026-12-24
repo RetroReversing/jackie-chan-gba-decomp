@@ -8813,14 +8813,6 @@
   "score_after": 1000
  },
  {
-  "function": "sub_0801FA30",
-  "text": "jc-eo: listing ends in a .byte blob that is a second function (bl _0801FAE4): boundary problem, not attempted.",
-  "by": "manual-64f7f092c0ab45e0",
-  "created_at": 1798047405.738964,
-  "score_before": 1005,
-  "score_after": 1005
- },
- {
   "function": "sub_0800AB5C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: the listing ends in a .byte blob that holds a second function (boundary).",
   "by": "manual-81fc920b072d4580",
@@ -11772,5 +11764,22 @@
   "score_before": 1880,
   "score_after": 145,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2d497b098a9102bc7d339b862400b5b805c5f7130a3e44f00ef706e4f60d210c"
+ },
+ {
+  "function": "sub_0801FA30",
+  "text": "jc-eo: listing ends in a .byte blob that is a second function (bl _0801FAE4): boundary problem, not attempted.",
+  "by": "manual-64f7f092c0ab45e0",
+  "created_at": 1798047405.738964,
+  "score_before": 1005,
+  "score_after": 1005
+ },
+ {
+  "function": "sub_0801FA30",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1005 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798095259.4557729,
+  "score_before": 1005,
+  "score_after": 1005,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:aafd7c51e26d77b89e372759f9c1b43f08f5a892dec1d5a7cc26908cfc455db5"
  }
 ]
