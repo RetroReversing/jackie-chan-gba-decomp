@@ -3490,15 +3490,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a6c959ddb1c922c68a17ec53356c4df17601b269ad040ba354297950c245fee2"
  },
  {
-  "function": "sub_08003394",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 545 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383571.999205,
-  "score_before": 1230,
-  "score_after": 545,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c74bf3a20296d2dc7e9dcd05be111f0f909a7c8c6ce14bd7541f158cfacf4dc0"
- },
- {
   "function": "setupEaseSprite",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 550 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8560,15 +8551,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
  },
  {
-  "function": "sub_08003394",
-  "text": "jc-ds: best 270 (static inline resolve(u16 **slot) with base = (u32)&D_03000000; base = *(u32 *)base). Only registers differ: ours copies arg0 to r3 because block-2 temporaries (mask, byte) take r0; reusing h/base as the multi-block variables (h=r2, base=r1 as in target) gives 300 and fixes adds order but still copies. Same at -O1 and -O2, old_agbcc; agbcc far worse.",
-  "by": "manual-eadd9c1962e04e3c",
-  "created_at": 1798031628.647695,
-  "score_before": 545,
-  "score_after": 270,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c74bf3a20296d2dc7e9dcd05be111f0f909a7c8c6ce14bd7541f158cfacf4dc0"
- },
- {
   "function": "sub_08017828",
   "text": "jc-ds: faithful best from static inline resolve(slot,anchor); o->m0 |= 4; m20 = 0; |= 8. Only registers differ: ours copies the argument to r4 because the zero shared by m68/m6C/m20 takes r0 (target r4). Do NOT use the permuter child that writes k |= p before p = o->m0: it changes the program.",
   "by": "manual-eadd9c1962e04e3c",
@@ -10951,14 +10933,6 @@
   "score_after": 260
  },
  {
-  "function": "sub_08003394",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 270",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798086933.81851,
-  "score_before": 270,
-  "score_after": 270
- },
- {
   "function": "sub_08012D80",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: 270 dead-test resolve bodies/load orders/add orders: floor 140",
   "by": "manual-303df24fe82b4992",
@@ -11584,5 +11558,31 @@
   "created_at": 1798081768.866341,
   "score_before": 5445,
   "score_after": 5445
+ },
+ {
+  "function": "sub_08003394",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 545 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383571.999205,
+  "score_before": 1230,
+  "score_after": 545,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c74bf3a20296d2dc7e9dcd05be111f0f909a7c8c6ce14bd7541f158cfacf4dc0"
+ },
+ {
+  "function": "sub_08003394",
+  "text": "jc-ds: best 270 (static inline resolve(u16 **slot) with base = (u32)&D_03000000; base = *(u32 *)base). Only registers differ: ours copies arg0 to r3 because block-2 temporaries (mask, byte) take r0; reusing h/base as the multi-block variables (h=r2, base=r1 as in target) gives 300 and fixes adds order but still copies. Same at -O1 and -O2, old_agbcc; agbcc far worse.",
+  "by": "manual-eadd9c1962e04e3c",
+  "created_at": 1798031628.647695,
+  "score_before": 545,
+  "score_after": 270,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c74bf3a20296d2dc7e9dcd05be111f0f909a7c8c6ce14bd7541f158cfacf4dc0"
+ },
+ {
+  "function": "sub_08003394",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 270",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798086933.81851,
+  "score_before": 270,
+  "score_after": 270
  }
 ]
