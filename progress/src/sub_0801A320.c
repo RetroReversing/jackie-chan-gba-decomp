@@ -18,7 +18,7 @@ typedef struct Screen {
     s32 m2C;
 } Screen;
 
-extern void sub_08001088(s32, s32, s32, s32, s32, s32);
+extern void loadRomEntryToBg(s32, s32, s32, s32, s32, s32);
 extern void waitFramesOrKeyPress(s32);
 extern void sub_08018ED0(s32);
 extern void counterStart(s32, s32);
@@ -47,7 +47,7 @@ s32 sub_0801A320(void) {
     *(vu16 *)0x04000008 = 0x1D00;
     *(vu16 *)0x04000010 = 0;
     *(vu16 *)0x04000012 = 0;
-    sub_08001088(0xC, 0, 8, 0, 0, s->m2C);
+    loadRomEntryToBg(0xC, 0, 8, 0, 0, s->m2C);
     if (*(s32 *)0x03003E60 != 0) {
         seqSetCueId(0xFF);
         sub_08018ED0(0x08376D94);

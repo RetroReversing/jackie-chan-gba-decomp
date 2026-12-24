@@ -20,7 +20,7 @@ M2C_UNK curActorCopyStageVars();                             /* extern */
 M2C_UNK actorSetStageMask(void *, u8);                   /* extern */
 M2C_UNK actorBeginEase(void *);                       /* extern */
 s32 poolAllocRecord(s32, s32);                         /* extern */
-extern M2C_UNK sub_08004B2C;
+extern M2C_UNK actorResolveHit;
 extern M2C_UNK actorSetWord7C;
 extern M2C_UNK actorTryHitTarget;
 extern M2C_UNK actorNoopCallbackB;
@@ -33,7 +33,7 @@ extern M2C_UNK actorNoopCallbackB;
 void actorInitStage(void *actor) {
     M2C_FIELD(actor, u8 *, 0x29) = (u8) (1 | M2C_FIELD(actor, u8 *, 0x29));
     M2C_FIELD(actor, M2C_UNK **, 0x34) = &actorSetWord7C;
-    M2C_FIELD(actor, M2C_UNK **, 0x38) = &sub_08004B2C;
+    M2C_FIELD(actor, M2C_UNK **, 0x38) = &actorResolveHit;
     M2C_FIELD(actor, M2C_UNK **, 0x3C) = &actorTryHitTarget;
     M2C_FIELD(actor, M2C_UNK **, 0x40) = &actorNoopCallbackB;
     M2C_FIELD(actor, s32 *, 0x18) = poolAllocRecord(0x38, 0x03004B20);

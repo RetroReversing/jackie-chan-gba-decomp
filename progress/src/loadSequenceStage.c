@@ -5,7 +5,7 @@ typedef struct {
     u16 mC; u16 mE; u16 m10; u8 pad12[2]; u32 m14; u32 m18; u8 pad1C[0x10]; u32 m2C; u32 m30;
 } Screen;
 
-void sub_08001088(s32, s32, s32, s32, s32, u32);
+void loadRomEntryToBg(s32, s32, s32, s32, s32, u32);
 void sub_0801BBBA(void *);
 void sub_0800E25C(u32, s32, s32);
 u16 *objSpawnEntity(s32);
@@ -56,8 +56,8 @@ u32 *sc;
 *(vu16 *)0x04000014 = 0;
 *(vu16 *)0x04000016 = 0;
 zero = 0;
-sub_08001088(0x17, 0, 1, 0, zero, (*(__base_D_03004AE0 = &D_03004AE0)).m2C);
-sub_08001088(0x19, 1, 7, 1, zero, (*__base_D_03004AE0).m2C);
+loadRomEntryToBg(0x17, 0, 1, 0, zero, (*(__base_D_03004AE0 = &D_03004AE0)).m2C);
+loadRomEntryToBg(0x19, 1, 7, 1, zero, (*__base_D_03004AE0).m2C);
 lk = &D_03004B20;
 sub_0801BBBA(lk);
 do { do { do { do { do { sc = &D_03003E14; } while (0); } while (0); } while (0); } while (0); } while (0);

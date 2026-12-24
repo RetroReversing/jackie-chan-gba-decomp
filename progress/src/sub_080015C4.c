@@ -24,7 +24,7 @@ M2C_UNK objInitWorkBuffer();
 s32 recordAppendEntry(s32);
 M2C_UNK flushPendingNumber();
 M2C_UNK counterStart();
-M2C_UNK sub_0801A124();
+M2C_UNK creatureListScreen();
 M2C_UNK screenRunMenu();
 M2C_UNK sub_0801B8B4(u16);
 M2C_UNK resetSceneState();
@@ -122,7 +122,7 @@ D_03003E8C = var_r7;
 D_03003E78 = arg1;
 counterStart(7);
 if ((var_r7 == 0) && (gSequenceStage == 0) && (gSequenceJumpPending == 0)) {
-sub_0801A124();
+creatureListScreen();
 }
 D_03003E0C = 0;
 var_r9 = 6;

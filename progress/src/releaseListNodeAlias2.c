@@ -20,7 +20,7 @@ M2C_UNK sub_0801CF30();                             /* extern */
 
 /**
  * Third copy of releaseListNode: same body, calling the unmatched helper sub_0801CF30. Called once from
- * sub_080045F8 after its input loop; the name only marks the copy, not a verified role.
+ * titleMenuLoop after its input loop; the name only marks the copy, not a verified role.
  */
 void releaseListNodeAlias2(s32 node) {
     sub_0801CF30(node);

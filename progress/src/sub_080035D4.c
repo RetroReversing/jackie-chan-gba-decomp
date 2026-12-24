@@ -4,7 +4,7 @@ typedef struct {
 } Screen;
 extern Screen D_03004AE0;
 extern s32 D_03003E60;
-void sub_08001088(s32, s32, s32, s32, s32, s32);
+void loadRomEntryToBg(s32, s32, s32, s32, s32, s32);
 void waitVBlankSeconds(s32);
 void sub_08018ED0(const void *);
 void counterStart(s32, s32);
@@ -45,13 +45,13 @@ s32 sub_080035D4(void) {
     if (D_03003E60 != 0) {
         sub_08018ED0((const void *)0x08377D18);
     }
-    sub_08001088(0xD, 0, 8, 0, 0, D_03004AE0.m2C);
+    loadRomEntryToBg(0xD, 0, 8, 0, 0, D_03004AE0.m2C);
     fadeOut(&D_03004AE0);
     fadeIn(&D_03004AE0);
-    sub_08001088(0xF, 0, 8, 0, 0, D_03004AE0.m2C);
+    loadRomEntryToBg(0xF, 0, 8, 0, 0, D_03004AE0.m2C);
     fadeOut(&D_03004AE0);
     fadeIn(&D_03004AE0);
-    sub_08001088(0xE, 0, 8, 0, 0, D_03004AE0.m2C);
+    loadRomEntryToBg(0xE, 0, 8, 0, 0, D_03004AE0.m2C);
     fadeOut(&D_03004AE0);
     counterStart(7, 0);
     fadeIn(&D_03004AE0);

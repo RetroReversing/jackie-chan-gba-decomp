@@ -7,7 +7,12 @@ void sub_0801CF30(u16 *);
 u8 sub_0801DB90(void *);
 void sub_0801DBAC(void *, void *);
 #define DmaCopy32(src_, dst_, size_) { vu32 *dmaRegs = (vu32 *)0x040000D4; dmaRegs[0] = (vu32)(src_); dmaRegs[1] = (vu32)(dst_); dmaRegs[2] = (vu32)(0x84000000 | ((size_) / 4)); dmaRegs[2]; }
-void sub_08001088(u16 id, u8 bg, u8 palCount, u8 palBank, u16 tileBase, u8 *palDst) {
+/**
+ * Loads a ROM graphics entry into a background layer. It copies the entry's tiles into character VRAM
+ * and its map into screen-base VRAM (tile numbers offset by tileBase), and copies its palette into the
+ * palette bank. Data that sub_0801DB90 reports as packed is unpacked first.
+ */
+void loadRomEntryToBg(u16 id, u8 bg, u8 palCount, u8 palBank, u16 tileBase, u8 *palDst) {
     Hdr *hdr;
     u16 cnt;
     u8 *gfx;

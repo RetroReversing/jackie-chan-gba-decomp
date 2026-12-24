@@ -1,4 +1,4 @@
-void sub_08001088(s32, s32, s32, s32, s32, s32);
+void loadRomEntryToBg(s32, s32, s32, s32, s32, s32);
 void objUpdateAll(void);
 void sub_08004594(void);
 void waitFrames(s32);
@@ -20,8 +20,8 @@ extern Screen D_03004AE0;
 void stageWaitForButton(void) {
     s32 running;
 
-    sub_08001088(0x17, 0, 1, 0, 0, D_03004AE0.m2C);
-    sub_08001088(0x1A, 1, 4, 1, 0, D_03004AE0.m2C);
+    loadRomEntryToBg(0x17, 0, 1, 0, 0, D_03004AE0.m2C);
+    loadRomEntryToBg(0x1A, 1, 4, 1, 0, D_03004AE0.m2C);
     sub_0801BBBA(0x03004B20);
     hudBuildPanelSprites(*(u8 *)0x03003E80, 0x08022B74);
     sub_0801BE90(0x03004B20, 0);

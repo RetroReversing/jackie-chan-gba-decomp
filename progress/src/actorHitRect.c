@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 /**
  * Works out an actor's hit rectangle against one hitbox entry and writes it to rect as four s16 values
  * (x, y, then two more from the entry). x is the actor's position plus the entry's offset, mirrored
- * when the actor is flipped. Called by sub_08004B2C while it checks collisions.
+ * when the actor is flipped. Called by actorResolveHit while it checks collisions.
  */
 void actorHitRect(void *actor, void *hitbox, void *rect) {
     s16 var_r0;

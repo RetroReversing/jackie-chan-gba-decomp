@@ -1,7 +1,7 @@
 typedef struct { u8 m0; u8 pad1; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u16 m8; u8 padA[2]; u16 mC; u16 mE; u16 m10; u8 pad12[2]; s32 m14; u8 pad18[4]; s32 m1C; u8 pad20[0xC]; s32 m2C; } Rec;
 typedef struct { u16 a; u16 b; } Pair;
 
-void sub_08001088(u16, s32, s32, s32, s32, s32);
+void loadRomEntryToBg(u16, s32, s32, s32, s32, s32);
 u16 romEntryPixelWidth(u16);
 void waitSecondsOrKeyPress(s32);
 void bgAddPaletteBank(s32, s32);
@@ -16,7 +16,12 @@ extern s32 D_03003E60;
 extern u16 gKeysPressed;
 
 #define DMA3SET(src, dst, ctl) { volatile u32 *r = (volatile u32 *)0x040000D4; r[0] = (u32)(src); r[1] = (u32)(dst); r[2] = (ctl); r[2]; }
-void sub_0801A124(void) {
+/**
+ * Shows the creature list: for each of the five entries in D_08022CBC it loads the entry's graphics,
+ * then scrolls the entry's name across the screen until it ends or a key is pressed. Finally it
+ * restores the video registers and the screen record and starts a counter.
+ */
+void creatureListScreen(void) {
     s32 held0_;
     s32 lit0_;
     u16 *__base_gKeysPressed;
@@ -64,9 +69,9 @@ void sub_0801A124(void) {
             *ofs = neg;
             tmp2 = zz;
             DMA3SET(&tmp2, 0x06000000, 0x85006000);
-            sub_08001088(D_08022CBC[i].a, 0, 8, 0, 0x58, D_03004AE0.m2C);
+            loadRomEntryToBg(D_08022CBC[i].a, 0, 8, 0, 0x58, D_03004AE0.m2C);
             id = D_08022CBC[i].b;
-            sub_08001088(id, 1, 8, 0, zz, D_03004AE0.m2C + 0x100);
+            loadRomEntryToBg(id, 1, 8, 0, zz, D_03004AE0.m2C + 0x100);
             bgAddPaletteBank(1, 8);
             pal = 0x1F;
             if (D_03004AE0.m2C != 0) {

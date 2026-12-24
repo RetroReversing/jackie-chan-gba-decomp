@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08001088(s32, s32, s32, s32, s32, s16 *); /* extern */
+M2C_UNK loadRomEntryToBg(s32, s32, s32, s32, s32, s16 *); /* extern */
 M2C_UNK sub_08003524();                             /* extern */
 
 /* Resets the LCD control registers to the game's standard layout: DISPCNT,
@@ -36,6 +36,6 @@ void videoResetRegs(s16 *arg0) {
     *(vu16 *)0x04000016 = 0;
     *(vu16 *)0x04000018 = 0;
     *(vu16 *)0x0400001A = 0;
-    sub_08001088(0x11, 0, 1, 0, 0, arg0);
+    loadRomEntryToBg(0x11, 0, 1, 0, 0, arg0);
     *arg0 = 0;
 }

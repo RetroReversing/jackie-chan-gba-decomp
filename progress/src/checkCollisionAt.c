@@ -1,6 +1,6 @@
-#define D_03003E64 (*(u16 *)0x03003E64)
-#define D_03003DF4 (*(u16 *)0x03003DF4)
-#define D_03003DEC (*(u16 *)0x03003DEC)
+#define stageHeightMap (*(u16 *)0x03003E64)
+#define stageHeightMap2 (*(u16 *)0x03003DF4)
+#define stageHeightMap3 (*(u16 *)0x03003DEC)
 #define D_03003E5C (*(u16 *)0x03003E5C)
 u8 *sub_0801C9C6(u16);
 
@@ -179,11 +179,11 @@ s32 checkCollisionAt(u32 pos, s32 dx, s32 posY, s32 dz) {
     s32 off = ((pos >> 11) << 1) + 2;
     s32 result;
 
-    do { do { result = hitFirst(D_03003E64, off, left, right, y, bottom, top); } while (0); } while (0);
-    if (result == 0 && D_03003DF4 != 0) {
-        result = hitLayer(D_03003DF4, off, left, right, y, bottom, top);
+    do { do { result = hitFirst(stageHeightMap, off, left, right, y, bottom, top); } while (0); } while (0);
+    if (result == 0 && stageHeightMap2 != 0) {
+        result = hitLayer(stageHeightMap2, off, left, right, y, bottom, top);
         if (result == 0) {
-            if (D_03003DEC != 0) result = hitLayer(D_03003DEC, off, left, right, y, bottom, top);
+            if (stageHeightMap3 != 0) result = hitLayer(stageHeightMap3, off, left, right, y, bottom, top);
             if (result == 0 && D_03003E5C != 0)
                 return hitLast(D_03003E5C, off, left, right, y, bottom, top);
         }

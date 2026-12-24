@@ -1,6 +1,11 @@
 typedef struct { u16 x, y, w, h; } Rect;
 s32 uDivide(s32, s32);
-void sub_08004D28(Rect *a, Rect *b, u16 *px, u16 *py) {
+/**
+ * Finds the centre of the overlap between rectangle a and rectangle b. It collects the points where
+ * the edges of the two rectangles cross and writes the average of those points to *px and *py. Hit
+ * effects use it to place their sprite.
+ */
+void rectOverlapCenter(Rect *a, Rect *b, u16 *px, u16 *py) {
     u16 xs[4];
     u16 ys[4];
     u8 n;

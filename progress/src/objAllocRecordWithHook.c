@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void *poolAllocRecord(s32, s32);                       /* extern */
-extern M2C_UNK sub_080053C4;
+extern M2C_UNK objSnapToFloor;
 
 typedef struct {
     char pad0[0x18];
@@ -33,7 +33,7 @@ typedef struct {
 
 /**
  * Gives an object a fresh 0x3C-byte record from the pool at 0x03004B20, sets bit 0x40 in the record's
- * flags, and installs sub_080053C4 as the object's update hook.
+ * flags, and installs objSnapToFloor as the object's update hook.
  */
 void objAllocRecordWithHook(void *obj) {
     void *rec;
@@ -41,5 +41,5 @@ void objAllocRecordWithHook(void *obj) {
     rec = poolAllocRecord(0x3C, 0x03004B20);
     ((ObjWithRec *)obj)->rec = rec;
     ((PoolRec *)rec)->flags = (u8)(0x40 | ((PoolRec *)rec)->flags);
-    ((ObjWithRec *)obj)->updateHook = &sub_080053C4;
+    ((ObjWithRec *)obj)->updateHook = &objSnapToFloor;
 }

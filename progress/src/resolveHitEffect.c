@@ -25,7 +25,7 @@ extern Entry D_03004FE0[];
 extern u8 D_03004B20[];
 extern u8 D_080226E8[];
 Info *sub_0801C2F8(void *, Sprite *);
-void sub_08004D28(Rect *, Rect *, u16 *, u16 *);
+void rectOverlapCenter(Rect *, Rect *, u16 *, u16 *);
 u16 *sub_08004550(s32, u16, u16);
 u8 sub_08002960(u32);
 void sub_08018CA0(Actor *, u16);
@@ -108,7 +108,7 @@ void resolveHitEffect(Actor *a, Actor *b, Actor *c, u8 d, s32 e) {
     hitRect(b->sprite, box, &attackRect);
     targetBox = findBox(c->sprite, 0);
     hitRect(c->sprite, targetBox, &targetRect);
-    sub_08004D28(&attackRect, &targetRect, &x, &y);
+    rectOverlapCenter(&attackRect, &targetRect, &x, &y);
     b->b28_2 = 1;
     b->f7C = c;
     if (c->b29_2) kind = 3;

@@ -20,7 +20,7 @@ void *romEntryLookup(u16);                            /* extern */
 
 /**
  * Returns the width of ROM table entry index in pixels: the 16-bit field at +4 of the entry,
- * multiplied by 8 (tile units to pixels). The scene code at sub_0801A124 uses it to limit how far a
+ * multiplied by 8 (tile units to pixels). The scene code at creatureListScreen uses it to limit how far a
  * scrolling view can move.
  */
 u16 romEntryPixelWidth(u16 index) {

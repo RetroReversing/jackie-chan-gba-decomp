@@ -3,7 +3,7 @@ extern u32 bgScreenEntryCounts[];
 /**
  * Adds paletteBank (shifted into bits 12-15) to every tilemap entry of background layer bgIndex,
  * recoloring the layer. The tilemap base and entry count are read from that layer's BGxCNT register,
- * so it works for any screen size. Called by sub_0801A124 during screen setup.
+ * so it works for any screen size. Called by creatureListScreen during screen setup.
  */
 void bgAddPaletteBank(u32 bgIndex, u32 paletteBank) {
     vu16 *bgCnt = (vu16 *)(0x04000008 + bgIndex * 2);

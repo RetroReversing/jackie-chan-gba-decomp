@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08001088(s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK loadRomEntryToBg(s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sub_08002004();                             /* extern */
 M2C_UNK waitFrames(s32);                          /* extern */
 M2C_UNK keyPollInput();                             /* extern */
@@ -46,21 +46,26 @@ static inline void setLevel(Screen *p, u8 level) {
     p->m2 = level;
     p->m3 = level;
 }
-s32 sub_080045F8(void) {
+/**
+ * Sets up the video registers and screen record, builds the five-entry menu list, and polls input
+ * until a menu choice is made or the idle countdown (600 frames) expires. Returns the chosen code (4
+ * or 5, or 9 on timeout) for the main loop.
+ */
+s32 titleMenuLoop(void) {
 char *__repair_addr;
 
     s32 sp8;
     s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 var_r7;
-    s32 var_r8;
+    s32 menuList;
+    s32 choice;
+    s32 result;
+    s32 idleFrames;
     s32 temp;
     u16 temp2;
     u16 t8;
 
-    var_r7 = 0;
-    var_r8 = 0x258;
+    result = 0;
+    idleFrames = 0x258;
     resetComboArm();
     D_03003E14 = 0;
     D_03003DF8 = 0;
@@ -74,7 +79,7 @@ char *__repair_addr;
     D_03004FC4 = 0;
     D_03003C84 = 0x64;
     sub_08002004();
-    sub_08001088(0xB, 0, 8, 0, 0, (D_03004AE0.m2C));
+    loadRomEntryToBg(0xB, 0, 8, 0, 0, (D_03004AE0.m2C));
     {
         s32 level = 0x1F;
         if ((D_03004AE0.m2C) != 0) {
@@ -86,56 +91,56 @@ char *__repair_addr;
         (D_03004AE0.m6) = 1;
     }
     sub_0801CCD6(&D_03004AE0);
-    temp_r0_2 = allocZeroedBlock108();
-    listAppendSeq(temp_r0_2, 0x083C51FC);
-    listAppendSeq(temp_r0_2, 0x083C521E);
-    listAppendSeq(temp_r0_2, 0x083C5240);
-    listAppendSeq(temp_r0_2, 0x083C520C);
-    listAppendSeq(temp_r0_2, 0x083C522C);
+    menuList = allocZeroedBlock108();
+    listAppendSeq(menuList, 0x083C51FC);
+    listAppendSeq(menuList, 0x083C521E);
+    listAppendSeq(menuList, 0x083C5240);
+    listAppendSeq(menuList, 0x083C520C);
+    listAppendSeq(menuList, 0x083C522C);
     for (;;) {
         waitFrames(1);
         keyPollInput();
         if (gKeysHeld != 0) {
-            var_r8 = 0x258;
+            idleFrames = 0x258;
         }
-        var_r8 -= 1;
-        if (var_r8 == 0) {
-            var_r7 = 9;
+        idleFrames -= 1;
+        if (idleFrames == 0) {
+            result = 9;
         }
-        temp_r0_3 = sub_08019090(temp_r0_2, gKeysPressed, gKeysHeld);
-        if (temp_r0_3 == 0x083C51FC) {
+        choice = sub_08019090(menuList, gKeysPressed, gKeysHeld);
+        if (choice == 0x083C51FC) {
             objTryAllocSlot(0x36);
-            var_r7 = 5;
-        } else if (temp_r0_3 == 0x083C5240) {
+            result = 5;
+        } else if (choice == 0x083C5240) {
             objTryAllocSlot(0x30);
-            var_r7 = 4;
+            result = 4;
         } else {
-            if (temp_r0_3 == 0x083C520C) {
+            if (choice == 0x083C520C) {
                 s32 *var_r0_a1;
                 objTryAllocSlot(0x39);
                 var_r0_a1 = (s32 *)0x03004FC8;
                 *var_r0_a1 = -1; goto block_17;
             }
-            if (temp_r0_3 == 0x083C521E) {
+            if (choice == 0x083C521E) {
                 s32 *var_r0_a2;
                 objTryAllocSlot(0x38);
                 var_r0_a2 = (s32 *)0x03004FC0;
                 *var_r0_a2 = -1; goto block_17;
             }
-            if (temp_r0_3 == 0x083C522C) {
+            if (choice == 0x083C522C) {
                 s32 *var_r0_a3;
                 objTryAllocSlot(0x37);
                 var_r0_a3 = (s32 *)0x03004FC4;
 *var_r0_a3 = -1;
 block_17: ;
             }
-            if (var_r7 == 0) {
+            if (result == 0) {
                 continue;
             }
         }
         break;
     }
-    releaseListNodeAlias2(temp_r0_2);
+    releaseListNodeAlias2(menuList);
     setLevel(&D_03004AE0, 0x1F);
     (D_03004AE0.mC) |= 0xFFFF;
     (D_03004AE0.mE) = 0;
@@ -150,7 +155,7 @@ block_17: ;
         dma[2];
     }
     (D_03004AE0.m8) |= 0xFFFF;
-    return var_r7;
+    return result;
 }
 
 

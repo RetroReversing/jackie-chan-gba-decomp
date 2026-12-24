@@ -4,10 +4,10 @@ typedef struct { u8 pad0[0x15]; u8 zone; } Sub;
 typedef struct { u8 pad0[0x18]; Sub *m18; u8 pad1[0x40]; s32 m5C; s32 m60; s32 m64; } Obj;
 
 extern u8 D_03004B20[];
-extern u16 D_03003E64;
-extern u16 D_03003DF4;
-extern u16 D_03003DEC;
-extern u8 D_03004BB8;
+extern u16 stageHeightMap;
+extern u16 stageHeightMap2;
+extern u16 stageHeightMap3;
+extern u8 stageFloorBase;
 
 Table *sub_0801C2F8(void *, void *);
 s32 romEntryLookup(u16);
@@ -36,7 +36,7 @@ static inline Slot *findIdleSlot(Table *t)
  * Sets the object's zone code (Sub.zone) from three probe tests made at its
  * position, with the height taken from the first idle slot of the table
  * sub_0801C2F8 returns. Each test that passes moves the zone up or down from
- * the base value in D_03004BB8.
+ * the base value in stageFloorBase.
  */
 void updateObjZone(Obj *self)
 {
@@ -45,12 +45,12 @@ void updateObjZone(Obj *self)
     Table *table = sub_0801C2F8(D_03004B20, sub);
 
     probeY = self->m60 + ((findIdleSlot(table)->value - 1) << 8);
-    if (sub_080058F4(romEntryLookup(D_03003E64), self->m5C, self->m60, self->m64, probeY))
-        self->m18->zone = D_03004BB8 + 1;
-    else if (D_03003DF4 && sub_080058F4(romEntryLookup(D_03003DF4), self->m5C, self->m60, self->m64, probeY))
-        self->m18->zone = D_03004BB8;
-    else if (D_03003DEC && !sub_080058F4(romEntryLookup(D_03003DEC), self->m5C, self->m60, self->m64, probeY))
-        self->m18->zone = D_03004BB8 - 2;
+    if (sub_080058F4(romEntryLookup(stageHeightMap), self->m5C, self->m60, self->m64, probeY))
+        self->m18->zone = stageFloorBase + 1;
+    else if (stageHeightMap2 && sub_080058F4(romEntryLookup(stageHeightMap2), self->m5C, self->m60, self->m64, probeY))
+        self->m18->zone = stageFloorBase;
+    else if (stageHeightMap3 && !sub_080058F4(romEntryLookup(stageHeightMap3), self->m5C, self->m60, self->m64, probeY))
+        self->m18->zone = stageFloorBase - 2;
     else
-        self->m18->zone = D_03004BB8 - 1;
+        self->m18->zone = stageFloorBase - 1;
 }

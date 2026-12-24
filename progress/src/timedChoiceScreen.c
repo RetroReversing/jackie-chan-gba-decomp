@@ -39,7 +39,11 @@ static inline void setAnimP(Sub *s, u8 a, s32 z, s32 *m) { s->anim = a; s->frame
 #define RESOLVEF(p, h, base) { do { p = (h); } while (0); base = *bank; if (p) { p = (u16 *)(*(vu16 *)p + base); } }
 #define RESOLVET(p, h, base, T) { p = (h); if (T) base = *(vs32 *)bank; else base = *(vs32 *)bank; if (p) { p = (u16 *)(*(vu16 *)p + base); } }
 #define RESOLVETF(p, h, base, T) { do { p = (h); } while (0); if (T) base = *(vs32 *)bank; else base = *(vs32 *)bank; if (p) { p = (u16 *)(*(vu16 *)p + base); } }
-s32 sub_0800E5B4(void) {
+/**
+ * Shows a two-option prompt with a 9-second countdown. Each button press toggles the highlighted
+ * choice, and the function returns the chosen option, or 0 if the countdown runs out.
+ */
+s32 timedChoiceScreen(void) {
     Work work;
     u16 *h1;
     u16 *h2;

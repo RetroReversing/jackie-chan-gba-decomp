@@ -20,14 +20,14 @@ void sub_0801CFE0(void *, void *, s32, u8);
 void memCopy(void *, const void *, s32);
 
 extern s32 gRelocBase;
-extern u16 D_03003DEC;
-extern u16 D_03003DF4;
+extern u16 stageHeightMap3;
+extern u16 stageHeightMap2;
 extern s32 D_03003E08;
 extern u16 D_03003E5C;
-extern u16 D_03003E64;
+extern u16 stageHeightMap;
 extern s32 D_03003E84;
 extern s32 gMotionLimit;
-extern u8 D_03004BB8;
+extern u8 stageFloorBase;
 extern s32 D_03004FCC;
 
 typedef struct { u8 pad[0xE4]; u16 mE4; } Obj;
@@ -37,13 +37,13 @@ void sub_08001A3C(u8 arg0) {
 StageDef stages[15];
 u8 m8;
 memCopy(stages, (void *)0x080220D4, 0xF0);
-D_03003E64 = stages[arg0].map;
-D_03003DF4 = stages[arg0].m2;
+stageHeightMap = stages[arg0].map;
+stageHeightMap2 = stages[arg0].m2;
 D_03003E5C = stages[arg0].m4;
-D_03003DEC = stages[arg0].m6;
+stageHeightMap3 = stages[arg0].m6;
 m8 = stages[arg0].m8;
-{ u8 *e = romEntryLookup(D_03003E64); gMotionLimit = (*e << 11) - 0x100; }
-D_03004BB8 = m8;
+{ u8 *e = romEntryLookup(stageHeightMap); gMotionLimit = (*e << 11) - 0x100; }
+stageFloorBase = m8;
 D_03003E08 = sub_08009F78(arg0, (void *)0x03003E30);
 seqStopIfActive();
 sub_0801CFE0((void *)0x03003E30, (void *)0x03004AE0, 0x1B, arg0);

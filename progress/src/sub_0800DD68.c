@@ -29,7 +29,7 @@ extern u16 gKeysPressed;
 extern u8 D_08022B48[];
 #define D_08022B64 ((u8 *)0x08022B64)
 
-extern void sub_08001088(s32, s32, s32, s32, s32, u32);
+extern void loadRomEntryToBg(s32, s32, s32, s32, s32, u32);
 extern u16 *spriteCreateAt(s32, int, int);
 extern void sub_0801BBBA(u8 *);
 extern void sub_0801BE90(u8 *, s32);
@@ -139,7 +139,7 @@ s32 sub_0800DD68(void) {
     *(vu16 *)0x04000008 = 0x1D00;
     ((u16 *)0x04000010)[0] = 0;
     ((u16 *)0x04000010)[1] = 0;
-    sub_08001088(0x16, 0, 8, 0, 0, D_03004AE0.m2C);
+    loadRomEntryToBg(0x16, 0, 8, 0, 0, D_03004AE0.m2C);
     y = 0x10;
     x = 0x1E;
     do { do { do { do { do { do { iz = 0; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); ZC(x, 1, iz)

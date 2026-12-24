@@ -1,8 +1,8 @@
 extern s32 D_03004BB4;
-extern u8 D_03004BB8;
-extern u16 D_03003E64;
-extern u16 D_03003DEC;
-extern u16 D_03003DF4;
+extern u8 stageFloorBase;
+extern u16 stageHeightMap;
+extern u16 stageHeightMap3;
+extern u16 stageHeightMap2;
 
 u8 *romEntryLookup(u16 id);
 
@@ -18,17 +18,17 @@ s32 sub_08005DEC(u32 x, s32 y, u8 layer, u8 *map)
 
     height = (u32)(D_03004BB4 - y) >> 8;
     row = (s32)height >> 3;
-    switch (D_03004BB8 - layer) {
+    switch (stageFloorBase - layer) {
     case 0:
-        map = romEntryLookup(D_03003E64);
+        map = romEntryLookup(stageHeightMap);
         break;
     case 1:
-        if (D_03003DF4 != 0)
-            map = romEntryLookup(D_03003DF4);
+        if (stageHeightMap2 != 0)
+            map = romEntryLookup(stageHeightMap2);
         break;
     default:
-        if (D_03003DEC != 0)
-            map = romEntryLookup(D_03003DEC);
+        if (stageHeightMap3 != 0)
+            map = romEntryLookup(stageHeightMap3);
         break;
     }
     seg = map + *(s16 *)(map + (x >> 11) * 2 + 2);

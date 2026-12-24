@@ -4,7 +4,7 @@ extern u16 gKeysPressed;
 
 /**
  * Waits up to seconds seconds, counting 60 frames to the second, and returns early when a key is newly
- * pressed. Each frame it polls the keys and then waits for vblank. Its caller is sub_0801A124, which is
+ * pressed. Each frame it polls the keys and then waits for vblank. Its caller is creatureListScreen, which is
  * not yet named.
  */
 void waitSecondsOrKeyPress(u16 seconds) {

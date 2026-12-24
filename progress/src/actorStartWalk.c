@@ -6,7 +6,9 @@ typedef struct Sprite {
     u8 timer;      /* 0x0B */
     u8 flags;      /* 0x0C */
     u8 padD[3];
-    u8 attr;       /* 0x10 */
+    u8 attr;       /* 0x10: bit 3 (0x08) is horizontal flip */
+    u8 pad11[0x12];
+    u8 infoIndex;  /* 0x23: index into gSpriteTable.info */
 } Sprite;
 
 typedef struct Child {
@@ -62,23 +64,29 @@ static inline void SetAnim(Sprite *s, s32 anim)
     }
 }
 
+/**
+ * Starts a new random walk once the previous one has ended. It rolls a random speed, drift and walk
+ * time, and picks the facing and vertical direction so the actor avoids screen edges and blocked
+ * directions. The actor and its linked partner get the walk animation. Sometimes it hands over to
+ * actorBeginTargetState instead, and it stops the actor when both axes are blocked.
+ */
 void actorStartWalk(Actor *self) {
-    Child *child;
-    s32 side = 0;
+    Child *partner;
+    s32 edge = 0;
     Actor *actor = self;
     s32 blocked;
-    s32 h;
+    s32 spriteHeight;
 
     {
         u16 **slot = &actor->child;
         u32 *anchor = &gRelocBase;
         u32 base;
-        child = (Child *)*slot;
+        partner = (Child *)*slot;
         do { base = *anchor; } while (0);
-        if (child != NULL) {
-            child = (Child *)(u32)*(u16 *)child;
-            if ((u32)child & 0x10000) base = 0;
-            child = (Child *)((u32)child + base);
+        if (partner != NULL) {
+            partner = (Child *)(u32)*(u16 *)partner;
+            if ((u32)partner & 0x10000) base = 0;
+            partner = (Child *)((u32)partner + base);
         }
     }
     blocked = 0;
@@ -89,20 +97,20 @@ void actorStartWalk(Actor *self) {
         self->update = actorBeginTargetState;
         return;
     }
-    h = gSpriteTable.info[((u8 *)self->sprite)[0x23]]->height << 8;
-    if (self->y > (u32)(h + 0xD000))
-        side = 1;
-    else if (self->y < (u32)(h + 0x2000))
-        side = 2;
+    spriteHeight = gSpriteTable.info[((u8 *)self->sprite)[0x23]]->height << 8;
+    if (self->y > (u32)(spriteHeight + 0xD000))
+        edge = 1;
+    else if (self->y < (u32)(spriteHeight + 0x2000))
+        edge = 2;
     if (!(actor->keys & 0x808) && randModulo(randNext(), 0xFF) <= 0x7E)
         actor->up = 1;
     else if (!(actor->keys & 0x1010))
         actor->up = 0;
     else
         blocked = 1;
-    if (!(actor->keys & 0x404) && randModulo(randNext(), 0xFF) <= 0x7E && side != 2)
+    if (!(actor->keys & 0x404) && randModulo(randNext(), 0xFF) <= 0x7E && edge != 2)
         actor->flip = 1;
-    else if (!(actor->keys & 0x202) && side != 1)
+    else if (!(actor->keys & 0x202) && edge != 1)
         actor->flip = 0;
     else
         blocked |= 2;
@@ -113,16 +121,16 @@ void actorStartWalk(Actor *self) {
         return;
     }
     {
-        u32 f = actor->flip;
-        if (f != (self->sprite->flags & 1)) {
-        self->sprite->attr |= 8;
-        if (child != NULL)
-            child->sprite->attr |= 8;
-    } else {
-        self->sprite->attr &= 0xF7;
-        if (child != NULL)
-            child->sprite->attr &= 0xF7;
-    }
+        u32 facing = actor->flip;
+        if (facing != (self->sprite->flags & 1)) {
+            self->sprite->attr |= 8;
+            if (partner != NULL)
+                partner->sprite->attr |= 8;
+        } else {
+            self->sprite->attr &= 0xF7;
+            if (partner != NULL)
+                partner->sprite->attr &= 0xF7;
+        }
     }
     self->timer = randModulo(randNext(), 0xB4) + 0x3C;
     {
@@ -130,6 +138,6 @@ void actorStartWalk(Actor *self) {
         SetAnim(self->sprite, anim);
     }
     if (actor->child != NULL)
-        SetAnim(child->sprite, 1);
+        SetAnim(partner->sprite, 1);
     self->update = sub_08013E54;
 }

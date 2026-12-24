@@ -29,7 +29,7 @@ extern AnimRec gObjAnimTable[];
 
 s32 randNext(void);
 s32 randModulo(s32, s32);
-void sub_08012D80(Actor *);
+void actorUpdateWalk(Actor *);
 s32 sub_08014298(Actor *, void *);
 s32 sub_08014354(Actor *, void *);
 s32 actorStartAnimByOrder(Actor *, void *);
@@ -108,11 +108,11 @@ void actorRandomizeTarget(Actor *actor) {
         {
             s32 r;
             if ((u32) randModulo(randNext(), 0xFF) <= 0x7E || me->m5C > (u32) partner + 0xD000)
-                r = sub_08014298(actor, sub_08012D80);
+                r = sub_08014298(actor, actorUpdateWalk);
             else
-                r = sub_08014354(actor, sub_08012D80);
+                r = sub_08014354(actor, actorUpdateWalk);
             if (r == 0)
-                sub_08012D80(actor);
+                actorUpdateWalk(actor);
         }
     } else {
         u32 x, y;

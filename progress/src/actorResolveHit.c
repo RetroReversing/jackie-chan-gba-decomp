@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x10]; s32 m10; u8 pad14[4]; Spr *m18; u8 pad1C[0xC]; u
 typedef struct { s32 a; s32 b; } Rect;
 BoxHdr *sub_0801C2F8(void *, Spr *);
 void sub_08005720(Spr *, Box *, Rect *);
-void sub_08004D28(Rect *, Rect *, u16 *, u16 *);
+void rectOverlapCenter(Rect *, Rect *, u16 *, u16 *);
 u16 *sub_08004550(s32, u16, u16);
 void sub_0800530C(Obj *, Obj *, u8);
 void sub_0801BE48(void *, Spr *, s32);
@@ -49,7 +49,13 @@ static inline void setAnim(Spr *s, u8 v) {
 static inline u16 *spawn(u16 x, u16 y, s32 n) {
     return sub_08004550(0x17, x, y);
 }
-void sub_08004B2C(Obj *a, Obj *b) {
+/**
+ * Resolves a hit from actor a on actor b. It does nothing if a is disabled, if both actors share an
+ * owner, or if b has no hit power. Otherwise it turns a to face b; for the special attack states it
+ * spawns a hit effect where the two boxes meet, and for others it applies the normal hit. Finally it
+ * clears b's hit power.
+ */
+void actorResolveHit(Obj *a, Obj *b) {
     u8 dead_count_0;
     u8 dead_count_1;
     u8 dead_count_2;
@@ -101,7 +107,7 @@ void sub_08004B2C(Obj *a, Obj *b) {
         sub_08005720(b->m18, box, &rb);
         box = findBox(a->m18, 0);
         sub_08005720(a->m18, box, &ra);
-        sub_08004D28(&rb, &ra, &x, &y);
+        rectOverlapCenter(&rb, &ra, &x, &y);
         h = spawn(x, y, anim = 3);
         anchor = &gRelocBase;
         do {

@@ -25,7 +25,7 @@ s32 sub_08014298(Obj *, void (*)(Obj *));
 s32 sub_08014354(Obj *, void (*)(Obj *));
 s32 sub_08014B34(Obj *, void (*)(Obj *));
 void sub_080129CC(Obj *);
-void sub_08012D80(Obj *);
+void actorUpdateWalk(Obj *);
 void sub_08013AE4(Obj *);
 void sub_08013B6C(Obj *);
 void actorStartWalk(Obj *);
@@ -77,11 +77,11 @@ void sub_08012F88(Obj *o) {
             o->f28_5 = 0;
         { s32 res;
         if (RandN(0xFF) <= 0x7E || a->m5C > speed + 0xD000)
-            res = sub_08014298(o, sub_08012D80);
+            res = sub_08014298(o, actorUpdateWalk);
         else
-            res = sub_08014354(o, sub_08012D80);
+            res = sub_08014354(o, actorUpdateWalk);
         if (res == 0)
-            sub_08012D80(o); }
+            actorUpdateWalk(o); }
         return;
     }
     { u16 **p = &a->m84; u16 *hh = *p; slot = p;

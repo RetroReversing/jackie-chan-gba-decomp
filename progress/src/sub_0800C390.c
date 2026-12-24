@@ -37,7 +37,7 @@ extern Fade D_03004AE0;
 extern const u16 D_0802267A;
 extern const u16 D_0802267C;
 void objSetAnimTier(s32);
-s32 sub_0800E5B4(void);
+s32 timedChoiceScreen(void);
 void sub_0801CBDA(Fade *);
 void sub_0800C638(Obj *);
 void actorBeginEase(Obj *);
@@ -56,7 +56,7 @@ void sub_0800C390(Obj *obj)
         obj->unkFC = 0;
         objSetAnimTier(0);
         if (obj->state == 0) {
-            done = sub_0800E5B4();
+            done = timedChoiceScreen();
             if (done != 0) {
                 D_03003E6C = -1;
                 D_03003E14 = 0;
