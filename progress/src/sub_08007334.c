@@ -9,20 +9,18 @@ void setCmdByte(s8);
 void waitRelocFlagThenChain(void *);
 void actorDestroySideSprites(void *);
 
-static inline u16 *resolve_entry(u16 **slot, u32 *anchor) {
-    u16 *entry;
-    u32 base;
-    entry = *slot;
-    do { base = *anchor; } while (0);
-    if (entry) entry = (u16 *)(*entry + base);
-    return entry;
-}
-
 void sub_08007334(Obj *self) {
     Obj *o;
     u16 x, y, z;
 
-    o = (Obj *)resolve_entry(&curActorPtr, &gRelocBase);
+    {
+        u16 **slot = &curActorPtr;
+        u32 *anchor = &gRelocBase;
+        u16 *h = *slot;
+        u32 base;
+        do { base = *anchor; } while (0);
+        if (h) { h = (u16 *)(u32)*h; if ((u32)h & 0x10000) o = 0; h = (u16 *)((u32)h + base); } o = (Obj *)h;
+    }
     x = (o->x << 8) >> 16;
     y = (o->y << 8) >> 16;
     z = (o->z << 8) >> 16;

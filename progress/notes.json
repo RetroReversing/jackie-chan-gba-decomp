@@ -4138,15 +4138,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f45eeda95fd8e276770565e0b4fcc80f9dd0aa01d9f3c7f3c399de39b0bf1523"
  },
  {
-  "function": "sub_08007334",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1840 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383626.4544482,
-  "score_before": 2695,
-  "score_after": 1840,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
- },
- {
   "function": "sub_080075EC",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1930 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8457,15 +8448,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
  },
  {
-  "function": "sub_08007334",
-  "text": "1290 submitted: typed rewrite is right except registers. Target keeps self in r9 and the handle object in r8 with r7 unused (with -ffixed-r7 the same C scores 970, prologue exact); plain global alloc gives the object r7. Needs reload to claim r7 as a spill register.",
-  "by": "manual-cd3b254a2ed44806",
-  "created_at": 1798031598.110944,
-  "score_before": 1840,
-  "score_after": 1290,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
- },
- {
   "function": "sub_08009AA0",
   "text": "jc-ds: faithful 880; only registers differ (resolved handle and base swapped: r0/r1). -O1 and -O2 alike.",
   "by": "manual-eadd9c1962e04e3c",
@@ -10654,14 +10636,6 @@
   "score_after": 2110
  },
  {
-  "function": "sub_08007334",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-if: 1290 unchanged; prove_chain all found no child, ~40 resolver/seed/second-local/coordinate-type spellings stay >=1290.",
-  "by": "manual-ee69595d490948ea",
-  "created_at": 1798086626.28631,
-  "score_before": 1290,
-  "score_after": 1290
- },
- {
   "function": "sub_0801C378",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 230",
   "by": "manual-2536097668d74ba7",
@@ -11033,14 +11007,6 @@
   "score_after": 1305
  },
  {
-  "function": "sub_08007334",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ip: saved best 1290. Target never uses r7 (actor in r8, self r9, x/y/z r4/r6/r5); plain old_agbcc keeps actor in r7. fast_judge --flags=-ffixed-r7 gives 970 (not proven, not applied). Sibling spawnTripleSprite shape, inline resolve variants, u32 staging, dead bit16 test: no gain at 1290. prove_chain all families: nothing. Unexplained r7 exclusion; same push pattern in sub_080028D0, sub_080029E0, spawnSpriteAt, sub_0800F2B0.",
-  "by": "manual-fa763e1c30ad4801",
-  "created_at": 1798090083.364219,
-  "score_before": 1290,
-  "score_after": 1290
- },
- {
   "function": "sub_080005C0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target pushes r4-r7 without using them and returns with pop {pc}: not an agbcc function shape (likely hand-written/other compiler). Globals are symbols D_03000000/4/6/410/510, call argument 0xFFFF.",
   "by": "manual-504763fb60394212",
@@ -11115,14 +11081,6 @@
   "created_at": 1798090798.268526,
   "score_before": 700,
   "score_after": 700
- },
- {
-  "function": "sub_08007334",
-  "text": "Target keeps the resolved actor in r8 and obj in r9 and never saves r7. Every spelling of the inline resolve gives 1290 with the actor in r7. -ffixed-r7 (a probe only, NOT applied) scores 970; the rest there is the resolve: entry must be a low-reg value (ldr r1) copied to r8 at the join, where ours copies early. Matched objStartMoveBy/initTaskChain also skip r7 naturally, so the source shape that makes agbcc leave r7 is what is missing.",
-  "by": "manual-f467d7cb189544f6",
-  "created_at": 1798091135.249562,
-  "score_before": 1290,
-  "score_after": 1290
  },
  {
   "function": "sub_08005654",
@@ -11653,5 +11611,105 @@
   "score_before": 1335,
   "score_after": 1335,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:0d805727315dd7ab0624595fc42075c9d85fa8ad6a2126b956b85eb74b7c5932"
+ },
+ {
+  "function": "sub_08007334",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1840 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383626.4544482,
+  "score_before": 2695,
+  "score_after": 1840,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
+ },
+ {
+  "function": "sub_08007334",
+  "text": "1290 submitted: typed rewrite is right except registers. Target keeps self in r9 and the handle object in r8 with r7 unused (with -ffixed-r7 the same C scores 970, prologue exact); plain global alloc gives the object r7. Needs reload to claim r7 as a spill register.",
+  "by": "manual-cd3b254a2ed44806",
+  "created_at": 1798031598.110944,
+  "score_before": 1840,
+  "score_after": 1290,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
+ },
+ {
+  "function": "sub_08007334",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-if: 1290 unchanged; prove_chain all found no child, ~40 resolver/seed/second-local/coordinate-type spellings stay >=1290.",
+  "by": "manual-ee69595d490948ea",
+  "created_at": 1798086626.28631,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_08007334",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ip: saved best 1290. Target never uses r7 (actor in r8, self r9, x/y/z r4/r6/r5); plain old_agbcc keeps actor in r7. fast_judge --flags=-ffixed-r7 gives 970 (not proven, not applied). Sibling spawnTripleSprite shape, inline resolve variants, u32 staging, dead bit16 test: no gain at 1290. prove_chain all families: nothing. Unexplained r7 exclusion; same push pattern in sub_080028D0, sub_080029E0, spawnSpriteAt, sub_0800F2B0.",
+  "by": "manual-fa763e1c30ad4801",
+  "created_at": 1798090083.364219,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_08007334",
+  "text": "Target keeps the resolved actor in r8 and obj in r9 and never saves r7. Every spelling of the inline resolve gives 1290 with the actor in r7. -ffixed-r7 (a probe only, NOT applied) scores 970; the rest there is the resolve: entry must be a low-reg value (ldr r1) copied to r8 at the join, where ours copies early. Matched objStartMoveBy/initTaskChain also skip r7 naturally, so the source shape that makes agbcc leave r7 is what is missing.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798091135.249562,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_08007334",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 1290. Target keeps the resolved actor in r8, obj in r9 and never saves r7. Every spelling of the resolve gives 1290 with the actor in r7; -ffixed-r7 (probe only, not applied) scores 970. See the note added earlier.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798092328.649943,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_08007334",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 1290 (old_agbcc -O2). Only real gap: target never uses r7; o (resolved curActorPtr) goes to r8, self to r9. Ours puts o in r7. Diagnostic with -ffixed-r7 (not a valid profile) scores 970, leaving only the resolve sequence (target computes entry in r1, then mov r8,r1 once, after the branch join). cse.c merges o=entry into one pseudo; do/while(0) wrappers, inline/macro/ternary resolves, pos pointer, struct copy, u32 entry all >= 1290. prove_chain --families all: no child. Same no-r7 shape in F2B0, 28D0, 29E0, 950C.",
+  "by": "manual-3451dba8b1ba46c0",
+  "created_at": 1798094836.063862,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_08007334",
+  "text": "jc-jd sweep: children to 1000 pass self as an extra first argument to actorStopFacingStep (passthrough_argument); target passes only the resolved pointer in r0, so NOT submitted. Without it the other edits score 1565. Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798096083.746859,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
+ },
+ {
+  "function": "sub_08007334",
+  "text": "jc-ju: best at default flags stays 1290. Target keeps o in r8, self in r9 and never uses r7 (9 open functions push r8/r9 but not r7: 28D0 29E0 7334 950C C680 D004 D614 F2B0 18404; no matched one). The same saved C scores 970 with -ffixed-r7 (old_agbcc). Left there: target ldrh/adds into r1 then mov r8,r1 at the join with loads through r1; ours sets r8 right after the slot load (e and o are one pseudo in greg). ~200 inline/copy variants under -r7 did not move it.",
+  "by": "manual-bd7011ed5b5244be",
+  "created_at": 1798099538.392699,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_08007334",
+  "text": "[Released without compiling it once; notes not checked by a compile.] See jc-ju note: -ffixed-r7 observation; default-flag best 1290 not improved.",
+  "by": "manual-bd7011ed5b5244be",
+  "created_at": 1798099749.043293,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_08007334",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kb: STOP respelling. r8 without r7 = one basic block: local-alloc never uses r7; a C `if` resolve always splits the block. This source (handle resolve as inline asm holding its own branch) is instruction-identical to the ROM under the stock old_agbcc -O2, relocation targets checked by hand. NOT submitted: the judge refuses asm; needs a user decision. Not a compiler setting (-ffixed-r7 is not it). docs/learnings/finding/agbcc-r8-without-r7-is-one-basic-block.md. Diagnostic source:\nextern u32 gRelocBase;\nstatic inline void *res2(u16 **slot, u32 *anchor) { u16 *h = *slot; u32 base = *anchor; asm(\"cmp %0, #0\\n\\tbeq 1f\\n\\tldrh %0, [%0]\\n\\tadd %0, %0, %1\\n1:\" : \"=l\"(h) : \"l\"(base), \"0\"(h)); return h; }\ntypedef struct Obj { u8 pad0[0x18]; void *m18; u8 pad1C[4]; void (*m20)(struct Obj *); void (*m24)(struct Obj *); u8 pad28[0x34]; u32 x; u32 y; u32 z; } Obj;\nextern u16 *curActorPtr;\nextern u16 *gSideSpriteLeft;\nextern u16 *gSideSpriteRight;\nu16 *spawnSpriteAt(s32, u16, u16, u16);\nvoid actorStopFacingStep(void *);\nvoid setCmdByte(s8);\nvoid waitRelocFlagThenChain(void *);\nvoid actorDestroySideSprites(void *);\nvoid sub_08007334(Obj *self) {\n    Obj *o;\n    u16 x, y, z;\n    o = res2(&curActorPtr, &gRelocBase);\n    x = (o->x << 8) >> 16;\n    y = (o->y << 8) >> 16;\n    z = (o->z << 8) >> 16;\n    gSideSpriteLeft = spawnSpriteAt(0x48, x - 0x28, y, z);\n    x += 0x28;\n    gSideSpriteRight = spawnSpriteAt(0x44, x, y, z);\n    actorStopFacingStep(o);\n    setCmdByte(0);\n    self->m24 = (void (*)(Obj *))actorDestroySideSprites;\n    self->m20 = (void (*)(Obj *))waitRelocFlagThenChain;\n}",
+  "by": "manual-83abe768c05f47b0",
+  "created_at": 1798102478.731799,
+  "score_before": 1290,
+  "score_after": 1290
+ },
+ {
+  "function": "sub_08007334",
+  "text": "EXACT under old_agbcc -mthumb-interwork -O2 -ffixed-r7 (trial 44669e20660334e3772a, queued as a review-only suggestion, not applied). Source: h=curActorPtr; base=gRelocBase; if(h){h=*h; if((u32)h&0x10000) o=0; h+=base} o=(Obj*)h; then the saved draft body.",
+  "by": "manual-0ff83b9c5b61425c",
+  "created_at": 1798108581.740333,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8f4c046138842234f377efd810129c1cb2bf5cd7a8320561f6f825008e07eaee"
  }
 ]

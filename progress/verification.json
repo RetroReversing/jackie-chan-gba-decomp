@@ -53909,6 +53909,81 @@
    "vram": 134259144,
    "unit": "rom",
    "mode": "rom"
+  },
+  "sub_08007334": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "d2c2f7593269c702687575e1a0207a3f7ace914ca07efb89cf6bfebe64212795",
+   "recorded_at": 1798108903.724391,
+   "attempt_id": 17179881635,
+   "source_sha256": "b23bf4652eb3204bbd664faaa8bbd4120185eec76f1583545926b1c6514c18fa",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 143,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-ffixed-r7"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-ffixed-r7"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-ffixed-r7"
+    ],
+    "language": "c",
+    "context_unit": "local_source_17179869389",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "01962c6e33db92bb6f4f517d36cfdc0cd2362830e38dce7c54161d7a45951310",
+   "relocations_sha256": "7ea40e239ecece2519b26cc02fd9a0f29f5ff97884a49dbf22deb96410f888b9",
+   "vram": 134247220,
+   "unit": "local_source_17179869389",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -54785,7 +54860,8 @@
   "f047d65ae43b1972de2700b02e4d1f80d208fe8487bb69b79d2e525d383d63e4": "typedef struct { s32 low, high; } DIstruct;\ntypedef union { DIstruct s; long long ll; } DIunion;\n\n#define ll_B 0x10000\n#define ll_lowpart(t) ((u32) (t) % ll_B)\n#define ll_highpart(t) ((u32) (t) / ll_B)\n\n#define umul_ppmm(w1, w0, u, v) \\\n    do { \\\n        u32 __x0, __x1, __x2, __x3; \\\n        u32 __ul, __vl, __uh, __vh; \\\n        __ul = ll_lowpart(u); \\\n        __uh = ll_highpart(u); \\\n        __vl = ll_lowpart(v); \\\n        __vh = ll_highpart(v); \\\n        __x0 = (u32) __ul * __vl; \\\n        __x1 = (u32) __ul * __vh; \\\n        __x2 = (u32) __uh * __vl; \\\n        __x3 = (u32) __uh * __vh; \\\n        __x1 += ll_highpart(__x0); \\\n        __x1 += __x2; \\\n        if (__x1 < __x2) \\\n            __x3 += ll_B; \\\n        (w1) = __x3 + ll_highpart(__x1); \\\n        (w0) = ll_lowpart(__x1) * ll_B + ll_lowpart(__x0); \\\n    } while (0)\n\nlong long sub_08020EDC(long long u, long long v) {\n    DIunion w;\n    DIunion uu, vv;\n\n    uu.ll = u;\n    vv.ll = v;\n\n    w.ll = ({ DIunion __w; umul_ppmm(__w.s.high, __w.s.low, uu.s.low, vv.s.low); __w.ll; });\n    w.s.high += ((u32) uu.s.low * (u32) vv.s.high\n                 + (u32) uu.s.high * (u32) vv.s.low);\n    return w.ll;\n}\n",
   "ba3740b3616402be53c3159e4545743cfd0ecb83c906c569c48d512f8692eb12": "typedef struct Obj {\n    u8 pad00[4];\n    u8 timer;\n    u8 kind;\n    u8 pad06[0x1A];\n    void (*callback)();\n    u8 pad24[0x20];\n    s32 speed;\n    s32 step;\n    u8 pad4C[0x10];\n    u32 x;\n} Obj;\n\nextern u16 *D_03003E1C;\nextern u32 gRelocBase;\nextern u8 D_030053B0[];\nu32 sub_08003964(void);\nu32 sub_0800397C(u32, u32);\ns32 sub_08014298(Obj *, void (*)());\ns32 sub_08014354(Obj *, void (*)());\nvoid sub_08014634();\n\nstatic inline u32 Limit(Obj *obj)\n{\n    u8 *table = D_030053B0;\n    u8 kind = obj->kind;\n    u32 off = 0;\n    if (kind > 5)\n        off = 8;\n    return *(u16 *)(table + off);\n}\n\nstatic inline u32 RandN(u32 n)\n{\n    return sub_0800397C(sub_08003964(), n);\n}\n\nstatic inline u32 RandRange(u32 a, u32 b)\n{\n    if (a < b)\n        return RandN(b - a) + a;\n    else if (b < a)\n        return RandN(a - b) + b;\n    return a;\n}\n\nstatic inline Obj *Resolve(u16 **slot, u32 *anchor) { u32 h; u32 base; h = (u32)*slot; do { base = *anchor; } while (0); if (h) { h = *(u16 *)h; if (h & 0x10000) h = 0; h += base; } return (Obj *)h; }\n\nvoid sub_08014580(Obj *obj)\n{\n    Obj *self = obj;\n    u32 a = Limit(obj);\n    u32 b = Limit(obj);\n    void (*cb)();\n    s32 result;\n    Obj *o = 0;\n\n    self->speed = RandRange(a, b);\n    self->step = 0;\n    obj->timer = 0x78;\n    cb = sub_08014634;\n    o = Resolve(&D_03003E1C, &gRelocBase);\n    if (obj->x < ((volatile Obj *)o)->x)\n        result = sub_08014354(obj, cb);\n    else\n        result = sub_08014298(obj, cb);\n    if (result == 0)\n        obj->callback = sub_08014634;\n}\n\n",
   "ed4a4ed999fa3ad7f0a51d956e7e8a63048fc97413a409b49c9b896eab3e6ef7": "typedef struct {\n    char pad0[0x18];\n    u8 byte18;          /* 0x18 */\n} ObjByte;\n\ntypedef struct {\n    char pad0[0xC];\n    u32 count;          /* 0x0C */\n} SlotHeader;\n\ntypedef struct {\n    SlotHeader *hdr;\n} SlotBank;\n\ntypedef struct {\n    SlotBank *bank;     /* 0x00 */\n    s32 pad4;\n    s32 pad8;\n    ObjByte *objs[1];   /* 0x0C */\n} SlotGroup;\n\ntypedef struct {\n    char pad0[8];\n    SlotGroup *banks[2];\n    s32 cur;\n} SlotState;\n\n#define SLOT_STATE (*(SlotState **)0x03005474)\n\nvoid objSetSlotByte(s32 objIndex, u32 value) {\n    u32 i;\n\n    if (value > 0xFF) value = 0xFF;\n    if (objIndex == -1) {\n        for (i = 0; i < SLOT_STATE->banks[SLOT_STATE->cur]->bank->hdr->count; i++) {\n            ((SlotGroup *)((ObjByte **)SLOT_STATE->banks[SLOT_STATE->cur] + i))->objs[0]->byte18 = value;\n        }\n    } else if (objIndex > -2) {\n        SlotGroup *group = SLOT_STATE->banks[SLOT_STATE->cur];\n        if ((u32)objIndex < group->bank->hdr->count) ((SlotGroup *)((ObjByte **)group + objIndex))->objs[0]->byte18 = value;\n    }\n}\n",
-  "6c6e24c3a7996d67df099f2876dbb448cfe8aec33d9e98b07cdde97b3fe904bc": "typedef struct { u8 width; u8 height; u8 pad02[0x14]; u16 y; u8 pad18[2]; u16 x; } MapLayer;\ntypedef struct { u8 pad00[4]; u32 wrapX : 1; u32 wrapY : 1; u8 pad05[7]; MapLayer *layers[4]; } MapInfo;\ntypedef struct { u16 tileX; u16 tileY; u32 pad04; s32 layer; } MapCam;\ns32 sub_0800A340(MapCam *, s32, s32, MapInfo *);\n#define LAYER map->layers[cam->layer]\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\nstatic inline s32 Max(s32 a, u16 b) { if (a > b) return a; return b; }\nstatic inline s32 Min(s32 a, s32 b) { if (a < b) return a; return b; }\ns32 sub_0800A1C8(MapCam *cam, MapInfo *map) {\n    s32 total = 0;\n    u32 x, x0;\n    s32 y, y0;\n    u32 x1;\n    u32 y1;\n    s32 t;\n    s32 u;\n    t = (LAYER->y >> 5) - 1;\n    if (t > 0) x0 = (s16)t; else x0 = 0;\n    u = LAYER->y + 0xF0;\n    x1 = (u >> 5) + 1 < LAYER->width ? (s16)((u >> 5) + 1) : LAYER->width;\n    u = (LAYER->x >> 5);\n    u--;\n    y0 = u > 0 ? (s16)u : 0;\n    y = ((LAYER->x + 0xA0) >> 5) + 1;\n    y1 = y < LAYER->height ? (s16)y : LAYER->height;\n    for (x = x0; x <= x1; x++)\n        for (y = y0; y <= y1; y++)\n            total += sub_0800A340(cam, x, y, map);\n    return total;\n}\n"
+  "6c6e24c3a7996d67df099f2876dbb448cfe8aec33d9e98b07cdde97b3fe904bc": "typedef struct { u8 width; u8 height; u8 pad02[0x14]; u16 y; u8 pad18[2]; u16 x; } MapLayer;\ntypedef struct { u8 pad00[4]; u32 wrapX : 1; u32 wrapY : 1; u8 pad05[7]; MapLayer *layers[4]; } MapInfo;\ntypedef struct { u16 tileX; u16 tileY; u32 pad04; s32 layer; } MapCam;\ns32 sub_0800A340(MapCam *, s32, s32, MapInfo *);\n#define LAYER map->layers[cam->layer]\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\nstatic inline s32 Max(s32 a, u16 b) { if (a > b) return a; return b; }\nstatic inline s32 Min(s32 a, s32 b) { if (a < b) return a; return b; }\ns32 sub_0800A1C8(MapCam *cam, MapInfo *map) {\n    s32 total = 0;\n    u32 x, x0;\n    s32 y, y0;\n    u32 x1;\n    u32 y1;\n    s32 t;\n    s32 u;\n    t = (LAYER->y >> 5) - 1;\n    if (t > 0) x0 = (s16)t; else x0 = 0;\n    u = LAYER->y + 0xF0;\n    x1 = (u >> 5) + 1 < LAYER->width ? (s16)((u >> 5) + 1) : LAYER->width;\n    u = (LAYER->x >> 5);\n    u--;\n    y0 = u > 0 ? (s16)u : 0;\n    y = ((LAYER->x + 0xA0) >> 5) + 1;\n    y1 = y < LAYER->height ? (s16)y : LAYER->height;\n    for (x = x0; x <= x1; x++)\n        for (y = y0; y <= y1; y++)\n            total += sub_0800A340(cam, x, y, map);\n    return total;\n}\n",
+  "b23bf4652eb3204bbd664faaa8bbd4120185eec76f1583545926b1c6514c18fa": "typedef struct Obj { u8 pad0[0x18]; void *m18; u8 pad1C[4]; void (*m20)(struct Obj *); void (*m24)(struct Obj *); u8 pad28[0x34]; u32 x; u32 y; u32 z; } Obj;\nextern u16 *curActorPtr;\nextern u32 gRelocBase;\nextern u16 *gSideSpriteLeft;\nextern u16 *gSideSpriteRight;\nu16 *spawnSpriteAt(s32, u16, u16, u16);\nvoid actorStopFacingStep(void *);\nvoid setCmdByte(s8);\nvoid waitRelocFlagThenChain(void *);\nvoid actorDestroySideSprites(void *);\n\nvoid sub_08007334(Obj *self) {\n    Obj *o;\n    u16 x, y, z;\n\n    {\n        u16 **slot = &curActorPtr;\n        u32 *anchor = &gRelocBase;\n        u16 *h = *slot;\n        u32 base;\n        do { base = *anchor; } while (0);\n        if (h) { h = (u16 *)(u32)*h; if ((u32)h & 0x10000) o = 0; h = (u16 *)((u32)h + base); } o = (Obj *)h;\n    }\n    x = (o->x << 8) >> 16;\n    y = (o->y << 8) >> 16;\n    z = (o->z << 8) >> 16;\n    gSideSpriteLeft = spawnSpriteAt(0x48, x - 0x28, y, z);\n    x += 0x28;\n    gSideSpriteRight = spawnSpriteAt(0x44, x, y, z);\n    actorStopFacingStep(o);\n    setCmdByte(0);\n    self->m24 = (void (*)(Obj *))actorDestroySideSprites;\n    self->m20 = (void (*)(Obj *))waitRelocFlagThenChain;\n}\n"
  },
  "headers": {
   "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827": "/* context.h for JACKIECHANDH: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Script cursor record at 0x03005240: a scripted sequence's per-frame state. */\ntypedef struct ScriptCursor {\n    s8 length;      /* 0x00 */\n    s8 index;       /* 0x01 */\n    s8 flags;       /* 0x02 */\n    u8 pad03;\n    s32 duration;   /* 0x04 */\n    u8 pad08[4];\n    s32 target;     /* 0x0C */\n    u8 pad10[8];\n    s32 next;       /* 0x18 */\n    u8 pad1C[8];\n    s32 count;      /* 0x24 */\n    void *step;     /* 0x28: per-frame callback */\n} ScriptCursor;\n",
