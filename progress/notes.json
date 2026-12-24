@@ -3875,15 +3875,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5654dfd8384c7fe0f211a5aca530975906008de6d4bc05a772e6796558a0ed42"
  },
  {
-  "function": "sub_08008F0C",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder), score 1195 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383614.781943,
-  "score_before": 2170,
-  "score_after": 1195,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:baa3d20f25af49b6f12901cafc84974c546be0f13230f0ab8c1730d9003e3938"
- },
- {
   "function": "curActorCopyStageVars",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1200 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8298,14 +8289,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ee9620fd879086862041e2b6dc01cced571477b884ab55a321e167e5daeb1249"
  },
  {
-  "function": "sub_08008F0C",
-  "text": "jc-fa: prove_chain on saved best (1180) finds nothing. Semantics: if global 0x03004FC8 nonzero, o->hp(0x2C)=0; type(1)==7: dec=min(u8 amount,hp); clamp so hp does not cross lim1(0xD9)/lim0(0xD8); hp-=dec; call(hp). Else step=hp&7, step==0 -> (hp>7?8:0); amount=min(amount,step). Target copies amount to r6 and hp to r7 before the min (looks like an inline u8 Min(u8,u8)), but typed rewrites with inline/macro min score 1875-2400: not yet found. Not submitted.",
-  "by": "manual-4a86ac923d314079",
-  "created_at": 1798053793.409951,
-  "score_before": 1130,
-  "score_after": 1130
- },
- {
   "function": "sub_0800D504",
   "text": "jc-fa: submitted 1105 (faithful; the old m2c best 1380 read an uninitialised var_r1 and wrote +0x51 for +0x29). Partner = handle resolve of a->+0x84; g=0x03005030 address loaded first; a->+0x2B=g[1], partner->+0x2B=g[1]; partner type==4 splits arg1==0/else. Remaining: target keeps partner in r12 and zero in r4, mode in r5; typed rewrites push r4-r7.",
   "by": "manual-4a86ac923d314079",
@@ -9249,15 +9232,6 @@
   "score_after": 1695
  },
  {
-  "function": "sub_08008F0C",
-  "text": "jc-id: not matched; saved best 1180 unchanged. Tried ~5000 typed spellings (inline/macro u8 min, volatile hp, bitfields); best 1295-1330 (volatile hp, typed rewrite: else branch then matches structurally). Still missing: target keeps o in r2 and copies to ip only in the type-7 branch, and zero-extends amount (r5) in the min compare.",
-  "by": "manual-607745aaeeea4e00",
-  "created_at": 1798086179.387114,
-  "score_before": 1510,
-  "score_after": 1500,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:baa3d20f25af49b6f12901cafc84974c546be0f13230f0ab8c1730d9003e3938"
- },
- {
   "function": "sub_0801DDB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 225",
   "by": "manual-2536097668d74ba7",
@@ -9340,15 +9314,6 @@
   "created_at": 1798086558.340468,
   "score_before": 230,
   "score_after": 230
- },
- {
-  "function": "sub_08008F0C",
-  "text": "jc-id: not matched, saved 1180 unchanged; see earlier note.",
-  "by": "manual-607745aaeeea4e00",
-  "created_at": 1798086598.830906,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:baa3d20f25af49b6f12901cafc84974c546be0f13230f0ab8c1730d9003e3938"
  },
  {
   "function": "sub_08018ED0",
@@ -9774,14 +9739,6 @@
   "created_at": 1798092084.392041,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "sub_08008F0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Plain typed rewrites 1785-2500, saved 1180 remains best; amount is re-zero-extended for min(), thresholds are reread (ldrb r2,[r2]).",
-  "by": "manual-504763fb60394212",
-  "created_at": 1798092173.478788,
-  "score_before": 1130,
-  "score_after": 1130
  },
  {
   "function": "sub_08002004",
@@ -13380,5 +13337,83 @@
   "created_at": 1798119948.661299,
   "score_before": 15,
   "score_after": 15
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder), score 1195 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383614.781943,
+  "score_before": 2170,
+  "score_after": 1195,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:baa3d20f25af49b6f12901cafc84974c546be0f13230f0ab8c1730d9003e3938"
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "jc-fa: prove_chain on saved best (1180) finds nothing. Semantics: if global 0x03004FC8 nonzero, o->hp(0x2C)=0; type(1)==7: dec=min(u8 amount,hp); clamp so hp does not cross lim1(0xD9)/lim0(0xD8); hp-=dec; call(hp). Else step=hp&7, step==0 -> (hp>7?8:0); amount=min(amount,step). Target copies amount to r6 and hp to r7 before the min (looks like an inline u8 Min(u8,u8)), but typed rewrites with inline/macro min score 1875-2400: not yet found. Not submitted.",
+  "by": "manual-4a86ac923d314079",
+  "created_at": 1798053793.409951,
+  "score_before": 1130,
+  "score_after": 1130
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "jc-id: not matched; saved best 1180 unchanged. Tried ~5000 typed spellings (inline/macro u8 min, volatile hp, bitfields); best 1295-1330 (volatile hp, typed rewrite: else branch then matches structurally). Still missing: target keeps o in r2 and copies to ip only in the type-7 branch, and zero-extends amount (r5) in the min compare.",
+  "by": "manual-607745aaeeea4e00",
+  "created_at": 1798086179.387114,
+  "score_before": 1510,
+  "score_after": 1500,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:baa3d20f25af49b6f12901cafc84974c546be0f13230f0ab8c1730d9003e3938"
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "jc-id: not matched, saved 1180 unchanged; see earlier note.",
+  "by": "manual-607745aaeeea4e00",
+  "created_at": 1798086598.830906,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:baa3d20f25af49b6f12901cafc84974c546be0f13230f0ab8c1730d9003e3938"
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Plain typed rewrites 1785-2500, saved 1180 remains best; amount is re-zero-extended for min(), thresholds are reread (ldrb r2,[r2]).",
+  "by": "manual-504763fb60394212",
+  "created_at": 1798092173.478788,
+  "score_before": 1130,
+  "score_after": 1130
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1180 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798095845.56177,
+  "score_before": 1500,
+  "score_after": 1180,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:baa3d20f25af49b6f12901cafc84974c546be0f13230f0ab8c1730d9003e3938"
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "jc-ka: 1180 -> 865 (saved, faithful; scaffolding do-while(0)). Shape: ternary min into step, then clamps in static inline calc(Obj*, u8 amt, u32 cur) with nested ifs + goto. Left: register allocation only (self in r2 with ip copy) and then the two vol-limit arms cross-jump. Plain forms 1420-1615; ~12000 variants tried, fence_solver 905, prove_chain all nothing on the 925.",
+  "by": "manual-6e3ca26c42f84b50",
+  "created_at": 1798104308.760165,
+  "score_before": 1180,
+  "score_after": 865,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:baa3d20f25af49b6f12901cafc84974c546be0f13230f0ab8c1730d9003e3938"
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lf: saved 865 unchanged. ~1500 standalone-judged forms: inline dmg(o, amt) wrapping the whole type-7 branch scores 1075 without the mn helper (1030 with fence_solver); else-if clamps without any fence 1615; the step preload comes from the ternary/MIN, the u32 cur param of calc matters (without it 1815). Missing still: mov ip,r2 at branch start and the two clamp arms cross-jumping (blt to shared subs).",
+  "by": "manual-3f052a818c33438a",
+  "created_at": 1798111142.433737,
+  "score_before": 865,
+  "score_after": 865
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "op-5: 865 -> 280 (saved, stock flags). Shape that fixed the control flow and mov ip,r2: in the type-7 branch o = self; q = &self->hi; c = vol; if (c - amt < *q) goto sub; self = (Obj *)q (dead store, stops cse putting self back); q = &o->lo; ... sub: st = c - *q. Left, registers only: target keeps the min result (r6) apart from its copy (adds r1,r6,#0), has no second copy of the vol pointer (ours r3 -> r4), and holds c in r4 with one shared limit load in r2. About 6000 judged spellings of reads, fences, dead tests keeping step live, and explicit limit locals around this shape stay at 280, so I cannot get it closer now.",
+  "by": "manual-e46c8bdf83c14a05",
+  "created_at": 1798123690.083977,
+  "score_before": 865,
+  "score_after": 280,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:baa3d20f25af49b6f12901cafc84974c546be0f13230f0ab8c1730d9003e3938"
  }
 ]
