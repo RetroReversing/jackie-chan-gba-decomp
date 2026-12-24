@@ -9660,14 +9660,6 @@
   "score_after": 1055
  },
  {
-  "function": "sub_08001088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] extent ends with a .byte blob (swallowed next function): boundary, not for matching",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798076398.540796,
-  "score_before": 5445,
-  "score_after": 5445
- },
- {
   "function": "actorApplyScriptCursor",
   "text": "[Released without compiling it once; notes not checked by a compile.] excluded shape: beq onto a lone b",
   "by": "manual-a113ed73e9bf4c5c",
@@ -10120,14 +10112,6 @@
   "created_at": 1798081756.256068,
   "score_before": 205,
   "score_after": 205
- },
- {
-  "function": "sub_08001088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: ends with a .byte blob; excluded.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798081768.866341,
-  "score_before": 5445,
-  "score_after": 5445
  },
  {
   "function": "sub_08003998",
@@ -11584,5 +11568,21 @@
   "created_at": 1798083171.079649,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "sub_08001088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] extent ends with a .byte blob (swallowed next function): boundary, not for matching",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798076398.540796,
+  "score_before": 5445,
+  "score_after": 5445
+ },
+ {
+  "function": "sub_08001088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: ends with a .byte blob; excluded.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798081768.866341,
+  "score_before": 5445,
+  "score_after": 5445
  }
 ]
