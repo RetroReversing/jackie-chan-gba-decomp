@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798074283.166663,
- "revision": 5084,
+ "saved_at": 1798074339.454447,
+ "revision": 5085,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -2403,6 +2403,16 @@
    "timeout": 20,
    "function": "sub_0801E720",
    "vram": 134342432
+  },
+  "132864:134350592": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "sub_08020700",
+   "vram": 134350592
   }
  },
  "instructions": "",
@@ -7935,8 +7945,8 @@
   },
   "sub_08020700": {
    "vram": 134350592,
-   "best_score": 5140,
-   "best_by": ""
+   "matched_by": "manual-d930fb22f64a4a97",
+   "readable": false
   },
   "sub_080209E6": {
    "vram": 134351334,
