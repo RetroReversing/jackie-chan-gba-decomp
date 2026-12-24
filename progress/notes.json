@@ -11306,14 +11306,6 @@
   "score_after": 1610
  },
  {
-  "function": "sub_08002004",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Screened by jc-ir (not compiled): wrong boundary, bytes after the literal pool hold a further function (push {r4,lr} ...) inside this extent.",
-  "by": "manual-33a0a30557cc4113",
-  "created_at": 1798090026.563898,
-  "score_before": 4500,
-  "score_after": 4500
- },
- {
   "function": "sub_0801C22C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Screened by jc-ir (not compiled): wrong boundary, starts with a branch into the previous routine, then pool words and another function as data.",
   "by": "manual-33a0a30557cc4113",
@@ -11584,5 +11576,13 @@
   "created_at": 1798092239.838962,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "sub_08002004",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Screened by jc-ir (not compiled): wrong boundary, bytes after the literal pool hold a further function (push {r4,lr} ...) inside this extent.",
+  "by": "manual-33a0a30557cc4113",
+  "created_at": 1798090026.563898,
+  "score_before": 4500,
+  "score_after": 4500
  }
 ]
