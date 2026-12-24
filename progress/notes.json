@@ -4073,15 +4073,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4c87aeff86e9b96b1330617a1bcbf26da0f91e7947aaf935b0f4da46259d7bbd"
  },
  {
-  "function": "sub_0800D3BC",
-  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, store_run_order), score 2605 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383639.3502982,
-  "score_before": 4275,
-  "score_after": 2605,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5702c167131836f069e593fc7b27340b5851c6d40d8949495e8d8cbf207c8e8e"
- },
- {
   "function": "sub_08011268",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2880 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5286,15 +5277,6 @@
   "score_before": 4485,
   "score_after": 2165,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:dbe793c4be79cb51f4b859eb302602b0f05263d6a3fc8d80abd59c019d99cb13"
- },
- {
-  "function": "sub_0800D3BC",
-  "text": "Library sweep (decomp-repair main): statement_slide:2205 from 2235; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495312.492838,
-  "score_before": 2605,
-  "score_after": 2205,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5702c167131836f069e593fc7b27340b5851c6d40d8949495e8d8cbf207c8e8e"
  },
  {
   "function": "uDivide",
@@ -13845,6 +13827,58 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
   "by": "manual-221a52e367924d9a",
   "created_at": 1798115431.461651,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800D3BC",
+  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, store_run_order), score 2605 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383639.3502982,
+  "score_before": 4275,
+  "score_after": 2605,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5702c167131836f069e593fc7b27340b5851c6d40d8949495e8d8cbf207c8e8e"
+ },
+ {
+  "function": "sub_0800D3BC",
+  "text": "Library sweep (decomp-repair main): statement_slide:2205 from 2235; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495312.492838,
+  "score_before": 2605,
+  "score_after": 2205,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5702c167131836f069e593fc7b27340b5851c6d40d8949495e8d8cbf207c8e8e"
+ },
+ {
+  "function": "sub_0800D3BC",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1420 within 3 min Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798096809.391466,
+  "score_before": 1420,
+  "score_after": 1420,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5702c167131836f069e593fc7b27340b5851c6d40d8949495e8d8cbf207c8e8e"
+ },
+ {
+  "function": "sub_0800D3BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ka: handle resolve has the unsolved lone-b shape (docs/learnings/experiment/gba-guarded-handle-retest); not compiled.",
+  "by": "manual-6e3ca26c42f84b50",
+  "created_at": 1798101019.157724,
+  "score_before": 1420,
+  "score_after": 1420
+ },
+ {
+  "function": "sub_0800D3BC",
+  "text": "Rewritten from asm, 1420 -> 10, saved. Only row left: handle resolve inner beq goes to the b after adds (target beq 0x1e) but ours is jump-threaded to the join (0x26). Body resolved inline in the function with the (u16)(u32)x & 0x10000 masks on body itself. Tried without success: inline resolve_entry forms from matched sprite functions (230, value lands in r1 then copied to r4, beq then nearly right), struct/union copies after the inner if, loops/do-while around it (worse), prove_chain all families (400 judged). Sibling sub_0800D284 is 10 on the same shape: solving one solves both.",
+  "by": "manual-d477365470a3403d",
+  "created_at": 1798113719.26694,
+  "score_before": 1420,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5702c167131836f069e593fc7b27340b5851c6d40d8949495e8d8cbf207c8e8e"
+ },
+ {
+  "function": "sub_0800D3BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115431.970161,
   "score_before": 10,
   "score_after": 10
  }
