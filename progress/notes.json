@@ -4235,15 +4235,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:362c638468df5db36864df9d1c0a1bed7b1697fc6c6113062602cdd24208bb36"
  },
  {
-  "function": "sub_0801AD20",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 4880 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383648.2935638,
-  "score_before": 6405,
-  "score_after": 4880,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
- },
- {
   "function": "sub_08004B2C",
   "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, constant_operand_local), score 5860 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8315,24 +8306,6 @@
   "score_after": 1130
  },
  {
-  "function": "sub_0801AD20",
-  "text": "Saved best 45 (register only). u8 i loop over handle slots with i=0; n8=&D_03003158 in cond, direct store D_03003158=0; s32 j; handle resolve: o=slot; b=gRelocBase; if(o){o=*(u16*)o; o+=b;}. Left: base b lands in r0 (target r7), halfword temp r7 (target in place r1), and &gRelocBase/&D_03003150 swap r5/r6. -fno-force-mem (not the game flag) fixes the r5/r6 swap only. Dead bit16 test gives the in-place ldrh but constant 4 is then not hoisted. About 30k old_agbcc spellings searched locally: none put b in r7.",
-  "by": "manual-d448391210654928",
-  "created_at": 1798054897.779162,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
- },
- {
-  "function": "sub_0801AD20",
-  "text": "Stalled on one register choice (handle-resolve base wants r7); best 45 saved, details in the note.",
-  "by": "manual-d448391210654928",
-  "created_at": 1798054918.113777,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
- },
- {
   "function": "sub_0800D504",
   "text": "jc-fa: submitted 1105 (faithful; the old m2c best 1380 read an uninitialised var_r1 and wrote +0x51 for +0x29). Partner = handle resolve of a->+0x84; g=0x03005030 address loaded first; a->+0x2B=g[1], partner->+0x2B=g[1]; partner type==4 splits arg1==0/else. Remaining: target keeps partner in r12 and zero in r4, mode in r5; typed rewrites push r4-r7.",
   "by": "manual-4a86ac923d314079",
@@ -8753,14 +8726,6 @@
   "score_after": 3120
  },
  {
-  "function": "sub_0801AD20",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: looked only; saved 45 is the handle base-register (r7) case noted before, not pursued.",
-  "by": "manual-041360c42abf469f",
-  "created_at": 1798079561.70385,
-  "score_before": 45,
-  "score_after": 45
- },
- {
   "function": "sub_08003FAC",
   "text": "jc-hl: saved 1170 (was 7050), registers only. Fresh typed C (inline resolve(u16*h) with base read, s->flags |= 0x10 on u8, Spr* local for anim setup); 0x3000000 base loaded per loop into reused handle vars. Left: &D_03004B64 lands in r7 not ip, loop1 handle copy, loop2 r6/r7 swap. old_agbcc only (agbcc loads byte before constant). ~8000 structural variants tried.",
   "by": "manual-4d9b0a7213354e41",
@@ -9148,14 +9113,6 @@
   "score_after": 15
  },
  {
-  "function": "sub_0801AD20",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: 56 dead-test bodies in Resolve and 225 b-variable/loop forms: floor 45 (slot=0 body ties)",
-  "by": "manual-303df24fe82b4992",
-  "created_at": 1798084638.270528,
-  "score_before": 45,
-  "score_after": 45
- },
- {
   "function": "sub_0800530C",
   "text": "[Released without compiling it once; notes not checked by a compile.] The handle resolve at the top (outer if + inner re-test) is the unsolved guarded re-test shape (gba-guarded-handle-retest-needs-no-cse-rerun); typed C with anchor-pointer resolve scores 2710, the two resolves fold.",
   "by": "manual-fa411b4091ec4b6f",
@@ -9170,14 +9127,6 @@
   "created_at": 1798084835.633647,
   "score_before": 2110,
   "score_after": 2110
- },
- {
-  "function": "sub_0801AD20",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 45",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798084847.163373,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "sub_08002B78",
@@ -9569,14 +9518,6 @@
   "created_at": 1798088103.962957,
   "score_before": 490,
   "score_after": 490
- },
- {
-  "function": "sub_0801AD20",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ik: prove_chain all: no child of 109. Literals in locals + never-true u16 tests (2300 variants): stays 45.",
-  "by": "manual-710a01285ec34990",
-  "created_at": 1798088112.661192,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "sub_0800B9D0",
@@ -13304,5 +13245,140 @@
   "created_at": 1798120835.639462,
   "score_before": 70,
   "score_after": 70
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 4880 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383648.2935638,
+  "score_before": 6405,
+  "score_after": 4880,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "Saved best 45 (register only). u8 i loop over handle slots with i=0; n8=&D_03003158 in cond, direct store D_03003158=0; s32 j; handle resolve: o=slot; b=gRelocBase; if(o){o=*(u16*)o; o+=b;}. Left: base b lands in r0 (target r7), halfword temp r7 (target in place r1), and &gRelocBase/&D_03003150 swap r5/r6. -fno-force-mem (not the game flag) fixes the r5/r6 swap only. Dead bit16 test gives the in-place ldrh but constant 4 is then not hoisted. About 30k old_agbcc spellings searched locally: none put b in r7.",
+  "by": "manual-d448391210654928",
+  "created_at": 1798054897.779162,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "Stalled on one register choice (handle-resolve base wants r7); best 45 saved, details in the note.",
+  "by": "manual-d448391210654928",
+  "created_at": 1798054918.113777,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: looked only; saved 45 is the handle base-register (r7) case noted before, not pursued.",
+  "by": "manual-041360c42abf469f",
+  "created_at": 1798079561.70385,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: 56 dead-test bodies in Resolve and 225 b-variable/loop forms: floor 45 (slot=0 body ties)",
+  "by": "manual-303df24fe82b4992",
+  "created_at": 1798084638.270528,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 45",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798084847.163373,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ik: prove_chain all: no child of 109. Literals in locals + never-true u16 tests (2300 variants): stays 45.",
+  "by": "manual-710a01285ec34990",
+  "created_at": 1798088112.661192,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "jc-iv: saved best scores 15 (from 45) with old_agbcc -O2 -mthumb-interwork -fno-force-mem (not applied: no match). Left: the target keeps the gRelocBase value in r7 and puts the ldrh result back in r1 (ours r0/r7). Some 200 spellings of the resolve helper, loop form and locals stay at 15; flag pairs do not go below 15. Untried: agbcc/-O1.",
+  "by": "manual-ec003f526dbd472b",
+  "created_at": 1798092492.471781,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 45 = register rows in the handle resolve (base in r7 in target, r0 ours; count/anchor addresses r5/r6 swapped). ~250 resolve-form variants (inline, macro, function-scope vars, dead test, temp-after-if) and prove_chain stay at 45.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798094140.948533,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "jc-jh: saved a faithful improvement found by a small local mutation pass (dead (u16)x & 0x10000 test or do-while(0) wrap on the previous best). Not worked further; see the repair-queue request for the pass.",
+  "by": "manual-de528e7272bd417e",
+  "created_at": 1798095904.048629,
+  "score_before": 45,
+  "score_after": 15,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "jc-jn: `if (i) o += b; else o = b + o;` (body inline) gives the target ldrh r1 in place; then only base r7 vs r0 differs (table ptr r8 follows), 1880 by length. b must stay live past the orr. See learnings gba-reloc-base-register-allocation.",
+  "by": "manual-31f54e1343c24fa2",
+  "created_at": 1798097037.9831219,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ju: score 15 = base in r7 vs r0 (ldr r7,[r6]). fence_solver, prove_chain all (115 children) and ~170 resolve/loop variants stayed at 15.",
+  "by": "manual-bd7011ed5b5244be",
+  "created_at": 1798100831.651473,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: not worked.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111863.949483,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mx: tried the long long handle pass-through (sub_0800E5B4 finding) on the Resolve helper: it adds the extra copy rows (100-2000), no help; here the handle is already right and only the reloc base register (r7 vs r0) differs. ~60 base/handle 64-bit and narrow forms: best stays 15.",
+  "by": "manual-61a6c7aea0224125",
+  "created_at": 1798115689.532114,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "jc-nb: at 15, only the base of the first-loop resolve is in r0 where the target has r7 (ldr r7,[r6]; ldrh r1,[r1]; adds r1,r1,r7). In-place resolve in the loop arm (o = slot; b = gRelocBase; if (o) {o = *(u16*)o; o += b;}), fence_solver on it, register-qualified base, o = b + *(u16*)o: all 15-100, none moves base to r7.",
+  "by": "manual-9a9feebff9ab4046",
+  "created_at": 1798115912.530729,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
+ },
+ {
+  "function": "sub_0801AD20",
+  "text": "op-1: 15 stays. Tried 288 inline and 1536 in-place forms with dead tests on the base or handle at each point (meant to keep the base live past the orr): none puts the base in r7. A dead (u16)handle test gives the target ldrh r1,[r1]; adds r1,r1,base but the 4 is then no longer hoisted out of the loop (1560-2095).",
+  "by": "manual-9e0ffa689deb4df8",
+  "created_at": 1798119948.661299,
+  "score_before": 15,
+  "score_after": 15
  }
 ]
