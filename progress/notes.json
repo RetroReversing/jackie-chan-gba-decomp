@@ -2899,7 +2899,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d1f60219855ec4348de9514fd7dc5cdfc368528962ff1996dbe5ede54b8701bf"
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
   "created_at": 1796363671.800233,
@@ -8333,7 +8333,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:959a8afb04ecc95b4d5ae7ca92becdcfe09de68e271fe40a7644ac8659e8bbae"
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "Saved C at 10: only the inner handle beq differs (target lands on the then-arm b over the else arm; ours goes past it). Typed struct, resolve_entry inline, set_anim helper, *((u8*)o+0xD8) |= 2. Many spellings and -fno-rerun-cse-after-loop leave the row; prove_chain all finds nothing.",
   "by": "manual-abd05d3dda5048e8",
   "created_at": 1798017223.481838,
@@ -8342,7 +8342,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:ed9ade1ca5c46c9e2850adcb045d5effba94ce066eab9405a87b17873d5755b1"
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released unchanged (handle tested twice, left to the matchers holding that family).",
   "by": "manual-52cd52ca62304f3f",
   "created_at": 1798017616.319783,
@@ -8359,7 +8359,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fc0c7a69247e3778ef7e3b1c611f214bf9f289241dc769a57a66a9286871b199"
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released at once without edits: the last row is the resolved-handle family (cmp r1,#0 before and after the base load, ours branches past ldrh/adds differently), which other matchers hold. Saved best is 10.",
   "by": "manual-51709ddee2364546",
   "created_at": 1798019565.943965,
@@ -8392,7 +8392,16 @@
   "score_after": 85
  },
  {
-  "function": "sub_0800C218",
+  "function": "sub_0801B8B4",
+  "text": "Boundary problem, not a source problem: the extent stops at 0x0801BA16, before pop/bx and the literal pool (should end at 0x0801BA28). Saved best (900) is complete C; its only rows are that epilogue. Do not grind; fix the boundary (GBA propose_change boundary actions are MIPS only).",
+  "by": "manual-180cae8d0b944ae4",
+  "created_at": 1798022274.309612,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
+ },
+ {
+  "function": "actorInitState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: the only remaining row (score 10) is the resolved-handle double test (cmp r1,#0 before and after the base load) that another matcher holds, so released untouched. agbcc on the saved best scores 2005, so the function is old_agbcc.",
   "by": "manual-4cc25693b8b64394",
   "created_at": 1798022611.77795,
@@ -8407,6 +8416,15 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:65b686f72e9f07efb8519cc9f44f610d3b89eaaf6f00437c89e409cf2d005cb2"
+ },
+ {
+  "function": "sub_0801B8B4",
+  "text": "Boundary: the extent stops at 0x0801BA16 before pop/bx and the pool; saved best 900 is complete C. Fix the boundary first.",
+  "by": "manual-180cae8d0b944ae4",
+  "created_at": 1798023127.717521,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
  },
  {
   "function": "trackProcessRow",
@@ -8450,7 +8468,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Doubled handle test (cmp r1 twice); left for the matcher handling that shape. Not attempted.",
   "by": "manual-7c3f121f11ef489c",
   "created_at": 1798025028.352961,
@@ -8458,7 +8476,7 @@
   "score_after": 10
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "x",
   "by": "manual-7c3f121f11ef489c",
   "created_at": 1798025038.033572,
@@ -8834,7 +8852,7 @@
   "score_after": 0
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-eh: released untried; doubled handle test family, excluded by my task.",
   "by": "manual-83ff4e7d71424c8d",
   "created_at": 1798044319.930315,
@@ -10004,7 +10022,7 @@
   "score_after": 15
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: not attempted, doubled handle test",
   "by": "manual-437fbb8b480f447e",
   "created_at": 1798080521.586654,
@@ -10499,7 +10517,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7ee4c938b7e9cde7afc93d36f43e9c3fcf7fb4725ff02bac496f3ed8ad538e91"
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 10",
   "by": "manual-2536097668d74ba7",
   "created_at": 1798084210.860816,
@@ -11594,6 +11612,14 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c646c3e72e96f1f26363f4764612d89429c6280749757566a7a6978be52777d6"
  },
  {
+  "function": "sub_0801B8B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] BOUNDARY, not C: the extent is 18 bytes short (354, ends 0x0801BA16). The epilogue pop{r4,r5,r6}; pop{r0}; bx r0 and pool words 030031F0, 030031F4, 030031A0 at 0x0801BA16..0x0801BA28 belong to it (next function resetSceneState at 0x0801BA28). The saved best (900, old_agbcc -O2 interwork) differs ONLY by those 9 rows as extras: extend the end to 0x0801BA28 and judge it unchanged.",
+  "by": "manual-a876d80b295345be",
+  "created_at": 1798092669.491024,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
   "function": "sub_080098B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-io: not worked (notes show it is exhausted); saved 15 unchanged.",
   "by": "manual-93aa8a950bb94233",
@@ -12066,6 +12092,15 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:681bad06911454387e2bb00f7ed1d00bbbbd954aab7630844e5d7f9e2b0773bd"
+ },
+ {
+  "function": "sub_0801B8B4",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 900 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798094806.187573,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
  },
  {
   "function": "sub_0801BE3C",
@@ -13308,6 +13343,14 @@
   "score_before": 975,
   "score_after": 975,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6226967cf7485eaeea899940f9f20a64e0fbce5b9ac0cdf33005b24e4ebfad10"
+ },
+ {
+  "function": "sub_0801B8B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem, not a C problem: the extent is 177 insns and ends at 0x0801BA16 (before the epilogue). The function really runs to 0x0801BA28 (pop {r4,r5,r6}; pop {r0}; bx r0; literal pool 0x30031F0/F4/31A0). The saved best (900, switch on state 0..4 with fallthroughs and inline Clamp) differs only by those 9 trailing halfwords (--rows all: all else equal), so it should be exact once the end is 0x0801BA28. Do not grind the C; a boundary fix by the user is needed.",
+  "by": "manual-b0ac2115b0cb41d0",
+  "created_at": 1798101574.97519,
+  "score_before": 900,
+  "score_after": 900
  },
  {
   "function": "timedChoiceScreen",
@@ -15706,7 +15749,7 @@
   "score_after": 55
  },
  {
-  "function": "sub_0800C218",
+  "function": "actorInitState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best (10) differs only in the inner if (entry) false branch: target beq goes to the b before the pool, ours threads past it. About 100 inline/ternary/return-shape variants all 10 or worse; shared by sub_0800A800, objInitCallbackState, actorApplyScriptCursor.",
   "by": "manual-3db73a2bb1e9453c",
   "created_at": 1798114788.776893,
@@ -16628,48 +16671,5 @@
   "score_before": 1545,
   "score_after": 1545,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f02c6c6881f52f1cd9dcc4ce5690b961677192a01fc54d61224c1e2aed5f87f1"
- },
- {
-  "function": "sub_0801B8B4",
-  "text": "Boundary problem, not a source problem: the extent stops at 0x0801BA16, before pop/bx and the literal pool (should end at 0x0801BA28). Saved best (900) is complete C; its only rows are that epilogue. Do not grind; fix the boundary (GBA propose_change boundary actions are MIPS only).",
-  "by": "manual-180cae8d0b944ae4",
-  "created_at": 1798022274.309612,
-  "score_before": 900,
-  "score_after": 900,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
- },
- {
-  "function": "sub_0801B8B4",
-  "text": "Boundary: the extent stops at 0x0801BA16 before pop/bx and the pool; saved best 900 is complete C. Fix the boundary first.",
-  "by": "manual-180cae8d0b944ae4",
-  "created_at": 1798023127.717521,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
- },
- {
-  "function": "sub_0801B8B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] BOUNDARY, not C: the extent is 18 bytes short (354, ends 0x0801BA16). The epilogue pop{r4,r5,r6}; pop{r0}; bx r0 and pool words 030031F0, 030031F4, 030031A0 at 0x0801BA16..0x0801BA28 belong to it (next function resetSceneState at 0x0801BA28). The saved best (900, old_agbcc -O2 interwork) differs ONLY by those 9 rows as extras: extend the end to 0x0801BA28 and judge it unchanged.",
-  "by": "manual-a876d80b295345be",
-  "created_at": 1798092669.491024,
-  "score_before": 900,
-  "score_after": 900
- },
- {
-  "function": "sub_0801B8B4",
-  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 900 Family sweep only: no hand matching planned, moving on.",
-  "by": "manual-d8a59c1e2da94823",
-  "created_at": 1798094806.187573,
-  "score_before": 900,
-  "score_after": 900,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:87f458e8ef0ca5a6e0b8dabf83a15e730a0ffc656ca0e34026d46d502a9361b8"
- },
- {
-  "function": "sub_0801B8B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem, not a C problem: the extent is 177 insns and ends at 0x0801BA16 (before the epilogue). The function really runs to 0x0801BA28 (pop {r4,r5,r6}; pop {r0}; bx r0; literal pool 0x30031F0/F4/31A0). The saved best (900, switch on state 0..4 with fallthroughs and inline Clamp) differs only by those 9 trailing halfwords (--rows all: all else equal), so it should be exact once the end is 0x0801BA28. Do not grind the C; a boundary fix by the user is needed.",
-  "by": "manual-b0ac2115b0cb41d0",
-  "created_at": 1798101574.97519,
-  "score_before": 900,
-  "score_after": 900
  }
 ]

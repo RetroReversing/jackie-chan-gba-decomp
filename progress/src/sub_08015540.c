@@ -38,6 +38,7 @@ void sub_08015A54(void);
 void sub_08015A60(void);
 void objArmFallTimer(void);
 void sub_08011A68(void);
+void func_0801581C(void);
 
 void sub_08015540(Actor *actor)
 {
@@ -51,7 +52,7 @@ void sub_08015540(Actor *actor)
     actor->onKick = sub_08015A60;
     actor->handler88 = objArmFallTimer;
     actor->field8C = 0;
-    actor->handler90 = (void *)0x0801581D;
+    actor->handler90 = func_0801581C;
     actor->handler94 = sub_08011A68;
     if (actor->type == 3) {
         D_03003E74++;

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798129371.578449,
- "revision": 6303,
+ "saved_at": 1798129388.201535,
+ "revision": 6310,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1737,16 +1737,6 @@
     "-ffixed-r9",
     "-ffixed-r10"
    ]
-  },
-  "112820:134330548": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "sub_0801B8B4",
-   "vram": 134330548
   }
  },
  "instructions": "",
@@ -1915,8 +1905,7 @@
   "local_source_17179870336": "common_local_source_17179870336.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -2117,7 +2106,7 @@
   "decodePackedRecord": {
    "vram": 134221572,
    "matched_by": "manual-032db5fab89d4d2f",
-   "readable": false
+   "readable": true
   },
   "slotBufInit": {
    "vram": 134221832,
@@ -3684,10 +3673,10 @@
    "matched_by": "",
    "readable": true
   },
-  "sub_0800C218": {
+  "actorInitState": {
    "vram": 134267416,
    "matched_by": "manual-4f66d1f21a644f96",
-   "readable": false
+   "readable": true
   },
   "objEnterAltState": {
    "vram": 134267676,
@@ -4901,8 +4890,8 @@
   },
   "sub_08015540": {
    "vram": 134305088,
-   "best_score": 200,
-   "best_by": "manual-b0ac2115b0cb41d0"
+   "matched_by": "manual-b14539f9e71a4301",
+   "readable": false
   },
   "emitObjSprite": {
    "vram": 134306156,
@@ -9693,7 +9682,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800C218",
+   "name": "actorInitState",
    "vram": 134267416,
    "size": 260,
    "status": "open"
@@ -11153,7 +11142,13 @@
   {
    "name": "sub_08015540",
    "vram": 134305088,
-   "size": 736,
+   "size": 732,
+   "status": "open"
+  },
+  {
+   "name": "func_0801581C",
+   "vram": 134305820,
+   "size": 336,
    "status": "open"
   },
   {
@@ -16736,6 +16731,12 @@
    "name": "objInitFacingTarget",
    "address": 134267272,
    "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "actorInitState",
+   "address": 134267416,
+   "size": 260,
    "kind": "func"
   },
   {

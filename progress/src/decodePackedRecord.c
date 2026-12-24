@@ -1,41 +1,44 @@
-typedef struct { u8 bits; u8 len; u8 extra; u8 data[0x20]; } Packed;
+typedef struct { u8 bitsPerValue; u8 valueCount; u8 extraBytes; u8 data[0x20]; } PackedRecord;
 extern u8 bitReverseByte(u32);
 
-void decodePackedRecord(Packed *src, u8 *dst)
+/**
+ * Decodes a packed record from src into dst. Each data byte is XORed with the record's last byte. Then each of the
+ * valueCount values has a running key subtracted (starting at 0x17, +0x11 per value) and is masked to bitsPerValue
+ * bits. The values are packed MSB first into output bytes, and each output byte goes through bitReverseByte.
+ */
+void decodePackedRecord(PackedRecord *src, u8 *dst)
 {
-    u8 buf[0x20];
-    u8 total;
-    u8 key;
-    u8 mask;
+    u8 values[0x20];
+    u8 totalBytes;
+    u8 runningKey;
+    u8 valueMask;
     u8 i;
-    u8 nbits;
-    u16 acc;
-    u8 out;
+    u8 bitCount;
+    u16 bitAcc;
+    u8 outIndex;
 
-    total = src->len + src->extra;
+    totalBytes = src->valueCount + src->extraBytes;
     i = 0;
-    { int n = total - 1; if (n > i) { do { int k; do { k = n; } while (0); { u8 x = src->data[i] ^ src->data[k]; buf[i] = x; } do { n = k; } while (0); } while (++i < n); } }
-    buf[total - 1] = src->data[total - 1];
-    key = 0x17;
-    mask = (1 << src->bits) - 1;
-    for (i = 0; i < src->len; i++) {
-        buf[i] = (buf[i] - key) & mask;
-        key += 0x11;
+    { int last = totalBytes - 1; if (last > i) { do { int lastIdx; do { lastIdx = last; } while (0); { u8 x = src->data[i] ^ src->data[lastIdx]; values[i] = x; } do { last = lastIdx; } while (0); } while (++i < last); } }
+    values[totalBytes - 1] = src->data[totalBytes - 1];
+    runningKey = 0x17;
+    valueMask = (1 << src->bitsPerValue) - 1;
+    for (i = 0; i < src->valueCount; i++) {
+        values[i] = (values[i] - runningKey) & valueMask;
+        runningKey += 0x11;
     }
-    out = 0;
-    nbits = 0;
-    acc = 0;
-    for (i = 0; i < src->len; i++) {
-        nbits += src->bits;
-        acc |= buf[i] << (0x10 - nbits);
-        if (nbits > 7) {
-            dst[out] = bitReverseByte(acc >> 8);
-            acc <<= 8;
-            nbits -= 8;
-            out++;
+    outIndex = 0;
+    bitCount = 0;
+    bitAcc = 0;
+    for (i = 0; i < src->valueCount; i++) {
+        bitCount += src->bitsPerValue;
+        bitAcc |= values[i] << (0x10 - bitCount);
+        if (bitCount > 7) {
+            dst[outIndex] = bitReverseByte(bitAcc >> 8);
+            bitAcc <<= 8;
+            bitCount -= 8;
+            outIndex++;
         }
     }
-    dst[out] = bitReverseByte(acc >> 8);
+    dst[outIndex] = bitReverseByte(bitAcc >> 8);
 }
-
-

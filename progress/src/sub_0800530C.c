@@ -25,7 +25,7 @@ void objApplyHit(Actor *, u8);
 void sub_0800522C(Actor *, s32, s32);
 void objClearSubState(Actor *);
 void objSetAnimTier(void);
-void sub_0800C218(Actor *);
+void actorInitState(Actor *);
 void sub_0800C524(Actor *);
 
 void sub_0800530C(Actor *a, s32 arg1, u8 arg2) {
@@ -39,7 +39,7 @@ void sub_0800530C(Actor *a, s32 arg1, u8 arg2) {
     if (a->f2C == 0 || a->f2C == 0x21 || a->f2C == 0x42) {
         a->step = sub_0800C524;
     } else {
-        void (*fn)(Actor *) = sub_0800C218;
+        void (*fn)(Actor *) = actorInitState;
         Actor *p;
 
         if (a->partner) { u32 *bank = &gRelocBase; u32 base; p = (Actor *)a->partner; do { base = *bank; } while (0); if ((u16)(u32)p & 0x10000) p = 0; if (p) { p = (Actor *)(u32)*(u16 *)p; if ((u16)(u32)p & 0x10000) p = 0; p = (Actor *)((u32)p + base); } if ((u16)base & 0x40000) ((DeadEnd *)base)(); }
