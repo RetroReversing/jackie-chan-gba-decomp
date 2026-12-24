@@ -3914,15 +3914,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5c51c525a295831092a5c94c81e8beea9bd2059aae4eec23d4a27dacde64532b"
  },
  {
-  "function": "sub_08004B2C",
-  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, constant_operand_local), score 5860 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383648.9598532,
-  "score_before": 8632,
-  "score_after": 5860,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a2b6025ca55613211fe6de0475158f467b38c9c5d0ddee128dcff9caabc02999"
- },
- {
   "function": "sub_08012D80",
   "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, constant_operand_local), score 6395 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8930,5 +8921,30 @@
   "score_before": 1495,
   "score_after": 880,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b670740006bf4ebc6eaaf44e0a1d185729d0a0dd9f8e68b4508a9b0e915a3569"
+ },
+ {
+  "function": "sub_08004B2C",
+  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, constant_operand_local), score 5860 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383648.9598532,
+  "score_before": 8632,
+  "score_after": 5860,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a2b6025ca55613211fe6de0475158f467b38c9c5d0ddee128dcff9caabc02999"
+ },
+ {
+  "function": "sub_08004B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Only read: the sub_08004550 handle is resolved twice and null-tested again after deref. prove_chain all on saved best (2670): none of 1614 children improves. Shape: findBox(sprite,1) then findBox(sprite,0) inline over sub_0801C2F8(&0x03004B20, sprite) (count at +2, 5-byte entries at +0xC).",
+  "by": "manual-7bba7f8392a441bc",
+  "created_at": 1798071757.874716,
+  "score_before": 2670,
+  "score_after": 2670
+ },
+ {
+  "function": "sub_08004B2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; excluded shape (handle null-tested again after deref).",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798073034.897641,
+  "score_before": 2670,
+  "score_after": 2670
  }
 ]
