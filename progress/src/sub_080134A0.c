@@ -40,8 +40,7 @@ void sub_080134A0(Obj *obj) {
     o = (u32)*slot;
     do { base = *bp; } while (0);
     if (o) { o = *(u16 *)o; if (o & 0x10000) o = 0; o += base; }
-    do { child = (Obj *)o;
-    c2 = child; } while (0);
+    do { c2 = (Obj *)o; } while (0);
     { u32 busy = obj->b2; if (busy) return; }
     obj->b0 = 0;
     obj->a7 = 1;
@@ -52,16 +51,18 @@ void sub_080134A0(Obj *obj) {
     obj->sprite->flags10 &= ~8;
     if (*slot) {
         Sprite *s;
-        child->sprite->flags10 &= ~8;
-        s = child->sprite;
-        if (s->anim != 8) {
+        ((Obj *)o)->sprite->flags10 &= ~8;
+        s = ((Obj *)o)->sprite;
+        do { do { if (s->anim != 8) {
             s->anim = 8;
             s->frame = 0;
             s->timer = 0;
             s->flags &= ~8;
-        }
+        } } while (0); } while (0);
+        o = (u32)self;
         c2->state4 |= 2;
         c2->v80 = 0;
+        o = (u32)self;
         *slot = 0;
 obj->b3 = (D_030053C0[obj->type].flags >> 2) % 2;
     }
@@ -77,9 +78,11 @@ do { self->count2C &= 0xF8; } while (0);
         sub_08014974(obj);
         return;
     }
-do { setAnim(obj, D_030053C0[obj->type].anim + 3); } while (0);
+do { do { do { setAnim(obj, D_030053C0[obj->type].anim + 3); } while (0); } while (0); } while (0);
     objTryAllocSlot(0x1A);
     obj->cb24 = sub_08013600;
     obj->cb20 = sub_08009A10;
     ((void (*)(Obj *))obj->cb20)(obj);
 }
+
+

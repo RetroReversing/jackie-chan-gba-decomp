@@ -4301,15 +4301,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:494e062b25438b9bed04dcc07b7df8680f50e7e9aca13a6ab5c4fe4ad90b1e6d"
  },
  {
-  "function": "sub_080134A0",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3875 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383645.740832,
-  "score_before": 6325,
-  "score_after": 3875,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
- },
- {
   "function": "sub_08000664",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 4155 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5656,15 +5647,6 @@
   "score_before": 4815,
   "score_after": 3050,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e0474f9c1ea5838c72f969877a28cfd58da994255830ff85a4ee303af6f8ecfb"
- },
- {
-  "function": "sub_080134A0",
-  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:3360 from 3485; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495575.621043,
-  "score_before": 3875,
-  "score_after": 3360,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
  },
  {
   "function": "sub_08013C48",
@@ -8800,24 +8782,6 @@
   "score_after": 710
  },
  {
-  "function": "sub_080134A0",
-  "text": "Saved best 25 (from 3360), only 5 rows left: child/copy registers swapped (target reads child->sprite from r5 = the resolve result and writes state4/+0x80 through the copy r6). Everything else exact. Key facts: the end call 'bl sub_08020D3C' is _call_via_r1, so it is ((void(*)(Obj*))obj->cb20)(obj), not a named function; flags at +0x28/+0x29 are u8 bit-fields declared directly in the record; b3 = (info->flags >> 2) % 2 (12-byte info at 0x030053C0, byte +0xA); handle resolve with slot/bp locals and dead bit16 test; do{child=o; c2=child;}while(0); Obj *self = obj; slot and count2C through self. Tried: ~5000 variants of which variable each read uses, dead late assignments, barriers.",
-  "by": "manual-9eecf4255a564244",
-  "created_at": 1798066698.537414,
-  "score_before": 915,
-  "score_after": 25,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
- },
- {
-  "function": "sub_080134A0",
-  "text": "Register choice only at 25; see note.",
-  "by": "manual-9eecf4255a564244",
-  "created_at": 1798066698.763369,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
- },
- {
   "function": "objInitCallbackState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by mistake: it has a shape this session was told to skip; nothing tried.",
   "by": "manual-9eecf4255a564244",
@@ -8848,14 +8812,6 @@
   "created_at": 1798067446.322883,
   "score_before": 2425,
   "score_after": 2425
- },
- {
-  "function": "sub_080134A0",
-  "text": "jc-go: still 25. prove_chain --families all (1183 children) none better; fence spans, 1700 declaration orders, resolve inline helpers, o reuse all >= 25; other -f flags all worse. Unsolved: copy/child register roles.",
-  "by": "manual-b1d49623b01f42b4",
-  "created_at": 1798068042.134392,
-  "score_before": 25,
-  "score_after": 25
  },
  {
   "function": "sub_080129CC",
@@ -9481,14 +9437,6 @@
   "score_after": 10
  },
  {
-  "function": "sub_080134A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: read only, no new attempt",
-  "by": "manual-437fbb8b480f447e",
-  "created_at": 1798080536.996806,
-  "score_before": 25,
-  "score_after": 25
- },
- {
   "function": "sub_0801A124",
   "text": "jc-hj 2026-12-24: saved best 595 (from 6202), faithful: goto outer+wait loops, `zz = i = 0`, `s32 k = 8; k &= keys;` for the first A-button test (stops the constant 8 being shared), lit0_ zero shared by m10/mE/final tmp. Remaining: target keeps 0x04000016 in r7 (ofs pointer) and reloads &gKeysPressed (ldr r1, later ldr r4) from ONE pool word. With `ofs` set before the first write and gKeysPressed used in both tests, gcse shares &gKeysPressed into r7 and ofs goes to r8. Writing the first test as *(u16*)0x03004FD0 and the later pointer as &gKeysPressed (or the reverse) gives the right registers and only small order diffs (675) but two pool words, so it cannot match; cast in both is shared like the symbol. Next: find a spelling that gives the pointer priority over the key address. Do not set lit0_ after tmp2 = lit0_ (read before set).",
   "by": "manual-748571d90d55483c",
@@ -9899,14 +9847,6 @@
   "created_at": 1798084665.809377,
   "score_before": 1855,
   "score_after": 1855
- },
- {
-  "function": "sub_080134A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 25",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798084801.597715,
-  "score_before": 25,
-  "score_after": 25
  },
  {
   "function": "sub_0801E006",
@@ -10396,14 +10336,6 @@
   "created_at": 1798088172.636662,
   "score_before": 75,
   "score_after": 75
- },
- {
-  "function": "sub_080134A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ii: saved 25 unchanged (prove_chain all, 1210 uncapped: nothing). ~45 more fast_judge variants: inline stopAnim/kill helpers taking child or c2, swapping which of child/c2 the sprite reads and state4/v80 writes use, where c2=child sits, dead trailing reads of child/c2: all 25 or worse. A fenced c2=child right before state4 gives 390 with a different allocation (not closer). Nothing submitted.",
-  "by": "manual-41fb7338d3784fe9",
-  "created_at": 1798089578.146204,
-  "score_before": 25,
-  "score_after": 25
  },
  {
   "function": "sub_080087D8",
@@ -12397,5 +12329,115 @@
   "created_at": 1798111568.019228,
   "score_before": 1730,
   "score_after": 1730
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 3875 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383645.740832,
+  "score_before": 6325,
+  "score_after": 3875,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:3360 from 3485; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495575.621043,
+  "score_before": 3875,
+  "score_after": 3360,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "Saved best 25 (from 3360), only 5 rows left: child/copy registers swapped (target reads child->sprite from r5 = the resolve result and writes state4/+0x80 through the copy r6). Everything else exact. Key facts: the end call 'bl sub_08020D3C' is _call_via_r1, so it is ((void(*)(Obj*))obj->cb20)(obj), not a named function; flags at +0x28/+0x29 are u8 bit-fields declared directly in the record; b3 = (info->flags >> 2) % 2 (12-byte info at 0x030053C0, byte +0xA); handle resolve with slot/bp locals and dead bit16 test; do{child=o; c2=child;}while(0); Obj *self = obj; slot and count2C through self. Tried: ~5000 variants of which variable each read uses, dead late assignments, barriers.",
+  "by": "manual-9eecf4255a564244",
+  "created_at": 1798066698.537414,
+  "score_before": 915,
+  "score_after": 25,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "Register choice only at 25; see note.",
+  "by": "manual-9eecf4255a564244",
+  "created_at": 1798066698.763369,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "jc-go: still 25. prove_chain --families all (1183 children) none better; fence spans, 1700 declaration orders, resolve inline helpers, o reuse all >= 25; other -f flags all worse. Unsolved: copy/child register roles.",
+  "by": "manual-b1d49623b01f42b4",
+  "created_at": 1798068042.134392,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hp: read only, no new attempt",
+  "by": "manual-437fbb8b480f447e",
+  "created_at": 1798080536.996806,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 25",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798084801.597715,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ii: saved 25 unchanged (prove_chain all, 1210 uncapped: nothing). ~45 more fast_judge variants: inline stopAnim/kill helpers taking child or c2, swapping which of child/c2 the sprite reads and state4/v80 writes use, where c2=child sits, dead trailing reads of child/c2: all 25 or worse. A fenced c2=child right before state4 gives 390 with a different allocation (not closer). Nothing submitted.",
+  "by": "manual-41fb7338d3784fe9",
+  "created_at": 1798089578.146204,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 25 = obj/child swapped registers (target obj r5, child r6). ~430 edit combinations and prove_chain (1210 children) stay at 25.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798094482.574375,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "jc-jh: saved a faithful improvement found by a small local mutation pass (dead (u16)x & 0x10000 test or do-while(0) wrap on the previous best). Not worked further; see the repair-queue request for the pass.",
+  "by": "manual-de528e7272bd417e",
+  "created_at": 1798095902.3455,
+  "score_before": 25,
+  "score_after": 15,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "jc-lk: still 15 (3 rows: target r5=resolve result used for child->sprite, r6=copy used for state4/v80; ours swapped). Tried, nothing below 15: all child/c2/(Obj*)o choices per access x dead-test forms x 4 copy spellings (1373 variants), 5 inline resolve helpers with setAnim variants (worse, 2620+), 1430 random do-while(0) wraps. Without the dead child++ line it is 25.",
+  "by": "manual-fe42a09c30df4bdc",
+  "created_at": 1798111596.020889,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:567da6d2a12acf34218ed28d38428e54d6cc1d2b6ae48f38e46ba9c506e293ba"
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mm: saved 15 unchanged (nothing submitted). A cleaner 25 exists without the dead (u16)child test: move the whole if(*slot) sprite+state4+v80 block into static inline die(Obj *o) and call die(child); then only the 5 rows of the r5/r6 swap remain (sprite in r6, state4 in r5). ~2800 fence-depth forms and copy/helper variants on it stay 25; ~1100 other child/c2/o forms on the saved best stay 15.",
+  "by": "manual-748501ba35904746",
+  "created_at": 1798114984.013957,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080134A0",
+  "text": "jc-mr: still 15. A static inline resolver with a ternary return (h ? (h = *(u16*)h + gRelocBase) : h) reproduces the target resolve+copy from one variable: 255 with Res((u32)*slot) + do{c2=child;}while(0), 260 without the dead child++ line. Left there: sprite/state4 pseudos in swapped registers plus base/slot load order.",
+  "by": "manual-fa51d0aa67194b1f",
+  "created_at": 1798115968.773092,
+  "score_before": 15,
+  "score_after": 15
  }
 ]
