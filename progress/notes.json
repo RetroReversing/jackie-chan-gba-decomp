@@ -8399,14 +8399,6 @@
   "score_after": null
  },
  {
-  "function": "sub_08005EA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Jump-table dispatcher, 1172 insns, no draft: a collision movement step calling sub_08006BD8/sub_08006B08/sub_080067C8 per axis. Not compiled; left for a large-function pass.",
-  "by": "manual-7c3f121f11ef489c",
-  "created_at": 1798025015.750695,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0800C218",
   "text": "[Released without compiling it once; notes not checked by a compile.] Doubled handle test (cmp r1 twice); left for the matcher handling that shape. Not attempted.",
   "by": "manual-7c3f121f11ef489c",
@@ -11601,5 +11593,31 @@
   "score_before": 680,
   "score_after": 680,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:1e14f9d4babacd6b3967fc50310e4c4a1acfca6124c7e0422235644da3b34454"
+ },
+ {
+  "function": "sub_08005EA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Jump-table dispatcher, 1172 insns, no draft: a collision movement step calling sub_08006BD8/sub_08006B08/sub_080067C8 per axis. Not compiled; left for a large-function pass.",
+  "by": "manual-7c3f121f11ef489c",
+  "created_at": 1798025015.750695,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_08005EA0",
+  "text": "jc-jb: saved best 570 (revision 94b3bc2b44f0) is faithful (checked by running it against stubbed callees). Left: the inlined resolve helper keeps a second null test in the target (cmp r1,#0 after loading the 0x03000000 base) and the initial mask temporary is r1 in the target, r6 here. WARNING: my earlier attempts scoring 24862 down to 1838 in the history are UNFAITHFUL (inner redeclarations of a/b/c dropped later rounds results or read them unset; some random swaps left one unset). Do not reuse them. Faithful line: 39787, 31877, 3370, 2195, 1100, 570. Repair queue has the request.",
+  "by": "manual-28666dc1dc33462a",
+  "created_at": 1798096868.530689,
+  "score_before": 24862,
+  "score_after": 570,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:9e5ff6051d75a6e0df962cce57955683f38778fc09efa5cf5d53cae503e5a956"
+ },
+ {
+  "function": "sub_08005EA0",
+  "text": "Faithful saved best 570. Remaining: second null test in the inlined resolve helper and one temporary register. See the note; ignore history entries 24862..1838 (unfaithful).",
+  "by": "manual-28666dc1dc33462a",
+  "created_at": 1798096878.700019,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:9e5ff6051d75a6e0df962cce57955683f38778fc09efa5cf5d53cae503e5a956"
  }
 ]
