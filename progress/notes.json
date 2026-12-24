@@ -3776,15 +3776,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fc0c7a69247e3778ef7e3b1c611f214bf9f289241dc769a57a66a9286871b199"
  },
  {
-  "function": "sub_0800C524",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1045 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383608.004503,
-  "score_before": 1245,
-  "score_after": 1045,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:08dcf30577ad52cbc0d8493d146de550f0190e736bc17cb2fa53fe9dae27d5e5"
- },
- {
   "function": "easeCurrentTowardTarget",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1050 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -7754,22 +7745,6 @@
   "score_after": 700
  },
  {
-  "function": "sub_0800C524",
-  "text": "jc-bu: not reachable yet, a shared shape in 21 open functions. Target resolves the handle as `cmp r1; beq null; ldr r0,=0x03000000; adds r2,r1; ldr r0,[r0]; cmp r2; beq L; ldrh; adds; L: b join` - a conditional branch to an unconditional b, which none of the 667 matched functions has and no old_agbcc/agbcc C tried here emits (jump.c follows it). Closest: macro resolve `u32 *ap = anchor; do { e = *(slot); } while (0); base = *ap; if (e) {dead bit16 test}` under `if (arg0->m84) RESOLVE else entry = 0;` with -O1 (old_agbcc) scores 10: only that branch target. -O2 gives 1005, -O2 -fno-rerun-cse-after-loop 15. Inline asm (banned) not an option. Do not grind spellings; find the compiler behaviour first.",
-  "by": "manual-6a99c8524f43489a",
-  "created_at": 1798014714.612776,
-  "score_before": 880,
-  "score_after": 880
- },
- {
-  "function": "sub_0800C524",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck on a shared compiler shape (conditional branch to an unconditional b); see the note added. Best at -O1 scores 10.",
-  "by": "manual-6a99c8524f43489a",
-  "created_at": 1798014723.406333,
-  "score_before": 880,
-  "score_after": 880
- },
- {
   "function": "actorTickScriptCounter",
   "text": "Saved best 805 declares D_03000000 as s8 (wrong: it is a 32-bit base). Typed handle-resolve rewrites (static inline, fenced base, ternary) all drop the inner cmp r1,#0/beq of the resolve; no matched function in this game keeps that shape (16 open share it, cf. learnings gba-handle-resolve-beq-to-b-unsolved). Best faithful typed form 965, prove_chain on it 845.",
   "by": "manual-a717e555ab5349be",
@@ -9621,15 +9596,6 @@
   "created_at": 1798091430.65602,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "sub_0800C524",
-  "text": "Typed C submitted (handle-resolve idiom, flags &= 0xFD) = 10; only row: conditional branch onto a lone b (known unmatched class).",
-  "by": "manual-504763fb60394212",
-  "created_at": 1798091511.686991,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dcf30577ad52cbc0d8493d146de550f0190e736bc17cb2fa53fe9dae27d5e5"
  },
  {
   "function": "sub_0800AB5C",
@@ -13465,5 +13431,80 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ddeafc4ea89a7b8618301fd499997291065bbfadc4cdebdd3f506806c909beec"
+ },
+ {
+  "function": "sub_0800C524",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 1045 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383608.004503,
+  "score_before": 1245,
+  "score_after": 1045,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:08dcf30577ad52cbc0d8493d146de550f0190e736bc17cb2fa53fe9dae27d5e5"
+ },
+ {
+  "function": "sub_0800C524",
+  "text": "jc-bu: not reachable yet, a shared shape in 21 open functions. Target resolves the handle as `cmp r1; beq null; ldr r0,=0x03000000; adds r2,r1; ldr r0,[r0]; cmp r2; beq L; ldrh; adds; L: b join` - a conditional branch to an unconditional b, which none of the 667 matched functions has and no old_agbcc/agbcc C tried here emits (jump.c follows it). Closest: macro resolve `u32 *ap = anchor; do { e = *(slot); } while (0); base = *ap; if (e) {dead bit16 test}` under `if (arg0->m84) RESOLVE else entry = 0;` with -O1 (old_agbcc) scores 10: only that branch target. -O2 gives 1005, -O2 -fno-rerun-cse-after-loop 15. Inline asm (banned) not an option. Do not grind spellings; find the compiler behaviour first.",
+  "by": "manual-6a99c8524f43489a",
+  "created_at": 1798014714.612776,
+  "score_before": 880,
+  "score_after": 880
+ },
+ {
+  "function": "sub_0800C524",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck on a shared compiler shape (conditional branch to an unconditional b); see the note added. Best at -O1 scores 10.",
+  "by": "manual-6a99c8524f43489a",
+  "created_at": 1798014723.406333,
+  "score_before": 880,
+  "score_after": 880
+ },
+ {
+  "function": "sub_0800C524",
+  "text": "Typed C submitted (handle-resolve idiom, flags &= 0xFD) = 10; only row: conditional branch onto a lone b (known unmatched class).",
+  "by": "manual-504763fb60394212",
+  "created_at": 1798091511.686991,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dcf30577ad52cbc0d8493d146de550f0190e736bc17cb2fa53fe9dae27d5e5"
+ },
+ {
+  "function": "sub_0800C524",
+  "text": "jc-ja: best 10 is only the first guard: target beq lands on a lone b before the literal pool (excluded shape). prove_chain families all finds nothing.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798093464.150925,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dcf30577ad52cbc0d8493d146de550f0190e736bc17cb2fa53fe9dae27d5e5"
+ },
+ {
+  "function": "sub_0800C524",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score-10 residue is a conditional branch onto a lone b (beq to 0800C540: b 0800C54A); left open on purpose.",
+  "by": "manual-bd7011ed5b5244be",
+  "created_at": 1798099719.117105,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C524",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ka: known cond-branch-to-lone-b class (see earlier notes); not attempted.",
+  "by": "manual-6e3ca26c42f84b50",
+  "created_at": 1798100898.349986,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C524",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: not worked; lone-b shape documented as unsolved.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111765.501407,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800C524",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tested the new claim that a static inline resolve with do{base=*anchor;}while(0) and a dead bit16 test gives the beq-to-lone-b. It does not here: the beq lands on the inline return copy (adds r2,r1) before the b; judged 230 against saved 10. About 6300 spellings of the helper gave no lone b.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115186.637918,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
