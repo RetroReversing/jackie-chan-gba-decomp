@@ -10361,14 +10361,6 @@
   "score_after": 1855
  },
  {
-  "function": "objSetSlotByte",
-  "text": "jc-id: boundary: the trailing .byte blob (10 B5 02 1C ...) is a second function; not worked.",
-  "by": "manual-607745aaeeea4e00",
-  "created_at": 1798084722.239419,
-  "score_before": 1915,
-  "score_after": 1915
- },
- {
   "function": "sub_080134A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 25",
   "by": "manual-2536097668d74ba7",
@@ -11635,5 +11627,22 @@
   "created_at": 1798100070.537794,
   "score_before": 230,
   "score_after": 230
+ },
+ {
+  "function": "objSetSlotByte",
+  "text": "jc-id: boundary: the trailing .byte blob (10 B5 02 1C ...) is a second function; not worked.",
+  "by": "manual-607745aaeeea4e00",
+  "created_at": 1798084722.239419,
+  "score_before": 1915,
+  "score_after": 1915
+ },
+ {
+  "function": "objSetSlotByte",
+  "text": "prove_chain sweep: zeroed_counter_unsigned_guard + thumb_pointer_loaded_as_byte 1915 -> 1315 (target loads that pointer with ldr, not ldrb). Nothing further in those families.",
+  "by": "manual-91c1dcad189941fb",
+  "created_at": 1798104507.3242712,
+  "score_before": 1315,
+  "score_after": 1315,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f8a950f5e9ade7682c6a9c22997590be7e3d51df2cfd695dce680e8f38e6d08d"
  }
 ]
