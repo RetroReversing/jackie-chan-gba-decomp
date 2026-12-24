@@ -306,15 +306,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:1af189abcb4e4777cceef1bd3e7c011fcaa8977ebfca24982d20d1168e8893c7"
  },
  {
-  "function": "spawnSpriteAt",
-  "text": "Profile probe: this saved C scores 2400 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796338700.990133,
-  "score_before": 2805,
-  "score_after": 2400,
-  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
- },
- {
   "function": "recordInputFrame",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1455 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1795 under its own settings (the saved C: 1310); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8705,24 +8696,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:ee9620fd879086862041e2b6dc01cced571477b884ab55a321e167e5daeb1249"
  },
  {
-  "function": "spawnSpriteAt",
-  "text": "Saved best now is a typed rewrite (x/y/z params u16, handle->obj through an inline resolve), ~1920. Blocker is one allocation: target keeps handle in r8, x/y in r5/r6, spills z to [sp] and never touches r7; old_agbcc -O2 gives y r7, z r8 and no stack slot. Dead bit16 test, fenced base, volatile z, -O1, -fno-rerun-cse-after-loop, -ffixed-r7 did not give it (jc-fb). Same prologue with r8 and no r7: sub_080028D0, sub_080029E0, sub_0800F2B0.",
-  "by": "manual-ddbc136f1564402a",
-  "created_at": 1798052398.050365,
-  "score_before": 1920,
-  "score_after": 1920,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
- },
- {
-  "function": "spawnSpriteAt",
-  "text": "r7-unused allocation stall",
-  "by": "manual-ddbc136f1564402a",
-  "created_at": 1798052398.353414,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
- },
- {
   "function": "sub_08008F0C",
   "text": "jc-fa: prove_chain on saved best (1180) finds nothing. Semantics: if global 0x03004FC8 nonzero, o->hp(0x2C)=0; type(1)==7: dec=min(u8 amount,hp); clamp so hp does not cross lim1(0xD9)/lim0(0xD8); hp-=dec; call(hp). Else step=hp&7, step==0 -> (hp>7?8:0); amount=min(amount,step). Target copies amount to r6 and hp to r7 before the min (looks like an inline u8 Min(u8,u8)), but typed rewrites with inline/macro min score 1875-2400: not yet found. Not submitted.",
   "by": "manual-4a86ac923d314079",
@@ -10734,14 +10707,6 @@
   "score_after": 10
  },
  {
-  "function": "spawnSpriteAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Typed rewrite with inline handle resolve: 2195-2325 (z spills to stack in target; volatile copy of z gives 2195, prove_chain 1885). Saved 1725 best reads an uninitialised var_r4.",
-  "by": "manual-504763fb60394212",
-  "created_at": 1798091914.954245,
-  "score_before": 1785,
-  "score_after": 1785
- },
- {
   "function": "sub_080087D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] boundary: extent is 156 bytes and ends at 0x08008874, before the pop/bx epilogue shown in the listing; saved C differs only by those 3 rows (score 300).",
   "by": "manual-504763fb60394212",
@@ -12268,5 +12233,126 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:59fb76856288bc97581dc3b929a6901c64f1d043d12d2d4bfedb29b3ab8940b7"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "Profile probe: this saved C scores 2400 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796338700.990133,
+  "score_before": 2805,
+  "score_after": 2400,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "Saved best now is a typed rewrite (x/y/z params u16, handle->obj through an inline resolve), ~1920. Blocker is one allocation: target keeps handle in r8, x/y in r5/r6, spills z to [sp] and never touches r7; old_agbcc -O2 gives y r7, z r8 and no stack slot. Dead bit16 test, fenced base, volatile z, -O1, -fno-rerun-cse-after-loop, -ffixed-r7 did not give it (jc-fb). Same prologue with r8 and no r7: sub_080028D0, sub_080029E0, sub_0800F2B0.",
+  "by": "manual-ddbc136f1564402a",
+  "created_at": 1798052398.050365,
+  "score_before": 1920,
+  "score_after": 1920,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "r7-unused allocation stall",
+  "by": "manual-ddbc136f1564402a",
+  "created_at": 1798052398.353414,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Typed rewrite with inline handle resolve: 2195-2325 (z spills to stack in target; volatile copy of z gives 2195, prove_chain 1885). Saved 1725 best reads an uninitialised var_r4.",
+  "by": "manual-504763fb60394212",
+  "created_at": 1798091914.954245,
+  "score_before": 1785,
+  "score_after": 1785
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jk: the saved best (1785) reads var_r4 before it is set (the source should copy the call result: o = h; if (o) o = *(u16*)o + gRelocBase), so do not trust it; thumb_far_byte_store_member takes it to 1725 with the same unset read (not submitted). Faithful rewrite: h = objSpawnEntity(id); resolve in place on a copy (static inline taking &gRelocBase with do{}while base read); o->x = x <<= 8 etc; o->z from z; return h; with s32 params cast by (u16). It scores 1850-1900 when z is a volatile stack local. What remains: target pushes r4,r5,r6 + r8 and never uses r7 (h in r8, z spilled to [sp]); ours puts h in r7. -ffixed-r7 lowers the score (1100-1300 on some spellings) but spills h instead of using r8, so it is not the answer; no flag was changed.",
+  "by": "manual-1b1f5207598e4695",
+  "created_at": 1798098536.60047,
+  "score_before": 1785,
+  "score_after": 1785
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "prove_chain sweep: thumb_far_byte_store_member 1785 -> 1725 (byte store at +0x23 via record member); families all, nothing further.",
+  "by": "manual-91c1dcad189941fb",
+  "created_at": 1798100094.664107,
+  "score_before": 1920,
+  "score_after": 1725,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kb: STOP respelling. r8 without r7 = one basic block: local-alloc never uses r7; a C `if` resolve always splits the block. This source (handle resolve as inline asm holding its own branch) is instruction-identical to the ROM under the stock old_agbcc -O2, relocation targets checked by hand. NOT submitted: the judge refuses asm; needs a user decision. Not a compiler setting (-ffixed-r7 is not it). docs/learnings/finding/agbcc-r8-without-r7-is-one-basic-block.md. Diagnostic source:\nextern u32 gRelocBase;\nstatic inline void *res2(u16 **slot, u32 *anchor) { u16 *h = *slot; u32 base = *anchor; asm(\"cmp %0, #0\\n\\tbeq 1f\\n\\tldrh %0, [%0]\\n\\tadd %0, %0, %1\\n1:\" : \"=l\"(h) : \"l\"(base), \"0\"(h)); return h; }\ntypedef struct { u8 pad[0x23]; u8 m23; } Spr;\ntypedef struct { u8 pad0[0x18]; Spr *spr; u8 pad1[0x40]; s32 x; s32 y; s32 z; } Obj2;\nextern u16 *objSpawnEntity(s32);\nextern void syncSpritePosition(void *);\nextern u8 D_03004BB8;\nstatic inline void *res1(u16 *h) { u32 base = gRelocBase; asm(\"cmp %0, #0\\n\\tbeq 1f\\n\\tldrh %0, [%0]\\n\\tadd %0, %0, %1\\n1:\" : \"=l\"(h) : \"l\"(base), \"0\"(h)); return h; }\nu16 *spawnSpriteAt(s32 id, u16 x, u16 y, u16 z) {\n    u16 *h;\n    Obj2 *o;\n    h = objSpawnEntity(id);\n    o = res1(h);\n    o->x = x << 8;\n    o->y = y << 8;\n    o->z = z << 8;\n    syncSpritePosition(o);\n    o->spr->m23 = D_03004BB8;\n    return h;\n}",
+  "by": "manual-83abe768c05f47b0",
+  "created_at": 1798102479.02777,
+  "score_before": 1725,
+  "score_after": 1725
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "Tried -ffixed-r7 with the inline u16-handle resolve: not exact (best 1905 with u32 params re-narrowed, x=(u16)x). Target keeps z on the stack and handle in r8 without touching r9; ours puts z in r9. -ffixed-r7 -ffixed-r9 -ffixed-r10 (diagnostic only, not applied) judged 1295. sub_08004258=objSpawnEntity, 0x080094B0=syncSpritePosition; signature looks like (s32 kind, u16 x, u16 y, u16 z).",
+  "by": "manual-903aa4a251bd4fb6",
+  "created_at": 1798109422.567793,
+  "score_before": 1725,
+  "score_after": 1725
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "jc-lg: under old_agbcc -O2 -ffixed-r7 -ffixed-r9 -ffixed-r10 a plain C if-resolve with u32 x,y,z narrowed by x=(u16)x scores 1085 (compiler_experiments trial c801cb42ae0cf6a834c6; default flags 2080). Not exact, profile not applied. Left: handle wants r8 (ours r5), y wants r6 (ours r8); about 3000 param-type/resolve/return shapes did not move it.",
+  "by": "manual-036ffb80acab4ab4",
+  "created_at": 1798111401.317654,
+  "score_before": 1725,
+  "score_after": 1725,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "jc-mi: saved 1725 reads var_r4 uninitialised; reported, with faithful typed rewrite revision a3ebe5d178c1363168e1 (2195).",
+  "by": "manual-0e173d798e5e4b1b",
+  "created_at": 1798114428.151515,
+  "score_before": 1725,
+  "score_after": 1725,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "Saved best 1725 is unfaithful (var_r4 read before set when handle is null/non-null path, objSpawnEntity called without its id, id parameter missing). Faithful resolve() version with u32 x,y,z recast to u16 scores 1930 under own profile (1085 under -ffixed-r7/r9/r10 as recorded): every left row is r7 use, the target leaves r7 free and spills z to the stack.",
+  "by": "manual-9674025e7b8e4a92",
+  "created_at": 1798114594.211938,
+  "score_before": 1725,
+  "score_after": 1725,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "Saved m2c C was wrong: objSpawnEntity got no type argument, the 4th parameter (z) was missing and var_r4 was read uninitialised. Submitted faithful C (1340): spawnSpriteAt(s32 type,u16 x,u16 y,u16 z) with an inline handle resolve like spriteCreateAt. Left: target does not use r7 (keeps obj in r8, spills z to sp).",
+  "by": "manual-6bd78b61d9c7411a",
+  "created_at": 1798115160.163536,
+  "score_before": 1725,
+  "score_after": 1340,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "Call/argument audit: type argument and z parameter restored (1725 to 1340). Left: target never uses r7, spills z.",
+  "by": "manual-6bd78b61d9c7411a",
+  "created_at": 1798115441.956064,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:711d1f8d8d76be6d1686893d8272ffbfefba07103d40fa82db9158712afe0a26"
+ },
+ {
+  "function": "spawnSpriteAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-4: not one long block after the join: x,y,z are live from the block before the resolve, so the block-local-copies trick that matched sub_0800F2B0 (docs/learnings, r8 without r7) does not reach it: x/y shift temps in r5/r6 and z caller-saved in r1 need four locals crossing the FIRST call. Faithful volatile-z C judged 2190 locally; nothing better than the saved 1340.",
+  "by": "manual-07bea6f589a44709",
+  "created_at": 1798116553.829081,
+  "score_before": 1340,
+  "score_after": 1340
  }
 ]
