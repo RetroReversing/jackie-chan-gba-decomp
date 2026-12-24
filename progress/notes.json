@@ -3992,15 +3992,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a908345f76ac223f8a1013241652f2cb340ed3dcc0ab1054a7f7e887746ce5d2"
  },
  {
-  "function": "sub_08017228",
-  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, constant_store_local), score 2365 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383633.768529,
-  "score_before": 3730,
-  "score_after": 2365,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
- },
- {
   "function": "sub_080196EC",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2395 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8066,15 +8057,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:663eb60c26a287e27bcbdf8a9505059051d0653e1c25a853a1f5a8e4049491b9"
  },
  {
-  "function": "sub_08017228",
-  "text": "1950 -> 105 (saved). Typed structs; first resolve written out (u16 **slot, u32 *anchor = &D_03000000; o = *slot; base = *anchor; if (o) {o = *(u16*)o; if (o & 0x10000) base = 0; o += base}), then bank = &D_03000000 after it; second resolve with an inner test entry != 0 && o != NULL. Left: handle-tested-twice (target cmp r0 twice; every spelling tried folds the inner test, ours tests r4) and base in r2 vs r0.",
-  "by": "manual-fb398628a47b445c",
-  "created_at": 1798064638.830849,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
- },
- {
   "function": "sub_0800C820",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-gn read the saved best and the notes of jc-cq and jc-ce, which tried the remaining branch-length and copy-register rows at length; no new attempt made, moving to an untried function.",
   "by": "manual-1c1ba2a355b14b95",
@@ -8661,14 +8643,6 @@
   "created_at": 1798085113.045065,
   "score_before": 75,
   "score_after": 75
- },
- {
-  "function": "sub_08017228",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 105",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798085246.650269,
-  "score_before": 105,
-  "score_after": 105
  },
  {
   "function": "sub_0801D60C",
@@ -14106,5 +14080,72 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:93ca43f58157a014294c92250f6a55ad105ceaed4cae875dbd6c741edfafee50"
+ },
+ {
+  "function": "sub_08017228",
+  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, constant_store_local), score 2365 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383633.768529,
+  "score_before": 3730,
+  "score_after": 2365,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
+ },
+ {
+  "function": "sub_08017228",
+  "text": "1950 -> 105 (saved). Typed structs; first resolve written out (u16 **slot, u32 *anchor = &D_03000000; o = *slot; base = *anchor; if (o) {o = *(u16*)o; if (o & 0x10000) base = 0; o += base}), then bank = &D_03000000 after it; second resolve with an inner test entry != 0 && o != NULL. Left: handle-tested-twice (target cmp r0 twice; every spelling tried folds the inner test, ours tests r4) and base in r2 vs r0.",
+  "by": "manual-fb398628a47b445c",
+  "created_at": 1798064638.830849,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
+ },
+ {
+  "function": "sub_08017228",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 105",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798085246.650269,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "sub_08017228",
+  "text": "105 -> 80 (saved). Second resolve as a static inline res2(u32 entry){u32 base=D_03000000; dead (u16) bit16 test; if(entry){entry=*(u16*)entry; same dead test; entry+=base;} return entry;} and child = o->h84 ? res2(..) : NULL; then base = o->f5C; if (base > self->f5C) (the resolve base local reused) fixes all first-resolve registers. Left: inner beq must land on the lone b (conditional branch onto a lone b; dead tests/do-while after the if do not keep it), adds r6,r1 placed after the two f5C loads instead of after ldr r2, and ldr r6,[r6].",
+  "by": "manual-d7df33a999a140dd",
+  "created_at": 1798098599.297654,
+  "score_before": 105,
+  "score_after": 80,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bac9928415f2fcc0cf9a843fe284bf6830fcf4056d9120efaa86701fbafd32b1"
+ },
+ {
+  "function": "sub_08017228",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ka: not attempted (lone-b class per previous note).",
+  "by": "manual-6e3ca26c42f84b50",
+  "created_at": 1798100994.521941,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "sub_08017228",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kf: lone-b class; 1731 random fence variants no gain",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798101886.249644,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "sub_08017228",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: not worked; lone-b class.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111965.009215,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "sub_08017228",
+  "text": "jc-mr: 80 -> 10 (saved). Second resolve open-coded in the body with a caller-level u32 bank = (u32)&D_03000000 assigned after loading o->f5C and limit = self->f5C, then bank = *(u32*)bank inside if (entry). Only row left: the inner beq must land on the lone b (ours skips it). Untried: goto/else/loop/switch forms of the inner if on this new base.",
+  "by": "manual-fa51d0aa67194b1f",
+  "created_at": 1798115968.580744,
+  "score_before": 10,
+  "score_after": 10
  }
 ]

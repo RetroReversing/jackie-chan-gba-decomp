@@ -1,3 +1,5 @@
+typedef u32 DeadFn(void);
+typedef const volatile DeadFn DeadEnd;
 typedef struct Anim { u8 pad0[8]; u8 f8; u8 f9; u8 padA[2]; u8 fC; } Anim;
 typedef struct Obj {
     u8 pad0[0x18];
@@ -46,6 +48,8 @@ void sub_08017228(Obj *self)
     Obj *o;
     Obj *child;
     u32 base;
+    u32 bank;
+    u32 entry;
 
     {
         u16 **slot = &D_03003E1C;
@@ -58,10 +62,11 @@ void sub_08017228(Obj *self)
             o = (Obj *)((u32)o + base);
         }
     }
-    if (o->f5C > self->f5C)
-        o->anim->fC |= 1;
-    else
-        o->anim->fC &= ~1;
+    { u32 limit;
+    base = o->f5C;
+    limit = self->f5C;
+    bank = (u32)&D_03000000;
+    if (base > limit) o->anim->fC |= 1; else o->anim->fC &= ~1; }
     o->b4 = 1;
     o->f6C = 0x200;
     o->f68 = 0;
@@ -70,16 +75,13 @@ void sub_08017228(Obj *self)
     o->b7 = 0;
     o->c0 = 0;
     o->f58 &= ~1;
-    if (o->h84) {
-        u32 entry, base;
-        entry = (u32)o->h84;
-        do { base = D_03000000; } while (0);
-        if (entry != 0 && o != NULL) {
-            entry = *(u16 *)entry;
-            if (entry & 0x10000) base = 0;
-            entry += base;
-        }
+    entry = (u32)o->h84;
+    if (entry) {
+        bank = *(u32 *)bank;
+        if ((u16)(u32)entry & 0x10000) entry = 0;
+        if (entry != 0) { entry = *(u16 *)entry; if ((u16)(u32)entry & 0x10000) entry = 0; entry += bank; }
         child = (Obj *)entry;
+        if ((u16)(u32)child & 0x20000) ((DeadEnd *)0)();
     } else
         child = NULL;
     if (child) {
@@ -89,5 +91,7 @@ void sub_08017228(Obj *self)
     o->callback = NULL;
     o->anim->f8 = 0x15;
     o->anim->f9 = 0;
-    self->callback = sub_080172F0;
+    do { self->callback = sub_080172F0; } while (0);
 }
+
+
