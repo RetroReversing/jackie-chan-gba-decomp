@@ -8287,14 +8287,6 @@
   "score_after": 410
  },
  {
-  "function": "sub_0800D9E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: has conditional branch onto a lone b in the handle resolve; not tried.",
-  "by": "manual-c1017faa41dd474e",
-  "created_at": 1798078410.93726,
-  "score_before": 1645,
-  "score_after": 1645
- },
- {
   "function": "sub_08001B50",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: prove_chain all (1406 children) no gain at 10. Volatile halfword load (*(vu16*)entry) keeps the load separate (15: base then in r2, load r0); u32 p/dead-bit16 forms lose OR sites. Only reload scratch r2 vs r1 left (greg: reload insn for the subreg mem add). Consider it reload round-robin state, not the C of the resolve.",
   "by": "manual-041360c42abf469f",
@@ -14001,5 +13993,76 @@
   "created_at": 1798114788.776893,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "sub_0800D9E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hk: has conditional branch onto a lone b in the handle resolve; not tried.",
+  "by": "manual-c1017faa41dd474e",
+  "created_at": 1798078410.93726,
+  "score_before": 1645,
+  "score_after": 1645
+ },
+ {
+  "function": "sub_0800D9E8",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1645 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798098233.9506109,
+  "score_before": 1645,
+  "score_after": 1645,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
+ },
+ {
+  "function": "sub_0800D9E8",
+  "text": "jc-mi: saved 1645 source reads var_r6 uninitialised (unfaithful). Faithful typed rewrite = 3035 (revision dc45383fb3aa0a756671: Actor step@0x20 flags@0x58 f68 f70 f7C partner@0x84; b = a copy; subClamp(u32,u16) inline; resolve inline). Only remaining big gap is the known guarded handle re-test (docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md).",
+  "by": "manual-0e173d798e5e4b1b",
+  "created_at": 1798114216.449242,
+  "score_before": 1645,
+  "score_after": 1645,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
+ },
+ {
+  "function": "sub_0800D9E8",
+  "text": "Replaced unfaithful best (1645: var_r6 read before set, sub_080051B8 missing its second arg) with faithful 420: inline resolve_entry(&actor->m84,&gRelocBase) as in actorStartPairedAnim, extern const u16 D_08022672, local u16 keys, sub_080051B8(actor, actor->m7C). Left: target copies the handle (adds r6,r1) before the null test, and register names follow.",
+  "by": "manual-9674025e7b8e4a92",
+  "created_at": 1798114467.357686,
+  "score_before": 1645,
+  "score_after": 420,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
+ },
+ {
+  "function": "sub_0800D9E8",
+  "text": "jc-mi: another agent already improved this to 420 while I worked; leaving it.",
+  "by": "manual-0e173d798e5e4b1b",
+  "created_at": 1798114631.206582,
+  "score_before": 420,
+  "score_after": 420,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
+ },
+ {
+  "function": "sub_0800D9E8",
+  "text": "jc-mq: 420 -> 50 (saved). Cannot reach 0: inner beq must land on the lone b (inline asm only, learnings gba-handle-resolve-beq-to-b-is-inline-asm). Edits: resolve open-coded in caller, one void* other set in both arms, gKeysHeld read directly, do{}while(0) around both calls (scaffolding). Left: r5/r6 swap of result and const pointer, ldrh via r1.",
+  "by": "manual-3812a3248b3d48f5",
+  "created_at": 1798115290.614844,
+  "score_before": 420,
+  "score_after": 50,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
+ },
+ {
+  "function": "sub_0800D9E8",
+  "text": "Cannot get closer in this session (coordinator wrap-up). The resolve join has a target beq onto a lone b, confirmed not reachable without inline asm (refused).",
+  "by": "manual-9a9feebff9ab4046",
+  "created_at": 1798115945.334051,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
+ },
+ {
+  "function": "sub_0800D9E8",
+  "text": "op-9: 50 -> 10 (saved, stock profile, faithful). Registers closed: do{}while(0) round the ldrh statement, a never-true (u16)other & 0x20000 before the add, and fence depths on the m20 store, the m70 block and the last call. Only the beq onto the lone b is left. I read jump.c/regmove.c/combine.c/cse.c/loop.c/final for it: jump2 always threads a branch to a label whose next active insn is a jump directly followed by its BARRIER; I found no plain C pass output that leaves a note between them or a zero-length insn in front of the b.",
+  "by": "manual-98a6902f0a8d42c9",
+  "created_at": 1798126276.175273,
+  "score_before": 50,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bba7f2ac7f63a76a6e01ae4b2afe5d8618b8e60e65bc7b008cd52653d1bae699"
  }
 ]
