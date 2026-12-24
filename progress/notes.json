@@ -3983,15 +3983,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
  },
  {
-  "function": "sub_0801134C",
-  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, local_weight_ladder), score 6415 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383650.775692,
-  "score_before": 7625,
-  "score_after": 6415,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fcf534b7775ec5d1656383b517bda9c4cc0c51b7addd9660a063828b33688996"
- },
- {
   "function": "actorStartGoal",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1240 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1880 under its own settings (the saved C: 165); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5339,15 +5330,6 @@
   "score_after": 125
  },
  {
-  "function": "sub_0801134C",
-  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
-  "by": "manual-76f690a4f2104472",
-  "created_at": 1797191007.193238,
-  "score_before": 6415,
-  "score_after": 5540,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fcf534b7775ec5d1656383b517bda9c4cc0c51b7addd9660a063828b33688996"
- },
- {
   "function": "objInitByType",
   "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
   "by": "manual-76f690a4f2104472",
@@ -5636,15 +5618,6 @@
   "score_before": 280,
   "score_after": 10,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:21e2b4ec1f91fbc3b378d56d5d93e41bb8276d1a78e9acedecf92624297b225d"
- },
- {
-  "function": "sub_0801134C",
-  "text": "held_zero_store child improves the best 5540 -> 5370; not worked further",
-  "by": "manual-06eea54954b34f35",
-  "created_at": 1797196588.23198,
-  "score_before": 5540,
-  "score_after": 5370,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fcf534b7775ec5d1656383b517bda9c4cc0c51b7addd9660a063828b33688996"
  },
  {
   "function": "sub_08000710",
@@ -8903,5 +8876,32 @@
   "score_before": 6052,
   "score_after": 8247,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f5a6bf8e997fc13f0d49aece5d80cbed4531d2d15ac3048b9e40450e92bcc9bc"
+ },
+ {
+  "function": "sub_0801134C",
+  "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, local_weight_ladder), score 6415 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383650.775692,
+  "score_before": 7625,
+  "score_after": 6415,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fcf534b7775ec5d1656383b517bda9c4cc0c51b7addd9660a063828b33688996"
+ },
+ {
+  "function": "sub_0801134C",
+  "text": "Improved by copying a pointer parameter into a second local read by one use (parameter_second_copy family); the saved best is the new seed.",
+  "by": "manual-76f690a4f2104472",
+  "created_at": 1797191007.193238,
+  "score_before": 6415,
+  "score_after": 5540,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fcf534b7775ec5d1656383b517bda9c4cc0c51b7addd9660a063828b33688996"
+ },
+ {
+  "function": "sub_0801134C",
+  "text": "held_zero_store child improves the best 5540 -> 5370; not worked further",
+  "by": "manual-06eea54954b34f35",
+  "created_at": 1797196588.23198,
+  "score_before": 5540,
+  "score_after": 5370,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:fcf534b7775ec5d1656383b517bda9c4cc0c51b7addd9660a063828b33688996"
  }
 ]
