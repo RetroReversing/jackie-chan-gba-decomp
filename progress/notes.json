@@ -8972,5 +8972,55 @@
   "created_at": 1797990487.814707,
   "score_before": 34480,
   "score_after": 34045
+ },
+ {
+  "function": "sub_08001B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-gn typed rewrite reaches the target's shape except one row: the first fade block keeps 'mov r0,r8; ldrh r2,[r6,#0xC]; orrs r0,r2' with mask 0xFFFF in r8. old_agbcc's combine folds 'mC |= 0xFFFF' to a plain constant store in every spelling tried (u16/s16/bitfield field, inline with u16 mask param, local mask, temp locals). Ingredients that match the rest: u32 *gRelocBase + resolve(slot,anchor) inline, f local = (Fade*)0x03004AE0, color local 0x1F, fields mC/mE u16 at 0xC/0xE, m10 0x10, m2C/m30.",
+  "by": "manual-1c1ba2a355b14b95",
+  "created_at": 1798067446.322883,
+  "score_before": 2425,
+  "score_after": 2425
+ },
+ {
+  "function": "sub_08001B50",
+  "text": "jc-go: typed C matches all but the mC|=0xFFFF sites. ~4000 spellings: in block 1 old_agbcc combine always folds the OR (mask const via LOG_LINK); no u16/s16/volatile/bitfield field, mask var type, inline helper or loop wrapper kept mov r0,r8; ldrh; orrs.",
+  "by": "manual-b1d49623b01f42b4",
+  "created_at": 1798068556.718077,
+  "score_before": 2425,
+  "score_after": 2425
+ },
+ {
+  "function": "sub_08001B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Typed source matches except the all-ones OR sites; combine folds block 1. See note.",
+  "by": "manual-b1d49623b01f42b4",
+  "created_at": 1798068560.923059,
+  "score_before": 2425,
+  "score_after": 2425
+ },
+ {
+  "function": "sub_08001B50",
+  "text": "jc-gt: saved best 20 (from 2425): typed rewrite with static inline resolve(slot,anchor) returning u32 (do{base=*anchor}while(0), then slot=(u16**)entry; return (u32)slot), a Ctl record at 0x03004AE0 via a local pointer set after the DISPCNT store, u8 level=0x1F and zero=0 locals. Only rows left: the handle halfword load register and the entry/return copy pair before the first stage field (target adds r0,r1; adds r4,r0). ~60 resolve spellings, a dead bit16 test (loses the r5 slot-address reuse), flags and prove_chain all (1287 children) did not move it.",
+  "by": "manual-30838bdac0ab4c8c",
+  "created_at": 1798072203.116209,
+  "score_before": 410,
+  "score_after": 20,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bb3ecbb92fd5e8e8b77e40e7d4ca1120a1d25975a5336417dd4ff5cbe0730a23"
+ },
+ {
+  "function": "sub_08001B50",
+  "text": "Saved 10 (was 20): resolve through a void helper gs(u16 **slot, u32 *anchor, Stage **out){...slot=(u16**)entry; *out=(Stage*)slot;} fixes the r0/r4 copy order. Only `ldrh r2,[r1]; adds r1,r2,r0` vs target `ldrh r1,[r1]; adds r1,r1,r0` left; ~2000 helper/type/statement variants unchanged.",
+  "by": "manual-bc1095cd268c4784",
+  "created_at": 1798075061.998705,
+  "score_before": 20,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:bb3ecbb92fd5e8e8b77e40e7d4ca1120a1d25975a5336417dd4ff5cbe0730a23"
+ },
+ {
+  "function": "sub_08001B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: prove_chain all (1406 children) no gain at 10. Volatile halfword load (*(vu16*)entry) keeps the load separate (15: base then in r2, load r0); u32 p/dead-bit16 forms lose OR sites. Only reload scratch r2 vs r1 left (greg: reload insn for the subreg mem add). Consider it reload round-robin state, not the C of the resolve.",
+  "by": "manual-041360c42abf469f",
+  "created_at": 1798079218.034548,
+  "score_before": 10,
+  "score_after": 10
  }
 ]

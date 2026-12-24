@@ -1,0 +1,108 @@
+typedef struct { u8 pad0[2]; u8 m2; u8 m3; u8 pad4[2]; u16 m6; u8 pad8[4]; u16 mC; u16 mE; u16 m10; u8 pad12[2]; s32 m14; s32 m18; u8 pad1C[0x10]; s32 m2C; s32 m30; } Ctl;
+typedef struct { u8 pad0[0x2C]; u8 ease; u8 pad2D[0x2F]; s32 x; s32 y; s32 z; u8 pad68[0x71]; u8 step; u8 padDA[0xE]; s32 pending; } Stage;
+extern u16 *D_03003E1C;
+extern u32 gRelocBase;
+extern u8 D_03005124;
+extern u8 D_03003E74;
+extern Ctl D_03004AE0;
+extern u8 D_03004B20[];
+extern u8 D_03003E80;
+extern s32 D_03003E58;
+extern s32 D_03003E84;
+extern u16 D_03004FD0;
+extern u16 D_03004FD4;
+extern s32 D_03003E04;
+void sub_08007D54(void);
+void sub_0801CCD6(Ctl *);
+void sub_0801CCBC(Ctl *);
+void sub_0801BBBA(u8 *);
+void sub_0801BE90(u8 *, s32);
+void sub_08001A3C(u8);
+void objSpawnEntity(s32);
+void sub_08002B78(void);
+void setEaseTarget(u8);
+void setEntryStepLevel(u8);
+void setPendingValue(s32);
+s32 spawnSpriteAt(s32, u16, u16, u16);
+void setCurrentEntryValue(s32);
+void spriteSelectSlot(s32);
+void actorCacheSpriteSlot(u16 *);
+void sub_08000800(void);
+void updateTrackedObjPos(void);
+
+static inline Stage * gs(u16 **slot, u32 *anchor) {
+    u16 *entry = *slot;
+    u32 base = *anchor;
+    if (entry) {
+        entry = (u16 *)(u32)*entry; if ((u32)entry & 0x10000) entry = 0; entry = (u16 *)((u32)entry + base);
+    }
+    slot = (u16 **)entry;
+    return (Stage *)slot;
+}
+void sub_08001B50(void) {
+    Stage *stage;
+    Stage *tmp;
+    u8 level;
+    u8 zero;
+    Ctl *ctl;
+    s32 a;
+    s32 b;
+    s32 mask;
+    u16 **slot;
+
+    sub_08007D54();
+    D_03005124 = 0;
+    *(vu16 *)0x04000000 = 0x1F40;
+    ctl = &D_03004AE0;
+    level = 0x1F;
+    zero = 0;
+    ctl->m10 = 0;
+    ctl->m2 = level;
+    ctl->m3 = level;
+    ctl->mC |= (mask = 0xFFFF);
+    ctl->mE = 0;
+    ctl->m6 = 9;
+    sub_0801CCD6(ctl);
+    *(vu16 *)0x04000050 = 0x1F40;
+    *(vu16 *)0x04000052 = 0x908;
+    D_03003E74 = zero;
+    sub_0801BBBA(D_03004B20);
+    sub_0801BE90(D_03004B20, 0);
+    sub_0801CCBC(ctl);
+    sub_08001A3C(D_03003E80);
+    objSpawnEntity(0x96);
+    objSpawnEntity(0x97);
+    sub_08002B78();
+    slot = &D_03003E1C;
+    *&stage = gs(slot, &gRelocBase);
+    setEaseTarget(stage->ease);
+    setEntryStepLevel(stage->step);
+    setPendingValue(stage->pending);
+    a = ctl->m2C;
+    b = ctl->m30;
+    if (a != 0) {
+        ctl->m14 = a;
+        ctl->mC |= mask;
+    }
+    if (b != 0) {
+        ctl->m18 = b;
+        ctl->mE |= mask;
+    }
+    ctl->m2 = level;
+    ctl->m3 = level;
+    ctl->m6 = 1;
+    sub_0801CCD6(ctl);
+    D_03003E58 = spawnSpriteAt(0x11, stage->x, stage->y, stage->z);
+    if (D_03003E84 != 0) {
+        setCurrentEntryValue((s32)sub_08000800);
+        spriteSelectSlot(1);
+    } else {
+        setCurrentEntryValue((s32)updateTrackedObjPos);
+        actorCacheSpriteSlot(*slot);
+    }
+    D_03004FD0 = 0;
+    D_03004FD4 = 0;
+    D_03003E04 = -1;
+}
+
+
