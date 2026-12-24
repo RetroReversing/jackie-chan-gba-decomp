@@ -33,9 +33,9 @@ typedef struct Obj {
 } Obj;
 
 extern u32 gRelocBase;
-extern const u8 D_083C5260[];
-s32 sub_08003964(void);
-s32 sub_0800397C(s32, s32);
+extern const u8 gActorWanderAnims[];
+s32 randNext(void);
+s32 randModulo(s32, s32);
 void sub_08010388(Obj *);
 
 static inline void SetAnim(Anim *anim, u8 id)
@@ -48,22 +48,28 @@ static inline void SetAnim(Anim *anim, u8 id)
 
 static inline u32 Rand(u32 n)
 {
-    return sub_0800397C(sub_08003964(), n);
+    return randModulo(randNext(), n);
 }
 
-void sub_08010234(Obj *obj)
+/**
+ * Starts a wander move with a random velocity. The actor gets a random vx from 0x100 to 0x1FE and a
+ * random vz below 0xFF, plus a short timer of 10 to 39 frames. Each axis may then stop at random, and
+ * the wander animation is set as in wanderStartMove. If both axes stop, the velocity is zeroed
+ * instead.
+ */
+void wanderStartRandomMove(Obj *obj)
 {
     Obj *self = obj;
-    s32 stop;
-    Obj *other;
-    u32 base;
-    u16 **anchor = &obj->handle;
-    u32 *bank = &gRelocBase;
+    s32 blockBits;
+    Obj *linked;
+    u32 relocBase;
+    u16 **handleSlot = &obj->handle;
+    u32 *relocBaseRef = &gRelocBase;
 
-    other = (Obj *)*anchor;
-    do { base = *bank; } while (0);
-    if (other != 0) { other = (Obj *)(u32)*(u16 *)other; if ((u32)other & 0x10000) base = 0; other = (Obj *)((u8 *)other + base); }
-    stop = 0;
+    linked = (Obj *)*handleSlot;
+    do { relocBase = *relocBaseRef; } while (0);
+    if (linked != 0) { linked = (Obj *)(u32)*(u16 *)linked; if ((u32)linked & 0x10000) relocBase = 0; linked = (Obj *)((u8 *)linked + relocBase); }
+    blockBits = 0;
     obj->vx = Rand(0xFF) + 0x100;
     obj->vz = Rand(0xFF);
     obj->timer = 0x78;
@@ -72,14 +78,14 @@ void sub_08010234(Obj *obj)
     else if (!(self->flags & 0x1010))
         self->b5 = 0;
     else
-        stop = 1;
+        blockBits = 1;
     if (!(self->flags & 0x404) && Rand(0xFF) <= 0x7E)
         self->b3 = 1;
     else if (!(self->flags & 0x202))
         self->b3 = 0;
     else
-        stop |= 2;
-    if (stop == 3) {
+        blockBits |= 2;
+    if (blockBits == 3) {
         self->vx = 0;
         self->vy = 0;
         self->vz = 0;
@@ -87,13 +93,13 @@ void sub_08010234(Obj *obj)
         obj->timer = Rand(0x1E) + 0xA;
         {
             Anim *anim;
-            u8 id = D_083C5260[self->handle != 0 ? 3 : 2];
+            u8 id = gActorWanderAnims[self->handle != 0 ? 3 : 2];
             anim = obj->anim;
             if (anim->id != id)
                 SetAnim(anim, id);
         }
-        if (self->handle != 0 && other->anim->id != 3)
-            SetAnim(other->anim, 3);
+        if (self->handle != 0 && linked->anim->id != 3)
+            SetAnim(linked->anim, 3);
         obj->callback = sub_08010388;
     }
 }

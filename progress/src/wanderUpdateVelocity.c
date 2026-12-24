@@ -39,7 +39,7 @@ void sub_080117D0(Actor *);
 s32 sub_08009834(Actor *, s32, s32);
 s32 sub_08003964(void);
 s32 sub_0800397C(s32, s32);
-void sub_08010234(Actor *);
+void wanderStartRandomMove(Actor *);
 void sub_080110A8(Actor *);
 void sub_080118E0(Actor *);
 
@@ -137,7 +137,7 @@ void wanderUpdateVelocity(Actor *actor) {
             setAnim(self->spr, ANIMS[actor->child != 0]);
             if (actor->child)
                 setAnim(child->spr, 5);
-            self->state = sub_08010234;
+            self->state = wanderStartRandomMove;
         }
     } else {
         if (isAttacking) {

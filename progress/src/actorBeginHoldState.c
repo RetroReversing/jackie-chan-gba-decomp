@@ -22,7 +22,7 @@ void actorCheckHoldFlag(void);
 /**
  * Starts the hold state for an actor: sets its hold timer to 0xF, copies bit 0 of the object's flags
  * into the actor's flag bit 3, resets the object's counters and clears flag bit 3 of the object, then
- * installs actorCheckHoldFlag as the next callback. Called from sub_0801A400 when the actor should pause.
+ * installs actorCheckHoldFlag as the next callback. Called from actorChooseNextState when the actor should pause.
  */
 void actorBeginHoldState(struct Ent_0801A55C *actor) {
     struct Obj_0801A55C *o;

@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 s32 objPickLinkedAnim(void *, M2C_UNK *);                /* extern */
-extern M2C_UNK sub_080104A8;
+extern M2C_UNK actorWanderOutOfRange;
 
 /**
  * Step callback that tries to start a linked animation on the object via objPickLinkedAnim. If none
- * starts, it makes sub_080104A8 the object's next step at +0x20.
+ * starts, it makes actorWanderOutOfRange the object's next step at +0x20.
  */
 void objLinkedAnimOrFallback(void *obj) {
-    if (objPickLinkedAnim(obj, &sub_080104A8) == 0) {
-        M2C_FIELD(obj, M2C_UNK **, 0x20) = &sub_080104A8;
+    if (objPickLinkedAnim(obj, &actorWanderOutOfRange) == 0) {
+        M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorWanderOutOfRange;
     }
 }

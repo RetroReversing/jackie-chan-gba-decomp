@@ -19,7 +19,7 @@ extern const u16 D_08022666;
 extern const u16 D_08022668;
 void actorStartInit(Obj *);
 void actorStartTimedAnim(Obj *);
-s32 sub_0800D3BC(Obj *);
+s32 actorSyncBodyToSprite(Obj *);
 void sub_0800D504(Obj *, s32);
 void objTryAllocSlot(s32);
 void objRunAltCallback(Obj *);
@@ -123,7 +123,7 @@ void sub_0800A800(Obj *obj) {
             }
         }
     } else if (obj->timer == 0x14) {
-        if (sub_0800D3BC(self) != 0 || (8 & self->data->flags)) {
+        if (actorSyncBodyToSprite(self) != 0 || (8 & self->data->flags)) {
             obj->timer = 0;
         }
     }

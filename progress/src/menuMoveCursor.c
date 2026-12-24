@@ -15,7 +15,12 @@ extern u32 gRelocBase;
 #define KEEP(v) dead = dead2 + (u32)(v); dead2 = dead;
 #define SPR(h) ((u32)((Obj *)(h))->m18)
 #define S(p) ((Spr *)(p))
-s32 sub_08003998(Menu *m) {
+/**
+ * Handles Up and Down presses on a menu: it moves the cursor through the menu's entries, wrapping at
+ * the ends, and updates the highlighted sprite. When A is pressed instead, it confirms the current
+ * entry and runs the matching screen handler. It always returns 0.
+ */
+s32 menuMoveCursor(Menu *m) {
     u32 r0 = 0, r1 = 0, r2 = 0, r3 = 0, r4 = 0, r5 = 0, r6 = 0, r7 = 0, ip = 0, k;
     u32 dead, dead2 = 0x5A5A;
     k = gKeysPressed;

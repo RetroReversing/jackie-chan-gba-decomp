@@ -26,7 +26,13 @@ static inline void setAnim(Obj *o, u8 anim) {
     s->flags &= ~8;
 }
 
-void sub_080134A0(Obj *obj) {
+/**
+ * Per-frame state step for an actor that may have a linked partner. When the actor is not busy, it
+ * clears its movement state. If there is a partner, it switches the partner to its idle animation and
+ * marks it. It then counts down the state and chooses the next callback: a spawn-slot setup, a
+ * level-countdown tick, or a randomized target. Called from objInitByKind and objBeginSlotUpdate.
+ */
+void actorStepLinkedState(Obj *obj) {
     Obj *self = obj;
     u16 **slot;
     u32 *bp;

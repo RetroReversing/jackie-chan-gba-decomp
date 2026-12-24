@@ -66,7 +66,7 @@ void objNoopInitHandler(Obj *);
 void objNoopInitHookB(Obj *);
 void objSetKindAnim(Obj *);
 void objCleanupSprite(Obj *);
-void sub_080134A0(Obj *);
+void actorStepLinkedState(Obj *);
 void actorSuspend(Obj *);
 
 extern Rec gObjAnimTable[];
@@ -119,7 +119,7 @@ void objInitByKind(Obj *arg0) {
     arg0->f3C = objNoopInitHandler;
     arg0->f40 = objNoopInitHookB;
     arg0->f94 = objCleanupSprite;
-    arg0->f90 = sub_080134A0;
+    arg0->f90 = actorStepLinkedState;
     arg0->b29_3 = 0;
     arg0->b29_0 = 0;
     arg0->b29_4 = 0;

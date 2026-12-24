@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
-<title id="title">932 / 1,146 functions matched (81.3%)</title>
+<title id="title">933 / 1,146 functions matched (81.4%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="330" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">932 / 1,146 functions matched (81.3%)</text>
+<text x="20" y="59" font-size="16">933 / 1,146 functions matched (81.4%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="650.611" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="651.309" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 932</text>
+<text x="36" y="118" font-size="13">Matched: 933</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 157</text>
+<text x="236" y="118" font-size="13">Attempt: 156</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 57</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -143,7 +143,7 @@
 <g><title>spriteBeyondLimit: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08000CE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildCodeWithCheck: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08000E44: {&#x27;matched&#x27;: 1}</title>
@@ -365,7 +365,7 @@
 <g><title>randModulo: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08003998: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuMoveCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08003ADC: {&#x27;matched&#x27;: 1}</title>
@@ -383,8 +383,8 @@
 <g><title>runTitleSelect: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08003FAC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="440.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_08003FAC: {&#x27;matched&#x27;: 1}</title>
+<rect x="440.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>maybeRunSceneReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -1181,7 +1181,7 @@
 <g><title>sub_0800D284: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800D3BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorSyncBodyToSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800D504: {&#x27;matched&#x27;: 1}</title>
@@ -1190,7 +1190,7 @@
 <g><title>scriptCursorInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800D698: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorFollowLink: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800D804: {&#x27;matched&#x27;: 1}</title>
@@ -1373,16 +1373,16 @@
 <g><title>wanderPickNextAction: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080100E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorPickWanderAction: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08010234: {&#x27;matched&#x27;: 1}</title>
+<g><title>wanderStartRandomMove: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08010388: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080104A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorWanderOutOfRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>wanderCountdownTick: {&#x27;matched&#x27;: 1}</title>
@@ -1625,7 +1625,7 @@
 <g><title>objTickTimedAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080134A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorStepLinkedState: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorRandomizeTarget: {&#x27;matched&#x27;: 1}</title>
@@ -2618,7 +2618,7 @@
 <g><title>sub_0801A320: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A400: {&#x27;matched&#x27;: 1}</title>
+<g><title>actorChooseNextState: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorBeginHoldState: {&#x27;matched&#x27;: 1}</title>

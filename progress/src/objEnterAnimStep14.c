@@ -35,7 +35,7 @@ typedef struct {
 
 /**
  * Puts the object into sprite state 14 and installs sub_0801A7BC as the next step. It clears the
- * sprite's extra fields and the 0x08 bit of its flag byte. Called from sub_0801A400 when the object
+ * sprite's extra fields and the 0x08 bit of its flag byte. Called from actorChooseNextState when the object
  * needs to switch to this state.
  */
 void objEnterAnimStep14(void *obj) {

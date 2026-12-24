@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-extern M2C_UNK sub_080134A0;
+extern M2C_UNK actorStepLinkedState;
 
 /**
  * Callback stored at +0x90 by sub_08013920 that starts the object's slot update. It installs
- * sub_080134A0 as the per-frame update at +0x90 and allocates slot 0x17 when the byte at +0x2C is
+ * actorStepLinkedState as the per-frame update at +0x90 and allocates slot 0x17 when the byte at +0x2C is
  * zero.
  */
 void objBeginSlotUpdate(void *obj) {
-    M2C_FIELD(obj, M2C_UNK **, 0x90) = &sub_080134A0;
+    M2C_FIELD(obj, M2C_UNK **, 0x90) = &actorStepLinkedState;
     if (M2C_FIELD(obj, u8 *, 0x2C) == 0) {
         objTryAllocSlot(0x17);
     }

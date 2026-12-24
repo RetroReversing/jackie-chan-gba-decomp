@@ -6,8 +6,8 @@
 - **Compiler:** old_agbcc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 932 matching function(s), 162 best attempt(s)
-- **Completion:** 932 / 1,146 functions (81.3%). 22 set aside, excluded from completion.
+- **Progress:** 933 matching function(s), 161 best attempt(s)
+- **Completion:** 933 / 1,146 functions (81.4%). 22 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)

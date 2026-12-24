@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798128956.278095,
- "revision": 6251,
+ "saved_at": 1798129115.2681558,
+ "revision": 6276,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1737,16 +1737,6 @@
     "-ffixed-r9",
     "-ffixed-r10"
    ]
-  },
-  "51836:134269564": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "sub_0800CA7C",
-   "vram": 134269564
   }
  },
  "instructions": "",
@@ -1915,8 +1905,7 @@
   "local_source_17179870336": "common_local_source_17179870336.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -2104,10 +2093,10 @@
    "matched_by": "manual-3efa15d160174704",
    "readable": true
   },
-  "sub_08000CE8": {
+  "buildCodeWithCheck": {
    "vram": 134221032,
    "matched_by": "manual-d96540016192419a",
-   "readable": false
+   "readable": true
   },
   "sub_08000E44": {
    "vram": 134221380,
@@ -2474,10 +2463,10 @@
    "matched_by": "manual-3efa15d160174704",
    "readable": true
   },
-  "sub_08003998": {
+  "menuMoveCursor": {
    "vram": 134232472,
    "matched_by": "manual-63937e16dd26410d",
-   "readable": false
+   "readable": true
   },
   "sub_08003ADC": {
    "vram": 134232796,
@@ -2506,8 +2495,8 @@
   },
   "sub_08003FAC": {
    "vram": 134234028,
-   "best_score": 190,
-   "best_by": "manual-d8b56e10fbb44498"
+   "matched_by": "manual-d8b56e10fbb44498",
+   "readable": false
   },
   "maybeRunSceneReset": {
    "vram": 134234508,
@@ -3632,7 +3621,7 @@
   "objInitCallbackState": {
    "vram": 134266236,
    "matched_by": "manual-4f66d1f21a644f96",
-   "readable": false
+   "readable": true
   },
   "actorInitAnim": {
    "vram": 134266564,
@@ -3829,10 +3818,10 @@
    "matched_by": "manual-4f66d1f21a644f96",
    "readable": false
   },
-  "sub_0800D3BC": {
+  "actorSyncBodyToSprite": {
    "vram": 134271932,
    "matched_by": "manual-4f66d1f21a644f96",
-   "readable": false
+   "readable": true
   },
   "sub_0800D504": {
    "vram": 134272260,
@@ -3844,10 +3833,10 @@
    "matched_by": "manual-9e7e8e3f96214ace",
    "readable": true
   },
-  "sub_0800D698": {
+  "actorFollowLink": {
    "vram": 134272664,
    "matched_by": "manual-4f66d1f21a644f96",
-   "readable": false
+   "readable": true
   },
   "sub_0800D804": {
    "vram": 134273028,
@@ -3947,7 +3936,7 @@
   "loadSequenceStage": {
    "vram": 134276020,
    "matched_by": "manual-5b46157021484556",
-   "readable": false
+   "readable": true
   },
   "advanceSequenceStage": {
    "vram": 134276392,
@@ -4137,7 +4126,7 @@
   "wanderStartMove": {
    "vram": 134282192,
    "matched_by": "manual-84a675c3516349dd",
-   "readable": false
+   "readable": true
   },
   "sub_0800FD2C": {
    "vram": 134282540,
@@ -4149,25 +4138,25 @@
    "matched_by": "manual-85707de43300471e",
    "readable": true
   },
-  "sub_080100E0": {
+  "actorPickWanderAction": {
    "vram": 134283488,
    "matched_by": "manual-6007333985094e6c",
-   "readable": false
+   "readable": true
   },
-  "sub_08010234": {
+  "wanderStartRandomMove": {
    "vram": 134283828,
    "matched_by": "manual-b5b1eec679db4a32",
-   "readable": false
+   "readable": true
   },
   "sub_08010388": {
    "vram": 134284168,
    "matched_by": "manual-2d1f94c274b844cd",
    "readable": false
   },
-  "sub_080104A8": {
+  "actorWanderOutOfRange": {
    "vram": 134284456,
    "matched_by": "manual-ff2e37e3107d4013",
-   "readable": false
+   "readable": true
   },
   "wanderCountdownTick": {
    "vram": 134284784,
@@ -4569,10 +4558,10 @@
    "matched_by": "manual-393f6dde4bcc4b1a",
    "readable": true
   },
-  "sub_080134A0": {
+  "actorStepLinkedState": {
    "vram": 134296736,
    "matched_by": "manual-9e0ffa689deb4df8",
-   "readable": false
+   "readable": true
   },
   "actorRandomizeTarget": {
    "vram": 134297088,
@@ -6219,10 +6208,10 @@
    "matched_by": "manual-041360c42abf469f",
    "readable": false
   },
-  "sub_0801A400": {
+  "actorChooseNextState": {
    "vram": 134325248,
    "matched_by": "manual-4a86ac923d314079",
-   "readable": false
+   "readable": true
   },
   "actorBeginHoldState": {
    "vram": 134325596,
@@ -7156,8 +7145,8 @@
   },
   "sub_0801EBF8": {
    "vram": 134343672,
-   "best_score": 1000,
-   "best_by": ""
+   "best_score": 700,
+   "best_by": "manual-fb8f9c2b285e42b0"
   },
   "sub_0801EC54": {
    "vram": 134343764,
@@ -7791,7 +7780,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08000CE8",
+   "name": "buildCodeWithCheck",
    "vram": 134221032,
    "size": 348,
    "status": "open"
@@ -8235,7 +8224,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08003998",
+   "name": "menuMoveCursor",
    "vram": 134232472,
    "size": 324,
    "status": "open"
@@ -9867,7 +9856,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800D3BC",
+   "name": "actorSyncBodyToSprite",
    "vram": 134271932,
    "size": 326,
    "status": "open"
@@ -9885,7 +9874,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800D698",
+   "name": "actorFollowLink",
    "vram": 134272664,
    "size": 364,
    "status": "open"
@@ -10251,13 +10240,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080100E0",
+   "name": "actorPickWanderAction",
    "vram": 134283488,
    "size": 340,
    "status": "open"
   },
   {
-   "name": "sub_08010234",
+   "name": "wanderStartRandomMove",
    "vram": 134283828,
    "size": 340,
    "status": "open"
@@ -10269,7 +10258,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080104A8",
+   "name": "actorWanderOutOfRange",
    "vram": 134284456,
    "size": 328,
    "status": "open"
@@ -10755,7 +10744,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080134A0",
+   "name": "actorStepLinkedState",
    "vram": 134296736,
    "size": 352,
    "status": "open"
@@ -12741,7 +12730,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801A400",
+   "name": "actorChooseNextState",
    "vram": 134325248,
    "size": 348,
    "status": "open"
@@ -15029,6 +15018,12 @@
    "kind": "func"
   },
   {
+   "name": "buildCodeWithCheck",
+   "address": 134221032,
+   "size": 348,
+   "kind": "func"
+  },
+  {
    "name": "slotBufInit",
    "address": 134221832,
    "size": 62,
@@ -15374,6 +15369,12 @@
    "name": "randModulo",
    "address": 134232444,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "menuMoveCursor",
+   "address": 134232472,
+   "size": 324,
    "kind": "func"
   },
   {
@@ -16769,9 +16770,21 @@
    "kind": "func"
   },
   {
+   "name": "actorSyncBodyToSprite",
+   "address": 134271932,
+   "size": 326,
+   "kind": "func"
+  },
+  {
    "name": "scriptCursorInit",
    "address": 134272532,
    "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "actorFollowLink",
+   "address": 134272664,
+   "size": 364,
    "kind": "func"
   },
   {
@@ -17084,6 +17097,24 @@
    "name": "wanderPickNextAction",
    "address": 134282748,
    "size": 740,
+   "kind": "func"
+  },
+  {
+   "name": "actorPickWanderAction",
+   "address": 134283488,
+   "size": 340,
+   "kind": "func"
+  },
+  {
+   "name": "wanderStartRandomMove",
+   "address": 134283828,
+   "size": 340,
+   "kind": "func"
+  },
+  {
+   "name": "actorWanderOutOfRange",
+   "address": 134284456,
+   "size": 328,
    "kind": "func"
   },
   {
@@ -17510,6 +17541,12 @@
    "name": "objTickTimedAnim",
    "address": 134296592,
    "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "actorStepLinkedState",
+   "address": 134296736,
+   "size": 352,
    "kind": "func"
   },
   {
@@ -19295,6 +19332,12 @@
    "kind": "func"
   },
   {
+   "name": "actorChooseNextState",
+   "address": 134325248,
+   "size": 348,
+   "kind": "func"
+  },
+  {
    "name": "actorBeginHoldState",
    "address": 134325596,
    "size": 76,
@@ -20322,12 +20365,12 @@
   },
   {
    "address": 50353008,
-   "type": "Rec[]",
+   "type": "struct Slot[]",
    "source": "match"
   },
   {
    "address": 50353064,
-   "type": "Range",
+   "type": "struct Range",
    "source": "match"
   },
   {

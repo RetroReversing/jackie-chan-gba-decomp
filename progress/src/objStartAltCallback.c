@@ -16,18 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0800D3BC();                                 /* extern */
+s32 actorSyncBodyToSprite();                                 /* extern */
 M2C_UNK sub_08020D3C(void *);                       /* extern */
 extern M2C_UNK objRunAltCallback;
 extern M2C_UNK objInitCallbackState;
 
 /**
- * Starts the object's alternate callback when sub_0800D3BC succeeds. It sets the callback slot at 0x24
+ * Starts the object's alternate callback when actorSyncBodyToSprite succeeds. It sets the callback slot at 0x24
  * to objInitCallbackState and the slot at 0x20 to objRunAltCallback, then calls objRunAltCallback once
  * on this frame.
  */
 void objStartAltCallback(void *obj) {
-    if (sub_0800D3BC() != 0) {
+    if (actorSyncBodyToSprite() != 0) {
         M2C_FIELD(obj, M2C_UNK **, 0x24) = &objInitCallbackState;
         M2C_FIELD(obj, M2C_UNK **, 0x20) = &objRunAltCallback;
         ((void (*)()) (M2C_FIELD(obj, M2C_UNK **, 0x20)))(obj);

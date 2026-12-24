@@ -20,7 +20,7 @@ M2C_UNK sub_08013874();                             /* extern */
 
 /**
  * Puts an object at its spawn point: it writes Y 0x200 to +0x68 and X 0x250 to +0x6C, clears the +0x70
- * word, then calls sub_08013874 to finish setup. Called from sub_080134A0.
+ * word, then calls sub_08013874 to finish setup. Called from actorStepLinkedState.
  */
 void objSetSpawnPos(void *obj) {
     M2C_FIELD(obj, s32 *, 0x68) = 0x200;

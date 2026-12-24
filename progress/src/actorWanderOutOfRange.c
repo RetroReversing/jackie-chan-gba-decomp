@@ -1,4 +1,4 @@
-extern u32 D_03000000;
+extern u32 gRelocBase;
 
 struct Spr {
     u8 pad0[8];
@@ -23,16 +23,17 @@ struct Obj {
     u16 *link;
 };
 
-extern u32 sub_08003964(void);
-extern u32 sub_0800397C(u32, u32);
+extern u32 randNext(void);
+extern u32 randModulo(u32, u32);
 extern s32 sub_08009834(struct Obj *, s32, s32);
 extern void sub_08011990(struct Obj *);
 
 struct Range { u16 pad0[2]; u16 lo; u16 hi; };
+extern struct Range wanderRange;
 
 static inline u32 RandN(u32 n)
 {
-    return sub_0800397C(sub_08003964(), n);
+    return randModulo(randNext(), n);
 }
 
 static inline u32 RandRange(u32 a, u32 b)
@@ -68,24 +69,30 @@ static inline void SetAnim(struct Spr *s, u8 anim)
     }
 }
 
-void sub_080104A8(struct Obj *obj)
+/**
+ * Per-frame wander step for an actor whose target is out of range. Its range check sets bits for which
+ * side the target is on, and for each side the actor may start moving along x with a random speed from
+ * wanderRange. It then sets its animation and its linked actor's. When the target is in range, it
+ * hands off to sub_08011990.
+ */
+void actorWanderOutOfRange(struct Obj *actor)
 {
-    struct Obj *self = obj;
-    struct Obj *other = Resolve(&obj->link, &D_03000000);
-    s32 r = sub_08009834(obj, 0x50, 4);
+    struct Obj *self = actor;
+    struct Obj *other = Resolve(&actor->link, &gRelocBase);
+    s32 r = sub_08009834(actor, 0x50, 4);
 
     if (r & 3) {
-        if ((r & 1) && !(obj->f58 & 0x808)) {
-            self->x = RandRange(((struct Range *)0x030053A8)->lo, ((struct Range *)0x030053A8)->hi);
+        if ((r & 1) && !(actor->f58 & 0x808)) {
+            self->x = RandRange(wanderRange.lo, wanderRange.hi);
             self->b5 = 1;
         } else if ((r & 2) && !(self->f58 & 0x1010)) {
-            self->x = RandRange(((struct Range *)0x030053A8)->lo, ((struct Range *)0x030053A8)->hi);
+            self->x = RandRange(wanderRange.lo, wanderRange.hi);
             self->b5 = 0;
         }
-        SetAnim(obj->spr, 2);
+        SetAnim(actor->spr, 2);
         if (self->link != NULL)
             SetAnim(other->spr, 3);
     } else {
-        sub_08011990(obj);
+        sub_08011990(actor);
     }
 }

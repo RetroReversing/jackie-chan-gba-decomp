@@ -37,6 +37,11 @@ return (Obj *)o;
 }
 
 
+/**
+ * Loads the scene for a sequence stage. It resets the background and display registers, loads two
+ * background entries, spawns and places the stage's entity, then runs the choice prompt between
+ * applying and clearing the stage's start values, and finally destroys the stage's objects.
+ */
 void loadSequenceStage(void) {
 Screen *__base_D_03004AE0;
 u32 a, b;

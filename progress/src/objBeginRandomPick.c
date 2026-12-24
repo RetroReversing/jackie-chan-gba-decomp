@@ -22,7 +22,7 @@ typedef struct { unsigned char pad_0[8]; signed char field_8; signed char field_
 /**
  * Starts the random-pick phase of an object: sets flag bit 4 in its state byte at offset 0x29, sets
  * its sprite animation to 2, loads a 10-tick countdown at offset 0x2B, and installs
- * objPickRandomCallback as the update callback. Called from sub_0801A400.
+ * objPickRandomCallback as the update callback. Called from actorChooseNextState.
  */
 void objBeginRandomPick(void *obj) {
     s32 lit0_;

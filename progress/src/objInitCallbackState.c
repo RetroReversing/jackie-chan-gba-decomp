@@ -44,54 +44,60 @@ extern s32 D_03000C14;
 extern s32 D_03005230;
 void sub_0800B9D0(void *);
 
-#define other ((Actor *)h)
-void objInitCallbackState(Actor *self)
+#define other ((Actor *)linkedAddr)
+/**
+ * Puts an actor into its callback state after the sprite and flip setup. It resets the motion fields
+ * and sets the sprite's animation id by its linked actor: 0x18 with no linked actor, 0x26 when the
+ * linked actor is type 4 (which also clears that actor's sprite), and 0x43 otherwise. It then makes
+ * the linked actor's flip match this one, and sets the callback to sub_0800B9D0.
+ */
+void objInitCallbackState(Actor *actor)
 {
-    u32 h;
-    u32 flip;
+    u32 linkedAddr;
+    u32 curFlip;
     s32 zero;
 
-    if (self->linked != NULL) {
-        u32 *bank = &gRelocBase;
-        u32 base;
-        h = (u32)self->linked;
-        base = *bank;
-        if ((u16)h & 0x10000) h = 0;
-        if (h) {
-            h = *(u16 *)h;
-            if ((u16)h & 0x10000) h = 0;
-            h += base;
-        } if ((u16)base & 0x20000) ((DeadEnd *)base)();
+    if (actor->linked != NULL) {
+        u32 *relocBaseRef = &gRelocBase;
+        u32 relocBase;
+        linkedAddr = (u32)actor->linked;
+        relocBase = *relocBaseRef;
+        if ((u16)linkedAddr & 0x10000) linkedAddr = 0;
+        if (linkedAddr) {
+            linkedAddr = *(u16 *)linkedAddr;
+            if ((u16)linkedAddr & 0x10000) linkedAddr = 0;
+            linkedAddr += relocBase;
+        } if ((u16)relocBase & 0x20000) ((DeadEnd *)relocBase)();
     } else {
-        h = 0;
+        linkedAddr = 0;
     }
-    self->m30 = 0;
+    actor->m30 = 0;
     D_03000C14 = 0;
     D_03005230 = 0;
-    self->d2 = 0;
-    self->m68 = 0;
-    self->m6C = 0;
-    self->m70 = 0;
-    flip = self->flip;
-    if (flip != (self->sprite->flagsC & 1)) {
-        if (flip)
-            self->flip = 0;
+    actor->d2 = 0;
+    actor->m68 = 0;
+    actor->m6C = 0;
+    actor->m70 = 0;
+    curFlip = actor->flip;
+    if (curFlip != (actor->sprite->flagsC & 1)) {
+        if (curFlip)
+            actor->flip = 0;
         else
-            self->flip = 1;
+            actor->flip = 1;
     }
-    self->b0 = 1;
-    self->b4 = 1;
+    actor->b0 = 1;
+    actor->b4 = 1;
     zero = 0;
-    self->mE0 = zero;
-    self->m2B = zero;
+    actor->mE0 = zero;
+    actor->m2B = zero;
     if (other == NULL) {
-        Sprite *s = self->sprite;
+        Sprite *s = actor->sprite;
         s->m8 = 0x18;
         s->m9 = 0;
         s->mB = 0;
         s->flagsC &= ~8;
     } else if (other->type == 4) {
-        Sprite *s = self->sprite;
+        Sprite *s = actor->sprite;
         s->m8 = 0x26;
         do { s->m9 = 0; } while (0);
         s->mB = 0;
@@ -104,7 +110,7 @@ void objInitCallbackState(Actor *self)
         t->flagsC &= ~8;
         }
     } else {
-        Sprite *s = self->sprite;
+        Sprite *s = actor->sprite;
         s->m8 = 0x43;
         s->m9 = 0;
         s->mB = 0;
@@ -112,7 +118,7 @@ void objInitCallbackState(Actor *self)
     }
     if (other != NULL) {
         other->sprite->flagsC &= ~0x10;
-        if (self->sprite->flagsC & 1) {
+        if (actor->sprite->flagsC & 1) {
             other->sprite->flagsC |= 1;
             other->flip = 1;
         } else {
@@ -121,6 +127,5 @@ void objInitCallbackState(Actor *self)
         }
         other->c0 = 0;
     }
-    self->callback = sub_0800B9D0;
+    actor->callback = sub_0800B9D0;
 }
-

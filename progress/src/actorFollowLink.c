@@ -47,8 +47,14 @@ static inline Actor *getLink(Actor *a) {
     return r;
 }
 
-void sub_0800D698(Actor *arg0) {
-    Actor *self = arg0;
+/**
+ * Per-frame update for an actor that is linked to a partner. When the partner exists, it places the
+ * partner beside the parent using a frame offset from the parent's sprite record and sets the
+ * partner's velocity from the change in position. If the parent has no partner, it runs the init
+ * callback instead.
+ */
+void actorFollowLink(Actor *parent) {
+    Actor *self = parent;
     Actor *obj;
     u16 *h;
     s32 oldX;
@@ -57,10 +63,10 @@ void sub_0800D698(Actor *arg0) {
     s32 v;
     u8 *rec;
 
-    if (arg0->link) {
+    if (parent->link) {
         u32 *bank = &gRelocBase;
         u32 base;
-        obj = (Actor *)arg0->link;
+        obj = (Actor *)parent->link;
         do { base = *bank; } while (0);
         if ((u16)(u32)obj & 0x10000) obj = 0;
         if (obj) {
@@ -75,11 +81,11 @@ void sub_0800D698(Actor *arg0) {
     oldZ = self->z;
     if (obj == NULL)
     {
-        objInitCallbackState(arg0);
+        objInitCallbackState(parent);
         return;
     }
     obj->m58 = 0;
-    rec = sub_0801C2F8(D_03004B20, arg0->m18);
+    rec = sub_0801C2F8(D_03004B20, parent->m18);
     if (rec[3] != 0)
     {
         u8 *p = rec + rec[4];
@@ -145,10 +151,10 @@ void sub_0800D698(Actor *arg0) {
         sub_0800522C(self, 0, 0);
         return;
     }
-    if (arg0->m18[0xC] & 8)
+    if (parent->m18[0xC] & 8)
     {
         self->d1 = 1;
-        objInitCallbackState(arg0);
+        objInitCallbackState(parent);
     }
 }
 

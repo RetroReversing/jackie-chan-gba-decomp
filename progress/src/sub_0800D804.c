@@ -29,7 +29,7 @@ typedef struct Actor {
 extern u32 gRelocBase;
 void objInitCallbackState(Actor *);
 Record *sub_0801C2F8(void *, Sprite *);
-void sub_0800D698(Actor *);
+void actorFollowLink(Actor *);
 void sub_0800522C(Actor *, s32, s32);
 
 static inline Actor *resolve(u16 **slot, u32 *anchor) {
@@ -63,8 +63,8 @@ void sub_0800D804(Actor *a) {
         other->step = 0;
         if (other->onDrop)
             other->onDrop(other);
-        sub_0800D698(a);
-        b->step = sub_0800D698;
+        actorFollowLink(a);
+        b->step = actorFollowLink;
     } else if (other->flags & 6) {
         other->x = x;
         other->y = y;

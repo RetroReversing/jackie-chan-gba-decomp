@@ -17,18 +17,18 @@ extern f32 m2c_fbits;
 #endif
 
 s32 objPickLinkedAnim(void *, M2C_UNK *);                /* extern */
-extern M2C_UNK sub_080100E0;
+extern M2C_UNK actorPickWanderAction;
 
 /**
  * Clears three state words on an actor (offsets 0x68 to 0x70), then starts a linked animation through
- * objPickLinkedAnim. If that call starts nothing, it installs sub_080100E0 as the actor's state
+ * objPickLinkedAnim. If that call starts nothing, it installs actorPickWanderAction as the actor's state
  * callback at offset 0x20. Called when an actor's animation state is reset.
  */
 void actorResetAnimState(void *actor) {
     M2C_FIELD(actor, s32 *, 0x68) = 0;
     M2C_FIELD(actor, s32 *, 0x6C) = 0;
     M2C_FIELD(actor, s32 *, 0x70) = 0;
-    if (objPickLinkedAnim(actor, &sub_080100E0) == 0) {
-        M2C_FIELD(actor, M2C_UNK **, 0x20) = &sub_080100E0;
+    if (objPickLinkedAnim(actor, &actorPickWanderAction) == 0) {
+        M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorPickWanderAction;
     }
 }

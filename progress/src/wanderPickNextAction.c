@@ -24,7 +24,7 @@ s32 sub_080098B0(Actor *, s32, s32);
 s32 sub_08009834(Actor *, s32, s32);
 s32 sub_08009798(Actor *);
 void sub_08011AC8(Actor *);
-void sub_08011924(void); void sub_08010CAC(void); void sub_08010D20(void); void sub_08010234(void); void sub_080116FC(void);
+void sub_08011924(void); void sub_08010CAC(void); void sub_08010D20(void); void wanderStartRandomMove(void); void sub_080116FC(void);
 
 static inline Actor *resolve(u16 *h) {
     u32 base = gRelocBase;
@@ -114,7 +114,7 @@ void wanderPickNextAction(Actor *actor) {
         }
         return;
     }
-    if (roll < D_08022B89[idleRateShift] + 0x15) actor->f20 = sub_08010234;
+    if (roll < D_08022B89[idleRateShift] + 0x15) actor->f20 = wanderStartRandomMove;
     if (sub_08009834(self, 0x2D, 3)) {
         s32 wanderX = randRange(((Range *)0x030053A8)->lo, ((Range *)0x030053A8)->hi);
         s32 wanderY = randRange(((Range *)0x030053A8)->lo2, ((Range *)0x030053A8)->hi2);

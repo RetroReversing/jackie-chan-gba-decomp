@@ -38,82 +38,88 @@ void sub_08005654(void *, s32, s32);
 void sub_08005EA0(void *, void *);
 Info *sub_0801C2F8(void *, Spr *);
 
-s32 sub_0800D3BC(Actor *o) {
-    Actor *a = o;
+/**
+ * Moves an actor's collision body to match its sprite. The body goes to the actor's position offset by
+ * the sprite's hit box, and the body's direction flags (0x20 for z, 0x10 for y, 0x8 for x in f28)
+ * record which way each axis moved. If the move is blocked (f58 bits 0x2 or 0x4), the body goes back
+ * to its old position. Returns -1 when the sprite has a hit box, otherwise 0.
+ */
+s32 actorSyncBodyToSprite(Actor *actor) {
+    Actor *self = actor;
     Body *body;
     Info *info;
     u8 *box;
-    u8 dx;
-    s8 dy;
+    u8 boxDx;
+    s8 boxDy;
     u32 oldx, oldy, oldz;
     u32 v;
-    u8 *p;
+    u8 *flagsPtr;
     s32 f;
 
-    if (a->handle) {
-        u32 *bank = &gRelocBase;
-        u32 base;
-        body = (Body *)a->handle;
-        do { base = *bank; } while (0);
+    if (self->handle) {
+        u32 *relocBaseRef = &gRelocBase;
+        u32 relocBase;
+        body = (Body *)self->handle;
+        do { relocBase = *relocBaseRef; } while (0);
         if ((u16)(u32)body & 0x10000) body = 0;
         if (body) {
             body = (Body *)(u32)*(u16 *)body;
             if ((u16)(u32)body & 0x10000) body = 0;
-            body = (Body *)((u32)body + base);
-        } if ((u16)base & 0x20000) ((DeadEnd *)base)();
+            body = (Body *)((u32)body + relocBase);
+        } if ((u16)relocBase & 0x20000) ((DeadEnd *)relocBase)();
     } else
         body = 0;
-    info = sub_0801C2F8(D_03004B20, a->spr);
+    info = sub_0801C2F8(D_03004B20, self->spr);
     if (info->count) {
         box = (u8 *)info + info->off;
-        if (!(o->spr->flags & 1))
-            dx = box[1];
+        if (!(actor->spr->flags & 1))
+            boxDx = box[1];
         else
-            dx = -box[1];
-        dy = -box[2];
+            boxDx = -box[1];
+        boxDy = -box[2];
         oldx = body->x;
         oldy = body->y;
         oldz = body->z;
-        body->x = o->x + (s16)((s8)dx << 8);
-        body->y = o->y + (s16)(dy << 8);
-        v = o->z;
+        body->x = actor->x + (s16)((s8)boxDx << 8);
+        body->y = actor->y + (s16)(boxDy << 8);
+        v = actor->z;
         body->z = v;
         if (v >= oldz) {
             body->dz = v - oldz;
-            p = &body->f28;
+            flagsPtr = &body->f28;
             f = 0x20;
-            f |= *p;
-            *p = f;
+            f |= *flagsPtr;
+            *flagsPtr = f;
         } else {
             body->dz = oldz - v;
-            p = &body->f28;
+            flagsPtr = &body->f28;
             f = ~0x20;
-            f &= *p;
-            *p = f;
+            f &= *flagsPtr;
+            *flagsPtr = f;
         }
         v = body->y;
         if (v >= oldy) {
             body->dy = v - oldy;
             f = ~0x10;
-            f &= *p;
-            *p = f;
+            f &= *flagsPtr;
+            *flagsPtr = f;
         } else {
             body->dy = oldy - v;
             f = 0x10;
-            f |= *p;
-            *p = f;
+            f |= *flagsPtr;
+            *flagsPtr = f;
         }
         v = body->x;
         if (v >= oldx) {
             body->dx = v - oldx;
             f = ~8;
-            f &= *p;
-            *p = f;
+            f &= *flagsPtr;
+            *flagsPtr = f;
         } else {
             body->dx = oldx - v;
             f = 8;
-            f |= *p;
-            *p = f;
+            f |= *flagsPtr;
+            *flagsPtr = f;
         }
         sub_08005EA0(body, &body->f58);
         body->dz = 0;
@@ -124,11 +130,10 @@ s32 sub_0800D3BC(Actor *o) {
             body->y = oldy;
             body->z = oldz;
         }
-        sub_08005654(o, D_0802264C[0], D_0802264E[0]);
-        *(volatile u8 *)&o->f2B = *(volatile u8 *)&o->f2B;
-        o->d1 = 0;
+        sub_08005654(actor, D_0802264C[0], D_0802264E[0]);
+        *(volatile u8 *)&actor->f2B = *(volatile u8 *)&actor->f2B;
+        actor->d1 = 0;
         return -1;
     }
     return 0;
 }
-

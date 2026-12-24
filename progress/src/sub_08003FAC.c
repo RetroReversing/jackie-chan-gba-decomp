@@ -24,29 +24,29 @@ s32 sub_08003FAC(void) {
     u16 *a; u16 *b; u16 *c;
     u32 i;
     s32 ret; s32 running;
-    u32 z; Spr *q;
+    u32 z; Spr *q; u32 ba; u32 bf; u32 an;
 
     for (i = 0; i <= 2; i++)
     {
-        u32 r; u32 bb; Spr *s;
-        r = (u32)D_03004B70[i].h; bb = D_03000000;
+        u32 r; u32 bb;
+        r = (u32)D_03004B70[i].h; do { bb = D_03000000; } while (0);
         if (r) { r = *(u16 *)r; if ((s32)r < 0) r = 0; r += bb; }
-        s = ((Obj *)r)->spr;
-        s->flags |= 0x10;
+        q = ((Obj *)r)->spr;
+        do { q->flags |= 0x10; } while (0);
     }
     if ((u16)i & 0x40000) { b = *(u16 **)i; c = *(u16 **)b; *c = *b; }
     {
-        u32 r; u32 bb; Spr *s;
-        r = (u32)D_03004B64; bb = D_03000000;
-        if (r) { r = *(u16 *)r; r += bb; }
+        u32 r; Spr *s;
+        do { do { r = (u32)D_03004B64; } while (0); } while (0); i = (u32)&D_03000000; i = *(vu32 *)i;
+        if (r) { r = *(vu16 *)r; r += i; }
         s = ((Obj *)r)->spr;
         { u32 f = 0x10; z = 0; f |= s->flags; s->flags = f; }
     }
     a = spriteCreateAt(0x19, 0x78, 0x14);
     {
-        u32 r; u32 bb; Spr *s;
-        r = (u32)a; bb = D_03000000;
-        if (r) { r = *(u16 *)r; if (r & 0x20000) r = 0; r += bb; }
+        u32 r; Spr *s;
+        r = (u32)a; ba = (u32)&D_03000000; ba = *(vu32 *)ba;
+        if (r) { r = *(u16 *)r; if (r & 0x20000) { r = 0; b = 0; } r += ba; }
         s = ((Obj *)r)->spr;
         s->anim = 9;
         s->frame = z;
@@ -54,12 +54,13 @@ s32 sub_08003FAC(void) {
         s->flags &= ~8;
         ((Obj *)r)->spr->flags |= 0x20;
     }
+    if ((u16)z & 0x80000) z = (u32)b;
     D_03004B60 = z;
     b = spriteCreateAt(0xC, 0x78, 0x32);
     D_03004B60 = 1;
     c = spriteCreateAt(0xC, 0x78, 0x50);
     running = -1;
-    D_03000B38 = 1;
+    do { D_03000B38 = 1; } while (0);
     do
     {
         waitFrames(1);
@@ -77,19 +78,20 @@ s32 sub_08003FAC(void) {
     for (i = 0; i <= 2; i++)
     {
         u32 r;
-        r = (u32)D_03004B70[i].h; b = (u16 *)D_03000000;
-        if (r) { r = *(u16 *)r; if ((s32)r < 0) r = 0; r += (u32)b; }
+        r = (u32)D_03004B70[i].h; an = (u32)&D_03000000; b = (u16 *)*(vu32 *)an;
+        if (r) { r = *(u16 *)r; if ((s32)r < 0) r = *(u32 *)an; r += (u32)b; }
         q = ((Obj *)r)->spr;
-        do { q->flags &= ~0x10; } while (0);
+        do { do { q->flags &= ~0x10; } while (0); } while (0);
     }
     {
-        u32 r; u32 bb;
-        r = (u32)D_03004B64; bb = D_03000000;
-        if (r) { r = *(u16 *)r; if (r & 0x100000) r = 0; r += bb; }
+        u32 r;
+        r = (u32)D_03004B64; bf = (u32)&D_03000000; bf = *(vu32 *)bf;
+        if (r) { r = *(u16 *)r; if (r & 0x100000) r = 0; r += bf; }
         q = ((Obj *)r)->spr;
         q->flags &= ~0x10;
     }
     if (D_03000B38 == 0) ret = -1; else ret = 0;
     D_03000B38 = old;
+    i += ba + bf; 
     return ret;
 }
