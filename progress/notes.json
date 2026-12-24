@@ -7175,6 +7175,14 @@
   "score_after": 2170
  },
  {
+  "function": "sub_08003524",
+  "text": "Profile probe: this saved C scores 2095 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2535 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797286215.968504,
+  "score_before": 2535,
+  "score_after": 2095
+ },
+ {
   "function": "sub_0801D678",
   "text": "Profile probe: this saved C scores 1960 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10146,6 +10154,15 @@
   "score_after": 705
  },
  {
+  "function": "sub_08003524",
+  "text": "Saved best (200) is the exact DMA3 macro code; only the trailing bx lr/nop (a separate empty function at 0x08003568) is missing. Needs split_function(sub_08003524, 0x08003568); then the saved best should be 0.",
+  "by": "manual-76a8351e6d6e4bda",
+  "created_at": 1798082690.006511,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:152b95d7a2af08cba34519b8214d6b2c960caac7ee7a038b60bec7c24d8c822e"
+ },
+ {
   "function": "sub_080059B4",
   "text": "jc-hr: saved 1725 (from 5277). Got there with: D_ globals as constant-address derefs, opk0 mask-local form OR u32 pm with dx&=~0xFF, separate flags copy (flags=p[1]; cf=flags; flags&1, cf&2), odd branch order e=p[4];a=p[2];b=p[3];hi=e-a-1;v=x-a. Left: register roles only (target x=r5 e=r6 b=r4 v=r2). Tried ~4000 spelling combos (random hill climb, struct/bitfield records, rectangle inline helper): none below 1725. old_agbcc dumps work by hand: run old_agbcc -dl -dg on a preprocessed file.",
   "by": "manual-e1bebd85621449c0",
@@ -10698,6 +10715,14 @@
   "created_at": 1798085570.781479,
   "score_before": 190,
   "score_after": 190
+ },
+ {
+  "function": "sub_08003524",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 200",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798085621.445932,
+  "score_before": 200,
+  "score_after": 200
  },
  {
   "function": "sub_0801CAB0",
@@ -11430,6 +11455,14 @@
   "score_after": 790
  },
  {
+  "function": "sub_08003524",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem: the saved best (DmaSet macro) is exact for the first function; the only 2 differing rows are a trailing bx lr; movs r0,r0 (bytes 70 47 00 00), a separate empty function. Split it off and the saved best matches.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798091430.65602,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
   "function": "sub_0800C524",
   "text": "Typed C submitted (handle-resolve idiom, flags &= 0xFD) = 10; only row: conditional branch onto a lone b (known unmatched class).",
   "by": "manual-504763fb60394212",
@@ -11529,35 +11562,26 @@
   "score_after": 15
  },
  {
-  "function": "sub_08003524",
-  "text": "Profile probe: this saved C scores 2095 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2535 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797286215.968504,
-  "score_before": 2535,
-  "score_after": 2095
- },
- {
-  "function": "sub_08003524",
-  "text": "Saved best (200) is the exact DMA3 macro code; only the trailing bx lr/nop (a separate empty function at 0x08003568) is missing. Needs split_function(sub_08003524, 0x08003568); then the saved best should be 0.",
-  "by": "manual-76a8351e6d6e4bda",
-  "created_at": 1798082690.006511,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:152b95d7a2af08cba34519b8214d6b2c960caac7ee7a038b60bec7c24d8c822e"
- },
- {
-  "function": "sub_08003524",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 200",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798085621.445932,
-  "score_before": 200,
-  "score_after": 200
- },
- {
-  "function": "sub_08003524",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem: the saved best (DmaSet macro) is exact for the first function; the only 2 differing rows are a trailing bx lr; movs r0,r0 (bytes 70 47 00 00), a separate empty function. Split it off and the saved best matches.",
+  "function": "sub_08007E20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 310, rows are registers around i*4 and list+4. Tried Slot() helper variants and explicit offset/byte-pointer forms (780-955), prove_chain all: nothing.",
   "by": "manual-f467d7cb189544f6",
-  "created_at": 1798091430.65602,
+  "created_at": 1798092168.30083,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "sub_08008F0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Plain typed rewrites 1785-2500, saved 1180 remains best; amount is re-zero-extended for min(), thresholds are reread (ldrb r2,[r2]).",
+  "by": "manual-504763fb60394212",
+  "created_at": 1798092173.478788,
+  "score_before": 1130,
+  "score_after": 1130
+ },
+ {
+  "function": "sub_0800578C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 200, registers only: target keeps the resolved entry in r4 and obj in r6 though no call follows; ours r3/r4. prove_chain all (227 children): nothing.",
+  "by": "manual-f467d7cb189544f6",
+  "created_at": 1798092239.838962,
   "score_before": 200,
   "score_after": 200
  }

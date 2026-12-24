@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798092120.195967,
- "revision": 5430,
+ "saved_at": 1798092252.486303,
+ "revision": 5438,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1678,16 +1678,6 @@
     "-mthumb-interwork",
     "-O2"
    ]
-  },
-  "13604:134231332": {
-   "toolchain": "old_agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "sub_08003524",
-   "vram": 134231332
   }
  },
  "instructions": "",
@@ -1850,8 +1840,7 @@
   "local_source_17179870305": "common_local_source_17179870305.h",
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
-  "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870341": "common_local_source_17179870341.h"
  },
  "functions": {
   "sub_08000258": {
@@ -2151,8 +2140,13 @@
   },
   "sub_08002004": {
    "vram": 134225924,
-   "best_score": 4500,
-   "best_by": "autopilot"
+   "matched_by": "manual-93aa8a950bb94233",
+   "readable": false
+  },
+  "func_08002028": {
+   "vram": 134225960,
+   "best_score": 10,
+   "best_by": "manual-1590616e4b5b4ae0"
   },
   "easeCurrentTowardTarget": {
    "vram": 134226056,
@@ -2691,7 +2685,7 @@
   },
   "sub_080059B4": {
    "vram": 134240692,
-   "best_score": 560,
+   "best_score": 425,
    "best_by": "manual-141df8de58684a17"
   },
   "lookupObjCell": {
@@ -4736,8 +4730,13 @@
   },
   "sub_08015200": {
    "vram": 134304256,
-   "best_score": 3000,
-   "best_by": ""
+   "matched_by": "manual-93aa8a950bb94233",
+   "readable": false
+  },
+  "func_0801522C": {
+   "vram": 134304300,
+   "best_score": 1225,
+   "best_by": "manual-93aa8a950bb94233"
   },
   "actorInitPhase3": {
    "vram": 134304360,
@@ -7830,7 +7829,13 @@
   {
    "name": "sub_08002004",
    "vram": 134225924,
-   "size": 130,
+   "size": 36,
+   "status": "open"
+  },
+  {
+   "name": "func_08002028",
+   "vram": 134225960,
+   "size": 94,
    "status": "open"
   },
   {
@@ -10944,7 +10949,13 @@
   {
    "name": "sub_08015200",
    "vram": 134304256,
-   "size": 104,
+   "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "func_0801522C",
+   "vram": 134304300,
+   "size": 60,
    "status": "open"
   },
   {

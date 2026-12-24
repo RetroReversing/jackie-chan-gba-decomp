@@ -14,8 +14,9 @@ static inline s32 hitLayer(u16 id, s32 off, s32 left, s32 right, u32 y, s32 bott
     u8 b;
     s32 lo; s32 hi; s32 v;
 
-    p = sub_0801C9C6(id);
-    base = p + *(s16 *)(p + off);
+    base = sub_0801C9C6(id);
+    base += *(s16 *)(base + off);
+    if ((u16)(s32)base & 0x10000) base++;
     p = base;
     x = *p;
     if (x != 0xFF) do {
@@ -46,7 +47,9 @@ static inline s32 hitLayer(u16 id, s32 off, s32 left, s32 right, u32 y, s32 bott
         }
 do {
 do {
+do {
         p += 4;
+} while (0);
         x = *p;
 } while (0);
 } while (0);
@@ -65,9 +68,9 @@ s32 sub_080059B4(u32 pos, s32 dx, s32 py, s32 dz) {
     s32 off = ((pos >> 11) << 1) + 2;
     s32 hit;
 
-    do { do { hit = hitLayer(D_03003E64, off, left, right, y, bottom, top); } while (0); } while (0);
+    do { do { do { hit = hitLayer(D_03003E64, off, left, right, y, bottom, top); } while (0); } while (0); } while (0);
     if (hit == 0 && D_03003DF4 != 0) {
-        hit = hitLayer(D_03003DF4, off, left, right, y, bottom, top);
+        do { do { do { hit = hitLayer(D_03003DF4, off, left, right, y, bottom, top); } while (0); } while (0); } while (0);
         if (hit == 0) {
             if (D_03003DEC != 0) hit = hitLayer(D_03003DEC, off, left, right, y, bottom, top);
             if (hit == 0 && D_03003E5C != 0)

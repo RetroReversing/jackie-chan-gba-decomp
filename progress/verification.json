@@ -2052,6 +2052,78 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_08002004": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "3c0a5cdac263755d2a81f774eb98541ccd94e553bc9f859d83deb5cb59d9c89a",
+   "recorded_at": 1798092139.8479,
+   "attempt_id": 17179881328,
+   "source_sha256": "677147dd79499111c0beefe6dbff0f1c4005bcf5040d113f2bb4954d047b1221",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "90479643c700784582bd9e6e7e6c8d8cf8fb88c523be8dd010f64514330b7661",
+   "relocations_sha256": "6cb18e7c428cf7c563e0625504891dc36e67c0f7387ae25cfb55b161f012e025",
+   "vram": 134225924,
+   "unit": "rom",
+   "mode": "rom"
+  },
   "easeCurrentTowardTarget": {
    "format": 1,
    "verdict": "exact",
@@ -30277,6 +30349,78 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_08015200": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3"
+   },
+   "symbols_sha256": "d2c2f7593269c702687575e1a0207a3f7ace914ca07efb89cf6bfebe64212795",
+   "recorded_at": 1798092141.543374,
+   "attempt_id": 17179881329,
+   "source_sha256": "52de58059e4e2b3b765a39fae5d9e26829bbd6cd07fb4eeb2cd89175fcb79edd",
+   "header_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827",
+   "context_version": 134,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "48178032e3c32cb62360ac633d5870a6f43c0e2fad9b027a59f7759ac7e64054",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "f6f5c7bc566269530ddb13b76fc3d05cc22c11e3",
+     "game_code": "AJCE",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/Volumes/Data/Toolchains/decompnet/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/Volumes/Data/Toolchains/decompnet/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/Volumes/Data/Toolchains/decompnet/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ca952574221e44b53ade4014d9966badcaeda12cc1dda92ac225e470a034f827"
+   },
+   "target_sha256": "ebbc4db39becc2ece77607ce43135a81139e97dd6383ae38cb1a229ebc8e31b4",
+   "relocations_sha256": "07507b42504b37eea990a515abc362a4a071d1fa9863f9005a8bd2ebb85d53b5",
+   "vram": 134304256,
+   "unit": "rom",
+   "mode": "rom"
+  },
   "actorInitPhase3": {
    "format": 1,
    "verdict": "exact",
@@ -52796,6 +52940,7 @@
   "a4bb4a07d1f361c57fc1195ff7c7d334f8bec1068e6500cf6d404b0223156a62": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK sub_08018ED0(s32);                          /* extern */\nM2C_UNK seqSetCueId(s32);                          /* extern */\n\n/**\n * Restarts the current scene: it clears the sequence cue with seqSetCueId, then calls sub_08018ED0\n * with the scene pointer stored at 0x03003E00. Called from the scene-change path at sub_080015C4.\n */\nvoid sceneRestartCurrent(void) {\n    seqSetCueId(0xFF);\n    sub_08018ED0(*(s32 *)0x03003E00);\n}",
   "779010518c5a72f9fd7e34042ee00bd85e65dbe10348d6680b98ec6dbb5ae26c": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK memCopy(M2C_UNK *, M2C_UNK *, s32);    /* extern */\n\n/**\n * Resets the save snapshot at 0x03003C90 (gSaveSnapshot) to the 0x15C-byte default block stored in ROM\n * at 0x080221C4. It stages the defaults in a stack buffer and copies them into the snapshot.\n */\nvoid resetSaveSnapshot(void) {\n    u8 buffer[0x15C];\n\n    memCopy(&buffer, (M2C_UNK *)0x080221C4, 0x15C);\n    memCopy((M2C_UNK *)0x03003C90, &buffer, 0x15C);\n}",
   "3895a5914c86dff4dd305935ad7ce2c1f29e7083c9db3e5c4ab7385aba6dc12e": "extern u8 *gRelocBase;\nstruct R { u8 pad[0xE8]; s32 mE8; u8 padEC[0x10]; s32 mFC; };\nextern u8 D_03003DF8;\nextern s32 D_03003E14;\nextern u8 gSequenceStage;\nextern s32 gSequenceJumpPending;\nextern u16 *curActorPtr;\n\n/* Copies two per-stage values into the current actor (curActorPtr, at the fixed address 0x03003E1C).\n   The first value (D_03003E14) is cleared unless the sequence is on a stage that keeps it:\n   1, 3, 6 or 0xD, or stage 0 with a jump pending. */\nvoid curActorCopyStageVars(void) {\n    u16 **actorSlot = (u16 **)0x03003E1C;\n    u8 **b = &gRelocBase;\n    u32 p = (u32)*actorSlot;\n    u8 *base = *b;\n    if (p) { p = *(u16 *)p; if (p & 0x10000) p = 0; p += (u32)base; }\n    if (gSequenceStage != 1 && gSequenceStage != 3 && gSequenceStage != 6 && gSequenceStage != 0xD\n        && (gSequenceStage != 0 || gSequenceJumpPending == 0)) {\n        D_03003E14 = 0;\n    }\n    ((struct R *)p)->mE8 = D_03003E14;\n    ((struct R *)p)->mFC = D_03003DF8;\n}",
+  "677147dd79499111c0beefe6dbff0f1c4005bcf5040d113f2bb4954d047b1221": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK sub_08018ED0(s32);                          /* extern */\nM2C_UNK seqSetCueId(s32);                          /* extern */\n\nvoid sub_08002004(void) {\n    if (*(s32 *)0x03003E60 != 0) {\n        seqSetCueId(0xFF);\n        sub_08018ED0(0x08374BD4);\n    }\n}",
   "6d5427f06b97299924c9088e05216bef23a17b11d3bd0c5ae17ddee1accaa20a": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 gRelocBase;\nextern u8 gEaseCurrent;\nextern u8 gEaseTarget;\n\nextern u8 gEaseCurve[];\n\nstatic inline u16 *resolve_entry(u16 **slot, u32 *anchor) {\n    u16 *entry;\n    u32 base;\n    entry = *slot;\n    do { base = *anchor; } while (0);\n    if (entry) {\n        entry = (u16 *)(u32)*entry;\n        if ((u32)entry & 0x10000) entry = 0;\n        entry = (u16 *)((u32)entry + base);\n    }\n    return entry;\n}\n\nextern u16 *D_03000A54;\n\n/**\n * Moves gEaseCurrent one step toward gEaseTarget: big gaps move by a fraction of the distance, small\n * gaps by 1. It then writes the curve value for the new position into the entry's +9 byte. It is run\n * once a frame from sub_080032F8.\n */\nvoid easeCurrentTowardTarget(void) {\n    u8 __repair_narrow_0;\n    s16 diff;\n    s16 temp_r2;\n    u16 *rec;\n    u8 cur;\n    u8 temp;\n\n    diff = gEaseTarget - gEaseCurrent;\n    cur = gEaseCurrent;\n    do { temp_r2 = diff;\n    if (temp_r2 != 0) {\n        if ((u32) (u16) (temp_r2 + 0xF) > 0x1EU) {\n            if ((s32) temp_r2 > 0) {\n                int stepped;\n                stepped = cur + (u16) ((s32) (diff << 0x10) >> 0x14);\n                gEaseCurrent = stepped;\n            } else {\n                gEaseCurrent = (cur - ((u32) ((0 - temp_r2) << 0xC) >> 0x10));\n            }\n        } else if ((s32) temp_r2 < 0) {\n            gEaseCurrent = (cur - 1);\n        } else {\n            gEaseCurrent = (cur + 1);\n        }\n        rec = resolve_entry((u16 **)&(D_03000A54), (u32 *)&gRelocBase);\n        __repair_narrow_0 = (u8) gEaseCurve[gEaseCurrent];\n        M2C_FIELD(M2C_FIELD(rec, M2C_UNK **, 0x18), u8 *, 9) = __repair_narrow_0;\n    } } while (0);\n}",
   "fdc87085757dddb03b915ca3ad72598b87c0c181fb4dca2f95c7b89ddb4e665c": "typedef struct { u8 pad[2]; u8 m2; u8 pad2[9]; u8 flags; } Sprite;\ntypedef struct { u8 pad[0x18]; Sprite *spr; } Obj;\n\nextern u16 *sub_08004550(s32, s32, s32);\nextern u16 *D_03000A54;\nextern u32 gRelocBase;\nextern u8 gEaseCurrent;\nextern u8 gEaseTarget;\nextern s32 D_03004FC0;\n\nstatic inline u16 *resolve_entry(u16 **slot, u32 *anchor) {\n    u16 *entry;\n    u32 base;\n    entry = *slot;\n    do { base = *anchor; } while (0);\n    if (entry) {\n        entry = (u16 *)(u32)*entry;\n        if ((u32)entry & 0x10000) entry = 0;\n        entry = (u16 *)((u32)entry + base);\n    }\n    return entry;\n}\n\n/**\n * Creates the sprite object for the ease effect and stores it in D_03000A54. It sets the sprite's flag\n * bits (0x20, plus 0x10 when D_03004FC0 is set) and resets the ease globals gEaseCurrent and\n * gEaseTarget to zero.\n */\nvoid setupEaseSprite(void) {\n    Obj *obj;\n    D_03000A54 = sub_08004550(0x13, 0x2B, 0xC);\n    obj = (Obj *)resolve_entry(&D_03000A54, &gRelocBase);\n    obj->spr->flags |= 0x20;\n    obj->spr->m2 = 1;\n    obj->spr->flags |= 1;\n    if (D_03004FC0 != 0)\n        obj->spr->flags |= 0x10;\n    gEaseCurrent = 0;\n    gEaseTarget = 0;\n}\n",
   "74519a4a5bde9f89d66ed704a7444bf69ac99df92eecba35ccd66a49e04ac891": "typedef struct {\n    u8 pad0[8];\n    u8 anim;\n    u8 frame;\n    u8 padA;\n    u8 timer;\n    u8 b0 : 1;\n    u8 b1 : 1;\n    u8 b2 : 1;\n    u8 b3 : 1;\n    u8 b4 : 1;\n    u8 b5 : 3;\n} Sprite;\ntypedef struct Obj Obj;\nstruct Obj {\n    u8 f0 : 1;\n    u8 f1 : 7;\n    u8 pad1[2];\n    u8 state;\n    u8 flag;\n    u8 pad5[0x13];\n    Sprite *sprite;\n    u8 pad1C[8];\n    void *cb;\n};\nextern u32 gRelocBase;\nextern s32 D_03003E8C;\nextern s32 D_03003E78;\nextern u8 gCmdByte;\nextern s32 sub_0801CE9C(s32);\nextern void sub_08003CA4(s32, s32);\nextern void sub_080032A0(void);\nextern s32 D_03000A98;\n\nstatic inline void setAnim(Sprite *s, u8 anim) {\n    s->anim = anim;\n    s->frame = 0;\n    s->timer = 0;\n    *((u8 *)s + 0xC) &= 0xF7;\n}\n\nstatic inline void *resolveA(u16 **slot, u32 *anchor) {\n    u32 e = (u32)*slot; u32 base; do { base = *anchor; } while (0); if (e) { e = *(vu16 *)e; e += base; } return (void *)e;\n}\n\nstatic inline void *resolveB(u16 **slot, u32 *anchor) {\n    u32 e = (u32)*slot; u32 base; do { base = *anchor; } while (0); if (e) { e = *(vu16 *)e; e += base; } return (void *)e;\n}\n\nstatic inline s32 valid(u8 v) {\n    s32 r = 0;\n    if (v != 0xFF)\n        r--;\n    return r;\n}\n\nstatic inline void setState(Obj *o, void *cb, s8 flag) {\n    s32 size = flag; size <<= 8; o->state = 0xC2; o->flag = flag; o->cb = cb; { s32 *d = (s32 *)0x03000A98; *d = sub_0801CE9C(size); }\n}\n\nvoid sub_080026BC(void) {\n    Obj *obj;\n    u32 anchor;\n    s32 cmd;\n    s32 mask;\n    s32 zz;\n\n    if (*(s32 *)0x03003E8C == 0 && (zz = *(s32 *)0x03003E78) == 0) {\n        cmd = *(vu8 *)0x03000AA0;\n        if (valid((u8)cmd)) {\n            do { do { \n            { u16 **sl = (u16 **)0x03003E1C; u8 *p; anchor = (u32)&gRelocBase; p = (u8 *)((Obj *)resolveA(sl, (u32 *)anchor))->sprite + 0xC; mask = 0xEF; *p = mask & *p; } } while (0);\n            do { do { { u32 e = *(u32 *)0x03000A58; anchor = *(u32 *)anchor; if (e) { e = *(u16 *)e; if (e & 0x10000) e = 0; e += anchor; } obj = (Obj *)e; } } while (0); } while (0);\n            { u8 *p = (u8 *)obj->sprite + 0xC; *p = mask & *p; }\n            { Sprite *sp = obj->sprite; sp->anim = cmd; sp->frame = zz; sp->timer = zz; *((u8 *)sp + 0xC) &= 0xF7; } } while (0);\n            {\n                s32 flag;\n                void *cb;\n                s32 size;\n                cb = sub_080032A0;\n                flag = 1;\n                size = flag << 8;\n                do { obj->state = 0xC2; } while (0);\n                do { do { obj->flag = flag; } while (0); } while (0);\n                do { do { obj->cb = cb; } while (0); } while (0);\n                do { cmd = 0x03000A98; } while (0);\n                *(s32 *)cmd = sub_0801CE9C(size);\n            }\n            sub_08003CA4(*(s32 *)0x03000A98, 2);\n            do { do { obj->f0 = 0; } while (0); } while (0);\n            { u8 *p = (u8 *)obj->sprite + 0xC; mask &= *p; *p = mask; }\n        }\n    }\n}\n\n",
@@ -53253,6 +53398,7 @@
   "1343797c000c4af9412e1d2fea2aadbadf9541477e5c228b529fbf67ef450e4e": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK objResetAnimAndWait;\n\n/**\n * Checks bit 0x08 of the anim record that the actor points to at +0x18. If it is set, the actor gets a\n * wait value of 0x28 at +0x122 and its callback switches to objResetAnimAndWait. Used by the\n * anim-start paths: objStartRandomAnim, actorStartAnimWait and actorInitTrackAnim.\n */\nvoid actorWaitAnimFlag(void *actor) {\n    if (8 & M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 0xC)) {\n        M2C_FIELD(actor, s16 *, 0x122) = 0x28;\n        M2C_FIELD(actor, M2C_UNK **, 0x20) = &objResetAnimAndWait;\n    }\n}",
   "4d84ed1dfbe0f0a964de0d5fd011a5a70ff07bbc9e12d07316c25a3d70735722": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK actorUpdateFacingIfFlagged;\nextern M2C_UNK actorInitPhase3;\n\n/**\n * Picks the next init callback for an actor and clears its motion and facing state. If the actor's\n * +0x2C flag is zero, the callback becomes actorInitPhase3; otherwise it sets the sprite's anim to 3\n * and installs actorUpdateFacingIfFlagged. It is the object's +0x90 handler, set up in\n * objInitHandlers.\n */\nvoid actorDispatchInit(void *actor) {\n    M2C_UNK *nextCallback;\n    void *sprite;\n\n    if (M2C_FIELD(actor, u8 *, 0x2C) == 0) {\n        nextCallback = &actorInitPhase3;\n    } else {\n        M2C_FIELD(actor, s32 *, 0x68) = 0;\n        M2C_FIELD(actor, s32 *, 0x70) = 0;\n        M2C_FIELD(actor, u8 *, 0x28) = (u8) (0x7F & M2C_FIELD(actor, u8 *, 0x28));\n        sprite = M2C_FIELD(actor, M2C_UNK **, 0x18);\n        M2C_FIELD(sprite, s8 *, 8) = 3;\n        M2C_FIELD(sprite, s8 *, 9) = 0;\n        M2C_FIELD(sprite, s8 *, 0xB) = 0;\n        M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sprite, u8 *, 0xC));\n        nextCallback = &actorUpdateFacingIfFlagged;\n    }\n    M2C_FIELD(actor, M2C_UNK **, 0x20) = nextCallback;\n}",
   "968cb504747833df00650cf1d575515347cf962d9c4a02dfa353d01083435435": "extern void actorUpdateFacing(void *, u16 *);\nextern void sub_08015200(void);\nextern u16 *curActorPtr;\nextern s32 gRelocBase;\n\nstatic inline u16 *resolve_entry(u16 **slot, u32 *anchor) {\n    u16 *entry;\n    u32 base;\n    entry = *slot;\n    do { base = *anchor; } while (0);\n    if (entry) {\n        entry = (u16 *)(u32)*entry;\n        if ((u32)entry & 0x10000) entry = 0;\n        entry = (u16 *)((u32)entry + base);\n    }\n    return entry;\n}\n\n/**\n * Refreshes an actor's facing when its sprite has flag bit 8 set: it marks the actor's facing flag,\n * calls actorUpdateFacing with the current actor target, and installs sub_08015200 as the actor's\n * callback. Otherwise it does nothing. Called by sub_080150F4.\n */\nvoid actorUpdateFacingIfFlagged(void *arg0_in) {\n  void * arg0;\n    u16 *target;\n    s32 base;\n    u8 *facingFlags;\n\n  arg0 = arg0_in;\n  arg0_in = 0;\n    target = resolve_entry((u16 **)&curActorPtr, (u32 *)&gRelocBase);\n    if (8 & *(u8 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0xC)) {\n        facingFlags = (u8 *)arg0 + 0x28;\n        *facingFlags = (u8)(0x80 | *facingFlags);\n        actorUpdateFacing(arg0, target);\n        *(void (**)(void))((u8 *)arg0 + 0x20) = sub_08015200;\n    }\n}",
+  "52de58059e4e2b3b765a39fae5d9e26829bbd6cd07fb4eeb2cd89175fcb79edd": "/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */\ntypedef struct {\n    char pad0[0x18];\n    void *m18;\n    char pad1C[0x4];\n    s32 m20;\n    char pad24[0x5];\n    u8 m29;\n} Rec_sub_08015200_arg0;\ntypedef struct {\n    char pad0[0x8];\n    s8 m8;\n    s8 m9;\n    char padA[0x1];\n    s8 mB;\n    u8 mC;\n} Rec_sub_08015200_temp_r2;\n\nvoid sub_08015200(void *arg0) {\n    s32 lit0_;\n    void *temp_r2;\n\n    temp_r2 = (((Rec_sub_08015200_arg0 *) arg0)->m18);\n    lit0_ = 9;\n    (((Rec_sub_08015200_temp_r2 *) temp_r2)->m8) = lit0_;\n    (((Rec_sub_08015200_temp_r2 *) temp_r2)->m9) = 0;\n    (((Rec_sub_08015200_temp_r2 *) temp_r2)->mB) = 0;\n    (((Rec_sub_08015200_temp_r2 *) temp_r2)->mC) = (u8) (0xF7 & (((Rec_sub_08015200_temp_r2 *) temp_r2)->mC));\n    (((Rec_sub_08015200_arg0 *) arg0)->m29) = (u8) (4 | (((Rec_sub_08015200_arg0 *) arg0)->m29));\n    (((Rec_sub_08015200_arg0 *) arg0)->m20) = 0x0801522D;\n}\n",
   "90d58b984f754056788ff597779836d25f3a1b6a7bd030f3683d689a5745d1b7": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK sub_0801812C();                             /* extern */\nextern M2C_UNK actorPhase1Start;\n\n/**\n * Starts phase 3 for an actor: sets the global phase byte to 3, runs sub_0801812C, clears the motion\n * fields, plays anim 7 and installs actorPhase1Start as the next callback.\n */\nvoid actorInitPhase3(void *actor) {\n    s32 phase;\n    u8 __repair_narrow_0;\n    u8 __repair_narrow_1;\n    void *sprite;\n\n    phase = 3;\n    *(s8 *)0x03003C80 = phase;\n    sub_0801812C();\n    __repair_narrow_0 = (u8) (0x7F & M2C_FIELD(actor, u8 *, 0x28));\n    M2C_FIELD(actor, u8 *, 0x28) = __repair_narrow_0;\n    __repair_narrow_1 = (u8) (8 | M2C_FIELD(actor, u8 *, 0));\n    M2C_FIELD(actor, u8 *, 0) = __repair_narrow_1;\n    M2C_FIELD(actor, s32 *, 0x68) = 0;\n    M2C_FIELD(actor, s32 *, 0x70) = 0;\n    sprite = M2C_FIELD(actor, M2C_UNK **, 0x18);\n    M2C_FIELD(sprite, s8 *, 8) = 7;\n    M2C_FIELD(sprite, s8 *, 9) = 0;\n    M2C_FIELD(sprite, s8 *, 0xB) = 0;\n    M2C_FIELD(sprite, u8 *, 0xC) = (u8) (0xF7 & M2C_FIELD(sprite, u8 *, 0xC));\n    M2C_FIELD(actor, M2C_UNK **, 0x20) = &actorPhase1Start;\n}",
   "814d063d47a858c9cb6974fa7175cdeaf9d1f6c7afe87614782a6d5fbe80b4f0": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK objRunPhaseStep;\n\n/**\n * Starts phase 1 of an actor when its record at +0x18 has flag bit 0x08 set at +0xC: it sets a global\n * start flag, sets the actor's timer to 50 frames, and installs objRunPhaseStep as the next callback.\n * Called from actorInitPhase3.\n */\nvoid actorPhase1Start(void *actor) {\n    s32 one;\n    if (8 & M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x18), u8 *, 0xC)) {\n        one = 1;\n        *(s8 *)0x03003C80 = one;\n        M2C_FIELD(actor, s16 *, 0x122) = 0x32;\n        M2C_FIELD(actor, M2C_UNK **, 0x20) = &objRunPhaseStep;\n    }\n}",
   "9651479757f9ee1361dca9da7355e7b8a5eb5628474e1d73e912be3fe26e5295": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK actorInitPhase3;\n\n/**\n * Init step that moves an object on to the third init phase. It does so only when the flag at +0x29\n * bit 0x04 is clear and the state byte at +0x2C is zero; otherwise the object stays on its current\n * step. Called from objInitHandlers.\n */\nvoid objTryStartPhase3(void *obj) {\n    if (((s32) (M2C_FIELD(obj, u8 *, 0x29) << 0x1D) >= 0) && (M2C_FIELD(obj, u8 *, 0x2C) == 0)) {\n        M2C_FIELD(obj, M2C_UNK **, 0x20) = &actorInitPhase3;\n    }\n}",
