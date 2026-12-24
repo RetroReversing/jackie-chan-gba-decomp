@@ -1,3 +1,5 @@
+typedef u32 DeadFn(void);
+typedef const volatile DeadFn DeadEnd;
 typedef struct { u8 pad0[0xC]; u8 flags; } Spr;
 typedef struct {
     u8 pad0[0x14];
@@ -39,11 +41,12 @@ Info *sub_0801C2F8(void *, Spr *);
 extern void actorResetToStart(void);
 
 static inline Body *resolveBody(u16 *h) {
-    u32 base = gRelocBase;
-    if (h) h = (u16 *)(*h + base);
-    return (Body *)h;
+ u32 base = gRelocBase;
+ if (h) h = (u16 *)(*h + base);
+ return (Body *)h;
 }
-void sub_0800D284(Actor *a) {
+void sub_0800D284(Actor *o) {
+    Actor *a = o;
     Body *body;
     u16 *h;
     Info *info;
@@ -55,16 +58,24 @@ void sub_0800D284(Actor *a) {
     u8 *p;
     s32 f;
 
-    h = a->handle;
-    if (h)
-        body = resolveBody(h);
-    else
+    if (a->handle) {
+        u32 *bank = &gRelocBase;
+        u32 base;
+        body = (Body *)a->handle;
+        do { base = *bank; } while (0);
+        if ((u16)(u32)body & 0x10000) body = 0;
+        if (body) {
+            body = (Body *)(u32)*(u16 *)body;
+            if ((u16)(u32)body & 0x10000) body = 0;
+            body = (Body *)((u32)body + base);
+        } if ((u16)base & 0x20000) ((DeadEnd *)base)();
+    } else
         body = 0;
     a->dx = 0;
     a->dy = 0;
     a->dz = 0;
     if (body) {
-        info = sub_0801C2F8(D_03004B20, a->spr);
+        info = sub_0801C2F8(D_03004B20, o->spr);
         if (info->count) {
             box = (u8 *)info + info->off;
             if (!(a->spr->flags & 1))
@@ -130,6 +141,9 @@ void sub_0800D284(Actor *a) {
             a->cb = actorResetToStart;
         }
     } else {
-        objInitCallbackState(a);
+        objInitCallbackState(o);
     }
 }
+
+
+

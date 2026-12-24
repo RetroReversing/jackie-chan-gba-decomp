@@ -4001,15 +4001,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b7b699c8e94ac661a5869fb4111acc9c441dc253da49432709ccb1af07ad351c"
  },
  {
-  "function": "sub_0800D284",
-  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2145 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383631.8879418,
-  "score_before": 3770,
-  "score_after": 2145,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
- },
- {
   "function": "sub_080053C4",
   "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield), score 2355 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -8716,15 +8707,6 @@
   "created_at": 1798083459.638799,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "sub_0800D284",
-  "text": "Saved best 1675 (from 1680, never matched): typed rewrite with u8 dx/s8 dy, flag pointer at +0x28, oldx/oldy/oldz order is nearly exact apart from registers. The head is the guarded handle re-test shape of docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md (unsolved). A typed version with `body = resolveBody(h)` under if(h) scored 1675-1740.",
-  "by": "manual-17fe9511741f4556",
-  "created_at": 1798083544.166886,
-  "score_before": 1675,
-  "score_after": 1675,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
  },
  {
   "function": "sub_080015C4",
@@ -13777,6 +13759,92 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-la: looked only. Saved 10 is the single lone-b threaded-branch row; no register rows.",
   "by": "manual-77067092551b4ada",
   "created_at": 1798112722.514181,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline), score 2145 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383631.8879418,
+  "score_before": 3770,
+  "score_after": 2145,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "Saved best 1675 (from 1680, never matched): typed rewrite with u8 dx/s8 dy, flag pointer at +0x28, oldx/oldy/oldz order is nearly exact apart from registers. The head is the guarded handle re-test shape of docs/learnings/experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md (unsolved). A typed version with `body = resolveBody(h)` under if(h) scored 1675-1740.",
+  "by": "manual-17fe9511741f4556",
+  "created_at": 1798083544.166886,
+  "score_before": 1675,
+  "score_after": 1675,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "jc-ji: best 1200 (s16 zero local; its r8 use is an artifact). Real missing piece: the inline resolve keeps a second test of the handle (adds r4,r1,#0; ... cmp r4,#0; beq; ldrh r4) after the outer if(h); ~1500 inline/fence/type spellings did not keep it. Target also keeps a and o (r5, r2) as two variables.",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798097485.197965,
+  "score_before": 1675,
+  "score_after": 1200,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "Best 1200; see note: second null test of the handle is lost.",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798097486.14329,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "jc-ji: 10 (not submitted, claim already released). Replace the handle resolve with this, inside if (a->handle) {...} else body = 0;: u32 *bank=&gRelocBase; u32 base; body=(Body*)a->handle; do { base=*bank; } while(0); if ((u16)(u32)body & 0x10000) body = 0; if (body) { body=(Body*)(u32)*(u16*)body; if ((u16)(u32)body & 0x10000) body = 0; body=(Body*)((u32)body+base); }  The always-false 0x10000 tests keep the second null test. The last 10 is the inner beq landing on a lone b (the blocked shape).",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798098074.71776,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-jt: not worked; the last 10 in jc-ji's note is the conditional-branch-onto-lone-b shape, which this run excludes.",
+  "by": "manual-d7df33a999a140dd",
+  "created_at": 1798098677.334733,
+  "score_before": 1200,
+  "score_after": 1200
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "jc-kn: saved best is now 10 (jc-ji resolve + literal 0 stores instead of the s16 zero local). Only row: inner beq should land on the lone b before the pool: the known unsolved shape, docs/learnings/finding/gba-handle-resolve-beq-to-b-unsolved.md and experiment/gba-guarded-handle-retest-needs-no-cse-rerun.md (needs an empty insn; no plain C makes it).",
+  "by": "manual-e4efbd2c2aa34555",
+  "created_at": 1798104979.738412,
+  "score_before": 1200,
+  "score_after": 10,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:2c6cf7cb27d1523fb60fc9a5f3c6ccd69f29776eff03cce8d2aa3a83db8737d3"
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lc: not worked; known lone-b row.",
+  "by": "manual-f333709413f14294",
+  "created_at": 1798111722.916247,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-la: looked only. Saved 10 is the known unsolved lone-b row; no register rows.",
+  "by": "manual-77067092551b4ada",
+  "created_at": 1798112737.76269,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0800D284",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ms: tried the static-inline resolve helper (claimed to give beq-to-lone-b) on the saved best: worse, its beq lands on the inline return copy. Saved score 10 unchanged.",
+  "by": "manual-221a52e367924d9a",
+  "created_at": 1798115431.461651,
   "score_before": 10,
   "score_after": 10
  }
