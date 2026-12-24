@@ -4253,15 +4253,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a2b6025ca55613211fe6de0475158f467b38c9c5d0ddee128dcff9caabc02999"
  },
  {
-  "function": "sub_08012D80",
-  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, constant_operand_local), score 6395 in the standalone judge.",
-  "by": "manual-4fb45e1e7e5e432a",
-  "created_at": 1796383649.664572,
-  "score_before": 7920,
-  "score_after": 6395,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
- },
- {
   "function": "sub_0801134C",
   "text": "Screening sweep: submitted a repair-family candidate (byte_mask_bitfield, local_weight_ladder), score 6415 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
@@ -5565,15 +5556,6 @@
   "score_before": 7125,
   "score_after": 5070,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c65dd2d172823e179c4e7bce1b50b45922459b271b41d5bf18902c4296865acd"
- },
- {
-  "function": "sub_08012D80",
-  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:5250,constant_operand_local:5245 from 6345; submitted, no hand attempt.",
-  "by": "manual-e4ac6dd9803b4084",
-  "created_at": 1796495599.842997,
-  "score_before": 6395,
-  "score_after": 5245,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
  },
  {
   "function": "sub_0800F630",
@@ -8529,14 +8511,6 @@
   "score_after": 2670
  },
  {
-  "function": "sub_08012D80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Only read: handle at +0x84 is resolved at entry and its raw value null-tested again later (excluded shape for this pool).",
-  "by": "manual-7bba7f8392a441bc",
-  "created_at": 1798071774.477718,
-  "score_before": 5010,
-  "score_after": 5010
- },
- {
   "function": "sub_0801DD58",
   "text": "Looks hand-written, not C: reads r5 and adds r8 before any set, pushes r4-r7/lr, returns pop pc without interworking. Do not grind.",
   "by": "manual-7a648153da5a443c",
@@ -8597,15 +8571,6 @@
   "score_after": 2670
  },
  {
-  "function": "sub_08012D80",
-  "text": "Saved 155 (257/257 insns, registers only; was 5010). Fresh typed C: resolve(u16 **slot,u32 *bank) child at +0x84, self=a alias for +0x28 one-bit fields and +0x44..0x70, set_anim helper for 3 calls with first one inline {s32 v=tbl[..]+4; Spr *s=a->m18;}, do{}while(0) on y=...<<8. Left: handle ldrh lands in r2 (target r1) and the f&1 const in r3 (target r2). Resolve forms, do-while wraps, decl order, a/self flips: no change.",
-  "by": "manual-bc1095cd268c4784",
-  "created_at": 1798073931.78047,
-  "score_before": 170,
-  "score_after": 155,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
- },
- {
   "function": "sub_08004D28",
   "text": "jc-ha: rewrote from target (rect intersection average: Rect{u16 x,y,w,h}; u16 xs[4],ys[4]; u8 n; four corner blocks; uDivide). 10659->410. Plain typed C with y reusing u16 x scores 610 and is register-exact except b->y: target keeps it PRE'd in ip from block1 and zero-extends it in y blocks (mov r6,ip; lsls; lsrs). Writing b->y >= a->y in block1 fixes the r8/ip swap (bhi/blo left).",
   "by": "manual-9906984121f24d07",
@@ -8641,32 +8606,6 @@
   "score_after": 205
  },
  {
-  "function": "sub_08012D80",
-  "text": "Saved 140: open-coded set_anim with shared v/s for the two a->m18 sites (child calls stay inline). Only register choices remain (ldrh of m84 handle, const 1 in r2, y in r3 vs r1). Dead ends: resolve rewrites, do-while, volatile read, shared vars elsewhere; prove_chain all found nothing on 155.",
-  "by": "manual-6d9f7b8213f94292",
-  "created_at": 1798076302.894947,
-  "score_before": 155,
-  "score_after": 140,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
- },
- {
-  "function": "sub_08012D80",
-  "text": "Register-only at 140 (saved). Tried resolve rewrites, do-while wrappers, shared anim variables; see note.",
-  "by": "manual-6d9f7b8213f94292",
-  "created_at": 1798076313.122441,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
- },
- {
-  "function": "sub_08012D80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] released at once: recent agents stalled register-only at 140",
-  "by": "manual-a113ed73e9bf4c5c",
-  "created_at": 1798076365.59232,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "sub_0800D698",
   "text": "[Released without compiling it once; notes not checked by a compile.] excluded shape (handle retest)",
   "by": "manual-a113ed73e9bf4c5c",
@@ -8699,14 +8638,6 @@
   "score_before": 1400,
   "score_after": 485,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7da37668bc8d3dd70fffdffbd6932d2f8881df5bbe4b89dfa4756478bc3a891b"
- },
- {
-  "function": "sub_08012D80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; register-only at 140 per earlier notes, confirmed by judge.",
-  "by": "manual-9906984121f24d07",
-  "created_at": 1798076610.922741,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "actorApplyScriptCursor",
@@ -8780,22 +8711,6 @@
   "created_at": 1798078761.152827,
   "score_before": 1055,
   "score_after": 1055
- },
- {
-  "function": "sub_08012D80",
-  "text": "jc-hm: saved best 140 is register-only (reload scratch choice: target ldrh r1,[r1] and movs r2,#1, ours r2/r3). prove_chain all families uncapped: no child. Tried resolve forms (dead bit16 gives separate load but swaps a/self), y fences/var reuse, a/self per-site search (1646 cands), m5C locals: nothing below 140 faithfully. (Reusing `done` for the height scores 130 but changes the program: do not submit.)",
-  "by": "manual-041360c42abf469f",
-  "created_at": 1798078775.080572,
-  "score_before": 140,
-  "score_after": 140
- },
- {
-  "function": "sub_08012D80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: register-only reload-scratch difference at saved best 140; resolve-helper, fence, variable-reuse and a/self searches all stuck at 140.",
-  "by": "manual-041360c42abf469f",
-  "created_at": 1798078782.403772,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "sub_08002B78",
@@ -9337,14 +9252,6 @@
   "score_after": 125
  },
  {
-  "function": "sub_08012D80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 140",
-  "by": "manual-2536097668d74ba7",
-  "created_at": 1798085434.900634,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "sub_08003524",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 200",
   "by": "manual-2536097668d74ba7",
@@ -9527,14 +9434,6 @@
   "score_after": 260
  },
  {
-  "function": "sub_08012D80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: 270 dead-test resolve bodies/load orders/add orders: floor 140",
-  "by": "manual-303df24fe82b4992",
-  "created_at": 1798086936.229049,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "sub_0801D182",
   "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 300",
   "by": "manual-2536097668d74ba7",
@@ -9613,14 +9512,6 @@
   "created_at": 1798087567.179623,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "sub_08012D80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ik: tried literals held in locals set before the if plus never-true u16 tests at ~20 positions (beam, 2000+ variants): score unchanged at 140.",
-  "by": "manual-710a01285ec34990",
-  "created_at": 1798087683.128745,
-  "score_before": 140,
-  "score_after": 140
  },
  {
   "function": "sub_08004D28",
@@ -13220,5 +13111,198 @@
   "score_before": 3825,
   "score_after": 3505,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:43123dc564804532e9fd04198c46f7111620881500caa6b235a90492f3ed79b5"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "Screening sweep: submitted a repair-family candidate (literal_local_before_call, constant_operand_local), score 6395 in the standalone judge.",
+  "by": "manual-4fb45e1e7e5e432a",
+  "created_at": 1796383649.664572,
+  "score_before": 7920,
+  "score_after": 6395,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "Library sweep (decomp-repair main): fixed_address_indexed_array:5250,constant_operand_local:5245 from 6345; submitted, no hand attempt.",
+  "by": "manual-e4ac6dd9803b4084",
+  "created_at": 1796495599.842997,
+  "score_before": 6395,
+  "score_after": 5245,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Only read: handle at +0x84 is resolved at entry and its raw value null-tested again later (excluded shape for this pool).",
+  "by": "manual-7bba7f8392a441bc",
+  "created_at": 1798071774.477718,
+  "score_before": 5010,
+  "score_after": 5010
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "Saved 155 (257/257 insns, registers only; was 5010). Fresh typed C: resolve(u16 **slot,u32 *bank) child at +0x84, self=a alias for +0x28 one-bit fields and +0x44..0x70, set_anim helper for 3 calls with first one inline {s32 v=tbl[..]+4; Spr *s=a->m18;}, do{}while(0) on y=...<<8. Left: handle ldrh lands in r2 (target r1) and the f&1 const in r3 (target r2). Resolve forms, do-while wraps, decl order, a/self flips: no change.",
+  "by": "manual-bc1095cd268c4784",
+  "created_at": 1798073931.78047,
+  "score_before": 170,
+  "score_after": 155,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "Saved 140: open-coded set_anim with shared v/s for the two a->m18 sites (child calls stay inline). Only register choices remain (ldrh of m84 handle, const 1 in r2, y in r3 vs r1). Dead ends: resolve rewrites, do-while, volatile read, shared vars elsewhere; prove_chain all found nothing on 155.",
+  "by": "manual-6d9f7b8213f94292",
+  "created_at": 1798076302.894947,
+  "score_before": 155,
+  "score_after": 140,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "Register-only at 140 (saved). Tried resolve rewrites, do-while wrappers, shared anim variables; see note.",
+  "by": "manual-6d9f7b8213f94292",
+  "created_at": 1798076313.122441,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] released at once: recent agents stalled register-only at 140",
+  "by": "manual-a113ed73e9bf4c5c",
+  "created_at": 1798076365.59232,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ha: not attempted; register-only at 140 per earlier notes, confirmed by judge.",
+  "by": "manual-9906984121f24d07",
+  "created_at": 1798076610.922741,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "jc-hm: saved best 140 is register-only (reload scratch choice: target ldrh r1,[r1] and movs r2,#1, ours r2/r3). prove_chain all families uncapped: no child. Tried resolve forms (dead bit16 gives separate load but swaps a/self), y fences/var reuse, a/self per-site search (1646 cands), m5C locals: nothing below 140 faithfully. (Reusing `done` for the height scores 130 but changes the program: do not submit.)",
+  "by": "manual-041360c42abf469f",
+  "created_at": 1798078775.080572,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-hm: register-only reload-scratch difference at saved best 140; resolve-helper, fence, variable-reuse and a/self searches all stuck at 140.",
+  "by": "manual-041360c42abf469f",
+  "created_at": 1798078782.403772,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sweep jc-hz: prove_chain all families found no better child than 140",
+  "by": "manual-2536097668d74ba7",
+  "created_at": 1798085434.900634,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ic: 270 dead-test resolve bodies/load orders/add orders: floor 140",
+  "by": "manual-303df24fe82b4992",
+  "created_at": 1798086936.229049,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ik: tried literals held in locals set before the if plus never-true u16 tests at ~20 positions (beam, 2000+ variants): score unchanged at 140.",
+  "by": "manual-710a01285ec34990",
+  "created_at": 1798087683.128745,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ja: 140 = register rows only (handle-resolve registers, constant 1 r2 vs r3); not worked further.",
+  "by": "manual-1529515b71fc4429",
+  "created_at": 1798095631.120399,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "140 -> 100: random do{}while(0) ranges, never-true (u16)x & 0x10000 tests and a pointer copy in set_anim (scaffolding). Register rows remain.",
+  "by": "manual-545fdd3e86cf4a90",
+  "created_at": 1798099592.136319,
+  "score_before": 140,
+  "score_after": 100,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "jc-jw: still 100 (20 regalloc). Twin sub_080146FC handle-resolve shape (dead bit16 test) with h=*h; h+=base gives ldrh rX,[rX] but drops r9 table copy (1595). Grids of scaffolding, set_anim spellings, height compare forms, resolve bodies: all floor 100.",
+  "by": "manual-b57b0ae553f342c7",
+  "created_at": 1798100580.474189,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "register-only at 100; see note",
+  "by": "manual-b57b0ae553f342c7",
+  "created_at": 1798100591.040219,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "jc-kd: submitted 70 (register rows only, from request 1798095900-86b8). On it, the sub_08014580 resolve shape (u32 handle, do-while base load, zero-seeded result, volatile) leaves it at 70; h&0x10000 mask gives ~4600. Left: ldrh r2 vs r1 in resolve, const 1 in r3 vs r2, y in r1 vs r3, one table byte r3 vs r1. 3400 random fence variants: no gain.",
+  "by": "manual-543da66591884933",
+  "created_at": 1798102613.357947,
+  "score_before": 100,
+  "score_after": 70,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:3f9df8251c4ce20b2b5783a1aca98f75448b4842914fd7ab62d0f05678824090"
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-kf: at 70 (14 register rows); 2419 more random fences no gain",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798104460.716058,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-ky: still 70. ~2500 hill-climb spellings (result/done/y/v types, fence depth, compare order, resolve forms, dead-junk lines, a vs self) plus a clean fence-free seed (best 205): nothing below 70. -dg: y (pseudo 33) takes r1 where target has r3 (CSE pseudo for m5C should be allocated first), v (pseudo 34, one user var set 3 times) r3 vs r1. fence_solver finds no plan.",
+  "by": "manual-ea3484ba9bb34283",
+  "created_at": 1798108822.137281,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 70: only register rows. No single edit (13 spellings), prove_chain 400 children, fence_solver or new rules to 2026-12-24 11:00 moved it.",
+  "by": "manual-55fc35d3abb84458",
+  "created_at": 1798110317.013875,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mc: ported sub_080146FC SetAnim/resolve spellings onto saved 70 (twin); layout changes score 1750+. Remaining: register-only r1/r3 (height vs m5C); splitting the shift in compares 475, not better.",
+  "by": "manual-1162b62b309242eb",
+  "created_at": 1798114040.72293,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "sub_08012D80",
+  "text": "op-1 (local judge, not saved: 1750, longer by 2 instructions): from the saved 70, three edits give EVERY allocated value the target register: (1) drop the three do-while(0) around y = ...->m16 << 8 (y r3, m5C r1); (2) a separate local w2 for the second gObjAnimTable value (not v); (3) no dead (u16)w2 & 0x10000 test after it (w2 r1). What is left is reload only: spill registers are given out in rotation (reload1.c), and the resolver halfword load (ldrh r2,[r1]) uses r2, so the constant 1 for r & 1 gets r0 (movs r0,#1; mov ip,r0; adds r0,r1,#0) where the target has movs r2,#1. The resolver must load the halfword into the handle itself (ldrh r1,[r1]). The dead bit-16 test does that but then cse merges self with a (1560, or 4355 with fences around self and the resolve; 480 forms).",
+  "by": "manual-9e0ffa689deb4df8",
+  "created_at": 1798120835.639462,
+  "score_before": 70,
+  "score_after": 70
  }
 ]
