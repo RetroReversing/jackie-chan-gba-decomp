@@ -8091,24 +8091,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b670740006bf4ebc6eaaf44e0a1d185729d0a0dd9f8e68b4508a9b0e915a3569"
  },
  {
-  "function": "sub_080106C4",
-  "text": "sub_080106C4: typed rewrite reaches 30 (register rows only) with a per-function profile old_agbcc -mthumb-interwork -O2 -fno-rerun-cse-after-loop (default flags: 1585, that source is the saved best). Left: the address of the 0x29 flag byte and one later reload go through r0/r1 where the target uses r2/r7. Source shape: static inline resolve2(u16 **slot) { u32 *an=&D_03000000; u32 h=(u32)*slot; u32 b=*an; if (h) {h=*(u16*)h; if (h&0x10000) b=0; h+=b;} do{}while(0); return h; } in main: a=o; slot=&a->m84; u32 h=resolve2(slot); Child *c; do{}while(0); c=(Child*)h; done=o->f2 (bitfields at 0x28/0x29). Tried ~30000 compiles of spellings/loops/inline bodies without the r2 row. Theory: the target had one earlier reload using r1.",
-  "by": "manual-66ed822da0a44c3e",
-  "created_at": 1798033461.299085,
-  "score_before": 4150,
-  "score_after": 1585,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
- },
- {
-  "function": "sub_080106C4",
-  "text": "Tried typed records, staged handle resolve helpers, loop fences and flag trials: 30 register rows left (details in my note).",
-  "by": "manual-66ed822da0a44c3e",
-  "created_at": 1798033476.706056,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
- },
- {
   "function": "objAssignSpritePriorities",
   "text": "jc-dr: saved best 15 (old_agbcc). Under agbcc a score of 10 exists (only the loop-limit ldrb lands in r2, target r4): loop 1 `u16 **sl=&D_03005134[i].m0; e=(Obj*)*sl; k=D_03000000; if(e){e=(Obj*)(u32)*(u16*)e; e=(Obj*)((u32)e+k);}` then `k=(u32)e->m18; ((Spr*)k)->m2=...` in 4 nested do{}while(0); second loop inner counter is its own u32 (k is the outer counter, the loop-1 base and the m18 pointer). Thousands of fence/limit/load variants did not give ldrb r4.",
   "by": "manual-8837c6480cb741bc",
@@ -10095,14 +10077,6 @@
   "created_at": 1798091984.389853,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "sub_080106C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-iy: saved best is 30 under old_agbcc -O2 -fno-rerun-cse-after-loop (trial e1659a45ec95b2237d02; 1585 default). Rows: flag address needs reload reg r2 (ours r0), later mov rX,ip r7 (ours r1). Reload picks per insn the lowest-numbered reg with no live pseudo, so target has pseudos live in r0,r1 at the add, r1 at the strb. No gain: prove_chain all on saved, typed-helper and a->f0 (225) seeds; ~6000 wrap/dead-statement/helper variants; -f flags.",
-  "by": "manual-c7ae36f0268a43ca",
-  "created_at": 1798091995.334901,
-  "score_before": 1585,
-  "score_after": 1585
  },
  {
   "function": "sub_080015C4",
@@ -13063,5 +13037,84 @@
   "score_before": 3055,
   "score_after": 65,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c1fc5abab5dd6f634f82eee3fb43529c8512341d9cc4778bb65092f17784edba"
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "sub_080106C4: typed rewrite reaches 30 (register rows only) with a per-function profile old_agbcc -mthumb-interwork -O2 -fno-rerun-cse-after-loop (default flags: 1585, that source is the saved best). Left: the address of the 0x29 flag byte and one later reload go through r0/r1 where the target uses r2/r7. Source shape: static inline resolve2(u16 **slot) { u32 *an=&D_03000000; u32 h=(u32)*slot; u32 b=*an; if (h) {h=*(u16*)h; if (h&0x10000) b=0; h+=b;} do{}while(0); return h; } in main: a=o; slot=&a->m84; u32 h=resolve2(slot); Child *c; do{}while(0); c=(Child*)h; done=o->f2 (bitfields at 0x28/0x29). Tried ~30000 compiles of spellings/loops/inline bodies without the r2 row. Theory: the target had one earlier reload using r1.",
+  "by": "manual-66ed822da0a44c3e",
+  "created_at": 1798033461.299085,
+  "score_before": 4150,
+  "score_after": 1585,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "Tried typed records, staged handle resolve helpers, loop fences and flag trials: 30 register rows left (details in my note).",
+  "by": "manual-66ed822da0a44c3e",
+  "created_at": 1798033476.706056,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-iy: saved best is 30 under old_agbcc -O2 -fno-rerun-cse-after-loop (trial e1659a45ec95b2237d02; 1585 default). Rows: flag address needs reload reg r2 (ours r0), later mov rX,ip r7 (ours r1). Reload picks per insn the lowest-numbered reg with no live pseudo, so target has pseudos live in r0,r1 at the add, r1 at the strb. No gain: prove_chain all on saved, typed-helper and a->f0 (225) seeds; ~6000 wrap/dead-statement/helper variants; -f flags.",
+  "by": "manual-c7ae36f0268a43ca",
+  "created_at": 1798091995.334901,
+  "score_before": 1585,
+  "score_after": 1585
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "jc-ji: saved best 500. Missing: the target copies the resolved linked object twice (mov sb,r1; mov r5,sb) - two variables (linked, then child = linked) whose first use was compiled away; fences/inline nesting/identical-arm reads of h did not give it. Scores of 500/505 come from moving o->m68=0 above the flag clears (store order, scoring artifact); with stores in target order the typed source is 1450 with just those two rows plus r7/r1 reload rows.",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798096697.802319,
+  "score_before": 660,
+  "score_after": 500,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "Saved best 500; see note: missing double copy of the resolved linked object.",
+  "by": "manual-a5a39d7b7c5c4b46",
+  "created_at": 1798096698.244239,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "jc-kf: 500 -> 345 saved. Restarted random fences from a worse seed (do{h=resolve2(slot)}while(0); do{c=h}while(0); h->m4|=2). Left: target r1 result -> sb -> r5 (mov sb,r1; mov r5,sb), str r3 into m68 ordering. Details in repair request 1798095900-86b8",
+  "by": "manual-606f896bbece4e0c",
+  "created_at": 1798106225.453126,
+  "score_before": 500,
+  "score_after": 345,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "jc-ku: random search (~14000 variants) from the 345 best and others: flat at 345. Moving `o->m68 = 0;` after the bit writes scores 2390 but is a new seed: it searched down to 450. 345 residual: a=o wants r8 and h wants sb (swapped), h->c copy `mov r5,sb` separate.",
+  "by": "manual-5fda1dcea4104d3a",
+  "created_at": 1798108452.844511,
+  "score_before": 345,
+  "score_after": 345
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "jc-ku: random fence search did not reach a match from the saved best.",
+  "by": "manual-5fda1dcea4104d3a",
+  "created_at": 1798109484.468793,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
+ },
+ {
+  "function": "sub_080106C4",
+  "text": "op-3: 345 to 315 (cleaner C, same program). Structure: h = resolve2(slot); do { c = h; } while (0); done = o->f2; if ((u16)(u32)h & 0x10000) h = 0; and c used everywhere after. Every instruction is there, m68 is stored in target order and the double copy exists, but as r5 -> sb instead of r1 -> sb -> r5: the resolve variable is merged with the r5 copy. Without the dead test (1450 is an alignment artifact) only mov sb,r1; mov r5,sb are missing. Wanted: a third value, resolve in r1, h in sb (few uses, long stale life), c in r5. About 6,000 order/dead-test/fence combinations of t, h, c gave nothing under 315.",
+  "by": "manual-032db5fab89d4d2f",
+  "created_at": 1798121056.192978,
+  "score_before": 345,
+  "score_after": 315,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:06f089b1718f92d851195e947e6ee0a120e86c34ea44792ed58d46da3b8f955d"
  }
 ]
