@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="350" viewBox="0 0 840 350" role="img" aria-labelledby="title desc">
-<title id="title">1,043 / 1,065 functions matched (97.9%)</title>
+<title id="title">1,044 / 1,052 functions matched (99.2%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="350" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">1,043 / 1,065 functions matched (97.9%)</text>
+<text x="20" y="59" font-size="16">1,044 / 1,052 functions matched (99.2%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="783.474" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="793.916" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,043</text>
+<text x="36" y="118" font-size="13">Matched: 1,044</text>
 <rect x="180" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="196" y="118" font-size="13">Attempt: 1</text>
+<text x="196" y="118" font-size="13">Attempt: 0</text>
 <rect x="340" y="108" width="10" height="10" fill="#64748b"/>
-<text x="356" y="118" font-size="13">Open: 13</text>
+<text x="356" y="118" font-size="13">Open: 0</text>
 <rect x="500" y="108" width="10" height="10" fill="#b54747"/>
-<text x="516" y="118" font-size="13">Aside: 221</text>
+<text x="516" y="118" font-size="13">Aside: 234</text>
 <rect x="660" y="108" width="10" height="10" fill="#8250df"/>
 <text x="676" y="118" font-size="13">Inline Asm: 8</text>
 <text x="20" y="144" font-size="12">Function map: up to 1 function(s) per tile</text>
-<g><title>sub_080000C8: {&#x27;aside&#x27;: 1}</title>
+<g><title>start_vector: {&#x27;aside&#x27;: 1}</title>
 <rect x="20.000" y="160" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_080000FC: {&#x27;open&#x27;: 1}</title>
-<rect x="30.000" y="160" width="8.000" height="8" fill="#64748b"/>
+<g><title>intr_main: {&#x27;aside&#x27;: 1}</title>
+<rect x="30.000" y="160" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>objCheckCollisions: {&#x27;aside&#x27;: 1}</title>
 <rect x="40.000" y="160" width="8.000" height="8" fill="#b54747"/>
@@ -94,17 +94,17 @@
 <g><title>stringCopy: {&#x27;aside&#x27;: 1}</title>
 <rect x="260.000" y="160" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>hblankWaitHelpers: {&#x27;aside&#x27;: 1}</title>
+<g><title>dispStatAddress: {&#x27;aside&#x27;: 1}</title>
 <rect x="270.000" y="160" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_08000770: {&#x27;open&#x27;: 1}</title>
-<rect x="280.000" y="160" width="8.000" height="8" fill="#64748b"/>
+<g><title>hblankWait: {&#x27;aside&#x27;: 1}</title>
+<rect x="280.000" y="160" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_08000784: {&#x27;open&#x27;: 1}</title>
-<rect x="290.000" y="160" width="8.000" height="8" fill="#64748b"/>
+<g><title>addToHalfwords: {&#x27;aside&#x27;: 1}</title>
+<rect x="290.000" y="160" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_08000794: {&#x27;open&#x27;: 1}</title>
-<rect x="300.000" y="160" width="8.000" height="8" fill="#64748b"/>
+<g><title>intrTableSetEntry: {&#x27;aside&#x27;: 1}</title>
+<rect x="300.000" y="160" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>creatureTableSort: {&#x27;aside&#x27;: 1}</title>
 <rect x="310.000" y="160" width="8.000" height="8" fill="#b54747"/>
@@ -3091,8 +3091,8 @@
 <g><title>spriteSystemInit: {&#x27;aside&#x27;: 1}</title>
 <rect x="650.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>spriteSystemStop: {&#x27;open&#x27;: 1}</title>
-<rect x="660.000" y="280" width="8.000" height="8" fill="#64748b"/>
+<g><title>spriteSystemStop: {&#x27;aside&#x27;: 1}</title>
+<rect x="660.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>spritePaletteResetSlots: {&#x27;aside&#x27;: 1}</title>
 <rect x="670.000" y="280" width="8.000" height="8" fill="#b54747"/>
@@ -3166,11 +3166,11 @@
 <g><title>spriteLoadTileFreeCode: {&#x27;aside&#x27;: 1}</title>
 <rect x="100.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_0801BFC0: {&#x27;aside&#x27;: 1}</title>
+<g><title>spriteTileFree: {&#x27;aside&#x27;: 1}</title>
 <rect x="110.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_0801C0C8: {&#x27;open&#x27;: 1}</title>
-<rect x="120.000" y="290" width="8.000" height="8" fill="#64748b"/>
+<g><title>spriteTileInitLinks: {&#x27;aside&#x27;: 1}</title>
+<rect x="120.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>spriteAdvanceAnim: {&#x27;aside&#x27;: 1}</title>
 <rect x="130.000" y="290" width="8.000" height="8" fill="#b54747"/>
@@ -3184,11 +3184,11 @@
 <g><title>spriteDrawHidden: {&#x27;aside&#x27;: 1}</title>
 <rect x="160.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>spriteApplyFrameOffset: {&#x27;aside&#x27;: 1}</title>
+<g><title>spriteDrawHiddenEnd: {&#x27;aside&#x27;: 1}</title>
 <rect x="170.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_0801C248: {&#x27;open&#x27;: 1}</title>
-<rect x="180.000" y="290" width="8.000" height="8" fill="#64748b"/>
+<g><title>spriteApplyFrameOffset: {&#x27;aside&#x27;: 1}</title>
+<rect x="180.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>spriteLoadFrameTiles: {&#x27;aside&#x27;: 1}</title>
 <rect x="190.000" y="290" width="8.000" height="8" fill="#b54747"/>
@@ -3250,7 +3250,7 @@
 <g><title>spriteLoadTileAllocCode: {&#x27;aside&#x27;: 1}</title>
 <rect x="380.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_0801C4C8: {&#x27;aside&#x27;: 1}</title>
+<g><title>spriteTileAlloc: {&#x27;aside&#x27;: 1}</title>
 <rect x="390.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>spriteCopyQueuedTiles: {&#x27;aside&#x27;: 1}</title>
@@ -3259,7 +3259,7 @@
 <g><title>spriteLoadDrawCode: {&#x27;aside&#x27;: 1}</title>
 <rect x="410.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_0801C664: {&#x27;aside&#x27;: 1}</title>
+<g><title>spriteDrawToOam: {&#x27;aside&#x27;: 1}</title>
 <rect x="420.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>romEntryCount: {&#x27;aside&#x27;: 1}</title>
@@ -3268,8 +3268,8 @@
 <g><title>romEntryLookup: {&#x27;aside&#x27;: 1}</title>
 <rect x="440.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_0801C9D2: {&#x27;open&#x27;: 1}</title>
-<rect x="450.000" y="290" width="8.000" height="8" fill="#64748b"/>
+<g><title>romEntryGetSize: {&#x27;aside&#x27;: 1}</title>
+<rect x="450.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>paletteFadeInit: {&#x27;aside&#x27;: 1}</title>
 <rect x="460.000" y="290" width="8.000" height="8" fill="#b54747"/>
@@ -3583,8 +3583,8 @@
 <g><title>mapCollisionLoadShapes: {&#x27;aside&#x27;: 1}</title>
 <rect x="690.000" y="300" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>mapCollisionGetAt: {&#x27;attempt&#x27;: 1}</title>
-<rect x="700.000" y="300" width="8.000" height="8" fill="#bf8700"/>
+<g><title>mapCollisionGetAt: {&#x27;matched&#x27;: 1}</title>
+<rect x="700.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>blockAnimInit: {&#x27;aside&#x27;: 1}</title>
 <rect x="710.000" y="300" width="8.000" height="8" fill="#b54747"/>
@@ -3604,8 +3604,8 @@
 <g><title>blockAnimSet: {&#x27;aside&#x27;: 1}</title>
 <rect x="760.000" y="300" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_0801E1E4: {&#x27;open&#x27;: 1}</title>
-<rect x="770.000" y="300" width="8.000" height="8" fill="#64748b"/>
+<g><title>blockAnimSetSpeed: {&#x27;aside&#x27;: 1}</title>
+<rect x="770.000" y="300" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>blockAnimDrawAll: {&#x27;aside&#x27;: 1}</title>
 <rect x="780.000" y="300" width="8.000" height="8" fill="#b54747"/>
@@ -3787,17 +3787,17 @@
 <g><title>GaxMixFrame: {&#x27;inline_asm&#x27;: 1}</title>
 <rect x="570.000" y="310" width="8.000" height="8" fill="#8250df"/>
 </g>
-<g><title>sub_08020A10: {&#x27;open&#x27;: 1}</title>
-<rect x="580.000" y="310" width="8.000" height="8" fill="#64748b"/>
+<g><title>gGaxArmDownmix: {&#x27;aside&#x27;: 1}</title>
+<rect x="580.000" y="310" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08020A64: {&#x27;open&#x27;: 1}</title>
-<rect x="590.000" y="310" width="8.000" height="8" fill="#64748b"/>
+<g><title>gGaxArmFilter: {&#x27;aside&#x27;: 1}</title>
+<rect x="590.000" y="310" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08020B2C: {&#x27;open&#x27;: 1}</title>
-<rect x="600.000" y="310" width="8.000" height="8" fill="#64748b"/>
+<g><title>gGaxArmEcho: {&#x27;aside&#x27;: 1}</title>
+<rect x="600.000" y="310" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08020C08: {&#x27;open&#x27;: 1}</title>
-<rect x="610.000" y="310" width="8.000" height="8" fill="#64748b"/>
+<g><title>gGaxArmResample: {&#x27;aside&#x27;: 1}</title>
+<rect x="610.000" y="310" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>_call_via_r0: {&#x27;aside&#x27;: 1}</title>
 <rect x="620.000" y="310" width="8.000" height="8" fill="#b54747"/>

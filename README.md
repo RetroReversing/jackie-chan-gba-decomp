@@ -6,8 +6,8 @@
 - **Compiler:** old_agbcc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1043 matching function(s), 129 best attempt(s)
-- **Completion:** 1,043 / 1,065 functions (97.9%). 221 set aside, excluded from completion.
+- **Progress:** 1044 matching function(s), 128 best attempt(s)
+- **Completion:** 1,044 / 1,052 functions (99.2%). 234 set aside, excluded from completion.
 - **Inline asm:** 8 more function(s) rebuild byte for byte only with a few instructions of inline assembly, not counted as matched.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
@@ -31,7 +31,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 <!-- decompdecomp:port:end -->
 
 A matching decompilation of JACKIECHANDH for the Game Boy Advance, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-477 of 1158 functions are C that agbcc (or old_agbcc and agbcc_arm, where the game used them) compiles to
+1051 of 1286 functions are C that agbcc (or old_agbcc and agbcc_arm, where the game used them) compiles to
 exactly the original code; the rest is still assembly.
 `build.py` rebuilds the ROM from this tree and checks it against your original, byte for byte.
 

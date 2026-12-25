@@ -14,8 +14,8 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 - **Compiler:** old_agbcc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1043 matching function(s), 129 best attempt(s)
-- **Completion:** 1,043 / 1,065 functions (97.9%). 221 set aside, excluded from completion.
+- **Progress:** 1044 matching function(s), 128 best attempt(s)
+- **Completion:** 1,044 / 1,052 functions (99.2%). 234 set aside, excluded from completion.
 - **Inline asm:** 8 more function(s) rebuild byte for byte only with a few instructions of inline assembly, not counted as matched.
 <!-- decompdecomp:progress:end -->
 

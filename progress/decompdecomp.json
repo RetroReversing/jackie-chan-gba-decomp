@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798204754.733079,
- "revision": 6687,
+ "saved_at": 1798231559.725486,
+ "revision": 6729,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -1845,15 +1845,14 @@
     "-O2"
    ]
   },
-  "5528:134223256": {
-   "toolchain": "old_agbcc",
+  "123030:134340758": {
+   "vram": 134340758,
+   "function": "mapCollisionGetAt",
+   "toolchain": "camelot-gcc",
    "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "textCharNoop",
-   "vram": 134223256
+    "-O1",
+    "-mthumb"
+   ]
   }
  },
  "instructions": "",
@@ -2004,6 +2003,7 @@
   "local_source_17179870090": "common_local_source_17179870090.h",
   "local_source_17179870098": "common_local_source_17179870098.h",
   "local_source_17179870170": "common_local_source_17179870170.h",
+  "local_source_17179870253": "common_local_source_17179870253.h",
   "local_source_17179870266": "common_local_source_17179870266.h",
   "local_source_17179870268": "common_local_source_17179870268.h",
   "local_source_17179870271": "common_local_source_17179870271.h",
@@ -2023,8 +2023,7 @@
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
   "local_source_17179870341": "common_local_source_17179870341.h",
-  "local_source_17179870467": "common_local_source_17179870467.h",
-  "rom": "common_rom.h"
+  "local_source_17179870467": "common_local_source_17179870467.h"
  },
  "functions": {
   "objCollisionScanObjects": {
@@ -7570,8 +7569,8 @@
   },
   "mapCollisionGetAt": {
    "vram": 134340758,
-   "best_score": 565,
-   "best_by": "manual-21bd97cfa45c4f05"
+   "matched_by": "manual-b101c1a322fa4ec7",
+   "readable": false
   },
   "blockAnimInit": {
    "vram": 134340800,
@@ -8063,6 +8062,7 @@
   "actorMarkFlag4": "local_source_17179870090",
   "objAllocCenteredSprite": "local_source_17179870098",
   "spriteTableRelease": "local_source_17179870170",
+  "mapCollisionGetAt": "local_source_17179870253",
   "IdentifyEeprom": "local_source_17179870266",
   "SetEepromTimerIntr": "local_source_17179870268",
   "Dma3Transmit": "local_source_17179870271",
@@ -8086,16 +8086,16 @@
  },
  "layout": [
   {
-   "name": "sub_080000C8",
+   "name": "start_vector",
    "vram": 134217928,
    "size": 52,
    "status": "asm"
   },
   {
-   "name": "sub_080000FC",
+   "name": "intr_main",
    "vram": 134217980,
    "size": 200,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "objCheckCollisions",
@@ -8236,28 +8236,28 @@
    "status": "asm"
   },
   {
-   "name": "hblankWaitHelpers",
+   "name": "dispStatAddress",
    "vram": 134219628,
    "size": 4,
    "status": "asm"
   },
   {
-   "name": "func_08000770",
+   "name": "hblankWait",
    "vram": 134219632,
    "size": 20,
-   "status": "open"
+   "status": "asm"
   },
   {
-   "name": "func_08000784",
+   "name": "addToHalfwords",
    "vram": 134219652,
    "size": 16,
-   "status": "open"
+   "status": "asm"
   },
   {
-   "name": "func_08000794",
+   "name": "intrTableSetEntry",
    "vram": 134219668,
    "size": 20,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "creatureTableSort",
@@ -14233,7 +14233,7 @@
    "name": "spriteSystemStop",
    "vram": 134331260,
    "size": 62,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "spritePaletteResetSlots",
@@ -14380,16 +14380,16 @@
    "status": "asm"
   },
   {
-   "name": "func_0801BFC0",
+   "name": "spriteTileFree",
    "vram": 134332352,
    "size": 264,
    "status": "asm"
   },
   {
-   "name": "func_0801C0C8",
+   "name": "spriteTileInitLinks",
    "vram": 134332616,
    "size": 116,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "spriteAdvanceAnim",
@@ -14416,16 +14416,16 @@
    "status": "asm"
   },
   {
-   "name": "spriteApplyFrameOffset",
+   "name": "spriteDrawHiddenEnd",
    "vram": 134332972,
    "size": 28,
    "status": "asm"
   },
   {
-   "name": "func_0801C248",
+   "name": "spriteApplyFrameOffset",
    "vram": 134333000,
    "size": 72,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "spriteLoadFrameTiles",
@@ -14548,7 +14548,7 @@
    "status": "asm"
   },
   {
-   "name": "func_0801C4C8",
+   "name": "spriteTileAlloc",
    "vram": 134333640,
    "size": 308,
    "status": "asm"
@@ -14566,7 +14566,7 @@
    "status": "asm"
   },
   {
-   "name": "func_0801C664",
+   "name": "spriteDrawToOam",
    "vram": 134334052,
    "size": 844,
    "status": "asm"
@@ -14584,10 +14584,10 @@
    "status": "asm"
   },
   {
-   "name": "func_0801C9D2",
+   "name": "romEntryGetSize",
    "vram": 134334930,
    "size": 22,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "paletteFadeInit",
@@ -15256,10 +15256,10 @@
    "status": "asm"
   },
   {
-   "name": "func_0801E1E4",
+   "name": "blockAnimSetSpeed",
    "vram": 134341092,
    "size": 10,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "blockAnimDrawAll",
@@ -15622,28 +15622,28 @@
    "status": "open"
   },
   {
-   "name": "sub_08020A10",
+   "name": "gGaxArmDownmix",
    "vram": 134351376,
    "size": 84,
-   "status": "open"
+   "status": "asm"
   },
   {
-   "name": "sub_08020A64",
+   "name": "gGaxArmFilter",
    "vram": 134351460,
    "size": 200,
-   "status": "open"
+   "status": "asm"
   },
   {
-   "name": "sub_08020B2C",
+   "name": "gGaxArmEcho",
    "vram": 134351660,
    "size": 216,
-   "status": "open"
+   "status": "asm"
   },
   {
-   "name": "sub_08020C08",
+   "name": "gGaxArmResample",
    "vram": 134351880,
    "size": 304,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "_call_via_r0",
@@ -16428,6 +16428,18 @@
    "kind": "data"
   },
   {
+   "name": "start_vector",
+   "address": 134217928,
+   "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "intr_main",
+   "address": 134217980,
+   "size": 200,
+   "kind": "func"
+  },
+  {
    "name": "objCheckCollisions",
    "address": 134218192,
    "size": 40,
@@ -16566,9 +16578,27 @@
    "kind": "func"
   },
   {
-   "name": "hblankWaitHelpers",
+   "name": "dispStatAddress",
    "address": 134219628,
    "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "hblankWait",
+   "address": 134219632,
+   "size": 20,
+   "kind": "func"
+  },
+  {
+   "name": "addToHalfwords",
+   "address": 134219652,
+   "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "intrTableSetEntry",
+   "address": 134219668,
+   "size": 20,
    "kind": "func"
   },
   {
@@ -22710,6 +22740,18 @@
    "kind": "func"
   },
   {
+   "name": "spriteTileFree",
+   "address": 134332352,
+   "size": 264,
+   "kind": "func"
+  },
+  {
+   "name": "spriteTileInitLinks",
+   "address": 134332616,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "spriteAdvanceAnim",
    "address": 134332732,
    "size": 138,
@@ -22734,9 +22776,15 @@
    "kind": "func"
   },
   {
-   "name": "spriteApplyFrameOffset",
+   "name": "spriteDrawHiddenEnd",
    "address": 134332972,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "spriteApplyFrameOffset",
+   "address": 134333000,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -22860,6 +22908,12 @@
    "kind": "func"
   },
   {
+   "name": "spriteTileAlloc",
+   "address": 134333640,
+   "size": 308,
+   "kind": "func"
+  },
+  {
    "name": "spriteCopyQueuedTiles",
    "address": 134333948,
    "size": 88,
@@ -22872,6 +22926,12 @@
    "kind": "func"
   },
   {
+   "name": "spriteDrawToOam",
+   "address": 134334052,
+   "size": 844,
+   "kind": "func"
+  },
+  {
    "name": "romEntryCount",
    "address": 134334912,
    "size": 6,
@@ -22881,6 +22941,12 @@
    "name": "romEntryLookup",
    "address": 134334918,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "romEntryGetSize",
+   "address": 134334930,
+   "size": 22,
    "kind": "func"
   },
   {
@@ -23550,6 +23616,12 @@
    "kind": "func"
   },
   {
+   "name": "blockAnimSetSpeed",
+   "address": 134341092,
+   "size": 10,
+   "kind": "func"
+  },
+  {
    "name": "blockAnimDrawAll",
    "address": 134341102,
    "size": 24,
@@ -23931,6 +24003,30 @@
    "name": "soundRenderFrameEnd",
    "address": 134351334,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "gGaxArmDownmix",
+   "address": 134351376,
+   "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "gGaxArmFilter",
+   "address": 134351460,
+   "size": 200,
+   "kind": "func"
+  },
+  {
+   "name": "gGaxArmEcho",
+   "address": 134351660,
+   "size": 216,
+   "kind": "func"
+  },
+  {
+   "name": "gGaxArmResample",
+   "address": 134351880,
+   "size": 304,
    "kind": "func"
   },
   {
@@ -25808,8 +25904,20 @@
  ],
  "set_aside": [
   {
-   "name": "sub_080000C8",
+   "name": "start_vector",
    "vram": 134217928
+  },
+  {
+   "name": "intr_main",
+   "vram": 134217980,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "SDK start-up code (crt0): the interrupt handler copied to fast RAM; finds the raised interrupt and jumps through the handler table at 0x03003E90. ARM code ending bx r0.",
+     "t": 1798204807.4982169
+    }
+   },
+   "asm_code": "you set it aside as library code: SDK start-up code (crt0): the interrupt handler copied to fast RAM; finds the raised interrupt and jumps through the handler table at 0x03003E90. ARM code ending bx r0."
   },
   {
    "name": "objCheckCollisions",
@@ -26098,16 +26206,52 @@
    "asm_code": "3 agents (manual-2ff16b0aa0cc42af, manual-91b138a06e6043b9, manual-eb4b432fdc6c4bec) found no C makes it: Hand-written assembly (known)."
   },
   {
-   "name": "hblankWaitHelpers",
+   "name": "dispStatAddress",
    "vram": 134219628,
    "not_c": {
     "you": {
      "model": "you",
-     "why": "agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Low-level helpers in one range: wait for the next horizontal blank (0x08000770), add a value to a list of 16-bit numbers (0x08000784) and store an entry in the table at 0x03003E90 (0x08000794). Not certain: The range starts with a constant and holds three routines; the table at 0x03003E90 is probably the interrupt handler table. Hand-written assembly: 0x08000782 returns with mov pc, lr; 0x08000778 branches on the flags of a non-compare (ands r1, r2; bne 0x08000776).",
-     "t": 1798133650.8621252
+     "why": "Data, not code: the address of the display status register (0x04000004), read by hblankWait through a pointer at 0x080007A0.",
+     "t": 1798204812.013479
     }
    },
-   "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Low-level helpers in one range: wait for the next horizontal blank (0x08000770), add a value to a list of 16-bit numbers (0x08000784) and store an entry in the table at 0x03003E90 (0x08000794). Not certain: The range starts with a constant and holds three routines; the table at 0x03003E90 is probably the interrupt handler table. Hand-written assembly: 0x08000782 returns with mov pc, lr; 0x08000778 branches on the flags of a non-compare (ands r1, r2; bne 0x08000776)."
+   "asm_code": "you set it aside: Data, not code: the address of the display status register (0x04000004), read by hblankWait through a pointer at 0x080007A0."
+  },
+  {
+   "name": "hblankWait",
+   "vram": 134219632,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Waits for the current horizontal blank to end and the next one to start. Hand-written assembly: 0x08000782 returns with mov pc, lr; branches on the flags of ands without a compare.",
+     "t": 1798204815.1718452
+    }
+   },
+   "asm_code": "you set it aside: Waits for the current horizontal blank to end and the next one to start. Hand-written assembly: 0x08000782 returns with mov pc, lr; branches on the flags of ands without a compare."
+  },
+  {
+   "name": "addToHalfwords",
+   "vram": 134219652,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Adds a value to each of a list of 16-bit numbers: r0 the value, r1 how many, r2 the list. Hand-written assembly: 0x08000792 returns with mov pc, lr.",
+     "t": 1798204818.2785852
+    }
+   },
+   "asm_code": "you set it aside: Adds a value to each of a list of 16-bit numbers: r0 the value, r1 how many, r2 the list. Hand-written assembly: 0x08000792 returns with mov pc, lr."
+  },
+  {
+   "name": "intrTableSetEntry",
+   "vram": 134219668,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Stores a handler in the interrupt table at 0x03003E90: r0 the handler, r1 its number. Hand-written assembly: 0x0800079E returns with mov pc, lr; lsls r1, r2 shifts by a register holding the constant 2.",
+     "t": 1798204821.6830761
+    }
+   },
+   "asm_code": "you set it aside: Stores a handler in the interrupt table at 0x03003E90: r0 the handler, r1 its number. Hand-written assembly: 0x0800079E returns with mov pc, lr; lsls r1, r2 shifts by a register holding the constant 2."
   },
   {
    "name": "creatureTableSort",
@@ -26147,6 +26291,18 @@
     }
    },
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Starts the sprite system: allocates its tables, loads its fast-RAM routines and turns sprites on. Not certain: The name was given by an earlier polish; the code sets up sprites rather than background layers. Hand-written assembly: 0x0801BB4C constant from a literal that takes two instructions (ldr r0, =0x1040); 0x0801BB1C calls code that takes r4 as an argument (bl spriteLoadGraphics); 0x0801BB34 calls code that takes r5 as an argument (bl spritePaletteInitSlots)."
+  },
+  {
+   "name": "spriteSystemStop",
+   "vram": 134331260,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Stops the sprite system: clears its running flag, hides all sprites and frees its tables and memory. Hand-written assembly: its literal is past other functions, at 0x0801BC7C, and it returns with pop {r4, pc}, which the interworking compiler never emits.",
+     "t": 1798204822.8559868
+    }
+   },
+   "asm_code": "you set it aside: Stops the sprite system: clears its running flag, hides all sprites and frees its tables and memory. Hand-written assembly: its literal is past other functions, at 0x0801BC7C, and it returns with pop {r4, pc}, which the interworking compiler never emits."
   },
   {
    "name": "spritePaletteResetSlots",
@@ -26450,15 +26606,27 @@
    "not_c": {
     "you": {
      "model": "you",
-     "why": "agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Copies the routine that frees a sprite's video memory tiles into fast RAM. Not certain: Only the first 16 bytes are this routine; most of the range is the ARM code it copies. Hand-written assembly: 0x0801BFBC returns with mov pc, lr; 0x0801BFAE literal lies past another function (ldr r2, =0x40000b0 at 0x0801C230).",
-     "t": 1798133696.000973
+     "why": "Copies the routine that frees a sprite's video memory tiles (spriteTileFree) into fast RAM. Hand-written assembly: 0x0801BFBC returns with mov pc, lr; its literal is past another function, at 0x0801C230.",
+     "t": 1798204825.484853
     }
    },
-   "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Copies the routine that frees a sprite's video memory tiles into fast RAM. Not certain: Only the first 16 bytes are this routine; most of the range is the ARM code it copies. Hand-written assembly: 0x0801BFBC returns with mov pc, lr; 0x0801BFAE literal lies past another function (ldr r2, =0x40000b0 at 0x0801C230)."
+   "asm_code": "you set it aside: Copies the routine that frees a sprite's video memory tiles (spriteTileFree) into fast RAM. Hand-written assembly: 0x0801BFBC returns with mov pc, lr; its literal is past another function, at 0x0801C230."
   },
   {
-   "name": "func_0801BFC0",
+   "name": "spriteTileFree",
    "vram": 134332352
+  },
+  {
+   "name": "spriteTileInitLinks",
+   "vram": 134332616,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Resets one 64-byte block of the sprite tile lists: clears its count and copies the starting table at 0x0801C0FC over it by DMA. Hand-written assembly: ARM code that reads its inputs from r7 and r8 without setting them, with its table reached by add r0, pc.",
+     "t": 1798204831.202525
+    }
+   },
+   "asm_code": "you set it aside: Resets one 64-byte block of the sprite tile lists: clears its count and copies the starting table at 0x0801C0FC over it by DMA. Hand-written assembly: ARM code that reads its inputs from r7 and r8 without setting them, with its table reached by add r0, pc."
   },
   {
    "name": "spriteAdvanceAnim",
@@ -26514,16 +26682,28 @@
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Part of spriteDraw: for a hidden sprite, frees its tiles instead of drawing it. Hand-written assembly: 0x0801C224 sets lr by hand (mov lr, r0); 0x0801C21C reads r5 before setting it (ldrb r1, [r5, #0x10]); 0x0801C226 literal lies past another function (ldr r0, =0x30036d4 at 0x0801C244)."
   },
   {
-   "name": "spriteApplyFrameOffset",
+   "name": "spriteDrawHiddenEnd",
    "vram": 134332972,
    "not_c": {
     "you": {
      "model": "you",
-     "why": "agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Shifts a sprite by the offset stored with its animation frame when the frame changes. Not certain: The range starts with spriteDraw's last jump and constants; the routine itself starts at 0x0801C248. Hand-written assembly: 0x0801C22C branches into another function (b spriteDrawEnd (0x0801C208)).",
-     "t": 1798133700.8088992
+     "why": "Not a routine of its own: spriteDrawHidden's last jump, to spriteDrawEnd, and constants that the sprite code around it reads. Hand-written assembly: 0x0801C22C branches into another function.",
+     "t": 1798204835.54035
     }
    },
-   "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Shifts a sprite by the offset stored with its animation frame when the frame changes. Not certain: The range starts with spriteDraw's last jump and constants; the routine itself starts at 0x0801C248. Hand-written assembly: 0x0801C22C branches into another function (b spriteDrawEnd (0x0801C208))."
+   "asm_code": "you set it aside: Not a routine of its own: spriteDrawHidden's last jump, to spriteDrawEnd, and constants that the sprite code around it reads. Hand-written assembly: 0x0801C22C branches into another function."
+  },
+  {
+   "name": "spriteApplyFrameOffset",
+   "vram": 134333000,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Shifts a sprite by the offset stored with its animation frame when the frame changes. Hand-written assembly: reads its sprite from r5 without setting it, and returns with pop {pc}.",
+     "t": 1798204838.338621
+    }
+   },
+   "asm_code": "you set it aside: Shifts a sprite by the offset stored with its animation frame when the frame changes. Hand-written assembly: reads its sprite from r5 without setting it, and returns with pop {pc}."
   },
   {
    "name": "spriteLoadFrameTiles",
@@ -26776,7 +26956,7 @@
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Copies the routine that allocates and queues sprite tiles into fast RAM. Hand-written assembly: 0x0801C4B6 returns with mov pc, lr."
   },
   {
-   "name": "func_0801C4C8",
+   "name": "spriteTileAlloc",
    "vram": 134333640
   },
   {
@@ -26809,7 +26989,7 @@
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Copies the routine that writes the hardware sprites into fast RAM. Hand-written assembly: 0x0801C662 returns with mov pc, lr."
   },
   {
-   "name": "func_0801C664",
+   "name": "spriteDrawToOam",
    "vram": 134334052
   },
   {
@@ -26835,11 +27015,23 @@
    "not_c": {
     "you": {
      "model": "you",
-     "why": "agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Returns the address of a numbered entry in the ROM's resource table. Not certain: The range also holds a second small routine at 0x0801C9D2 that returns the entry's other field, probably its size. Hand-written assembly: 0x0801C9D0 returns with mov pc, lr.",
-     "t": 1798133729.608602
+     "why": "Returns the address of a numbered entry in the ROM's resource table. Hand-written assembly: 0x0801C9D0 returns with mov pc, lr.",
+     "t": 1798204843.784724
     }
    },
-   "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Returns the address of a numbered entry in the ROM's resource table. Not certain: The range also holds a second small routine at 0x0801C9D2 that returns the entry's other field, probably its size. Hand-written assembly: 0x0801C9D0 returns with mov pc, lr."
+   "asm_code": "you set it aside: Returns the address of a numbered entry in the ROM's resource table. Hand-written assembly: 0x0801C9D0 returns with mov pc, lr."
+  },
+  {
+   "name": "romEntryGetSize",
+   "vram": 134334930,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Returns the other field of a numbered entry in the ROM's resource table, probably its size. Hand-written assembly: 0x0801C9DA returns with mov pc, lr.",
+     "t": 1798204847.0488262
+    }
+   },
+   "asm_code": "you set it aside: Returns the other field of a numbered entry in the ROM's resource table, probably its size. Hand-written assembly: 0x0801C9DA returns with mov pc, lr."
   },
   {
    "name": "paletteFadeInit",
@@ -28226,11 +28418,23 @@
    "not_c": {
     "you": {
      "model": "you",
-     "why": "agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Switches an animated block to another animation and restarts it. Not certain: The range also holds a second small routine at 0x0801E1E4 that sets the animation's speed. Hand-written assembly: 0x0801E1E2 returns with mov pc, lr.",
-     "t": 1798133880.9727502
+     "why": "Switches an animated block to another animation and restarts it. Hand-written assembly: 0x0801E1E2 returns with mov pc, lr.",
+     "t": 1798204849.122276
     }
    },
-   "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Switches an animated block to another animation and restarts it. Not certain: The range also holds a second small routine at 0x0801E1E4 that sets the animation's speed. Hand-written assembly: 0x0801E1E2 returns with mov pc, lr."
+   "asm_code": "you set it aside: Switches an animated block to another animation and restarts it. Hand-written assembly: 0x0801E1E2 returns with mov pc, lr."
+  },
+  {
+   "name": "blockAnimSetSpeed",
+   "vram": 134341092,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Stores a byte in a numbered animated block, probably its animation speed. Hand-written assembly: 0x0801E1EC returns with mov pc, lr.",
+     "t": 1798204851.805768
+    }
+   },
+   "asm_code": "you set it aside: Stores a byte in a numbered animated block, probably its animation speed. Hand-written assembly: 0x0801E1EC returns with mov pc, lr."
   },
   {
    "name": "blockAnimDrawAll",
@@ -28346,6 +28550,54 @@
     "fingerprint": "2913b05c0cc225dd001779df2fbbb8a55c8417cbcb491b9459d1a8d992846485",
     "at": 1798134408.344543
    }
+  },
+  {
+   "name": "gGaxArmDownmix",
+   "vram": 134351376,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "GAX sound engine: the ARM routine that mixes down to the output buffer, copied to fast RAM.",
+     "t": 1798204854.4884
+    }
+   },
+   "asm_code": "you set it aside as library code: GAX sound engine: the ARM routine that mixes down to the output buffer, copied to fast RAM."
+  },
+  {
+   "name": "gGaxArmFilter",
+   "vram": 134351460,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "GAX sound engine: the ARM filter routine, copied to fast RAM.",
+     "t": 1798204857.206752
+    }
+   },
+   "asm_code": "you set it aside as library code: GAX sound engine: the ARM filter routine, copied to fast RAM."
+  },
+  {
+   "name": "gGaxArmEcho",
+   "vram": 134351660,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "GAX sound engine: the ARM echo routine, copied to fast RAM.",
+     "t": 1798204859.966551
+    }
+   },
+   "asm_code": "you set it aside as library code: GAX sound engine: the ARM echo routine, copied to fast RAM."
+  },
+  {
+   "name": "gGaxArmResample",
+   "vram": 134351880,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "GAX sound engine: the ARM resampling mixer, copied to fast RAM.",
+     "t": 1798204863.273668
+    }
+   },
+   "asm_code": "you set it aside as library code: GAX sound engine: the ARM resampling mixer, copied to fast RAM."
   },
   {
    "name": "_call_via_r0",
@@ -29209,42 +29461,42 @@
  ],
  "recovered": [
   {
-   "name": "sub_080000C8",
+   "name": "start_vector",
    "rom_offset": 200,
    "vram": 134217928,
    "size": 52,
    "sha256": "69b53707fea09f0577bc74f5ae15bb986ee32c414aa7d29fcb2802cecc2e9f44"
   },
   {
-   "name": "sub_080000FC",
+   "name": "intr_main",
    "rom_offset": 252,
    "vram": 134217980,
    "size": 200,
    "sha256": "7ecbc015e1a9df6f499e521bc8b19ac0f8cfcfa8c8a7d89ba441279bfb450547"
   },
   {
-   "name": "sub_08020A10",
+   "name": "gGaxArmDownmix",
    "rom_offset": 133648,
    "vram": 134351376,
    "size": 84,
    "sha256": "1b34f5add4b4d2949b523bdfd6ffab001deac56930ea8cde88d8ab99722e8f5a"
   },
   {
-   "name": "sub_08020A64",
+   "name": "gGaxArmFilter",
    "rom_offset": 133732,
    "vram": 134351460,
    "size": 200,
    "sha256": "cd372ca57b9a9efb95772c071b43ea24b8abc0d6cf109e10499a8a2c0b4a4745"
   },
   {
-   "name": "sub_08020B2C",
+   "name": "gGaxArmEcho",
    "rom_offset": 133932,
    "vram": 134351660,
    "size": 216,
    "sha256": "6034c36fb9e42342a1dc2e49def730956755a6273e12f32bab47cde6ef492183"
   },
   {
-   "name": "sub_08020C08",
+   "name": "gGaxArmResample",
    "rom_offset": 134152,
    "vram": 134351880,
    "size": 304,

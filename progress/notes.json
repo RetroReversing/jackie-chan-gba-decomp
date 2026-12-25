@@ -5789,7 +5789,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4cbbe72b9ce0ae79d6f9167600d59ca182d54bc9c331919ea222da5949790e75"
  },
  {
-  "function": "hblankWaitHelpers",
+  "function": "dispStatAddress",
   "text": "Library sweep (decomp-repair main): constant_operand_local:2580 from 2775; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495324.700906,
@@ -11314,7 +11314,7 @@
   "score_after": 4500
  },
  {
-  "function": "spriteApplyFrameOffset",
+  "function": "spriteDrawHiddenEnd",
   "text": "[Released without compiling it once; notes not checked by a compile.] Screened by jc-ir (not compiled): wrong boundary, starts with a branch into the previous routine, then pool words and another function as data.",
   "by": "manual-33a0a30557cc4113",
   "created_at": 1798090027.258507,
@@ -16876,7 +16876,7 @@
   "score_after": 3005
  },
  {
-  "function": "hblankWaitHelpers",
+  "function": "dispStatAddress",
   "text": "What it does: Low-level helpers in one range: wait for the next horizontal blank (0x08000770), add a value to a list of 16-bit numbers (0x08000784) and store an entry in the table at 0x03003E90 (0x08000794). Not certain: The range starts with a constant and holds three routines; the table at 0x03003E90 is probably the interrupt handler table.",
   "by": "manual-3600eebca2714669",
   "created_at": 1798133651.129648,
@@ -16932,7 +16932,7 @@
   "score_after": 18815
  },
  {
-  "function": "spriteApplyFrameOffset",
+  "function": "spriteDrawHiddenEnd",
   "text": "What it does: Shifts a sprite by the offset stored with its animation frame when the frame changes. Not certain: The range starts with spriteDraw's last jump and constants; the routine itself starts at 0x0801C248.",
   "by": "manual-3600eebca2714669",
   "created_at": 1798133701.083312,
