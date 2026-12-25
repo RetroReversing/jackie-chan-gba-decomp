@@ -1852,7 +1852,8 @@
    "flags": [
     "-O1",
     "-mthumb"
-   ]
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",

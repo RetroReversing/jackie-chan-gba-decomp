@@ -12378,15 +12378,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:4c3ffe2e1633b1cea16a328b3bf3d6c5d95ab24e57712ac26ed99d50ad1dd6c4"
  },
  {
-  "function": "mapCollisionGetAt",
-  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1120 Family sweep only: no hand matching planned, moving on.",
-  "by": "manual-d8a59c1e2da94823",
-  "created_at": 1798095690.522924,
-  "score_before": 1120,
-  "score_after": 1120,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dc018678bd74c6ec9ca584830b4b4b51d712d8d05ec1ba01ce07758f16b15a"
- },
- {
   "function": "bitmapWriteTilemap",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1180 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
@@ -15255,15 +15246,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:975fff08af029cb03f849f039225a9054a3527719e2c9d54bb13f87a54856be6"
  },
  {
-  "function": "mapCollisionGetAt",
-  "text": "jc-lm: cannot get closer: typed C (tile-map byte lookup) is 255 under agbcc -O2 without -mthumb-interwork (trial 9a72ef16350ee8442268). Left: target loads ldrb r0,[r5,r3] reg+reg; agbcc adds first under agbcc and old_agbcc -O1/-O2/-O3, -fforce-addr, -fno-force-mem. Possibly hand-written.",
-  "by": "manual-21bd97cfa45c4f05",
-  "created_at": 1798112120.81328,
-  "score_before": 1120,
-  "score_after": 565,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dc018678bd74c6ec9ca584830b4b4b51d712d8d05ec1ba01ce07758f16b15a"
- },
- {
   "function": "spritePaletteResetSlots",
   "text": "jc-lm: cannot get closer: typed C is 690 under agbcc -O2 without -mthumb-interwork (trial 57297148b596b7419835). Left: target subs r3,#1; bpl with no cmp and strb r2,[r1,r3]; agbcc emits cmp;bge and add;strb in all of agbcc/old_agbcc -O1/-O2. Likely hand-written.",
   "by": "manual-21bd97cfa45c4f05",
@@ -15315,15 +15297,6 @@
   "score_before": 280,
   "score_after": 280,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:177fa5c0ebb5a8fde998e378e709be621853e546bcd50c654e1bb9dd6f1283b4"
- },
- {
-  "function": "mapCollisionGetAt",
-  "text": "jc-ls: agbcc cannot emit this: thumb.h GO_IF_LEGITIMATE_ADDRESS allows REG+REG only after reload, so ldrb r0,[r5,r3] / [r5,r1] never comes from C under agbcc/old_agbcc (none of 872 matched functions has reg+reg unsigned load/store; all 62 that do are unmatched). Tried 2D tile types, packed tiles[16], record Tile.d[4][4], direct index: all worse than the saved best. Own profile best 565; agbcc -O1/-O2 255, old_agbcc -O1 305; agbcp does not compile. Compiler unknown or hand-written; not proven which. Do not retry spellings.",
-  "by": "manual-7ddfcd5e79234de9",
-  "created_at": 1798112446.674439,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dc018678bd74c6ec9ca584830b4b4b51d712d8d05ec1ba01ce07758f16b15a"
  },
  {
   "function": "menuMoveCursor",
@@ -15469,14 +15442,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:43123dc564804532e9fd04198c46f7111620881500caa6b235a90492f3ed79b5"
- },
- {
-  "function": "mapCollisionGetAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lz: reload_combine gives reg+reg only when the base is a constant materialised in the register that is added to (learnings gba-reload-combine-constant-base-reg-reg). Here the base of both ldrb r0,[r5,rX] is loaded from memory, so it does not apply; agbcc, old_agbcc and agbcp -O2 all keep a separate adds for the 255 source. Likely hand-written (sits by private-convention asm), not proven. Own profile saved best unchanged.",
-  "by": "manual-95cc2cee68764905",
-  "created_at": 1798113082.827365,
-  "score_before": 565,
-  "score_after": 565
  },
  {
   "function": "spritePaletteResetSlots",
@@ -15878,14 +15843,6 @@
   "created_at": 1798115122.160938,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "mapCollisionGetAt",
-  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: retried the saved best: agbcc -O2 (no interwork) 255, old_agbcc -O2 355, agbcp and agbcc_arm do not compile it. Only reg+reg ldrb left; likely hand-written.",
-  "by": "manual-736e5278e1dc46bd",
-  "created_at": 1798115132.687536,
-  "score_before": 565,
-  "score_after": 565
  },
  {
   "function": "spawnSpriteAt",
@@ -16494,15 +16451,6 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:681bad06911454387e2bb00f7ed1d00bbbbd954aab7630844e5d7f9e2b0773bd"
  },
  {
-  "function": "mapCollisionGetAt",
-  "text": "Profile probe: this saved C scores 465 under agbcc -mthumb-interwork -O2 (9 functions of this project were built with it), 565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798128539.268984,
-  "score_before": 565,
-  "score_after": 465,
-  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dc018678bd74c6ec9ca584830b4b4b51d712d8d05ec1ba01ce07758f16b15a"
- },
- {
   "function": "mapRelocateBlocks",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2370 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3385 under its own settings (the saved C: 2070); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -17026,14 +16974,6 @@
   "created_at": 1798134700.257316,
   "score_before": 205,
   "score_after": 205
- },
- {
-  "function": "mapCollisionGetAt",
-  "text": "What it does: Returns the collision value of the 8x8-pixel cell at a pixel position on the map: block number first, then the cell inside that block's 4x4 shape. Not certain: nothing found calls it. That it is collision is read from the record it uses (+0x1C, filled by mapCollisionLoad). (Named from sub_0801E096; names only, no C submitted.)",
-  "by": "manual-4d176392dd794146",
-  "created_at": 1798134700.31258,
-  "score_before": 565,
-  "score_after": 565
  },
  {
   "function": "GaxResetSoundHardware",
@@ -17674,5 +17614,65 @@
   "created_at": 1798204745.021047,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "mapCollisionGetAt",
+  "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1120 Family sweep only: no hand matching planned, moving on.",
+  "by": "manual-d8a59c1e2da94823",
+  "created_at": 1798095690.522924,
+  "score_before": 1120,
+  "score_after": 1120,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dc018678bd74c6ec9ca584830b4b4b51d712d8d05ec1ba01ce07758f16b15a"
+ },
+ {
+  "function": "mapCollisionGetAt",
+  "text": "jc-lm: cannot get closer: typed C (tile-map byte lookup) is 255 under agbcc -O2 without -mthumb-interwork (trial 9a72ef16350ee8442268). Left: target loads ldrb r0,[r5,r3] reg+reg; agbcc adds first under agbcc and old_agbcc -O1/-O2/-O3, -fforce-addr, -fno-force-mem. Possibly hand-written.",
+  "by": "manual-21bd97cfa45c4f05",
+  "created_at": 1798112120.81328,
+  "score_before": 1120,
+  "score_after": 565,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dc018678bd74c6ec9ca584830b4b4b51d712d8d05ec1ba01ce07758f16b15a"
+ },
+ {
+  "function": "mapCollisionGetAt",
+  "text": "jc-ls: agbcc cannot emit this: thumb.h GO_IF_LEGITIMATE_ADDRESS allows REG+REG only after reload, so ldrb r0,[r5,r3] / [r5,r1] never comes from C under agbcc/old_agbcc (none of 872 matched functions has reg+reg unsigned load/store; all 62 that do are unmatched). Tried 2D tile types, packed tiles[16], record Tile.d[4][4], direct index: all worse than the saved best. Own profile best 565; agbcc -O1/-O2 255, old_agbcc -O1 305; agbcp does not compile. Compiler unknown or hand-written; not proven which. Do not retry spellings.",
+  "by": "manual-7ddfcd5e79234de9",
+  "created_at": 1798112446.674439,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dc018678bd74c6ec9ca584830b4b4b51d712d8d05ec1ba01ce07758f16b15a"
+ },
+ {
+  "function": "mapCollisionGetAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-lz: reload_combine gives reg+reg only when the base is a constant materialised in the register that is added to (learnings gba-reload-combine-constant-base-reg-reg). Here the base of both ldrb r0,[r5,rX] is loaded from memory, so it does not apply; agbcc, old_agbcc and agbcp -O2 all keep a separate adds for the 255 source. Likely hand-written (sits by private-convention asm), not proven. Own profile saved best unchanged.",
+  "by": "manual-95cc2cee68764905",
+  "created_at": 1798113082.827365,
+  "score_before": 565,
+  "score_after": 565
+ },
+ {
+  "function": "mapCollisionGetAt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: retried the saved best: agbcc -O2 (no interwork) 255, old_agbcc -O2 355, agbcp and agbcc_arm do not compile it. Only reg+reg ldrb left; likely hand-written.",
+  "by": "manual-736e5278e1dc46bd",
+  "created_at": 1798115132.687536,
+  "score_before": 565,
+  "score_after": 565
+ },
+ {
+  "function": "mapCollisionGetAt",
+  "text": "Profile probe: this saved C scores 465 under agbcc -mthumb-interwork -O2 (9 functions of this project were built with it), 565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798128539.268984,
+  "score_before": 565,
+  "score_after": 465,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:08dc018678bd74c6ec9ca584830b4b4b51d712d8d05ec1ba01ce07758f16b15a"
+ },
+ {
+  "function": "mapCollisionGetAt",
+  "text": "What it does: Returns the collision value of the 8x8-pixel cell at a pixel position on the map: block number first, then the cell inside that block's 4x4 shape. Not certain: nothing found calls it. That it is collision is read from the record it uses (+0x1C, filled by mapCollisionLoad). (Named from sub_0801E096; names only, no C submitted.)",
+  "by": "manual-4d176392dd794146",
+  "created_at": 1798134700.31258,
+  "score_before": 565,
+  "score_after": 565
  }
 ]
