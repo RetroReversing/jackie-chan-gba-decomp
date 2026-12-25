@@ -1844,6 +1844,16 @@
     "-mthumb-interwork",
     "-O2"
    ]
+  },
+  "5528:134223256": {
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "textCharNoop",
+   "vram": 134223256
   }
  },
  "instructions": "",
@@ -2013,7 +2023,8 @@
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
   "local_source_17179870341": "common_local_source_17179870341.h",
-  "local_source_17179870467": "common_local_source_17179870467.h"
+  "local_source_17179870467": "common_local_source_17179870467.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "objCollisionScanObjects": {
