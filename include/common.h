@@ -21,3 +21,19 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Script cursor record at 0x03005240: a scripted sequence's per-frame state. */
+typedef struct ScriptCursor {
+    s8 length;      /* 0x00 */
+    s8 index;       /* 0x01 */
+    s8 flags;       /* 0x02 */
+    u8 pad03;
+    s32 duration;   /* 0x04 */
+    u8 pad08[4];
+    s32 target;     /* 0x0C */
+    u8 pad10[8];
+    s32 next;       /* 0x18 */
+    u8 pad1C[8];
+    s32 count;      /* 0x24 */
+    void *step;     /* 0x28: per-frame callback */
+} ScriptCursor;
