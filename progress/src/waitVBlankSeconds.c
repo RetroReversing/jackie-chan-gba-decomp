@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK vblankIntrWait();                             /* extern */
+M2C_UNK VBlankIntrWait();                             /* extern */
 
 /**
  * Waits for the given number of seconds by blocking on 60 VBlank interrupts per second. Used as a
@@ -31,7 +31,7 @@ void waitVBlankSeconds(u16 seconds) {
     for (i = 0; (u32) i < (u32) secondsLeft; i += 1) {
                     frame = 0;
         loop_2:
-                    vblankIntrWait();
+                    VBlankIntrWait();
                     frame += 1;
                     if ((u32) frame <= 0x3BU) {
                         goto loop_2;

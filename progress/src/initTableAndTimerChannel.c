@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setActiveTableForKind(s32);                          /* extern */
-s32 timerSetChannel(u8, void *);                     /* extern */
+M2C_UNK IdentifyEeprom(s32);                          /* extern */
+s32 SetEepromTimerIntr(u8, void *);                     /* extern */
 void timerNoopCallback(void);
 
 /**
@@ -25,6 +25,6 @@ void timerNoopCallback(void);
  * 2 with the callback timerNoopCallback. The names of the two callees are inferred from how they are used.
  */
 void initTableAndTimerChannel(void) {
-    setActiveTableForKind(4);
-    timerSetChannel(2, timerNoopCallback);
+    IdentifyEeprom(4);
+    SetEepromTimerIntr(2, timerNoopCallback);
 }

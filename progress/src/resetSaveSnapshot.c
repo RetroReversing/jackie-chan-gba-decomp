@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK memCopy(M2C_UNK *, M2C_UNK *, s32);    /* extern */
+M2C_UNK memcpy(M2C_UNK *, M2C_UNK *, s32);    /* extern */
 
 /**
  * Resets the save snapshot at 0x03003C90 (gSaveSnapshot) to the 0x15C-byte default block stored in ROM
@@ -25,6 +25,6 @@ M2C_UNK memCopy(M2C_UNK *, M2C_UNK *, s32);    /* extern */
 void resetSaveSnapshot(void) {
     u8 buffer[0x15C];
 
-    memCopy(&buffer, (M2C_UNK *)0x080221C4, 0x15C);
-    memCopy((M2C_UNK *)0x03003C90, &buffer, 0x15C);
+    memcpy(&buffer, (M2C_UNK *)0x080221C4, 0x15C);
+    memcpy((M2C_UNK *)0x03003C90, &buffer, 0x15C);
 }

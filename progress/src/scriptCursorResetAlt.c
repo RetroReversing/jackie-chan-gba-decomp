@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK scriptCursorApplyUncounted(void *);                       /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-M2C_UNK memFill(s32, s32, s32);                /* extern */
+M2C_UNK memset(s32, s32, s32);                /* extern */
 extern M2C_UNK objInitCallbackState;
 
 struct FixedRec_03005240 { s8 m0; s8 m1; s8 m2; u8 pad3[0x1]; s32 m4; u8 pad8[0x14]; s32 m1C; u8 pad20[0x4]; s32 m24; M2C_UNK *m28; };
@@ -35,7 +35,7 @@ void scriptCursorResetAlt(void *actor) {
     M2C_FIELD(actorRef, s32 *, 0x68) = 0;
     M2C_FIELD(actorRef, s32 *, 0x6C) = 0;
     M2C_FIELD(actorRef, s32 *, 0x70) = 0;
-    do { memFill(0x03005240, 0, 0x2C); } while (0);
+    do { memset(0x03005240, 0, 0x2C); } while (0);
     (((struct FixedRec_03005240 *)0x03005240)->m0) = 0x48;
 
     (((struct FixedRec_03005240 *)0x03005240)->m1) = 0;

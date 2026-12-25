@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK objAllocSlot(u16);                          /* extern */
+M2C_UNK GAX_fx(u16);                          /* extern */
 
 /**
  * Tries to claim an object slot for a new object with the given mode, but only while two engine flags
- * are both set. If so, it calls objAllocSlot and returns -1; otherwise it returns 0 and does nothing.
+ * are both set. If so, it calls GAX_fx and returns -1; otherwise it returns 0 and does nothing.
  */
 s32 objTryAllocSlot(u16 mode) {
     if ((*(s32 *)0x03002C50 != 0) && (*(s32 *)0x03003E60 != 0)) {
-        objAllocSlot(mode);
+        GAX_fx(mode);
         return -1;
     }
     return 0;

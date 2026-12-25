@@ -20,7 +20,7 @@ typedef struct {
     s32 firstGlyph;
 } TextObj;
 
-u32 stringLength(u8 *s);
+u32 strlen(u8 *s);
 s32 objSpawnEntity(s32);
 Glyph *poolAllocRecord(s32, void *);
 void spriteSetPaletteTable(void *, Glyph *, u8);
@@ -51,7 +51,7 @@ s32 textSpawnString(s32 type, u16 x, u16 y, u8 *str) {
 
     do {
     do {
-    n = stringLength(str);
+    n = strlen(str);
     } while (0);
     } while (0);
     len = n;

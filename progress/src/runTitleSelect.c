@@ -6,7 +6,7 @@ extern Entry gMenuItems[];
 void counterStart(s32, void (*)(void));
 void maybeRunSceneReset(void);
 void updateEntryFlags(void *, s32);
-void memCopy(void *, const void *, s32);
+void memcpy(void *, const void *, s32);
 u16 *spriteCreateAt(s32, u8, u8);
 void waitFrames(s32);
 void keyPollInput(void);
@@ -50,7 +50,7 @@ s32 runTitleSelect(void) {
     t0 = 0x03000B38; t4 = 0; *(u8 *)t0 = t4;
     counterStart(7, maybeRunSceneReset);
     updateEntryFlags(buf, 9);
-    memCopy(gMenuItems, (const void *)0x08022400, 0x3C);
+    memcpy(gMenuItems, (const void *)0x08022400, 0x3C);
     title = spriteCreateAt(0x19, 0x78, 0x14);
     t0 = (u32)&gRelocBase; ZB(title, 0, t0) t2 = (u32)title; t0 = *(u32 *)t0;
     if (t2) { t2 = *(u16 *)t2; ZB(t2, 1, t2) t2 += t0; }

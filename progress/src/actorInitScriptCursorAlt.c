@@ -20,7 +20,7 @@ struct RV_03005240 { s8 m0; s8 m1; s8 m2; u8 p3[0x1]; s32 m4; u8 p8[0x8]; s32 m1
 
 s32 scriptCursorApplyUncounted(void *);                       /* extern */
 s32 objTryAllocSlot(s32);                          /* extern */
-s32 memFill(s32, s32, s32);                /* extern */
+s32 memset(s32, s32, s32);                /* extern */
 extern s32 objInitCallbackState;
 
 /**
@@ -32,7 +32,7 @@ void actorInitScriptCursorAlt(void *actor) {
     (*(s32 *)((s8 *)actor + 0x68)) = 0;
     (*(s32 *)((s8 *)actor + 0x6C)) = 0;
     (*(s32 *)((s8 *)actor + 0x70)) = 0;
-    memFill(0x03005240, 0, 0x2C);
+    memset(0x03005240, 0, 0x2C);
     ((struct RV_03005240 *)0x03005240)->m0 = 0xA;
     ((struct RV_03005240 *)0x03005240)->m1 = 0;
     ((struct RV_03005240 *)0x03005240)->m2 = 0;

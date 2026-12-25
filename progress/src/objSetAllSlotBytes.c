@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK objSetSlotByte(s32, u8);                      /* extern */
+M2C_UNK GAX_set_music_volume(s32, u8);                      /* extern */
 
 /**
  * Writes the same value into the +0x18 byte of every object slot. It passes slot index -1 to
- * objSetSlotByte, which treats that as "all slots".
+ * GAX_set_music_volume, which treats that as "all slots".
  */
 void objSetAllSlotBytes(u8 value) {
-    objSetSlotByte(-1, value);
+    GAX_set_music_volume(-1, value);
 }

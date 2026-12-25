@@ -2,7 +2,7 @@ typedef struct { u8 m0; u8 m1; u8 m2; u8 p3; s32 m4; u8 m8; u8 p9[3]; s32 mC; s3
 extern s32 objInitCallbackState;
 s32 scriptCursorApplyUncounted(void *);
 s32 objTryAllocSlot(s32);
-s32 memFill(void *, s32, s32);
+s32 memset(void *, s32, s32);
 /**
  * Initialises the script cursor state for an actor: clears its timers and flags, sets up the two
  * gScriptCursor records (cursor and cursorLink) and their callbacks, publishes the cursor through
@@ -16,8 +16,8 @@ void scriptCursorInit(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x70) = 0;
     cursor = (Rec *)0x03005240;
     cursorLink = cursor + 1;
-    memFill(cursor, 0, 0x2C);
-    memFill(cursorLink, 0, 0x2C);
+    memset(cursor, 0, 0x2C);
+    memset(cursorLink, 0, 0x2C);
     cursor->m0 = 0x27;
     cursor->m20 = 3;
     cursor->m1 = 0;

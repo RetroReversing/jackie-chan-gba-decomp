@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK vblankIntrWait();                             /* extern */
+M2C_UNK VBlankIntrWait();                             /* extern */
 
 /**
- * Blocks until the given number of frames has passed by calling vblankIntrWait once per frame. Used by
+ * Blocks until the given number of frames has passed by calling VBlankIntrWait once per frame. Used by
  * callers that need a fixed delay between screen updates.
  */
 void waitFrames(u16 frames) {
@@ -28,6 +28,6 @@ void waitFrames(u16 frames) {
 
     count = frames;
     for (i = 0; (u32) i < (u32) count; i += 1) {
-        vblankIntrWait();
+        VBlankIntrWait();
     }
 }

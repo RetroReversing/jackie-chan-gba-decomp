@@ -47,7 +47,7 @@ typedef struct {
 /**
  * Loads a track pattern for a track player. When the index is non-zero it takes the pattern pointer
  * from the table at arg3+0x10 and resets the player's row timers and counters. It is called by
- * tickTrackPlayer when a pending track starts.
+ * GaxFxChannelPlay when a pending track starts.
  */
 void trackLoadPattern(void *arg0, void *unused_parameter, s32 arg2, void *arg3) {
     void *temp_r1;

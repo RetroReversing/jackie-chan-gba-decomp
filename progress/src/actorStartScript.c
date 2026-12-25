@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-M2C_UNK memFill(s32, s32, s32);                        /* extern */
+M2C_UNK memset(s32, s32, s32);                        /* extern */
 M2C_UNK scriptCursorApplyUncounted(void *);                          /* extern */
 extern M2C_UNK objInitCallbackState;
 
@@ -48,7 +48,7 @@ void actorStartScript(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     cursor = (ScriptCursor_actorStartScript *)0x03005240;
-    memFill(0x03005240, 0, 0x2C);
+    memset(0x03005240, 0, 0x2C);
     cursor->length = 0x24;
     cursor->index = 0;
     cursor->flags = 0;

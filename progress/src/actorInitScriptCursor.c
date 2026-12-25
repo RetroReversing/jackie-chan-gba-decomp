@@ -20,7 +20,7 @@ struct RV_03005240 { s8 m0; u8 p1[0x1]; s8 m2; u8 p3[0x1]; s32 m4; u8 p8[0x4]; s
 
 M2C_UNK scriptCursorApplyUncounted(void *);                       /* extern */
 M2C_UNK objTryAllocSlot(s32);                          /* extern */
-M2C_UNK memFill(s32, s32, s32);                /* extern */
+M2C_UNK memset(s32, s32, s32);                /* extern */
 extern M2C_UNK objInitCallbackState;
 
 /**
@@ -34,7 +34,7 @@ char *__repair_addr;
     M2C_FIELD(actor, s32 *, 0x68) = 0;
     M2C_FIELD(actor, s32 *, 0x6C) = 0;
     M2C_FIELD(actor, s32 *, 0x70) = 0;
-    do { memFill(0x03005240, 0, 0x2C);
+    do { memset(0x03005240, 0, 0x2C);
     (((struct RV_03005240 *)0x03005240)->m0) = 0x39;
 __repair_addr = (char *)((void *)0x03005240);
 

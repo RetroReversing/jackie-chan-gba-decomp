@@ -1,5 +1,5 @@
 void keyPollInput(void);
-void vblankIntrWait(void);
+void VBlankIntrWait(void);
 extern u16 gKeysPressed;
 
 /**
@@ -17,7 +17,7 @@ void waitSecondsOrKeyPress(u16 seconds) {
             if (gKeysPressed != 0) {
                 return;
             }
-            vblankIntrWait();
+            VBlankIntrWait();
         }
     }
 }

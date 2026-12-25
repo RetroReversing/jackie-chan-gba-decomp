@@ -11,11 +11,11 @@ void seqSetCueId(u8 cueId);
 void waitFramesOrKeyPress(u16 frames);
 void seqStopIfActive(void);
 void resetSaveSnapshot(void);
-u16 eepromReadBlock(u16 addr, u8 *buf);
-u16 eepromWriteBlock(u16 addr, u8 *buf);
-u16 saveSlotCompare(u16 addr, u8 *buf);
-void memCopy(void *dst, const void *src, u32 n);
-void memFill(void *dst, u8 value, u32 n);
+u16 ReadEepromDword(u16 addr, u8 *buf);
+u16 ProgramEepromDword(u16 addr, u8 *buf);
+u16 VerifyEepromDword(u16 addr, u8 *buf);
+void memcpy(void *dst, const void *src, u32 n);
+void memset(void *dst, u8 value, u32 n);
 
 /**
  * Copies the save block to the save chip (write) or from it (read), one 8-byte chunk per slot, and
@@ -52,14 +52,14 @@ s32 saveSlotTransfer(s32 write) {
         D_03003DE8 = write ? 0xABCD1234 : 0;
         while (error == 0 && remaining != 0) {
             if (write) {
-                memFill(chunk, 0, 8);
-                memCopy(chunk, cursor, remaining > 8 ? 8 : remaining);
-                error = eepromWriteBlock(slotAddr, chunk);
-                error += saveSlotCompare(slotAddr, chunk);
+                memset(chunk, 0, 8);
+                memcpy(chunk, cursor, remaining > 8 ? 8 : remaining);
+                error = ProgramEepromDword(slotAddr, chunk);
+                error += VerifyEepromDword(slotAddr, chunk);
             } else {
-                error = eepromReadBlock(slotAddr, chunk);
-                error += saveSlotCompare(slotAddr, chunk);
-                memCopy(cursor, chunk, remaining > 8 ? 8 : remaining);
+                error = ReadEepromDword(slotAddr, chunk);
+                error += VerifyEepromDword(slotAddr, chunk);
+                memcpy(cursor, chunk, remaining > 8 ? 8 : remaining);
             }
             slotAddr++;
             cursor += 8;

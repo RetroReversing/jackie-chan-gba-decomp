@@ -7,7 +7,7 @@ typedef struct { char pad0[0x1A]; u8 m1A; u8 pad1B[4]; u8 m1F; u8 m20; u8 m21; }
 typedef struct { char pad0[0xA]; u16 mA; char padC[2]; u16 mE; u16 m10; char pad12[0x1A]; s32 m2C; s32 *m30; u8 m34; u8 m35; } Cfg;
 typedef struct { s32 pad0; Cfg *cfg; struct List *banks[2]; s32 cur; s32 pad14; s32 m18; char pad1C[0x10]; s32 m2C; s32 m30; char pad34[0x14C]; s32 m180; } G;
 extern G *gBankState;
-extern void soundRenderFrame(void *, s32);
+extern void GaxMixFrame(void *, s32);
 
 static inline struct List *CurList(void) { return gBankState->banks[gBankState->cur]; }
 static inline Bank *CurBank(void) { return CurList()->items[0]; }
@@ -31,7 +31,7 @@ void swapActorBank(void) {
     CurActor()->m1F = gBankState->cfg->m10;
     gBankState->m180 = gBankState->cfg->mA;
     CurActor()->m1A = 1;
-    soundRenderFrame(CurBank(), gBankState->m18 + CurBank()->info->m4 * gBankState->m2C);
+    GaxMixFrame(CurBank(), gBankState->m18 + CurBank()->info->m4 * gBankState->m2C);
     gBankState->m2C ^= 1;
     { Cfg *cfg = gBankState->cfg; cfg->m34 = CurActor()->m21; }
     if (gBankState->cur == 1 && gBankState->cfg->m34 != 0) {

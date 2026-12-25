@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK biosCpuFastSet(s32 *, s32, s32);              /* extern */
+M2C_UNK CpuFastSet(s32 *, s32, s32);              /* extern */
 
 /**
  * Zeroes size bytes starting at dst. The 32-byte-aligned part goes through the BIOS CpuFastSet fill
@@ -36,7 +36,7 @@ void memZeroFast(s32 dst, s32 size) {
     if (alignedSize < 0) {
         wordBytes = alignedSize + 3;
     }
-    biosCpuFastSet(&fillValue, dst, ((u32) (wordBytes << 9) >> 0xB) | 0x01000000);
+    CpuFastSet(&fillValue, dst, ((u32) (wordBytes << 9) >> 0xB) | 0x01000000);
     p = dst + alignedSize;
     remaining = size - alignedSize;
     if (remaining > 0) {

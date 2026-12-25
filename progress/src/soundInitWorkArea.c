@@ -78,7 +78,7 @@ extern u32 __udivsi3(u32, u32) __attribute__((const));
 extern u32 sub_08021324(u32, u32) __attribute__((const));
 extern void memZeroFast(void *, u32);
 extern u8 bankBuildObjects(Song *, Src **, u16, u8 **, u32 *);
-extern void soundInitHardware(void);
+extern void GaxResetSoundHardware(void);
 
 #define ALIGN4() { u32 pad_ = (((u32)data + 4) & ~3) - (u32)data; data += pad_; size -= pad_; }
 
@@ -249,7 +249,7 @@ s32 soundInitWorkArea(Player *p) {
     g_2->banks[g_2->cur][0]->src->init(g_2->banks[g_2->cur][0]);
     gBankState->m184 = data;
     gBankState->m188 = size;
-    soundInitHardware();
+    GaxResetSoundHardware();
     gBankState->m30 = 1;
     gBankState->banks[gBankState->cur][1]->m20 = (*(volatile u16 *)&p->flags >> 3) & 1;
     gBankState->player->m34 = 0;

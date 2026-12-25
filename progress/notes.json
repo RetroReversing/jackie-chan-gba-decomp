@@ -180,7 +180,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:39353cf3a0e8ee00db1dc79b0a74ac49491549ff0cfc68502e25819ce7c7e623"
  },
  {
-  "function": "linkQueueFinish",
+  "function": "StopEepromTimer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 685 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1625 under its own settings (the saved C: 745); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338692.808958,
@@ -324,7 +324,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:6ce2e7b4b595d5b345cdaa9bfb2138847b2ad720904be02dc36bd4a8d2dc5343"
  },
  {
-  "function": "linkQueueWrite",
+  "function": "StartEepromTimer",
   "text": "Profile probe: this saved C scores 1645 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338702.582443,
@@ -450,7 +450,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:16d546060f0140c879456dc6958fd0712dfbd86b76012068a93b3a4d3062b72d"
  },
  {
-  "function": "dma3Copy16",
+  "function": "Dma3Transmit",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2490 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 3110 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338708.449997,
@@ -603,7 +603,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:01849f7943d5ba7090fbaac9f0b216a22ddbd4c43e1bb065c3008a52dce7ccbb"
  },
  {
-  "function": "eepromReadBlock",
+  "function": "ReadEepromDword",
   "text": "Profile probe: this saved C scores 2417 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3502 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338718.9693708,
@@ -630,7 +630,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:97dcead935bd5829f9a05ff600dadf442d03c203a84328247e57e7dddd61346a"
  },
  {
-  "function": "voiceUpdateSweep",
+  "function": "GaxChannelTickSweep",
   "text": "Profile probe: this saved C scores 3970 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796338720.951591,
@@ -885,7 +885,7 @@
   "score_after": 1900
  },
  {
-  "function": "dma3Copy16",
+  "function": "Dma3Transmit",
   "text": "Profile probe: this saved C scores 2490 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796340239.6591418,
@@ -893,7 +893,7 @@
   "score_after": 2490
  },
  {
-  "function": "eepromReadBlock",
+  "function": "ReadEepromDword",
   "text": "Profile probe: this saved C scores 2417 under agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3872 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796340373.113098,
@@ -1149,7 +1149,7 @@
   "score_after": 750
  },
  {
-  "function": "timerCountdownTick",
+  "function": "EepromTimerIntr",
   "text": "Profile probe: this saved C scores 400 under old_agbcc -mthumb-interwork -O2 (109 functions of this project were built with it), 955 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796343165.731149,
@@ -1557,7 +1557,7 @@
   "score_after": 215
  },
  {
-  "function": "soundApplyFilterEnd",
+  "function": "GaxMixerApplyFilter",
   "text": "Tried one 14-slot local-array body: score 2406, far worse than saved 505. Target is a 6-insn epilogue only: add sp,#0x3C; pop {r4,r5,r6}; pop {r0}; bx r0; literal pool at 0x080206FC referencing D_03005474. The literal pool sits right after the function, and the code that loads D_03005474 must come before 0x080206F4, so this extent is a tail of a function that starts earlier. No standalone C can reproduce it. Next step: review the start boundary (look for the function whose body ends at 0x080206F4 with a pool entry for D_03005474) and merge the extent; don't tune this fragment alone.",
   "by": "claude-haiku-5-5-2",
   "created_at": 1796344115.283037,
@@ -1629,7 +1629,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:0fbf0a7ad9b532f3b52afa38ae7f169655c8f71545856c4050ee3bbc90340e2d"
  },
  {
-  "function": "soundApplyEchoEnd",
+  "function": "GaxMixerApplyEcho",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled further. Target is an epilogue only: add sp,#0x2C; pop {r4}; pop {r0}; bx r0; then a literal 0x03005474 (D_03005474) at 0x080206A0. Same shape as sub_080206F4 (a tail of a function that starts earlier; the 0x03005474 literal is loaded by code before this extent). The autopilot 605 scored empty body only. No standalone C reproduces this. Next step: find the function whose body ends at 0x08020696 and merge the extent (boundary review), then re-claim.",
   "by": "claude-haiku-5-5-2",
   "created_at": 1796344260.328485,
@@ -2106,7 +2106,7 @@
   "score_after": 1710
  },
  {
-  "function": "linkQueueWrite",
+  "function": "StartEepromTimer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1660 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), the saved C scores 2150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347184.127223,
@@ -2122,7 +2122,7 @@
   "score_after": 2655
  },
  {
-  "function": "linkQueueFinish",
+  "function": "StopEepromTimer",
   "text": "Profile probe: this saved C scores 1060 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347205.921591,
@@ -2250,7 +2250,7 @@
   "score_after": 1815
  },
  {
-  "function": "soundApplyFilter",
+  "function": "GaxMixerApplyFilter",
   "text": "Profile probe: this saved C scores 2514 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2869 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347314.9171252,
@@ -2426,7 +2426,7 @@
   "score_after": 5385
  },
  {
-  "function": "dma3Copy16",
+  "function": "Dma3Transmit",
   "text": "Profile probe: this saved C scores 2065 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347731.579485,
@@ -2434,7 +2434,7 @@
   "score_after": 2065
  },
  {
-  "function": "voiceUpdateSweep",
+  "function": "GaxChannelTickSweep",
   "text": "Profile probe: this saved C scores 3810 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347735.0657332,
@@ -2474,7 +2474,7 @@
   "score_after": 4180
  },
  {
-  "function": "eepromReadBlock",
+  "function": "ReadEepromDword",
   "text": "Profile probe: this saved C scores 2267 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3872 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347840.903956,
@@ -2506,7 +2506,7 @@
   "score_after": 7240
  },
  {
-  "function": "eepromWriteBlock",
+  "function": "ProgramEepromDword",
   "text": "Profile probe: this saved C scores 3022 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3952 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347915.7726521,
@@ -2602,7 +2602,7 @@
   "score_after": 7182
  },
  {
-  "function": "soundCalcBufferSize",
+  "function": "GAX2_estimate",
   "text": "Profile probe: this saved C scores 8102 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 9285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796348748.761987,
@@ -2666,7 +2666,7 @@
   "score_after": 210
  },
  {
-  "function": "trackPlayerInit",
+  "function": "GaxFxChannelInit",
   "text": "Profile probe: this saved C scores 350 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796349215.4046001,
@@ -2682,7 +2682,7 @@
   "score_after": 525
  },
  {
-  "function": "linkQueueWrite",
+  "function": "StartEepromTimer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1660 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2760 under its own settings (the saved C: 1670); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796354303.57934,
@@ -2810,7 +2810,7 @@
   "score_after": 2795
  },
  {
-  "function": "eepromWriteBlock",
+  "function": "ProgramEepromDword",
   "text": "Profile probe: this saved C scores 3022 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3372 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796363410.468045,
@@ -2934,7 +2934,7 @@
   "score_after": 3075
  },
  {
-  "function": "animInit",
+  "function": "GaxChannelInit",
   "text": "Veneer sweep: saved C now calls through the function pointer (arm_call_veneer_indirect or by hand) instead of the _call_via_rN thunk; remaining rows not worked.",
   "by": "manual-a8cbec044ce34efc",
   "created_at": 1796363674.52335,
@@ -3544,7 +3544,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:eba5f6c72b4494c271dd3602e2addba67e37d699b21410b2849ef52f258d700a"
  },
  {
-  "function": "trackPlayerInit",
+  "function": "GaxFxChannelInit",
   "text": "Screening sweep: submitted a repair-family candidate (constant_store_local), score 595 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383575.817156,
@@ -3940,7 +3940,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c8b8780dffa0a5665da5e4cb5058b125f579a191174c0d96e16bc5d8a6a92c36"
  },
  {
-  "function": "linkQueueFinish",
+  "function": "StopEepromTimer",
   "text": "Screening sweep: submitted a repair-family candidate (ram_address_symbol_inline, local_weight_ladder), score 1075 in the standalone judge.",
   "by": "manual-4fb45e1e7e5e432a",
   "created_at": 1796383610.48077,
@@ -4676,7 +4676,7 @@
   "score_after": 1440
  },
  {
-  "function": "trackPlayerInit",
+  "function": "GaxFxChannelInit",
   "text": "Profile probe: this saved C scores 350 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796383833.7231848,
@@ -4724,7 +4724,7 @@
   "score_after": 200
  },
  {
-  "function": "linkQueueFinish",
+  "function": "StopEepromTimer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1060 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 1345 under its own settings (the saved C: 1075); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796384814.637074,
@@ -5609,7 +5609,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b7b699c8e94ac661a5869fb4111acc9c441dc253da49432709ccb1af07ad351c"
  },
  {
-  "function": "soundInitHardware",
+  "function": "GaxResetSoundHardware",
   "text": "Library sweep (decomp-repair main): constant_store_local:1615,statement_slide:1545 from 1740; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495295.7096498,
@@ -5735,7 +5735,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:217475a5de5ae48eb5960e7ea751a760045d2503ac2c514b9657bff04675ff78"
  },
  {
-  "function": "animInit",
+  "function": "GaxChannelInit",
   "text": "Library sweep (decomp-repair main): statement_slide:2350 from 2390; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495316.018816,
@@ -5744,7 +5744,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
  },
  {
-  "function": "eepromWriteBlock",
+  "function": "ProgramEepromDword",
   "text": "Library sweep (decomp-repair main): constant_operand_local:2362 from 2872; submitted, no hand attempt.",
   "by": "manual-e4ac6dd9803b4084",
   "created_at": 1796495317.258194,
@@ -5978,7 +5978,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:df00b768559448d1cc9ed440be2adb9b600d12db2581a1c729eabf4dc198a305"
  },
  {
-  "function": "animInit",
+  "function": "GaxChannelInit",
   "text": "Submitted a fixed_address_record_view child (work-RAM accesses as record members at the base the target loads); not hand-worked further.",
   "by": "manual-9e7e8e3f96214ace",
   "created_at": 1796501910.8776388,
@@ -6383,7 +6383,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d3c01c970d8332d7fbbc98062e37654dd27852f1c4d57461054bf5a3291a7566"
  },
  {
-  "function": "soundApplyFilterEnd",
+  "function": "GaxMixerApplyFilter",
   "text": "Boundary: this is only an epilogue (add sp,#0x3C; pop) of the preceding function, with its literal; not a function of its own.",
   "by": "manual-d0223434c6da4bd7",
   "created_at": 1797195597.984561,
@@ -6445,7 +6445,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:24c9cdffddd274b98502f7c938cb9ff64fde2c250e20a0328f33d3d9c74219fb"
  },
  {
-  "function": "trackUpdateVibrato",
+  "function": "GaxChannelTickVibrato",
   "text": "Saved best 40 is register-only: the target loads vib->speed into r0 and adds into r1 (phase + speed); ours loads it into r3. Spellings of the phase update tried: locals for speed/phase, +=, operand order, table access forms.",
   "by": "manual-d0223434c6da4bd7",
   "created_at": 1797196408.119579,
@@ -6454,7 +6454,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:9efdbeed0dbebca1d8e8d8ede3d933d5a289d3df0d3faeda24717d179374c59b"
  },
  {
-  "function": "trackUpdateVibrato",
+  "function": "GaxChannelTickVibrato",
   "text": "Register-only at 40; see note",
   "by": "manual-d0223434c6da4bd7",
   "created_at": 1797196408.411649,
@@ -6778,7 +6778,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c57e69ddbb8c5746c065ddde9e778dd2473d2e828e46252455c23178469f69f0"
  },
  {
-  "function": "dma3Copy16",
+  "function": "Dma3Transmit",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2065 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3365 under its own settings (the saved C: 1140); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284714.603891,
@@ -6895,7 +6895,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a4321ef5087fbf9df4908b0e50ef78bbcc76e7f35cc52d1246bf0a7b4b4df07f"
  },
  {
-  "function": "eepromReadBlock",
+  "function": "ReadEepromDword",
   "text": "Profile probe: this saved C scores 1503 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3052 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284724.584704,
@@ -6913,7 +6913,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:709683c4945c9a0834677b8e6e6dade8f80a7fa8055bd3240607a2779049b6ba"
  },
  {
-  "function": "voiceUpdateSweep",
+  "function": "GaxChannelTickSweep",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3970 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4440 under its own settings (the saved C: 3295); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284725.4364219,
@@ -6949,7 +6949,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:3241f38952cf4608dad11abf5cc33fa355a1234349aa051d10f88d888a089669"
  },
  {
-  "function": "eepromWriteBlock",
+  "function": "ProgramEepromDword",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4112 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4612 under its own settings (the saved C: 2362); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284729.232116,
@@ -7057,7 +7057,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
  },
  {
-  "function": "soundCalcBufferSize",
+  "function": "GAX2_estimate",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8247 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 9585 under its own settings (the saved C: 8712); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797284741.231952,
@@ -7223,7 +7223,7 @@
   "score_after": 3864
  },
  {
-  "function": "dma3Copy16",
+  "function": "Dma3Transmit",
   "text": "Profile probe: this saved C scores 1090 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797288453.508808,
@@ -7449,7 +7449,7 @@
   "score_after": null
  },
  {
-  "function": "dma3Copy16",
+  "function": "Dma3Transmit",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2065 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3365 under its own settings (the saved C: 1080); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987825.317725,
@@ -7573,7 +7573,7 @@
   "score_after": 30
  },
  {
-  "function": "eepromReadBlock",
+  "function": "ReadEepromDword",
   "text": "Profile probe: this saved C scores 1212 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2687 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987849.11617,
@@ -7590,7 +7590,7 @@
   "score_after": 320
  },
  {
-  "function": "voiceUpdateSweep",
+  "function": "GaxChannelTickSweep",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3970 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4440 under its own settings (the saved C: 2995); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987851.9315999,
@@ -7625,7 +7625,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:305451fa86f68051d7b84803f7a9972d436e728f7ce087596e796ce13890ebf1"
  },
  {
-  "function": "eepromWriteBlock",
+  "function": "ProgramEepromDword",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4112 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 4612 under its own settings (the saved C: 1827); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987858.477082,
@@ -7740,7 +7740,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:c5ee734f2a0b1fd4cca87c91fdc89bbeb12439efeae44f25c043fb44d191eaea"
  },
  {
-  "function": "soundCalcBufferSize",
+  "function": "GAX2_estimate",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8247 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 9585 under its own settings (the saved C: 6052); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797987892.315449,
@@ -7850,7 +7850,7 @@
   "score_after": 1725
  },
  {
-  "function": "dma3Copy16",
+  "function": "Dma3Transmit",
   "text": "Profile probe: this saved C scores 1040 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 3260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797989418.411818,
@@ -7866,7 +7866,7 @@
   "score_after": 1375
  },
  {
-  "function": "eepromReadBlock",
+  "function": "ReadEepromDword",
   "text": "Profile probe: this saved C scores 1178 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2687 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797989624.439206,
@@ -8517,7 +8517,7 @@
   "score_after": 920
  },
  {
-  "function": "eepromReadBlock",
+  "function": "ReadEepromDword",
   "text": "Profile probe: this saved C scores 1028 under old_agbcc -mthumb-interwork -O1 (another optimisation level of its compiler), 2422 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1798028261.859961,
@@ -8961,7 +8961,7 @@
   "score_after": 990
  },
  {
-  "function": "soundInitHardware",
+  "function": "GaxResetSoundHardware",
   "text": "jc-eo: target has .inst 0x1C1B and three nops after the first DMA1 control write (a delay only inline asm can spell); likely SDK sound init. Not attempted.",
   "by": "manual-64f7f092c0ab45e0",
   "created_at": 1798047333.426537,
@@ -8969,7 +8969,7 @@
   "score_after": 1000
  },
  {
-  "function": "trackTick",
+  "function": "GaxChannelPlay",
   "text": "jc-eo: listing ends in a .byte blob that is a second function (bl _0801FAE4): boundary problem, not attempted.",
   "by": "manual-64f7f092c0ab45e0",
   "created_at": 1798047405.738964,
@@ -9029,7 +9029,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:a05da34e917db01344b6b8120b04c9011c0f5d6681bcccb92f3f2ae5acf0690a"
  },
  {
-  "function": "soundInitHardware",
+  "function": "GaxResetSoundHardware",
   "text": "jc-ez: target has a delay of .inst 0x1C1B plus three nops between two DMA1CNT_H writes (asm in the original macro). Plain C cannot emit it; not worked further.",
   "by": "manual-7c7fb2eca41b434c",
   "created_at": 1798051613.572912,
@@ -10441,7 +10441,7 @@
   "score_after": 1495
  },
  {
-  "function": "voiceRenderSampleEnd",
+  "function": "voiceRenderSample",
   "text": "jc-hv: boundary problem. No prologue: it reads r6, r10 and sp slots on its first instructions and jumps back to _0802013E outside the extent, so it is the tail of an earlier function. Not matchable on its own.",
   "by": "manual-c392d98d7c564851",
   "created_at": 1798083848.904271,
@@ -10449,7 +10449,7 @@
   "score_after": 5725
  },
  {
-  "function": "voiceRenderSampleEnd",
+  "function": "voiceRenderSample",
   "text": "[Released without compiling it once; notes not checked by a compile.] boundary fragment, see note",
   "by": "manual-c392d98d7c564851",
   "created_at": 1798083859.850607,
@@ -10589,7 +10589,7 @@
   "score_after": 1855
  },
  {
-  "function": "objSetSlotByte",
+  "function": "GAX_set_music_volume",
   "text": "jc-id: boundary: the trailing .byte blob (10 B5 02 1C ...) is a second function; not worked.",
   "by": "manual-607745aaeeea4e00",
   "created_at": 1798084722.239419,
@@ -10653,7 +10653,7 @@
   "score_after": 15
  },
  {
-  "function": "soundRenderFrame",
+  "function": "GaxMixFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-hs: read only; ends in a mov lr,pc indirect call sequence through sp+0x10 (bx r1), not attempted.",
   "by": "manual-aabd2109cef74353",
   "created_at": 1798085069.067805,
@@ -11330,7 +11330,7 @@
   "score_after": 520
  },
  {
-  "function": "soundRenderFrameEnd",
+  "function": "GaxMixFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Screened by jc-ir (not compiled): wrong boundary, a tail of the previous function followed by ARM-mode code as bytes.",
   "by": "manual-33a0a30557cc4113",
   "created_at": 1798090028.297811,
@@ -11751,7 +11751,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:b11e63ffbe12f056493b36c4226c2decd1891cd40c340de5edab10b983a21b10"
  },
  {
-  "function": "soundApplyFilterEnd",
+  "function": "GaxMixerApplyFilter",
   "text": "jc-jd family sweep (--families all + newer rules): no usable child below the saved best; nothing submitted.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798093620.0977411,
@@ -11778,7 +11778,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7826e7abdf338d58149b63df1693bae3c454bbd51e13f838c697aa905e6f628f"
  },
  {
-  "function": "soundApplyEchoEnd",
+  "function": "GaxMixerApplyEcho",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 605 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798093707.255153,
@@ -12153,7 +12153,7 @@
   "score_after": 240
  },
  {
-  "function": "soundStop",
+  "function": "GAX_stop",
   "text": "jc-jj: not C: .inst 0x1C1B + 3 nops between the two DMA CNT_H writes (inline asm delay macro of the sound library). Same as sub_0801EBF8.",
   "by": "manual-aa4f3d6423ac4924",
   "created_at": 1798094913.544534,
@@ -12161,7 +12161,7 @@
   "score_after": 1415
  },
  {
-  "function": "soundStop",
+  "function": "GAX_stop",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-jj: hand asm, not worked.",
   "by": "manual-aa4f3d6423ac4924",
   "created_at": 1798094913.915068,
@@ -12239,7 +12239,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:edc2e2f528d830f6c348d957495a9ffc0dda9a4f83f31fe5ebd4d3f2390ea736"
  },
  {
-  "function": "soundInitHardware",
+  "function": "GaxResetSoundHardware",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1000 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798095188.061355,
@@ -12257,7 +12257,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:e1b425e01b61dbc6a6a8898af783c96307427895c5df913181d81a57586839b0"
  },
  {
-  "function": "trackTick",
+  "function": "GaxChannelPlay",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1005 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798095259.4557729,
@@ -12571,7 +12571,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:9639a8cf2b9041aa1b55dd5c1ca2fac2c5db9613d8aac68d7d5cf5b149694255"
  },
  {
-  "function": "soundRenderFrameEnd",
+  "function": "GaxMixFrame",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1305 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798096265.8730822,
@@ -12625,7 +12625,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c399a501c70ee1bfe6ff1791a1c34fa197f934eaf2e0d55cc350b72cdcb93f26"
  },
  {
-  "function": "soundStop",
+  "function": "GAX_stop",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1415 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798096637.571477,
@@ -13026,7 +13026,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:cbd2b8c3e6b6d33254b3783bf08ca09b237192648818f486fe8924cbd653ad54"
  },
  {
-  "function": "soundApplyEcho",
+  "function": "GaxMixerApplyEcho",
   "text": "jc-jd family sweep (app pin + decomprepair 0.6.1177 binary): no child below 1735 Family sweep only: no hand matching planned, moving on.",
   "by": "manual-d8a59c1e2da94823",
   "created_at": 1798099260.712262,
@@ -13410,7 +13410,7 @@
   "score_after": 15
  },
  {
-  "function": "soundApplyFilter",
+  "function": "GaxMixerApplyFilter",
   "text": "prove_chain sweep: store_run_move 2150 -> 2090 (sp0[10] store moved); run cut off at 155 s, so other steps may remain.",
   "by": "manual-91c1dcad189941fb",
   "created_at": 1798102388.4267101,
@@ -13560,7 +13560,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:adbd84c0e2b596d9db0ee5d8cd67717a9cf1949c47bedc1983757196ad89bae6"
  },
  {
-  "function": "soundApplyEcho",
+  "function": "GaxMixerApplyEcho",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-kh: boundary problem. The indirect call (mov r2,pc; adds r2,#5; mov lr,r2; bx r1) returns to the trailing nop at 0x08020692, so the epilogue is in the next listed piece (sub_08020696) and this extent has no return. No matched function in the project uses this call idiom (sub_080206A4, sub_08020984, sub_080003A6, sub_08000368 are all open). Needs a user boundary review; not changed, not compiled.",
   "by": "manual-0d8590b8bc2f42bc",
   "created_at": 1798103161.798701,
@@ -13705,7 +13705,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:43123dc564804532e9fd04198c46f7111620881500caa6b235a90492f3ed79b5"
  },
  {
-  "function": "objSetSlotByte",
+  "function": "GAX_set_music_volume",
   "text": "prove_chain sweep: zeroed_counter_unsigned_guard + thumb_pointer_loaded_as_byte 1915 -> 1315 (target loads that pointer with ldr, not ldrb). Nothing further in those families.",
   "by": "manual-91c1dcad189941fb",
   "created_at": 1798104507.3242712,
@@ -13773,7 +13773,7 @@
   "score_after": 200
  },
  {
-  "function": "soundApplyFilter",
+  "function": "GaxMixerApplyFilter",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-ki: not compiled. Boundary problem: the listing ends at the indirect call (mov r2,pc; adds r2,#5; mov lr,r2; bx r1; .byte 0xC0,0x46) with no epilogue, so the function continues past its extent.",
   "by": "manual-caa3767c7ec54416",
   "created_at": 1798104610.365071,
@@ -14018,7 +14018,7 @@
   "score_after": 975
  },
  {
-  "function": "soundApplyFilter",
+  "function": "GaxMixerApplyFilter",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary (confirmed from ROM bytes): the extent stops at 0x080206F2 (c0 46 after bx r1); the epilogue add sp,#0x3c; pop {r4,r5,r6}; pop {r0}; bx r0 is at 0x080206F4..0x080206FB and the literal 0x03005474 at 0x080206FC belongs to it. So the function is 0x080206A4..0x08020700. The indirect call is mov r2,pc; adds r2,#5; mov lr,r2; bx r1 (returns into the c0 46), not agbcc _call_via. No boundary change made.",
   "by": "manual-a64763fa56c94305",
   "created_at": 1798106705.098656,
@@ -14886,7 +14886,7 @@
   "score_after": null
  },
  {
-  "function": "SoftReset",
+  "function": "SoftResetRom",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-lh (read, not compiled): SDK: libagbsyscall SoftReset (REG_IME=0, 0x03007FFA=0, reset sp, swi 1, swi 0).",
   "by": "manual-1b9ac6b832cf471a",
   "created_at": 1798110839.544419,
@@ -14894,7 +14894,7 @@
   "score_after": null
  },
  {
-  "function": "soundRenderFrame",
+  "function": "GaxMixFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-lh (read, not compiled): Compiled C but WRONG BOUNDARY, and holds a hand call sequence: extent stops at 'mov r2,pc; adds r2,#5; mov lr,r2; bx r1; nop' (a call into RAM code, not agbcc's _call_via_r1, probably inline asm in a library). The function continues through sub_080209E6 to the pop {r0}; bx r0 near 0x08020A02.",
   "by": "manual-1b9ac6b832cf471a",
   "created_at": 1798110842.761701,
@@ -15816,7 +15816,7 @@
   "score_after": 60
  },
  {
-  "function": "soundInitHardware",
+  "function": "GaxResetSoundHardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: checked: target has the inline-asm DMA delay (.inst 0x1C1B + 3 nops); no asm allowed, not worked.",
   "by": "manual-736e5278e1dc46bd",
   "created_at": 1798115103.075856,
@@ -15832,7 +15832,7 @@
   "score_after": 1545
  },
  {
-  "function": "soundStop",
+  "function": "GAX_stop",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: checked: target has the inline-asm DMA delay (.inst 0x1C1B + 3 nops); no asm allowed, not worked.",
   "by": "manual-736e5278e1dc46bd",
   "created_at": 1798115103.732164,
@@ -15840,7 +15840,7 @@
   "score_after": 1415
  },
  {
-  "function": "soundApplyEcho",
+  "function": "GaxMixerApplyEcho",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: checked against asm: hand-made call into RAM code (mov r2,pc; adds #5; mov lr,r2; bx r1) and split extent; needs asm, not worked.",
   "by": "manual-736e5278e1dc46bd",
   "created_at": 1798115120.84143,
@@ -15848,7 +15848,7 @@
   "score_after": 1735
  },
  {
-  "function": "soundApplyEchoEnd",
+  "function": "GaxMixerApplyEcho",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: checked against asm: hand-made call into RAM code (mov r2,pc; adds #5; mov lr,r2; bx r1) and split extent; needs asm, not worked.",
   "by": "manual-736e5278e1dc46bd",
   "created_at": 1798115121.017533,
@@ -15856,7 +15856,7 @@
   "score_after": 605
  },
  {
-  "function": "soundApplyFilter",
+  "function": "GaxMixerApplyFilter",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: checked against asm: hand-made call into RAM code (mov r2,pc; adds #5; mov lr,r2; bx r1) and split extent; needs asm, not worked.",
   "by": "manual-736e5278e1dc46bd",
   "created_at": 1798115121.402966,
@@ -15864,7 +15864,7 @@
   "score_after": 2090
  },
  {
-  "function": "soundApplyFilterEnd",
+  "function": "GaxMixerApplyFilter",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: checked against asm: hand-made call into RAM code (mov r2,pc; adds #5; mov lr,r2; bx r1) and split extent; needs asm, not worked.",
   "by": "manual-736e5278e1dc46bd",
   "created_at": 1798115121.557646,
@@ -15872,7 +15872,7 @@
   "score_after": 505
  },
  {
-  "function": "soundRenderFrame",
+  "function": "GaxMixFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] jc-mu: checked against asm: hand-made call into RAM code (mov r2,pc; adds #5; mov lr,r2; bx r1) and split extent; needs asm, not worked.",
   "by": "manual-736e5278e1dc46bd",
   "created_at": 1798115122.160938,
@@ -16158,7 +16158,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:f6dc6f14b71ff1496dabc9269a96725e43cc9044639f91f8b5b240dc5aba8641"
  },
  {
-  "function": "soundStop",
+  "function": "GAX_stop",
   "text": "jc-na audit: saved m2c draft read a byte (ldrb) where the target loads a word (ldr) before ->[4]; fixed, 1415 -> 1215. Rest: target has a hand delay sequence (adds r3,r3; mov r8,r8 x3) after the DMA3CNT_H write that C without asm is unlikely to give; other rows are registers.",
   "by": "manual-25a9c78d2c2f40a1",
   "created_at": 1798115956.597182,
@@ -16548,7 +16548,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:abb87b0d58cc1211e2dfb7ab1e3b59ffde72b012945f56bd43588a9df454ceb5"
  },
  {
-  "function": "soundInitHardware",
+  "function": "GaxResetSoundHardware",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1425 under agbcc -mthumb-interwork -O2 (9 functions of this project were built with it), 1820 under its own settings (the saved C: 1000); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798128546.946538,
@@ -16646,7 +16646,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:8c698fccad1febd8730e9b68ffafe7bcffdb7236e201fee4ddcd07dfa1ee7722"
  },
  {
-  "function": "soundInitHardware",
+  "function": "GaxResetSoundHardware",
   "text": "op-16: compiled C (sound library, old_agbcc -mthumb-interwork -O2, the project's own profile) with one part no C gives: the DMA delay between the two DMA1CNT_H writes (0x1C1B `mov r3, r3` + three `nop`s, 8 bytes). The C below gives every other instruction; the pc-relative loads before it differ only because the pool sits 8 bytes earlier. Submitted at 700 (was 1000). Nothing left to search: it is exact only if the delay may be written as an asm statement between the two writes.\nvoid sub_0801EBF8(void) {\n    s32 i;\n\n    *(volatile u16 *)0x040000C6 = 0x8640;\n    *(volatile u16 *)0x040000C6 = 0x640;\n    *(volatile u32 *)0x040000C4 = 4;\n    *(volatile u16 *)0x04000084 = 0;\n    *(volatile u16 *)0x04000082 = 0xB04;\n    for (i = 0; i < 8; i++)\n        *(volatile u16 *)0x040000A0 = 0;\n    *(volatile u8 *)0x04000089 = 0x42;\n    *(volatile u32 *)0x040000C0 = 0x040000A0;\n}",
   "by": "manual-fb8f9c2b285e42b0",
   "created_at": 1798129111.002512,
@@ -16655,7 +16655,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:9f2e43b53eb2414652d516f2eb7122ae12f6519819920af575c3d1456cccd66c"
  },
  {
-  "function": "soundStop",
+  "function": "GAX_stop",
   "text": "op-16: compiled C (sound library, old_agbcc -mthumb-interwork -O2, the project's own profile) with one part no C gives: the DMA delay between the two DMA1CNT_H writes (0x1C1B `mov r3, r3` + three `nop`s, 8 bytes). The C below gives every other instruction; the pc-relative loads before it differ only because the pool sits 8 bytes earlier. It scores 1400, worse than the saved 1215, only because the pool shift misplaces the relocations; the instructions are right. Nothing left to search: it is exact only if the delay may be written as an asm statement between the two writes.\ntypedef struct { u8 pad0[0x1A]; u8 m1A; } Player;\ntypedef struct { u32 m0; Player *player; } Bank;\ntypedef struct {\n    u32 magic;\n    u32 m4;\n    Bank *banks[2];\n    s32 cur;\n    u8 pad14[0x1C];\n    u32 m30;\n} G;\nextern G *D_03005474;\n\nvoid sub_0801F80C(void) {\n    D_03005474->banks[D_03005474->cur]->player->m1A = 0;\n    D_03005474->m30 = 0;\n    *(volatile u16 *)0x04000084 = 0;\n    *(volatile u16 *)0x040000C6 = 0x8640;\n    *(volatile u16 *)0x040000C6 = 0x640;\n    *(volatile u32 *)0x04000100 = 0;\n}",
   "by": "manual-fb8f9c2b285e42b0",
   "created_at": 1798129119.977238,
@@ -16722,7 +16722,7 @@
   "score_after": 4155
  },
  {
-  "function": "soundApplyEcho",
+  "function": "GaxMixerApplyEcho",
   "text": "op-20: blocked twice, not by the C. (1) Boundary: real extent is 0x08020654-0x080206A4. (2) The call into RAM code is mov r2,pc; adds r2,#5; mov lr,r2; bx r1; nop. agbcc cannot write it: thumb.md's only indirect call patterns emit bl _call_via_rN, whatever the C. It is inline asm in the sound library, with the argument in a stack word and the function in a register. Saved C (1355) is typed and faithful; a memcpy link name (memCopy at 0x0802145C) and the size product's shift order also remain.",
   "by": "manual-fab859ca53a44b76",
   "created_at": 1798130123.964132,
@@ -16731,7 +16731,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:6d7572588270f59d70b5840f6881106be95b35439959f2853ce0ac2f988183a1"
  },
  {
-  "function": "soundApplyFilter",
+  "function": "GaxMixerApplyFilter",
   "text": "op-20: blocked twice, not by the C. (1) Boundary: real extent is 0x080206A4-0x08020700. (2) The call into RAM code is mov r2,pc; adds r2,#5; mov lr,r2; bx r1; nop. agbcc cannot write it: thumb.md's only indirect call patterns emit bl _call_via_rN, whatever the C. It is inline asm in the sound library, with the argument in a stack word and the function in a register. Saved C (1250) is typed and faithful; the size product's shift order and a memcpy link name (memCopy at 0x0802145C) also remain.",
   "by": "manual-fab859ca53a44b76",
   "created_at": 1798130132.188654,
@@ -16740,7 +16740,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:e449506bec444a8a4543d4373e28f4b39eeee338cfaee10c5681d9bd8033d3e5"
  },
  {
-  "function": "soundRenderFrame",
+  "function": "GaxMixFrame",
   "text": "op-20: blocked twice, not by the C. (1) Boundary: real extent is 0x08020984-0x08020A04. (2) The call into RAM code is mov r2,pc; adds r2,#5; mov lr,r2; bx r1; nop. agbcc cannot write it: thumb.md's only indirect call patterns emit bl _call_via_rN, whatever the C. It is inline asm in the sound library, with the argument in a stack word and the function in a register. The bytes from 0x08020A06 on are ARM code for RAM. Saved C (1920) is typed and faithful; the first call, through obj->head->m8, is an ordinary _call_via_r3 and matches. Its else arm and epilogue are in the piece listed as sub_080209E6.",
   "by": "manual-fab859ca53a44b76",
   "created_at": 1798130133.089938,
@@ -16749,7 +16749,7 @@
   "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:15789d1c817680d013d4d8559f79e9c0fd10de3e76387121140169f305ef2624"
  },
  {
-  "function": "soundInitHardware",
+  "function": "GaxResetSoundHardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] op-18: checked the asm claim against the agbcc source (learnings: agbcc-hi-register-nops-and-mid-body-push-need-asm). It holds. The nop pattern prints nothing (final.c skips CLOBBER), a self move such as mov r8, r8 or adds r3, r3, #0 is deleted above -O0 (reload_cse_regs, delete_noop_moves), and at -O0 it would need a read of an unset r8. Not alignment padding. agbcc is the same; agbcc_arm refuses -mthumb. The rest is plain C already (see the op-16 note). No new C submitted; do not spend more attempts unless asm is allowed.",
   "by": "manual-3df46399735443da",
   "created_at": 1798130283.231235,
@@ -16757,7 +16757,7 @@
   "score_after": 700
  },
  {
-  "function": "soundStop",
+  "function": "GAX_stop",
   "text": "[Released without compiling it once; notes not checked by a compile.] op-18: checked the asm claim against the agbcc source (learnings: agbcc-hi-register-nops-and-mid-body-push-need-asm). It holds. The nop pattern prints nothing (final.c skips CLOBBER), a self move such as mov r8, r8 or adds r3, r3, #0 is deleted above -O0 (reload_cse_regs, delete_noop_moves), and at -O0 it would need a read of an unset r8. Not alignment padding. agbcc is the same; agbcc_arm refuses -mthumb. The rest is plain C already (see the op-16 note). No new C submitted; do not spend more attempts unless asm is allowed.",
   "by": "manual-3df46399735443da",
   "created_at": 1798130283.734111,
@@ -17036,7 +17036,7 @@
   "score_after": 565
  },
  {
-  "function": "soundInitHardware",
+  "function": "GaxResetSoundHardware",
   "text": "What it does: Resets the sound DMA channel, turns sound off, sets the mixer registers, clears the sound FIFO and points the DMA at it. (Named from sub_0801EBF8; names only, no C submitted.)",
   "by": "manual-4d176392dd794146",
   "created_at": 1798134700.404826,
@@ -17052,7 +17052,7 @@
   "score_after": 1545
  },
  {
-  "function": "soundStop",
+  "function": "GAX_stop",
   "text": "What it does: Stops the sound driver: marks it stopped, turns sound off and stops the DMA and the sample timer. (Named from sub_0801F80C; names only, no C submitted.)",
   "by": "manual-4d176392dd794146",
   "created_at": 1798134700.512316,
@@ -17060,7 +17060,7 @@
   "score_after": 1215
  },
  {
-  "function": "voiceRenderSampleEnd",
+  "function": "voiceRenderSample",
   "text": "What it does: Part of the routine that renders one voice's sample: when the sample reaches its end it loops, plays back the other way, or stops the voice and clears the rest of the buffer, then returns. Not certain: the start of the routine (from about 0x0801FFA2) is in no function here, so 'render' is read from this tail and its neighbours. (Named from sub_08020234; names only, no C submitted.)",
   "by": "manual-4d176392dd794146",
   "created_at": 1798134700.563272,
@@ -17068,7 +17068,7 @@
   "score_after": 5725
  },
  {
-  "function": "soundApplyEcho",
+  "function": "GaxMixerApplyEcho",
   "text": "What it does: Runs the echo routine in fast RAM over the mixed sound, with its delay buffer. Not certain: echo or reverb: read from the code copied to fast RAM (0x08020B2C), which adds delayed samples from a ring buffer. (Named from sub_08020654; names only, no C submitted.)",
   "by": "manual-4d176392dd794146",
   "created_at": 1798134700.615984,
@@ -17076,7 +17076,7 @@
   "score_after": 1355
  },
  {
-  "function": "soundApplyEchoEnd",
+  "function": "GaxMixerApplyEcho",
   "text": "What it does: Part of soundApplyEcho: its return, after the fast RAM routine comes back. (Named from sub_08020696; names only, no C submitted.)",
   "by": "manual-4d176392dd794146",
   "created_at": 1798134700.674786,
@@ -17084,7 +17084,7 @@
   "score_after": 605
  },
  {
-  "function": "soundApplyFilter",
+  "function": "GaxMixerApplyFilter",
   "text": "What it does: Runs the low-pass filter routine in fast RAM over the mixed sound. The driver's filter setting picks the strength. Not certain: low-pass is read from the code copied to fast RAM (0x08020A64), two smoothing steps per sample. The bytes after it spell FILT. (Named from sub_080206A4; names only, no C submitted.)",
   "by": "manual-4d176392dd794146",
   "created_at": 1798134700.740239,
@@ -17092,7 +17092,7 @@
   "score_after": 1250
  },
  {
-  "function": "soundApplyFilterEnd",
+  "function": "GaxMixerApplyFilter",
   "text": "What it does: Part of soundApplyFilter: its return, after the fast RAM routine comes back. (Named from sub_080206F4; names only, no C submitted.)",
   "by": "manual-4d176392dd794146",
   "created_at": 1798134700.810446,
@@ -17100,7 +17100,7 @@
   "score_after": 505
  },
  {
-  "function": "soundRenderFrame",
+  "function": "GaxMixFrame",
   "text": "What it does: Mixes one frame of sound and converts it to 8-bit output through a routine in fast RAM. (Named from sub_08020984; names only, no C submitted.)",
   "by": "manual-4d176392dd794146",
   "created_at": 1798134700.877606,
@@ -17108,7 +17108,7 @@
   "score_after": 1920
  },
  {
-  "function": "soundRenderFrameEnd",
+  "function": "GaxMixFrame",
   "text": "What it does: Part of soundRenderFrame: writes silence when nothing was mixed, then returns. (Named from sub_080209E6; names only, no C submitted.)",
   "by": "manual-4d176392dd794146",
   "created_at": 1798134700.950474,
@@ -17162,5 +17162,517 @@
   "created_at": 1798134701.372811,
   "score_before": 325,
   "score_after": 325
+ },
+ {
+  "function": "GaxResetSoundHardware",
+  "text": "op-asm-sound: finished C with one asm(\"mov r3, r3\\n\\tnop\\n\\tnop\\n\\tnop\") between the 0x8640 and 0x640 writes to 0x040000C6; everything else is plain C. Compiled privately with old_agbcc -mthumb-interwork -O2 and linked at its address, it equals the ROM byte for byte. The app's judge refuses it (compiler.check_source: 'inline assembly is not allowed: matches must come from C'), so the score is unchanged. C saved in /Volumes/Data/Decomps/scratch/jackiechandh-inline-asm/soundInitHardware.c. Nothing left to search unless the app allows asm.",
+  "by": "manual-78a55b116ada4c3f",
+  "created_at": 1798140705.339888,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "GaxResetSoundHardware",
+  "text": "op-asm-sound: C finished and byte-exact with asm; the judge refuses asm. See the note above.",
+  "by": "manual-78a55b116ada4c3f",
+  "created_at": 1798140711.212813,
+  "score_before": 700,
+  "score_after": 700
+ },
+ {
+  "function": "soundUpdateDma",
+  "text": "op-asm-sound: finished C with one asm(\"mov r3, r3\\n\\tnop\\n\\tnop\\n\\tnop\") between the 0x8640 and 0x640 writes to 0x040000C6; everything else is plain C. Compiled privately with old_agbcc -mthumb-interwork -O2 and linked at its address, it equals the ROM byte for byte. The app's judge refuses it (compiler.check_source: 'inline assembly is not allowed: matches must come from C'), so the score is unchanged. C saved in /Volumes/Data/Decomps/scratch/jackiechandh-inline-asm/soundUpdateDma.c. Nothing left to search unless the app allows asm.",
+  "by": "manual-78a55b116ada4c3f",
+  "created_at": 1798140712.484763,
+  "score_before": 1545,
+  "score_after": 1545
+ },
+ {
+  "function": "soundUpdateDma",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-asm-sound: C finished and byte-exact with asm; the judge refuses asm. See the note above.",
+  "by": "manual-78a55b116ada4c3f",
+  "created_at": 1798140713.094975,
+  "score_before": 1545,
+  "score_after": 1545
+ },
+ {
+  "function": "GAX_stop",
+  "text": "op-asm-sound: finished C with one asm(\"mov r3, r3\\n\\tnop\\n\\tnop\\n\\tnop\") between the 0x8640 and 0x640 writes to 0x040000C6; everything else is plain C. Compiled privately with old_agbcc -mthumb-interwork -O2 and linked at its address, it equals the ROM byte for byte. The app's judge refuses it (compiler.check_source: 'inline assembly is not allowed: matches must come from C'), so the score is unchanged. C saved in /Volumes/Data/Decomps/scratch/jackiechandh-inline-asm/soundStop.c. Nothing left to search unless the app allows asm.",
+  "by": "manual-78a55b116ada4c3f",
+  "created_at": 1798140714.12075,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "GAX_stop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-asm-sound: C finished and byte-exact with asm; the judge refuses asm. See the note above.",
+  "by": "manual-78a55b116ada4c3f",
+  "created_at": 1798140714.738146,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "sequenceStartScript",
+  "text": "op-asm-sound: finished C with asm(\"mov r0, ip\\n\\tpush {r0}\") before the soundInitWorkArea call and asm(\"pop {r0}\\n\\tmov ip, r0\") after it; everything else is plain C. Compiled privately with old_agbcc -mthumb-interwork -O2 and linked at its address, it equals the ROM byte for byte. The app's judge refuses it (compiler.check_source: 'inline assembly is not allowed: matches must come from C'), so the score is unchanged. C saved in /Volumes/Data/Decomps/scratch/jackiechandh-inline-asm/sequenceStartScript.c. Nothing left to search unless the app allows asm.",
+  "by": "manual-78a55b116ada4c3f",
+  "created_at": 1798140715.564737,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "sequenceStartScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] op-asm-sound: C finished and byte-exact with asm; the judge refuses asm. See the note above.",
+  "by": "manual-78a55b116ada4c3f",
+  "created_at": 1798140716.505216,
+  "score_before": 710,
+  "score_after": 710
+ },
+ {
+  "function": "GaxMixerApplyEcho",
+  "text": "This is compiled C around one inline asm call into RAM, not hand-written assembly. The sound routines that call RAM code (voiceRenderSample 0801FFA4-0802030A, soundApplyEcho 08020654-080206A4, soundApplyFilter 080206A4-08020700, soundRenderFrame 08020984-08020A02) were built with agbcc -mthumb-interwork -O2, not the project's old_agbcc. The only part C cannot express is: mov r1,FN; ldr r0,ARGS; mov r2,pc; add r2,#5; mov lr,r2; bx r1; nop (the RAM code returns to the nop, so the epilogue after it is the same function). With that fragment as inline asm the C is byte-identical to the ROM in a direct compile and link; the judge refuses it (inline assembly is not allowed), so it cannot be recorded as matched.",
+  "by": "manual-6ddd8649eef148de",
+  "created_at": 1798142547.578134,
+  "score_before": 1355,
+  "score_after": 1355
+ },
+ {
+  "function": "GaxMixerApplyEcho",
+  "text": "Finished C exists with inline asm; the judge refuses asm.",
+  "by": "manual-6ddd8649eef148de",
+  "created_at": 1798142557.146764,
+  "score_before": 1355,
+  "score_after": 1355
+ },
+ {
+  "function": "voiceRenderSample",
+  "text": "This is compiled C around one inline asm call into RAM, not hand-written assembly. Built with agbcc -mthumb-interwork -O2, not the project's old_agbcc. The only part C cannot express: mov r1,FN; mov r0,ARGS; mov r2,pc; add r2,#5; mov lr,r2; bx r1; nop (the RAM code returns to the nop, so what follows it is the same function). With that as inline asm the C is byte-identical to the ROM over 0801FFA4-0802030A in a direct compile and link; the judge refuses it (inline assembly is not allowed), so it cannot be recorded as matched. The listing still cuts it at 08020234: voiceRenderSampleEnd is its tail. Joining them is refused because this row sits in the source unit of trackUpdateMotion and the tail in 'rom'.",
+  "by": "manual-6ddd8649eef148de",
+  "created_at": 1798142670.5018508,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "GaxMixerApplyFilter",
+  "text": "This is compiled C around one inline asm call into RAM, not hand-written assembly. Built with agbcc -mthumb-interwork -O2, not the project's old_agbcc. The only part C cannot express: mov r1,FN; ldr r0,ARGS; mov r2,pc; add r2,#5; mov lr,r2; bx r1; nop (the RAM code returns to the nop, so what follows it is the same function). With that as inline asm the C is byte-identical to the ROM over 080206A4-08020700 in a direct compile and link; the judge refuses it (inline assembly is not allowed), so it cannot be recorded as matched.",
+  "by": "manual-6ddd8649eef148de",
+  "created_at": 1798142671.836565,
+  "score_before": 505,
+  "score_after": 505
+ },
+ {
+  "function": "GaxMixFrame",
+  "text": "This is compiled C around one inline asm call into RAM, not hand-written assembly. Built with agbcc -mthumb-interwork -O2, not the project's old_agbcc. The only part C cannot express: mov r1,FN; ldr r0,ARGS; mov r2,pc; add r2,#5; mov lr,r2; bx r1; nop (the RAM code returns to the nop, so what follows it is the same function). With that as inline asm the C is byte-identical to the ROM over 08020984-08020A02 in a direct compile and link; the judge refuses it (inline assembly is not allowed), so it cannot be recorded as matched.",
+  "by": "manual-6ddd8649eef148de",
+  "created_at": 1798142674.29646,
+  "score_before": 1305,
+  "score_after": 1305
+ },
+ {
+  "function": "GaxMixerApplyFilter",
+  "text": "Finished C with one inline asm fragment exists and is byte-identical in a direct compile; the judge refuses asm, so nothing more to try in plain C.",
+  "by": "manual-6ddd8649eef148de",
+  "created_at": 1798142683.1806889,
+  "score_before": 505,
+  "score_after": 505
+ },
+ {
+  "function": "GaxMixFrame",
+  "text": "Finished C with one inline asm fragment exists and is byte-identical in a direct compile; the judge refuses asm, so nothing more to try in plain C.",
+  "by": "manual-6ddd8649eef148de",
+  "created_at": 1798142683.5112069,
+  "score_before": 1305,
+  "score_after": 1305
+ },
+ {
+  "function": "voiceRenderSample",
+  "text": "Finished C with one inline asm fragment exists and is byte-identical in a direct compile; the judge refuses asm, so nothing more to try in plain C.",
+  "by": "manual-6ddd8649eef148de",
+  "created_at": 1798142683.791415,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "CpuFastSet",
+  "text": "The complete body is the SDK's own hand-written routine, byte for byte. 4 bytes. Library: AGB SDK assembly. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154648.76394,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "VBlankIntrWait",
+  "text": "The complete body is the SDK's own hand-written routine, byte for byte. 6 bytes. Library: AGB SDK assembly. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154687.7649548,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "SoftResetRom",
+  "text": "The complete body is the SDK's own hand-written routine, byte for byte. 28 bytes. Library: AGB SDK assembly. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154710.917593,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "GaxResetSoundHardware",
+  "text": "GAX Sound Engine library C: every byte matches. 92 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154748.24733,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:9f2e43b53eb2414652d516f2eb7122ae12f6519819920af575c3d1456cccd66c"
+ },
+ {
+  "function": "GAX_stop",
+  "text": "GAX Sound Engine library C: every byte matches except the 1 field the linker writes, which are consistent. 80 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154786.604897,
+  "score_before": 1215,
+  "score_after": 1215,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:7f69bc53b11815ba91fc3fac323d5be32c04cf8b6cc47f881d414ed8e5f8b05d"
+ },
+ {
+  "function": "GaxMixerApplyEcho",
+  "text": "GAX Sound Engine library C: every byte matches except the 2 fields the linker writes, which are consistent. 80 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154812.031011,
+  "score_before": 2339,
+  "score_after": 2339,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:d8fa2aca3d322ad689fd6fba9e7461a501e1de7fa5691cdf65a5299f1be0b3bb"
+ },
+ {
+  "function": "GaxMixerApplyFilter",
+  "text": "GAX Sound Engine library C: every byte matches except the 2 fields the linker writes, which are consistent. 92 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154822.74909,
+  "score_before": 3027,
+  "score_after": 2889,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:e449506bec444a8a4543d4373e28f4b39eeee338cfaee10c5681d9bd8033d3e5"
+ },
+ {
+  "function": "GaxMixFrame",
+  "text": "GAX Sound Engine library C: every byte matches except the 2 fields the linker writes, which are consistent. 126 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154839.703171,
+  "score_before": 3647,
+  "score_after": 3647,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:74ec4a681a8299c6baf82ef06abc6da46e72280f40ad854a01a16ff9f1815744:c3738cd0ade419c446c8b2a57fb6e516123534da657db17dea70497195e9075c"
+ },
+ {
+  "function": "_call_via_sl",
+  "text": "The compiler's call thunk (one `bx` through a register): hand-written, no C makes it.. 2 bytes. Library: compiler runtime (libgcc). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154869.6971068,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "_call_via_fp",
+  "text": "The compiler's call thunk (one `bx` through a register): hand-written, no C makes it.. 2 bytes. Library: compiler runtime (libgcc). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154907.6473558,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "_call_via_ip",
+  "text": "The compiler's call thunk (one `bx` through a register): hand-written, no C makes it.. 2 bytes. Library: compiler runtime (libgcc). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154918.111346,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "IdentifyEeprom",
+  "text": "SDK library C: every byte matches except the 6 fields the linker writes, which are consistent. 68 bytes. Library: AGB SDK library. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154929.249999,
+  "score_before": 715,
+  "score_after": 0
+ },
+ {
+  "function": "SetEepromTimerIntr",
+  "text": "All 954 bytes of the library object around it are here unbroken, IdentifyEeprom among them, whose own bytes prove it. 56 bytes. Library: AGB SDK library. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154941.614966,
+  "score_before": 1500,
+  "score_after": 0
+ },
+ {
+  "function": "StartEepromTimer",
+  "text": "SDK library C: every byte matches except the 5 fields the linker writes, which are consistent. 100 bytes. Library: AGB SDK library. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154955.632448,
+  "score_before": 2150,
+  "score_after": 0
+ },
+ {
+  "function": "GaxInfoResetPosition",
+  "text": "GAX Sound Engine library C: every byte matches. 44 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154967.783264,
+  "score_before": 1370,
+  "score_after": 0,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:cb71ba3ab2f21a6e771a9ae0dfacc6722f8b88af6a3d3825d45354e26e5885de"
+ },
+ {
+  "function": "GaxChannelSetNote",
+  "text": "GAX Sound Engine library C: every byte matches. 68 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154978.781046,
+  "score_before": 1265,
+  "score_after": 0
+ },
+ {
+  "function": "_call_via_lr",
+  "text": "All 60 bytes of the library object around it are here unbroken, _call_via_r0 among them, whose own bytes prove it. 2 bytes. Library: compiler runtime (libgcc). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798154989.882756,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:72b8f685f07d227c0073f516e00cf6255d089de62fdd874ca2c97294708c2c53"
+ },
+ {
+  "function": "GaxFxChannelPlay",
+  "text": "GAX Sound Engine library C: every byte matches except the 5 fields the linker writes, which are consistent. 206 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155001.1541362,
+  "score_before": 885,
+  "score_after": 565,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:39f2e11ee95cbdc8581a5fd56f31265382de06bc4cc34387b5cd31da7317b30a"
+ },
+ {
+  "function": "GaxMixerInit",
+  "text": "GAX Sound Engine library C: every byte matches except the 2 fields the linker writes, which are consistent. 70 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155009.134634,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:aa9bec01fe146bc1d57f8ffd3ba4f467b1ea6dfb9398b24094ca5758344abc02"
+ },
+ {
+  "function": "GAX_fx_note",
+  "text": "GAX Sound Engine library C: every byte matches except the 1 field the linker writes, which are consistent. 60 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155019.2473128,
+  "score_before": 865,
+  "score_after": 865,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f6d211b04bfb81690db189114938b9edb2c2ae11e566d44267bcd96458ffc23e"
+ },
+ {
+  "function": "GaxChannelTick",
+  "text": "GAX Sound Engine library C: every byte matches except the 3 fields the linker writes, which are consistent. 158 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155029.901201,
+  "score_before": 685,
+  "score_after": 260,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4eaf63a187de663466756f900db49374b6d5122749f781fbac2a39b7d5ea49bc"
+ },
+ {
+  "function": "EepromTimerIntr",
+  "text": "All 954 bytes of the library object around it are here unbroken, IdentifyEeprom among them, whose own bytes prove it. 36 bytes. Library: AGB SDK library. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155040.814516,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:476e1497526c2e5ca010976b3aa600e5bd27591933c93a5adec50cbec25c8769"
+ },
+ {
+  "function": "GaxFxChannelInit",
+  "text": "GAX Sound Engine library C: every byte matches except the 1 field the linker writes, which are consistent. 84 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155046.8163798,
+  "score_before": 1180,
+  "score_after": 895,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:cec3ed8c73c33d797077ad396874e54b63c3e66139ab896e4ad6bf4125de2e39"
+ },
+ {
+  "function": "memcpy",
+  "text": "The compiler's runtime library: every byte matches. 94 bytes. Library: compiler runtime (libgcc). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155052.92505,
+  "score_before": 2570,
+  "score_after": 2540,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:40330d3e0cb6286e9ac582d169f8eeed64ebaec20f8699f891ece5c6c90378c9"
+ },
+ {
+  "function": "memset",
+  "text": "The compiler's runtime library: every byte matches. 82 bytes. Library: compiler runtime (libgcc). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155059.1648781,
+  "score_before": 2655,
+  "score_after": 2655,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:d414adf2fe72b6a40295d7b385382d31f57c07b38bb86e6b079b1fb6badffc73"
+ },
+ {
+  "function": "strlen",
+  "text": "The compiler's runtime library: every byte matches except the 1 field the linker writes, which are consistent. 66 bytes. Library: compiler runtime (libgcc). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155073.903798,
+  "score_before": 1710,
+  "score_after": 1710,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7335394e4be35a5208ce4bcea155590243cf3ea3c2ead1a89e0c4395315bd153"
+ },
+ {
+  "function": "StopEepromTimer",
+  "text": "All 954 bytes of the library object around it are here unbroken, IdentifyEeprom among them, whose own bytes prove it. 68 bytes. Library: AGB SDK library. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155088.345939,
+  "score_before": 1345,
+  "score_after": 1260,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:b809c22a611114055abe4c0412492154a08d819d756853945bea96ea1f06498a"
+ },
+ {
+  "function": "GaxChannelTickVibrato",
+  "text": "GAX Sound Engine library C: every byte matches except the 1 field the linker writes, which are consistent. 64 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155093.774966,
+  "score_before": 1065,
+  "score_after": 1065,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:9efdbeed0dbebca1d8e8d8ede3d933d5a289d3df0d3faeda24717d179374c59b"
+ },
+ {
+  "function": "VerifyEepromDword",
+  "text": "SDK library C: every byte matches except the 2 fields the linker writes, which are consistent. 86 bytes. Library: AGB SDK library. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155103.091241,
+  "score_before": 1027,
+  "score_after": 1027,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4b12150853da34c04a8bd419b5784d92a4f39e4814d082fed7a6e895924fdb20"
+ },
+ {
+  "function": "GAX_fx",
+  "text": "GAX Sound Engine library C: every byte matches except the 1 field the linker writes, which are consistent. 180 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155114.963573,
+  "score_before": 4050,
+  "score_after": 4050,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:2a333b75de017a491abb22bc8e91f32fecd80d64bf7afcda1cbbbd4eec7aaea3"
+ },
+ {
+  "function": "GAX_fx_ex",
+  "text": "GAX Sound Engine library C: every byte matches except the 2 fields the linker writes, which are consistent. 288 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155127.168096,
+  "score_before": 7320,
+  "score_after": 7320,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:05d7400f4432f5d62731b2970e2b7a62026ac5db2b46474f7d80974624692136"
+ },
+ {
+  "function": "Dma3Transmit",
+  "text": "SDK library C: every byte matches except the 1 field the linker writes, which are consistent. 128 bytes. Library: AGB SDK library. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155144.115278,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:df278ca3b006b30d34b007001fd5d42f330a5c315d96d4f6cf8c61055141ff25"
+ },
+ {
+  "function": "GaxEnvelopeTick",
+  "text": "GAX Sound Engine library C: every byte matches. 204 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155165.907957,
+  "score_before": 1955,
+  "score_after": 1495,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:407c61ff7db54b8d44f503fff15b4e1c0a830b6123796ad8be07abef7c8f6dcb"
+ },
+ {
+  "function": "GaxChannelInit",
+  "text": "GAX Sound Engine library C: every byte matches except the 3 fields the linker writes, which are consistent. 136 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155178.039704,
+  "score_before": 4760,
+  "score_after": 4515,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:803d3dd871320fbaf32015ffce17407217fde18e8c62101e7b0bacc8c6362f0d"
+ },
+ {
+  "function": "ReadEepromDword",
+  "text": "SDK library C: every byte matches except the 4 fields the linker writes, which are consistent. 184 bytes. Library: AGB SDK library. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155205.6151261,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:8a29ac602b9878d3b9f425070ec973c16d4d26856482389843aaa8fdc588d902"
+ },
+ {
+  "function": "ProgramEepromDword",
+  "text": "SDK library C: every byte matches except the 8 fields the linker writes, which are consistent. 228 bytes. Library: AGB SDK library. Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155235.78964,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:a73f1a7d67cbc677f32d0bb7d8fae5b6063de8ba8d8ed7447e6402772f4f5df6"
+ },
+ {
+  "function": "GaxChannelTickSweep",
+  "text": "GAX Sound Engine library C: every byte matches. 198 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155258.445367,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:5d9019dcbc5d17f1d26c711f259142b936422b84d1b2099cf8896ea154340114"
+ },
+ {
+  "function": "GAX2_estimate",
+  "text": "GAX Sound Engine library C: every byte matches except the 5 fields the linker writes, which are consistent. 572 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155284.216888,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f5a6bf8e997fc13f0d49aece5d80cbed4531d2d15ac3048b9e40450e92bcc9bc"
+ },
+ {
+  "function": "GaxMixerPlay",
+  "text": "GAX Sound Engine library C: every byte matches except the 8 fields the linker writes, which are consistent. 644 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155302.2377138,
+  "score_before": 8525,
+  "score_after": 8525,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:7623de1629373d2374a84b7624d8b6c3f06174422c25777b5137ad445e43fa3b"
+ },
+ {
+  "function": "__muldi3",
+  "text": "The compiler's runtime library: every byte matches. 112 bytes. Library: compiler runtime (libgcc). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155314.9852312,
+  "score_before": 5960,
+  "score_after": 5960,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:4a06588f2b1e4f383f598fcf677443191d5eab4315fb99fcc454993ab063e75d"
+ },
+ {
+  "function": "GAX_set_music_volume",
+  "text": "GAX Sound Engine library C: every byte matches except the 2 fields the linker writes, which are consistent. 148 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155322.6523788,
+  "score_before": 2710,
+  "score_after": 2710,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:f8a950f5e9ade7682c6a9c22997590be7e3d51df2cfd695dce680e8f38e6d08d"
+ },
+ {
+  "function": "GaxChannelPlay",
+  "text": "GAX Sound Engine library C: every byte matches except the 6 fields the linker writes, which are consistent. 178 bytes. Library: GAX Sound Engine (third-party library). Named after the library; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1798155332.751395,
+  "score_before": 1705,
+  "score_after": 1705,
+  "handoff_inputs": "1256a183cb73e9aa5c081e0c381ee123eda9f973cee1278de5b7a607dbd7fa07:825cb54f172c730cdeca75356661bdf1a28341df5b9f2267e0c9814904a5cff9:aafd7c51e26d77b89e372759f9c1b43f08f5a892dec1d5a7cc26908cfc455db5"
+ },
+ {
+  "function": "voiceRenderSample",
+  "text": "[voiceRenderSampleEnd before join: saved C]\n/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 _0802013E();                                    /* extern */\nM2C_UNK memZeroFast(s32, s32);                     /* extern */\n\ntypedef struct {\n    char pad0[0x4];\n    void *m4;\n    char pad8[0x5];\n    u8 mD;\n    char padE[0x2];\n    u8 m10;\n    s8 m11;\n    u8 m12;\n    char pad13[0x17];\n    s16 m2A;\n    s16 m2C;\n    char pad2E[0xE];\n    s32 m3C;\n    char pad40[0x4];\n    s32 m44;\n    char pad48[0x4];\n    s32 m4C;\n} Rec_sub_08020234_saved_reg_r6;\n\ns32 voiceRenderSampleEnd(s32 arg6, u32 arg9, s32 arg18, s32 arg1A) {\n    u16 temp;\n    s32 saved_reg_r6;\n    s32 saved_reg_r10;\n    s32 temp_r2_2;\n    s32 temp_r3;\n    u16 temp_r2;\n    u8 temp_r4;\n\n    temp = M2C_FIELD(((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m4)), u16 *, 4);\n\n    temp_r2 = temp;\n    if (arg9 != temp_r2) {\n        if (arg1A != 0) {\n            temp_r3 = (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m3C);\n            temp_r2_2 = (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m10) * 0x1C;\n            if (M2C_FIELD((temp_r3 + temp_r2_2), u8 *, 0xD) != 0) {\n                if ((s32) (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m11) > 0) {\n                    arg6 = arg6 - (saved_reg_r10 * 2);\n                } else {\n                    arg6 = arg6 + (saved_reg_r10 * 2);\n                }\n                (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m11) = (s8) ~(u8) (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m11);\n            } else {\n                s32 var_r1 = *(s32 *)(temp_r3 + 0x18 + temp_r2_2) - *(s32 *)(temp_r3 + 0x14 + temp_r2_2);\n                goto block_10;\n            }\n            goto block_14;\n        }\n        temp_r4 = (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m12);\n        if (temp_r4 != 0) {\n            s32 var_r1 = *(s32 *)((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m3C) + 0x1C + ((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m10) * 0x1C));\nblock_10:\n            arg6 -= var_r1 << 0xB;\nblock_14:\n            if (arg9 < (u32) M2C_FIELD((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m4), u16 *, 4)) {\n                return _0802013E();\n            }\n            /* Duplicate return node #16. Try simplifying control flow for better match */\n            (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m44) = arg6;\n            __shared_return_1:\n    return 1;\n        }\n        if ((((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->mD) != 0) {\n            memZeroFast(arg18 + (arg9 * 2), ((temp_r2 - arg9) + 1) * 2);\n        }\n        (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m2A) = 0x8AD0;\n        (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m2C) = (s16) temp_r4;\n        (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m4C) = 0x80000000;\n        /* Duplicate return node #16. Try simplifying control flow for better match */\n        (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m44) = arg6;\n        goto __shared_return_1;\n    }\n    (((Rec_sub_08020234_saved_reg_r6 *) saved_reg_r6)->m44) = arg6;\n    goto __shared_return_1;\n}\n",
+  "by": "",
+  "created_at": 1798167950.162026,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "spriteSystemStop",
+  "text": "[spriteSystemStop before its end moved: saved C]\ns32 _0801BBF6(void);\ns32 sub_0801BBD4(void);\ns32 sub_0801CF30(s32);\n\nvoid spriteSystemStop(void *arg0) {\n    *(u8 *)0x030031F8 = 0;\n    sub_0801BBD4();\n    _0801BBF6();\n    sub_0801CF30(*(s32 *)((s8 *)arg0 + 0x20));\n    sub_0801CF30(*(s32 *)((s8 *)arg0 + 0x28));\n    sub_0801CF30(*(s32 *)((s8 *)arg0 + 0x2C));\n    sub_0801CF30(*(s32 *)((s8 *)arg0 + 0x10));\n    sub_0801CF30(*(s32 *)((s8 *)arg0 + 0x24));\n    sub_0801CF30(*(s32 *)((s8 *)arg0 + 0x30));\n    sub_0801CF30(*(s32 *)((s8 *)arg0 + 0x18));\n}",
+  "by": "",
+  "created_at": 1798204745.021047,
+  "score_before": null,
+  "score_after": null
  }
 ]

@@ -18,7 +18,7 @@ typedef struct Actor {
 extern const u32 kDigitPlaceValues[];
 extern u32 gRelocBase;
 u16 *objSpawnEntity(s32);
-void *memFill(void *dst, int c, u32 n);
+void *memset(void *dst, int c, u32 n);
 
 /**
  * Spawns one digit object for each digit of value, lined up centred above the owner's sprite. The
@@ -41,7 +41,7 @@ void spawnNumberDigits(Actor *self, u32 value) {
 
     rest = value;
     count = -1;
-    memFill(digits, 0, 4);
+    memset(digits, 0, 4);
     i = 0;
     src = self->sprite;
     for (; i <= 3; i++) {

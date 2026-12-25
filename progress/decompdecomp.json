@@ -1,7 +1,7 @@
 {
- "format": 2,
- "saved_at": 1798140690.853198,
- "revision": 6573,
+ "format": 3,
+ "saved_at": 1798204754.733079,
+ "revision": 6687,
  "title": "JACKIECHANDH",
  "platform": "gba",
  "game": {
@@ -17,6 +17,15 @@
   "timeout": 20
  },
  "compiler_ranges": [
+  {
+   "start": 134217980,
+   "end": 134218180,
+   "toolchain": "agbcc_arm",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
+  },
   {
    "start": 134231404,
    "end": 134231460,
@@ -45,9 +54,63 @@
    ]
   },
   {
+   "start": 134333948,
+   "end": 134334036,
+   "toolchain": "agbcc_arm",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
+  },
+  {
+   "start": 134335156,
+   "end": 134335200,
+   "toolchain": "agbcc_arm",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
+  },
+  {
    "start": 134343004,
    "end": 134343044,
    "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
+  },
+  {
+   "start": 134351376,
+   "end": 134351460,
+   "toolchain": "agbcc_arm",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
+  },
+  {
+   "start": 134351460,
+   "end": 134351660,
+   "toolchain": "agbcc_arm",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
+  },
+  {
+   "start": 134351660,
+   "end": 134351876,
+   "toolchain": "agbcc_arm",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
+  },
+  {
+   "start": 134351880,
+   "end": 134352184,
+   "toolchain": "agbcc_arm",
    "flags": [
     "-mthumb-interwork",
     "-O2"
@@ -957,7 +1020,7 @@
   },
   "123748:134341476": {
    "vram": 134341476,
-   "function": "timerSetChannel",
+   "function": "SetEepromTimerIntr",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1029,7 +1092,7 @@
   },
   "123644:134341372": {
    "vram": 134341372,
-   "function": "setActiveTableForKind",
+   "function": "IdentifyEeprom",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1038,7 +1101,7 @@
   },
   "130212:134347940": {
    "vram": 134347940,
-   "function": "trackSetVoiceState",
+   "function": "GaxChannelSetNote",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1380,7 +1443,7 @@
   },
   "130820:134348548": {
    "vram": 134348548,
-   "function": "trackUpdateMotion",
+   "function": "GaxChannelTick",
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1397,7 +1460,7 @@
   },
   "136464:134354192": {
    "vram": 134354192,
-   "function": "stringLength",
+   "function": "strlen",
    "toolchain": "old_agbcc",
    "flags": [
     "-O2"
@@ -1405,7 +1468,7 @@
   },
   "136380:134354108": {
    "vram": 134354108,
-   "function": "memFill",
+   "function": "memset",
    "toolchain": "old_agbcc",
    "flags": [
     "-O2"
@@ -1413,7 +1476,7 @@
   },
   "136284:134354012": {
    "vram": 134354012,
-   "function": "memCopy",
+   "function": "memcpy",
    "toolchain": "old_agbcc",
    "flags": [
     "-O2"
@@ -1421,7 +1484,7 @@
   },
   "123804:134341532": {
    "vram": 134341532,
-   "function": "linkQueueWrite",
+   "function": "StartEepromTimer",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1562,7 +1625,7 @@
   },
   "123972:134341700": {
    "vram": 134341700,
-   "function": "dma3Copy16",
+   "function": "Dma3Transmit",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1617,7 +1680,7 @@
   },
   "131852:134349580": {
    "vram": 134349580,
-   "function": "envEvaluate",
+   "function": "GaxEnvelopeTick",
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1645,7 +1708,7 @@
   },
   "124100:134341828": {
    "vram": 134341828,
-   "function": "eepromReadBlock",
+   "function": "ReadEepromDword",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1654,7 +1717,7 @@
   },
   "124284:134342012": {
    "vram": 134342012,
-   "function": "eepromWriteBlock",
+   "function": "ProgramEepromDword",
    "toolchain": "old_agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1663,7 +1726,7 @@
   },
   "132120:134349848": {
    "vram": 134349848,
-   "function": "voiceUpdateSweep",
+   "function": "GaxChannelTickSweep",
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1681,7 +1744,7 @@
   },
   "134876:134352604": {
    "vram": 134352604,
-   "function": "int64Multiply",
+   "function": "__muldi3",
    "toolchain": "old_agbcc",
    "flags": [
     "-O2"
@@ -1738,15 +1801,49 @@
     "-ffixed-r10"
    ]
   },
-  "127672:134345400": {
+  "134988:134352716": {
+   "vram": 134352716,
+   "function": "__udivdi3",
    "toolchain": "old_agbcc",
+   "flags": [
+    "-O2"
+   ]
+  },
+  "130980:134348708": {
+   "vram": 134348708,
+   "function": "voiceRenderSample",
+   "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
     "-O2"
-   ],
-   "timeout": 20,
-   "function": "soundPauseOutput",
-   "vram": 134345400
+   ]
+  },
+  "132692:134350420": {
+   "vram": 134350420,
+   "function": "GaxMixerApplyEcho",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
+  },
+  "132772:134350500": {
+   "vram": 134350500,
+   "function": "GaxMixerApplyFilter",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
+  },
+  "133508:134351236": {
+   "vram": 134351236,
+   "function": "GaxMixFrame",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2"
+   ]
   }
  },
  "instructions": "",
@@ -1916,7 +2013,7 @@
   "local_source_17179870339": "common_local_source_17179870339.h",
   "local_source_17179870340": "common_local_source_17179870340.h",
   "local_source_17179870341": "common_local_source_17179870341.h",
-  "rom": "common_rom.h"
+  "local_source_17179870467": "common_local_source_17179870467.h"
  },
  "functions": {
   "objCollisionScanObjects": {
@@ -1994,19 +2091,9 @@
    "best_score": 650,
    "best_by": ""
   },
-  "handleTableRelease": {
-   "vram": 134219550,
-   "best_score": 3005,
-   "best_by": "autopilot"
-  },
   "stringCopy": {
    "vram": 134219612,
    "best_score": 125,
-   "best_by": ""
-  },
-  "hblankWaitHelpers": {
-   "vram": 134219628,
-   "best_score": 2580,
    "best_by": ""
   },
   "creatureTableSort": {
@@ -2039,6 +2126,11 @@
    "matched_by": "manual-28666dc1dc33462a",
    "readable": true
   },
+  "cameraEntityInit": {
+   "vram": 134220252,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "getCurSprite": {
    "vram": 134220276,
    "matched_by": "autopilot",
@@ -2068,6 +2160,11 @@
    "vram": 134220456,
    "matched_by": "manual-f333709413f14294",
    "readable": true
+  },
+  "cameraScrollToSpriteRecord": {
+   "vram": 134220588,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "getCameraPos": {
    "vram": 134220636,
@@ -2124,10 +2221,25 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "displayEnableBg0To3": {
+   "vram": 134221912,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "loadRomEntryToBg": {
    "vram": 134221960,
    "matched_by": "manual-504763fb60394212",
    "readable": true
+  },
+  "loadRomBitmap": {
+   "vram": 134222448,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "romBitmapGetPixels": {
+   "vram": 134222556,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "noopHandler": {
    "vram": 134222576,
@@ -2149,15 +2261,40 @@
    "matched_by": "manual-7c3f121f11ef489c",
    "readable": true
   },
+  "romBitmapCopyRows": {
+   "vram": 134222644,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "textWrapToWindow": {
    "vram": 134222776,
    "matched_by": "manual-b1c210469b454c30",
    "readable": true
   },
+  "textDrawToTiles": {
+   "vram": 134222900,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "textSetFont": {
+   "vram": 134223188,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "textCharNoop": {
+   "vram": 134223256,
+   "matched_by": "autopilot",
+   "readable": false
+  },
   "advanceByTableStep": {
    "vram": 134223260,
    "matched_by": "manual-e4ac6dd9803b4084",
    "readable": true
+  },
+  "textCharNewline": {
+   "vram": 134223284,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "stageRun": {
    "vram": 134223300,
@@ -2208,6 +2345,21 @@
    "vram": 134225624,
    "matched_by": "manual-837053c1e8db4c79",
    "readable": true
+  },
+  "playerSaveStats": {
+   "vram": 134225668,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "roomSetFloor": {
+   "vram": 134225752,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "displaySetDefaultControl": {
+   "vram": 134225808,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "curActorCopyStageVars": {
    "vram": 134225824,
@@ -2314,6 +2466,11 @@
    "matched_by": "manual-971816501fbc4ce8",
    "readable": true
   },
+  "pauseTrackedSprites": {
+   "vram": 134230200,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "curObjSetSpriteBit10": {
    "vram": 134230248,
    "matched_by": "manual-1e5727a84dcf44f1",
@@ -2349,6 +2506,16 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "getCmdByte": {
+   "vram": 134230516,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "isCmdPending": {
+   "vram": 134230528,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "actorClearHeld": {
    "vram": 134230544,
    "matched_by": "",
@@ -2379,6 +2546,11 @@
    "matched_by": "manual-dee926019a6a44dd",
    "readable": true
   },
+  "objPauseSpriteAndStop": {
+   "vram": 134230860,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "countdownTick": {
    "vram": 134230884,
    "matched_by": "",
@@ -2388,6 +2560,16 @@
    "vram": 134230932,
    "matched_by": "manual-1636588017a34583",
    "readable": true
+  },
+  "blendSlotStartFadeOut": {
+   "vram": 134230980,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "blendSlotStartFadeIn": {
+   "vram": 134231088,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "objSetupPoolRecord": {
    "vram": 134231196,
@@ -2408,6 +2590,11 @@
    "vram": 134231300,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "blendSlotIdleStep": {
+   "vram": 134231328,
+   "matched_by": "autopilot",
+   "readable": false
   },
   "irqSetupHandler": {
    "vram": 134231332,
@@ -2434,6 +2621,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "getSharedWord": {
+   "vram": 134231496,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "showIntroSequence": {
    "vram": 134231508,
    "matched_by": "manual-2656a474e397479f",
@@ -2448,6 +2640,11 @@
    "vram": 134232360,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "getSharedHalfword": {
+   "vram": 134232384,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "setRandSeed": {
    "vram": 134232396,
@@ -2519,6 +2716,16 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "quitConfirmUpdateHighlight": {
+   "vram": 134234600,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "quitConfirmEntityInit": {
+   "vram": 134234632,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "objSpawnEntity": {
    "vram": 134234712,
    "matched_by": "manual-d448391210654928",
@@ -2548,6 +2755,11 @@
    "vram": 134235380,
    "matched_by": "",
    "readable": true
+  },
+  "entityNoopHandler": {
+   "vram": 134235408,
+   "matched_by": "autopilot",
+   "readable": false
   },
   "copySpawnParams": {
    "vram": 134235412,
@@ -2619,6 +2831,11 @@
    "matched_by": "manual-73d5e8cb434a47ad",
    "readable": true
   },
+  "blockPoolFormatStats": {
+   "vram": 134236592,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "checkResetCombo": {
    "vram": 134236640,
    "matched_by": "manual-bc8ead68cf3e4e23",
@@ -2628,6 +2845,11 @@
    "vram": 134236760,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "clearResetComboArm": {
+   "vram": 134236776,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "u32ToDecimalStr": {
    "vram": 134236788,
@@ -2899,6 +3121,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "objStartTimedCallback": {
+   "vram": 134247064,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "fadeFinish": {
    "vram": 134247084,
    "matched_by": "autopilot",
@@ -2934,6 +3161,11 @@
    "matched_by": "manual-e8b6f62aa4904742",
    "readable": true
   },
+  "missSanFran1EntityInit": {
+   "vram": 134247560,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "curActorBeginEase": {
    "vram": 134247612,
    "matched_by": "autopilot",
@@ -2954,6 +3186,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "missSanFran2EntityInit": {
+   "vram": 134247816,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "replaceCurrentObject": {
    "vram": 134247888,
    "matched_by": "autopilot",
@@ -2964,6 +3201,11 @@
    "matched_by": "manual-aabd2109cef74353",
    "readable": true
   },
+  "missSect13Part1EntityInit": {
+   "vram": 134248012,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "objStartFadeTaskAlt": {
    "vram": 134248040,
    "matched_by": "autopilot",
@@ -2973,6 +3215,11 @@
    "vram": 134248072,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "missSect13Part2EntityInit": {
+   "vram": 134248128,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "phase8DoubleObjSpeeds": {
    "vram": 134248172,
@@ -2989,6 +3236,16 @@
    "matched_by": "manual-4dfd40faa3b942b6",
    "readable": true
   },
+  "objStartFadeTaskCmd21": {
+   "vram": 134248312,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "missMayanTempleEntityInit": {
+   "vram": 134248344,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "objBeginFadeStep": {
    "vram": 134248372,
    "matched_by": "autopilot",
@@ -3003,6 +3260,11 @@
    "vram": 134248424,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "missBermuda2EntityInit": {
+   "vram": 134248480,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "objTickTimerSetFlag4": {
    "vram": 134248508,
@@ -3054,6 +3316,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "missChinaEntityInit": {
+   "vram": 134248860,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "objSetCmd16AndInstallStep": {
    "vram": 134248904,
    "matched_by": "autopilot",
@@ -3068,6 +3335,11 @@
    "vram": 134248960,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "trainSpeedEntityInit": {
+   "vram": 134248976,
+   "matched_by": "autopilot",
+   "readable": false
   },
   "objEnterStep23": {
    "vram": 134248988,
@@ -3103,6 +3375,11 @@
    "vram": 134249260,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "missAlcatraz2EntityInit": {
+   "vram": 134249316,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "objStartStepCallback": {
    "vram": 134249344,
@@ -3194,6 +3471,26 @@
    "matched_by": "manual-78190d85821b4f25",
    "readable": true
   },
+  "menuTitleHandleInput": {
+   "vram": 134250612,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "menuDifficultyHandleInput": {
+   "vram": 134250888,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "menuHudPanelHandleInput": {
+   "vram": 134251164,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "menuOptionsHandleInput": {
+   "vram": 134251536,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "loadBgLayer": {
    "vram": 134251848,
    "matched_by": "manual-b1512bc72fa242f0",
@@ -3203,6 +3500,11 @@
    "vram": 134252016,
    "matched_by": "manual-dc506cbdf5074698",
    "readable": true
+  },
+  "menuRefreshStripSprite": {
+   "vram": 134252152,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "actorUpdateAnimPhase": {
    "vram": 134252276,
@@ -3274,6 +3576,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "showBg2ScreenUntilKey": {
+   "vram": 134253956,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "bgAddPaletteBank": {
    "vram": 134254036,
    "matched_by": "manual-41c126ffdd10498b",
@@ -3293,6 +3600,11 @@
    "vram": 134254232,
    "matched_by": "",
    "readable": true
+  },
+  "actorNoopCallback": {
+   "vram": 134254272,
+   "matched_by": "autopilot",
+   "readable": false
   },
   "actorInitPoolRecord": {
    "vram": 134254276,
@@ -3364,10 +3676,25 @@
    "matched_by": "manual-dba773099ee247f4",
    "readable": true
   },
+  "actorUpdateJumpSpeed": {
+   "vram": 134256156,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "copyMotionRecord": {
    "vram": 134256224,
    "matched_by": "manual-8d6c582c656a4e3c",
    "readable": true
+  },
+  "spriteIsOffscreen": {
+   "vram": 134256288,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "resetCreatureCount": {
+   "vram": 134256356,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "objPickTarget": {
    "vram": 134256368,
@@ -3434,6 +3761,11 @@
    "matched_by": "",
    "readable": true
   },
+  "spriteStripSetSlotByte": {
+   "vram": 134257420,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "spriteStripSlotByte": {
    "vram": 134257440,
    "matched_by": "",
@@ -3443,6 +3775,21 @@
    "vram": 134257460,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "passwordEncodeProgress": {
+   "vram": 134257484,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "passwordVerify": {
+   "vram": 134257576,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "passwordDecodeProgress": {
+   "vram": 134257592,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "objUpdate": {
    "vram": 134257680,
@@ -3463,6 +3810,11 @@
    "vram": 134258252,
    "matched_by": "manual-4fb45e1e7e5e432a",
    "readable": true
+  },
+  "spawnSpriteAtHalfwords": {
+   "vram": 134258308,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "actorBeginEase": {
    "vram": 134258332,
@@ -3554,6 +3906,16 @@
    "matched_by": "manual-eb4b432fdc6c4bec",
    "readable": true
   },
+  "objGetLevelCellWord10": {
+   "vram": 134260208,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "objGetLevelCellWord12": {
+   "vram": 134260236,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "gridInsertObj": {
    "vram": 134260264,
    "matched_by": "manual-5a4f9535d674449d",
@@ -3594,6 +3956,11 @@
    "matched_by": "manual-4f66d1f21a644f96",
    "readable": true
   },
+  "actorStartPartnerThrow": {
+   "vram": 134262548,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "playerBackFlipLoop": {
    "vram": 134262724,
    "matched_by": "manual-3e5b29d79e574a28",
@@ -3614,10 +3981,20 @@
    "matched_by": "manual-abd05d3dda5048e8",
    "readable": true
   },
+  "actorReadInputDirection": {
+   "vram": 134263520,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "actorHandleInput": {
    "vram": 134263664,
    "matched_by": "manual-9fc93eb611a549f9",
    "readable": true
+  },
+  "actorUpdateMoveInput": {
+   "vram": 134264436,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "actorResetState": {
    "vram": 134265196,
@@ -3668,6 +4045,11 @@
    "vram": 134266972,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "actorStartAbKeyAnim": {
+   "vram": 134267032,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "actorWaitSettled": {
    "vram": 134267072,
@@ -3728,6 +4110,11 @@
    "vram": 134268420,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "actorHoldPaletteFade": {
+   "vram": 134268472,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "initTaskChain": {
    "vram": 134268544,
@@ -3919,6 +4306,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "actorIdleNoop": {
+   "vram": 134274376,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "bumpEventCountAndSetFlag": {
    "vram": 134274380,
    "matched_by": "autopilot",
@@ -4064,6 +4456,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "pickupNoopHandler": {
+   "vram": 134279608,
+   "matched_by": "autopilot",
+   "readable": false
+  },
   "noopTableHandler": {
    "vram": 134279612,
    "matched_by": "autopilot",
@@ -4079,10 +4476,40 @@
    "matched_by": "",
    "readable": true
   },
+  "pickupEntityInit": {
+   "vram": 134279652,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "playerRaiseStepLevel": {
+   "vram": 134279800,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "actorStartIndexedAction": {
    "vram": 134279856,
    "matched_by": "manual-07bea6f589a44709",
    "readable": true
+  },
+  "creatureRepeatDropAnim": {
+   "vram": 134280004,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "creatureMarkRemoved": {
+   "vram": 134280140,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "creatureKnockAwayFromPlayer": {
+   "vram": 134280172,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "creatureStartSecondBounce": {
+   "vram": 134280304,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "objResetMotionState": {
    "vram": 134280344,
@@ -4454,6 +4881,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "objEndStateIfFlagged": {
+   "vram": 134291864,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "actorStartFlash": {
    "vram": 134291912,
    "matched_by": "manual-a8358a5cc38b45ec",
@@ -4684,6 +5116,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "actorStartRandomWalk": {
+   "vram": 134302216,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "actorBeginTargetState": {
    "vram": 134302364,
    "matched_by": "manual-3a3945e57a104bb2",
@@ -4814,6 +5251,16 @@
    "matched_by": "manual-4f244fb95b2f4adf",
    "readable": true
   },
+  "actorDecideWhenAnimDone": {
+   "vram": 134304136,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "actorFacePlayerAndWait": {
+   "vram": 134304172,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "actorEnterWaitState": {
    "vram": 134304256,
    "matched_by": "manual-93aa8a950bb94233",
@@ -4833,6 +5280,11 @@
    "vram": 134304436,
    "matched_by": "manual-93872359e4f44b80",
    "readable": true
+  },
+  "actorPhaseNoop": {
+   "vram": 134304480,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "objTryStartPhase3": {
    "vram": 134304484,
@@ -4858,6 +5310,11 @@
    "vram": 134304568,
    "matched_by": "",
    "readable": true
+  },
+  "spriteXWithinInset": {
+   "vram": 134304664,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "recordInputFrame": {
    "vram": 134304728,
@@ -5304,6 +5761,11 @@
    "matched_by": "manual-fa763e1c30ad4801",
    "readable": true
   },
+  "actorMoveBesidePlayer": {
+   "vram": 134311872,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "objCheckAgainstLinked": {
    "vram": 134312024,
    "matched_by": "manual-553c856029614fb3",
@@ -5348,6 +5810,11 @@
    "vram": 134312980,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "actorWaitAnimThenIdle": {
+   "vram": 134313004,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "objEnterWaitState": {
    "vram": 134313028,
@@ -5624,6 +6091,11 @@
    "matched_by": "manual-032db5fab89d4d2f",
    "readable": true
   },
+  "cameraUpdateMidpointScroll": {
+   "vram": 134315560,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "actorInitFromDef": {
    "vram": 134315804,
    "matched_by": "manual-511b591d40f54ec5",
@@ -5684,6 +6156,11 @@
    "matched_by": "manual-01f4923eb04c4997",
    "readable": true
   },
+  "actorClearMotionState": {
+   "vram": 134316900,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "actorUpdateTimers": {
    "vram": 134316984,
    "matched_by": "autopilot",
@@ -5713,6 +6190,11 @@
    "vram": 134317188,
    "matched_by": "manual-76f690a4f2104472",
    "readable": true
+  },
+  "freeSpriteRow": {
+   "vram": 134317296,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "numSetDigitFrames": {
    "vram": 134317348,
@@ -5931,8 +6413,9 @@
   },
   "sequenceStartScript": {
    "vram": 134319824,
-   "best_score": 710,
-   "best_by": "manual-9e7e8e3f96214ace"
+   "matched_by": "manual-6fa619f26b264995",
+   "readable": false,
+   "inline_asm": 4
   },
   "seqServiceIfActive": {
    "vram": 134319900,
@@ -5943,6 +6426,11 @@
    "vram": 134319928,
    "matched_by": "",
    "readable": true
+  },
+  "counterStartFromZero": {
+   "vram": 134319944,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "counterStart": {
    "vram": 134319972,
@@ -6439,6 +6927,36 @@
    "matched_by": "manual-76f690a4f2104472",
    "readable": true
   },
+  "handleSetFlagBit2": {
+   "vram": 134329816,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "textClearSpawned": {
+   "vram": 134329844,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "debugTextBegin": {
+   "vram": 134329900,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "debugTextPrint": {
+   "vram": 134329920,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "debugTextPrintNumber": {
+   "vram": 134329996,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "debugTextSetMode": {
+   "vram": 134330084,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "objSetFlagBit4": {
    "vram": 134330096,
    "matched_by": "",
@@ -6454,10 +6972,20 @@
    "matched_by": "manual-93aa8a950bb94233",
    "readable": true
   },
+  "screenEndGlyphPool": {
+   "vram": 134330264,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "screenRunMenu": {
    "vram": 134330320,
    "matched_by": "manual-95edad6d56f64827",
    "readable": true
+  },
+  "alphanumsEntityInit": {
+   "vram": 134330416,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "actorMarkFlag4": {
    "vram": 134330424,
@@ -6469,6 +6997,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "spawnMarkerSprite": {
+   "vram": 134330484,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "screenShakeUpdate": {
    "vram": 134330548,
    "matched_by": "manual-b14539f9e71a4301",
@@ -6478,6 +7011,11 @@
    "vram": 134330920,
    "matched_by": "",
    "readable": true
+  },
+  "shakeSet": {
+   "vram": 134330980,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "waitStartCountdown": {
    "vram": 134330996,
@@ -6499,6 +7037,11 @@
    "matched_by": "autopilot",
    "readable": true
   },
+  "clampValue": {
+   "vram": 134331076,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
   "objAllocCenteredSprite": {
    "vram": 134331092,
    "matched_by": "autopilot",
@@ -6514,11 +7057,6 @@
    "best_score": 2295,
    "best_by": ""
   },
-  "spriteSystemStop": {
-   "vram": 134331260,
-   "best_score": 2360,
-   "best_by": "claude-haiku-5-5-2"
-  },
   "spritePaletteResetSlots": {
    "vram": 134331322,
    "best_score": 990,
@@ -6527,11 +7065,6 @@
   "oamHideAll": {
    "vram": 134331348,
    "best_score": 1010,
-   "best_by": ""
-  },
-  "spriteLoadUploadCode": {
-   "vram": 134331366,
-   "best_score": 2115,
    "best_by": ""
   },
   "spritePaletteInitSlots": {
@@ -6609,11 +7142,6 @@
    "best_score": 790,
    "best_by": ""
   },
-  "spriteLoadTileFreeCode": {
-   "vram": 134332334,
-   "best_score": 18815,
-   "best_by": ""
-  },
   "spriteDrawEnd": {
    "vram": 134332936,
    "best_score": 810,
@@ -6622,11 +7150,6 @@
   "spriteDrawHidden": {
    "vram": 134332954,
    "best_score": 1225,
-   "best_by": "autopilot"
-  },
-  "spriteApplyFrameOffset": {
-   "vram": 134332972,
-   "best_score": 4715,
    "best_by": "autopilot"
   },
   "spriteLoadFrameTiles": {
@@ -6704,25 +7227,10 @@
    "best_score": 1265,
    "best_by": ""
   },
-  "spriteLoadTileAllocCode": {
-   "vram": 134333608,
-   "best_score": 320,
-   "best_by": ""
-  },
-  "spriteLoadDrawCode": {
-   "vram": 134334036,
-   "best_score": 1500,
-   "best_by": ""
-  },
   "romEntryCount": {
    "vram": 134334912,
    "best_score": 650,
    "best_by": "autopilot"
-  },
-  "romEntryLookup": {
-   "vram": 134334918,
-   "best_score": 1250,
-   "best_by": ""
   },
   "paletteFadeInit": {
    "vram": 134334952,
@@ -6747,11 +7255,6 @@
   "paletteObjCopyBuffer": {
    "vram": 134335676,
    "best_score": 1415,
-   "best_by": ""
-  },
-  "blockPoolHeapInit": {
-   "vram": 134335936,
-   "best_score": 10355,
    "best_by": ""
   },
   "blockPoolAlloc": {
@@ -7079,11 +7582,6 @@
    "best_score": 1870,
    "best_by": ""
   },
-  "blockAnimSet": {
-   "vram": 134341076,
-   "best_score": 725,
-   "best_by": ""
-  },
   "blockAnimDrawAll": {
    "vram": 134341102,
    "best_score": 745,
@@ -7094,47 +7592,47 @@
    "best_score": 4190,
    "best_by": ""
   },
-  "setActiveTableForKind": {
+  "IdentifyEeprom": {
    "vram": 134341372,
    "matched_by": "autopilot",
    "readable": true
   },
-  "timerCountdownTick": {
+  "EepromTimerIntr": {
    "vram": 134341440,
    "matched_by": "manual-d0223434c6da4bd7",
    "readable": true
   },
-  "timerSetChannel": {
+  "SetEepromTimerIntr": {
    "vram": 134341476,
    "matched_by": "autopilot",
    "readable": true
   },
-  "linkQueueWrite": {
+  "StartEepromTimer": {
    "vram": 134341532,
    "matched_by": "autopilot",
    "readable": true
   },
-  "linkQueueFinish": {
+  "StopEepromTimer": {
    "vram": 134341632,
    "matched_by": "manual-3efa15d160174704",
    "readable": true
   },
-  "dma3Copy16": {
+  "Dma3Transmit": {
    "vram": 134341700,
    "matched_by": "manual-146c7559c9c3462c",
    "readable": true
   },
-  "eepromReadBlock": {
+  "ReadEepromDword": {
    "vram": 134341828,
    "matched_by": "manual-ecc124d6a8ca4e2e",
    "readable": true
   },
-  "eepromWriteBlock": {
+  "ProgramEepromDword": {
    "vram": 134342012,
    "matched_by": "manual-d25056cf7f8546e6",
    "readable": true
   },
-  "saveSlotCompare": {
+  "VerifyEepromDword": {
    "vram": 134342240,
    "matched_by": "manual-d772e9c8a044456f",
    "readable": true
@@ -7149,7 +7647,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "soundCalcBufferSize": {
+  "GAX2_estimate": {
    "vram": 134342432,
    "matched_by": "manual-7bba7f8392a441bc",
    "readable": true
@@ -7164,10 +7662,11 @@
    "matched_by": "manual-ba57c598bf1040fc",
    "readable": true
   },
-  "soundInitHardware": {
+  "GaxResetSoundHardware": {
    "vram": 134343672,
-   "best_score": 700,
-   "best_by": "manual-fb8f9c2b285e42b0"
+   "matched_by": "manual-6fa619f26b264995",
+   "readable": false,
+   "inline_asm": 4
   },
   "soundInitWorkArea": {
    "vram": 134343764,
@@ -7181,8 +7680,9 @@
   },
   "soundUpdateDma": {
    "vram": 134345256,
-   "best_score": 1545,
-   "best_by": "manual-91c1dcad189941fb"
+   "matched_by": "manual-6fa619f26b264995",
+   "readable": false,
+   "inline_asm": 4
   },
   "soundPauseOutput": {
    "vram": 134345400,
@@ -7199,32 +7699,43 @@
    "matched_by": "manual-019c1e2dff214155",
    "readable": true
   },
-  "objAllocSlot": {
+  "GAX_fx": {
    "vram": 134345780,
    "matched_by": "manual-c1381adf0d1f48e9",
    "readable": true
   },
-  "allocObjSlot": {
+  "GAX_fx_ex": {
    "vram": 134345960,
    "matched_by": "manual-019c1e2dff214155",
    "readable": true
   },
-  "objSetSlotValue": {
+  "GAX_fx_note": {
    "vram": 134346248,
    "matched_by": "manual-76f690a4f2104472",
    "readable": true
   },
-  "objSetSlotByte": {
+  "GAX_stop_fx": {
+   "vram": 134346308,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "GAX_set_music_volume": {
    "vram": 134346456,
    "matched_by": "manual-a64763fa56c94305",
    "readable": true
   },
-  "soundStop": {
-   "vram": 134346764,
-   "best_score": 1215,
-   "best_by": "manual-25a9c78d2c2f40a1"
+  "GAX_set_fx_volume": {
+   "vram": 134346604,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
-  "objInitMotionDefaults": {
+  "GAX_stop": {
+   "vram": 134346764,
+   "matched_by": "manual-6fa619f26b264995",
+   "readable": false,
+   "inline_asm": 4
+  },
+  "GaxInfoResetPosition": {
    "vram": 134346844,
    "matched_by": "autopilot",
    "readable": true
@@ -7249,7 +7760,7 @@
    "matched_by": "manual-676137c1ad144838",
    "readable": true
   },
-  "animInit": {
+  "GaxChannelInit": {
    "vram": 134347172,
    "matched_by": "manual-13ed080392b74a5d",
    "readable": true
@@ -7259,12 +7770,17 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "trackTick": {
+  "GaxChannelPlay": {
    "vram": 134347312,
    "matched_by": "manual-0e173d798e5e4b1b",
    "readable": true
   },
-  "trackSetVoiceState": {
+  "GaxChannelDecodeRow": {
+   "vram": 134347492,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
+  },
+  "GaxChannelSetNote": {
    "vram": 134347940,
    "matched_by": "autopilot",
    "readable": true
@@ -7279,37 +7795,38 @@
    "matched_by": "manual-b18d8d269b5d45ac",
    "readable": true
   },
-  "trackUpdateMotion": {
+  "GaxChannelTick": {
    "vram": 134348548,
    "matched_by": "manual-76f690a4f2104472",
    "readable": true
   },
-  "voiceRenderSampleEnd": {
-   "vram": 134349364,
-   "best_score": 5725,
-   "best_by": ""
+  "voiceRenderSample": {
+   "vram": 134348708,
+   "matched_by": "manual-6fa619f26b264995",
+   "readable": false,
+   "inline_asm": 7
   },
-  "envEvaluate": {
+  "GaxEnvelopeTick": {
    "vram": 134349580,
    "matched_by": "manual-8837c6480cb741bc",
    "readable": true
   },
-  "trackUpdateVibrato": {
+  "GaxChannelTickVibrato": {
    "vram": 134349784,
    "matched_by": "manual-1d5ae1edec9f4e8a",
    "readable": true
   },
-  "voiceUpdateSweep": {
+  "GaxChannelTickSweep": {
    "vram": 134349848,
    "matched_by": "manual-1bb9e7c25f6240a5",
    "readable": true
   },
-  "trackPlayerInit": {
+  "GaxFxChannelInit": {
    "vram": 134350048,
    "matched_by": "manual-d0223434c6da4bd7",
    "readable": true
   },
-  "tickTrackPlayer": {
+  "GaxFxChannelPlay": {
    "vram": 134350132,
    "matched_by": "manual-37b263ab94854dd7",
    "readable": true
@@ -7319,7 +7836,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "hookGroupRunAll": {
+  "GaxMixerInit": {
    "vram": 134350344,
    "matched_by": "manual-dee926019a6a44dd",
    "readable": true
@@ -7329,42 +7846,30 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "soundApplyEcho": {
+  "GaxMixerApplyEcho": {
    "vram": 134350420,
-   "best_score": 1355,
-   "best_by": "manual-fab859ca53a44b76"
+   "matched_by": "manual-6fa619f26b264995",
+   "readable": false,
+   "inline_asm": 7
   },
-  "soundApplyEchoEnd": {
-   "vram": 134350486,
-   "best_score": 605,
-   "best_by": "autopilot"
-  },
-  "soundApplyFilter": {
+  "GaxMixerApplyFilter": {
    "vram": 134350500,
-   "best_score": 1250,
-   "best_by": "manual-fab859ca53a44b76"
+   "matched_by": "manual-6fa619f26b264995",
+   "readable": false,
+   "inline_asm": 7
   },
-  "soundApplyFilterEnd": {
-   "vram": 134350580,
-   "best_score": 505,
-   "best_by": "autopilot"
-  },
-  "objDrawChildren": {
+  "GaxMixerPlay": {
    "vram": 134350592,
    "matched_by": "manual-d930fb22f64a4a97",
    "readable": true
   },
-  "soundRenderFrame": {
+  "GaxMixFrame": {
    "vram": 134351236,
-   "best_score": 1920,
-   "best_by": "manual-fab859ca53a44b76"
+   "matched_by": "manual-6fa619f26b264995",
+   "readable": false,
+   "inline_asm": 7
   },
-  "soundRenderFrameEnd": {
-   "vram": 134351334,
-   "best_score": 1305,
-   "best_by": "autopilot"
-  },
-  "objNoopCallbackTableEntry3": {
+  "_call_via_lr": {
    "vram": 134352240,
    "matched_by": "autopilot",
    "readable": true
@@ -7384,10 +7889,15 @@
    "best_score": 8825,
    "best_by": ""
   },
-  "int64Multiply": {
+  "__muldi3": {
    "vram": 134352604,
    "matched_by": "manual-62c03685c38e4de8",
    "readable": true
+  },
+  "__udivdi3": {
+   "vram": 134352716,
+   "matched_by": "manual-e9160a08c78c4b18",
+   "readable": false
   },
   "__udivsi3": {
    "vram": 134353700,
@@ -7399,17 +7909,17 @@
    "best_score": 9985,
    "best_by": "autopilot"
   },
-  "memCopy": {
+  "memcpy": {
    "vram": 134354012,
    "matched_by": "manual-d0223434c6da4bd7",
    "readable": true
   },
-  "memFill": {
+  "memset": {
    "vram": 134354108,
    "matched_by": "manual-d0223434c6da4bd7",
    "readable": true
   },
-  "stringLength": {
+  "strlen": {
    "vram": 134354192,
    "matched_by": "manual-d0223434c6da4bd7",
    "readable": true
@@ -7542,27 +8052,40 @@
   "actorMarkFlag4": "local_source_17179870090",
   "objAllocCenteredSprite": "local_source_17179870098",
   "spriteTableRelease": "local_source_17179870170",
-  "setActiveTableForKind": "local_source_17179870266",
-  "timerSetChannel": "local_source_17179870268",
-  "dma3Copy16": "local_source_17179870271",
-  "eepromReadBlock": "local_source_17179870272",
-  "eepromWriteBlock": "local_source_17179870273",
+  "IdentifyEeprom": "local_source_17179870266",
+  "SetEepromTimerIntr": "local_source_17179870268",
+  "Dma3Transmit": "local_source_17179870271",
+  "ReadEepromDword": "local_source_17179870272",
+  "ProgramEepromDword": "local_source_17179870273",
   "findThresholdIndex": "local_source_17179870276",
   "bankBuildObjects": "local_source_17179870279",
   "soundInitWorkArea": "local_source_17179870281",
   "bankLoadCurrent": "local_source_17179870282",
   "swapActorBank": "local_source_17179870284",
-  "trackSetVoiceState": "local_source_17179870298",
+  "GaxChannelSetNote": "local_source_17179870298",
   "trackProcessRow": "local_source_17179870300",
-  "trackUpdateMotion": "local_source_17179870301",
-  "envEvaluate": "local_source_17179870303",
-  "voiceUpdateSweep": "local_source_17179870305",
-  "int64Multiply": "local_source_17179870336",
-  "memCopy": "local_source_17179870339",
-  "memFill": "local_source_17179870340",
-  "stringLength": "local_source_17179870341"
+  "GaxChannelTick": "local_source_17179870301",
+  "GaxEnvelopeTick": "local_source_17179870303",
+  "GaxChannelTickSweep": "local_source_17179870305",
+  "__muldi3": "local_source_17179870336",
+  "__udivdi3": "local_source_17179870467",
+  "memcpy": "local_source_17179870339",
+  "memset": "local_source_17179870340",
+  "strlen": "local_source_17179870341"
  },
  "layout": [
+  {
+   "name": "sub_080000C8",
+   "vram": 134217928,
+   "size": 52,
+   "status": "asm"
+  },
+  {
+   "name": "sub_080000FC",
+   "vram": 134217980,
+   "size": 200,
+   "status": "open"
+  },
   {
    "name": "objCheckCollisions",
    "vram": 134218192,
@@ -7686,7 +8209,13 @@
   {
    "name": "handleTableRelease",
    "vram": 134219550,
-   "size": 62,
+   "size": 42,
+   "status": "asm"
+  },
+  {
+   "name": "stringGetLength",
+   "vram": 134219592,
+   "size": 20,
    "status": "asm"
   },
   {
@@ -7698,8 +8227,26 @@
   {
    "name": "hblankWaitHelpers",
    "vram": 134219628,
-   "size": 60,
+   "size": 4,
    "status": "asm"
+  },
+  {
+   "name": "func_08000770",
+   "vram": 134219632,
+   "size": 20,
+   "status": "open"
+  },
+  {
+   "name": "func_08000784",
+   "vram": 134219652,
+   "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "func_08000794",
+   "vram": 134219668,
+   "size": 20,
+   "status": "open"
   },
   {
    "name": "creatureTableSort",
@@ -7738,6 +8285,12 @@
    "status": "open"
   },
   {
+   "name": "cameraEntityInit",
+   "vram": 134220252,
+   "size": 24,
+   "status": "open"
+  },
+  {
    "name": "getCurSprite",
    "vram": 134220276,
    "size": 12,
@@ -7771,6 +8324,12 @@
    "name": "cameraUpdateScroll",
    "vram": 134220456,
    "size": 132,
+   "status": "open"
+  },
+  {
+   "name": "cameraScrollToSpriteRecord",
+   "vram": 134220588,
+   "size": 48,
    "status": "open"
   },
   {
@@ -7840,9 +8399,27 @@
    "status": "open"
   },
   {
+   "name": "displayEnableBg0To3",
+   "vram": 134221912,
+   "size": 46,
+   "status": "open"
+  },
+  {
    "name": "loadRomEntryToBg",
    "vram": 134221960,
    "size": 488,
+   "status": "open"
+  },
+  {
+   "name": "loadRomBitmap",
+   "vram": 134222448,
+   "size": 108,
+   "status": "open"
+  },
+  {
+   "name": "romBitmapGetPixels",
+   "vram": 134222556,
+   "size": 18,
    "status": "open"
   },
   {
@@ -7870,15 +8447,45 @@
    "status": "open"
   },
   {
+   "name": "romBitmapCopyRows",
+   "vram": 134222644,
+   "size": 132,
+   "status": "open"
+  },
+  {
    "name": "textWrapToWindow",
    "vram": 134222776,
    "size": 124,
    "status": "open"
   },
   {
+   "name": "textDrawToTiles",
+   "vram": 134222900,
+   "size": 288,
+   "status": "open"
+  },
+  {
+   "name": "textSetFont",
+   "vram": 134223188,
+   "size": 68,
+   "status": "open"
+  },
+  {
+   "name": "textCharNoop",
+   "vram": 134223256,
+   "size": 2,
+   "status": "open"
+  },
+  {
    "name": "advanceByTableStep",
    "vram": 134223260,
    "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "textCharNewline",
+   "vram": 134223284,
+   "size": 16,
    "status": "open"
   },
   {
@@ -7939,6 +8546,24 @@
    "name": "resetSaveSnapshot",
    "vram": 134225624,
    "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "playerSaveStats",
+   "vram": 134225668,
+   "size": 84,
+   "status": "open"
+  },
+  {
+   "name": "roomSetFloor",
+   "vram": 134225752,
+   "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "displaySetDefaultControl",
+   "vram": 134225808,
+   "size": 14,
    "status": "open"
   },
   {
@@ -8068,6 +8693,12 @@
    "status": "open"
   },
   {
+   "name": "pauseTrackedSprites",
+   "vram": 134230200,
+   "size": 48,
+   "status": "open"
+  },
+  {
    "name": "curObjSetSpriteBit10",
    "vram": 134230248,
    "size": 40,
@@ -8110,6 +8741,18 @@
    "status": "open"
   },
   {
+   "name": "getCmdByte",
+   "vram": 134230516,
+   "size": 12,
+   "status": "open"
+  },
+  {
+   "name": "isCmdPending",
+   "vram": 134230528,
+   "size": 16,
+   "status": "open"
+  },
+  {
    "name": "actorClearHeld",
    "vram": 134230544,
    "size": 80,
@@ -8146,6 +8789,12 @@
    "status": "open"
   },
   {
+   "name": "objPauseSpriteAndStop",
+   "vram": 134230860,
+   "size": 22,
+   "status": "open"
+  },
+  {
    "name": "countdownTick",
    "vram": 134230884,
    "size": 48,
@@ -8155,6 +8804,18 @@
    "name": "actorApplyBlendAlpha",
    "vram": 134230932,
    "size": 48,
+   "status": "open"
+  },
+  {
+   "name": "blendSlotStartFadeOut",
+   "vram": 134230980,
+   "size": 108,
+   "status": "open"
+  },
+  {
+   "name": "blendSlotStartFadeIn",
+   "vram": 134231088,
+   "size": 108,
    "status": "open"
   },
   {
@@ -8179,6 +8840,12 @@
    "name": "objAllocPoolRecord2F",
    "vram": 134231300,
    "size": 28,
+   "status": "open"
+  },
+  {
+   "name": "blendSlotIdleStep",
+   "vram": 134231328,
+   "size": 2,
    "status": "open"
   },
   {
@@ -8218,6 +8885,12 @@
    "status": "open"
   },
   {
+   "name": "getSharedWord",
+   "vram": 134231496,
+   "size": 12,
+   "status": "open"
+  },
+  {
    "name": "showIntroSequence",
    "vram": 134231508,
    "size": 416,
@@ -8233,6 +8906,12 @@
    "name": "initTableAndTimerChannel",
    "vram": 134232360,
    "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "getSharedHalfword",
+   "vram": 134232384,
+   "size": 12,
    "status": "open"
   },
   {
@@ -8320,6 +8999,18 @@
    "status": "open"
   },
   {
+   "name": "quitConfirmUpdateHighlight",
+   "vram": 134234600,
+   "size": 32,
+   "status": "open"
+  },
+  {
+   "name": "quitConfirmEntityInit",
+   "vram": 134234632,
+   "size": 80,
+   "status": "open"
+  },
+  {
    "name": "objSpawnEntity",
    "vram": 134234712,
    "size": 184,
@@ -8353,6 +9044,12 @@
    "name": "objApplyEntityKind",
    "vram": 134235380,
    "size": 28,
+   "status": "open"
+  },
+  {
+   "name": "entityNoopHandler",
+   "vram": 134235408,
+   "size": 2,
    "status": "open"
   },
   {
@@ -8440,6 +9137,12 @@
    "status": "open"
   },
   {
+   "name": "blockPoolFormatStats",
+   "vram": 134236592,
+   "size": 46,
+   "status": "open"
+  },
+  {
    "name": "checkResetCombo",
    "vram": 134236640,
    "size": 120,
@@ -8449,6 +9152,12 @@
    "name": "resetComboArm",
    "vram": 134236760,
    "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "clearResetComboArm",
+   "vram": 134236776,
+   "size": 12,
    "status": "open"
   },
   {
@@ -8776,6 +9485,12 @@
    "status": "open"
   },
   {
+   "name": "objStartTimedCallback",
+   "vram": 134247064,
+   "size": 20,
+   "status": "open"
+  },
+  {
    "name": "fadeFinish",
    "vram": 134247084,
    "size": 24,
@@ -8818,6 +9533,12 @@
    "status": "open"
   },
   {
+   "name": "missSanFran1EntityInit",
+   "vram": 134247560,
+   "size": 52,
+   "status": "open"
+  },
+  {
    "name": "curActorBeginEase",
    "vram": 134247612,
    "size": 60,
@@ -8842,6 +9563,12 @@
    "status": "open"
   },
   {
+   "name": "missSanFran2EntityInit",
+   "vram": 134247816,
+   "size": 72,
+   "status": "open"
+  },
+  {
    "name": "replaceCurrentObject",
    "vram": 134247888,
    "size": 28,
@@ -8854,6 +9581,12 @@
    "status": "open"
   },
   {
+   "name": "missSect13Part1EntityInit",
+   "vram": 134248012,
+   "size": 28,
+   "status": "open"
+  },
+  {
    "name": "objStartFadeTaskAlt",
    "vram": 134248040,
    "size": 32,
@@ -8863,6 +9596,12 @@
    "name": "objStartEaseCallback",
    "vram": 134248072,
    "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "missSect13Part2EntityInit",
+   "vram": 134248128,
+   "size": 44,
    "status": "open"
   },
   {
@@ -8884,6 +9623,18 @@
    "status": "open"
   },
   {
+   "name": "objStartFadeTaskCmd21",
+   "vram": 134248312,
+   "size": 32,
+   "status": "open"
+  },
+  {
+   "name": "missMayanTempleEntityInit",
+   "vram": 134248344,
+   "size": 28,
+   "status": "open"
+  },
+  {
    "name": "objBeginFadeStep",
    "vram": 134248372,
    "size": 22,
@@ -8899,6 +9650,12 @@
    "name": "objStartEaseCallbackB",
    "vram": 134248424,
    "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "missBermuda2EntityInit",
+   "vram": 134248480,
+   "size": 28,
    "status": "open"
   },
   {
@@ -8962,6 +9719,12 @@
    "status": "open"
   },
   {
+   "name": "missChinaEntityInit",
+   "vram": 134248860,
+   "size": 44,
+   "status": "open"
+  },
+  {
    "name": "objSetCmd16AndInstallStep",
    "vram": 134248904,
    "size": 22,
@@ -8977,6 +9740,12 @@
    "name": "bumpDecayMode",
    "vram": 134248960,
    "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "trainSpeedEntityInit",
+   "vram": 134248976,
+   "size": 12,
    "status": "open"
   },
   {
@@ -9019,6 +9788,12 @@
    "name": "objStartEaseCallbackAlt",
    "vram": 134249260,
    "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "missAlcatraz2EntityInit",
+   "vram": 134249316,
+   "size": 28,
    "status": "open"
   },
   {
@@ -9130,6 +9905,30 @@
    "status": "open"
   },
   {
+   "name": "menuTitleHandleInput",
+   "vram": 134250612,
+   "size": 274,
+   "status": "open"
+  },
+  {
+   "name": "menuDifficultyHandleInput",
+   "vram": 134250888,
+   "size": 274,
+   "status": "open"
+  },
+  {
+   "name": "menuHudPanelHandleInput",
+   "vram": 134251164,
+   "size": 372,
+   "status": "open"
+  },
+  {
+   "name": "menuOptionsHandleInput",
+   "vram": 134251536,
+   "size": 310,
+   "status": "open"
+  },
+  {
    "name": "loadBgLayer",
    "vram": 134251848,
    "size": 166,
@@ -9139,6 +9938,12 @@
    "name": "menuSpawnItemSprites",
    "vram": 134252016,
    "size": 136,
+   "status": "open"
+  },
+  {
+   "name": "menuRefreshStripSprite",
+   "vram": 134252152,
+   "size": 124,
    "status": "open"
   },
   {
@@ -9232,6 +10037,12 @@
    "status": "open"
   },
   {
+   "name": "showBg2ScreenUntilKey",
+   "vram": 134253956,
+   "size": 80,
+   "status": "open"
+  },
+  {
    "name": "bgAddPaletteBank",
    "vram": 134254036,
    "size": 76,
@@ -9253,6 +10064,12 @@
    "name": "actorAllocFacingRecord",
    "vram": 134254232,
    "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "actorNoopCallback",
+   "vram": 134254272,
+   "size": 2,
    "status": "open"
   },
   {
@@ -9340,9 +10157,27 @@
    "status": "open"
   },
   {
+   "name": "actorUpdateJumpSpeed",
+   "vram": 134256156,
+   "size": 68,
+   "status": "open"
+  },
+  {
    "name": "copyMotionRecord",
    "vram": 134256224,
    "size": 64,
+   "status": "open"
+  },
+  {
+   "name": "spriteIsOffscreen",
+   "vram": 134256288,
+   "size": 68,
+   "status": "open"
+  },
+  {
+   "name": "resetCreatureCount",
+   "vram": 134256356,
+   "size": 12,
    "status": "open"
   },
   {
@@ -9424,6 +10259,12 @@
    "status": "open"
   },
   {
+   "name": "spriteStripSetSlotByte",
+   "vram": 134257420,
+   "size": 20,
+   "status": "open"
+  },
+  {
    "name": "spriteStripSlotByte",
    "vram": 134257440,
    "size": 20,
@@ -9433,6 +10274,24 @@
    "name": "initMainSlotBuf",
    "vram": 134257460,
    "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "passwordEncodeProgress",
+   "vram": 134257484,
+   "size": 92,
+   "status": "open"
+  },
+  {
+   "name": "passwordVerify",
+   "vram": 134257576,
+   "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "passwordDecodeProgress",
+   "vram": 134257592,
+   "size": 88,
    "status": "open"
   },
   {
@@ -9457,6 +10316,12 @@
    "name": "actorBeginFrame",
    "vram": 134258252,
    "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "spawnSpriteAtHalfwords",
+   "vram": 134258308,
+   "size": 22,
    "status": "open"
   },
   {
@@ -9568,6 +10433,18 @@
    "status": "open"
   },
   {
+   "name": "objGetLevelCellWord10",
+   "vram": 134260208,
+   "size": 28,
+   "status": "open"
+  },
+  {
+   "name": "objGetLevelCellWord12",
+   "vram": 134260236,
+   "size": 28,
+   "status": "open"
+  },
+  {
    "name": "gridInsertObj",
    "vram": 134260264,
    "size": 88,
@@ -9616,6 +10493,12 @@
    "status": "open"
   },
   {
+   "name": "actorStartPartnerThrow",
+   "vram": 134262548,
+   "size": 176,
+   "status": "open"
+  },
+  {
    "name": "playerBackFlipLoop",
    "vram": 134262724,
    "size": 282,
@@ -9640,9 +10523,21 @@
    "status": "open"
   },
   {
+   "name": "actorReadInputDirection",
+   "vram": 134263520,
+   "size": 142,
+   "status": "open"
+  },
+  {
    "name": "actorHandleInput",
    "vram": 134263664,
    "size": 770,
+   "status": "open"
+  },
+  {
+   "name": "actorUpdateMoveInput",
+   "vram": 134264436,
+   "size": 758,
    "status": "open"
   },
   {
@@ -9703,6 +10598,12 @@
    "name": "actorHandleAbKeys",
    "vram": 134266972,
    "size": 60,
+   "status": "open"
+  },
+  {
+   "name": "actorStartAbKeyAnim",
+   "vram": 134267032,
+   "size": 40,
    "status": "open"
   },
   {
@@ -9775,6 +10676,12 @@
    "name": "objBeginAltState",
    "vram": 134268420,
    "size": 52,
+   "status": "open"
+  },
+  {
+   "name": "actorHoldPaletteFade",
+   "vram": 134268472,
+   "size": 70,
    "status": "open"
   },
   {
@@ -10006,6 +10913,12 @@
    "status": "open"
   },
   {
+   "name": "actorIdleNoop",
+   "vram": 134274376,
+   "size": 2,
+   "status": "open"
+  },
+  {
    "name": "bumpEventCountAndSetFlag",
    "vram": 134274380,
    "size": 28,
@@ -10180,6 +11093,12 @@
    "status": "open"
   },
   {
+   "name": "pickupNoopHandler",
+   "vram": 134279608,
+   "size": 2,
+   "status": "open"
+  },
+  {
    "name": "noopTableHandler",
    "vram": 134279612,
    "size": 2,
@@ -10198,9 +11117,45 @@
    "status": "open"
   },
   {
+   "name": "pickupEntityInit",
+   "vram": 134279652,
+   "size": 148,
+   "status": "open"
+  },
+  {
+   "name": "playerRaiseStepLevel",
+   "vram": 134279800,
+   "size": 56,
+   "status": "open"
+  },
+  {
    "name": "actorStartIndexedAction",
    "vram": 134279856,
    "size": 148,
+   "status": "open"
+  },
+  {
+   "name": "creatureRepeatDropAnim",
+   "vram": 134280004,
+   "size": 136,
+   "status": "open"
+  },
+  {
+   "name": "creatureMarkRemoved",
+   "vram": 134280140,
+   "size": 32,
+   "status": "open"
+  },
+  {
+   "name": "creatureKnockAwayFromPlayer",
+   "vram": 134280172,
+   "size": 132,
+   "status": "open"
+  },
+  {
+   "name": "creatureStartSecondBounce",
+   "vram": 134280304,
+   "size": 40,
    "status": "open"
   },
   {
@@ -10648,6 +11603,12 @@
    "status": "open"
   },
   {
+   "name": "objEndStateIfFlagged",
+   "vram": 134291864,
+   "size": 46,
+   "status": "open"
+  },
+  {
    "name": "actorStartFlash",
    "vram": 134291912,
    "size": 52,
@@ -10924,6 +11885,12 @@
    "status": "open"
   },
   {
+   "name": "actorStartRandomWalk",
+   "vram": 134302216,
+   "size": 148,
+   "status": "open"
+  },
+  {
    "name": "actorBeginTargetState",
    "vram": 134302364,
    "size": 68,
@@ -11080,6 +12047,18 @@
    "status": "open"
   },
   {
+   "name": "actorDecideWhenAnimDone",
+   "vram": 134304136,
+   "size": 36,
+   "status": "open"
+  },
+  {
+   "name": "actorFacePlayerAndWait",
+   "vram": 134304172,
+   "size": 84,
+   "status": "open"
+  },
+  {
    "name": "actorEnterWaitState",
    "vram": 134304256,
    "size": 44,
@@ -11101,6 +12080,12 @@
    "name": "actorPhase1Start",
    "vram": 134304436,
    "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "actorPhaseNoop",
+   "vram": 134304480,
+   "size": 2,
    "status": "open"
   },
   {
@@ -11131,6 +12116,12 @@
    "name": "objInitHandlers",
    "vram": 134304568,
    "size": 96,
+   "status": "open"
+  },
+  {
+   "name": "spriteXWithinInset",
+   "vram": 134304664,
+   "size": 64,
    "status": "open"
   },
   {
@@ -11674,6 +12665,12 @@
    "status": "open"
   },
   {
+   "name": "actorMoveBesidePlayer",
+   "vram": 134311872,
+   "size": 152,
+   "status": "open"
+  },
+  {
    "name": "objCheckAgainstLinked",
    "vram": 134312024,
    "size": 152,
@@ -11724,6 +12721,12 @@
   {
    "name": "objArmCallbackIfFlag8",
    "vram": 134312980,
+   "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "actorWaitAnimThenIdle",
+   "vram": 134313004,
    "size": 24,
    "status": "open"
   },
@@ -12058,6 +13061,12 @@
    "status": "open"
   },
   {
+   "name": "cameraUpdateMidpointScroll",
+   "vram": 134315560,
+   "size": 244,
+   "status": "open"
+  },
+  {
    "name": "actorInitFromDef",
    "vram": 134315804,
    "size": 164,
@@ -12130,6 +13139,12 @@
    "status": "open"
   },
   {
+   "name": "actorClearMotionState",
+   "vram": 134316900,
+   "size": 84,
+   "status": "open"
+  },
+  {
    "name": "actorUpdateTimers",
    "vram": 134316984,
    "size": 50,
@@ -12163,6 +13178,12 @@
    "name": "spawnSpriteRow",
    "vram": 134317188,
    "size": 108,
+   "status": "open"
+  },
+  {
+   "name": "freeSpriteRow",
+   "vram": 134317296,
+   "size": 52,
    "status": "open"
   },
   {
@@ -12439,6 +13460,12 @@
    "name": "setSceneMode",
    "vram": 134319928,
    "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "counterStartFromZero",
+   "vram": 134319944,
+   "size": 28,
    "status": "open"
   },
   {
@@ -13036,6 +14063,42 @@
    "status": "open"
   },
   {
+   "name": "handleSetFlagBit2",
+   "vram": 134329816,
+   "size": 28,
+   "status": "open"
+  },
+  {
+   "name": "textClearSpawned",
+   "vram": 134329844,
+   "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "debugTextBegin",
+   "vram": 134329900,
+   "size": 20,
+   "status": "open"
+  },
+  {
+   "name": "debugTextPrint",
+   "vram": 134329920,
+   "size": 76,
+   "status": "open"
+  },
+  {
+   "name": "debugTextPrintNumber",
+   "vram": 134329996,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "debugTextSetMode",
+   "vram": 134330084,
+   "size": 12,
+   "status": "open"
+  },
+  {
    "name": "objSetFlagBit4",
    "vram": 134330096,
    "size": 10,
@@ -13054,9 +14117,21 @@
    "status": "open"
   },
   {
+   "name": "screenEndGlyphPool",
+   "vram": 134330264,
+   "size": 56,
+   "status": "open"
+  },
+  {
    "name": "screenRunMenu",
    "vram": 134330320,
    "size": 96,
+   "status": "open"
+  },
+  {
+   "name": "alphanumsEntityInit",
+   "vram": 134330416,
+   "size": 6,
    "status": "open"
   },
   {
@@ -13072,6 +14147,12 @@
    "status": "open"
   },
   {
+   "name": "spawnMarkerSprite",
+   "vram": 134330484,
+   "size": 64,
+   "status": "open"
+  },
+  {
    "name": "screenShakeUpdate",
    "vram": 134330548,
    "size": 372,
@@ -13081,6 +14162,12 @@
    "name": "resetSceneState",
    "vram": 134330920,
    "size": 60,
+   "status": "open"
+  },
+  {
+   "name": "shakeSet",
+   "vram": 134330980,
+   "size": 16,
    "status": "open"
   },
   {
@@ -13108,6 +14195,12 @@
    "status": "open"
   },
   {
+   "name": "clampValue",
+   "vram": 134331076,
+   "size": 16,
+   "status": "open"
+  },
+  {
    "name": "objAllocCenteredSprite",
    "vram": 134331092,
    "size": 52,
@@ -13128,8 +14221,8 @@
   {
    "name": "spriteSystemStop",
    "vram": 134331260,
-   "size": 16,
-   "status": "asm"
+   "size": 62,
+   "status": "open"
   },
   {
    "name": "spritePaletteResetSlots",
@@ -13146,7 +14239,13 @@
   {
    "name": "spriteLoadUploadCode",
    "vram": 134331366,
-   "size": 52,
+   "size": 16,
+   "status": "asm"
+  },
+  {
+   "name": "spriteFreeGraphicsTables",
+   "vram": 134331382,
+   "size": 36,
    "status": "asm"
   },
   {
@@ -13266,8 +14365,20 @@
   {
    "name": "spriteLoadTileFreeCode",
    "vram": 134332334,
-   "size": 398,
+   "size": 18,
    "status": "asm"
+  },
+  {
+   "name": "func_0801BFC0",
+   "vram": 134332352,
+   "size": 264,
+   "status": "asm"
+  },
+  {
+   "name": "func_0801C0C8",
+   "vram": 134332616,
+   "size": 116,
+   "status": "open"
   },
   {
    "name": "spriteAdvanceAnim",
@@ -13296,8 +14407,14 @@
   {
    "name": "spriteApplyFrameOffset",
    "vram": 134332972,
-   "size": 100,
+   "size": 28,
    "status": "asm"
+  },
+  {
+   "name": "func_0801C248",
+   "vram": 134333000,
+   "size": 72,
+   "status": "open"
   },
   {
    "name": "spriteLoadFrameTiles",
@@ -13416,13 +14533,31 @@
   {
    "name": "spriteLoadTileAllocCode",
    "vram": 134333608,
-   "size": 34,
+   "size": 32,
+   "status": "asm"
+  },
+  {
+   "name": "func_0801C4C8",
+   "vram": 134333640,
+   "size": 308,
+   "status": "asm"
+  },
+  {
+   "name": "spriteCopyQueuedTiles",
+   "vram": 134333948,
+   "size": 88,
    "status": "asm"
   },
   {
    "name": "spriteLoadDrawCode",
    "vram": 134334036,
-   "size": 18,
+   "size": 16,
+   "status": "asm"
+  },
+  {
+   "name": "func_0801C664",
+   "vram": 134334052,
+   "size": 844,
    "status": "asm"
   },
   {
@@ -13434,8 +14569,14 @@
   {
    "name": "romEntryLookup",
    "vram": 134334918,
-   "size": 34,
+   "size": 12,
    "status": "asm"
+  },
+  {
+   "name": "func_0801C9D2",
+   "vram": 134334930,
+   "size": 22,
+   "status": "open"
   },
   {
    "name": "paletteFadeInit",
@@ -13459,6 +14600,18 @@
    "name": "paletteVblankUploadEnd",
    "vram": 134335152,
    "size": 4,
+   "status": "asm"
+  },
+  {
+   "name": "paletteCopyBankArm",
+   "vram": 134335156,
+   "size": 44,
+   "status": "asm"
+  },
+  {
+   "name": "paletteFadeUpdateBuffers",
+   "vram": 134335200,
+   "size": 126,
    "status": "asm"
   },
   {
@@ -13518,7 +14671,13 @@
   {
    "name": "blockPoolHeapInit",
    "vram": 134335936,
-   "size": 220,
+   "size": 22,
+   "status": "asm"
+  },
+  {
+   "name": "blockPoolGetStats",
+   "vram": 134335958,
+   "size": 198,
    "status": "asm"
   },
   {
@@ -14082,8 +15241,14 @@
   {
    "name": "blockAnimSet",
    "vram": 134341076,
-   "size": 26,
+   "size": 16,
    "status": "asm"
+  },
+  {
+   "name": "func_0801E1E4",
+   "vram": 134341092,
+   "size": 10,
+   "status": "open"
   },
   {
    "name": "blockAnimDrawAll",
@@ -14104,73 +15269,73 @@
    "status": "asm"
   },
   {
-   "name": "biosCpuFastSet",
+   "name": "CpuFastSet",
    "vram": 134341332,
    "size": 4,
    "status": "asm"
   },
   {
-   "name": "vblankIntrWait",
+   "name": "VBlankIntrWait",
    "vram": 134341336,
    "size": 6,
    "status": "asm"
   },
   {
-   "name": "SoftReset",
+   "name": "SoftResetRom",
    "vram": 134341344,
    "size": 28,
    "status": "asm"
   },
   {
-   "name": "setActiveTableForKind",
+   "name": "IdentifyEeprom",
    "vram": 134341372,
    "size": 68,
    "status": "open"
   },
   {
-   "name": "timerCountdownTick",
+   "name": "EepromTimerIntr",
    "vram": 134341440,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "timerSetChannel",
+   "name": "SetEepromTimerIntr",
    "vram": 134341476,
    "size": 56,
    "status": "open"
   },
   {
-   "name": "linkQueueWrite",
+   "name": "StartEepromTimer",
    "vram": 134341532,
    "size": 100,
    "status": "open"
   },
   {
-   "name": "linkQueueFinish",
+   "name": "StopEepromTimer",
    "vram": 134341632,
    "size": 68,
    "status": "open"
   },
   {
-   "name": "dma3Copy16",
+   "name": "Dma3Transmit",
    "vram": 134341700,
    "size": 128,
    "status": "open"
   },
   {
-   "name": "eepromReadBlock",
+   "name": "ReadEepromDword",
    "vram": 134341828,
    "size": 184,
    "status": "open"
   },
   {
-   "name": "eepromWriteBlock",
+   "name": "ProgramEepromDword",
    "vram": 134342012,
    "size": 228,
    "status": "open"
   },
   {
-   "name": "saveSlotCompare",
+   "name": "VerifyEepromDword",
    "vram": 134342240,
    "size": 86,
    "status": "open"
@@ -14188,7 +15353,7 @@
    "status": "open"
   },
   {
-   "name": "soundCalcBufferSize",
+   "name": "GAX2_estimate",
    "vram": 134342432,
    "size": 572,
    "status": "open"
@@ -14206,7 +15371,7 @@
    "status": "open"
   },
   {
-   "name": "soundInitHardware",
+   "name": "GaxResetSoundHardware",
    "vram": 134343672,
    "size": 92,
    "status": "open"
@@ -14248,37 +15413,49 @@
    "status": "open"
   },
   {
-   "name": "objAllocSlot",
+   "name": "GAX_fx",
    "vram": 134345780,
    "size": 180,
    "status": "open"
   },
   {
-   "name": "allocObjSlot",
+   "name": "GAX_fx_ex",
    "vram": 134345960,
    "size": 288,
    "status": "open"
   },
   {
-   "name": "objSetSlotValue",
+   "name": "GAX_fx_note",
    "vram": 134346248,
    "size": 60,
    "status": "open"
   },
   {
-   "name": "objSetSlotByte",
+   "name": "GAX_stop_fx",
+   "vram": 134346308,
+   "size": 148,
+   "status": "open"
+  },
+  {
+   "name": "GAX_set_music_volume",
    "vram": 134346456,
    "size": 148,
    "status": "open"
   },
   {
-   "name": "soundStop",
+   "name": "GAX_set_fx_volume",
+   "vram": 134346604,
+   "size": 160,
+   "status": "open"
+  },
+  {
+   "name": "GAX_stop",
    "vram": 134346764,
    "size": 80,
    "status": "open"
   },
   {
-   "name": "objInitMotionDefaults",
+   "name": "GaxInfoResetPosition",
    "vram": 134346844,
    "size": 44,
    "status": "open"
@@ -14308,7 +15485,7 @@
    "status": "open"
   },
   {
-   "name": "animInit",
+   "name": "GaxChannelInit",
    "vram": 134347172,
    "size": 136,
    "status": "open"
@@ -14320,13 +15497,19 @@
    "status": "open"
   },
   {
-   "name": "trackTick",
+   "name": "GaxChannelPlay",
    "vram": 134347312,
    "size": 178,
    "status": "open"
   },
   {
-   "name": "trackSetVoiceState",
+   "name": "GaxChannelDecodeRow",
+   "vram": 134347492,
+   "size": 446,
+   "status": "open"
+  },
+  {
+   "name": "GaxChannelSetNote",
    "vram": 134347940,
    "size": 68,
    "status": "open"
@@ -14344,43 +15527,43 @@
    "status": "open"
   },
   {
-   "name": "trackUpdateMotion",
+   "name": "GaxChannelTick",
    "vram": 134348548,
    "size": 158,
    "status": "open"
   },
   {
-   "name": "voiceRenderSampleEnd",
-   "vram": 134349364,
-   "size": 214,
+   "name": "voiceRenderSample",
+   "vram": 134348708,
+   "size": 870,
    "status": "open"
   },
   {
-   "name": "envEvaluate",
+   "name": "GaxEnvelopeTick",
    "vram": 134349580,
    "size": 204,
    "status": "open"
   },
   {
-   "name": "trackUpdateVibrato",
+   "name": "GaxChannelTickVibrato",
    "vram": 134349784,
    "size": 64,
    "status": "open"
   },
   {
-   "name": "voiceUpdateSweep",
+   "name": "GaxChannelTickSweep",
    "vram": 134349848,
    "size": 198,
    "status": "open"
   },
   {
-   "name": "trackPlayerInit",
+   "name": "GaxFxChannelInit",
    "vram": 134350048,
    "size": 84,
    "status": "open"
   },
   {
-   "name": "tickTrackPlayer",
+   "name": "GaxFxChannelPlay",
    "vram": 134350132,
    "size": 206,
    "status": "open"
@@ -14392,7 +15575,7 @@
    "status": "open"
   },
   {
-   "name": "hookGroupRunAll",
+   "name": "GaxMixerInit",
    "vram": 134350344,
    "size": 70,
    "status": "open"
@@ -14404,45 +15587,51 @@
    "status": "open"
   },
   {
-   "name": "soundApplyEcho",
+   "name": "GaxMixerApplyEcho",
    "vram": 134350420,
-   "size": 64,
+   "size": 80,
    "status": "open"
   },
   {
-   "name": "soundApplyEchoEnd",
-   "vram": 134350486,
-   "size": 14,
-   "status": "open"
-  },
-  {
-   "name": "soundApplyFilter",
+   "name": "GaxMixerApplyFilter",
    "vram": 134350500,
-   "size": 78,
+   "size": 92,
    "status": "open"
   },
   {
-   "name": "soundApplyFilterEnd",
-   "vram": 134350580,
-   "size": 12,
-   "status": "open"
-  },
-  {
-   "name": "objDrawChildren",
+   "name": "GaxMixerPlay",
    "vram": 134350592,
    "size": 644,
    "status": "open"
   },
   {
-   "name": "soundRenderFrame",
+   "name": "GaxMixFrame",
    "vram": 134351236,
-   "size": 98,
+   "size": 126,
    "status": "open"
   },
   {
-   "name": "soundRenderFrameEnd",
-   "vram": 134351334,
-   "size": 28,
+   "name": "sub_08020A10",
+   "vram": 134351376,
+   "size": 84,
+   "status": "open"
+  },
+  {
+   "name": "sub_08020A64",
+   "vram": 134351460,
+   "size": 200,
+   "status": "open"
+  },
+  {
+   "name": "sub_08020B2C",
+   "vram": 134351660,
+   "size": 216,
+   "status": "open"
+  },
+  {
+   "name": "sub_08020C08",
+   "vram": 134351880,
+   "size": 304,
    "status": "open"
   },
   {
@@ -14506,19 +15695,19 @@
    "status": "asm"
   },
   {
-   "name": "_call_via_r10",
+   "name": "_call_via_sl",
    "vram": 134352224,
    "size": 2,
    "status": "asm"
   },
   {
-   "name": "_call_via_r11",
+   "name": "_call_via_fp",
    "vram": 134352228,
    "size": 2,
    "status": "asm"
   },
   {
-   "name": "_call_via_r12",
+   "name": "_call_via_ip",
    "vram": 134352232,
    "size": 2,
    "status": "asm"
@@ -14530,7 +15719,7 @@
    "status": "asm"
   },
   {
-   "name": "objNoopCallbackTableEntry3",
+   "name": "_call_via_lr",
    "vram": 134352240,
    "size": 2,
    "status": "open"
@@ -14554,9 +15743,15 @@
    "status": "asm"
   },
   {
-   "name": "int64Multiply",
+   "name": "__muldi3",
    "vram": 134352604,
    "size": 112,
+   "status": "open"
+  },
+  {
+   "name": "__udivdi3",
+   "vram": 134352716,
+   "size": 984,
    "status": "open"
   },
   {
@@ -14572,19 +15767,19 @@
    "status": "asm"
   },
   {
-   "name": "memCopy",
+   "name": "memcpy",
    "vram": 134354012,
    "size": 94,
    "status": "open"
   },
   {
-   "name": "memFill",
+   "name": "memset",
    "vram": 134354108,
    "size": 82,
    "status": "open"
   },
   {
-   "name": "stringLength",
+   "name": "strlen",
    "vram": 134354192,
    "size": 66,
    "status": "open"
@@ -14708,7 +15903,7 @@
   {
    "name": "gResetComboArmed",
    "address": 50334524,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -14762,7 +15957,7 @@
   {
    "name": "gHudPanelActive",
    "address": 50334692,
-   "size": 0,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -14786,7 +15981,7 @@
   {
    "name": "gActorHoldCountdown",
    "address": 50334752,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -15344,7 +16539,13 @@
   {
    "name": "handleTableRelease",
    "address": 134219550,
-   "size": 62,
+   "size": 42,
+   "kind": "func"
+  },
+  {
+   "name": "stringGetLength",
+   "address": 134219592,
+   "size": 20,
    "kind": "func"
   },
   {
@@ -15356,7 +16557,7 @@
   {
    "name": "hblankWaitHelpers",
    "address": 134219628,
-   "size": 60,
+   "size": 4,
    "kind": "func"
   },
   {
@@ -15396,6 +16597,12 @@
    "kind": "func"
   },
   {
+   "name": "cameraEntityInit",
+   "address": 134220252,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "getCurSprite",
    "address": 134220276,
    "size": 12,
@@ -15429,6 +16636,12 @@
    "name": "cameraUpdateScroll",
    "address": 134220456,
    "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "cameraScrollToSpriteRecord",
+   "address": 134220588,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -15498,9 +16711,27 @@
    "kind": "func"
   },
   {
+   "name": "displayEnableBg0To3",
+   "address": 134221912,
+   "size": 46,
+   "kind": "func"
+  },
+  {
    "name": "loadRomEntryToBg",
    "address": 134221960,
    "size": 488,
+   "kind": "func"
+  },
+  {
+   "name": "loadRomBitmap",
+   "address": 134222448,
+   "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "romBitmapGetPixels",
+   "address": 134222556,
+   "size": 18,
    "kind": "func"
   },
   {
@@ -15528,15 +16759,45 @@
    "kind": "func"
   },
   {
+   "name": "romBitmapCopyRows",
+   "address": 134222644,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "textWrapToWindow",
    "address": 134222776,
    "size": 124,
    "kind": "func"
   },
   {
+   "name": "textDrawToTiles",
+   "address": 134222900,
+   "size": 288,
+   "kind": "func"
+  },
+  {
+   "name": "textSetFont",
+   "address": 134223188,
+   "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "textCharNoop",
+   "address": 134223256,
+   "size": 2,
+   "kind": "func"
+  },
+  {
    "name": "advanceByTableStep",
    "address": 134223260,
    "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "textCharNewline",
+   "address": 134223284,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -15597,6 +16858,24 @@
    "name": "resetSaveSnapshot",
    "address": 134225624,
    "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "playerSaveStats",
+   "address": 134225668,
+   "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "roomSetFloor",
+   "address": 134225752,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "displaySetDefaultControl",
+   "address": 134225808,
+   "size": 14,
    "kind": "func"
   },
   {
@@ -15726,6 +17005,12 @@
    "kind": "func"
   },
   {
+   "name": "pauseTrackedSprites",
+   "address": 134230200,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "curObjSetSpriteBit10",
    "address": 134230248,
    "size": 40,
@@ -15768,6 +17053,18 @@
    "kind": "func"
   },
   {
+   "name": "getCmdByte",
+   "address": 134230516,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "isCmdPending",
+   "address": 134230528,
+   "size": 16,
+   "kind": "func"
+  },
+  {
    "name": "actorClearHeld",
    "address": 134230544,
    "size": 80,
@@ -15804,6 +17101,12 @@
    "kind": "func"
   },
   {
+   "name": "objPauseSpriteAndStop",
+   "address": 134230860,
+   "size": 22,
+   "kind": "func"
+  },
+  {
    "name": "countdownTick",
    "address": 134230884,
    "size": 48,
@@ -15813,6 +17116,18 @@
    "name": "actorApplyBlendAlpha",
    "address": 134230932,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "blendSlotStartFadeOut",
+   "address": 134230980,
+   "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "blendSlotStartFadeIn",
+   "address": 134231088,
+   "size": 108,
    "kind": "func"
   },
   {
@@ -15837,6 +17152,12 @@
    "name": "objAllocPoolRecord2F",
    "address": 134231300,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "blendSlotIdleStep",
+   "address": 134231328,
+   "size": 2,
    "kind": "func"
   },
   {
@@ -15876,6 +17197,12 @@
    "kind": "func"
   },
   {
+   "name": "getSharedWord",
+   "address": 134231496,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "showIntroSequence",
    "address": 134231508,
    "size": 416,
@@ -15891,6 +17218,12 @@
    "name": "initTableAndTimerChannel",
    "address": 134232360,
    "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "getSharedHalfword",
+   "address": 134232384,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -15978,6 +17311,18 @@
    "kind": "func"
   },
   {
+   "name": "quitConfirmUpdateHighlight",
+   "address": 134234600,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "quitConfirmEntityInit",
+   "address": 134234632,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "objSpawnEntity",
    "address": 134234712,
    "size": 184,
@@ -16011,6 +17356,12 @@
    "name": "objApplyEntityKind",
    "address": 134235380,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "entityNoopHandler",
+   "address": 134235408,
+   "size": 2,
    "kind": "func"
   },
   {
@@ -16098,6 +17449,12 @@
    "kind": "func"
   },
   {
+   "name": "blockPoolFormatStats",
+   "address": 134236592,
+   "size": 46,
+   "kind": "func"
+  },
+  {
    "name": "checkResetCombo",
    "address": 134236640,
    "size": 120,
@@ -16107,6 +17464,12 @@
    "name": "resetComboArm",
    "address": 134236760,
    "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "clearResetComboArm",
+   "address": 134236776,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -16434,6 +17797,12 @@
    "kind": "func"
   },
   {
+   "name": "objStartTimedCallback",
+   "address": 134247064,
+   "size": 20,
+   "kind": "func"
+  },
+  {
    "name": "fadeFinish",
    "address": 134247084,
    "size": 24,
@@ -16476,6 +17845,12 @@
    "kind": "func"
   },
   {
+   "name": "missSanFran1EntityInit",
+   "address": 134247560,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "curActorBeginEase",
    "address": 134247612,
    "size": 60,
@@ -16500,6 +17875,12 @@
    "kind": "func"
   },
   {
+   "name": "missSanFran2EntityInit",
+   "address": 134247816,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "replaceCurrentObject",
    "address": 134247888,
    "size": 28,
@@ -16512,6 +17893,12 @@
    "kind": "func"
   },
   {
+   "name": "missSect13Part1EntityInit",
+   "address": 134248012,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "objStartFadeTaskAlt",
    "address": 134248040,
    "size": 32,
@@ -16521,6 +17908,12 @@
    "name": "objStartEaseCallback",
    "address": 134248072,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "missSect13Part2EntityInit",
+   "address": 134248128,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -16542,6 +17935,18 @@
    "kind": "func"
   },
   {
+   "name": "objStartFadeTaskCmd21",
+   "address": 134248312,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "missMayanTempleEntityInit",
+   "address": 134248344,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "objBeginFadeStep",
    "address": 134248372,
    "size": 22,
@@ -16557,6 +17962,12 @@
    "name": "objStartEaseCallbackB",
    "address": 134248424,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "missBermuda2EntityInit",
+   "address": 134248480,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -16620,6 +18031,12 @@
    "kind": "func"
   },
   {
+   "name": "missChinaEntityInit",
+   "address": 134248860,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "objSetCmd16AndInstallStep",
    "address": 134248904,
    "size": 22,
@@ -16635,6 +18052,12 @@
    "name": "bumpDecayMode",
    "address": 134248960,
    "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "trainSpeedEntityInit",
+   "address": 134248976,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -16677,6 +18100,12 @@
    "name": "objStartEaseCallbackAlt",
    "address": 134249260,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "missAlcatraz2EntityInit",
+   "address": 134249316,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -16788,6 +18217,30 @@
    "kind": "func"
   },
   {
+   "name": "menuTitleHandleInput",
+   "address": 134250612,
+   "size": 274,
+   "kind": "func"
+  },
+  {
+   "name": "menuDifficultyHandleInput",
+   "address": 134250888,
+   "size": 274,
+   "kind": "func"
+  },
+  {
+   "name": "menuHudPanelHandleInput",
+   "address": 134251164,
+   "size": 372,
+   "kind": "func"
+  },
+  {
+   "name": "menuOptionsHandleInput",
+   "address": 134251536,
+   "size": 310,
+   "kind": "func"
+  },
+  {
    "name": "loadBgLayer",
    "address": 134251848,
    "size": 166,
@@ -16797,6 +18250,18 @@
    "name": "menuSpawnItemSprites",
    "address": 134252016,
    "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "menuRefreshStripSprite",
+   "address": 134252152,
+   "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "tail_080086F2",
+   "address": 134252274,
+   "size": 2,
    "kind": "func"
   },
   {
@@ -16887,6 +18352,12 @@
    "name": "showDefaultHudPanel",
    "address": 134253928,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "showBg2ScreenUntilKey",
+   "address": 134253956,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -17004,9 +18475,27 @@
    "kind": "func"
   },
   {
+   "name": "actorUpdateJumpSpeed",
+   "address": 134256156,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "copyMotionRecord",
    "address": 134256224,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "spriteIsOffscreen",
+   "address": 134256288,
+   "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "resetCreatureCount",
+   "address": 134256356,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -17088,6 +18577,12 @@
    "kind": "func"
   },
   {
+   "name": "spriteStripSetSlotByte",
+   "address": 134257420,
+   "size": 20,
+   "kind": "func"
+  },
+  {
    "name": "spriteStripSlotByte",
    "address": 134257440,
    "size": 20,
@@ -17097,6 +18592,24 @@
    "name": "initMainSlotBuf",
    "address": 134257460,
    "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "passwordEncodeProgress",
+   "address": 134257484,
+   "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "passwordVerify",
+   "address": 134257576,
+   "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "passwordDecodeProgress",
+   "address": 134257592,
+   "size": 88,
    "kind": "func"
   },
   {
@@ -17121,6 +18634,12 @@
    "name": "actorBeginFrame",
    "address": 134258252,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "spawnSpriteAtHalfwords",
+   "address": 134258308,
+   "size": 22,
    "kind": "func"
   },
   {
@@ -17232,6 +18751,18 @@
    "kind": "func"
   },
   {
+   "name": "objGetLevelCellWord10",
+   "address": 134260208,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "objGetLevelCellWord12",
+   "address": 134260236,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "gridInsertObj",
    "address": 134260264,
    "size": 88,
@@ -17280,6 +18811,12 @@
    "kind": "func"
   },
   {
+   "name": "actorStartPartnerThrow",
+   "address": 134262548,
+   "size": 176,
+   "kind": "func"
+  },
+  {
    "name": "playerBackFlipLoop",
    "address": 134262724,
    "size": 282,
@@ -17304,9 +18841,27 @@
    "kind": "func"
   },
   {
+   "name": "actorReadInputDirection",
+   "address": 134263520,
+   "size": 142,
+   "kind": "func"
+  },
+  {
    "name": "actorHandleInput",
    "address": 134263664,
    "size": 770,
+   "kind": "func"
+  },
+  {
+   "name": "actorUpdateMoveInput",
+   "address": 134264436,
+   "size": 758,
+   "kind": "func"
+  },
+  {
+   "name": "tail_0800B95A",
+   "address": 134265178,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -17367,6 +18922,12 @@
    "name": "actorHandleAbKeys",
    "address": 134266972,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "actorStartAbKeyAnim",
+   "address": 134267032,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -17439,6 +19000,12 @@
    "name": "objBeginAltState",
    "address": 134268420,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "actorHoldPaletteFade",
+   "address": 134268472,
+   "size": 70,
    "kind": "func"
   },
   {
@@ -17670,6 +19237,12 @@
    "kind": "func"
   },
   {
+   "name": "actorIdleNoop",
+   "address": 134274376,
+   "size": 2,
+   "kind": "func"
+  },
+  {
    "name": "bumpEventCountAndSetFlag",
    "address": 134274380,
    "size": 28,
@@ -17844,6 +19417,12 @@
    "kind": "func"
   },
   {
+   "name": "pickupNoopHandler",
+   "address": 134279608,
+   "size": 2,
+   "kind": "func"
+  },
+  {
    "name": "noopTableHandler",
    "address": 134279612,
    "size": 2,
@@ -17862,9 +19441,45 @@
    "kind": "func"
   },
   {
+   "name": "pickupEntityInit",
+   "address": 134279652,
+   "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "playerRaiseStepLevel",
+   "address": 134279800,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "actorStartIndexedAction",
    "address": 134279856,
    "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "creatureRepeatDropAnim",
+   "address": 134280004,
+   "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "creatureMarkRemoved",
+   "address": 134280140,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "creatureKnockAwayFromPlayer",
+   "address": 134280172,
+   "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "creatureStartSecondBounce",
+   "address": 134280304,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -18312,6 +19927,12 @@
    "kind": "func"
   },
   {
+   "name": "objEndStateIfFlagged",
+   "address": 134291864,
+   "size": 46,
+   "kind": "func"
+  },
+  {
    "name": "actorStartFlash",
    "address": 134291912,
    "size": 52,
@@ -18588,6 +20209,12 @@
    "kind": "func"
   },
   {
+   "name": "actorStartRandomWalk",
+   "address": 134302216,
+   "size": 148,
+   "kind": "func"
+  },
+  {
    "name": "actorBeginTargetState",
    "address": 134302364,
    "size": 68,
@@ -18744,6 +20371,18 @@
    "kind": "func"
   },
   {
+   "name": "actorDecideWhenAnimDone",
+   "address": 134304136,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "actorFacePlayerAndWait",
+   "address": 134304172,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "actorEnterWaitState",
    "address": 134304256,
    "size": 44,
@@ -18765,6 +20404,12 @@
    "name": "actorPhase1Start",
    "address": 134304436,
    "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "actorPhaseNoop",
+   "address": 134304480,
+   "size": 2,
    "kind": "func"
   },
   {
@@ -18795,6 +20440,12 @@
    "name": "objInitHandlers",
    "address": 134304568,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "spriteXWithinInset",
+   "address": 134304664,
+   "size": 64,
    "kind": "func"
   },
   {
@@ -19344,6 +20995,12 @@
    "kind": "func"
   },
   {
+   "name": "actorMoveBesidePlayer",
+   "address": 134311872,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "objCheckAgainstLinked",
    "address": 134312024,
    "size": 152,
@@ -19394,6 +21051,12 @@
   {
    "name": "objArmCallbackIfFlag8",
    "address": 134312980,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "actorWaitAnimThenIdle",
+   "address": 134313004,
    "size": 24,
    "kind": "func"
   },
@@ -19728,6 +21391,12 @@
    "kind": "func"
   },
   {
+   "name": "cameraUpdateMidpointScroll",
+   "address": 134315560,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "actorInitFromDef",
    "address": 134315804,
    "size": 164,
@@ -19800,6 +21469,12 @@
    "kind": "func"
   },
   {
+   "name": "actorClearMotionState",
+   "address": 134316900,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "actorUpdateTimers",
    "address": 134316984,
    "size": 50,
@@ -19833,6 +21508,12 @@
    "name": "spawnSpriteRow",
    "address": 134317188,
    "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "freeSpriteRow",
+   "address": 134317296,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -20109,6 +21790,12 @@
    "name": "setSceneMode",
    "address": 134319928,
    "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "counterStartFromZero",
+   "address": 134319944,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -20706,6 +22393,42 @@
    "kind": "func"
   },
   {
+   "name": "handleSetFlagBit2",
+   "address": 134329816,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "textClearSpawned",
+   "address": 134329844,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "debugTextBegin",
+   "address": 134329900,
+   "size": 20,
+   "kind": "func"
+  },
+  {
+   "name": "debugTextPrint",
+   "address": 134329920,
+   "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "debugTextPrintNumber",
+   "address": 134329996,
+   "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "debugTextSetMode",
+   "address": 134330084,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "objSetFlagBit4",
    "address": 134330096,
    "size": 10,
@@ -20724,9 +22447,21 @@
    "kind": "func"
   },
   {
+   "name": "screenEndGlyphPool",
+   "address": 134330264,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "screenRunMenu",
    "address": 134330320,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "alphanumsEntityInit",
+   "address": 134330416,
+   "size": 6,
    "kind": "func"
   },
   {
@@ -20742,6 +22477,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnMarkerSprite",
+   "address": 134330484,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "screenShakeUpdate",
    "address": 134330548,
    "size": 372,
@@ -20751,6 +22492,12 @@
    "name": "resetSceneState",
    "address": 134330920,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "shakeSet",
+   "address": 134330980,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -20778,6 +22525,12 @@
    "kind": "func"
   },
   {
+   "name": "clampValue",
+   "address": 134331076,
+   "size": 16,
+   "kind": "func"
+  },
+  {
    "name": "objAllocCenteredSprite",
    "address": 134331092,
    "size": 52,
@@ -20798,7 +22551,7 @@
   {
    "name": "spriteSystemStop",
    "address": 134331260,
-   "size": 16,
+   "size": 62,
    "kind": "func"
   },
   {
@@ -20816,7 +22569,13 @@
   {
    "name": "spriteLoadUploadCode",
    "address": 134331366,
-   "size": 52,
+   "size": 16,
+   "kind": "func"
+  },
+  {
+   "name": "spriteFreeGraphicsTables",
+   "address": 134331382,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -20936,7 +22695,7 @@
   {
    "name": "spriteLoadTileFreeCode",
    "address": 134332334,
-   "size": 398,
+   "size": 18,
    "kind": "func"
   },
   {
@@ -20966,7 +22725,7 @@
   {
    "name": "spriteApplyFrameOffset",
    "address": 134332972,
-   "size": 100,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -21086,13 +22845,19 @@
   {
    "name": "spriteLoadTileAllocCode",
    "address": 134333608,
-   "size": 34,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "spriteCopyQueuedTiles",
+   "address": 134333948,
+   "size": 88,
    "kind": "func"
   },
   {
    "name": "spriteLoadDrawCode",
    "address": 134334036,
-   "size": 18,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -21104,7 +22869,7 @@
   {
    "name": "romEntryLookup",
    "address": 134334918,
-   "size": 34,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -21129,6 +22894,18 @@
    "name": "paletteVblankUploadEnd",
    "address": 134335152,
    "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "paletteCopyBankArm",
+   "address": 134335156,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "paletteFadeUpdateBuffers",
+   "address": 134335200,
+   "size": 126,
    "kind": "func"
   },
   {
@@ -21188,7 +22965,13 @@
   {
    "name": "blockPoolHeapInit",
    "address": 134335936,
-   "size": 220,
+   "size": 22,
+   "kind": "func"
+  },
+  {
+   "name": "blockPoolGetStats",
+   "address": 134335958,
+   "size": 198,
    "kind": "func"
   },
   {
@@ -21752,7 +23535,7 @@
   {
    "name": "blockAnimSet",
    "address": 134341076,
-   "size": 26,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -21774,73 +23557,73 @@
    "kind": "func"
   },
   {
-   "name": "biosCpuFastSet",
+   "name": "CpuFastSet",
    "address": 134341332,
    "size": 4,
    "kind": "func"
   },
   {
-   "name": "vblankIntrWait",
+   "name": "VBlankIntrWait",
    "address": 134341336,
    "size": 6,
    "kind": "func"
   },
   {
-   "name": "SoftReset",
+   "name": "SoftResetRom",
    "address": 134341344,
    "size": 28,
    "kind": "func"
   },
   {
-   "name": "setActiveTableForKind",
+   "name": "IdentifyEeprom",
    "address": 134341372,
    "size": 68,
    "kind": "func"
   },
   {
-   "name": "timerCountdownTick",
+   "name": "EepromTimerIntr",
    "address": 134341440,
    "size": 36,
    "kind": "func"
   },
   {
-   "name": "timerSetChannel",
+   "name": "SetEepromTimerIntr",
    "address": 134341476,
    "size": 56,
    "kind": "func"
   },
   {
-   "name": "linkQueueWrite",
+   "name": "StartEepromTimer",
    "address": 134341532,
    "size": 100,
    "kind": "func"
   },
   {
-   "name": "linkQueueFinish",
+   "name": "StopEepromTimer",
    "address": 134341632,
    "size": 68,
    "kind": "func"
   },
   {
-   "name": "dma3Copy16",
+   "name": "Dma3Transmit",
    "address": 134341700,
    "size": 128,
    "kind": "func"
   },
   {
-   "name": "eepromReadBlock",
+   "name": "ReadEepromDword",
    "address": 134341828,
    "size": 184,
    "kind": "func"
   },
   {
-   "name": "eepromWriteBlock",
+   "name": "ProgramEepromDword",
    "address": 134342012,
    "size": 228,
    "kind": "func"
   },
   {
-   "name": "saveSlotCompare",
+   "name": "VerifyEepromDword",
    "address": 134342240,
    "size": 86,
    "kind": "func"
@@ -21858,7 +23641,7 @@
    "kind": "func"
   },
   {
-   "name": "soundCalcBufferSize",
+   "name": "GAX2_estimate",
    "address": 134342432,
    "size": 572,
    "kind": "func"
@@ -21876,7 +23659,7 @@
    "kind": "func"
   },
   {
-   "name": "soundInitHardware",
+   "name": "GaxResetSoundHardware",
    "address": 134343672,
    "size": 92,
    "kind": "func"
@@ -21918,37 +23701,49 @@
    "kind": "func"
   },
   {
-   "name": "objAllocSlot",
+   "name": "GAX_fx",
    "address": 134345780,
    "size": 180,
    "kind": "func"
   },
   {
-   "name": "allocObjSlot",
+   "name": "GAX_fx_ex",
    "address": 134345960,
    "size": 288,
    "kind": "func"
   },
   {
-   "name": "objSetSlotValue",
+   "name": "GAX_fx_note",
    "address": 134346248,
    "size": 60,
    "kind": "func"
   },
   {
-   "name": "objSetSlotByte",
+   "name": "GAX_stop_fx",
+   "address": 134346308,
+   "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "GAX_set_music_volume",
    "address": 134346456,
    "size": 148,
    "kind": "func"
   },
   {
-   "name": "soundStop",
+   "name": "GAX_set_fx_volume",
+   "address": 134346604,
+   "size": 160,
+   "kind": "func"
+  },
+  {
+   "name": "GAX_stop",
    "address": 134346764,
    "size": 80,
    "kind": "func"
   },
   {
-   "name": "objInitMotionDefaults",
+   "name": "GaxInfoResetPosition",
    "address": 134346844,
    "size": 44,
    "kind": "func"
@@ -21978,7 +23773,7 @@
    "kind": "func"
   },
   {
-   "name": "animInit",
+   "name": "GaxChannelInit",
    "address": 134347172,
    "size": 136,
    "kind": "func"
@@ -21990,13 +23785,19 @@
    "kind": "func"
   },
   {
-   "name": "trackTick",
+   "name": "GaxChannelPlay",
    "address": 134347312,
    "size": 178,
    "kind": "func"
   },
   {
-   "name": "trackSetVoiceState",
+   "name": "GaxChannelDecodeRow",
+   "address": 134347492,
+   "size": 446,
+   "kind": "func"
+  },
+  {
+   "name": "GaxChannelSetNote",
    "address": 134347940,
    "size": 68,
    "kind": "func"
@@ -22014,9 +23815,15 @@
    "kind": "func"
   },
   {
-   "name": "trackUpdateMotion",
+   "name": "GaxChannelTick",
    "address": 134348548,
    "size": 158,
+   "kind": "func"
+  },
+  {
+   "name": "voiceRenderSample",
+   "address": 134348708,
+   "size": 870,
    "kind": "func"
   },
   {
@@ -22026,31 +23833,31 @@
    "kind": "func"
   },
   {
-   "name": "envEvaluate",
+   "name": "GaxEnvelopeTick",
    "address": 134349580,
    "size": 204,
    "kind": "func"
   },
   {
-   "name": "trackUpdateVibrato",
+   "name": "GaxChannelTickVibrato",
    "address": 134349784,
    "size": 64,
    "kind": "func"
   },
   {
-   "name": "voiceUpdateSweep",
+   "name": "GaxChannelTickSweep",
    "address": 134349848,
    "size": 198,
    "kind": "func"
   },
   {
-   "name": "trackPlayerInit",
+   "name": "GaxFxChannelInit",
    "address": 134350048,
    "size": 84,
    "kind": "func"
   },
   {
-   "name": "tickTrackPlayer",
+   "name": "GaxFxChannelPlay",
    "address": 134350132,
    "size": 206,
    "kind": "func"
@@ -22062,7 +23869,7 @@
    "kind": "func"
   },
   {
-   "name": "hookGroupRunAll",
+   "name": "GaxMixerInit",
    "address": 134350344,
    "size": 70,
    "kind": "func"
@@ -22074,9 +23881,9 @@
    "kind": "func"
   },
   {
-   "name": "soundApplyEcho",
+   "name": "GaxMixerApplyEcho",
    "address": 134350420,
-   "size": 64,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -22086,9 +23893,9 @@
    "kind": "func"
   },
   {
-   "name": "soundApplyFilter",
+   "name": "GaxMixerApplyFilter",
    "address": 134350500,
-   "size": 78,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -22098,15 +23905,15 @@
    "kind": "func"
   },
   {
-   "name": "objDrawChildren",
+   "name": "GaxMixerPlay",
    "address": 134350592,
    "size": 644,
    "kind": "func"
   },
   {
-   "name": "soundRenderFrame",
+   "name": "GaxMixFrame",
    "address": 134351236,
-   "size": 98,
+   "size": 126,
    "kind": "func"
   },
   {
@@ -22176,19 +23983,19 @@
    "kind": "func"
   },
   {
-   "name": "_call_via_r10",
+   "name": "_call_via_sl",
    "address": 134352224,
    "size": 2,
    "kind": "func"
   },
   {
-   "name": "_call_via_r11",
+   "name": "_call_via_fp",
    "address": 134352228,
    "size": 2,
    "kind": "func"
   },
   {
-   "name": "_call_via_r12",
+   "name": "_call_via_ip",
    "address": 134352232,
    "size": 2,
    "kind": "func"
@@ -22200,7 +24007,7 @@
    "kind": "func"
   },
   {
-   "name": "objNoopCallbackTableEntry3",
+   "name": "_call_via_lr",
    "address": 134352240,
    "size": 2,
    "kind": "func"
@@ -22224,7 +24031,7 @@
    "kind": "func"
   },
   {
-   "name": "int64Multiply",
+   "name": "__muldi3",
    "address": 134352604,
    "size": 112,
    "kind": "func"
@@ -22248,19 +24055,19 @@
    "kind": "func"
   },
   {
-   "name": "memCopy",
+   "name": "memcpy",
    "address": 134354012,
    "size": 94,
    "kind": "func"
   },
   {
-   "name": "memFill",
+   "name": "memset",
    "address": 134354108,
    "size": 82,
    "kind": "func"
   },
   {
-   "name": "stringLength",
+   "name": "strlen",
    "address": 134354192,
    "size": 66,
    "kind": "func"
@@ -22542,7 +24349,7 @@
   },
   {
    "address": 50334256,
-   "type": "s32",
+   "type": "SpriteRecord *",
    "source": "match"
   },
   {
@@ -22597,7 +24404,7 @@
   },
   {
    "address": 50334376,
-   "type": "BlendSlot[8]",
+   "type": "BlendSlot[]",
    "source": "match"
   },
   {
@@ -22617,7 +24424,7 @@
   },
   {
    "address": 50334524,
-   "type": "vu32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -22663,7 +24470,7 @@
   {
    "address": 50334692,
    "type": "u8",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 50334693,
@@ -22683,7 +24490,7 @@
   {
    "address": 50334752,
    "type": "s32",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 50334756,
@@ -22777,7 +24584,7 @@
   },
   {
    "address": 50344352,
-   "type": "ScreenShake",
+   "type": "Shake",
    "source": "match"
   },
   {
@@ -22817,7 +24624,7 @@
   },
   {
    "address": 50346088,
-   "type": "u64",
+   "type": "s64",
    "source": "match"
   },
   {
@@ -22852,12 +24659,12 @@
   },
   {
    "address": 50347528,
-   "type": "s32",
+   "type": "LevelGrid *",
    "source": "match"
   },
   {
    "address": 50347540,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -22872,7 +24679,7 @@
   },
   {
    "address": 50347568,
-   "type": "u8[]",
+   "type": "SpriteTable",
    "source": "match"
   },
   {
@@ -22917,7 +24724,7 @@
   },
   {
    "address": 50351028,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -23037,7 +24844,7 @@
   },
   {
    "address": 50353268,
-   "type": "G *",
+   "type": "State *",
    "source": "match"
   },
   {
@@ -23990,6 +25797,10 @@
  ],
  "set_aside": [
   {
+   "name": "sub_080000C8",
+   "vram": 134217928
+  },
+  {
    "name": "objCheckCollisions",
    "vram": 134218192,
    "not_c": {
@@ -24242,6 +26053,18 @@
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Does nothing: only a return. The game calls it as the counterpart of handleTableInit. Not certain: It is also handleResolve's return, and its range wrongly holds constants and a separate string-length routine at 0x08000748. Hand-written assembly: 0x0800071E returns with mov pc, lr."
   },
   {
+   "name": "stringGetLength",
+   "vram": 134219592,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-4ce5430c8ed74ddc), applied by manual-4ce5430c8ed74ddc: Counts the characters of a zero-terminated string (called by textDrawToTiles at 0x0800149C, which adds 1 and allocates that much). Hand-written Thumb, not compiled C: with no frame and lr never pushed it returns with mov r1, lr; bx r1 (0x08000758). agbcc and old_agbcc end such a leaf with bx lr or push {lr} .. pop {r1}; bx r1, never this pair; the same ending is in its set-aside neighbour stringCopy (0x0800075C, mov r0, lr; bx r0). It also reads the string through r0 without the copy to r1 both compilers make for a value-returning loop. Six C spellings under both compilers at -O1/-O2, with and without -fprologue-bugfix: best 220, always left with these rows. Split from handleTableRelease, whose code ends at 0x08000720 (constants up to 0x08000748).",
+     "t": 1798154396.7033868
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-4ce5430c8ed74ddc), applied by manual-4ce5430c8ed74ddc: Counts the characters of a zero-terminated string (called by textDrawToTiles at 0x0800149C, which adds 1 and allocates that much). Hand-written Thumb, not compiled C: with no frame and lr never pushed it returns with mov r1, lr; bx r1 (0x08000758). agbcc and old_agbcc end such a leaf with bx lr or push {lr} .. pop {r1}; bx r1, never this pair; the same ending is in its set-aside neighbour stringCopy (0x0800075C, mov r0, lr; bx r0). It also reads the string through r0 without the copy to r1 both compilers make for a value-returning loop. Six C spellings under both compilers at -O1/-O2, with and without -fprologue-bugfix: best 220, always left with these rows. Split from handleTableRelease, whose code ends at 0x08000720 (constants up to 0x08000748)."
+  },
+  {
    "name": "stringCopy",
    "vram": 134219612,
    "not_c": {
@@ -24315,18 +26138,6 @@
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Starts the sprite system: allocates its tables, loads its fast-RAM routines and turns sprites on. Not certain: The name was given by an earlier polish; the code sets up sprites rather than background layers. Hand-written assembly: 0x0801BB4C constant from a literal that takes two instructions (ldr r0, =0x1040); 0x0801BB1C calls code that takes r4 as an argument (bl spriteLoadGraphics); 0x0801BB34 calls code that takes r5 as an argument (bl spritePaletteInitSlots)."
   },
   {
-   "name": "spriteSystemStop",
-   "vram": 134331260,
-   "not_c": {
-    "you": {
-     "model": "you",
-     "why": "agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Stops the sprite system: clears its running flag, hides all sprites and goes on to free its memory. Not certain: The range stops in the middle of an instruction; the rest of the routine is in no function. Hand-written assembly: 0x0801BB80 literal lies past another function (ldr r0, =0x30031f8 at 0x0801BC7C).",
-     "t": 1798133664.064991
-    }
-   },
-   "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Stops the sprite system: clears its running flag, hides all sprites and goes on to free its memory. Not certain: The range stops in the middle of an instruction; the rest of the routine is in no function. Hand-written assembly: 0x0801BB80 literal lies past another function (ldr r0, =0x30031f8 at 0x0801BC7C)."
-  },
-  {
    "name": "spritePaletteResetSlots",
    "vram": 134331322,
    "not_c": {
@@ -24366,6 +26177,18 @@
     }
    },
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Copies the routine that uploads queued sprite tiles into fast RAM. Not certain: The range also holds a second routine at 0x0801BBF6 that frees the sprite graphics tables. Hand-written assembly: 0x0801BBF4 returns with mov pc, lr; 0x0801BBE6 literal lies past another function (ldr r2, =0x40000b0 at 0x0801BC88)."
+  },
+  {
+   "name": "spriteFreeGraphicsTables",
+   "vram": 134331382,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-4ce5430c8ed74ddc), applied by manual-4ce5430c8ed74ddc: Frees the sprite graphics tables: goes through the word table at [r4,#8], as many entries as the halfword at [[r4,#4]+4] says, frees each entry whose top six bits are 0 with blockPoolFree and then frees the table itself. Called by spriteSystemStop at 0x0801BB8A. Hand-written assembly: 0x0801BBF8 reads r4, which nothing in the routine sets (the caller's system pointer), so no C function has this input; the loop's subs r6, #4 / bge uses the flags of the subtraction. Split from spriteLoadUploadCode, which ends with mov pc, lr at 0x0801BBF4.",
+     "t": 1798154405.9728699
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-4ce5430c8ed74ddc), applied by manual-4ce5430c8ed74ddc: Frees the sprite graphics tables: goes through the word table at [r4,#8], as many entries as the halfword at [[r4,#4]+4] says, frees each entry whose top six bits are 0 with blockPoolFree and then frees the table itself. Called by spriteSystemStop at 0x0801BB8A. Hand-written assembly: 0x0801BBF8 reads r4, which nothing in the routine sets (the caller's system pointer), so no C function has this input; the loop's subs r6, #4 / bge uses the flags of the subtraction. Split from spriteLoadUploadCode, which ends with mov pc, lr at 0x0801BBF4."
   },
   {
    "name": "spritePaletteInitSlots",
@@ -24621,6 +26444,10 @@
     }
    },
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Copies the routine that frees a sprite's video memory tiles into fast RAM. Not certain: Only the first 16 bytes are this routine; most of the range is the ARM code it copies. Hand-written assembly: 0x0801BFBC returns with mov pc, lr; 0x0801BFAE literal lies past another function (ldr r2, =0x40000b0 at 0x0801C230)."
+  },
+  {
+   "name": "func_0801BFC0",
+   "vram": 134332352
   },
   {
    "name": "spriteAdvanceAnim",
@@ -24938,6 +26765,22 @@
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Copies the routine that allocates and queues sprite tiles into fast RAM. Hand-written assembly: 0x0801C4B6 returns with mov pc, lr."
   },
   {
+   "name": "func_0801C4C8",
+   "vram": 134333640
+  },
+  {
+   "name": "spriteCopyQueuedTiles",
+   "vram": 134333948,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-e9160a08c78c4b18), applied by manual-e9160a08c78c4b18: Hand-written ARM code, 0801C5FC-0801C654. push {r4-r12,lr}; mov lr,#0x06000000; add lr,lr,#0x10000 uses lr as the VRAM base, then ldr r10,[r4,#0x28] and ldr r11,[r4,#0x2c] read an argument passed in r4, which the calling convention never does; the copy loop moves eight words with ldm r8,{r0-r7} / stm r9,{r0-r7}, overwriting r4 while ip counts down. The project compiler (old_agbcc) emits Thumb only. It lies in the hand-written sprite library beside spriteLoadTileAllocCode and spriteLoadDrawCode, already set aside. Not ruled out: which published library it comes from, if any; it was not recognised.",
+     "t": 1798152183.5784378
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-e9160a08c78c4b18), applied by manual-e9160a08c78c4b18: Hand-written ARM code, 0801C5FC-0801C654. push {r4-r12,lr}; mov lr,#0x06000000; add lr,lr,#0x10000 uses lr as the VRAM base, then ldr r10,[r4,#0x28] and ldr r11,[r4,#0x2c] read an argument passed in r4, which the calling convention never does; the copy loop moves eight words with ldm r8,{r0-r7} / stm r9,{r0-r7}, overwriting r4 while ip counts down. The project compiler (old_agbcc) emits Thumb only. It lies in the hand-written sprite library beside spriteLoadTileAllocCode and spriteLoadDrawCode, already set aside. Not ruled out: which published library it comes from, if any; it was not recognised."
+  },
+  {
    "name": "spriteLoadDrawCode",
    "vram": 134334036,
    "not_c": {
@@ -24953,6 +26796,10 @@
     }
    },
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Copies the routine that writes the hardware sprites into fast RAM. Hand-written assembly: 0x0801C662 returns with mov pc, lr."
+  },
+  {
+   "name": "func_0801C664",
+   "vram": 134334052
   },
   {
    "name": "romEntryCount",
@@ -25035,6 +26882,30 @@
     }
    },
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Part of paletteVblankUpload: marks the sprite colours as copied and returns. Hand-written assembly: 0x0801CAB0 reads r4 before setting it (strh r3, [r4, #0xa])."
+  },
+  {
+   "name": "paletteCopyBankArm",
+   "vram": 134335156,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-e9160a08c78c4b18), applied by manual-e9160a08c78c4b18: Hand-written ARM code, 0801CAB4-0801CAE0. push {r4-r11,lr}; mov r3,#16; then per bank lsrs r1,r1,#1 shifts the mask bit into carry, ldmhs r2!,{r4-r11} / stmhs r0!,{r4-r11} copy 32 bytes if it was set, addlo r0/r2,#0x20 skip them otherwise; subs r3,#1; bne; pop; bx lr. Conditional eight-register block moves driven by the shifted-out carry are hand-written, and the project compiler (old_agbcc) emits Thumb only. It lies in the hand-written palette library with paletteVblankUpload, already set aside. Not ruled out: which published library it comes from, if any.",
+     "t": 1798152187.424094
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-e9160a08c78c4b18), applied by manual-e9160a08c78c4b18: Hand-written ARM code, 0801CAB4-0801CAE0. push {r4-r11,lr}; mov r3,#16; then per bank lsrs r1,r1,#1 shifts the mask bit into carry, ldmhs r2!,{r4-r11} / stmhs r0!,{r4-r11} copy 32 bytes if it was set, addlo r0/r2,#0x20 skip them otherwise; subs r3,#1; bne; pop; bx lr. Conditional eight-register block moves driven by the shifted-out carry are hand-written, and the project compiler (old_agbcc) emits Thumb only. It lies in the hand-written palette library with paletteVblankUpload, already set aside. Not ruled out: which published library it comes from, if any."
+  },
+  {
+   "name": "paletteFadeUpdateBuffers",
+   "vram": 134335200,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-e9160a08c78c4b18), applied by manual-e9160a08c78c4b18: Hand-written Thumb, 0801CAE0-0801CB5E, in the palette library with paletteVblankUpload (0801CA66, already set aside). It calls 0801CB5E twice with its arguments in r5, r6 and r7 (ldr r5,[r4,#0x1c]; ldr r6,[r4,#0x24]; ldr r7,[r4,#0x34]; bl; then #0x20/#0x28/#0x38), which the calling convention never does, tests a bit with lsrs r1,r1,#4 / bhs, and returns with pop {r4-r7,pc}, which the project compiler (old_agbcc -mthumb-interwork) never emits: it returns with pop {r0}; bx r0. Not ruled out: which published library it comes from, if any.",
+     "t": 1798152188.314233
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-e9160a08c78c4b18), applied by manual-e9160a08c78c4b18: Hand-written Thumb, 0801CAE0-0801CB5E, in the palette library with paletteVblankUpload (0801CA66, already set aside). It calls 0801CB5E twice with its arguments in r5, r6 and r7 (ldr r5,[r4,#0x1c]; ldr r6,[r4,#0x24]; ldr r7,[r4,#0x34]; bl; then #0x20/#0x28/#0x38), which the calling convention never does, tests a bit with lsrs r1,r1,#4 / bhs, and returns with pop {r4-r7,pc}, which the project compiler (old_agbcc -mthumb-interwork) never emits: it returns with pop {r0}; bx r0. Not ruled out: which published library it comes from, if any."
   },
   {
    "name": "paletteFadeStep",
@@ -25160,6 +27031,18 @@
     }
    },
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Sets up the memory heap as one free block. Not certain: The range also holds a second routine at 0x0801CDD6 that reports free and used memory. Hand-written assembly: 0x0801CDD4 returns with mov pc, lr; 0x0801CDC0 literal lies past another function (ldr r2, =0x801cfc0 at 0x0801CFCC)."
+  },
+  {
+   "name": "blockPoolGetStats",
+   "vram": 134335958,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-4ce5430c8ed74ddc), applied by manual-4ce5430c8ed74ddc: Reports on the block pool: r0 = 0 the largest free block, 1 the free bytes, 2 the number of free blocks, 3 the number of used blocks, -1 if a block's marker is wrong. Called three times by blockPoolFormatStats. Hand-written assembly: all six of its returns are mov pc, lr (0x0801CDEE, 0x0801CE1A, 0x0801CE42, 0x0801CE6A, 0x0801CE92, 0x0801CE9A), which agbcc never emits, and its constant is read from 0x0801CFD0, in the constants after blockPoolFree, two functions further on. Split from blockPoolHeapInit, which ends with mov pc, lr at 0x0801CDD4.",
+     "t": 1798154408.629173
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-4ce5430c8ed74ddc), applied by manual-4ce5430c8ed74ddc: Reports on the block pool: r0 = 0 the largest free block, 1 the free bytes, 2 the number of free blocks, 3 the number of used blocks, -1 if a block's marker is wrong. Called three times by blockPoolFormatStats. Hand-written assembly: all six of its returns are mov pc, lr (0x0801CDEE, 0x0801CE1A, 0x0801CE42, 0x0801CE6A, 0x0801CE92, 0x0801CE9A), which agbcc never emits, and its constant is read from 0x0801CFD0, in the constants after blockPoolFree, two functions further on. Split from blockPoolHeapInit, which ends with mov pc, lr at 0x0801CDD4."
   },
   {
    "name": "blockPoolAlloc",
@@ -26375,7 +28258,7 @@
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Moves every block animation on by one frame of time and draws the changed ones. Hand-written assembly: 0x0801E284 branches on the flags of a non-compare (orrs r6, r6; beq 0x0801E2D2); 0x0801E284 register combined with itself as a zero test (orrs r6, r6); 0x0801E2C6 calls code that takes r6 as an argument (bl blockAnimDrawFrame); 0x0801E2C6 calls code that takes r5 as an argument (bl blockAnimDrawFrame)."
   },
   {
-   "name": "biosCpuFastSet",
+   "name": "CpuFastSet",
    "vram": 134341332,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -26399,7 +28282,7 @@
    }
   },
   {
-   "name": "vblankIntrWait",
+   "name": "VBlankIntrWait",
    "vram": 134341336,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -26423,7 +28306,7 @@
    }
   },
   {
-   "name": "SoftReset",
+   "name": "SoftResetRom",
    "vram": 134341344,
    "not_c": {
     "you": {
@@ -26694,12 +28577,12 @@
    "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
-   "name": "_call_via_r10",
+   "name": "_call_via_sl",
    "vram": 134352224,
    "verified_assembly": {
-    "name": "_call_via_r10",
+    "name": "_call_via_sl",
     "names": [
-     "_call_via_r10"
+     "_call_via_sl"
     ],
     "corpus": "compiler runtime (libgcc)",
     "bytes": 2,
@@ -26713,17 +28596,17 @@
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
     "fingerprint": "35a2a4d5de1bfa151b453cbefa3b8cc4e9bdf73f48e71d500ad27c178cc28a2d",
-    "at": 1798134408.352611
+    "at": 1798154522.97837
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
-   "name": "_call_via_r11",
+   "name": "_call_via_fp",
    "vram": 134352228,
    "verified_assembly": {
-    "name": "_call_via_r11",
+    "name": "_call_via_fp",
     "names": [
-     "_call_via_r11"
+     "_call_via_fp"
     ],
     "corpus": "compiler runtime (libgcc)",
     "bytes": 2,
@@ -26737,17 +28620,17 @@
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
     "fingerprint": "7fc15d924a222257c09a73347b3c96d948cb7c65582ab017d28f65a6c2e00ed4",
-    "at": 1798134408.353156
+    "at": 1798154523.190444
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
-   "name": "_call_via_r12",
+   "name": "_call_via_ip",
    "vram": 134352232,
    "verified_assembly": {
-    "name": "_call_via_r12",
+    "name": "_call_via_ip",
     "names": [
-     "_call_via_r12"
+     "_call_via_ip"
     ],
     "corpus": "compiler runtime (libgcc)",
     "bytes": 2,
@@ -26761,7 +28644,7 @@
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
     "fingerprint": "f7a3854baa0780d6f23a00dc4e89e88208e885b7b233a3d73929c3498e232a2a",
-    "at": 1798134408.353736
+    "at": 1798154524.5554938
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
   },
@@ -26848,7 +28731,27 @@
      "t": 1798133889.12516
     }
    },
-   "asm_code": "you set it aside as library code: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: What the division routines call when dividing by zero, from libgcc. It only returns. Library code: a lone mov pc, lr that all four libgcc division routines call when the divisor is 0."
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
+   "verified_assembly": {
+    "name": "__div0",
+    "names": [
+     "__div0"
+    ],
+    "corpus": "compiler runtime (libgcc)",
+    "bytes": 4,
+    "reference": "",
+    "variant": "compiler runtime",
+    "target_sha256": "aad34e7f7239f66b87e511a5ad008715fe86a4b977201c5fec08c3777a9011d0",
+    "linked_exact": true,
+    "evidence": "The compiler's division routines call it for a division by zero; hand-written, no C coverage.",
+    "placed": true,
+    "verified": true,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-object",
+    "alias_schema": 1,
+    "fingerprint": "73b4564dbc90c1905f9ba2cf2a9bd1bf9b9235569611282dcc908366331d7ec5",
+    "at": 1798154519.652025
+   }
   },
   {
    "name": "__modsi3",
@@ -26957,6 +28860,384 @@
     }
    },
    "asm_code": "you set it aside: agent proposal (manual-3600eebca2714669), applied by manual-3600eebca2714669: Data, not code: the names of the object types as text, such as DEBUG_ENTITY and HUD_ENTITY. Not a function: 2510 bytes of zero-terminated text (DEBUG_ENTITY, DEMOSIGN_ENTITY, GOSIGN_ENTITY, HUD_ENTITY and so on)."
+  }
+ ],
+ "needs_inline_asm": [
+  {
+   "name": "sequenceStartScript",
+   "vram": 134319824,
+   "evidence": {
+    "target": "c4369478a3757184",
+    "insns": 4,
+    "attempt": "/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK GAX2_estimate(M2C_UNK);                      /* extern */\nM2C_UNK soundInitWorkArea(M2C_UNK);                      /* extern */\n\nstruct FixedRec_03002C18 { u8 pad0[0x4]; u32 m4; u8 pad8[0x28]; s32 m30; };\ns32 sequenceStartScript(s32 arg0) {\n\n\n    (((struct FixedRec_03002C18 *)0x03002C18)->m30) = arg0;\n    GAX2_estimate(0x03002C18);\n    if ((u32) (((struct FixedRec_03002C18 *)0x03002C18)->m4) > 0x1FB4U) {\n        return 0;\n    }\n    (((struct FixedRec_03002C18 *)0x03002C18)->m4) = 0x1FB4U;\n    soundInitWorkArea(0x03002C18);\n    *(s32 *)0x03002C50 = -1;\n    *(s8 *)0x03002C54 = 0;\n    return -1;\n}\n",
+    "score": 710,
+    "groups": [
+     {
+      "at": [
+       134319846,
+       134319848,
+       134319856,
+       134319858
+      ],
+      "text": [
+       "mov r0, ip",
+       "push {r0}",
+       "pop {r0}",
+       "mov ip, r0"
+      ],
+      "runs": [
+       2,
+       2
+      ],
+      "reason": "saved_around_call",
+      "why": "r12 (ip) is copied to r0 and pushed just before the call to soundInitWorkArea at 0x08018EEC, and popped and copied back right after it. The function uses r12 nowhere else. The compiler prints push and pop only in a function's entry and exit; values it keeps over a call go to callee-saved registers or to the frame with str and ldr, and it never saves r12, which a call may change. Plain C with the bare call matches everything else.",
+      "forms": [
+       "a push or pop in the middle of the function"
+      ]
+     }
+    ],
+    "agent": "manual-6fa619f26b264995",
+    "model": "manual-6fa619f26b264995",
+    "t": 1798167802.823742,
+    "notes": ""
+   }
+  },
+  {
+   "name": "GaxResetSoundHardware",
+   "vram": 134343672,
+   "evidence": {
+    "target": "203bdfb1d67d6498",
+    "insns": 4,
+    "attempt": "void soundInitHardware(void) {\n    s32 i;\n\n    *(volatile u16 *)0x040000C6 = 0x8640;\n    *(volatile u16 *)0x040000C6 = 0x640;\n    *(volatile u32 *)0x040000C4 = 4;\n    *(volatile u16 *)0x04000084 = 0;\n    *(volatile u16 *)0x04000082 = 0xB04;\n    for (i = 0; i < 8; i++)\n        *(volatile u16 *)0x040000A0 = 0;\n    *(volatile u8 *)0x04000089 = 0x42;\n    *(volatile u32 *)0x040000C0 = 0x040000A0;\n}\n",
+    "score": 700,
+    "groups": [
+     {
+      "at": [
+       134343680,
+       134343682,
+       134343684,
+       134343686
+      ],
+      "text": [
+       "adds r3, r3, #0",
+       "mov r8, r8",
+       "mov r8, r8",
+       "mov r8, r8"
+      ],
+      "runs": [
+       4
+      ],
+      "reason": "no_effect",
+      "why": "A fixed delay between two writes to the DMA1 control halfword 0x040000C6 (0x0801EBFE writes 0x8640, 0x0801EC0E writes 0x640, which clears its enable bit). `adds r3, r3, #0` leaves r3 as it was and sets flags nothing reads (the next instruction, `movs`, sets them again); the three `mov r8, r8` do nothing. The compiler can print neither: its nop pattern emits no text, and it deletes every move of a register to itself after register allocation when it optimises. Plain C matches everything around the four rows.",
+      "forms": [
+       "mov rN, rN",
+       "nop"
+      ]
+     }
+    ],
+    "agent": "manual-6fa619f26b264995",
+    "model": "manual-6fa619f26b264995",
+    "t": 1798167588.317881,
+    "notes": ""
+   }
+  },
+  {
+   "name": "soundUpdateDma",
+   "vram": 134345256,
+   "evidence": {
+    "target": "e66700ffc8e02c6f",
+    "insns": 4,
+    "attempt": "\ntypedef struct {\n    u32 magic;\n    u8 pad4[0x14];\n    u32 m18;\n    u8 pad1C[0x10];\n    u32 m2C;\n    volatile u32 m30;\n    u32 m34;\n} SoundState;\nextern SoundState *D_03005474;\n\nvoid soundUpdateDma(void) {\n    if (D_03005474->magic == 0x47415832 && D_03005474->m30 != 0) {\n        if (D_03005474->m30 == 1) {\n            *(volatile u16 *)0x04000084 = 0x80;\n            D_03005474->m30 = 2;\n            *(volatile u16 *)0x04000102 = 0;\n            *(volatile u32 *)0x04000100 = (0x10000 - D_03005474->m34) | 0xC00000;\n        }\n        if (D_03005474->m2C == 1) {\n            *(volatile u16 *)0x040000C6 = 0x8640;\n            *(volatile u16 *)0x040000C6 = 0x640;\n            *(volatile u32 *)0x040000BC = D_03005474->m18;\n            *(volatile u16 *)0x040000C6 = 0xB660;\n        }\n    }\n}\n",
+    "score": 1700,
+    "groups": [
+     {
+      "at": [
+       134345332,
+       134345334,
+       134345336,
+       134345338
+      ],
+      "text": [
+       "adds r3, r3, #0",
+       "mov r8, r8",
+       "mov r8, r8",
+       "mov r8, r8"
+      ],
+      "runs": [
+       4
+      ],
+      "reason": "no_effect",
+      "why": "A fixed delay between two writes to the DMA1 control halfword 0x040000C6 (0x0801F272 writes 0x8640, 0x0801F282 writes 0x640, which clears its enable bit). `adds r3, r3, #0` leaves r3 as it was and sets flags nothing reads (the next instruction, `movs`, sets them again); the three `mov r8, r8` do nothing. The compiler can print neither: its nop pattern emits no text, and it deletes every move of a register to itself after register allocation when it optimises. Plain C matches everything around the four rows.",
+      "forms": [
+       "mov rN, rN",
+       "nop"
+      ]
+     }
+    ],
+    "agent": "manual-6fa619f26b264995",
+    "model": "manual-6fa619f26b264995",
+    "t": 1798167943.402914,
+    "notes": ""
+   }
+  },
+  {
+   "name": "GAX_stop",
+   "vram": 134346764,
+   "evidence": {
+    "target": "899fee54e3753193",
+    "insns": 4,
+    "attempt": "\ntypedef struct { u8 pad0[0x1A]; u8 m1A; } SoundPlayer;\ntypedef struct { u32 m0; SoundPlayer *player; } SoundBank;\ntypedef struct {\n    u32 magic;\n    u32 m4;\n    SoundBank *banks[2];\n    s32 cur;\n    u8 pad14[0x1C];\n    u32 m30;\n} SoundState;\nextern SoundState *D_03005474;\n\nvoid GAX_stop(void) {\n    D_03005474->banks[D_03005474->cur]->player->m1A = 0;\n    D_03005474->m30 = 0;\n    *(volatile u16 *)0x04000084 = 0;\n    *(volatile u16 *)0x040000C6 = 0x8640;\n    *(volatile u16 *)0x040000C6 = 0x640;\n    *(volatile u32 *)0x04000100 = 0;\n}\n",
+    "score": 1400,
+    "groups": [
+     {
+      "at": [
+       134346800,
+       134346802,
+       134346804,
+       134346806
+      ],
+      "text": [
+       "adds r3, r3, #0",
+       "mov r8, r8",
+       "mov r8, r8",
+       "mov r8, r8"
+      ],
+      "runs": [
+       4
+      ],
+      "reason": "no_effect",
+      "why": "A fixed delay between two writes to the DMA1 control halfword 0x040000C6 (0x0801F82E writes 0x8640, 0x0801F83E writes 0x640, which clears its enable bit). `adds r3, r3, #0` leaves r3 as it was and sets flags nothing reads (the next instruction, `movs`, sets them again); the three `mov r8, r8` do nothing. The compiler can print neither: its nop pattern emits no text, and it deletes every move of a register to itself after register allocation when it optimises. Plain C matches everything around the four rows.",
+      "forms": [
+       "mov rN, rN",
+       "nop"
+      ]
+     }
+    ],
+    "agent": "manual-6fa619f26b264995",
+    "model": "manual-6fa619f26b264995",
+    "t": 1798167623.739778,
+    "notes": ""
+   }
+  },
+  {
+   "name": "voiceRenderSample",
+   "vram": 134348708,
+   "evidence": {
+    "target": "43aaca4ce1a96bfc",
+    "insns": 7,
+    "attempt": "typedef struct { u8 oneShot; u8 pingPong; u8 pad2[6]; s32 min; s32 max; s32 size; s32 step; u16 delay; s16 tune; } Sweep;\ntypedef struct { u8 pad0; u8 map[4]; u8 pad5[7]; Sweep sweeps[4]; } Inst;\ntypedef struct { u8 *data; s32 length; } Sample;\ntypedef struct { u8 pad0[0x14]; Sample *samples; } Bank;\ntypedef struct { u8 pad0; u8 m1; u16 m2; u16 m4; } Info;\ntypedef struct { u8 m0; u8 m1; s8 transpose; u8 m3; } Order;\ntypedef struct { u8 pad0[0x18]; Order *orders; } Channel;\ntypedef struct { u8 pad0[8]; u16 volume; } Song;\ntypedef struct { u8 pad0[0x18]; Song *song; } Header;\ntypedef struct { Header *header; u8 pad4[0x10]; s16 order; u8 pad16[9]; u8 volume; } Seq;\ntypedef struct {\n    Channel *channel;\n    Info *info;\n    u8 pad8[5];\n    u8 mD;\n    u8 padE[2];\n    u8 sweepIndex;\n    s8 dir;\n    u8 active;\n    u8 pad13[2];\n    u8 m15;\n    u8 m16;\n    u8 m17;\n    u8 m18;\n    u8 pad19[8];\n    u8 m21;\n    u8 pad22[4];\n    s16 m26;\n    u8 pad28[2];\n    s16 m2A;\n    s16 m2C;\n    s16 m2E;\n    u8 pad30[0xC];\n    Inst *inst;\n    u8 pad40[4];\n    s32 addr;\n    s32 pos;\n    u32 m4C;\n    u8 pad50[2];\n    u8 m52;\n} Voice;\ntypedef struct {\n    u8 *data;\n    s16 *dest;\n    s32 pos;\n    s32 end;\n    s32 count;\n    volatile u32 done; /* counted by the RAM code */\n    u32 volume;\n    s32 step;\n    s32 add;\n    s32 loop;\n} Args;\ntypedef struct { u8 pad0[0x44]; u16 *code44; } State;\n#define VOL(v) ((v) != 0xFF ? (v) : 0x100)\n/* read again from the voice here, not kept from above */\n#define LIVE_INST(voice) (*(Inst *volatile *)&(voice)->inst)\nextern State *gBankState;\nextern s64 gAnimFrameStep;\nextern s32 D_083C08A8[];\nvoid memZeroFast(void *, s32);\n\nstatic inline s32 pitchToFreq(s32 pitch, s32 tune) {\n    s32 *table = D_083C08A8;\n    u32 n = pitch + tune;\n\n    if (n > 0xEF3)\n        n = 0xEF3;\n    return table[n];\n}\n\nu8 voiceRenderSample(Voice *voice, Seq *seq, s16 *buf, s32 unused, Bank *bank, u8 isEffect) {\n    Args args;\n    Args *p;\n    Sample *sample;\n    u32 pitch;\n    u32 volume;\n    s32 step;\n    s32 length;\n    s32 hasLoop;\n    s64 wide;\n    s32 freq;\n    s32 count;\n    u8 *data;\n    s32 addr;\n\n    if (voice->inst == 0 || voice->m2A == -0x7530 || voice->sweepIndex > 3)\n        return 0;\n    sample = &bank->samples[voice->inst->map[voice->sweepIndex]];\n    if (sample->data == 0)\n        return 0;\n    pitch = voice->m2A + voice->m2E;\n    if (voice->m21 == 0) {\n        s16 bend = voice->m26;\n\n        pitch += bend;\n        if (!isEffect)\n            pitch += voice->channel->orders[seq->order].transpose << 5;\n    }\n    freq = pitchToFreq(pitch, voice->inst->sweeps[voice->sweepIndex].tune);\n    volume = VOL(voice->m16);\n    volume = volume * VOL(voice->m17) >> 8;\n    volume = volume * VOL(voice->m15) >> 8;\n    volume = volume * VOL(voice->m18) >> 8;\n    volume = volume * VOL(seq->volume) >> 8;\n    if (!isEffect)\n        volume = volume * seq->header->song->volume >> 8;\n    wide = freq;\n    wide = wide * gAnimFrameStep >> 32;\n    step = wide;\n    length = sample->length;\n    hasLoop = 0;\n    if (voice->inst->sweeps[voice->sweepIndex].oneShot == 0\n        && voice->inst->sweeps[voice->sweepIndex].min < voice->inst->sweeps[voice->sweepIndex].max)\n        hasLoop = 1;\n    count = voice->info->m4;\n    data = sample->data;\n    addr = voice->addr;\n    args = (Args){ data, buf, addr, length << 11, count, 0, volume, step, 0, voice->active ? LIVE_INST(voice)->sweeps[voice->sweepIndex].size << 11 : 0 };\n    while (args.done < voice->info->m4) {\n        if (voice->dir > 0) {\n            if (hasLoop)\n                args.end = voice->inst->sweeps[voice->sweepIndex].max << 11;\n            else if (voice->active)\n                args.end = (voice->pos + voice->inst->sweeps[voice->sweepIndex].size) << 11;\n            else\n                args.end = sample->length << 11;\n            if (voice->mD) {\n                args.add = 0;\n                gBankState->code44[0x31] = 0xE082;\n                gBankState->code44[0x39] = 0xBAFF;\n            } else {\n                args.add = voice->m52;\n                gBankState->code44[0x53] = 0xE082;\n                gBankState->code44[0x5B] = 0xBAFF;\n            }\n        } else {\n            length = voice->inst->sweeps[voice->sweepIndex].min;\n            args.end = length << 11;\n            if (voice->mD) {\n                args.add = 0;\n                gBankState->code44[0x31] = 0xE042;\n                gBankState->code44[0x39] = 0xCAFF;\n            } else {\n                args.add = 1;\n                gBankState->code44[0x53] = 0xE042;\n                gBankState->code44[0x5B] = 0xCAFF;\n            }\n        }\n        p = &args;\n        ((void (*)(Args *))gBankState->code44)(p);\n        if (args.done == voice->info->m4)\n            break;\n        if (hasLoop) {\n            if (voice->inst->sweeps[voice->sweepIndex].pingPong) {\n                if (voice->dir > 0)\n                    args.pos -= step * 2;\n                else\n                    args.pos += step * 2;\n                voice->dir = ~voice->dir;\n            } else {\n                args.pos -= (voice->inst->sweeps[voice->sweepIndex].max - voice->inst->sweeps[voice->sweepIndex].min) << 11;\n            }\n        } else if (voice->active) {\n            args.pos -= voice->inst->sweeps[voice->sweepIndex].size << 11;\n        } else {\n            if (voice->mD)\n                memZeroFast(buf + args.done, (voice->info->m4 - args.done + 1) * 2);\n            voice->m2A = -0x7530;\n            voice->m2C = 0;\n            voice->m4C = 0x80000000;\n            break;\n        }\n    }\n    voice->addr = args.pos;\n    return 1;\n}\n",
+    "score": 1635,
+    "groups": [
+     {
+      "at": [
+       134349350,
+       134349352,
+       134349354,
+       134349356,
+       134349358,
+       134349360,
+       134349362
+      ],
+      "text": [
+       "adds r1, r3, #0",
+       "adds r0, r4, #0",
+       "mov r2, pc",
+       "adds r2, #5",
+       "mov lr, r2",
+       "bx r1",
+       "mov r8, r8"
+      ],
+      "runs": [
+       7
+      ],
+      "reason": "pc_call",
+      "why": "A call to the mixing routine whose address is at gBankState+0x44 (the function itself patches halfwords of that routine before the call) that makes its own return address: `mov r2, pc` reads 0x0802022E, `adds r2, #5` makes it 0x08020232 with the Thumb bit set (the nop after the jump), `mov lr, r2` and `bx r1` jump there. For a call through a pointer this compiler emits `bl _call_via_rN` and never reads pc into a register. The two moves before it put the routine's address in r1 and the argument record's address in r0: they belong to the same statement, because C cannot say which registers a jum",
+      "forms": [
+       "a return address moved to lr"
+      ]
+     }
+    ],
+    "agent": "manual-6fa619f26b264995",
+    "model": "manual-6fa619f26b264995",
+    "t": 1798167964.8660102,
+    "notes": ""
+   }
+  },
+  {
+   "name": "GaxMixerApplyEcho",
+   "vram": 134350420,
+   "evidence": {
+    "target": "f91236552d464a0f",
+    "insns": 7,
+    "attempt": "typedef struct { u8 pad0; u8 m1; u16 m2; u16 m4; } Info;\ntypedef struct { s32 m0; Info *info; } Obj;\ntypedef struct { s32 size; u32 *dest; s32 src; s32 count; s32 rate; } Args;\ntypedef struct { u8 pad0[0x20]; s32 m20; s32 m24; s32 m28; u8 pad2C[0x70]; u8 code9C[4]; } State;\nextern State *gBankState;\nvoid GaxMixerApplyEcho(Obj *obj, u32 *frameBuf) {\n    Args args;\n    s32 size = obj->info->m4 * obj->info->m1 * 2;\n    s32 src = gBankState->m20;\n\n    args = (Args){ size, frameBuf, src, gBankState->m28, gBankState->m24 };\n    {\n        Args *volatile p = &args;\n\n        ((void (*)(Args *))gBankState->code9C)(p);\n    }\n}\n",
+    "score": 1260,
+    "groups": [
+     {
+      "at": [
+       134350472,
+       134350474,
+       134350476,
+       134350478,
+       134350480,
+       134350482,
+       134350484
+      ],
+      "text": [
+       "adds r1, r3, #0",
+       "ldr r0, [sp, #0x28]",
+       "mov r2, pc",
+       "adds r2, #5",
+       "mov lr, r2",
+       "bx r1",
+       "mov r8, r8"
+      ],
+      "runs": [
+       7
+      ],
+      "reason": "pc_call",
+      "why": "A call to the echo routine kept inside the gBankState record, at +0x9C that makes its own return address: `mov r2, pc` reads 0x08020690, `adds r2, #5` makes it 0x08020694 with the Thumb bit set (the nop after the jump), `mov lr, r2` and `bx r1` jump there. For a call through a pointer this compiler emits `bl _call_via_rN` and never reads pc into a register. The two moves before it put the routine's address in r1 and the argument record's address in r0: they belong to the same statement, because C cannot say which registers a jump in assembly takes its operands in. Plain C with an ordinary call",
+      "forms": [
+       "a return address moved to lr"
+      ]
+     }
+    ],
+    "agent": "manual-6fa619f26b264995",
+    "model": "manual-6fa619f26b264995",
+    "t": 1798167976.288618,
+    "notes": ""
+   }
+  },
+  {
+   "name": "GaxMixerApplyFilter",
+   "vram": 134350500,
+   "evidence": {
+    "target": "badc5011bc1beb06",
+    "insns": 7,
+    "attempt": "typedef struct { u8 pad0; u8 m1; u16 m2; u16 m4; } Info;\ntypedef struct { s32 m0; Info *info; } Obj;\ntypedef struct { u32 *dest; s32 size; s32 mix; s32 level; s32 src; s32 count; s32 rate; } Args;\ntypedef struct { u8 pad0[0x20]; s32 m20; s32 m24; s32 m28; u8 pad2C[0x150]; void *m17C; } State;\nextern State *gBankState;\nvoid GaxMixerApplyFilter(Obj *obj, u32 *frameBuf, s32 fade, s32 level) {\n    Args args;\n    s32 size = obj->info->m4 * obj->info->m1 * 2;\n    s32 src = gBankState->m20;\n\n    args = (Args){ frameBuf, size, 0x55 - fade, level, src, gBankState->m28, gBankState->m24 };\n    {\n        Args *volatile p = &args;\n\n        ((void (*)(Args *))gBankState->m17C)(p);\n    }\n}\n",
+    "score": 1280,
+    "groups": [
+     {
+      "at": [
+       134350566,
+       134350568,
+       134350570,
+       134350572,
+       134350574,
+       134350576,
+       134350578
+      ],
+      "text": [
+       "adds r1, r3, #0",
+       "ldr r0, [sp, #0x38]",
+       "mov r2, pc",
+       "adds r2, #5",
+       "mov lr, r2",
+       "bx r1",
+       "mov r8, r8"
+      ],
+      "runs": [
+       7
+      ],
+      "reason": "pc_call",
+      "why": "A call to the filter routine whose address is at gBankState+0x17C that makes its own return address: `mov r2, pc` reads 0x080206EE, `adds r2, #5` makes it 0x080206F2 with the Thumb bit set (the nop after the jump), `mov lr, r2` and `bx r1` jump there. For a call through a pointer this compiler emits `bl _call_via_rN` and never reads pc into a register. The two moves before it put the routine's address in r1 and the argument record's address in r0: they belong to the same statement, because C cannot say which registers a jump in assembly takes its operands in. Plain C with an ordinary call in t",
+      "forms": [
+       "a return address moved to lr"
+      ]
+     }
+    ],
+    "agent": "manual-6fa619f26b264995",
+    "model": "manual-6fa619f26b264995",
+    "t": 1798167992.528826,
+    "notes": ""
+   }
+  },
+  {
+   "name": "GaxMixFrame",
+   "vram": 134351236,
+   "evidence": {
+    "target": "c6c63d46da144371",
+    "insns": 7,
+    "attempt": "typedef struct { u8 pad0; u8 m1; u16 m2; u16 m4; } Info;\ntypedef struct { s32 rate; u32 *dest; s32 size; s32 step; } Args;\nstruct Obj;\ntypedef struct { u8 pad0[8]; u8 (*m8)(struct Obj *, s32, s32); s32 mC; } Head;\ntypedef struct Obj { Head *head; Info *info; u8 pad8[4]; s32 mC; s32 m10; s32 m14; } Obj;\ntypedef struct { u8 pad0[0x48]; u8 code48[4]; } State;\nextern State *gBankState;\n\nvoid GaxMixFrame(Obj *obj, u32 *frameBuf) {\n    Args args;\n    s32 n;\n    s32 step;\n    s32 rate;\n    s32 size;\n\n    n = obj->head->mC + obj->m14;\n    step = n == 1 ? 0x400 : (n + 8) << 6;\n    rate = obj->m10;\n    size = obj->info->m4 * obj->info->m1;\n    args.rate = rate;\n    args.dest = frameBuf;\n    args.size = size;\n    args.step = step;\n    if (obj->head->m8(obj, rate, obj->mC++)) {\n        Args *volatile p = &args;\n\n        ((void (*)(Args *))gBankState->code48)(p);\n    } else {\n        while (size > 0) {\n            *frameBuf++ = 0;\n            size -= 4;\n        }\n    }\n}\n",
+    "score": 1060,
+    "groups": [
+     {
+      "at": [
+       134351320,
+       134351322,
+       134351324,
+       134351326,
+       134351328,
+       134351330,
+       134351332
+      ],
+      "text": [
+       "adds r1, r3, #0",
+       "ldr r0, [sp, #0x10]",
+       "mov r2, pc",
+       "adds r2, #5",
+       "mov lr, r2",
+       "bx r1",
+       "mov r8, r8"
+      ],
+      "runs": [
+       7
+      ],
+      "reason": "pc_call",
+      "why": "A call to the frame routine kept inside the gBankState record, at +0x48 that makes its own return address: `mov r2, pc` reads 0x080209E0, `adds r2, #5` makes it 0x080209E4 with the Thumb bit set (the nop after the jump), `mov lr, r2` and `bx r1` jump there. For a call through a pointer this compiler emits `bl _call_via_rN` and never reads pc into a register: the other call through a pointer in this same function, at 0x080209C4, is `bl _call_via_r3`. The two moves before it put the routine's address in r1 and the argument record's address in r0: they belong to the same statement, because C cann",
+      "forms": [
+       "a return address moved to lr"
+      ]
+     }
+    ],
+    "agent": "manual-6fa619f26b264995",
+    "model": "manual-6fa619f26b264995",
+    "t": 1798168014.106431,
+    "notes": ""
+   }
+  }
+ ],
+ "recovered": [
+  {
+   "name": "sub_080000C8",
+   "rom_offset": 200,
+   "vram": 134217928,
+   "size": 52,
+   "sha256": "69b53707fea09f0577bc74f5ae15bb986ee32c414aa7d29fcb2802cecc2e9f44"
+  },
+  {
+   "name": "sub_080000FC",
+   "rom_offset": 252,
+   "vram": 134217980,
+   "size": 200,
+   "sha256": "7ecbc015e1a9df6f499e521bc8b19ac0f8cfcfa8c8a7d89ba441279bfb450547"
+  },
+  {
+   "name": "sub_08020A10",
+   "rom_offset": 133648,
+   "vram": 134351376,
+   "size": 84,
+   "sha256": "1b34f5add4b4d2949b523bdfd6ffab001deac56930ea8cde88d8ab99722e8f5a"
+  },
+  {
+   "name": "sub_08020A64",
+   "rom_offset": 133732,
+   "vram": 134351460,
+   "size": 200,
+   "sha256": "cd372ca57b9a9efb95772c071b43ea24b8abc0d6cf109e10499a8a2c0b4a4745"
+  },
+  {
+   "name": "sub_08020B2C",
+   "rom_offset": 133932,
+   "vram": 134351660,
+   "size": 216,
+   "sha256": "6034c36fb9e42342a1dc2e49def730956755a6273e12f32bab47cde6ef492183"
+  },
+  {
+   "name": "sub_08020C08",
+   "rom_offset": 134152,
+   "vram": 134351880,
+   "size": 304,
+   "sha256": "65bd2a11643818ee4adba9473eeb86e08be57c25d1e7f684a45a3ffb12486972"
   }
  ]
 }

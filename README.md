@@ -6,15 +6,16 @@
 - **Compiler:** old_agbcc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 948 matching function(s), 151 best attempt(s)
-- **Completion:** 948 / 960 functions (98.8%). 212 set aside, excluded from completion.
+- **Progress:** 1043 matching function(s), 129 best attempt(s)
+- **Completion:** 1,043 / 1,065 functions (97.9%). 221 set aside, excluded from completion.
+- **Inline asm:** 8 more function(s) rebuild byte for byte only with a few instructions of inline assembly, not counted as matched.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
 
 ![Decompilation completion and function map](progress/decompdecomp-function-map.svg)
 
-Green: matched. Gold: attempted. Grey: open. Red: set aside.
+Green: matched. Purple: exact, with inline assembly. Gold: attempted. Grey: open. Red: set aside.
 <!-- decompdecomp:visuals:end -->
 <!-- decompdecomp:port:start -->
 ## Porting progress
@@ -23,7 +24,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 946 of 1,171 functions in C |
+| The game's code in C | ⬜ in progress | 1,043 of 1,276 functions in C |
 | Compiles for a PC | ⬜ in progress | not checked yet |
 | Links for a PC | ⬜ in progress | not checked yet |
 | Assets extracted | ⬜ in progress | not checked yet |

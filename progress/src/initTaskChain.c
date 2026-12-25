@@ -2,7 +2,7 @@ typedef struct { u8 m0; u8 m1; u8 m2; u8 p3; s32 m4; u8 m8; u8 p9[3]; s32 mC; s3
 extern s32 objInitCallbackState;
 s32 scriptCursorApplyUncounted(void *);
 s32 objTryAllocSlot(s32);
-s32 memFill(void *, s32, s32);
+s32 memset(void *, s32, s32);
 
 /*
  * Sets up the three-record task chain at 0x03005240 and makes its first
@@ -20,9 +20,9 @@ void initTaskChain(void *obj) {
     first = (Rec *)0x03005240;
     second = first + 1;
     third = first + 2;
-    memFill(first, 0, 0x2C);
-    memFill(second, 0, 0x2C);
-    memFill(third, 0, 0x2C);
+    memset(first, 0, 0x2C);
+    memset(second, 0, 0x2C);
+    memset(third, 0, 0x2C);
     first->m0 = 0xE;
     first->m1 = 0xF;
     first->m2 = 1;

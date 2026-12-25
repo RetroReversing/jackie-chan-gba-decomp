@@ -3,8 +3,8 @@ typedef struct Obj Obj;
 struct Obj { u8 pad0[0x14]; s32 m14; Spr *m18; u8 pad1C[0x68]; u16 *m84; };
 typedef struct { u16 *m0; u8 pad4[4]; } Slot;
 void creatureTableSort(void);
-void *memCopy(void *, const void *, u32);
-void *memFill(void *, s32, u32);
+void *memcpy(void *, const void *, u32);
+void *memset(void *, s32, u32);
 extern u32 gRelocBase;
 extern u32 D_03000000;
 extern u8 gCreatureCount;
@@ -38,8 +38,8 @@ void objAssignSpritePriorities(void) {
     
     u8 prio;
 
-    memFill(tracked, 0, 0xC);
-    memCopy(prios, (void *)0x080229A0, 3);
+    memset(tracked, 0, 0xC);
+    memcpy(prios, (void *)0x080229A0, 3);
     creatureTableSort();
     i = 0;
     if (i < gCreatureCount) do {

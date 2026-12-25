@@ -17,7 +17,7 @@ void seqStopIfActive(void);
 void setSceneMode(s32);
 u8 *romEntryLookup(u16);
 void mapLoad(void *, void *, s32, u8);
-void memCopy(void *, const void *, s32);
+void memcpy(void *, const void *, s32);
 
 extern s32 gRelocBase;
 extern u16 stageHeightMap3;
@@ -42,7 +42,7 @@ extern u16 *gCurActorRef;
 void stageLoadLevel(u8 stageIndex) {
     StageDef stageTable[15];
     u8 floorBase;
-    memCopy(stageTable, (void *)0x080220D4, 0xF0);
+    memcpy(stageTable, (void *)0x080220D4, 0xF0);
     stageHeightMap = stageTable[stageIndex].map;
     stageHeightMap2 = stageTable[stageIndex].m2;
     D_03003E5C = stageTable[stageIndex].m4;
@@ -56,7 +56,7 @@ void stageLoadLevel(u8 stageIndex) {
     if (D_03003E84 == 0) { objSpawnEntity(stageTable[stageIndex].entity); }
     forEachItemHandle(gLevelGrid, (void *)0x03003E30);
     mapScanCameraCells(gLevelGrid, (void *)0x03003E30);
-    memCopy((void *)0x03004FE0, (void *)0x0802268C, 0x5C);
+    memcpy((void *)0x03004FE0, (void *)0x0802268C, 0x5C);
     setSceneMode(4);
     sceneSelectTable();
     do { clearPendingNumber(); } while (0);

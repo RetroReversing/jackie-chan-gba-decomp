@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 scriptCursorApplyUncounted(void *);                       /* extern */
 s32 objTryAllocSlot(s32);                          /* extern */
-s32 memFill(s32, s32, s32);                /* extern */
+s32 memset(s32, s32, s32);                /* extern */
 extern s32 objInitCallbackState;
 
 /**
@@ -33,7 +33,7 @@ void actorStartScriptAlt(void *actor) {
     *(s32 *)((s8 *)actor + 0x6C) = 0;
     *(s32 *)((s8 *)actor + 0x70) = 0;
     cursor = (ScriptCursor *)0x03005240;
-    memFill(0x03005240, 0, 0x2C);
+    memset(0x03005240, 0, 0x2C);
     cursor->length = 8;
     cursor->index = 9;
     cursor->flags = 0;
